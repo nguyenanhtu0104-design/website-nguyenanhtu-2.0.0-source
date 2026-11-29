@@ -2,6 +2,10 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.71.2 · 29/11/2026 — Vành đai 4.5 đoạn đi chung ĐT765 theo OpenStreetMap
+- **Lỗi (Tú chỉ ra):** phía bắc ĐT996, Vành đai 4.5 đi chung **ĐT765** theo hướng đông bắc tới ngã ba trung tâm xã Lâm San, nơi ĐT765 bẻ sang đông, rồi mới tách đi thẳng lên phía bắc; đoạn này vẫn vẽ theo bản đồ quy hoạch nên lệch tới khoảng 510 m.
+- **Sửa:** thay bằng hình học ĐT765 trên OpenStreetMap, nối liền với đoạn ĐT996 (lấp đoạn nối giữa hai đường bằng tra ngược OSM); đã soi trên ảnh vệ tinh. Theo nguyên tắc Tú chốt ở 2.71.1: đoạn đi chung đường hiện hữu lấy hình học OSM.
+
 ## 2.71.1 · 28/11/2026 — Vành đai 4.5 đoạn đi chung ĐT996 theo OpenStreetMap
 - **Vành đai 4.5 đi chung ĐT996 (Tú chỉ ra lệch):** đoạn phía nam, từ gần nút giao cao tốc Long Thành – Hồ Tràm xuống Vành đai 5, là ĐT996 hiện hữu; nay lấy đúng hình học ĐT996 trên OpenStreetMap (trước lệch tới khoảng 600 m), kết thúc tại giao điểm với Vành đai 5. **Nguyên tắc (Tú chốt):** tuyến trên bản đồ chạy theo nền bản đồ OpenStreetMap, không theo bản vẽ quy hoạch phủ trên nền; đoạn đi chung đường hiện hữu lấy hình học OSM, đoạn mở mới mới vẽ theo bản đồ quy hoạch.
 
