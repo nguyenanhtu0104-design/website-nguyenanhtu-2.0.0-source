@@ -2,6 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.76.0 · 01/12/2026 — Bản đồ: tách cụm tuyến đến 2030 và cụm dài hạn
+- **Tú chốt** (theo sơ đồ "Mạng lưới metro TP.HCM đến năm 2030" Tú gửi): trên bản đồ, metro chia hai cụm, không cần hướng tuyến chính xác tối đa.
+- **Cụm tuyến đến năm 2030** (1 đang vận hành + 8 dự kiến, mặc định hiện): Tuyến 1; Tuyến 2 Bến Thành – Tham Lương; Bến Thành – Thủ Thiêm; Bến Thành – Cần Giờ; Tuyến 1 kéo dài TP mới Bình Dương – Suối Tiên; Thủ Dầu Một – Tao Đàn; Tham Lương – An Hạ – KĐT Tây Bắc; Tuyến 6 giai đoạn 1; Thủ Thiêm – Long Thành. Năm tuyến chưa khởi công mang nhãn mới "Dự kiến triển khai đến 2030" (nét gạch – chấm). Ghi nguồn: mục tiêu khoảng 255 km đến 2030 (SGGP 30/7/2026); ghi rõ hướng tuyến gần đúng.
+- **Cụm tuyến dài hạn (sau 2030)**, mặc định ẩn: Tuyến 3, 4, 4B, 5, 7, 8, 9, 10, Tuyến 1 kéo dài phía tây và Biên Hòa – Long Thành, monorail Vũng Tàu.
+- Ga của cụm 2030 nay được tính trong "ga gần nhất", "tuyến gần" và vòng TOD. Không đổi hình học tuyến.
+- Kiểm thử: build 0 lỗi; trang bản đồ 0 lỗi JavaScript. `tests/smoke.py` dừng ở bước menu World Atlas, lỗi này có sẵn trên `main` trước thay đổi.
+
 ## Nội dung · 01/12/2026 (3) — Quy trình dịch vụ tra soát qua Zalo
 - **Tú chốt:** báo cáo tra soát trả bằng file HTML xuất được PDF; mỗi hồ sơ khách làm trong một chat mới của Project "website xuất bản" (PROJECT_RULES §20).
 

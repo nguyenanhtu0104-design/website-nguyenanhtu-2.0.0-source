@@ -262,6 +262,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-01 — **2.76.0** (Tú: "hiện trạng quan trọng có 9 tuyến… ghi rõ cụm tuyến dự kiến triển khai trong giai đoạn 2030, các tuyến còn lại để ở cụm tuyến dài hạn"): bản đồ metro chia **cụm đến 2030** (`cum:"2030"`, nhóm `metro`, mặc định hiện) và **cụm dài hạn** (nhóm `plan`, mặc định ẩn). Danh sách cụm 2030 theo sơ đồ Tú gửi; thêm/bớt tuyến chỉ khi Tú cập nhật sơ đồ. Tuyến chưa khởi công trong cụm 2030 dùng trạng thái `chuan-bi`. Không cần hướng tuyến chính xác tối đa; giữ ghi chú "gần đúng".
 - 2026-11-28 — **2.68.1** (Tú: "mức độ lệch của nền bản đồ quy hoạch và map… khắc phục được không"): **sai số gắn tọa độ phải đo bằng đối tượng chi tiết** (đường tim sông, hồ, bờ biển OpenStreetMap), không đo trên ranh hành chính giản lược — cách đo cũ báo 370 m trong khi lệch thật khoảng 820 m. Ảnh công bố được nắn theo trường hiệu chỉnh cục bộ khi tờ gốc co giãn không đều; đối tượng vẽ lại từ tờ đó (như VĐ5) phải dời theo cùng phép nắn.
 - 2026-11-28 — **2.69.0** (Tú: thêm VĐ3.5, "soi ở thành phố mới Bình Dương đường Võ Nguyên Giáp"): tuyến vẽ lại từ bản đồ công bố, nếu có đoạn trùng đường hiện hữu thì **đối chiếu với đường thật trên OpenStreetMap và khớp đoạn đó theo đường thật**, ghi rõ trong ghi chú.
 - 2026-11-25 — Không đổi nguyên tắc nào: Tú gửi link bản 360° Blanca City, thêm host `360blancacity.com` vào `embedHosts` (chế độ mở tab mới, như Nam Mekong và SkySOLIS).
