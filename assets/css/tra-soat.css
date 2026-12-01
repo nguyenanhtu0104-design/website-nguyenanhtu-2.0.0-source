@@ -120,3 +120,11 @@
   .ts-sh h2 span{color:#fff;background:#111}
   .ts-kl{background:#fff!important}
 }
+/* Hai cách: tự nhập / gửi qua Zalo */
+.ts-cach{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 6px}
+.ts-cach>div{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px}
+.ts-cach b{display:block;font-size:17px;color:#f4eee2}
+.ts-cach p{font-size:14px;color:var(--text-2);margin:6px 0 12px}
+.ts-cach .ts-btn{padding:9px 16px;font-size:14px}
+#tsB1{scroll-margin-top:12px}
+@media (max-width:640px){.ts-cach{grid-template-columns:1fr}}

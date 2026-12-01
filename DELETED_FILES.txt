@@ -1,2 +1,2 @@
-assets/tools/casa-blanca/scene.js
-assets/tools/casa-blanca/zones.js
+functions/api/doc-so.js
+tests/doc-so-api.mjs

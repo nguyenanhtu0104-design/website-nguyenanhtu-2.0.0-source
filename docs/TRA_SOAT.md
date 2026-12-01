@@ -16,7 +16,7 @@ Giữ nguyên các nguyên tắc RELI: mỗi kết luận có căn cứ và ngà
 - Bắt buộc: phường/xã (168 đơn vị TP.HCM), số tờ, số thửa, diện tích, mục đích sử dụng; thêm thời hạn, thế chấp.
 - Thêm chi tiết (tuỳ chọn): năm cấp, thửa cũ, nguồn gốc, mặt tiền, chiều sâu, đường vào, lộ giới, nhà trên sổ / thực tế.
 - Nhu cầu (chọn 1): Tra soát trước khi mua · Tách thửa · Hợp thửa · Chuyển mục đích · Xin phép xây dựng · Hoàn công; mỗi nhu cầu có vài ô riêng.
-- Ảnh sổ: không nhận trên web; khách gửi qua Zalo sau khi bấm "Gửi hồ sơ cho Tú".
+- Ảnh sổ: web không nhận. Khách muốn Tú tra soát thì gửi ảnh/PDF qua Zalo; Tú đưa vào Project, Claude trả báo cáo PDF theo chuẩn 8 trang (PROJECT_RULES §20).
 
 ## Xuất file
 Mỗi trang có nút "Xuất trang này (PDF)"; "Xuất cả bộ (PDF)" in bìa + mục lục + 10 trang A4. Link mở lại hồ sơ nằm trong email gửi Tú (và khách nếu có email).

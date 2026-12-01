@@ -2,6 +2,21 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.75.1 · 01/12/2026 — Tra soát nhà đất: bỏ đọc sổ trên web, chuyển thành dịch vụ qua Zalo
+- **Tú quyết định:** không đọc sổ bằng AI trên web (tránh phí); khách có ba cách: tự nhập thông số, gửi hồ sơ qua Zalo để Tú tra soát, hoặc gửi kết quả qua form.
+- Gỡ nút Chụp sổ / Tải ảnh và hàm `/api/doc-so` (xem `DELETED_FILES.txt`). Không cần khoá `ANTHROPIC_API_KEY`.
+- Đầu trang có hai thẻ: **Cách 1 · Tự nhập thông số** và **Cách 2 · Gửi hồ sơ qua Zalo** (ghi rõ hồ sơ qua Zalo được Tú lưu để thực hiện dịch vụ).
+- Form gửi Tú ghi rõ: kết quả chỉ nằm trên máy khách, chỉ vào hồ sơ khách hàng khi khách tích đồng ý và bấm gửi.
+- Chính sách bảo mật cập nhật theo cách làm mới.
+
+## 2.75.0 · 01/12/2026 — Tra soát nhà đất: đọc sổ tự động từ ảnh, PDF, camera
+- **Tú giao:** khách tự đính kèm ảnh/PDF sổ hoặc chụp trực tiếp bằng camera để công cụ tự đọc. Tú chọn AI đọc trên máy chủ, đọc xong xoá ảnh ngay.
+- Ô "Đọc tự động từ sổ" ở Bước 1: nút **Chụp sổ** (mở camera sau trên điện thoại) và **Tải ảnh / PDF**, tối đa 4 tệp, xem trước, bỏ từng tệp; ảnh được nén trên máy khách trước khi gửi.
+- Hàm mới `/api/doc-so`: gửi tệp tới Claude API, chỉ nhận lại chỉ số thửa đất (tờ, thửa, diện tích, đất ở, mục đích, thời hạn, nguồn gốc, năm cấp, nhà, sàn, tầng, thửa cũ, thế chấp chưa xoá, phần lộ giới, ghi chú lưu ý). Tên chủ, CCCD, QR không được đọc ra; không lưu tệp.
+- Ô điền tự động có viền vàng; địa chỉ cũ trên sổ hiện để khách chọn phường/xã mới khi chưa khớp.
+- Chính sách bảo mật bổ sung đoạn về xử lý ảnh sổ.
+- **Cần làm một lần:** đặt biến `ANTHROPIC_API_KEY` trên Cloudflare Pages. Chưa đặt thì trang báo "chưa bật" và khách nhập tay như cũ.
+
 ## 2.74.1 · 01/12/2026 — Công bố Tra soát nhà đất
 - **Tú duyệt công bố:** `traSoat.congBo: true` → mục "Tra soát nhà đất" hiện trong menu Công cụ chọn BĐS, bỏ noindex, vào sitemap.
 - Đơn giá dịch vụ vẫn là số tham khảo (`donGia.duyet: false`); trên trang công bố ghi "(đơn giá tham khảo)".

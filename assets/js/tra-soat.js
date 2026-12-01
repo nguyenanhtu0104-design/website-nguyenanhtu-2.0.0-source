@@ -268,7 +268,9 @@
     var mdOpts = [['', '— Chọn —']].concat(K.mucDich.map(function (m) { return [m.id, m.ten]; }));
     var kq = du();
     var h = '<form class="ts-form" onsubmit="return false">';
-    h += '<section class="ts-box"><h2><span>1</span>Thông tin trên sổ</h2><p class="ts-hint">Chỉ cần các chỉ số in trên sổ. Không nhập tên chủ sổ, số CCCD. Ảnh sổ gửi riêng qua Zalo ở bước cuối nếu bạn muốn Tú tra cứu đầy đủ.</p><div class="ts-grid">';
+    h += '<div class="ts-cach"><div><b>Cách 1 · Tự nhập thông số</b><p>Nhập các chỉ số in trên sổ ở bên dưới, xem kết quả ngay. Thông tin chỉ nằm trên máy bạn; Tú chỉ nhận khi bạn tích đồng ý và bấm gửi.</p><a class="ts-btn ghost" href="#tsB1">Nhập bên dưới ↓</a></div>' +
+      '<div><b>Cách 2 · Gửi hồ sơ qua Zalo</b><p>Gửi ảnh hoặc PDF sổ (cả trang những thay đổi) kèm nhu cầu. Tú tra soát và gửi lại báo cáo đủ 8 mục. Hồ sơ gửi qua Zalo được Tú lưu lại để thực hiện dịch vụ.</p><a class="ts-btn" href="https://zalo.me/0978618149" target="_blank" rel="noopener">Gửi hồ sơ qua Zalo</a></div></div>';
+    h += '<section class="ts-box" id="tsB1"><h2><span>1</span>Thông tin trên sổ</h2><p class="ts-hint">Chỉ cần các chỉ số in trên sổ. Không nhập tên chủ sổ, số CCCD.</p><div class="ts-grid">';
     h += field('f-so-phuong', 'Phường/xã (theo địa giới mới)', '<input id="f-so-phuong" data-g="so" data-k="phuong" list="tsPhuong" value="' + esc(st.so.phuong) + '" placeholder="Gõ để chọn, ví dụ: Thủ Đức" autocomplete="off"><datalist id="tsPhuong">' + ds.map(function (p) { return '<option value="' + esc(p) + '">'; }).join('') + '</datalist><small id="tsKv"></small>', '', true);
     h += field('f-so-to', 'Số tờ bản đồ', inp('so', 'to', 'VD: 50'), '', true);
     h += field('f-so-thua', 'Số thửa', inp('so', 'thua', 'VD: 579'), '', true);
@@ -404,7 +406,7 @@
       field('g-name', 'Tên gọi', '<input id="g-name" name="name" autocomplete="name" required>', '', true) +
       field('g-phone', 'Số Zalo', '<input id="g-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="09…">', '', true) +
       field('g-email', 'Email (nếu muốn nhận bản sao)', '<input id="g-email" name="email" type="email" autocomplete="email">') +
-      '<label class="ts-consent"><input type="checkbox" name="consent" required> Tôi đồng ý gửi thông tin trên để Tú liên hệ tư vấn. <a href="/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a></label>' +
+      '<p class="ts-hint">Kết quả trên chỉ nằm trên máy bạn và không được lưu ở đâu. Chỉ khi bạn tích đồng ý và bấm gửi, thông số thửa đất cùng tên và số Zalo mới được chuyển cho Tú và lưu vào hồ sơ khách hàng.</p><label class="ts-consent"><input type="checkbox" name="consent" required> Tôi đồng ý gửi và cho Tú lưu thông tin trên để liên hệ tư vấn. <a href="/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a></label>' +
       '<div class="ts-act"><button type="submit" class="ts-btn">Gửi hồ sơ cho Tú</button><p class="ts-hint" id="tsMsg" role="status"></p></div></form></section>';
   }
   var t0 = Date.now();
@@ -455,7 +457,7 @@
   app.addEventListener('click', function (e) {
     var b = e.target.closest('button, a[data-tab]'); if (!b) return;
     var y = window.scrollY;
-    if (b.hasAttribute('data-nc')) { st.nc = b.getAttribute('data-nc'); st.ct = {}; save(); viewNhap(); window.scrollTo(0, y); return; }
+    if (b.hasAttribute('data-nc')) { st.nc = b.getAttribute('data-nc'); st.ct = st.ct.dtLoGioi ? { dtLoGioi: st.ct.dtLoGioi } : {}; save(); viewNhap(); window.scrollTo(0, y); return; }
     if (b.hasAttribute('data-v')) { var g = b.getAttribute('data-g'); (g === 'so' ? st.so : st.ct)[b.getAttribute('data-k')] = b.getAttribute('data-v'); save(); viewNhap(); window.scrollTo(0, y); return; }
     if (b.hasAttribute('data-tab')) { e.preventDefault(); showTab(b.getAttribute('data-tab')); var h = b.getAttribute('href'); if (h && h.indexOf('#cc-') === 0) { var el = document.getElementById(h.slice(1)); if (el) el.scrollIntoView({ block: 'center' }); } else app.querySelector('.ts-tabs').scrollIntoView({ block: 'start' }); return; }
     if (b.id === 'tsXem') { if (!du().ok) return; st.buoc = 'kq'; st.tab = 'tong'; save(); render(); app.scrollIntoView({ block: 'start' }); return; }
