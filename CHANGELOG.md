@@ -8,7 +8,7 @@ Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa
 ## 2.75.1 · 01/12/2026 — Tra soát nhà đất: bỏ đọc sổ trên web, chuyển thành dịch vụ qua Zalo
 - **Tú quyết định:** không đọc sổ bằng AI trên web (tránh phí); khách có ba cách: tự nhập thông số, gửi hồ sơ qua Zalo để Tú tra soát, hoặc gửi kết quả qua form.
 - Gỡ nút Chụp sổ / Tải ảnh và hàm `/api/doc-so` (xem `DELETED_FILES.txt`). Không cần khoá `ANTHROPIC_API_KEY`.
-- Đầu trang có hai thẻ: **Cách 1 · Tự nhập thông số** và **Cách 2 · Gửi hồ sơ qua Zalo** (ghi rõ hồ sơ qua Zalo được Tú lưu để thực hiện dịch vụ).
+- Đầu trang có hai thẻ: **Cách 1 · Tự nhập thông số** và **Cách 2 · Gửi hồ sơ qua Zalo**.
 - Form gửi Tú ghi rõ: kết quả chỉ nằm trên máy khách, chỉ vào hồ sơ khách hàng khi khách tích đồng ý và bấm gửi.
 - Chính sách bảo mật cập nhật theo cách làm mới.
 

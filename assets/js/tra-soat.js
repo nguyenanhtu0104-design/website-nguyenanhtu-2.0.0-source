@@ -269,7 +269,7 @@
     var kq = du();
     var h = '<form class="ts-form" onsubmit="return false">';
     h += '<div class="ts-cach"><div><b>Cách 1 · Tự nhập thông số</b><p>Nhập các chỉ số in trên sổ ở bên dưới, xem kết quả ngay. Thông tin chỉ nằm trên máy bạn; Tú chỉ nhận khi bạn tích đồng ý và bấm gửi.</p><a class="ts-btn ghost" href="#tsB1">Nhập bên dưới ↓</a></div>' +
-      '<div><b>Cách 2 · Gửi hồ sơ qua Zalo</b><p>Gửi ảnh hoặc PDF sổ (cả trang những thay đổi) kèm nhu cầu. Tú tra soát và gửi lại báo cáo đủ 8 mục. Hồ sơ gửi qua Zalo được Tú lưu lại để thực hiện dịch vụ.</p><a class="ts-btn" href="https://zalo.me/0978618149" target="_blank" rel="noopener">Gửi hồ sơ qua Zalo</a></div></div>';
+      '<div><b>Cách 2 · Gửi hồ sơ qua Zalo</b><p>Gửi ảnh hoặc PDF sổ (cả trang những thay đổi) kèm nhu cầu. Tú tra soát và gửi lại báo cáo đủ 8 mục.</p><a class="ts-btn" href="https://zalo.me/0978618149" target="_blank" rel="noopener">Gửi hồ sơ qua Zalo</a></div></div>';
     h += '<section class="ts-box" id="tsB1"><h2><span>1</span>Thông tin trên sổ</h2><p class="ts-hint">Chỉ cần các chỉ số in trên sổ. Không nhập tên chủ sổ, số CCCD.</p><div class="ts-grid">';
     h += field('f-so-phuong', 'Phường/xã (theo địa giới mới)', '<input id="f-so-phuong" data-g="so" data-k="phuong" list="tsPhuong" value="' + esc(st.so.phuong) + '" placeholder="Gõ để chọn, ví dụ: Thủ Đức" autocomplete="off"><datalist id="tsPhuong">' + ds.map(function (p) { return '<option value="' + esc(p) + '">'; }).join('') + '</datalist><small id="tsKv"></small>', '', true);
     h += field('f-so-to', 'Số tờ bản đồ', inp('so', 'to', 'VD: 50'), '', true);
