@@ -1,0 +1,1958 @@
+{
+ "capNhat": "2026-10-20",
+ "khu": {
+  "c1": {
+   "ten": "Salacia Villas",
+   "ma": "CSBH Salacia Villas 10/08/2026",
+   "tu": "2026-08-10",
+   "nguon": "Hai thông báo chính sách bán hàng ngày 10/08/2026 của Công ty TNHH MTV Vũ Việt: \"Thương Cảng Phồn Vinh\" (C1-01→C1-12, D1-01→D1-06, D2-01→D2-06) và \"Tích lũy nhỏ – Tài sản to\" (D1-07→D1-60, D3-07→D3-60); giá và cách làm tròn theo bảng tính đại lý lập 20/10/2026.",
+   "tieuDe": "SALACIA VILLAS · BIỆT THỰ PHÚ MỸ",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0,
+   "kpbtCo": {
+    "TV": 50000000,
+    "DV": 50000000,
+    "GV": 100000000,
+    "*": 50000000
+   },
+   "lamTron": 1000,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2030-12-01",
+   "banGiao": "2030-12-01",
+   "ghiGia": "Giá bán theo bảng giá công bố của chủ đầu tư (lập 20/10/2026), đã gồm VAT, chưa gồm kinh phí bảo trì; mỗi căn chỉ áp dụng một chính sách.",
+   "nhan": {
+    "toa": "Dãy",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm KPBT)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau chiết khấu (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau chiết khấu + kinh phí bảo trì",
+    "kpbtPhu": "cố định theo loại biệt thự, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 24,
+    "den": "2030-12-01"
+   },
+   "uuDai": [
+    "Thương Cảng Phồn Vinh: khách đã ký HĐMB và đóng đủ 55% được tham gia chương trình khai thác cho thuê 5 năm (kết thúc không muộn hơn 30/04/2032), thu nhập cam kết trước thuế Deluxe Villa 25 triệu, Garden Villa 30 triệu đồng/tháng, trả theo quý; chủ đầu tư hoàn thiện nội thất đến 1,5 tỷ đồng/căn; miễn phí quản lý 2 năm đầu khai thác.",
+    "Tích lũy nhỏ – Tài sản to: miễn phí quản lý 2 năm từ bàn giao (đến tối đa 31/12/2030) khi đóng đúng hạn đợt bàn giao.",
+    "Chính sách không cộng gộp với chương trình, ưu đãi khác của dự án."
+   ],
+   "pttt": [
+    {
+     "id": "tc2030",
+     "ten": "Thương Cảng · bàn giao 12/2030",
+     "phu": "10% ký HĐMB, giãn đến 12/2030, kèm khai thác cho thuê",
+     "ck": [],
+     "tienDo": "tc2030",
+     "tom": "Không chiết khấu · đóng 55% đến 04/2027, sau đó 5% mỗi 6 tháng · thu nhập khai thác cam kết 25–30 triệu/tháng trong 5 năm"
+    },
+    {
+     "id": "tc2027",
+     "ten": "Thương Cảng · bàn giao 12/2027",
+     "phu": "Chiết khấu thêm 5%, đóng 95% đến khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu chọn lịch bàn giao 2027",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tc2027",
+     "tom": "Chiết khấu 5% · 55% đến 04/2027, 40% khi bàn giao 12/2027"
+    },
+    {
+     "id": "khong-vay",
+     "ten": "Tích lũy nhỏ · không vay",
+     "phu": "Chiết khấu 3%, đóng 25% trước bàn giao 12/2028",
+     "ck": [
+      {
+       "ten": "Chiết khấu không vay ngân hàng",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tlkv",
+     "tom": "Chiết khấu 3% · 25% đến 06/2028, 70% khi bàn giao 12/2028"
+    },
+    {
+     "id": "vay",
+     "ten": "Tích lũy nhỏ · vay ngân hàng",
+     "phu": "Tự có 40%, ngân hàng 60% khi bàn giao, hỗ trợ lãi 24 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 25% đến 06/2028 · bàn giao 12/2028 ngân hàng giải ngân 60%, chủ đầu tư hỗ trợ lãi tối đa 8%/năm trong 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "tc2030": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-12-01",
+      "ngayTxt": "tháng 12/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-06-01",
+      "ngayTxt": "tháng 06/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-12-01",
+      "ngayTxt": "tháng 12/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2030-06-01",
+      "ngayTxt": "tháng 06/2030"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2030-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tc2027": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngayCo": "2027-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tlkv": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.7,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "giải ngân một lần khi bàn giao, tối đa 60% giá bán"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  },
+  "c2": {
+   "ten": "Salacia Villas",
+   "ma": "CSBH Salacia Villas 10/08/2026",
+   "tu": "2026-08-10",
+   "nguon": "Hai thông báo chính sách bán hàng ngày 10/08/2026 của Công ty TNHH MTV Vũ Việt: \"Thương Cảng Phồn Vinh\" (C1-01→C1-12, D1-01→D1-06, D2-01→D2-06) và \"Tích lũy nhỏ – Tài sản to\" (D1-07→D1-60, D3-07→D3-60); giá và cách làm tròn theo bảng tính đại lý lập 20/10/2026.",
+   "tieuDe": "SALACIA VILLAS · BIỆT THỰ PHÚ MỸ",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0,
+   "kpbtCo": {
+    "TV": 50000000,
+    "DV": 50000000,
+    "GV": 100000000,
+    "*": 50000000
+   },
+   "lamTron": 1000,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2030-12-01",
+   "banGiao": "2030-12-01",
+   "ghiGia": "Giá bán theo bảng giá công bố của chủ đầu tư (lập 20/10/2026), đã gồm VAT, chưa gồm kinh phí bảo trì; mỗi căn chỉ áp dụng một chính sách.",
+   "nhan": {
+    "toa": "Dãy",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm KPBT)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau chiết khấu (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau chiết khấu + kinh phí bảo trì",
+    "kpbtPhu": "cố định theo loại biệt thự, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 24,
+    "den": "2030-12-01"
+   },
+   "uuDai": [
+    "Thương Cảng Phồn Vinh: khách đã ký HĐMB và đóng đủ 55% được tham gia chương trình khai thác cho thuê 5 năm (kết thúc không muộn hơn 30/04/2032), thu nhập cam kết trước thuế Deluxe Villa 25 triệu, Garden Villa 30 triệu đồng/tháng, trả theo quý; chủ đầu tư hoàn thiện nội thất đến 1,5 tỷ đồng/căn; miễn phí quản lý 2 năm đầu khai thác.",
+    "Tích lũy nhỏ – Tài sản to: miễn phí quản lý 2 năm từ bàn giao (đến tối đa 31/12/2030) khi đóng đúng hạn đợt bàn giao.",
+    "Chính sách không cộng gộp với chương trình, ưu đãi khác của dự án."
+   ],
+   "pttt": [
+    {
+     "id": "tc2030",
+     "ten": "Thương Cảng · bàn giao 12/2030",
+     "phu": "10% ký HĐMB, giãn đến 12/2030, kèm khai thác cho thuê",
+     "ck": [],
+     "tienDo": "tc2030",
+     "tom": "Không chiết khấu · đóng 55% đến 04/2027, sau đó 5% mỗi 6 tháng · thu nhập khai thác cam kết 25–30 triệu/tháng trong 5 năm"
+    },
+    {
+     "id": "tc2027",
+     "ten": "Thương Cảng · bàn giao 12/2027",
+     "phu": "Chiết khấu thêm 5%, đóng 95% đến khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu chọn lịch bàn giao 2027",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tc2027",
+     "tom": "Chiết khấu 5% · 55% đến 04/2027, 40% khi bàn giao 12/2027"
+    },
+    {
+     "id": "khong-vay",
+     "ten": "Tích lũy nhỏ · không vay",
+     "phu": "Chiết khấu 3%, đóng 25% trước bàn giao 12/2028",
+     "ck": [
+      {
+       "ten": "Chiết khấu không vay ngân hàng",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tlkv",
+     "tom": "Chiết khấu 3% · 25% đến 06/2028, 70% khi bàn giao 12/2028"
+    },
+    {
+     "id": "vay",
+     "ten": "Tích lũy nhỏ · vay ngân hàng",
+     "phu": "Tự có 40%, ngân hàng 60% khi bàn giao, hỗ trợ lãi 24 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 25% đến 06/2028 · bàn giao 12/2028 ngân hàng giải ngân 60%, chủ đầu tư hỗ trợ lãi tối đa 8%/năm trong 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "tc2030": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-12-01",
+      "ngayTxt": "tháng 12/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-06-01",
+      "ngayTxt": "tháng 06/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-12-01",
+      "ngayTxt": "tháng 12/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2030-06-01",
+      "ngayTxt": "tháng 06/2030"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2030-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tc2027": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngayCo": "2027-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tlkv": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.7,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "giải ngân một lần khi bàn giao, tối đa 60% giá bán"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  },
+  "c3": {
+   "ten": "Salacia Villas",
+   "ma": "CSBH Salacia Villas 10/08/2026",
+   "tu": "2026-08-10",
+   "nguon": "Hai thông báo chính sách bán hàng ngày 10/08/2026 của Công ty TNHH MTV Vũ Việt: \"Thương Cảng Phồn Vinh\" (C1-01→C1-12, D1-01→D1-06, D2-01→D2-06) và \"Tích lũy nhỏ – Tài sản to\" (D1-07→D1-60, D3-07→D3-60); giá và cách làm tròn theo bảng tính đại lý lập 20/10/2026.",
+   "tieuDe": "SALACIA VILLAS · BIỆT THỰ PHÚ MỸ",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0,
+   "kpbtCo": {
+    "TV": 50000000,
+    "DV": 50000000,
+    "GV": 100000000,
+    "*": 50000000
+   },
+   "lamTron": 1000,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2030-12-01",
+   "banGiao": "2030-12-01",
+   "ghiGia": "Giá bán theo bảng giá công bố của chủ đầu tư (lập 20/10/2026), đã gồm VAT, chưa gồm kinh phí bảo trì; mỗi căn chỉ áp dụng một chính sách.",
+   "nhan": {
+    "toa": "Dãy",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm KPBT)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau chiết khấu (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau chiết khấu + kinh phí bảo trì",
+    "kpbtPhu": "cố định theo loại biệt thự, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 24,
+    "den": "2030-12-01"
+   },
+   "uuDai": [
+    "Thương Cảng Phồn Vinh: khách đã ký HĐMB và đóng đủ 55% được tham gia chương trình khai thác cho thuê 5 năm (kết thúc không muộn hơn 30/04/2032), thu nhập cam kết trước thuế Deluxe Villa 25 triệu, Garden Villa 30 triệu đồng/tháng, trả theo quý; chủ đầu tư hoàn thiện nội thất đến 1,5 tỷ đồng/căn; miễn phí quản lý 2 năm đầu khai thác.",
+    "Tích lũy nhỏ – Tài sản to: miễn phí quản lý 2 năm từ bàn giao (đến tối đa 31/12/2030) khi đóng đúng hạn đợt bàn giao.",
+    "Chính sách không cộng gộp với chương trình, ưu đãi khác của dự án."
+   ],
+   "pttt": [
+    {
+     "id": "tc2030",
+     "ten": "Thương Cảng · bàn giao 12/2030",
+     "phu": "10% ký HĐMB, giãn đến 12/2030, kèm khai thác cho thuê",
+     "ck": [],
+     "tienDo": "tc2030",
+     "tom": "Không chiết khấu · đóng 55% đến 04/2027, sau đó 5% mỗi 6 tháng · thu nhập khai thác cam kết 25–30 triệu/tháng trong 5 năm"
+    },
+    {
+     "id": "tc2027",
+     "ten": "Thương Cảng · bàn giao 12/2027",
+     "phu": "Chiết khấu thêm 5%, đóng 95% đến khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu chọn lịch bàn giao 2027",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tc2027",
+     "tom": "Chiết khấu 5% · 55% đến 04/2027, 40% khi bàn giao 12/2027"
+    },
+    {
+     "id": "khong-vay",
+     "ten": "Tích lũy nhỏ · không vay",
+     "phu": "Chiết khấu 3%, đóng 25% trước bàn giao 12/2028",
+     "ck": [
+      {
+       "ten": "Chiết khấu không vay ngân hàng",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tlkv",
+     "tom": "Chiết khấu 3% · 25% đến 06/2028, 70% khi bàn giao 12/2028"
+    },
+    {
+     "id": "vay",
+     "ten": "Tích lũy nhỏ · vay ngân hàng",
+     "phu": "Tự có 40%, ngân hàng 60% khi bàn giao, hỗ trợ lãi 24 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 25% đến 06/2028 · bàn giao 12/2028 ngân hàng giải ngân 60%, chủ đầu tư hỗ trợ lãi tối đa 8%/năm trong 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "tc2030": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-12-01",
+      "ngayTxt": "tháng 12/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-06-01",
+      "ngayTxt": "tháng 06/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-12-01",
+      "ngayTxt": "tháng 12/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2030-06-01",
+      "ngayTxt": "tháng 06/2030"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2030-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tc2027": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngayCo": "2027-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tlkv": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.7,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "giải ngân một lần khi bàn giao, tối đa 60% giá bán"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  },
+  "d1": {
+   "ten": "Salacia Villas",
+   "ma": "CSBH Salacia Villas 10/08/2026",
+   "tu": "2026-08-10",
+   "nguon": "Hai thông báo chính sách bán hàng ngày 10/08/2026 của Công ty TNHH MTV Vũ Việt: \"Thương Cảng Phồn Vinh\" (C1-01→C1-12, D1-01→D1-06, D2-01→D2-06) và \"Tích lũy nhỏ – Tài sản to\" (D1-07→D1-60, D3-07→D3-60); giá và cách làm tròn theo bảng tính đại lý lập 20/10/2026.",
+   "tieuDe": "SALACIA VILLAS · BIỆT THỰ PHÚ MỸ",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0,
+   "kpbtCo": {
+    "TV": 50000000,
+    "DV": 50000000,
+    "GV": 100000000,
+    "*": 50000000
+   },
+   "lamTron": 1000,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2030-12-01",
+   "banGiao": "2030-12-01",
+   "ghiGia": "Giá bán theo bảng giá công bố của chủ đầu tư (lập 20/10/2026), đã gồm VAT, chưa gồm kinh phí bảo trì; mỗi căn chỉ áp dụng một chính sách.",
+   "nhan": {
+    "toa": "Dãy",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm KPBT)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau chiết khấu (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau chiết khấu + kinh phí bảo trì",
+    "kpbtPhu": "cố định theo loại biệt thự, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 24,
+    "den": "2030-12-01"
+   },
+   "uuDai": [
+    "Thương Cảng Phồn Vinh: khách đã ký HĐMB và đóng đủ 55% được tham gia chương trình khai thác cho thuê 5 năm (kết thúc không muộn hơn 30/04/2032), thu nhập cam kết trước thuế Deluxe Villa 25 triệu, Garden Villa 30 triệu đồng/tháng, trả theo quý; chủ đầu tư hoàn thiện nội thất đến 1,5 tỷ đồng/căn; miễn phí quản lý 2 năm đầu khai thác.",
+    "Tích lũy nhỏ – Tài sản to: miễn phí quản lý 2 năm từ bàn giao (đến tối đa 31/12/2030) khi đóng đúng hạn đợt bàn giao.",
+    "Chính sách không cộng gộp với chương trình, ưu đãi khác của dự án."
+   ],
+   "pttt": [
+    {
+     "id": "tc2030",
+     "ten": "Thương Cảng · bàn giao 12/2030",
+     "phu": "10% ký HĐMB, giãn đến 12/2030, kèm khai thác cho thuê",
+     "ck": [],
+     "tienDo": "tc2030",
+     "tom": "Không chiết khấu · đóng 55% đến 04/2027, sau đó 5% mỗi 6 tháng · thu nhập khai thác cam kết 25–30 triệu/tháng trong 5 năm"
+    },
+    {
+     "id": "tc2027",
+     "ten": "Thương Cảng · bàn giao 12/2027",
+     "phu": "Chiết khấu thêm 5%, đóng 95% đến khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu chọn lịch bàn giao 2027",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tc2027",
+     "tom": "Chiết khấu 5% · 55% đến 04/2027, 40% khi bàn giao 12/2027"
+    },
+    {
+     "id": "khong-vay",
+     "ten": "Tích lũy nhỏ · không vay",
+     "phu": "Chiết khấu 3%, đóng 25% trước bàn giao 12/2028",
+     "ck": [
+      {
+       "ten": "Chiết khấu không vay ngân hàng",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tlkv",
+     "tom": "Chiết khấu 3% · 25% đến 06/2028, 70% khi bàn giao 12/2028"
+    },
+    {
+     "id": "vay",
+     "ten": "Tích lũy nhỏ · vay ngân hàng",
+     "phu": "Tự có 40%, ngân hàng 60% khi bàn giao, hỗ trợ lãi 24 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 25% đến 06/2028 · bàn giao 12/2028 ngân hàng giải ngân 60%, chủ đầu tư hỗ trợ lãi tối đa 8%/năm trong 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "tc2030": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-12-01",
+      "ngayTxt": "tháng 12/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-06-01",
+      "ngayTxt": "tháng 06/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-12-01",
+      "ngayTxt": "tháng 12/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2030-06-01",
+      "ngayTxt": "tháng 06/2030"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2030-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tc2027": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngayCo": "2027-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tlkv": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.7,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "giải ngân một lần khi bàn giao, tối đa 60% giá bán"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  },
+  "d2": {
+   "ten": "Salacia Villas",
+   "ma": "CSBH Salacia Villas 10/08/2026",
+   "tu": "2026-08-10",
+   "nguon": "Hai thông báo chính sách bán hàng ngày 10/08/2026 của Công ty TNHH MTV Vũ Việt: \"Thương Cảng Phồn Vinh\" (C1-01→C1-12, D1-01→D1-06, D2-01→D2-06) và \"Tích lũy nhỏ – Tài sản to\" (D1-07→D1-60, D3-07→D3-60); giá và cách làm tròn theo bảng tính đại lý lập 20/10/2026.",
+   "tieuDe": "SALACIA VILLAS · BIỆT THỰ PHÚ MỸ",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0,
+   "kpbtCo": {
+    "TV": 50000000,
+    "DV": 50000000,
+    "GV": 100000000,
+    "*": 50000000
+   },
+   "lamTron": 1000,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2030-12-01",
+   "banGiao": "2030-12-01",
+   "ghiGia": "Giá bán theo bảng giá công bố của chủ đầu tư (lập 20/10/2026), đã gồm VAT, chưa gồm kinh phí bảo trì; mỗi căn chỉ áp dụng một chính sách.",
+   "nhan": {
+    "toa": "Dãy",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm KPBT)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau chiết khấu (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau chiết khấu + kinh phí bảo trì",
+    "kpbtPhu": "cố định theo loại biệt thự, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 24,
+    "den": "2030-12-01"
+   },
+   "uuDai": [
+    "Thương Cảng Phồn Vinh: khách đã ký HĐMB và đóng đủ 55% được tham gia chương trình khai thác cho thuê 5 năm (kết thúc không muộn hơn 30/04/2032), thu nhập cam kết trước thuế Deluxe Villa 25 triệu, Garden Villa 30 triệu đồng/tháng, trả theo quý; chủ đầu tư hoàn thiện nội thất đến 1,5 tỷ đồng/căn; miễn phí quản lý 2 năm đầu khai thác.",
+    "Tích lũy nhỏ – Tài sản to: miễn phí quản lý 2 năm từ bàn giao (đến tối đa 31/12/2030) khi đóng đúng hạn đợt bàn giao.",
+    "Chính sách không cộng gộp với chương trình, ưu đãi khác của dự án."
+   ],
+   "pttt": [
+    {
+     "id": "tc2030",
+     "ten": "Thương Cảng · bàn giao 12/2030",
+     "phu": "10% ký HĐMB, giãn đến 12/2030, kèm khai thác cho thuê",
+     "ck": [],
+     "tienDo": "tc2030",
+     "tom": "Không chiết khấu · đóng 55% đến 04/2027, sau đó 5% mỗi 6 tháng · thu nhập khai thác cam kết 25–30 triệu/tháng trong 5 năm"
+    },
+    {
+     "id": "tc2027",
+     "ten": "Thương Cảng · bàn giao 12/2027",
+     "phu": "Chiết khấu thêm 5%, đóng 95% đến khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu chọn lịch bàn giao 2027",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tc2027",
+     "tom": "Chiết khấu 5% · 55% đến 04/2027, 40% khi bàn giao 12/2027"
+    },
+    {
+     "id": "khong-vay",
+     "ten": "Tích lũy nhỏ · không vay",
+     "phu": "Chiết khấu 3%, đóng 25% trước bàn giao 12/2028",
+     "ck": [
+      {
+       "ten": "Chiết khấu không vay ngân hàng",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tlkv",
+     "tom": "Chiết khấu 3% · 25% đến 06/2028, 70% khi bàn giao 12/2028"
+    },
+    {
+     "id": "vay",
+     "ten": "Tích lũy nhỏ · vay ngân hàng",
+     "phu": "Tự có 40%, ngân hàng 60% khi bàn giao, hỗ trợ lãi 24 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 25% đến 06/2028 · bàn giao 12/2028 ngân hàng giải ngân 60%, chủ đầu tư hỗ trợ lãi tối đa 8%/năm trong 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "tc2030": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-12-01",
+      "ngayTxt": "tháng 12/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-06-01",
+      "ngayTxt": "tháng 06/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-12-01",
+      "ngayTxt": "tháng 12/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2030-06-01",
+      "ngayTxt": "tháng 06/2030"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2030-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tc2027": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngayCo": "2027-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tlkv": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.7,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "giải ngân một lần khi bàn giao, tối đa 60% giá bán"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  },
+  "d3": {
+   "ten": "Salacia Villas",
+   "ma": "CSBH Salacia Villas 10/08/2026",
+   "tu": "2026-08-10",
+   "nguon": "Hai thông báo chính sách bán hàng ngày 10/08/2026 của Công ty TNHH MTV Vũ Việt: \"Thương Cảng Phồn Vinh\" (C1-01→C1-12, D1-01→D1-06, D2-01→D2-06) và \"Tích lũy nhỏ – Tài sản to\" (D1-07→D1-60, D3-07→D3-60); giá và cách làm tròn theo bảng tính đại lý lập 20/10/2026.",
+   "tieuDe": "SALACIA VILLAS · BIỆT THỰ PHÚ MỸ",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0,
+   "kpbtCo": {
+    "TV": 50000000,
+    "DV": 50000000,
+    "GV": 100000000,
+    "*": 50000000
+   },
+   "lamTron": 1000,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2030-12-01",
+   "banGiao": "2030-12-01",
+   "ghiGia": "Giá bán theo bảng giá công bố của chủ đầu tư (lập 20/10/2026), đã gồm VAT, chưa gồm kinh phí bảo trì; mỗi căn chỉ áp dụng một chính sách.",
+   "nhan": {
+    "toa": "Dãy",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm KPBT)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau chiết khấu (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau chiết khấu + kinh phí bảo trì",
+    "kpbtPhu": "cố định theo loại biệt thự, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 24,
+    "den": "2030-12-01"
+   },
+   "uuDai": [
+    "Thương Cảng Phồn Vinh: khách đã ký HĐMB và đóng đủ 55% được tham gia chương trình khai thác cho thuê 5 năm (kết thúc không muộn hơn 30/04/2032), thu nhập cam kết trước thuế Deluxe Villa 25 triệu, Garden Villa 30 triệu đồng/tháng, trả theo quý; chủ đầu tư hoàn thiện nội thất đến 1,5 tỷ đồng/căn; miễn phí quản lý 2 năm đầu khai thác.",
+    "Tích lũy nhỏ – Tài sản to: miễn phí quản lý 2 năm từ bàn giao (đến tối đa 31/12/2030) khi đóng đúng hạn đợt bàn giao.",
+    "Chính sách không cộng gộp với chương trình, ưu đãi khác của dự án."
+   ],
+   "pttt": [
+    {
+     "id": "tc2030",
+     "ten": "Thương Cảng · bàn giao 12/2030",
+     "phu": "10% ký HĐMB, giãn đến 12/2030, kèm khai thác cho thuê",
+     "ck": [],
+     "tienDo": "tc2030",
+     "tom": "Không chiết khấu · đóng 55% đến 04/2027, sau đó 5% mỗi 6 tháng · thu nhập khai thác cam kết 25–30 triệu/tháng trong 5 năm"
+    },
+    {
+     "id": "tc2027",
+     "ten": "Thương Cảng · bàn giao 12/2027",
+     "phu": "Chiết khấu thêm 5%, đóng 95% đến khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu chọn lịch bàn giao 2027",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tc2027",
+     "tom": "Chiết khấu 5% · 55% đến 04/2027, 40% khi bàn giao 12/2027"
+    },
+    {
+     "id": "khong-vay",
+     "ten": "Tích lũy nhỏ · không vay",
+     "phu": "Chiết khấu 3%, đóng 25% trước bàn giao 12/2028",
+     "ck": [
+      {
+       "ten": "Chiết khấu không vay ngân hàng",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tlkv",
+     "tom": "Chiết khấu 3% · 25% đến 06/2028, 70% khi bàn giao 12/2028"
+    },
+    {
+     "id": "vay",
+     "ten": "Tích lũy nhỏ · vay ngân hàng",
+     "phu": "Tự có 40%, ngân hàng 60% khi bàn giao, hỗ trợ lãi 24 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 25% đến 06/2028 · bàn giao 12/2028 ngân hàng giải ngân 60%, chủ đầu tư hỗ trợ lãi tối đa 8%/năm trong 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "tc2030": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-12-01",
+      "ngayTxt": "tháng 12/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-06-01",
+      "ngayTxt": "tháng 06/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-12-01",
+      "ngayTxt": "tháng 12/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2030-06-01",
+      "ngayTxt": "tháng 06/2030"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2030-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tc2027": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngayCo": "2027-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tlkv": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.7,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "giải ngân một lần khi bàn giao, tối đa 60% giá bán"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  },
+  "d4": {
+   "ten": "Salacia Villas",
+   "ma": "CSBH Salacia Villas 10/08/2026",
+   "tu": "2026-08-10",
+   "nguon": "Hai thông báo chính sách bán hàng ngày 10/08/2026 của Công ty TNHH MTV Vũ Việt: \"Thương Cảng Phồn Vinh\" (C1-01→C1-12, D1-01→D1-06, D2-01→D2-06) và \"Tích lũy nhỏ – Tài sản to\" (D1-07→D1-60, D3-07→D3-60); giá và cách làm tròn theo bảng tính đại lý lập 20/10/2026.",
+   "tieuDe": "SALACIA VILLAS · BIỆT THỰ PHÚ MỸ",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0,
+   "kpbtCo": {
+    "TV": 50000000,
+    "DV": 50000000,
+    "GV": 100000000,
+    "*": 50000000
+   },
+   "lamTron": 1000,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2030-12-01",
+   "banGiao": "2030-12-01",
+   "ghiGia": "Giá bán theo bảng giá công bố của chủ đầu tư (lập 20/10/2026), đã gồm VAT, chưa gồm kinh phí bảo trì; mỗi căn chỉ áp dụng một chính sách.",
+   "nhan": {
+    "toa": "Dãy",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm KPBT)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau chiết khấu (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau chiết khấu + kinh phí bảo trì",
+    "kpbtPhu": "cố định theo loại biệt thự, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 24,
+    "den": "2030-12-01"
+   },
+   "uuDai": [
+    "Thương Cảng Phồn Vinh: khách đã ký HĐMB và đóng đủ 55% được tham gia chương trình khai thác cho thuê 5 năm (kết thúc không muộn hơn 30/04/2032), thu nhập cam kết trước thuế Deluxe Villa 25 triệu, Garden Villa 30 triệu đồng/tháng, trả theo quý; chủ đầu tư hoàn thiện nội thất đến 1,5 tỷ đồng/căn; miễn phí quản lý 2 năm đầu khai thác.",
+    "Tích lũy nhỏ – Tài sản to: miễn phí quản lý 2 năm từ bàn giao (đến tối đa 31/12/2030) khi đóng đúng hạn đợt bàn giao.",
+    "Chính sách không cộng gộp với chương trình, ưu đãi khác của dự án."
+   ],
+   "pttt": [
+    {
+     "id": "tc2030",
+     "ten": "Thương Cảng · bàn giao 12/2030",
+     "phu": "10% ký HĐMB, giãn đến 12/2030, kèm khai thác cho thuê",
+     "ck": [],
+     "tienDo": "tc2030",
+     "tom": "Không chiết khấu · đóng 55% đến 04/2027, sau đó 5% mỗi 6 tháng · thu nhập khai thác cam kết 25–30 triệu/tháng trong 5 năm"
+    },
+    {
+     "id": "tc2027",
+     "ten": "Thương Cảng · bàn giao 12/2027",
+     "phu": "Chiết khấu thêm 5%, đóng 95% đến khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu chọn lịch bàn giao 2027",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tc2027",
+     "tom": "Chiết khấu 5% · 55% đến 04/2027, 40% khi bàn giao 12/2027"
+    },
+    {
+     "id": "khong-vay",
+     "ten": "Tích lũy nhỏ · không vay",
+     "phu": "Chiết khấu 3%, đóng 25% trước bàn giao 12/2028",
+     "ck": [
+      {
+       "ten": "Chiết khấu không vay ngân hàng",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "tlkv",
+     "tom": "Chiết khấu 3% · 25% đến 06/2028, 70% khi bàn giao 12/2028"
+    },
+    {
+     "id": "vay",
+     "ten": "Tích lũy nhỏ · vay ngân hàng",
+     "phu": "Tự có 40%, ngân hàng 60% khi bàn giao, hỗ trợ lãi 24 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 25% đến 06/2028 · bàn giao 12/2028 ngân hàng giải ngân 60%, chủ đầu tư hỗ trợ lãi tối đa 8%/năm trong 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "tc2030": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-12-01",
+      "ngayTxt": "tháng 12/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-06-01",
+      "ngayTxt": "tháng 06/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2029-12-01",
+      "ngayTxt": "tháng 12/2029"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2030-06-01",
+      "ngayTxt": "tháng 06/2030"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2030-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tc2027": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-01",
+      "ngayTxt": "tháng 12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.35,
+      "ngayCo": "2027-04-01",
+      "ngayTxt": "tháng 04/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngayCo": "2027-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "tlkv": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.7,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2028-12-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "giải ngân một lần khi bàn giao, tối đa 60% giá bán"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  }
+ }
+}

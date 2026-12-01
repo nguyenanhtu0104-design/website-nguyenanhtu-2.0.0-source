@@ -67,6 +67,12 @@ const MAU_MAI = [.96, .95, .92];
 // Chạm vào ô đèn: bóc tầng đó, mở mặt bằng và thẻ căn (PROJECT_RULES §16.2).
 // Nam Mekong chưa có tình trạng căn từ chủ đầu tư nên không thắp; dự án khai SB_DA.oDen thì thắp căn 'trong' theo màu loại căn.
 const MAU_LOAI = { STU: [.98, .84, .38], '1BR': [.99, .70, .36], '1BR+': [.99, .62, .34], '2BR': [.55, .86, .62], '2BR+': [.45, .80, .58], '3BR': [.48, .72, .98], '4BR': [.66, .58, .96], PH: [.90, .52, .86], DK: [.95, .55, .45], MU: [.98, .62, .50] };
+if (DA && DA.mauLoai) Object.assign(MAU_LOAI, DA.mauLoai);
+// Dự án thấp tầng (biệt thự, nhà phố): mỗi lô là một hộp trong mat-bang.json > hop, phần tử thứ 9 là mã căn.
+// Căn đang mở bán (còn trống, hoặc có giá khi giỏ hàng chưa ghi tình trạng) tô màu loại căn cả nhà; lô khác để trắng (§16.2).
+const MAU_TRANG = [.86, .85, .82];
+function chonMaMB() { const m = state.mb, d = m && m.sel >= 0 && mbDung(); return d && d.can[m.sel] ? maDayDu(d.can[m.sel], m.tang) : null; }
+function canMoBan(k) { return !!k && (k.tinhTrang === 'trong' || (k.tinhTrang == null && !!k.gia)); }
 function oDenCan() {
   const t = []; if (!DA || !DA.oDen || !CAN || !MB) return t;
   for (const k of CAN.can) {
@@ -98,8 +104,15 @@ function dungThap() {
     // hộp khối khai theo tầng: [x, y, rộng, sâu, góc độ, tầng từ, tầng đến] (toạ độ sa bàn); tháp trên khối đế khai tầng từ > 1
     if (mbk && mbk.hop) {
       const top = Math.max(...mbk.hop.map(b => b[6]));
-      for (const [x, y, w, h, g, t0, t1, ten] of mbk.hop) {
+      for (const [x, y, w, h, g, t0, t1, ten, ma] of mbk.hop) {
         const z0 = t0 > 1 ? donVi(caoM(t0 - 1)) : 0, zt = donVi(caoM(t1)), nm = ten || `${k.ten} · ${t1} tầng`;
+        if (ma) {   // lô thấp tầng: chạm vào là mở thẻ căn
+          const c = canQuyMa(ma), mo = canMoBan(c), col = mo ? (MAU_LOAI[c.loai] || k.col) : MAU_TRANG;
+          const name = c ? `${ma} · ${tenLoai(c.loai)} · ${mo ? 'đang mở bán' : 'chưa mở bán'}` : nm;
+          t.push({ x, y, w: w + .06, h: h + .06, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col, mau: mo ? 1 : 0, can: c ? ma : undefined, lo: 1, name });
+          t.push({ x, y, w: w * .94, h: h * .94, rot: rad(g), z0: zt, z: zt + donVi(CAO_TANG * .35), khoi: k.zone, zone: k.zone, col: mo ? col.map(v => v * .78) : MAU_MAI, mau: mo ? 1 : 0, can: c ? ma : undefined, lo: 1, name });
+          continue;
+        }
         t.push({ x, y, w: w + .06, h: h + .06, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col: k.col, name: nm });
         if (t1 >= top) t.push({ x, y, w, h, rot: rad(g), z0: zt, z: zt + donVi(CAO_TANG * .8), khoi: k.zone, zone: k.zone, col: MAU_MAI, name: `${k.ten} · mái` });
       }
@@ -290,7 +303,7 @@ const rgb = c => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '
 const U = [];            // căn Casa Villa mô phỏng
 let inv = { updatedAt: null, source: null, units: {} };
 const state = { zone: 'all', type: -1, sel: -1, hover: -1, tab: 'chon', mode: 'type', cart: [], q: '', sheet: 0, base: 'osm', sunT: null, osm: 'chua', night: false, hideLabels: matchMedia('(pointer:coarse)').matches && innerWidth < 860, blocks: true, cut: 0, market: 'all', rail: null, ranh: true, canToa: '', canTT: '', canLoai: '', canKhu: '', qcan: '',
-  canMa: null, apMa: null, apLoai: '', apTT: 'con', pttt: null, bt: { ngayKy: null, tyLeVay: .7, laiSau: 10.5, namVay: 25 }, phieu: null, daChat: null, tvTen: '', tvNhan: '' };
+  canMa: null, apMa: null, apLoai: '', apTT: 'con', pttt: null, bt: { ngayKy: null, tyLeVay: .7, laiSau: 10.5, namVay: 25 }, phieu: null, daChat: null, tvTen: '', tvNhan: '', chiTrong: !!(DA && DA.chiTrongMacDinh) };
 let GEO = null, SUN = null;
 // Danh sách căn tham vấn: chỉ giữ căn cụ thể (căn hộ theo mã, căn Casa trên sa bàn); bỏ mục "quan tâm phân khu" của bản cũ.
 const CART_KEY = DA ? DA.ma + '.cart.v1' : 'nmk.cart.v1';
@@ -720,6 +733,12 @@ function refreshStates() {
       lech = state.market === 'primary' ? !sc : !(it && it.status === 'sold');
     }
     if (out || lech) s = 4;
+    const lo = i >= U.length && TOWERS[i - U.length].lo;   // lô thấp tầng: tô theo trạng thái như khối, không phải ô đèn
+    if (lo) {
+      const ma = TOWERS[i - U.length].can, hv = state.hover >= U.length && TOWERS[state.hover - U.length];
+      s = out ? 4 : (ma && (state.canMa === ma || chonMaMB() === ma)) ? 3 : (hv && hv.lo && hv.can && hv.can === ma) ? 1 : ma && inCart('can:' + ma) ? 2 : 0;
+      a[i * 2] = s; a[i * 2 + 1] = i + 1; continue;
+    }
     const den = i >= U.length && TOWERS[i - U.length].can;
     if (den) { s = out ? 4 : inCart('can:' + den) ? 6 : i === state.hover ? 7 : 5; a[i * 2] = s; a[i * 2 + 1] = i + 1; continue; }
     const apk = i >= U.length && (TOWERS[i - U.length].ap || TOWERS[i - U.length].da);
@@ -1265,12 +1284,12 @@ const TEN_KHU_DU = { ...TEN_KHU };
 const chinhSach = (khu) => (CS && CS.khu && CS.khu[khu]) || null;
 function canQuyMa(ma) { return CAN && CAN.can.find(x => x.ma === ma); }
 function canTuQuy(k) {
-  return { ma: k.ma, khu: k.phanKhu, toa: k.toa, tang: tangNhan(k.tang), so: k.can, loai: k.loai, thongThuy: k.thongThuy, timTuong: k.timTuong, k, mbIdx: mbViTri(k.phanKhu, k.toa, k.can, k.tang) };
+  return { ma: k.ma, khu: k.phanKhu, toa: k.toa, tang: tangNhan(k.tang), so: k.can, loai: k.loai, thongThuy: k.thongThuy, timTuong: k.timTuong, k, ptDuoc: k.pt, mbIdx: mbViTri(k.phanKhu, k.toa, k.can, k.tang) };
 }
 function mbViTri(khu, toa, so, tang) { const d = mbCua(khu, tang); return d ? d.can.findIndex(c => c.toa === toa && c.so === so) : -1; }
 function canTuMB(khu, i, tang) {
   const c = mbCua(khu, tang).can[i], ma = maDayDu(c, tang), k = canQuyMa(ma);
-  return { ma, khu, toa: c.toa, tang: tangNhan(tang), so: c.so, loai: k ? k.loai : c.loai, thongThuy: k ? k.thongThuy : null, timTuong: k ? k.timTuong : null, k, mbIdx: i };
+  return { ma, khu, toa: c.toa, tang: tangNhan(tang), so: c.so, loai: k ? k.loai : c.loai, thongThuy: k ? k.thongThuy : null, timTuong: k ? k.timTuong : null, k, ptDuoc: k && k.pt, mbIdx: i };
 }
 // Tìm căn theo mã: trước tiên trong quỹ đại lý, sau đó trên mặt bằng đã số hoá (mã = toà + tầng + số căn).
 // Mã căn Nam Mekong: G1.12.CH05 (toà · tầng · căn). Nhận cả cách gõ G1-12-CH05, g1 12 5, G112CH05.
@@ -1326,22 +1345,24 @@ function goiBanTinh(o, ph) {
 }
 function ttBadge(o) {
   const t = o.k && o.k.tinhTrang;
-  return t === 'trong' ? '<span class="tt trong">Còn trống</span>' : t === 'coc' ? `<span class="tt coc">${DA && DA.roHang ? 'Đang lock' : 'Đã cọc'}</span>` : t === 'daban' ? '<span class="tt ban">Đã bán</span>' : '';
+  return t === 'trong' ? `<span class="tt trong">${DA && DA.nhanThe && DA.nhanThe.trong ? esc(DA.nhanThe.trong) : 'Còn trống'}</span>` : t === 'coc' ? `<span class="tt coc">${DA && DA.roHang ? 'Đang lock' : 'Đã cọc'}</span>` : t === 'daban' ? '<span class="tt ban">Đã bán</span>' : '';
 }
 function canCard(o) {
   const lay = layoutCua(o), pol = chinhSach(o.khu), chon = inCart('can:' + o.ma);
-  let h = `<div class="card cancard" id="theCan"><p class="mute small">${esc(TEN_KHU_DU[o.khu] || o.khu)} · tầng ${esc(o.tang)} · căn ${esc(o.so)}</p>
+  const NT = (DA && DA.nhanThe) || {};   // nhãn thẻ căn của dự án thấp tầng
+  let h = `<div class="card cancard" id="theCan"><p class="mute small">${esc(TEN_KHU_DU[o.khu] || o.khu)} · ${NT.vitri ? esc(NT.vitri.replace('{so}', o.so)) : `tầng ${esc(o.tang)} · căn ${esc(o.so)}`}</p>
     <h3>${esc(o.ma)} · ${esc(tenLoai(o.loai))}</h3>${ttBadge(o) ? `<p>${ttBadge(o)}</p>` : ''}`;
   if (lay) {
     const l = lay.l;
     h += `<figure class="lay"><img src="${esc(l.anh)}" width="${l.w}" height="${l.h}" alt="Layout căn ${esc(l.ten)}, bản vẽ chủ đầu tư" data-zoom="${esc(l.anh)}" loading="lazy">
-      ${o.mbIdx >= 0 ? `<div class="vitri"><b>Vị trí trên tầng</b>${soDoViTri(o)}<button type="button" class="lk" data-xem3d="1">Xem căn trên sa bàn 3D ↑</button></div>` : ''}
+      ${o.mbIdx >= 0 ? `<div class="vitri"><b>${NT.vitriTren || 'Vị trí trên tầng'}</b>${soDoViTri(o)}<button type="button" class="lk" data-xem3d="1">Xem căn trên sa bàn 3D ↑</button></div>` : ''}
       <figcaption><b>Layout căn ${esc(l.ten)}</b> <span class="mute">· chạm để phóng to</span></figcaption></figure>`;
   }
   h += `<table class="kv"><tbody>
-      <tr><td>Thông thủy</td><td class="r">${m2(o.thongThuy)}</td></tr>
-      <tr><td>Tim tường</td><td class="r">${m2(o.timTuong)}</td></tr>
-      <tr><td>Giá từ (gồm VAT, KPBT)</td><td class="r"><b>${o.k && o.k.gia ? soVN(o.k.gia) : 'Liên hệ'}</b></td></tr>
+      <tr><td>${NT.dt1 || 'Thông thủy'}</td><td class="r">${m2(o.thongThuy)}</td></tr>
+      <tr><td>${NT.dt2 || 'Tim tường'}</td><td class="r">${m2(o.timTuong)}</td></tr>
+      ${o.k && o.k.huong ? `<tr><td>Hướng</td><td class="r">${esc(o.k.huong)}</td></tr>` : ''}
+      <tr><td>${NT.gia || 'Giá từ (gồm VAT, KPBT)'}</td><td class="r"><b>${o.k && o.k.gia ? soVN(o.k.gia) : NT.chuaGia || 'Liên hệ'}</b></td></tr>
     </tbody></table>`;
   h += ptttHtml(o, pol);
   h += `<div class="row"><button class="btn ${chon ? '' : 'primary'}" data-chon="${esc(o.ma)}">${chon ? '✓ Đã chọn để tham vấn · bỏ chọn' : 'Chọn căn này để tham vấn'}</button></div>
@@ -1349,7 +1370,7 @@ function canCard(o) {
   return h;
 }
 function ptttHtml(o, pol) {
-  if (!o.k || !o.k.gia) return `<h4 class="pt-h">Giá cuối theo phương thức thanh toán</h4><div class="note small">Căn ${esc(o.ma)} chưa có trong bảng giá theo trục. Chọn căn để tham vấn, tư vấn sẽ báo giá và gửi bản tính đúng căn này.</div>`;
+  if (!o.k || !o.k.gia) return `<h4 class="pt-h">Giá cuối theo phương thức thanh toán</h4><div class="note small">Căn ${esc(o.ma)} ${DA && DA.nhanThe && DA.nhanThe.chuaMo ? esc(DA.nhanThe.chuaMo) : 'chưa có trong bảng giá theo trục'}. Chọn căn để tham vấn, tư vấn sẽ báo giá và gửi bản tính đúng căn này.</div>`;
   if (!pol) return '';
   const opt = btOpt(), ds = giaCuoi(o, opt);
   const vay = ds.find(x => x.p.id === 'vay');
@@ -1365,7 +1386,7 @@ function ptttHtml(o, pol) {
     h += `<button type="button" class="pt" data-pttt="${esc(p.id)}" aria-expanded="${mo}"><span class="pt-t"><b>${esc(p.ten)}</b><span>${esc(p.phu || '')}</span></span><span class="pt-g"><b>${tien(g.T)}</b>${ss}</span><span class="pt-y">${y}</span></button>`;
     if (mo) h += phieuHtml(o, pol, p, ph);
   }
-  h += '</div><p class="mute small">Giá từ theo đơn giá thấp nhất của trục căn; tư vấn xác nhận giá đúng căn.</p>';
+  h += `</div><p class="mute small">${esc(pol.ghiGia || 'Giá từ theo đơn giá thấp nhất của trục căn; tư vấn xác nhận giá đúng căn.')}</p>`;
   return h;
 }
 function phieuHtml(o, pol, p, ph) {
@@ -1384,14 +1405,14 @@ function phieuHtml(o, pol, p, ph) {
     <div class="ph-dau"><b>${esc(ten)}</b><span>PHIẾU TÍNH GIÁ (tạm tính)</span><em>${esc(pol.ma)} · ${esc(p.ten)}${p.phu ? ' · ' + esc(p.phu) : ''}</em></div>
     <h5>THÔNG TIN GIÁ &amp; CHÍNH SÁCH</h5>
     <table class="ph-t"><colgroup><col class="stt"><col><col class="so"></colgroup><thead><tr><th class="c">STT</th><th>Nội dung</th><th class="r">Giá trị (đ)</th></tr></thead><tbody>
-      ${dong(1, N.toa, '', esc(o.toa))}${dong(2, N.tang, '', esc(o.tang))}${dong(3, N.can, '', esc(o.so))}${dong(4, N.ma, '', '<b>' + esc(o.ma) + '</b>')}
-      ${dong(5, N.loai, '', esc(tenLoai(o.loai)))}${dong(6, N.dt, '', m2(o.thongThuy))}
+      ${dong(1, N.toa, '', esc(o.toa))}${N.tang ? dong(2, N.tang, '', esc(o.tang)) : ''}${dong(N.tang ? 3 : 2, N.can, '', esc(o.so))}${dong(N.tang ? 4 : 3, N.ma, '', '<b>' + esc(o.ma) + '</b>')}
+      ${dong(N.tang ? 5 : 4, N.loai, '', esc(tenLoai(o.loai)))}${dong(N.tang ? 6 : 5, N.dt, '', m2(o.thongThuy))}
       ${pol.vatKpbt === 1 ? '' : dong(7, N.ny, N.nyPhu, soVN(g.niemYet))}
-      ${dong(pol.vatKpbt === 1 ? 7 : 8, N.p0, N.p0Phu, soVN(g.P0))}
+      ${dong(N.tang ? (pol.vatKpbt === 1 ? 7 : 8) : 6, N.p0, N.p0Phu, soVN(g.P0))}
       ${ck}
-      ${dong(9, N.p, '', soVN(g.P), 'b')}
-      ${dong('', 'Thuế VAT (tạm tính)', N.vatPhu, soVN(g.V))}${pol.kpbt ? dong('', 'Kinh phí bảo trì (tạm tính)', '2% giá sau chiết khấu', soVN(g.K)) : ''}
-      ${dong(10, 'Tổng giá trị khách hàng phải thanh toán', N.tPhu, soVN(g.T), 'tong')}
+      ${dong(N.tang ? 9 : 7, N.p, '', soVN(g.P), 'b')}
+      ${pol.vat === 0 ? '' : dong('', 'Thuế VAT (tạm tính)', N.vatPhu, soVN(g.V))}${pol.kpbt || pol.kpbtCo ? dong('', 'Kinh phí bảo trì' + (pol.kpbtCo ? '' : ' (tạm tính)'), N.kpbtPhu || '2% giá sau chiết khấu', soVN(g.K)) : ''}
+      ${dong(N.tang ? 10 : 8, 'Tổng giá trị khách hàng phải thanh toán', N.tPhu, soVN(g.T), 'tong')}
     </tbody></table>
     <h5>TIẾN ĐỘ THANH TOÁN</h5>
     <div class="ph-in">
@@ -1431,21 +1452,22 @@ function phieuHtml(o, pol, p, ph) {
       ${hien.map(y => `<tr><td>${y.nam}</td><td class="r">${ty(y.kh)}</td>${cd.vay ? `<td class="r">${y.nh ? ty(y.nh) : '—'}</td><td class="r">${y.tra ? ty(y.tra) : '—'}</td>` : ''}<td class="r"><b>${ty(y.chi)}</b></td></tr>`).join('')}
       ${cat > 0 && cat < nam.length - 1 ? `<tr><td colspan="${cd.vay ? 5 : 3}" class="mute">Các năm sau: trả ngân hàng khoảng ${tien(cd.vay.traThang * 12)}/năm đến ${thangVN(cd.vay.ketThuc)}.</td></tr>` : ''}
     </tbody></table>
-    <p class="ph-ghi">Theo ${esc(pol.ma)}; cách tính theo bảng tính dự án. Giá từ theo đơn giá thấp nhất của trục căn. Chủ đầu tư có thể đổi chính sách; số chính xác theo phiếu tính giá chính thức khi ký. Lãi suất sau hỗ trợ là giả định. Bản minh hoạ dòng tiền, không phải báo giá.</p>
-    <div class="row noprint"><button class="btn" data-inphieu="1">In hoặc lưu PDF</button><a class="btn" href="${pol.banTinh ? pol.banTinh + '?can=' + encodeURIComponent(o.ma) + '&pt=' + encodeURIComponent(p.btPt ?? p.id) : DA ? DA.banTinh + '?can=' + encodeURIComponent(o.ma) + '&pt=' + encodeURIComponent(p.id) : `/assets/tools/nam-mekong-bang-tinh/?can=${encodeURIComponent(o.ma)}&dg=${Math.round(g.niemYet / pol.vatKpbt / o.thongThuy)}&pt=${encodeURIComponent(p.id)}`}" target="_top">Bảng tính dự án →</a>${cd.vay ? `<a class="btn" href="${goiBanTinh(o, ph)}" target="_top">Bản tính tài chính đầy đủ →</a>` : ''}</div>
+    <p class="ph-ghi">Theo ${esc(pol.ma)}; cách tính theo bảng tính dự án. ${esc(pol.ghiGia || 'Giá từ theo đơn giá thấp nhất của trục căn.')} Chủ đầu tư có thể đổi chính sách; số chính xác theo phiếu tính giá chính thức khi ký. Lãi suất sau hỗ trợ là giả định. Bản minh hoạ dòng tiền, không phải báo giá.</p>
+    <div class="row noprint"><button class="btn" data-inphieu="1">In hoặc lưu PDF</button>${pol.banTinh === false ? '' : `<a class="btn" href="${pol.banTinh ? pol.banTinh + '?can=' + encodeURIComponent(o.ma) + '&pt=' + encodeURIComponent(p.btPt ?? p.id) : DA ? DA.banTinh + '?can=' + encodeURIComponent(o.ma) + '&pt=' + encodeURIComponent(p.id) : `/assets/tools/nam-mekong-bang-tinh/?can=${encodeURIComponent(o.ma)}&dg=${Math.round(g.niemYet / pol.vatKpbt / o.thongThuy)}&pt=${encodeURIComponent(p.id)}`}" target="_top">Bảng tính dự án →</a>`}${cd.vay ? `<a class="btn" href="${goiBanTinh(o, ph)}" target="_top">Bản tính tài chính đầy đủ →</a>` : ''}</div>
   </div>`;
   return h;
 }
 function mbHtml() {
   const m = state.mb, d = mbDung(), ten = TEN_KHU[m.khu];
   const chon = `<label class="small">Tầng <select id="mbTangSel">${dsTang().map(t => `<option value="${t}"${t === m.tang ? ' selected' : ''}>Tầng ${t}</option>`).join('')}</select></label>`;
-  let h = `<p><button class="chip" data-mbdong="1">← Hiện đủ khối</button></p><h2>${ten} · Tầng ${esc(m.tang)}</h2>${chon}`;
+  let h = DA && DA.thapTang ? `<p><button class="chip" data-mbdong="1">← Hiện đủ khối</button></p><h2>${ten}</h2><p class="mute small">Mặt bằng lô theo tổng mặt bằng của chủ đầu tư. Căn tô màu là căn đang mở bán.</p>`
+    : `<p><button class="chip" data-mbdong="1">← Hiện đủ khối</button></p><h2>${ten} · Tầng ${esc(m.tang)}</h2>${chon}`;
   if (!d) return h + `<div class="note">Tầng ${esc(m.tang)} là tầng tiện ích, không có căn hộ.</div>`;
   if (m.sel >= 0 && d.can[m.sel]) h += canCard(canTuMB(m.khu, m.sel, m.tang));
   else h += `<div class="note">Chạm vào một căn trên mặt bằng để xem layout và giá theo từng phương thức thanh toán.</div>`;
   const ds = CAN ? CAN.can.filter(x => x.phanKhu === m.khu && tangNhan(x.tang) === m.tang && (!state.chiTrong || x.tinhTrang === 'trong')) : [];
   const coTT = CAN && CAN.can.some(c => c.tinhTrang === 'trong');
-  h += `<h3>Căn hộ tầng ${esc(m.tang)}</h3>${coTT ? `<p><button type="button" class="chip" data-chitrong="1" aria-pressed="${!!state.chiTrong}">✓ Chỉ căn còn trống</button></p>` : ''}<div class="mbds">${ds.length ? '' : '<p class="mute small">Tầng này không còn căn trống.</p>'}${ds.map(x => { const i = d.can.findIndex(c => c.toa === x.toa && c.so === x.can);
+  h += `<h3>${DA && DA.nhanThe && DA.nhanThe.dsCan ? esc(DA.nhanThe.dsCan) : 'Căn hộ tầng ' + esc(m.tang)}</h3>${coTT ? `<p><button type="button" class="chip" data-chitrong="1" aria-pressed="${!!state.chiTrong}">✓ ${DA && DA.nhanThe && DA.nhanThe.chiTrong ? esc(DA.nhanThe.chiTrong) : 'Chỉ căn còn trống'}</button></p>` : ''}<div class="mbds">${ds.length ? '' : '<p class="mute small">Tầng này không còn căn trống.</p>'}${ds.map(x => { const i = d.can.findIndex(c => c.toa === x.toa && c.so === x.can);
     return `<button class="chip" ${i >= 0 ? `data-mbcan="${i}"` : `data-canmo="${esc(x.ma)}"`} aria-pressed="${i >= 0 && m.sel === i}">${DA ? esc(x.ma) : esc(x.can)} · ${esc(tenLoai(x.loai))} · ${x.gia ? tien(x.gia) : 'liên hệ'}</button>`; }).join('')}</div>`;
   return h;
 }
@@ -1875,7 +1897,7 @@ function renderChrome() {
     else if (state.mb) {
       const ds = dsTang().slice().reverse(), dung = new Set((mbDung() || { tangDung: [] }).tangDung);
       const trong = {}; if (CAN) for (const c of CAN.can) if (c.tinhTrang === 'trong' && c.phanKhu === state.mb.khu) trong[tangNhan(c.tang)] = (trong[tangNhan(c.tang)] || 0) + 1;
-      fr.innerHTML = '<b>TẦNG</b><button class="fb" data-mbdong="1" title="Hiện đủ khối">Mái</button>' + ds.map(t => `<button class="fb${dung.has(t) && (!state.chiTrong || trong[t]) ? '' : ' xam'}" data-mbtang="${t}" aria-pressed="${state.mb.tang === t}">T${t}${trong[t] ? `<i class="ntr" title="${trong[t]} căn còn trống">${trong[t]}</i>` : ''}</button>`).join('') + deNut();
+      fr.innerHTML = '<b>TẦNG</b><button class="fb" data-mbdong="1" title="Hiện đủ khối">Mái</button>' + ds.map(t => `<button class="fb${dung.has(t) && (!state.chiTrong || trong[t]) ? '' : ' xam'}" data-mbtang="${t}" aria-pressed="${state.mb.tang === t}">T${t}${trong[t] ? `<i class="ntr" title="${trong[t]} căn còn trống">${trong[t]}</i>` : ''}</button>`).join('') + (DA ? '' : deNut());
       const on = fr.querySelector('[aria-pressed=true]'); if (on) on.scrollIntoView({ block: 'nearest' });
     } else if (hien) fr.innerHTML = '<b>CAO ĐỘ</b>' + FLOORS.map(([t, z]) => `<button class="fb" data-cut="${z}" aria-pressed="${state.cut === z}">${t}</button>`).join('');
     veThanhMB();
@@ -2359,7 +2381,7 @@ function canLoc(ds) {
     (!state.canTang || tangNhan(c.tang) === state.canTang) &&
     (!state.canLoai || c.loai === state.canLoai) &&
     (!state.chiTrong || c.tinhTrang === 'trong') &&
-    (!q || c.ma.replace(/\./g, '').includes(q)));
+    (!q || c.ma.toUpperCase().replace(/[\s.\-]/g, '').includes(q)));
 }
 const SO_DONG = 60;
 function canHoHtml(pk) {
@@ -2371,19 +2393,19 @@ function canHoHtml(pk) {
     <select data-canloc="${khoa}"><option value="">Tất cả</option>${gt.map(v => `<option value="${esc(v)}"${state[khoa] === v ? ' selected' : ''}>${esc(ten(v))}</option>`).join('')}</select></label>`;
   const opt = btOpt();
   return `<h3 id="roGia">Rổ giá${pk ? ' ' + esc(TEN_KHU_DU[pk]) : ''}</h3>
-  <p class="mute small">Giá từ đã gồm VAT và kinh phí bảo trì. Chạm một căn để xem layout, giá cuối theo từng phương thức và phiếu tính giá.</p>
+  <p class="mute small">${DA && DA.nhanThe && DA.nhanThe.roGia ? esc(DA.nhanThe.roGia) : 'Giá từ đã gồm VAT và kinh phí bảo trì.'} Chạm một căn để xem layout, giá cuối theo từng phương thức và phiếu tính giá.</p>
   ${roHangHtml()}
-  ${CAN.can.some(c => c.tinhTrang === 'trong') ? `<p><button type="button" class="chip" data-chitrong="1" aria-pressed="${!!state.chiTrong}">✓ Chỉ căn còn trống · ${nf.format(ds.filter(c => c.tinhTrang === 'trong').length)}</button></p>` : ''}
+  ${CAN.can.some(c => c.tinhTrang === 'trong') ? `<p><button type="button" class="chip" data-chitrong="1" aria-pressed="${!!state.chiTrong}">✓ ${DA && DA.nhanThe && DA.nhanThe.chiTrong ? esc(DA.nhanThe.chiTrong) : 'Chỉ căn còn trống'} · ${nf.format(ds.filter(c => c.tinhTrang === 'trong').length)}</button></p>` : ''}
   <div class="canloc">
     <label class="small">Mã căn <input id="qcan" type="search" inputmode="latin" placeholder="ví dụ ${esc(DA ? DA.viDu : 'G1.12.CH05')}" value="${esc(state.qcan)}"></label>
-    ${pk ? '' : sel('canToa', uniq(c => c.toa).sort(), 'Toà')}
-    ${sel('canTang', uniq(c => tangNhan(c.tang)).sort((a, b) => tangSo(a) - tangSo(b)), 'Tầng')}
+    ${pk ? '' : sel('canToa', uniq(c => c.toa).sort(), DA && DA.nhanThe && DA.nhanThe.toa || 'Toà')}
+    ${DA && DA.thapTang ? '' : sel('canTang', uniq(c => tangNhan(c.tang)).sort((a, b) => tangSo(a) - tangSo(b)), 'Tầng')}
     ${sel('canLoai', Object.keys(LOAI_TEN).filter(l => ds.some(c => c.loai === l)), 'Loại căn', tenLoai)}
   </div>
   ${loc.length ? `<table class="rogia"><thead><tr><th>Căn</th><th class="r">Giá từ</th>${DA ? '' : '<th class="r">TT sớm 95%</th>'}<th></th></tr></thead><tbody>
   ${hien.map(c => { const k = 'can:' + c.ma, o = canTuQuy(c), som = c.gia && !DA ? giaCuoi(o, opt).find(x => x.p.id === 'tts95') : null;
     return `<tr data-canmo="${esc(c.ma)}" tabindex="0"><td><b>${esc(c.ma)}</b><span class="mute small">${esc(tenLoai(c.loai))} · ${m2(c.thongThuy)}</span></td>
-    <td class="r">${c.gia ? tien(c.gia) : 'Liên hệ'}${c.tinhTrang === 'trong' && DA ? '<span class="tt trong">trống</span>' : ''}</td>${DA ? '' : `<td class="r"><b>${som ? tien(som.ph.gia.T) : '—'}</b></td>`}
+    <td class="r">${c.gia ? tien(c.gia) : 'Liên hệ'}${c.tinhTrang === 'trong' && DA ? `<span class="tt trong">${DA.nhanThe && DA.nhanThe.trongNgan ? esc(DA.nhanThe.trongNgan) : 'trống'}</span>` : ''}</td>${DA ? '' : `<td class="r"><b>${som ? tien(som.ph.gia.T) : '—'}</b></td>`}
     <td class="r">${inCart(k) ? '<span class="da" title="Đã chọn để tham vấn">✓</span>' : '<span class="mo">›</span>'}</td></tr>`; }).join('')}
   </tbody></table>${loc.length > hien.length ? `<p class="mute small">Hiện ${hien.length}/${nf.format(loc.length)} căn, xếp theo giá. Lọc theo toà, tầng hoặc loại để thu hẹp.</p>` : ''}` : '<div class="note">Không có căn nào khớp bộ lọc.</div>'}`;
 }

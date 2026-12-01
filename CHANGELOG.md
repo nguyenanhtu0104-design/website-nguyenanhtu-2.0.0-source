@@ -2,13 +2,16 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## 2.71.3 · 01/12/2026 — Bản tính tài chính, mục 01: rà lại lãi suất 22 ngân hàng
-- **Tiền gửi tại quầy/biểu mới:** Techcombank (22/10), VPBank (12/09, ghi "chưa xác nhận hiệu lực"), Sacombank (20/10), UOB (01/12, chưa từng nạp), Woori (23/10); ACB và HDBank (quan sát 01/12, biểu không ghi ngày; HDBank chưa từng nạp). Hong Leong đọc lại, số không đổi; MB đọc lại, vẫn mốc tham khảo 09/2026. Độ phủ huy động 14 → 16/22.
-- **Cần đối chiếu bằng mắt:** Techcombank lấy cột theo thứ tự trong lớp chữ PDF; mục 1 của VPBank không in cách trả lãi; UOB dùng đường dẫn chung từng trả hai phiên bản.
-- **Cho vay bình quân kỳ 10/2026** (không phải lãi vay mua nhà): BIDV 7,86% · Vietcombank 7,3% · MSB 9,39% · Hong Leong (cá nhân) 7,03%. Độ phủ 7 → 8.
-- **Vay mua nhà:** Hong Leong theo biểu áp dụng từ 16/11/2026: cố định 1 năm 9,5%; cố định 2 năm 9,8% (ưu đãi) và 9,9% (tiêu chuẩn). 19 → 18 gói.
-- **Giữ số cũ:** Vietcombank (huy động), SHB, TPBank, VIB, MSB (huy động), HSBC, Public Bank. **Chưa có số huy động:** Agribank, BIDV, VietinBank, LPBank, Shinhan, Standard Chartered.
-- Chỉ sửa mục 01 (dữ liệu, ghi chú, mô tả trang); không đổi mục 02, 03, giao diện, CSS/JS dùng chung.
+## 2.72.0 · 01/12/2026 — Sa bàn Salacia Villas: dự án biệt thự trên khung sa bàn riêng
+- **Tú giao:** đánh dấu Salacia Villas trên bản đồ, dựng khối, layout, mặt bằng trên Tìm nhà; làm bản tính, giỏ hàng, mã căn, giá bán đầy đủ; căn có trong bảng giá là căn đang mở bán, làm nổi trong giỏ hàng.
+- **Sa bàn mới `assets/tools/salacia-villas-sa-ban/`** (khung Nam Mekong): 333 biệt thự theo tổng mặt bằng brochure (192 Town, 48 Deluxe, 83 Garden, 10 Grand), đặt lên ảnh vệ tinh theo mạng đường nội khu đã thi công. 323 lô Town/Deluxe/Garden có thẻ căn (mã căn, layout 4 tầng chính thức từ leaflet, vị trí trong dãy); bóc từng dãy ra mặt bằng lô chọn được căn. 10 Grand Villas dựng minh hoạ, chưa có layout và giá.
+- **Giỏ hàng:** 18 căn trong "Bảng giá Public 15.8.2026" (lập 20/10/2026) là căn đang mở bán: tô màu theo loại biệt thự cả khối nhà, lô khác để trắng; rổ giá mặc định chỉ hiện căn đang mở bán.
+- **Bản tính:** hai chính sách 10/08/2026 — Thương Cảng Phồn Vinh (bàn giao 12/2030, hoặc 12/2027 chiết khấu 5%) và Tích lũy nhỏ – Tài sản to (không vay chiết khấu 3%; vay 60% hỗ trợ lãi 24 tháng). Mỗi căn chỉ hiện chính sách của mình. Đối chiếu bảng tính đại lý: khớp tới đồng ở cả 4 phương thức (D1-02, D3-23).
+- **Khung chung (`showroom.js`, `ban-tinh.js`):** hỗ trợ dự án thấp tầng (`SB_DA.thapTang`, `hop` có mã căn, `mauLoai`, `nhanThe`, `chiTrongMacDinh`); giá đã gồm VAT với kinh phí bảo trì cố định theo loại (`kpbtCo`), làm tròn nghìn đồng (`lamTron`), đánh số đợt từ ký HĐMB (`dotTuKy`), tắt nút bảng tính dự án (`banTinh: false`), mỗi căn giới hạn phương thức (`can-ho.json > pt`). Dự án cũ không đổi kết quả (Nam Mekong, SkySOLIS, Norton Park chạy lại kiểm thử đạt). Sửa thêm: tìm mã căn có gạch ngang; bỏ hai nút T2/T1 thừa trên thanh tầng của sa bàn dự án.
+- **Tìm nhà và bản đồ:** `salasia-phu-my` gắn sa bàn mới trong `project-inventory.json`; ghim trên bản đồ dự án dời về toạ độ Tú gửi (trước là ước lượng).
+
+## Nội dung · 01/12/2026
+- Bài `salasia-phu-my`: sửa tên dự án thành **Salacia Villas** (trước viết nhầm "Salasia"), giữ đường dẫn cũ; làm lại ảnh chia sẻ. Bài vẫn là bản chờ nội dung.
 
 ## 2.71.2 · 29/11/2026 — Vành đai 4.5 đoạn đi chung ĐT765 theo OpenStreetMap
 - **Lỗi (Tú chỉ ra):** phía bắc ĐT996, Vành đai 4.5 đi chung **ĐT765** theo hướng đông bắc tới ngã ba trung tâm xã Lâm San, nơi ĐT765 bẻ sang đông, rồi mới tách đi thẳng lên phía bắc; đoạn này vẫn vẽ theo bản đồ quy hoạch nên lệch tới khoảng 510 m.

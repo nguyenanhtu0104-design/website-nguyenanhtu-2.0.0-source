@@ -205,5 +205,16 @@
   "ho-guom-xanh": {
     "saBan": "vung-binh-duong",
     "saBanTrang": "index.html#da=ho-guom-xanh"
+  },
+  "salasia-phu-my": {
+    "saBan": "salacia-villas-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 18,
+    "secondaryCount": null,
+    "meanAskingVnd": 7192447056,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-01",
+    "snapshotDate": "2026-10-20",
+    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: 333 biệt thự theo tổng mặt bằng (323 lô Town, Deluxe, Garden có thẻ căn; 10 Grand Villas minh hoạ); 18 căn đang mở bán theo bảng giá chủ đầu tư lập 20/10/2026, giá gồm VAT chưa gồm KPBT, phiếu tính giá theo hai CSBH 10/08/2026."
   }
 }

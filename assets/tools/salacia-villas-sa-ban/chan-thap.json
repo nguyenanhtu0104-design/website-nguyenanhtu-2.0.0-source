@@ -1,0 +1,73 @@
+{
+ "nguon": "Khung đặt mặt bằng từng dãy theo tổng mặt bằng trong brochure Salacia Villas, khớp mạng đường nội khu đã thi công trên ảnh vệ tinh Esri z18 (khớp ảnh tự động theo mặt đường); tỷ lệ 0,594 m mỗi điểm của bản vẽ, đối chiếu chiều ngang lô Town Villa 5 m.",
+ "khoi": {
+  "c1": {
+   "tam": [
+    317.1,
+    308.39
+   ],
+   "rong": 279.24,
+   "cao": 16.24,
+   "xoay": -9.09
+  },
+  "c2": {
+   "tam": [
+    594.95,
+    351.77
+   ],
+   "rong": 209.74,
+   "cao": 14.42,
+   "xoay": -9.09
+  },
+  "c3": {
+   "tam": [
+    469.54,
+    207.57
+   ],
+   "rong": 366.78,
+   "cao": 15.38,
+   "xoay": -9.09
+  },
+  "d1": {
+   "tam": [
+    371.5,
+    272.98
+   ],
+   "rong": 173.47,
+   "cao": 38.35,
+   "xoay": -9.09
+  },
+  "d2": {
+   "tam": [
+    376.46,
+    228.21
+   ],
+   "rong": 174.75,
+   "cao": 38.21,
+   "xoay": -9.09
+  },
+  "d3": {
+   "tam": [
+    585.4,
+    307.19
+   ],
+   "rong": 173.04,
+   "cao": 38.35,
+   "xoay": -9.09
+  },
+  "d4": {
+   "tam": [
+    591.6,
+    262.84
+   ],
+   "rong": 173.47,
+   "cao": 37.78,
+   "xoay": -9.09
+  }
+ },
+ "nghiemThu": {
+  "khung": "Mạng đường nội khu, công viên trục giữa, vòng xoay và nhà mẫu đầu dãy D đã thi công, nhìn rõ trên ảnh vệ tinh Esri z18; khối các dãy nằm đúng giữa các tuyến đường (đã soi bảng chồng lớp).",
+  "sai": "Tổng mặt bằng trong brochure hơi lệch xiên so với thực địa (trục ngang lệch 9,1°, trục dọc 7,3°); mỗi dãy đặt theo tâm thật và trục ngang nên khối lệch tối đa khoảng 1 m theo chiều sâu dãy. Chưa có bản 1/500 có toạ độ VN-2000.",
+  "ghimTu": "Toạ độ Tú gửi 29/11/2026 (10.635162, 107.122279) nằm ở đầu phía tây khu, cạnh tổ hợp tiện ích; ghim bản đồ dự án đặt tại đây, tâm sa bàn đặt tại trọng tâm các lô."
+ }
+}

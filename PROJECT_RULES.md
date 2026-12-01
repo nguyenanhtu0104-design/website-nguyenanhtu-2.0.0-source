@@ -431,6 +431,8 @@ Blanca City là bản mẫu. Dự án sau sao chép khung `assets/tools/casa-bla
 
 9. **Mặt bằng tầng là PDF vector (từ 2.63.0, Habitat):** lấy đường bao căn từ chính các hình tô màu trong PDF (mỗi phòng tô theo loại căn) thay vì tách theo màu ảnh; ghim căn theo đường dẫn từ ô nhãn tới chấm đen trong căn; tỷ lệ mét/điểm ảnh tính từ diện tích tim tường. Ảnh vệ tinh chụp xiên: khớp khối vào mái rồi dời về chân nhà theo độ nghiêng đo trên mặt đứng.
 
+10. **Dự án thấp tầng trên khung sa bàn riêng (từ 2.72.0, Salacia Villas):** mỗi dãy là một khu; `mat-bang.json > hop` mỗi lô một hộp, phần tử thứ 9 là mã căn (chạm vào mở thẻ căn); `mb[]` một ảnh mặt bằng lô cho cả dãy (`tang: ["1"]`). `SB_DA.thapTang: true`, `mauLoai`, `nhanThe` (nhãn thẻ căn: diện tích đất, diện tích xây dựng…), `chiTrongMacDinh`. Căn có trong bảng giá ghi `tinhTrang: "trong"` và tô màu loại cả khối nhà; lô khác trắng. Giá đã gồm VAT: `vatKpbt: 1, vat: 0`, KPBT cố định `kpbtCo`, `lamTron` theo bảng tính chủ đầu tư, `dotTuKy` khi đợt ký HĐMB là đợt 1. Nhiều chính sách cùng dãy: gộp vào một `pol`, mỗi căn khai `pt` các phương thức được áp. Loại chưa có layout, giá thì dựng minh hoạ bằng `cong-trinh.json`, không đưa vào `can-ho.json`.
+
 ### 17.3 Tiêu chí nghiệm thu
 - Tầng 2 hội tụ: lệch tịnh tiến còn dưới 1,5 m. Bảng soi từng khối đã xem và ghi kết quả. Khu nào lệch thì ghi rõ trong `georef.json`, không giấu.
 - Không công bố số đo khoảng cách, diện tích lấy từ phép chiếu (§14).

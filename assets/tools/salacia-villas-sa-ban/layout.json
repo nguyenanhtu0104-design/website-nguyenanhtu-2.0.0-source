@@ -1,0 +1,383 @@
+{
+ "nguon": "Mặt bằng điển hình 4 tầng trong leaflet Salacia Villas của chủ đầu tư (07/2026); diện tích ghi trên bản vẽ là diện tích đất và tổng diện tích sàn sử dụng.",
+ "khu": {
+  "c1": [
+   {
+    "id": "tv",
+    "loai": "TV",
+    "ten": "Town Villa · 5 × 17 m",
+    "mau": [
+     "TV"
+    ],
+    "thongThuy": 85.0,
+    "timTuong": 229.31,
+    "anh": "layout/tv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dv",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn thường · 5,5 × 20 m",
+    "mau": [
+     "DV"
+    ],
+    "thongThuy": 110.0,
+    "timTuong": 300.71,
+    "anh": "layout/dv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dvg",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn góc · 6 × 20 m",
+    "mau": [
+     "DVG"
+    ],
+    "thongThuy": 112.0,
+    "timTuong": 289.81,
+    "anh": "layout/dvg.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "gv",
+    "loai": "GV",
+    "ten": "Garden Villa · 10 × 14,5 m",
+    "mau": [
+     "GV"
+    ],
+    "thongThuy": 145.0,
+    "timTuong": 265.03,
+    "anh": "layout/gv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   }
+  ],
+  "c2": [
+   {
+    "id": "tv",
+    "loai": "TV",
+    "ten": "Town Villa · 5 × 17 m",
+    "mau": [
+     "TV"
+    ],
+    "thongThuy": 85.0,
+    "timTuong": 229.31,
+    "anh": "layout/tv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dv",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn thường · 5,5 × 20 m",
+    "mau": [
+     "DV"
+    ],
+    "thongThuy": 110.0,
+    "timTuong": 300.71,
+    "anh": "layout/dv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dvg",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn góc · 6 × 20 m",
+    "mau": [
+     "DVG"
+    ],
+    "thongThuy": 112.0,
+    "timTuong": 289.81,
+    "anh": "layout/dvg.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "gv",
+    "loai": "GV",
+    "ten": "Garden Villa · 10 × 14,5 m",
+    "mau": [
+     "GV"
+    ],
+    "thongThuy": 145.0,
+    "timTuong": 265.03,
+    "anh": "layout/gv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   }
+  ],
+  "c3": [
+   {
+    "id": "tv",
+    "loai": "TV",
+    "ten": "Town Villa · 5 × 17 m",
+    "mau": [
+     "TV"
+    ],
+    "thongThuy": 85.0,
+    "timTuong": 229.31,
+    "anh": "layout/tv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dv",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn thường · 5,5 × 20 m",
+    "mau": [
+     "DV"
+    ],
+    "thongThuy": 110.0,
+    "timTuong": 300.71,
+    "anh": "layout/dv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dvg",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn góc · 6 × 20 m",
+    "mau": [
+     "DVG"
+    ],
+    "thongThuy": 112.0,
+    "timTuong": 289.81,
+    "anh": "layout/dvg.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "gv",
+    "loai": "GV",
+    "ten": "Garden Villa · 10 × 14,5 m",
+    "mau": [
+     "GV"
+    ],
+    "thongThuy": 145.0,
+    "timTuong": 265.03,
+    "anh": "layout/gv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   }
+  ],
+  "d1": [
+   {
+    "id": "tv",
+    "loai": "TV",
+    "ten": "Town Villa · 5 × 17 m",
+    "mau": [
+     "TV"
+    ],
+    "thongThuy": 85.0,
+    "timTuong": 229.31,
+    "anh": "layout/tv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dv",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn thường · 5,5 × 20 m",
+    "mau": [
+     "DV"
+    ],
+    "thongThuy": 110.0,
+    "timTuong": 300.71,
+    "anh": "layout/dv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dvg",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn góc · 6 × 20 m",
+    "mau": [
+     "DVG"
+    ],
+    "thongThuy": 112.0,
+    "timTuong": 289.81,
+    "anh": "layout/dvg.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "gv",
+    "loai": "GV",
+    "ten": "Garden Villa · 10 × 14,5 m",
+    "mau": [
+     "GV"
+    ],
+    "thongThuy": 145.0,
+    "timTuong": 265.03,
+    "anh": "layout/gv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   }
+  ],
+  "d2": [
+   {
+    "id": "tv",
+    "loai": "TV",
+    "ten": "Town Villa · 5 × 17 m",
+    "mau": [
+     "TV"
+    ],
+    "thongThuy": 85.0,
+    "timTuong": 229.31,
+    "anh": "layout/tv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dv",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn thường · 5,5 × 20 m",
+    "mau": [
+     "DV"
+    ],
+    "thongThuy": 110.0,
+    "timTuong": 300.71,
+    "anh": "layout/dv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dvg",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn góc · 6 × 20 m",
+    "mau": [
+     "DVG"
+    ],
+    "thongThuy": 112.0,
+    "timTuong": 289.81,
+    "anh": "layout/dvg.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "gv",
+    "loai": "GV",
+    "ten": "Garden Villa · 10 × 14,5 m",
+    "mau": [
+     "GV"
+    ],
+    "thongThuy": 145.0,
+    "timTuong": 265.03,
+    "anh": "layout/gv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   }
+  ],
+  "d3": [
+   {
+    "id": "tv",
+    "loai": "TV",
+    "ten": "Town Villa · 5 × 17 m",
+    "mau": [
+     "TV"
+    ],
+    "thongThuy": 85.0,
+    "timTuong": 229.31,
+    "anh": "layout/tv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dv",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn thường · 5,5 × 20 m",
+    "mau": [
+     "DV"
+    ],
+    "thongThuy": 110.0,
+    "timTuong": 300.71,
+    "anh": "layout/dv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dvg",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn góc · 6 × 20 m",
+    "mau": [
+     "DVG"
+    ],
+    "thongThuy": 112.0,
+    "timTuong": 289.81,
+    "anh": "layout/dvg.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "gv",
+    "loai": "GV",
+    "ten": "Garden Villa · 10 × 14,5 m",
+    "mau": [
+     "GV"
+    ],
+    "thongThuy": 145.0,
+    "timTuong": 265.03,
+    "anh": "layout/gv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   }
+  ],
+  "d4": [
+   {
+    "id": "tv",
+    "loai": "TV",
+    "ten": "Town Villa · 5 × 17 m",
+    "mau": [
+     "TV"
+    ],
+    "thongThuy": 85.0,
+    "timTuong": 229.31,
+    "anh": "layout/tv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dv",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn thường · 5,5 × 20 m",
+    "mau": [
+     "DV"
+    ],
+    "thongThuy": 110.0,
+    "timTuong": 300.71,
+    "anh": "layout/dv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "dvg",
+    "loai": "DV",
+    "ten": "Deluxe Villa căn góc · 6 × 20 m",
+    "mau": [
+     "DVG"
+    ],
+    "thongThuy": 112.0,
+    "timTuong": 289.81,
+    "anh": "layout/dvg.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   },
+   {
+    "id": "gv",
+    "loai": "GV",
+    "ten": "Garden Villa · 10 × 14,5 m",
+    "mau": [
+     "GV"
+    ],
+    "thongThuy": 145.0,
+    "timTuong": 265.03,
+    "anh": "layout/gv.webp?v=2.72.0",
+    "w": 960,
+    "h": 1686
+   }
+  ]
+ }
+}

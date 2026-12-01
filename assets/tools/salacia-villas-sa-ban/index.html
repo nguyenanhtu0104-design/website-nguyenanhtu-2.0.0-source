@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#12100d">
+<title>Salacia Villas · Sa bàn 3D, giỏ hàng biệt thự | Nguyễn Anh Tú</title>
+<meta name="description" content="Sa bàn 3D Salacia Villas trên ảnh vệ tinh thật: 333 biệt thự theo tổng mặt bằng, căn đang mở bán tô màu theo loại, chạm căn xem layout 4 tầng, giá cuối theo từng chính sách và phiếu tính giá.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Salacia Villas · Sa bàn 3D và giỏ hàng">
+<meta property="og:description" content="Sa bàn 3D Salacia Villas trên ảnh vệ tinh thật: 333 biệt thự theo tổng mặt bằng, căn đang mở bán tô màu theo loại, chạm căn xem layout 4 tầng, giá cuối theo từng chính sách và phiếu tính giá.">
+<meta property="og:image" content="https://nguyenanhtu.vn/assets/tools/nam-mekong/anh-chia-se.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../nam-mekong/showroom.css?v=2.67.0">
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="Sa bàn 3D Salacia Villas">
+    <canvas id="gl" tabindex="0" aria-label="Sa bàn 3D Salacia Villas trên nền bản đồ thật. Kéo để di chuyển, cuộn hoặc chụm hai ngón để thu phóng, chạm vào khối để bóc tầng trên nền bản đồ thật. Kéo để di chuyển, cuộn hoặc chụm hai ngón để thu phóng, chạm vào khối để xem hồ sơ. Có thể dùng danh sách căn bên cạnh thay cho thao tác chạm."></canvas>
+    <div id="labels"></div>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <div id="tip" hidden></div>
+    <p id="touchHint" hidden><b>Chạm</b> để chọn căn · <b>Kéo</b> để di chuyển · <b>Hai ngón</b> chụm hoặc mở để phóng to, thu nhỏ</p>
+
+    <header class="topbar">
+      <a class="tb back" href="/tim-nha/" target="_top" aria-label="Về Tìm nhà">←</a>
+      <div class="title"><b>Salacia Villas</b><span>Đường Trần Phú · phường Tân Thành (Phú Mỹ), TP.HCM</span></div>
+      <button class="tb" id="bNight" aria-pressed="false">☾ <span>Tối</span></button>
+      <button class="tb" id="bLabels" aria-pressed="false">👁 <span>Ẩn thông số</span></button>
+    </header>
+
+    <nav class="zonebar" id="zoneChips" aria-label="Chọn phân khu"></nav>
+
+    <nav class="rail" id="rail" aria-label="Công cụ">
+      <button class="rb" data-rail="cart"><i><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.6 11.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i><em id="railCart">0</em><span>Rổ giá</span></button>
+      <button class="rb" data-rail="floors"><i><svg viewBox="0 0 24 24"><path d="M3 18h18M3 13h18M3 8h18"/><path d="M8 8V5h8v3"/></svg></i><span>Mặt cắt</span></button>
+      <button class="rb" data-rail="env"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></i><span>Nắng</span></button>
+      <button class="rb" data-rail="metro"><i><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 16l-2 4M15 16l2 4M8.5 13.5h.01M15.5 13.5h.01"/></svg></i><span>Quanh dự án</span></button>
+      <button class="rb" data-rail="blocks"><i><svg viewBox="0 0 24 24"><path d="M4 20V9l5-3 5 3v11"/><path d="M14 20V12l6-2v10"/><path d="M4 20h16"/></svg></i><span>Khối 3D</span></button>
+    </nav>
+
+    <nav class="floors" id="floorRail" hidden aria-label="Chọn cao độ cắt"></nav>
+
+    <div class="tools" role="group" aria-label="Thu phóng">
+      <button type="button" id="bIn" aria-label="Phóng to">＋</button>
+      <button type="button" id="bOut" aria-label="Thu nhỏ">－</button>
+    </div>
+
+    <div id="compass" aria-hidden="true">
+      <svg viewBox="-50 -50 100 100" width="74" height="74">
+        <circle r="46" fill="#0b0a08cc" stroke="#3d382d"/>
+        <g id="cRose">
+          <path d="M0-40 8-6 0 2 -8-6Z" fill="#e9c683"/><path d="M0 40 8 6 0-2 -8 6Z" fill="#7b7466"/>
+          <text y="-30" text-anchor="middle" font-size="13" font-weight="700" fill="#12100d">B</text>
+        </g>
+        <g id="cSun" style="display:none"><circle cy="-38" r="5.5" fill="#ffd45e"/><circle cy="-38" r="10" fill="#ffd45e" opacity=".25"/></g>
+      </svg>
+    </div>
+
+    <footer class="bottombar">
+      <button class="bb" id="bNorth">▲ <span>Bắc</span></button>
+      <button class="bb" id="bHome">↻ <span>Toàn cảnh</span></button>
+      <div class="bb docao" role="group" aria-label="Góc nhìn theo độ cao">
+        <span class="mute">Độ cao <b id="doCao">—</b></span>
+        <button type="button" data-docao="500" title="Nhìn từ độ cao 500 m">500 m</button>
+        <button type="button" data-docao="1000" title="Nhìn từ độ cao 1 km">1 km</button>
+      </div>
+      <div class="bb time"><b id="clock">—</b><input id="sunh" type="range" min="0" max="143" step="1" aria-label="Giờ trong ngày để xem hướng nắng"></div>
+      <button class="bb" id="bBase" hidden>🗺 <span id="baseName">Bản đồ</span></button>
+      <button class="bb" id="bRanh" aria-pressed="true" hidden>⬠ <span>Ranh đất</span></button>
+    </footer>
+    <p class="caption" id="caption"></p>
+
+    <div id="nogl" hidden>
+      <b>Trình duyệt chưa bật được đồ họa 3D.</b>
+      <span>Anh/chị vẫn chọn căn, thêm vào giỏ và gửi yêu cầu bằng danh sách bên cạnh.</span>
+    </div>
+  </section>
+
+  <aside id="panel" aria-label="Chọn căn, bản tính và tham vấn">
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div id="pane" role="tabpanel" tabindex="-1"></div>
+    <div id="flow" class="flow" aria-label="Căn đã chọn và chat với tư vấn"></div>
+  </aside>
+</div>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ">
+  <button type="button" id="lbClose" aria-label="Đóng">×</button>
+  <img id="lbImg" alt="">
+</div>
+<noscript><p style="padding:20px;color:#eee">Trang này cần JavaScript để hiện sa bàn và giỏ hàng. Liên hệ Zalo 0978 618 149.</p></noscript>
+<script>window.SB_DA = {"ten":"Salacia Villas","dc":"Đường Trần Phú · phường Tân Thành (Phú Mỹ), TP.HCM","bai":"/tim-nha/","ma":"salacia-villas","neo":[10.634772262197494,107.12479503448901],"khu":[{"key":"d1","ten":"Dãy D1","sub":"48 Town Villas · 12 Deluxe Villas · 6 căn đang mở bán","col":[0.55,0.66,0.86],"hex":"#8ca8db","so":60,"nhan":[371.5,272.98,20]},{"key":"d2","ten":"Dãy D2","sub":"48 Town Villas · 12 Deluxe Villas · 2 căn đang mở bán","col":[0.52,0.63,0.84],"hex":"#85a1d6","so":60,"nhan":[376.46,228.21,20]},{"key":"d3","ten":"Dãy D3","sub":"48 Town Villas · 12 Deluxe Villas · 6 căn đang mở bán","col":[0.55,0.66,0.86],"hex":"#8ca8db","so":60,"nhan":[585.4,307.19,20]},{"key":"d4","ten":"Dãy D4","sub":"48 Town Villas · 12 Deluxe Villas · chưa mở bán","col":[0.52,0.63,0.84],"hex":"#85a1d6","so":60,"nhan":[591.6,262.84,20]},{"key":"c1","ten":"Dãy C1","sub":"27 Garden Villas · 4 căn đang mở bán","col":[0.88,0.52,0.44],"hex":"#e08570","so":27,"nhan":[317.1,308.39,20]},{"key":"c2","ten":"Dãy C2","sub":"20 Garden Villas · chưa mở bán","col":[0.86,0.5,0.42],"hex":"#db806b","so":20,"nhan":[594.95,351.77,20]},{"key":"c3","ten":"Dãy C3","sub":"36 Garden Villas · chưa mở bán","col":[0.88,0.52,0.44],"hex":"#e08570","so":36,"nhan":[469.54,207.57,20]}],"cao":{"tang":3.6,"de":4.2,"soTangDe":1},"tang":["1","2","3","4"],"tangMacDinh":"1","dsTang":[0,1],"floors":[4,3,2,1],"home":{"tx":470,"ty":280,"tz":8,"dist":520,"yaw":0.35,"pitch":0.82},"phuong":250,"loaiTen":{"TV":"Town Villa","DV":"Deluxe Villa","GV":"Garden Villa"},"mauLoai":{"TV":[0.47,0.68,0.98],"DV":[0.24,0.42,0.86],"GV":[0.93,0.38,0.3]},"maMau":"{toa}-{so}","viDu":"D3-23","dtGia":"diện tích đất","banTinh":"/tim-nha/","congTrinh":"/assets/tools/salacia-villas-sa-ban/cong-trinh.json?v=2.72.0","oDen":false,"thapTang":true,"chiTrongMacDinh":true,"nhanThe":{"vitri":"lô {so}","dt1":"Diện tích đất","dt2":"Diện tích xây dựng","gia":"Giá công bố (gồm VAT, chưa KPBT)","chuaGia":"Chưa mở bán","chuaMo":"chưa có trong bảng giá đang mở bán","dsCan":"Căn đang mở bán trong dãy","roGia":"Giỏ hàng đang mở bán theo bảng giá chủ đầu tư; giá đã gồm VAT, chưa gồm kinh phí bảo trì.","toa":"Dãy","trong":"Đang mở bán","trongNgan":"mở bán","chiTrong":"Chỉ căn đang mở bán","vitriTren":"Vị trí trong dãy"}};</script>
+<script src="../nam-mekong/ban-tinh.js?v=2.72.0"></script>
+<script src="../nam-mekong/showroom.js?v=2.72.0"></script>
+</body>
+</html>
