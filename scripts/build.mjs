@@ -216,13 +216,14 @@ const pubOpenHref = (navKey) => {
   if (!is) return `${BASE}${sec.path}/`;
   return `${BASE}${sec.path}/${is.slug}/${is.html && !is.pdfs.length && !is.pages.length ? 'doc/' : ''}`;
 };
+// 2.73.0: menu gom nhóm — "Công cụ chọn BĐS" (Tìm nhà, Đánh giá, Bản tính) và "Nghiên cứu" (Atlas, Chỉ số đô thị).
 // Tìm nhà: cfg.timNha.congBo === false thì gỡ khỏi menu, gỡ liên kết từ bài và gắn noindex.
 // Trang vẫn được tạo để xem thử qua link trực tiếp (cùng cách làm với kỳ ấn phẩm `nhap`, §6C).
 const TIMNHA_CONGBO = cfg.timNha ? cfg.timNha.congBo !== false : true;
-const goTimNhaKhoiNav = (html) => TIMNHA_CONGBO ? html : html.replace(/\s*<a class="rei-global-nav__link\{\{nav_timnha\}\}"[^>]*>.*?<\/a>/s, '');
+const goTimNhaKhoiNav = (html) => TIMNHA_CONGBO ? html : html.replace(/\s*<a class="\{\{nav_timnha\}\}"[^>]*>.*?<\/a>/s, '');
 // Đánh giá dự án (§18): cfg.danhGia.congBo === false → không có trong menu, không có nút ở bài dự án, trang gắn noindex.
 const DANHGIA_CONGBO = cfg.danhGia ? cfg.danhGia.congBo === true : false;
-const goDanhGiaKhoiNav = (html) => DANHGIA_CONGBO ? html : html.replace(/\s*<a class="rei-global-nav__link\{\{nav_danhgia\}\}"[^>]*>.*?<\/a>/s, '');
+const goDanhGiaKhoiNav = (html) => DANHGIA_CONGBO ? html : html.replace(/\s*<a class="\{\{nav_danhgia\}\}"[^>]*>.*?<\/a>/s, '');
 const navTplDung = goDanhGiaKhoiNav(goTimNhaKhoiNav(navTpl));
 // Khi chưa công bố, gỡ mọi liên kết tới sa bàn nằm trong nội dung bài.
 // 1) đoạn <p> chỉ chứa đúng một nút p-cta → bỏ cả đoạn
@@ -237,7 +238,8 @@ const goLinkSaBan = (html) => TIMNHA_CONGBO ? html
 
 const navHtml = (active) => fill(navTplDung, { base: BASE, youtube: esc(au.youtube), phone: au.phone.replace('+84', '0'), phoneDisplay: esc(au.phoneDisplay), zalo: esc(au.zalo),
   href_atlas: pubOpenHref('nav_atlas'), href_atlasvn: pubOpenHref('nav_atlasvn'),
-  ...Object.fromEntries(NAV_KEYS.map((k) => [k, k === active ? ' is-active' : ''])), nav_atlasgroup: ['nav_atlas', 'nav_atlasvn'].includes(active) ? ' is-active' : '' });
+  ...Object.fromEntries(NAV_KEYS.map((k) => [k, k === active ? ' is-active' : ''])), nav_researchgroup: ['nav_atlas', 'nav_atlasvn', 'nav_chisodothi'].includes(active) ? ' is-active' : '',
+  nav_toolgroup: ['nav_timnha', 'nav_danhgia', 'nav_bantinh'].includes(active) ? ' is-active' : '' });
 const header = fill(rd('templates/partials/home-header.html'), { ...common, fanpage_home: fanHome });
 const footer = fill(rd('templates/partials/article-footer.html'), { ...common, fanpage_footer: fanFoot });
 const search = rd('templates/partials/search.html');

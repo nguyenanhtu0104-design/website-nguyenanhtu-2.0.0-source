@@ -2,6 +2,10 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.73.0 · 01/12/2026 — Gom thanh menu thành nhóm; Bản đồ quy hoạch thêm 7 tờ (đủ 23 tờ)
+- **Thanh menu** gom lại: "Công cụ chọn BĐS" (Tìm nhà & ký gửi, Bộ đánh giá BĐS, Bản tính tài chính) và "Nghiên cứu" (World Atlas, Atlas VietNam, Chỉ số đô thị). Nhật san, Bản đồ, YouTube, Liên hệ giữ nguyên. Nhóm sáng màu khi đang ở một trang con của nhóm. Công tắc `congBo` của Tìm nhà và Đánh giá vẫn gỡ đúng mục trong nhóm khi đặt `false`. Đường dẫn các trang không đổi.
+- **Bản đồ quy hoạch** (TP.HCM) thêm 7 tờ: 01 vị trí và liên hệ vùng; 02 hiện trạng phát triển không gian; 03 hiện trạng hệ thống giao thông; 04 đánh giá tổng hợp đất xây dựng; 09 cấp nước; 11 hạ tầng khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số; 14 quản lý chất thải rắn và nghĩa trang. Thư viện nay có 23 tờ, xếp theo số tờ. Cắt ô ảnh cùng cách các tờ trước (một nửa độ phân giải bản in, webp).
+
 ## 2.72.0 · 01/12/2026 — Sa bàn Salacia Villas: dự án biệt thự trên khung sa bàn riêng
 - **Tú giao:** đánh dấu Salacia Villas trên bản đồ, dựng khối, layout, mặt bằng trên Tìm nhà; làm bản tính, giỏ hàng, mã căn, giá bán đầy đủ; căn có trong bảng giá là căn đang mở bán, làm nổi trong giỏ hàng.
 - **Sa bàn mới `assets/tools/salacia-villas-sa-ban/`** (khung Nam Mekong): 333 biệt thự theo tổng mặt bằng brochure (192 Town, 48 Deluxe, 83 Garden, 10 Grand), đặt lên ảnh vệ tinh theo mạng đường nội khu đã thi công. 323 lô Town/Deluxe/Garden có thẻ căn (mã căn, layout 4 tầng chính thức từ leaflet, vị trí trong dãy); bóc từng dãy ra mặt bằng lô chọn được căn. 10 Grand Villas dựng minh hoạ, chưa có layout và giá.
