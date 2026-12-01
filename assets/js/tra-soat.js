@@ -68,7 +68,7 @@
   }
   var R = function (nd, kq, n, cc, chan) { return { nd: nd, kq: kq, n: n, cc: cc || [], chan: !!chan }; };
   var DG = K.donGia, DGN = 'tt';
-  var dgNote = DG.duyet ? '' : ' (đơn giá tham khảo, chờ Tú duyệt)';
+  var dgNote = DG.duyet ? '' : CONGBO ? ' (đơn giá tham khảo)' : ' (đơn giá tham khảo, chờ Tú duyệt)';
 
   function tinh() {
     var s = st.so, c = st.ct, nc = st.nc, md = MD[s.md] || {}, dt = num(s.dt), dtO = num(s.dtO);

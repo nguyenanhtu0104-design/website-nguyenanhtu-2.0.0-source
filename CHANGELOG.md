@@ -2,6 +2,10 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.74.1 · 01/12/2026 — Công bố Tra soát nhà đất
+- **Tú duyệt công bố:** `traSoat.congBo: true` → mục "Tra soát nhà đất" hiện trong menu Công cụ chọn BĐS, bỏ noindex, vào sitemap.
+- Đơn giá dịch vụ vẫn là số tham khảo (`donGia.duyet: false`); trên trang công bố ghi "(đơn giá tham khảo)".
+
 ## 2.74.0 · 01/12/2026 — Tra soát nhà đất (bản nháp, khung RELI tinh gọn)
 - **Tú giao:** đưa bộ RELI vào chuỗi công cụ chọn BĐS; tinh gọn nội dung, tránh trùng; khách nhập chỉ số sổ + nhu cầu để biết lịch sử, tình trạng, hiện trạng, quy hoạch, pháp lý, hệ số xây dựng, trình tự, chi phí dự báo; mỗi trang xuất riêng được, xuất được cả bộ.
 - **Trang mới `/tra-soat-nha-dat/`** (chưa công bố: không trong menu, noindex, không vào sitemap). 12 chuyên đề × 12 trường của RELI rút còn 8 trang cố định + Tổng hợp + Phụ lục căn cứ; 4 thang chấm rút còn 1 nhãn mỗi dòng.
