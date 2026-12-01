@@ -2,6 +2,9 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 01/12/2026 (3) — Quy trình dịch vụ tra soát qua Zalo
+- **Tú chốt:** báo cáo tra soát trả bằng file HTML xuất được PDF; mỗi hồ sơ khách làm trong một chat mới của Project "website xuất bản" (PROJECT_RULES §20).
+
 ## 2.75.1 · 01/12/2026 — Tra soát nhà đất: bỏ đọc sổ trên web, chuyển thành dịch vụ qua Zalo
 - **Tú quyết định:** không đọc sổ bằng AI trên web (tránh phí); khách có ba cách: tự nhập thông số, gửi hồ sơ qua Zalo để Tú tra soát, hoặc gửi kết quả qua form.
 - Gỡ nút Chụp sổ / Tải ảnh và hàm `/api/doc-so` (xem `DELETED_FILES.txt`). Không cần khoá `ANTHROPIC_API_KEY`.
