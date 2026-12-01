@@ -2,6 +2,14 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.71.3 · 01/12/2026 — Bản tính tài chính, mục 01: rà lại lãi suất 22 ngân hàng
+- **Tiền gửi tại quầy/biểu mới:** Techcombank (22/10), VPBank (12/09, ghi "chưa xác nhận hiệu lực"), Sacombank (20/10), UOB (01/12, chưa từng nạp), Woori (23/10); ACB và HDBank (quan sát 01/12, biểu không ghi ngày; HDBank chưa từng nạp). Hong Leong đọc lại, số không đổi; MB đọc lại, vẫn mốc tham khảo 09/2026. Độ phủ huy động 14 → 16/22.
+- **Cần đối chiếu bằng mắt:** Techcombank lấy cột theo thứ tự trong lớp chữ PDF; mục 1 của VPBank không in cách trả lãi; UOB dùng đường dẫn chung từng trả hai phiên bản.
+- **Cho vay bình quân kỳ 10/2026** (không phải lãi vay mua nhà): BIDV 7,86% · Vietcombank 7,3% · MSB 9,39% · Hong Leong (cá nhân) 7,03%. Độ phủ 7 → 8.
+- **Vay mua nhà:** Hong Leong theo biểu áp dụng từ 16/11/2026: cố định 1 năm 9,5%; cố định 2 năm 9,8% (ưu đãi) và 9,9% (tiêu chuẩn). 19 → 18 gói.
+- **Giữ số cũ:** Vietcombank (huy động), SHB, TPBank, VIB, MSB (huy động), HSBC, Public Bank. **Chưa có số huy động:** Agribank, BIDV, VietinBank, LPBank, Shinhan, Standard Chartered.
+- Chỉ sửa mục 01 (dữ liệu, ghi chú, mô tả trang); không đổi mục 02, 03, giao diện, CSS/JS dùng chung.
+
 ## 2.71.2 · 29/11/2026 — Vành đai 4.5 đoạn đi chung ĐT765 theo OpenStreetMap
 - **Lỗi (Tú chỉ ra):** phía bắc ĐT996, Vành đai 4.5 đi chung **ĐT765** theo hướng đông bắc tới ngã ba trung tâm xã Lâm San, nơi ĐT765 bẻ sang đông, rồi mới tách đi thẳng lên phía bắc; đoạn này vẫn vẽ theo bản đồ quy hoạch nên lệch tới khoảng 510 m.
 - **Sửa:** thay bằng hình học ĐT765 trên OpenStreetMap, nối liền với đoạn ĐT996 (lấp đoạn nối giữa hai đường bằng tra ngược OSM); đã soi trên ảnh vệ tinh. Theo nguyên tắc Tú chốt ở 2.71.1: đoạn đi chung đường hiện hữu lấy hình học OSM.
