@@ -207,7 +207,7 @@ const fanHome = au.fanpage ? `\n        <a class="author-cr" href="${esc(au.fanp
         </a>` : '';
 const fanFoot = au.fanpage ? `\n      <a class="pf-btn pf-btn-fb" href="${esc(au.fanpage)}" target="_blank" rel="noopener">Fanpage</a>` : '';
 const navTpl = rd('templates/partials/global-nav.html');
-const NAV_KEYS = ['nav_camnang', 'nav_timnha', 'nav_danhgia', ...(cfg.publications || []).map((p) => p.navKey)];
+const NAV_KEYS = ['nav_camnang', 'nav_timnha', 'nav_danhgia', 'nav_trasoat', ...(cfg.publications || []).map((p) => p.navKey)];
 // 2.21.1: menu mục ấn phẩm mở thẳng kỳ mới nhất đã công bố (bản đọc nếu chỉ có HTML); chưa có kỳ nào thì về thư viện
 const pubOpenHref = (navKey) => {
   const sec = pubSections.find((s) => s.navKey === navKey);
@@ -224,7 +224,10 @@ const goTimNhaKhoiNav = (html) => TIMNHA_CONGBO ? html : html.replace(/\s*<a cla
 // Đánh giá dự án (§18): cfg.danhGia.congBo === false → không có trong menu, không có nút ở bài dự án, trang gắn noindex.
 const DANHGIA_CONGBO = cfg.danhGia ? cfg.danhGia.congBo === true : false;
 const goDanhGiaKhoiNav = (html) => DANHGIA_CONGBO ? html : html.replace(/\s*<a class="\{\{nav_danhgia\}\}"[^>]*>.*?<\/a>/s, '');
-const navTplDung = goDanhGiaKhoiNav(goTimNhaKhoiNav(navTpl));
+// Tra soát nhà đất (§20): cfg.traSoat.congBo !== true → không có trong menu, trang gắn noindex, không vào sitemap.
+const TRASOAT_CONGBO = cfg.traSoat ? cfg.traSoat.congBo === true : false;
+const goTraSoatKhoiNav = (html) => TRASOAT_CONGBO ? html : html.replace(/\s*<a class="\{\{nav_trasoat\}\}"[^>]*>.*?<\/a>/s, '');
+const navTplDung = goTraSoatKhoiNav(goDanhGiaKhoiNav(goTimNhaKhoiNav(navTpl)));
 // Khi chưa công bố, gỡ mọi liên kết tới sa bàn nằm trong nội dung bài.
 // 1) đoạn <p> chỉ chứa đúng một nút p-cta → bỏ cả đoạn
 // 2) thẻ <a> đứng riêng một mình → bỏ cả thẻ
@@ -239,7 +242,7 @@ const goLinkSaBan = (html) => TIMNHA_CONGBO ? html
 const navHtml = (active) => fill(navTplDung, { base: BASE, youtube: esc(au.youtube), phone: au.phone.replace('+84', '0'), phoneDisplay: esc(au.phoneDisplay), zalo: esc(au.zalo),
   href_atlas: pubOpenHref('nav_atlas'), href_atlasvn: pubOpenHref('nav_atlasvn'),
   ...Object.fromEntries(NAV_KEYS.map((k) => [k, k === active ? ' is-active' : ''])), nav_researchgroup: ['nav_atlas', 'nav_atlasvn', 'nav_chisodothi'].includes(active) ? ' is-active' : '',
-  nav_toolgroup: ['nav_timnha', 'nav_danhgia', 'nav_bantinh'].includes(active) ? ' is-active' : '' });
+  nav_toolgroup: ['nav_timnha', 'nav_danhgia', 'nav_trasoat', 'nav_bantinh'].includes(active) ? ' is-active' : '' });
 const header = fill(rd('templates/partials/home-header.html'), { ...common, fanpage_home: fanHome });
 const footer = fill(rd('templates/partials/article-footer.html'), { ...common, fanpage_footer: fanFoot });
 const search = rd('templates/partials/search.html');
@@ -450,6 +453,28 @@ write('danh-gia-du-an/index.html', fill(rd('templates/danh-gia.html'), { ...comm
   data: JSON.stringify(dgData).replace(/</g, '\\u003c'),
   robots: DANHGIA_CONGBO ? '' : '<meta name="robots" content="noindex, nofollow">\n',
   banner: DANHGIA_CONGBO ? '' : '<p class="dg-nhap" role="status"><b>Bản xem thử, chưa công bố.</b> Trang không có trong menu và không được lập chỉ mục. Điểm chuyên gia đang là bản nháp chờ duyệt.</p>' }));
+// ── Tra soát nhà đất (PROJECT_RULES §20): khung RELI tinh gọn, dữ liệu ở data/tra-soat/khung.json
+const tsKhung = JSON.parse(rd('data/tra-soat/khung.json'));
+{
+  const bad = (m) => { throw new Error('data/tra-soat: ' + m); };
+  const pw = Object.values(tsKhung.khuVuc).flatMap((k) => k.ds);
+  if (new Set(pw).size !== pw.length) bad('phường/xã bị trùng giữa các khu vực');
+  if (tsKhung.khoi.length !== 8) bad('phải đúng 8 khối kết quả');
+  for (const n of tsKhung.nhuCau) {
+    if (!tsKhung.thuTuc[n.id] || !tsKhung.thuTuc[n.id].length) bad(`thiếu trình tự cho nhu cầu ${n.id}`);
+    for (const b of tsKhung.thuTuc[n.id]) for (const c of b.cc || []) if (!tsKhung.canCu[c]) bad(`${n.id}: căn cứ "${c}" chưa khai báo`);
+    for (const k of n.moRong) if (!tsKhung.khoi.some((x) => x.id === k)) bad(`${n.id}: khối "${k}" không tồn tại`);
+  }
+  // Mọi mảng căn cứ trong mã (dạng ['QD67', 'LDD']) phải có trong canCu
+  const jsCc = [...rd('assets/js/tra-soat.js').matchAll(/\[((?:'[A-Z][A-Z0-9]+'(?:,\s*)?)+)\]/g)].flatMap((m) => m[1].match(/[A-Z][A-Z0-9]+/g));
+  for (const c of new Set(jsCc)) if (!tsKhung.canCu[c]) bad(`assets/js/tra-soat.js dùng căn cứ "${c}" chưa khai báo`);
+}
+const tsData = { congBo: TRASOAT_CONGBO, khung: tsKhung };
+write('tra-soat-nha-dat/index.html', fill(rd('templates/tra-soat.html'), { ...common, nav: navHtml('nav_trasoat'), canonical: abs('tra-soat-nha-dat/'), ogImage: abs('assets/images/og/trang-chu.jpg'),
+  phienBan: esc(tsKhung.phienBan), congBo: TRASOAT_CONGBO ? '1' : '0',
+  data: JSON.stringify(tsData).replace(/</g, '\\u003c'),
+  robots: TRASOAT_CONGBO ? '' : '<meta name="robots" content="noindex, nofollow">\n',
+  banner: TRASOAT_CONGBO ? '' : '<p class="ts-nhap no-print" role="status"><b>Bản xem thử, chưa công bố.</b> Trang không có trong menu và không được lập chỉ mục. Đơn giá dịch vụ đang là số tham khảo chờ Tú duyệt.</p>' }));
 const danhGiaCta = () => '';
 // Nút sang bộ tiêu chí chi tiết, đặt ngay sau "Thang Điểm Đánh Giá 1–5" (thang điểm tổng quan của Tú giữ nguyên, không liên quan đến bộ chi tiết)
 const chenNutDanhGia = (slug, html) => {
@@ -670,7 +695,7 @@ for (const sec of pubSections) {
 // ── SEO: sitemap, robots; hosting: _headers (Cloudflare Pages / Netlify)
 const pub = articles.filter((a) => a.status === 'published');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  [`  <url><loc>${abs('')}</loc></url>`, ...pageUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`), ...pubUrls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`), ...(DANHGIA_CONGBO ? [`  <url><loc>${abs('danh-gia-du-an/')}</loc><lastmod>${dgKhung.ngay}</lastmod></url>`] : []), ...pub.map((a) => `  <url><loc>${abs(`${SECTION}/${a.slug}/`)}</loc><lastmod>${a.updatedDate}</lastmod></url>`)].join('\n') + '\n</urlset>\n');
+  [`  <url><loc>${abs('')}</loc></url>`, ...pageUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`), ...pubUrls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`), ...(DANHGIA_CONGBO ? [`  <url><loc>${abs('danh-gia-du-an/')}</loc><lastmod>${dgKhung.ngay}</lastmod></url>`] : []), ...(TRASOAT_CONGBO ? [`  <url><loc>${abs('tra-soat-nha-dat/')}</loc><lastmod>${tsKhung.ngay}</lastmod></url>`] : []), ...pub.map((a) => `  <url><loc>${abs(`${SECTION}/${a.slug}/`)}</loc><lastmod>${a.updatedDate}</lastmod></url>`)].join('\n') + '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
 write('_headers', `/assets/css/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/js/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/images/*\n  Cache-Control: public, max-age=2592000\n/data/*\n  Cache-Control: public, max-age=300\n/assets/lead/*\n  Cache-Control: public, max-age=0, must-revalidate\n/assets/vendor/*\n  Cache-Control: public, max-age=2592000\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n/cam-nang/*\n  Cache-Control: public, max-age=0, must-revalidate\n`);
 

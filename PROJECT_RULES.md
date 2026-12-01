@@ -487,3 +487,15 @@ Blanca City là bản mẫu. Dự án sau sao chép khung `assets/tools/casa-bla
 - **Rổ hàng sống (từ 2.62.0):** dự án có Google Sheets giỏ hàng xem được bằng link thì khai `SB_DA.roHang: "/api/ro-hang?da=<du-an>"` và đặt biến môi trường `RO_HANG_<DU_AN>` = link sheet trên Cloudflare (link không vào kho). Hàm đọc khối "Mã căn / NFA / Giá bán" và màu chú thích "Đang lock", "Đã bán"; `/api/ro-hang?da=<du-an>&xem=1` để soi khi sheet đổi mẫu. Không đọc được thì sa bàn dùng `can-ho.json` lưu sẵn và ghi ngày rổ.
 - **Giỏ hàng định kỳ (từ 2.60.0):** dự án có giỏ hàng của đại lý (Google Sheets) thì link lưu ở tài liệu Project `nguon-gio-hang.md` (không ghi vào kho mã vì kho công khai). Mỗi kỳ: lấy rổ căn mới (bản xuất hoặc đọc trực tiếp khi sheet đã chia sẻ cho tài khoản Google đang kết nối), cập nhật `gioHang` + `gioNgay` trong `<vùng>/<dự án>-can.json` và bảng giá `LISTED` + `LIST_DATE` trong bản tính; khi có CSBH mới thì đối chiếu chiết khấu và tiến độ với sheet PTTT bằng một căn mẫu (khớp tới đồng) trước khi giao.
 - **Công trình mốc trên sa bàn vùng:** `SB_VUNG.congTrinh` trỏ tới `cong-trinh.json`; mỗi công trình khai `ll` và `khoiM` ([Đông, Bắc, dài, rộng, góc, z0, z, màu, 1] mét). Công trình quy hoạch chưa có kích thước (ga metro…) ghi rõ là khối minh hoạ, kèm nguồn và ngày báo cáo.
+
+## 20. Tra soát nhà đất (Tú giao 01/12/2026, khung RELI tinh gọn)
+
+Trang `/tra-soat-nha-dat/` trong nhóm "Công cụ chọn BĐS". Phương pháp và phần đã tinh gọn: `docs/TRA_SOAT.md`.
+
+- **Nội dung tách khỏi mã:** `data/tra-soat/khung.json` gồm 8 khối kết quả, 6 nhu cầu, loại đất, 5 khu vực tách thửa với danh sách 168 phường/xã (QĐ 67/2026/QĐ-UBND), bảng mật độ, trình tự từng nhu cầu, đơn giá dịch vụ, sổ căn cứ (`canCu`). Build chặn khi phường bị trùng, thiếu trình tự, hoặc mã dùng căn cứ chưa khai báo.
+- **Một nhãn mỗi dòng:** `xm` Đã xác minh · `tt` Tạm tính · `cd` Chưa có dữ liệu · `mt` Mâu thuẫn. Không dùng lại F0–F5, E0–E4, điểm 100.
+- **Web chỉ tự tính quy định chung** (pháp lý cho nhu cầu, hệ số, trình tự, chi phí). Lịch sử, tình trạng, quy hoạch luôn là `cd` kèm nơi tra cứu — không giả lập kết quả tra cứu GIS.
+- **Không nhận tên chủ sổ, CCCD, ảnh sổ trên web.** Khách gửi ảnh qua Zalo. `/api/tra-soat` báo Tú (email + WhatsApp), ghi Sheet (tab "Tra soát nhà đất" tự tạo), gửi bản sao cho khách nếu có email. Kiểm thử: `node tests/tra-soat-api.mjs`.
+- **Đơn giá dịch vụ** (`donGia`) là số tham khảo; `duyet: false` thì trang ghi "chờ Tú duyệt". Không AI nào tự đặt `duyet: true`.
+- **Khi quy định đổi** (bảng giá đất, quy chế kiến trúc TP.HCM thay QĐ 56/2021, QCVN 01:2026 từ 01/01/2027, nghị quyết lệ phí): sửa `khung.json`, tăng `phienBan`, cập nhật `ngay`.
+- **Công bố:** `site.config.json > traSoat.congBo: true` → hiện trong menu, bỏ noindex, vào sitemap.

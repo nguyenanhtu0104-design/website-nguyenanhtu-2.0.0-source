@@ -1,0 +1,935 @@
+{
+ "phienBan": "1.0",
+ "ngay": "2026-12-01",
+ "diaPhuong": "TP.HCM",
+ "gioiHan": "Kết quả tự động dựa trên thông tin bạn nhập và quy định chung của TP.HCM tại ngày cập nhật. Đây không phải văn bản xác nhận của cơ quan nhà nước hay ý kiến luật sư. Các mục cần tra cứu thực tế (lịch sử, tình trạng, quy hoạch) do Tú kiểm tra khi nhận hồ sơ.",
+ "nhan": {
+  "xm": {
+   "ten": "Đã xác minh",
+   "mau": "#10B981",
+   "y": "Có văn bản chính thức hoặc dữ liệu đối chiếu trực tiếp còn hiệu lực."
+  },
+  "tt": {
+   "ten": "Tạm tính",
+   "mau": "#F59E0B",
+   "y": "Tính theo quy định chung và số liệu bạn nhập; cần đối chiếu hồ sơ thật."
+  },
+  "cd": {
+   "ten": "Chưa có dữ liệu",
+   "mau": "#8A8F98",
+   "y": "Cần tra cứu tại cơ quan có thẩm quyền hoặc cần thêm giấy tờ."
+  },
+  "mt": {
+   "ten": "Mâu thuẫn",
+   "mau": "#EF4444",
+   "y": "Thông tin không khớp nhau hoặc không đạt điều kiện theo căn cứ hiện hành."
+  }
+ },
+ "ketLuan": {
+  "lam-duoc": "Làm được",
+  "co-dieu-kien": "Làm được có điều kiện",
+  "kho": "Khó / chưa đạt theo căn cứ hiện hành",
+  "thieu": "Chưa đủ dữ liệu để kết luận"
+ },
+ "khoi": [
+  {
+   "id": "lich-su",
+   "so": 1,
+   "ten": "Lịch sử khu đất",
+   "moTa": "Nguồn gốc, các lần biến động, đổi số thửa và quy hoạch qua các thời kỳ."
+  },
+  {
+   "id": "tinh-trang",
+   "so": 2,
+   "ten": "Tình trạng",
+   "moTa": "Thế chấp, tranh chấp, ngăn chặn, thu hồi: thửa đất có đang giao dịch được không."
+  },
+  {
+   "id": "hien-trang",
+   "so": 3,
+   "ten": "Hiện trạng",
+   "moTa": "Sổ so với thực địa: kích thước, đường vào, công trình đang có."
+  },
+  {
+   "id": "quy-hoach",
+   "so": 4,
+   "ten": "Quy hoạch tương lai",
+   "moTa": "Quy hoạch 1/2000, 1/500, lộ giới và quy hoạch tổng thể mới."
+  },
+  {
+   "id": "phap-ly",
+   "so": 5,
+   "ten": "Pháp lý cho nhu cầu",
+   "moTa": "Điều kiện luật định cho đúng thủ tục bạn chọn."
+  },
+  {
+   "id": "he-so",
+   "so": 6,
+   "ten": "Hệ số xây dựng",
+   "moTa": "Mật độ, diện tích xây dựng tối đa, hệ số sử dụng đất, tầng cao và khoảng lùi."
+  },
+  {
+   "id": "trinh-tu",
+   "so": 7,
+   "ten": "Trình tự thủ tục",
+   "moTa": "Các bước, hồ sơ, cơ quan, thời hạn luật định và thời gian thực tế."
+  },
+  {
+   "id": "chi-phi",
+   "so": 8,
+   "ten": "Chi phí dự báo",
+   "moTa": "Thuế, phí nhà nước, nghĩa vụ đất đai, dịch vụ và dự phòng, ghi khoảng thấp – cao."
+  }
+ ],
+ "nhuCau": [
+  {
+   "id": "tra-soat",
+   "ten": "Tra soát trước khi mua",
+   "moTa": "Kiểm tra sổ, tình trạng và quy hoạch trước khi đặt cọc.",
+   "moRong": [
+    "lich-su",
+    "tinh-trang",
+    "hien-trang",
+    "quy-hoach",
+    "phap-ly",
+    "chi-phi"
+   ]
+  },
+  {
+   "id": "tach-thua",
+   "ten": "Tách thửa",
+   "moTa": "Chia một thửa thành nhiều thửa có sổ riêng.",
+   "moRong": [
+    "hien-trang",
+    "quy-hoach",
+    "phap-ly",
+    "trinh-tu",
+    "chi-phi"
+   ]
+  },
+  {
+   "id": "hop-thua",
+   "ten": "Hợp thửa",
+   "moTa": "Gộp các thửa liền kề thành một thửa.",
+   "moRong": [
+    "hien-trang",
+    "quy-hoach",
+    "phap-ly",
+    "trinh-tu",
+    "chi-phi"
+   ]
+  },
+  {
+   "id": "chuyen-muc-dich",
+   "ten": "Chuyển mục đích",
+   "moTa": "Chuyển đất vườn, đất nông nghiệp sang đất ở.",
+   "moRong": [
+    "quy-hoach",
+    "phap-ly",
+    "trinh-tu",
+    "chi-phi"
+   ]
+  },
+  {
+   "id": "xay-dung",
+   "ten": "Xin phép xây dựng",
+   "moTa": "Xây mới hoặc cải tạo nhà ở riêng lẻ.",
+   "moRong": [
+    "quy-hoach",
+    "phap-ly",
+    "he-so",
+    "trinh-tu",
+    "chi-phi"
+   ]
+  },
+  {
+   "id": "hoan-cong",
+   "ten": "Hoàn công",
+   "moTa": "Nghiệm thu và đăng ký nhà đã xây vào sổ.",
+   "moRong": [
+    "hien-trang",
+    "phap-ly",
+    "he-so",
+    "trinh-tu",
+    "chi-phi"
+   ]
+  }
+ ],
+ "mucDich": [
+  {
+   "id": "ODT",
+   "ten": "Đất ở tại đô thị (ODT)",
+   "o": true
+  },
+  {
+   "id": "ONT",
+   "ten": "Đất ở tại nông thôn (ONT)",
+   "o": true
+  },
+  {
+   "id": "CLN",
+   "ten": "Đất trồng cây lâu năm (CLN)",
+   "nn": 1000
+  },
+  {
+   "id": "HNK",
+   "ten": "Đất trồng cây hằng năm khác (HNK/BHK)",
+   "nn": 500
+  },
+  {
+   "id": "LUA",
+   "ten": "Đất trồng lúa (LUC/LUK)",
+   "nn": 500
+  },
+  {
+   "id": "NTS",
+   "ten": "Đất nuôi trồng thủy sản (NTS)",
+   "nn": 1000
+  },
+  {
+   "id": "TMD",
+   "ten": "Đất thương mại, dịch vụ (TMD)"
+  },
+  {
+   "id": "SKC",
+   "ten": "Đất cơ sở sản xuất phi nông nghiệp (SKC)"
+  },
+  {
+   "id": "KHAC",
+   "ten": "Loại khác / không rõ"
+  }
+ ],
+ "khuVuc": {
+  "1": {
+   "dt": 36,
+   "canh": 3,
+   "ds": [
+    "Sài Gòn",
+    "Tân Định",
+    "Bến Thành",
+    "Cầu Ông Lãnh",
+    "Bàn Cờ",
+    "Xuân Hòa",
+    "Nhiêu Lộc",
+    "Xóm Chiếu",
+    "Khánh Hội",
+    "Vĩnh Hội",
+    "Chợ Quán",
+    "An Đông",
+    "Chợ Lớn",
+    "Bình Tây",
+    "Bình Tiên",
+    "Bình Phú",
+    "Phú Lâm",
+    "Chánh Hưng",
+    "Phú Định",
+    "Diên Hồng",
+    "Vườn Lài",
+    "Hòa Hưng",
+    "Minh Phụng",
+    "Bình Thới",
+    "Hòa Bình",
+    "Phú Thọ",
+    "Gia Định",
+    "Bình Thạnh",
+    "Bình Lợi Trung",
+    "Thạnh Mỹ Tây",
+    "Bình Quới",
+    "Hạnh Thông",
+    "An Nhơn",
+    "Gò Vấp",
+    "An Hội Đông",
+    "Thông Tây Hội",
+    "An Hội Tây",
+    "Đức Nhuận",
+    "Cầu Kiệu",
+    "Phú Nhuận",
+    "Tân Sơn Hòa",
+    "Tân Sơn Nhất",
+    "Tân Hòa",
+    "Bảy Hiền",
+    "Tân Bình",
+    "Tân Sơn",
+    "Tây Thạnh",
+    "Tân Sơn Nhì",
+    "Phú Thọ Hòa",
+    "Tân Phú",
+    "Phú Thạnh"
+   ]
+  },
+  "2": {
+   "dt": 50,
+   "canh": 4,
+   "ds": [
+    "Tân Thuận",
+    "Phú Thuận",
+    "Tân Mỹ",
+    "Tân Hưng",
+    "Bình Đông",
+    "Đông Hưng Thuận",
+    "Trung Mỹ Tây",
+    "Tân Thới Hiệp",
+    "Thới An",
+    "An Phú Đông",
+    "An Lạc",
+    "Bình Tân",
+    "Tân Tạo",
+    "Bình Trị Đông",
+    "Bình Hưng Hòa",
+    "Hiệp Bình",
+    "Thủ Đức",
+    "Tam Bình",
+    "Linh Xuân",
+    "Tăng Nhơn Phú",
+    "Long Bình",
+    "Long Phước",
+    "Long Trường",
+    "Cát Lái",
+    "Bình Trưng",
+    "Phước Long",
+    "An Khánh"
+   ]
+  },
+  "3": {
+   "dt": 60,
+   "canh": 4,
+   "ds": [
+    "Đông Hòa",
+    "Dĩ An",
+    "Tân Đông Hiệp",
+    "An Phú",
+    "Bình Hòa",
+    "Lái Thiêu",
+    "Thuận An",
+    "Thuận Giao",
+    "Thủ Dầu Một",
+    "Phú Lợi",
+    "Chánh Hiệp",
+    "Bình Dương",
+    "Hòa Lợi",
+    "Phú An",
+    "Tây Nam",
+    "Long Nguyên",
+    "Bến Cát",
+    "Chánh Phú Hòa",
+    "Vĩnh Tân",
+    "Bình Cơ",
+    "Tân Uyên",
+    "Tân Hiệp",
+    "Tân Khánh",
+    "Thới Hòa",
+    "Vũng Tàu",
+    "Tam Thắng",
+    "Rạch Dừa",
+    "Phước Thắng",
+    "Long Hương",
+    "Bà Rịa",
+    "Tam Long",
+    "Tân Hải",
+    "Tân Phước",
+    "Phú Mỹ",
+    "Tân Thành",
+    "Đặc khu Côn Đảo"
+   ]
+  },
+  "4": {
+   "dt": 80,
+   "canh": 5,
+   "ds": [
+    "Vĩnh Lộc",
+    "Tân Vĩnh Lộc",
+    "Bình Lợi",
+    "Tân Nhựt",
+    "Bình Chánh",
+    "Hưng Long",
+    "Bình Hưng",
+    "Bình Khánh",
+    "An Thới Đông",
+    "Cần Giờ",
+    "Thạnh An",
+    "Củ Chi",
+    "Tân An Hội",
+    "Thái Mỹ",
+    "An Nhơn Tây",
+    "Nhuận Đức",
+    "Phú Hòa Đông",
+    "Bình Mỹ",
+    "Đông Thạnh",
+    "Hóc Môn",
+    "Xuân Thới Sơn",
+    "Bà Điểm",
+    "Nhà Bè",
+    "Hiệp Phước",
+    "Châu Pha",
+    "Long Hải",
+    "Long Điền",
+    "Phước Hải",
+    "Đất Đỏ",
+    "Nghĩa Thành",
+    "Ngãi Giao",
+    "Kim Long",
+    "Châu Đức",
+    "Bình Giã",
+    "Xuân Sơn",
+    "Hồ Tràm",
+    "Xuyên Mộc",
+    "Hòa Hội",
+    "Bàu Lâm",
+    "Hòa Hiệp",
+    "Bình Châu",
+    "Long Sơn"
+   ]
+  },
+  "5": {
+   "dt": 100,
+   "canh": 5,
+   "ds": [
+    "Thường Tân",
+    "Bắc Tân Uyên",
+    "Phú Giáo",
+    "Phước Hòa",
+    "Phước Thành",
+    "An Long",
+    "Trừ Văn Thố",
+    "Bàu Bàng",
+    "Long Hòa",
+    "Thanh An",
+    "Dầu Tiếng",
+    "Minh Thạnh"
+   ]
+  }
+ },
+ "vungCu": {
+  "binh-duong": [
+   "Đông Hòa",
+   "Dĩ An",
+   "Tân Đông Hiệp",
+   "An Phú",
+   "Bình Hòa",
+   "Lái Thiêu",
+   "Thuận An",
+   "Thuận Giao",
+   "Thủ Dầu Một",
+   "Phú Lợi",
+   "Chánh Hiệp",
+   "Bình Dương",
+   "Hòa Lợi",
+   "Phú An",
+   "Tây Nam",
+   "Long Nguyên",
+   "Bến Cát",
+   "Chánh Phú Hòa",
+   "Vĩnh Tân",
+   "Bình Cơ",
+   "Tân Uyên",
+   "Tân Hiệp",
+   "Tân Khánh",
+   "Thới Hòa",
+   "Thường Tân",
+   "Bắc Tân Uyên",
+   "Phú Giáo",
+   "Phước Hòa",
+   "Phước Thành",
+   "An Long",
+   "Trừ Văn Thố",
+   "Bàu Bàng",
+   "Long Hòa",
+   "Thanh An",
+   "Dầu Tiếng",
+   "Minh Thạnh"
+  ],
+  "ba-ria-vung-tau": [
+   "Vũng Tàu",
+   "Tam Thắng",
+   "Rạch Dừa",
+   "Phước Thắng",
+   "Long Hương",
+   "Bà Rịa",
+   "Tam Long",
+   "Tân Hải",
+   "Tân Phước",
+   "Phú Mỹ",
+   "Tân Thành",
+   "Đặc khu Côn Đảo",
+   "Châu Pha",
+   "Long Hải",
+   "Long Điền",
+   "Phước Hải",
+   "Đất Đỏ",
+   "Nghĩa Thành",
+   "Ngãi Giao",
+   "Kim Long",
+   "Châu Đức",
+   "Bình Giã",
+   "Xuân Sơn",
+   "Hồ Tràm",
+   "Xuyên Mộc",
+   "Hòa Hội",
+   "Bàu Lâm",
+   "Hòa Hiệp",
+   "Bình Châu",
+   "Long Sơn"
+  ]
+ },
+ "matDo": [
+  [
+   90,
+   100
+  ],
+  [
+   100,
+   90
+  ],
+  [
+   200,
+   70
+  ],
+  [
+   300,
+   60
+  ],
+  [
+   500,
+   50
+  ],
+  [
+   1000,
+   40
+  ]
+ ],
+ "farToiDa": 7,
+ "mienPhep": {
+  "tang": 7,
+  "san": 500
+ },
+ "thoiHan": {
+  "tach-thua": "Không quá 12 ngày làm việc từ khi nhận đủ hồ sơ hợp lệ (không tính thời gian đăng ký biến động nếu có đổi chủ).",
+  "gpxd": "Tối đa 7 ngày làm việc từ khi nhận đủ hồ sơ hợp lệ."
+ },
+ "donGia": {
+  "duyet": false,
+  "ghiChu": "Đơn giá dịch vụ tham khảo do Tú cập nhật theo thị trường; không phải mức thu của Nhà nước.",
+  "doDacThua": [
+   2000000,
+   5000000
+  ],
+  "doVeNha": [
+   2000000,
+   5000000
+  ],
+  "traCuu": [
+   0,
+   1000000
+  ],
+  "thietKeM2": [
+   150000,
+   250000
+  ],
+  "xayDungM2": [
+   6000000,
+   8500000
+  ],
+  "duPhong": [
+   0.05,
+   0.1
+  ]
+ },
+ "phiNhaNuoc": {
+  "lePhiGpxdHcmCu": 75000
+ },
+ "nguon": [
+  {
+   "ten": "Thông tin quy hoạch TP.HCM",
+   "url": "https://thongtinquyhoach.hochiminhcity.gov.vn/"
+  },
+  {
+   "ten": "Cổng GIS Sở Nông nghiệp và Môi trường TP.HCM",
+   "url": "https://geoportal-stnmt.tphcm.gov.vn/"
+  },
+  {
+   "ten": "Sở Quy hoạch – Kiến trúc TP.HCM",
+   "url": "https://qhkt.hochiminhcity.gov.vn/"
+  }
+ ],
+ "canCu": {
+  "LDD": {
+   "ten": "Luật Đất đai số 31/2024/QH15",
+   "hieuLuc": "01/8/2024",
+   "ghi": "Điều 45 (điều kiện chuyển nhượng), Điều 220 (tách, hợp thửa)."
+  },
+  "NQ254": {
+   "ten": "Nghị quyết 254/2025/QH15 tháo gỡ vướng mắc thi hành Luật Đất đai",
+   "ngay": "11/12/2025",
+   "hieuLuc": "01/01/2026",
+   "ghi": "Điều 10 khoản 2 điểm c (tiền sử dụng đất khi chuyển mục đích), Điều 11 khoản 3 (tách, hợp thửa)."
+  },
+  "ND50": {
+   "ten": "Nghị định 50/2026/NĐ-CP hướng dẫn Nghị quyết 254/2025/QH15",
+   "ngay": "31/01/2026",
+   "ghi": "Điều 6: cách xác định diện tích trong hạn mức khi tính tiền sử dụng đất."
+  },
+  "QD67": {
+   "ten": "Quyết định 67/2026/QĐ-UBND TP.HCM về tách thửa, hợp thửa",
+   "ngay": "28/8/2026",
+   "hieuLuc": "28/8/2026",
+   "url": "https://phuongtanphuoc.gov.vn/quyet-dinh-tach-thua-67-2026-tp-hcm/",
+   "ghi": "5 khu vực đất ở 36–100 m²; đất nông nghiệp 500/1.000 m²; thay thế quy định cũ của TP.HCM, Bình Dương, Bà Rịa – Vũng Tàu."
+  },
+  "QD44": {
+   "ten": "Quyết định 44/2026/QĐ-UBND TP.HCM về trình tự, thủ tục hành chính đất đai",
+   "ngay": "30/6/2026",
+   "hieuLuc": "01/7/2026",
+   "ghi": "Mẫu đơn 02 (chuyển mục đích), 18 (đăng ký biến động), 21–22 (tách, hợp thửa)."
+  },
+  "ND101": {
+   "ten": "Nghị định 101/2024/NĐ-CP về đăng ký, cấp Giấy chứng nhận",
+   "ghi": "Điều 29, 37: đăng ký bổ sung nhà ở, công trình vào Giấy chứng nhận đã cấp."
+  },
+  "LXD": {
+   "ten": "Luật Xây dựng số 135/2025/QH15",
+   "ngay": "10/12/2025",
+   "hieuLuc": "01/7/2026 (khoản 2, 3 Điều 43 từ 01/01/2026)",
+   "url": "https://www.moc.gov.vn/Images/editor/files/Phobienphapluat/2026/Tai%20lieu%20gioi%20thieu%20noi%20dung%20co%20ban%20cua%20Luat%20XD.pdf",
+   "ghi": "Điều 43: miễn giấy phép nhà ở riêng lẻ dưới 7 tầng, tổng sàn dưới 500 m² nếu không thuộc khu vực có yêu cầu quản lý kiến trúc, khu chức năng, khu vực phát triển đô thị theo quy hoạch chung."
+  },
+  "GPXD7": {
+   "ten": "Thời hạn cấp giấy phép xây dựng nhà ở riêng lẻ",
+   "hieuLuc": "01/7/2026",
+   "ghi": "Tối đa 7 ngày làm việc (Nghị quyết 66.18/2026/NQ-CP; hướng dẫn của Sở Xây dựng TP.HCM)."
+  },
+  "QD56": {
+   "ten": "Quyết định 56/2021/QĐ-UBND – Quy chế quản lý kiến trúc TP.HCM",
+   "ngay": "28/12/2021",
+   "ghi": "Tầng cao, khoảng lùi nhà liên kế theo lộ giới (Phụ lục 18). Đang được điều chỉnh, thay thế."
+  },
+  "QCVN01": {
+   "ten": "QCVN 01:2021/BXD – Quy hoạch xây dựng",
+   "ghi": "Mật độ xây dựng tối đa lô nhà ở riêng lẻ; hệ số sử dụng đất không quá 7 lần. Từ 01/01/2027 thay bằng QCVN 01:2026/BXD (Thông tư 46/2026/TT-BXD)."
+  },
+  "TNCN": {
+   "ten": "Luật Thuế thu nhập cá nhân số 109/2025/QH15",
+   "hieuLuc": "01/7/2026",
+   "ghi": "Chuyển nhượng bất động sản: 2% giá chuyển nhượng; miễn khi chỉ có duy nhất một quyền sử dụng đất (khoản 2 Điều 4)."
+  },
+  "LPTB": {
+   "ten": "Nghị định 10/2022/NĐ-CP về lệ phí trước bạ (sửa đổi bởi Nghị định 175/2025/NĐ-CP)",
+   "ghi": "Nhà, đất: 0,5% giá tính lệ phí trước bạ."
+  },
+  "TT257": {
+   "ten": "Thông tư 257/2016/TT-BTC về phí công chứng",
+   "ghi": "Phí công chứng hợp đồng chuyển nhượng tính theo giá trị hợp đồng, tối đa 70 triệu đồng."
+  },
+  "BGD": {
+   "ten": "Bảng giá đất TP.HCM áp dụng từ 01/01/2026 (Nghị quyết HĐND TP.HCM)",
+   "hieuLuc": "01/01/2026",
+   "ghi": "Căn cứ tính tiền sử dụng đất khi chuyển mục đích, lệ phí trước bạ."
+  },
+  "NQ18": {
+   "ten": "Nghị quyết 18/2017/NQ-HĐND TP.HCM",
+   "ghi": "Lệ phí cấp giấy phép xây dựng nhà ở riêng lẻ 75.000 đồng/giấy phép (địa bàn TP.HCM cũ)."
+  }
+ },
+ "thuTuc": {
+  "tra-soat": [
+   {
+    "ten": "Đối chiếu sổ gốc và tra cứu thông tin thửa đất",
+    "viec": "Xem bản gốc Giấy chứng nhận, trang bổ sung; đề nghị cung cấp thông tin thửa đất để biết thế chấp, ngăn chặn, biến động.",
+    "coQuan": "Văn phòng Đăng ký đất đai TP.HCM (chi nhánh) qua Bộ phận Một cửa",
+    "thoiHan": "Theo yêu cầu cung cấp thông tin đất đai",
+    "cc": [
+     "LDD"
+    ]
+   },
+   {
+    "ten": "Tra cứu quy hoạch và lộ giới",
+    "viec": "Tra chức năng ô phố 1/2000, quy hoạch 1/500 (nếu có), lộ giới, hành lang bảo vệ.",
+    "coQuan": "UBND phường/xã; cổng thông tin quy hoạch TP.HCM",
+    "thoiHan": "Tra cứu trực tuyến hoặc văn bản cung cấp thông tin quy hoạch",
+    "cc": []
+   },
+   {
+    "ten": "Kiểm tra hiện trạng và ranh",
+    "viec": "Đối chiếu kích thước, mốc ranh, đường vào, công trình thực tế với sơ đồ trên sổ; đo kiểm nếu nghi lệch.",
+    "coQuan": "Đơn vị đo đạc có giấy phép",
+    "thoiHan": "Theo hợp đồng dịch vụ",
+    "cc": []
+   },
+   {
+    "ten": "Đặt cọc có điều kiện",
+    "viec": "Ghi rõ điều kiện hoàn cọc khi kết quả tra cứu không khớp (thế chấp, quy hoạch, diện tích).",
+    "coQuan": "Hai bên mua bán",
+    "thoiHan": "—",
+    "cc": []
+   },
+   {
+    "ten": "Công chứng hợp đồng chuyển nhượng",
+    "viec": "Hợp đồng chuyển nhượng quyền sử dụng đất (và nhà nếu có); nếu đang thế chấp phải có văn bản đồng ý của bên nhận thế chấp.",
+    "coQuan": "Tổ chức hành nghề công chứng",
+    "thoiHan": "Trong ngày khi đủ giấy tờ",
+    "cc": [
+     "QD44",
+     "TT257"
+    ]
+   },
+   {
+    "ten": "Kê khai thuế, lệ phí và đăng ký biến động",
+    "viec": "Nộp đơn Mẫu 18, hợp đồng, sổ gốc, tờ khai thuế thu nhập cá nhân và lệ phí trước bạ; nộp tiền theo thông báo.",
+    "coQuan": "Văn phòng Đăng ký đất đai TP.HCM (chi nhánh) qua Bộ phận Một cửa; cơ quan thuế",
+    "thoiHan": "Theo Quyết định 44/2026/QĐ-UBND",
+    "cc": [
+     "QD44",
+     "TNCN",
+     "LPTB"
+    ]
+   },
+   {
+    "ten": "Nhận sổ đã cập nhật tên người mua",
+    "viec": "Kiểm tra lại thông tin trên trang bổ sung hoặc sổ mới.",
+    "coQuan": "Văn phòng Đăng ký đất đai TP.HCM (chi nhánh) qua Bộ phận Một cửa",
+    "thoiHan": "—",
+    "cc": []
+   }
+  ],
+  "tach-thua": [
+   {
+    "ten": "Kiểm tra điều kiện tách thửa",
+    "viec": "Diện tích, kích thước tối thiểu theo khu vực; lối đi; phần vướng lộ giới, hành lang; quyết định thu hồi; quy hoạch 1/500.",
+    "coQuan": "Tự kiểm tra / tư vấn",
+    "thoiHan": "—",
+    "cc": [
+     "QD67",
+     "LDD",
+     "NQ254"
+    ]
+   },
+   {
+    "ten": "Đo đạc, lập bản vẽ tách thửa",
+    "viec": "Bản vẽ tách thửa (Mẫu 22) do Văn phòng đăng ký đất đai hoặc đơn vị đo đạc có giấy phép lập.",
+    "coQuan": "Đơn vị đo đạc có giấy phép",
+    "thoiHan": "Theo hợp đồng dịch vụ",
+    "cc": [
+     "QD44"
+    ]
+   },
+   {
+    "ten": "Nộp hồ sơ tại Bộ phận Một cửa",
+    "viec": "Đơn đề nghị tách, hợp thửa (Mẫu 21), bản vẽ tách thửa, sổ gốc, cam kết cho đi qua của chủ đất liền kề (nếu cần lối ra đường công cộng).",
+    "coQuan": "Bộ phận Một cửa",
+    "thoiHan": "Nhận phiếu hẹn",
+    "cc": [
+     "QD44"
+    ]
+   },
+   {
+    "ten": "Kiểm tra điều kiện, đánh số thửa",
+    "viec": "Không đủ điều kiện: trả hồ sơ, nêu lý do trong 3 ngày làm việc. Đủ điều kiện: cấp số thửa, ký bản vẽ trong 5 ngày làm việc.",
+    "coQuan": "Văn phòng Đăng ký đất đai TP.HCM (chi nhánh) qua Bộ phận Một cửa",
+    "thoiHan": "3–5 ngày làm việc",
+    "cc": [
+     "QD44"
+    ]
+   },
+   {
+    "ten": "Chỉnh lý hồ sơ, cấp Giấy chứng nhận cho từng thửa",
+    "viec": "Nếu tách để chuyển nhượng, tặng cho thì làm tiếp đăng ký biến động sang tên.",
+    "coQuan": "Văn phòng Đăng ký đất đai TP.HCM (chi nhánh) qua Bộ phận Một cửa",
+    "thoiHan": "Toàn thủ tục không quá 12 ngày làm việc",
+    "cc": [
+     "QD44"
+    ]
+   }
+  ],
+  "hop-thua": [
+   {
+    "ten": "Kiểm tra điều kiện hợp thửa",
+    "viec": "Các thửa liền kề; mục đích, thời hạn, người sử dụng; phần vướng lộ giới; điều kiện theo Quyết định 67/2026.",
+    "coQuan": "Tự kiểm tra / tư vấn",
+    "thoiHan": "—",
+    "cc": [
+     "QD67",
+     "LDD"
+    ]
+   },
+   {
+    "ten": "Đo đạc, lập bản vẽ hợp thửa",
+    "viec": "Bản vẽ (Mẫu 22) do Văn phòng đăng ký đất đai hoặc đơn vị đo đạc có giấy phép lập.",
+    "coQuan": "Đơn vị đo đạc có giấy phép",
+    "thoiHan": "Theo hợp đồng dịch vụ",
+    "cc": [
+     "QD44"
+    ]
+   },
+   {
+    "ten": "Nộp hồ sơ tại Bộ phận Một cửa",
+    "viec": "Đơn Mẫu 21, bản vẽ, sổ gốc của các thửa.",
+    "coQuan": "Bộ phận Một cửa",
+    "thoiHan": "Nhận phiếu hẹn",
+    "cc": [
+     "QD44"
+    ]
+   },
+   {
+    "ten": "Kiểm tra, đánh số thửa mới và cấp Giấy chứng nhận",
+    "viec": "Cập nhật hồ sơ địa chính, cấp một Giấy chứng nhận cho thửa sau hợp.",
+    "coQuan": "Văn phòng Đăng ký đất đai TP.HCM (chi nhánh) qua Bộ phận Một cửa",
+    "thoiHan": "Theo Quyết định 44/2026/QĐ-UBND",
+    "cc": [
+     "QD44"
+    ]
+   }
+  ],
+  "chuyen-muc-dich": [
+   {
+    "ten": "Kiểm tra quy hoạch sử dụng đất",
+    "viec": "Phần đất xin chuyển phải phù hợp quy hoạch sử dụng đất / quy hoạch đô thị đã duyệt.",
+    "coQuan": "UBND phường/xã; tra cứu quy hoạch",
+    "thoiHan": "—",
+    "cc": [
+     "LDD"
+    ]
+   },
+   {
+    "ten": "Nộp đơn đề nghị chuyển mục đích",
+    "viec": "Đơn Mẫu 02 kèm Giấy chứng nhận; trích lục hoặc phiếu đo đạc chỉnh lý thửa đất.",
+    "coQuan": "Bộ phận Một cửa",
+    "thoiHan": "Nhận phiếu hẹn",
+    "cc": [
+     "QD44"
+    ]
+   },
+   {
+    "ten": "Thẩm tra, xác định giá đất, chuyển thông tin thuế",
+    "viec": "Cơ quan chuyên môn về nông nghiệp và môi trường thẩm tra, xác định giá đất, gửi phiếu chuyển thông tin (Mẫu 10) sang cơ quan thuế.",
+    "coQuan": "Cơ quan chuyên môn về nông nghiệp và môi trường; cơ quan thuế",
+    "thoiHan": "Theo Quyết định 44/2026/QĐ-UBND",
+    "cc": [
+     "QD44",
+     "BGD"
+    ]
+   },
+   {
+    "ten": "Quyết định cho phép chuyển mục đích",
+    "viec": "Với hộ gia đình, cá nhân: Chủ tịch UBND cấp xã quyết định.",
+    "coQuan": "Chủ tịch UBND phường/xã",
+    "thoiHan": "Theo Quyết định 44/2026/QĐ-UBND",
+    "cc": [
+     "QD44"
+    ]
+   },
+   {
+    "ten": "Nộp tiền sử dụng đất",
+    "viec": "Theo thông báo của cơ quan thuế; nếu thuộc diện giảm theo Nghị quyết 254 phải chọn và cam kết thửa áp dụng trong đơn.",
+    "coQuan": "Cơ quan thuế",
+    "thoiHan": "Theo thông báo nộp tiền",
+    "cc": [
+     "NQ254",
+     "ND50"
+    ]
+   },
+   {
+    "ten": "Chỉnh lý Giấy chứng nhận",
+    "viec": "Cập nhật mục đích sử dụng mới trên sổ.",
+    "coQuan": "Văn phòng Đăng ký đất đai TP.HCM (chi nhánh) qua Bộ phận Một cửa",
+    "thoiHan": "—",
+    "cc": [
+     "QD44"
+    ]
+   }
+  ],
+  "xay-dung": [
+   {
+    "ten": "Xác định có phải xin phép không",
+    "viec": "Đối chiếu ngưỡng miễn phép (dưới 7 tầng, tổng sàn dưới 500 m²) và khu vực đặt khu đất.",
+    "coQuan": "UBND phường/xã",
+    "thoiHan": "—",
+    "cc": [
+     "LXD"
+    ]
+   },
+   {
+    "ten": "Lập bản vẽ thiết kế",
+    "viec": "Bản vẽ thể hiện tuân thủ chỉ tiêu quy hoạch, quy chế kiến trúc (mật độ, tầng cao, khoảng lùi).",
+    "coQuan": "Đơn vị thiết kế",
+    "thoiHan": "Theo hợp đồng dịch vụ",
+    "cc": [
+     "QD56",
+     "QCVN01"
+    ]
+   },
+   {
+    "ten": "Nộp hồ sơ cấp giấy phép xây dựng",
+    "viec": "Đơn, giấy tờ đất, bản vẽ thiết kế; nộp trực tuyến hoặc tại Bộ phận Một cửa.",
+    "coQuan": "UBND phường/xã (nhà ở riêng lẻ)",
+    "thoiHan": "Tối đa 7 ngày làm việc",
+    "cc": [
+     "LXD",
+     "GPXD7"
+    ]
+   },
+   {
+    "ten": "Khởi công và thi công",
+    "viec": "Thi công đúng giấy phép; cơ quan quản lý trật tự đô thị kiểm tra theo các mốc móng, tầng, khoảng lùi.",
+    "coQuan": "Chủ nhà, nhà thầu",
+    "thoiHan": "—",
+    "cc": [
+     "LXD"
+    ]
+   },
+   {
+    "ten": "Nghiệm thu, rồi đăng ký nhà vào sổ",
+    "viec": "Chuyển sang thủ tục Hoàn công.",
+    "coQuan": "—",
+    "thoiHan": "—",
+    "cc": []
+   }
+  ],
+  "hoan-cong": [
+   {
+    "ten": "Nghiệm thu hoàn thành công trình",
+    "viec": "Bản vẽ hoàn công, biên bản nghiệm thu; đối chiếu với giấy phép xây dựng.",
+    "coQuan": "Chủ nhà, nhà thầu, đơn vị thiết kế",
+    "thoiHan": "—",
+    "cc": [
+     "LXD"
+    ]
+   },
+   {
+    "ten": "Lập sơ đồ nhà, công trình",
+    "viec": "Đo vẽ hiện trạng nhà để thể hiện trên Giấy chứng nhận.",
+    "coQuan": "Đơn vị đo đạc có giấy phép",
+    "thoiHan": "Theo hợp đồng dịch vụ",
+    "cc": [
+     "ND101"
+    ]
+   },
+   {
+    "ten": "Nộp hồ sơ đăng ký bổ sung nhà ở",
+    "viec": "Đơn Mẫu 18, sổ gốc, giấy phép xây dựng (hoặc giấy tờ thay thế), sơ đồ nhà.",
+    "coQuan": "Văn phòng Đăng ký đất đai TP.HCM (chi nhánh) qua Bộ phận Một cửa",
+    "thoiHan": "Theo Quyết định 44/2026/QĐ-UBND",
+    "cc": [
+     "QD44",
+     "ND101"
+    ]
+   },
+   {
+    "ten": "Nộp lệ phí trước bạ phần nhà",
+    "viec": "Theo thông báo của cơ quan thuế.",
+    "coQuan": "Cơ quan thuế",
+    "thoiHan": "Theo thông báo nộp tiền",
+    "cc": [
+     "LPTB"
+    ]
+   },
+   {
+    "ten": "Chỉnh lý hoặc cấp Giấy chứng nhận mới",
+    "viec": "Sổ thể hiện nhà ở (diện tích xây dựng, sàn, kết cấu, số tầng).",
+    "coQuan": "Văn phòng Đăng ký đất đai TP.HCM (chi nhánh) qua Bộ phận Một cửa",
+    "thoiHan": "—",
+    "cc": [
+     "ND101"
+    ]
+   }
+  ]
+ }
+}

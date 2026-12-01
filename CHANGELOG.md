@@ -2,6 +2,14 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.74.0 · 01/12/2026 — Tra soát nhà đất (bản nháp, khung RELI tinh gọn)
+- **Tú giao:** đưa bộ RELI vào chuỗi công cụ chọn BĐS; tinh gọn nội dung, tránh trùng; khách nhập chỉ số sổ + nhu cầu để biết lịch sử, tình trạng, hiện trạng, quy hoạch, pháp lý, hệ số xây dựng, trình tự, chi phí dự báo; mỗi trang xuất riêng được, xuất được cả bộ.
+- **Trang mới `/tra-soat-nha-dat/`** (chưa công bố: không trong menu, noindex, không vào sitemap). 12 chuyên đề × 12 trường của RELI rút còn 8 trang cố định + Tổng hợp + Phụ lục căn cứ; 4 thang chấm rút còn 1 nhãn mỗi dòng.
+- **Tự tính theo quy định TP.HCM tại 01/12/2026:** tách thửa theo QĐ 67/2026 (5 khu vực, 168 phường/xã, tự nhận khu vực từ tên phường); tiền chuyển mục đích 30/50/100% theo NQ 254/2025; mật độ, hệ số sử dụng đất theo QCVN 01:2021; ngưỡng miễn phép Luật Xây dựng 2025; giấy phép 7 ngày làm việc; thuế TNCN 2%, lệ phí trước bạ 0,5%, phí công chứng TT 257/2016; trình tự theo QĐ 44/2026.
+- **Xuất PDF A4:** từng trang hoặc cả bộ (bìa, mục lục, mỗi trang một tờ).
+- **Gửi hồ sơ cho Tú:** `/api/tra-soat` (email, WhatsApp, Sheet; bản sao cho khách). Ảnh sổ nhận qua Zalo, không qua web.
+- Đơn giá dịch vụ (đo đạc, thiết kế, xây dựng) là số tham khảo, chờ Tú duyệt.
+
 ## Nội dung · 01/12/2026 (2) — Bài Salacia Villas
 - **Tú giao:** làm nội dung dự án Salacia từ hồ sơ, cập nhật bản tính căn vào bài.
 - Bài `salasia-phu-my` chuyển từ bản chờ sang **xuất bản**, viết theo khung dự án 01–04 từ brochure, leaflet, bảng giá đại lý 20/10/2026 và hai CSBH 10/08/2026; thông tin hạ tầng đã kiểm chứng (cao tốc Biên Hòa – Vũng Tàu thông toàn tuyến 18/5/2026, sân bay Long Thành dự kiến khai thác thương mại 24/12/2026, trung tâm thương mại 5 tầng khởi công 05/04/2026).

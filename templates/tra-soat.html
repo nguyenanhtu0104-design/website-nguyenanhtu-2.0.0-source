@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" data-base="{{base}}" data-ver="{{version}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="{{themeColor}}">
+<title>Tra soát nhà đất: pháp lý, quy hoạch, thủ tục, chi phí | Nguyễn Anh Tú</title>
+<meta name="description" content="Nhập chỉ số trên sổ và nhu cầu (tra soát, tách thửa, hợp thửa, chuyển mục đích, xây dựng, hoàn công) để biết điều kiện pháp lý, hệ số xây dựng, trình tự thủ tục và chi phí dự báo tại TP.HCM.">
+<link rel="canonical" href="{{canonical}}">
+{{robots}}<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:locale" content="{{locale}}">
+<meta property="og:title" content="Tra soát nhà đất">
+<meta property="og:description" content="Điều kiện pháp lý, hệ số xây dựng, thủ tục và chi phí dự báo cho thửa đất của bạn.">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{ogImage}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{base}}assets/images/site/nat-logo-96-v2.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+{{fontsLink}}
+<link rel="stylesheet" href="{{base}}assets/css/main.css?v={{version}}">
+<link rel="stylesheet" href="{{base}}assets/css/tra-soat.css?v={{version}}">
+</head>
+<body>
+{{nav}}
+<main class="ts" id="ts" data-cong-bo="{{congBo}}">
+  <p class="ts-kick no-print">Công cụ chọn BĐS · Khung {{phienBan}} · TP.HCM</p>
+  <h1 class="no-print">Tra soát nhà đất</h1>
+  <p class="ts-lead no-print">Mỗi thửa đất có một câu chuyện riêng: nó đến từ đâu, đang vướng gì, quy hoạch định làm gì với nó, và bạn được phép làm gì trên đó. Nhập các chỉ số in trên sổ cùng việc bạn cần làm. Công cụ trả ngay điều kiện pháp lý, hệ số xây dựng, trình tự và chi phí dự báo; phần lịch sử, tình trạng, quy hoạch Tú tra cứu khi nhận hồ sơ.</p>
+  {{banner}}
+  <noscript><p class="ts-nhap">Công cụ cần JavaScript. Bạn có thể nhắn Zalo 0978 618 149 để Tú tra soát trực tiếp.</p></noscript>
+  <div id="tsApp"></div>
+</main>
+<script type="application/json" id="tsData">{{data}}</script>
+<script src="{{base}}assets/js/tra-soat.js?v={{version}}" defer></script>
+</body>
+</html>
