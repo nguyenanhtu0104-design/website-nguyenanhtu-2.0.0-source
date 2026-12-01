@@ -2,9 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## 2.73.0 · 01/12/2026 — Gom thanh menu thành nhóm; Bản đồ quy hoạch thêm 7 tờ (đủ 23 tờ)
-- **Thanh menu** gom lại: "Công cụ chọn BĐS" (Tìm nhà & ký gửi, Bộ đánh giá BĐS, Bản tính tài chính) và "Nghiên cứu" (World Atlas, Atlas VietNam, Chỉ số đô thị). Nhật san, Bản đồ, YouTube, Liên hệ giữ nguyên. Nhóm sáng màu khi đang ở một trang con của nhóm. Công tắc `congBo` của Tìm nhà và Đánh giá vẫn gỡ đúng mục trong nhóm khi đặt `false`. Đường dẫn các trang không đổi.
-- **Bản đồ quy hoạch** (TP.HCM) thêm 7 tờ: 01 vị trí và liên hệ vùng; 02 hiện trạng phát triển không gian; 03 hiện trạng hệ thống giao thông; 04 đánh giá tổng hợp đất xây dựng; 09 cấp nước; 11 hạ tầng khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số; 14 quản lý chất thải rắn và nghĩa trang. Thư viện nay có 23 tờ, xếp theo số tờ. Cắt ô ảnh cùng cách các tờ trước (một nửa độ phân giải bản in, webp).
+## Nội dung · 01/12/2026 (2) — Bài Salacia Villas
+- **Tú giao:** làm nội dung dự án Salacia từ hồ sơ, cập nhật bản tính căn vào bài.
+- Bài `salasia-phu-my` chuyển từ bản chờ sang **xuất bản**, viết theo khung dự án 01–04 từ brochure, leaflet, bảng giá đại lý 20/10/2026 và hai CSBH 10/08/2026; thông tin hạ tầng đã kiểm chứng (cao tốc Biên Hòa – Vũng Tàu thông toàn tuyến 18/5/2026, sân bay Long Thành dự kiến khai thác thương mại 24/12/2026, trung tâm thương mại 5 tầng khởi công 05/04/2026).
+- Mục **Giỏ hàng & bản tính từng căn**: bảng 18 căn đang mở bán (giá công bố, giá thấp nhất theo chính sách, mỗi mã căn mở thẳng phiếu tính trên sa bàn), hai bản tính mẫu D3-23 và D1-02 theo 4 phương thức, số liệu sinh từ cùng bộ tính của sa bàn. 18 ảnh mới, ảnh OG làm lại, dải số liệu `facts`.
+- Thang điểm 1–5 chưa đưa vào, chờ Tú chấm.
+- Sa bàn Salacia: sửa diện tích đất Grand Villas trên thẻ mô tả thành 297–412 m² theo brochure.
 
 ## 2.72.0 · 01/12/2026 — Sa bàn Salacia Villas: dự án biệt thự trên khung sa bàn riêng
 - **Tú giao:** đánh dấu Salacia Villas trên bản đồ, dựng khối, layout, mặt bằng trên Tìm nhà; làm bản tính, giỏ hàng, mã căn, giá bán đầy đủ; căn có trong bảng giá là căn đang mở bán, làm nổi trong giỏ hàng.

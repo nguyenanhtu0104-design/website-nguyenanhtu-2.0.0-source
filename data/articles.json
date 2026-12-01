@@ -2023,35 +2023,54 @@
   {
     "id": "salasia",
     "slug": "salasia-phu-my",
-    "status": "stub",
+    "status": "published",
     "title": "Salacia Villas",
-    "subtitle": "Vệ Tinh Sân Bay Long Thành · Đang cập nhật",
-    "icon": "🏢",
+    "subtitle": "Tân Thành (Phú Mỹ) · VinaLiving · 333 biệt thự · Bàn giao 2027–2030",
+    "icon": "🏡",
     "category": "du-an-chon-loc",
     "parent": "vung-ve-tinh-san-bay-long-thanh",
     "tags": [
       "du-an-chon-loc",
-      "vung-ve-tinh-san-bay-long-thanh",
-      "dang-cap-nhat"
+      "vung-ve-tinh-san-bay-long-thanh"
     ],
-    "description": "Phân tích chi tiết về dự án Salacia Villas (Phú Mỹ) đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Khu biệt thự 7,2 ha của VinaLiving trên trục Trần Phú, phường Tân Thành: 333 căn, sổ hồng từng lô, giỏ hàng 18 căn và bản tính theo hai chính sách 10/08/2026.",
+    "thumbnail": "salasia-phu-my/01",
+    "heroImage": "salasia-phu-my/01",
     "publishedDate": "2026-09-28",
     "updatedDate": "2026-12-01",
     "author": "nguyen-anh-tu",
     "content": "content/articles/salasia-phu-my.html",
-    "relatedArticles": [],
-    "seoTitle": "Salacia Villas Phú Mỹ — Vệ Tinh Sân Bay Long Thành",
-    "seoDescription": "Phân tích chi tiết về dự án Salacia Villas (Phú Mỹ) đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "vung-ve-tinh-san-bay-long-thanh"
+    ],
+    "seoTitle": "Salacia Villas Phú Mỹ: Giá, Chính Sách, Giỏ Hàng 2026",
+    "seoDescription": "Salacia Villas (VinaLiving) tại phường Tân Thành: 333 biệt thự, giá từ 4,85 tỷ, chính sách Thương Cảng và Tích lũy nhỏ, bản tính từng căn, SWOT.",
     "ogImage": "assets/images/og/salasia-phu-my.jpg",
-    "section": "🏛️ Dự Án Chọn Lọc",
+    "section": "🏛️ Tân Thành · Cửa Ngõ Cảng Biển",
     "accent": "#b05040",
-    "searchKeywords": "Salacia Villas Salasia Phú Mỹ Vũ Việt Vinaliving biệt thự Vệ Tinh Sân Bay Long Thành",
+    "searchKeywords": "Salacia Villas Salasia Phú Mỹ Tân Thành Hắc Dịch Tóc Tiên đường Trần Phú VinaLiving VinaCapital Công ty TNHH MTV Vũ Việt Khu nhà ở Vũ Việt biệt thự nhà phố Town Villas Deluxe Villas Garden Villas Grand Villas 333 căn 7,2 ha mật độ 35% sổ hồng từng lô Neo Classic Super Coral tổ hợp thương mại 5 tầng cảng Cái Mép Thị Vải sân bay Long Thành cao tốc Biên Hòa Vũng Tàu Long Thành Hồ Tràm chính sách Thương Cảng Phồn Vinh Tích lũy nhỏ Tài sản to chiết khấu 3% 5% hỗ trợ lãi suất 8% 24 tháng khai thác cho thuê 25 triệu 30 triệu giỏ hàng bảng giá 15.8.2026 bản tính D3-23 D1-02 SWOT có nên mua",
     "legacy": {
       "source": "v57",
       "panelId": "salasia"
-    }
+    },
+    "facts": [
+      {
+        "n": "7,2 ha",
+        "l": "quy mô · mật độ ~35%"
+      },
+      {
+        "n": "333",
+        "l": "biệt thự · 4 dòng sản phẩm"
+      },
+      {
+        "n": "4,85 tỷ",
+        "l": "giá thấp nhất trong rổ 20/10/2026"
+      },
+      {
+        "n": "12/2028",
+        "l": "bàn giao dãy Tích lũy nhỏ"
+      }
+    ]
   },
   {
     "id": "sun_thanh_da",
