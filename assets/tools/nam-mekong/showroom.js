@@ -104,8 +104,14 @@ function dungThap() {
     // hộp khối khai theo tầng: [x, y, rộng, sâu, góc độ, tầng từ, tầng đến] (toạ độ sa bàn); tháp trên khối đế khai tầng từ > 1
     if (mbk && mbk.hop) {
       const top = Math.max(...mbk.hop.map(b => b[6]));
-      for (const [x, y, w, h, g, t0, t1, ten, ma] of mbk.hop) {
+      for (const [x, y, w, h, g, t0, t1, ten, ma, loai] of mbk.hop) {
         const z0 = t0 > 1 ? donVi(caoM(t0 - 1)) : 0, zt = donVi(caoM(t1)), nm = ten || `${k.ten} · ${t1} tầng`;
+        if (loai && DA && DA.loMinhHoa) {   // lô minh hoạ theo tổng mặt bằng, chưa có bảng hàng (từ 2.78.0)
+          const L = DA.loMinhHoa[loai] || {}, col = L.mau || k.col, name = `${k.ten} · ${L.ten || 'Lô thấp tầng'} · minh hoạ`;
+          t.push({ x, y, w, h, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col, mau: 1, name });
+          t.push({ x, y, w: w * .9, h: h * .9, rot: rad(g), z0: zt, z: zt + donVi(1), khoi: k.zone, zone: k.zone, col: col.map(v => v * .8), mau: 1, name });
+          continue;
+        }
         if (ma) {   // lô thấp tầng: chạm vào là mở thẻ căn
           const c = canQuyMa(ma), mo = canMoBan(c), col = mo ? (MAU_LOAI[c.loai] || k.col) : MAU_TRANG;
           const name = c ? `${ma} · ${tenLoai(c.loai)} · ${mo ? 'đang mở bán' : 'chưa mở bán'}` : nm;
@@ -445,7 +451,7 @@ function sunNow() {
 
 /* ---------- camera ---------- */
 // Kéo xa nhất khoảng 7,9 km để thấy cả Thành phố mới Bình Dương quanh dự án.
-const XA_NHAT = 7900;
+const XA_NHAT = (DA && DA.xaNhat) || 7900;
 // Toàn cảnh: khung cả Nam Mekong (vòng xoay A1) và Artisan Park (Lê Hoàn), cách nhau khoảng 470 m.
 const HOME = { tx: 318, ty: PLAN_H - 115, tz: 20, dist: 980, yaw: .62, pitch: .8 };
 if (DA && DA.home) Object.assign(HOME, DA.home);
@@ -488,6 +494,7 @@ function zoneView(key, type = -1) {
     return { tx: (x0 + x1) / 2, ty: W((y0 + y1) / 2), tz: 6, dist: Math.min(900, span * .95), pitch: .85, yaw: T.yaw };
   }
   if (key === 'artisan') { const [x, y] = apTam(); return { tx: x, ty: W(y), tz: 6, dist: innerWidth < 860 ? 470 : 400, pitch: .78, yaw: T.yaw }; }
+  if (DA && DA.khuView && DA.khuView[key]) return { ...DA.khuView[key], yaw: T.yaw };
   const t = TOWERS.filter(o => o.zone === key);
   if (!t.length) return homeView();
   const x = t.reduce((s, o) => s + o.x, 0) / t.length, y = t.reduce((s, o) => s + o.y, 0) / t.length;
@@ -977,7 +984,7 @@ async function loadOsm() {
   state.osm = 'dang'; render();
   try {
     // Lớp gần: trong ranh dự án, nạp z17 trước cho nhanh.
-    await ghepKham(osm, 1.15, 48, 17, 13, true, true);
+    await ghepKham(osm, 1.15, DA && DA.nenToiDa || 48, 17, 13, true, true);
     state.osm = 'xong'; dirty = true; render();
     // Lớp xa: rộng gấp bốn, để thấy biển, Bãi Sau và phố xung quanh. Hỏng cũng không sao.
     // Hai vành ngoài: vành giữa rộng gấp 4,5 khu đất ở z15, vành xa rộng khoảng 28 km ở z13. Hỏng cũng không sao.
@@ -2856,7 +2863,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   if (invData && invData.units) inv = invData;
   if (gref) { GEO = gref; geo.init(gref); }
   else geo.init({ tyLe: { metTrenDonVi: geo.mpu }, huong: { bacSoVoiTrucDocAnh: geo.north }, neo: { lat: geo.lat0, lon: geo.lon0, planX: 488, planY: 268 } });
-  RANH = ranh; CHAN = chan; CAN = canHo; MB = matBang; CS = chinhSachDL; LAYOUT = layoutDL; METRO = metroDL; ART = artDL; CT = ctDL; DAN = danDL;
+  RANH = ranh || (DA && DA.ranh ? { ten: DA.ten, diem: DA.ranh.diem, dienTichHa: DA.ranh.dienTichHa, nguon: DA.ranh.nguon } : null); CHAN = chan; CAN = canHo; MB = matBang; CS = chinhSachDL; LAYOUT = layoutDL; METRO = metroDL; ART = artDL; CT = ctDL; DAN = danDL;
   if (DAN) for (const d of DAN.duAn) { if (!d.tam && d.ll && geo.ok) { const [wx, wy] = geo.world(d.ll[0], d.ll[1]); d.tam = [wx, PLAN_H - wy]; } d.xoay = d.xoay || 0; }
   // công trình mốc khai theo toạ độ (sa bàn vùng): khối tính bằng mét Đông/Bắc so với ll
   if (CT) for (const c of CT.congTrinh) if (c.ll && c.khoiM && geo.ok) {

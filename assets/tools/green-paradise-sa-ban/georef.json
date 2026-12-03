@@ -1,0 +1,63 @@
+{
+ "duAn": "Vinhomes Green Paradise",
+ "trangThai": "giai-tu-3-ghim-tu-gui",
+ "phuongPhap": "Phép đồng dạng giải từ 3 ghim Tú gửi 03/12/2026 (nút giao đã thi công, nhìn trên ảnh vệ tinh Google mới), mỗi ghim khớp với một nút giao trên tổng mặt bằng (ảnh 7900×5588 px): ghim 1 = nút giao 'Đi trung tâm TP.HCM' với đại lộ ven biển; ghim 2 = vòng xoay đường Tương Lai gần Welcome Park; ghim 3 = nút giao đại lộ ven biển với đường Hải Vương (góc VAP).",
+ "ghim": [
+  {
+   "ll": [
+    10.388513960313986,
+    106.92789421785567
+   ],
+   "banVe": [
+    2660,
+    2643
+   ]
+  },
+  {
+   "ll": [
+    10.385238584704092,
+    106.9327393267816
+   ],
+   "banVe": [
+    2891,
+    2799
+   ]
+  },
+  {
+   "ll": [
+    10.37642140950554,
+    106.90030543754882
+   ],
+   "banVe": [
+    1396,
+    3206
+   ]
+  }
+ ],
+ "tyLe": {
+  "metTrenDiemAnh": 2.3821,
+  "xoayDo": -0.12
+ },
+ "nghiemThu": {
+  "lechGhimM": [
+   [
+    -11,
+    -2
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    2,
+    -1
+   ]
+  ],
+  "doiChieuPhiaDong": "So với mốc tự chọn trên ảnh vệ tinh Esri ở phía đông (cách ghim 5–9 km): mũi đông bắc Green Bay lệch khoảng 100 m, góc Cửa Phai khoảng 360 m. Ba ghim cùng nằm ở phía tây nên sai số tăng dần về phía đông; cần 1–2 ghim ở Green Bay hoặc Paradise để khoá.",
+  "luuY": "Không công bố số đo khoảng cách, diện tích suy từ phép chiếu này (§14). Lô dựng theo dãy trên tổng mặt bằng, bề ngang lô quy ước (liền kề 5 m, song lập 10 m, đơn lập 15 m, lô chưa công bố loại hình 7 m), chưa phải mặt bằng phân lô."
+ },
+ "nguonLo": {
+  "greenBay": "MB KHU B MỚI CẬP NHẬT.jpg (11811×8268 px), khớp vào tổng mặt bằng A0 bằng 357 cặp điểm SIFT, đồng dạng, tỷ lệ 0,3045, không xoay; 0,2865 m/điểm ảnh",
+  "a0": "251025.TMB.A0 Green Paradise.Tong.jpg (20000×14147 px) trùng khít ảnh tổng mặt bằng tiến độ (tỷ lệ 2,5316, lệch 0); 0,941 m/điểm ảnh"
+ }
+}

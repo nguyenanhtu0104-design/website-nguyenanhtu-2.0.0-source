@@ -2,6 +2,19 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.78.0 · 03/12/2026 — Tìm nhà: sa bàn minh hoạ Vinhomes Green Paradise
+- **Tú giao:** dựng khối, chia mặt bằng Vinhomes Green Paradise trên Tìm nhà; chọn dựng toàn dự án dạng minh hoạ (chưa có bảng hàng) và để Claude tự khớp theo bờ biển.
+- Sa bàn mới `assets/tools/green-paradise-sa-ban/` theo khung Nam Mekong: 4 phân khu (Haven Bay, Green Bay, Grand Island, Paradise theo keyplan), khoảng 12.159 lô thấp tầng tô màu liền kề / song lập / đơn lập / lô chưa công bố loại hình. Nguồn lô: **The Green Bay** tách từng lô trên tổng mặt bằng khu B (bản Tú gửi 03/12/2026, đúng hình từng lô; dãy chưa tách được thì chia đều theo bề ngang quy ước); **Haven Bay** tách từng lô trên tổng mặt bằng A0 (251025.TMB.A0); **Grand Island, Paradise** là lô nền kẻ ô chưa công bố loại hình, xếp theo dãy với bề ngang quy ước. 9 khối khách sạn, tiện ích có số tầng ghi trên tổng mặt bằng (Ritz-Carlton, Vinpearl Themed Hotel, InterContinental, Grand Hyatt & Marriott, KS 25 tầng, toà văn phòng 15 tầng, tháp 108 tầng, Vinmec 7 tầng, Vincom Plaza 4 tầng).
+- Định vị giải từ 3 ghim Tú gửi (nút giao đã thi công): lệch tại ghim dưới 12 m; phía đông xa ghim còn lệch 100–360 m so với mốc tự chọn trên ảnh vệ tinh, chờ thêm ghim. Ranh vẽ theo keyplan, chỉ tham chiếu. Chi tiết trong `georef.json`.
+- `showroom.js`: thêm lô minh hoạ (`SB_DA.loMinhHoa`), góc bay theo phân khu (`khuView`), ranh khai trong trang (`ranh`), số ô ảnh lớp gần (`nenToiDa`), kéo xa nhất (`xaNhat`). Các sa bàn cũ không đổi (Nam Mekong, Salacia chạy `tests/sa_ban_luong.py` đạt).
+- `data/project-inventory.json`: Vinhomes Green Paradise có sa bàn; ảnh đại diện chụp từ khối 3D.
+- PROJECT_RULES: §17.2 bước 11, §14.
+
+## Nội dung · 03/12/2026 — Vinhomes Green Paradise: cập nhật tiến độ tiện ích 11/2026
+- **Tú gửi** thư mục Drive "Cập nhật tiến độ dự án" (ảnh tổng mặt bằng kèm tiến độ tiện ích 11/11/2026, video tiến độ tháng 10/2026, video thô Vịnh Ngọc 21/11/2026).
+- Bài `vinhome-green-paradise`: thêm mục "Cập nhật tiến độ tiện ích · 11/2026" trước SWOT: ảnh tổng mặt bằng (03, cắt bỏ phần tiêu đề, hotline CĐT và ảnh tiện ích; tông ấm 70%), bảng 4 phân khu, bảng mốc khai trương, bảng tiến độ chi tiết theo nhóm, liên kết video tiến độ tháng 10/2026 (Drive, tab mới). Ghi rõ là mốc kế hoạch (§8.1).
+- Video thô Vịnh Ngọc (2,4 GB) không đưa lên web.
+
 ## 2.77.0 · 03/12/2026 — Bản đồ: lớp "Dự án theo chủ đầu tư" (CapitaLand)
 - **Tú giao:** định vị các dự án CapitaLand ở Đông Nam Bộ và đưa thông tin lên bản đồ; phần chi tiết để dành cho Tìm nhà sau.
 - Bản đồ dự án & metro thêm mục **Dự án theo chủ đầu tư** (mặc định ẩn): chọn chủ đầu tư, danh sách dự án, bấm để bay tới; popup có CĐT, vị trí, quy mô, mở bán, bàn giao, giá (ghi rõ giá ra mắt hay giá rao thứ cấp, kèm thời điểm) và nguồn. Tìm "capitaland" trong ô tìm kiếm ra đủ dự án.

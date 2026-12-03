@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#12100d">
+<title>Vinhomes Green Paradise · Sa bàn 3D tổng mặt bằng | Nguyễn Anh Tú</title>
+<meta name="description" content="Sa bàn 3D Vinhomes Green Paradise Cần Giờ trên ảnh vệ tinh thật: bốn phân khu, các dãy liền kề, song lập, đơn lập và khối khách sạn, tiện ích dựng minh hoạ theo tổng mặt bằng.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vinhomes Green Paradise · Sa bàn 3D">
+<meta property="og:description" content="Sa bàn 3D Vinhomes Green Paradise Cần Giờ trên ảnh vệ tinh thật: bốn phân khu, các dãy liền kề, song lập, đơn lập và khối khách sạn, tiện ích dựng minh hoạ theo tổng mặt bằng.">
+<meta property="og:image" content="https://nguyenanhtu.vn/assets/tools/green-paradise-sa-ban/anh-chia-se.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../nam-mekong/showroom.css?v=2.78.0">
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="Sa bàn 3D Vinhomes Green Paradise">
+    <canvas id="gl" tabindex="0" aria-label="Sa bàn 3D Vinhomes Green Paradise trên nền bản đồ thật. Kéo để di chuyển, cuộn hoặc chụm hai ngón để thu phóng, chạm vào khối để bóc tầng trên nền bản đồ thật. Kéo để di chuyển, cuộn hoặc chụm hai ngón để thu phóng, chạm vào khối để xem hồ sơ. Có thể dùng danh sách căn bên cạnh thay cho thao tác chạm."></canvas>
+    <div id="labels"></div>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <div id="tip" hidden></div>
+    <p id="touchHint" hidden><b>Chạm</b> để chọn căn · <b>Kéo</b> để di chuyển · <b>Hai ngón</b> chụm hoặc mở để phóng to, thu nhỏ</p>
+
+    <header class="topbar">
+      <a class="tb back" href="/tim-nha/" target="_top" aria-label="Về Tìm nhà">←</a>
+      <div class="title"><b>Vinhomes Green Paradise</b><span>Cần Giờ, TP.HCM · 2.870 ha · khối minh hoạ</span></div>
+      <button class="tb" id="bNight" aria-pressed="false">☾ <span>Tối</span></button>
+      <button class="tb" id="bLabels" aria-pressed="false">👁 <span>Ẩn thông số</span></button>
+    </header>
+
+    <nav class="zonebar" id="zoneChips" aria-label="Chọn phân khu"></nav>
+
+    <nav class="rail" id="rail" aria-label="Công cụ">
+      <button class="rb" data-rail="cart"><i><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.6 11.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i><em id="railCart">0</em><span>Rổ giá</span></button>
+      <button class="rb" data-rail="floors"><i><svg viewBox="0 0 24 24"><path d="M3 18h18M3 13h18M3 8h18"/><path d="M8 8V5h8v3"/></svg></i><span>Mặt cắt</span></button>
+      <button class="rb" data-rail="env"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></i><span>Nắng</span></button>
+      <button class="rb" data-rail="metro"><i><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 16l-2 4M15 16l2 4M8.5 13.5h.01M15.5 13.5h.01"/></svg></i><span>Quanh dự án</span></button>
+      <button class="rb" data-rail="blocks"><i><svg viewBox="0 0 24 24"><path d="M4 20V9l5-3 5 3v11"/><path d="M14 20V12l6-2v10"/><path d="M4 20h16"/></svg></i><span>Khối 3D</span></button>
+    </nav>
+
+    <nav class="floors" id="floorRail" hidden aria-label="Chọn cao độ cắt"></nav>
+
+    <div class="tools" role="group" aria-label="Thu phóng">
+      <button type="button" id="bIn" aria-label="Phóng to">＋</button>
+      <button type="button" id="bOut" aria-label="Thu nhỏ">－</button>
+    </div>
+
+    <div id="compass" aria-hidden="true">
+      <svg viewBox="-50 -50 100 100" width="74" height="74">
+        <circle r="46" fill="#0b0a08cc" stroke="#3d382d"/>
+        <g id="cRose">
+          <path d="M0-40 8-6 0 2 -8-6Z" fill="#e9c683"/><path d="M0 40 8 6 0-2 -8 6Z" fill="#7b7466"/>
+          <text y="-30" text-anchor="middle" font-size="13" font-weight="700" fill="#12100d">B</text>
+        </g>
+        <g id="cSun" style="display:none"><circle cy="-38" r="5.5" fill="#ffd45e"/><circle cy="-38" r="10" fill="#ffd45e" opacity=".25"/></g>
+      </svg>
+    </div>
+
+    <footer class="bottombar">
+      <button class="bb" id="bNorth">▲ <span>Bắc</span></button>
+      <button class="bb" id="bHome">↻ <span>Toàn cảnh</span></button>
+      <div class="bb docao" role="group" aria-label="Góc nhìn theo độ cao">
+        <span class="mute">Độ cao <b id="doCao">—</b></span>
+        <button type="button" data-docao="500" title="Nhìn từ độ cao 500 m">500 m</button>
+        <button type="button" data-docao="1000" title="Nhìn từ độ cao 1 km">1 km</button>
+      </div>
+      <div class="bb time"><b id="clock">—</b><input id="sunh" type="range" min="0" max="143" step="1" aria-label="Giờ trong ngày để xem hướng nắng"></div>
+      <button class="bb" id="bBase" hidden>🗺 <span id="baseName">Bản đồ</span></button>
+      <button class="bb" id="bRanh" aria-pressed="true">⬠ <span>Ranh đất</span></button>
+    </footer>
+    <p class="caption" id="caption"></p>
+
+    <div id="nogl" hidden>
+      <b>Trình duyệt chưa bật được đồ họa 3D.</b>
+      <span>Anh/chị vẫn chọn căn, thêm vào giỏ và gửi yêu cầu bằng danh sách bên cạnh.</span>
+    </div>
+  </section>
+
+  <aside id="panel" aria-label="Chọn căn, bản tính và tham vấn">
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div id="pane" role="tabpanel" tabindex="-1"></div>
+    <div id="flow" class="flow" aria-label="Căn đã chọn và chat với tư vấn"></div>
+  </aside>
+</div>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ">
+  <button type="button" id="lbClose" aria-label="Đóng">×</button>
+  <img id="lbImg" alt="">
+</div>
+<noscript><p style="padding:20px;color:#eee">Trang này cần JavaScript để hiện sa bàn và giỏ hàng. Liên hệ Zalo 0978 618 149.</p></noscript>
+<script>window.SB_DA = {"ten":"Vinhomes Green Paradise","dc":"Cần Giờ, TP.HCM · 2.870 ha","bai":"/cam-nang/vinhome-green-paradise/","ma":"green-paradise","neo":[10.3830806,106.9504296],"khu":[{"key":"haven-bay","ten":"The Haven Bay · Vịnh Tiên","sub":"771,1 ha · khu A · 3971 lô minh hoạ","col":[0.93,0.78,0.42],"hex":"#edc76b","so":0,"nhan":[-3161.7,1539.8,40]},{"key":"green-bay","ten":"The Green Bay · Vịnh Ngọc","sub":"586,9 ha · khu B · 5374 lô minh hoạ","col":[0.55,0.75,0.55],"hex":"#8cbf8c","so":0,"nhan":[2072.2,-1213.7,40]},{"key":"grand-island","ten":"The Grand Island · Đảo Mặt Trời","sub":"449,8 ha · khu D · 960 lô minh hoạ","col":[0.55,0.7,0.88],"hex":"#8cb3e0","so":0,"nhan":[-943.5,1533.7,40]},{"key":"paradise","ten":"The Paradise · Mũi Danh Vọng","sub":"303,5 ha · khu C · 1854 lô minh hoạ","col":[0.85,0.6,0.7],"hex":"#d999b3","so":0,"nhan":[1983.8,537.6,40]}],"khuView":{"haven-bay":{"tx":-3161.7,"ty":-999.8,"tz":0,"dist":4046,"pitch":0.8},"green-bay":{"tx":2072.2,"ty":1753.7,"tz":0,"dist":2607,"pitch":0.8},"grand-island":{"tx":-943.5,"ty":-993.7,"tz":0,"dist":3067,"pitch":0.8},"paradise":{"tx":1983.8,"ty":2.4,"tz":0,"dist":2227,"pitch":0.8}},"cao":{"tang":3.6,"de":4.2,"soTangDe":1},"tang":["1"],"tangMacDinh":"1","dsTang":[0],"floors":[1],"home":{"tx":-1110.4,"ty":348.6,"tz":0,"dist":12500,"yaw":0,"pitch":1.0},"phuong":180,"loaiTen":{},"mauLoai":{},"maMau":"{toa}-{so}","viDu":"","dtGia":"diện tích đất","banTinh":"/tim-nha/","congTrinh":"/assets/tools/green-paradise-sa-ban/cong-trinh.json?v=2.78.0","oDen":false,"thapTang":true,"chiTrongMacDinh":false,"xaNhat":15000,"nenToiDa":120,"ranh":{"diem":[[10.376385,106.882952],[10.377182,106.90086],[10.379244,106.90587],[10.381406,106.913072],[10.384683,106.919357],[10.388897,106.92805],[10.392175,106.934811],[10.402022,106.95985],[10.406711,106.971887],[10.41184,106.974901],[10.411377,106.975838],[10.403468,106.977017],[10.39602,106.976785],[10.386234,106.972674],[10.38204,106.971116],[10.379251,106.972455],[10.376486,106.981881],[10.377422,106.983813],[10.364418,106.99387],[10.367664,106.989691],[10.367655,106.986361],[10.37091,106.985512],[10.374158,106.981808],[10.376006,106.97711],[10.376921,106.971431],[10.375976,106.966646],[10.372692,106.957982],[10.367077,106.947819],[10.362393,106.937685],[10.360035,106.927148],[10.359079,106.918557],[10.360445,106.908136],[10.364133,106.895886],[10.373405,106.882859]],"dienTichHa":2870,"nguon":"phác theo keyplan và tổng mặt bằng, định vị theo 3 ghim Tú gửi 03/12/2026; chỉ để tham chiếu, không phải ranh pháp lý"},"loMinhHoa":{"Y":{"ten":"Nhà liền kề","mau":[0.96,0.84,0.4]},"P":{"ten":"Biệt thự song lập","mau":[0.62,0.6,0.86]},"K":{"ten":"Biệt thự đơn lập","mau":[0.95,0.55,0.62]},"C":{"ten":"Lô thấp tầng chưa công bố loại hình","mau":[0.9,0.88,0.8]}},"nhanThe":{"toa":"Phân khu","roGia":"Chưa có bảng hàng: các lô dựng minh hoạ theo tổng mặt bằng, chưa chọn được căn."}};</script>
+<script src="../nam-mekong/ban-tinh.js?v=2.78.0"></script>
+<script src="../nam-mekong/showroom.js?v=2.78.0"></script>
+</body>
+</html>
