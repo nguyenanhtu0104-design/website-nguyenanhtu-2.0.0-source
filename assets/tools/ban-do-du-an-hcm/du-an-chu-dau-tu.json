@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-03",
- "note": "Dự án theo chủ đầu tư. Giá ghi rõ loại (ra mắt / rao bán thứ cấp) và thời điểm; approx=true là vị trí ước lượng.",
+ "note": "Dự án theo chủ đầu tư. Giá thị trường lấy từ khoảng giá batdongsan.com.vn tổng hợp từ tin đăng, hoặc từ tin rao cụ thể; là giá chào, chưa phải giá giao dịch. anh: [{src, nguon}] ảnh trong thư mục anh/.",
  "groups": [
   {
    "id": "capitaland",
@@ -30,43 +30,49 @@
    "stage": "Đang bán",
    "launch": "5/2024 (The Orchard) đến 3/2026 (Orchard Collection)",
    "handover": "The Orchard từ 8/2025; Orchard Hill, Orchard Mansion đang bàn giao; toàn dự án dự kiến 2028",
-   "price_note": "Giá phân khu là giá ra mắt hoặc giá \"từ\" (riêng The Orchard là bình quân đặt chỗ), không phải giá bình quân.",
+   "price_note": "Giá mở bán là giá ra mắt hoặc giá \"từ\" (riêng The Orchard là bình quân đặt chỗ). Giá thị trường là giá rao, chưa phải giá giao dịch.",
    "phanKhu": [
     {
      "ten": "The Orchard",
      "quyMo": "Thấp tầng, 368 căn (90–370 m²)",
      "moBan": "5/2024",
-     "gia": "bình quân khoảng 100 tr/m² (CLD công bố)"
+     "gia": "bình quân khoảng 100 tr/m² (CLD công bố)",
+     "thiTruong": "chuyển nhượng nhà phố 90 m² đất 9,8–10 tỷ (2/2026)"
     },
     {
      "ten": "Orchard Hill",
      "quyMo": "2 tháp 24 tầng, 774 căn",
      "moBan": "Q4/2024",
-     "gia": "chưa có nguồn"
+     "gia": "chưa có nguồn",
+     "thiTruong": "2PN giá gốc khoảng 4,59 tỷ, chênh chuyển nhượng khoảng 100 triệu (2026)"
     },
     {
      "ten": "Orchard Heights",
      "quyMo": "436 căn, 2–3PN và duplex",
      "moBan": "3/2025",
-     "gia": "từ khoảng 50 tr/m² (CBRE)"
+     "gia": "từ khoảng 50 tr/m² (CBRE)",
+     "thiTruong": "chưa có tin rao kèm giá"
     },
     {
      "ten": "Orchard Grand",
      "quyMo": "2 tháp 24 tầng, 517 căn",
      "moBan": "Q3/2025",
-     "gia": "từ 58 tr/m², chưa VAT (tin rao)"
+     "gia": "từ 58 tr/m², chưa VAT (tin rao)",
+     "thiTruong": "chuyển nhượng 2PN 80–84 m² 4,37–5 tỷ, tức 49–62,5 tr/m² (2–6/2026)"
     },
     {
      "ten": "Orchard Mansion",
      "quyMo": "94 dinh thự",
      "moBan": "2025",
-     "gia": "rao thứ cấp 103–144 tr/m² (12/2026)"
+     "gia": "mở bán 2025",
+     "thiTruong": "rao 120–143 tr/m²: 165 m² 19,8 tỷ; 270 m² 38,7 tỷ (9/2026)"
     },
     {
      "ten": "Orchard Collection",
      "quyMo": "Phân khu căn hộ cuối",
      "moBan": "kick-off 30/3/2026",
-     "gia": "từ 65 tr/m²; bảng giá tham khảo 70–72 tr/m²"
+     "gia": "từ 65 tr/m²; bảng giá tham khảo 70–72 tr/m²",
+     "thiTruong": "giỏ CĐT 2PN 89–91 m² 5,7–6,36 tỷ (64–70 tr/m²); 3PN 7,16–12,25 tỷ (8/2026)"
     }
    ],
    "lat": 11.0456295,
@@ -81,10 +87,15 @@
     "https://cafeland.vn/du-an/orchard-collection-phan-khu-can-ho-thuoc-sycamore-tphcm-5317.html",
     "https://rumavi.com/en/new-developments/vietnam/thu-dau-mot/sycamore",
     "https://batdongsan.com.vn/nha-dat-ban-orchard-mansion",
-    "https://vietstock.vn/2026/11/hon-10-nam-san-quy-dat-tai-viet-nam-cua-capitaland-4222-1514959.htm"
+    "https://vietstock.vn/2026/11/hon-10-nam-san-quy-dat-tai-viet-nam-cua-capitaland-4222-1514959.htm",
+    "https://batdongsan.com.vn/nha-dat-ban-the-orchard-sycamore",
+    "https://batdongsan.com.vn/nha-dat-ban-orchard-grand",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-orchard-collection",
+    "https://guland.vn/mua-ban-bat-dong-san-duong-hung-vuong-duong-loai-1-thanh-pho-thu-dau-mot-binh-duong"
    ],
    "launch_price": "",
-   "price_now": ""
+   "price_now": "",
+   "anh": []
   },
   {
    "id": "the-vista-an-phu",
@@ -93,20 +104,23 @@
    "dev": "CapitaLand",
    "dist": "Quận 2 cũ (An Phú, song hành Xa lộ Hà Nội)",
    "type": "Căn hộ",
-   "scale": "5 tháp; 750 căn",
+   "scale": "5 tháp 28 tầng; 750 căn",
    "stage": "Đã bàn giao",
    "launch": "dự án khởi đầu từ 2007",
    "handover": "",
-   "price_now": "chưa quét",
+   "price_now": "phổ biến 78–94 tr/m² (3PN 140–159 m², 11–13,9 tỷ); căn view sông 118–127 tr/m² (tin rao 5–10/2026)",
    "lat": 10.8048903,
    "lng": 106.7507802,
    "approx": false,
    "coord_src": "Google Maps",
    "src": [
-    "https://vietstock.vn/2026/11/hon-10-nam-san-quy-dat-tai-viet-nam-cua-capitaland-4222-1514959.htm"
+    "https://capitaland.com/vn/en/stay/residential-development-listing/the-vista.html",
+    "https://batdongsan.com.vn/nha-dat-ban-the-vista-an-phu-11020/dt-tu-150m2-den-200m2",
+    "https://muaban.net/bat-dong-san/ban-can-ho-chung-cu-du-an-the-vista-quan-2-ho-chi-minh/ban-can-ho-the-vista-an-phu-221m-3pn-gia-28-ty-id71107175"
    ],
    "launch_price": "",
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   },
   {
    "id": "vista-verde",
@@ -119,17 +133,19 @@
    "stage": "Đã bàn giao",
    "launch": "",
    "handover": "",
-   "price_now": "81–128,5 tr/m² (tin rao, batdongsan 8/2026)",
+   "price_now": "khoảng giá thị trường 81–128,5 tr/m² (batdongsan, 8/2026), tăng 13,3%/năm; ví dụ 2PN 82 m² 8 tỷ, 1PN 50 m² 5,8 tỷ",
    "lat": 10.7764811,
    "lng": 106.7568453,
    "approx": false,
    "coord_src": "Google Maps",
    "src": [
-    "https://nonprod.residential.cbrevietnam.com/en-US/vista-verde-EN",
-    "https://batdongsan.com.vn/ban-can-ho-chung-cu-vista-verde/dt-tu-200m2-den-250m2"
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-vista-verde/dt-tu-200m2-den-250m2",
+    "https://batdongsan.com.vn/nha-dat-ban-vista-verde",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-vista-verde/dt-tu-30m2-den-50m2"
    ],
    "launch_price": "",
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   },
   {
    "id": "feliz-en-vista",
@@ -142,17 +158,19 @@
    "stage": "Đã bàn giao",
    "launch": "10/2016",
    "handover": "Hoàn thành 2019",
-   "price_now": "44 tr/m² (CBRE, không ghi ngày)",
+   "price_now": "khoảng giá thị trường 110,3–167,2 tr/m² (batdongsan, 8/2026), tăng 24%/năm; ví dụ 1PN 58 m² 7,8 tỷ, 3PN 107 m² 11,95–14,5 tỷ",
    "lat": 10.7769866,
    "lng": 106.7551177,
    "approx": false,
    "coord_src": "Google Maps",
    "src": [
-    "https://www.capitaland.com/en/development/our-portfolio/residential/feliz-en-vista.html",
-    "https://residential.cbrevietnam.com/en-US/feliz-en-vista-EN"
+    "https://www.capitaland.com/vn/vi/development/our-portfolio/residential/feliz-en-vista.html",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-feliz-en-vista/p5",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-feliz-en-vista/3pn"
    ],
    "launch_price": "",
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   },
   {
    "id": "define",
@@ -165,17 +183,18 @@
    "stage": "Đã bàn giao",
    "launch": "",
    "handover": "Trao chìa khóa 2024",
-   "price_now": "88–90 tr/m² (muaban.net, không ghi ngày)",
-   "lat": 10.7812,
-   "lng": 106.7578,
-   "approx": true,
-   "coord_src": "Ước lượng theo địa chỉ, cần Tú gửi toạ độ Google Maps",
+   "price_now": "129–203 tr/m² (tin rao 6/2026): 3PN 197–220 m² khoảng 40 tỷ; căn sân vườn, hồ bơi riêng 325 m² 41,9–42 tỷ",
+   "lat": 10.775811764591353,
+   "lng": 106.75838763986172,
+   "approx": false,
+   "coord_src": "Google Maps (Tú gửi 03/12/2026)",
    "src": [
     "https://www.capitaland.com/vn/vi/about-capitaland/newsroom/2024/capitaland-development-trao-chia-khoa-cn-h-hng-sang-define-ti-th.html",
-    "https://muaban.net/du-an/ho-chi-minh/define-capitaland-pid5644"
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-can-ho-define/gia-tu-40-ty-den-60-ty-3pn"
    ],
    "launch_price": "",
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   },
   {
    "id": "dedge-thao-dien",
@@ -188,16 +207,18 @@
    "stage": "Đã bàn giao",
    "launch": "",
    "handover": "",
-   "price_now": "126,9–192,9 tr/m² (tin rao, batdongsan 8/2026)",
+   "price_now": "khoảng giá thị trường 126,9–192,9 tr/m² (batdongsan, 8/2026), tăng 18,9%/năm; ví dụ 3PN 144 m² 22 tỷ, 4PN 182–188 m² 30 tỷ",
    "lat": 10.8129706,
    "lng": 106.7327413,
    "approx": false,
    "coord_src": "Google Maps",
    "src": [
-    "https://batdongsan.com.vn/ban-can-ho-chung-cu-d-edge-thao-dien/dt-tu-250m2-den-300m2"
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-d-edge-thao-dien/gia-tu-2-ty-den-3-ty",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-d-edge-thao-dien"
    ],
    "launch_price": "",
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   },
   {
    "id": "kris-vue",
@@ -206,42 +227,47 @@
    "dev": "CapitaLand",
    "dist": "Quận 2 cũ (537 Nguyễn Duy Trinh, Bình Trưng Đông)",
    "type": "Căn hộ",
-   "scale": "128 căn",
+   "scale": "1 tòa; 128 căn 48–115 m²",
    "stage": "Đã bàn giao",
    "launch": "",
    "handover": "",
-   "price_now": "57,6–79,4 tr/m² (tin rao, batdongsan 8/2026)",
+   "price_now": "khoảng giá thị trường 57,6–79,4 tr/m² (batdongsan, 8/2026); ví dụ 1PN 53–56 m² 4,05–4,1 tỷ, 2PN 68 m² 5,4 tỷ",
    "lat": 10.789705,
    "lng": 106.7716015,
    "approx": false,
    "coord_src": "Google Maps",
    "src": [
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-kris-vue/gia-tu-3-ty-den-5-ty",
     "https://batdongsan.com.vn/ban-can-ho-chung-cu-kris-vue/gia-tu-5-ty-den-7-ty"
    ],
    "launch_price": "",
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   },
   {
    "id": "the-krista",
    "name": "The Krista",
    "cdt": "capitaland",
-   "dev": "CapitaLand",
+   "dev": "CapitaLand, Khang Điền",
    "dist": "Quận 2 cũ (537 Nguyễn Duy Trinh, Bình Trưng Đông)",
    "type": "Căn hộ",
-   "scale": "",
+   "scale": "2 tòa 18 tầng; 344 căn 2–3PN và duplex",
    "stage": "Đã bàn giao",
    "launch": "",
    "handover": "",
-   "price_now": "chưa quét",
+   "price_now": "khoảng giá thị trường 67,9–75,8 tr/m² (batdongsan, 8/2026); 2PN 5,33–5,8 tỷ, 3PN 6,88–7,26 tỷ",
    "lat": 10.7903939,
    "lng": 106.770733,
    "approx": false,
    "coord_src": "Google Maps",
    "src": [
-    "https://www.capitaland.com/sites/define/point-of-Interests.html"
+    "https://www.capitaland.com/en/find-a-property/global-property-listing/residential/the-krista.html",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-the-krista",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-the-krista/gia-tu-1-ty-den-2-ty"
    ],
    "launch_price": "",
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   },
   {
    "id": "de-la-sol",
@@ -255,16 +281,19 @@
    "launch": "2018",
    "launch_price": "61 tr/m²",
    "handover": "",
-   "price_now": "74 tr/m² (CBRE, không ghi ngày)",
+   "price_now": "khoảng giá thị trường 113,2–131 tr/m² (batdongsan, 8/2026), tăng 14,9%/năm; ví dụ 2PN 84 m² 10–10,7 tỷ, 3PN 111 m² 13,5 tỷ",
    "lat": 10.7531122,
    "lng": 106.6928726,
    "approx": false,
    "coord_src": "Google Maps",
    "src": [
-    "https://www.capitaland.com/en/find-a-property/global-property-listing/residential/de-la-sol.html",
-    "https://residential.cbrevietnam.com/en-US/de-la-sol-EN"
+    "https://www.capitaland.com/vn/vi/stay/residential-development-listing/de-la-sol.html",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-de-la-sol/gia-tu-30-ty-den-40-ty-4pn",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-de-la-sol/gia-tu-10-ty-den-20-ty-2pn",
+    "https://batdongsan.com.vn/nha-dat-ban-de-la-sol"
    ],
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   },
   {
    "id": "d1mension",
@@ -273,20 +302,23 @@
    "dev": "CapitaLand",
    "dist": "Quận 1 cũ (Cầu Kho, Võ Văn Kiệt)",
    "type": "Căn hộ",
-   "scale": "0,5 ha; 102 căn bán + 200 căn hộ dịch vụ Somerset",
+   "scale": "16 tầng; 102 căn 69–372 m² + tháp Somerset 200 căn hộ dịch vụ",
    "stage": "Đã bàn giao",
    "launch": "",
-   "handover": "Trao sổ hồng đợt đầu 11/2022",
-   "price_now": "chưa quét",
+   "handover": "Bàn giao 1/2019; sổ hồng đợt đầu 11/2022",
+   "price_now": "91–101 tr/m² (tin rao 2026: 3PN 90–110 m² 9,1–10 tỷ); giảm 2,4%/năm",
    "lat": 10.7553526,
    "lng": 106.6876641,
    "approx": false,
    "coord_src": "Google Maps",
    "src": [
+    "https://batdongsan.com.vn/nha-dat-ban-d1mension",
+    "https://fazwaz.vn/projects/vietnam/ho-chi-minh-city/district-1/cau-kho/d1mension",
     "https://tuoitre.vn/capitaland-development-trao-so-hong-cho-cu-dan-d1mension-va-ban-giao-can-ho-zenity-20221107111204081.htm"
    ],
    "launch_price": "",
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   },
   {
    "id": "zenity",
@@ -300,16 +332,19 @@
    "launch": "",
    "launch_price": "từ 150 tr/m² (giá bán 9/2022)",
    "handover": "Bàn giao từ 11/2022",
-   "price_now": "98–120 tr/m² (tin rao, batdongsan 12/2026)",
+   "price_now": "98–142 tr/m² (tin rao 4–10/2026: 3PN 104–117 m² 10,2–16 tỷ); penthouse 200 m² khoảng 39,2–39,9 tỷ",
    "lat": 10.7559636,
    "lng": 106.6876125,
    "approx": false,
    "coord_src": "Google Maps",
    "src": [
     "https://batdongsan.com.vn/nha-dat-ban-zenity?tpl=map",
+    "https://batdongsan.com.vn/nha-dat-ban-zenity",
+    "https://batdongsan.com.vn/ban-can-ho-chung-cu-zenity",
     "https://tuoitre.vn/capitaland-development-trao-so-hong-cho-cu-dan-d1mension-va-ban-giao-can-ho-zenity-20221107111204081.htm"
    ],
-   "price_note": ""
+   "price_note": "",
+   "anh": []
   }
  ]
 }
