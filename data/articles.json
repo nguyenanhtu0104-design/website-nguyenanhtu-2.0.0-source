@@ -2686,7 +2686,7 @@
     "slug": "vinhome-green-paradise",
     "status": "published",
     "title": "Vinhomes Green Paradise",
-    "subtitle": "Eco-resort 2.870ha · UNESCO · Biển",
+    "subtitle": "Vingroup · 2.870ha · Cần Giờ",
     "icon": "🌊",
     "category": "du-an-chon-loc",
     "parent": "vung-kinh-te-bien",
@@ -2694,16 +2694,16 @@
       "du-an-chon-loc",
       "vung-kinh-te-bien"
     ],
-    "description": "Vinhomes Green Paradise tại Cần Giờ: 2.870ha, vốn dự kiến 217.000 tỷ đồng, lớn nhất lịch sử Vingroup. Phân tích SWOT, cầu Cần Giờ và sân bay Long Thành.",
-    "thumbnail": "vinhome-green-paradise/01",
-    "heroImage": "vinhome-green-paradise/01",
+    "description": "Vinhomes Green Paradise Cần Giờ: đô thị lấn biển 2.870 ha của Vingroup, bốn phân khu, mẫu nhà Vịnh Ngọc, tiến độ tiện ích và hạ tầng kết nối.",
+    "thumbnail": "vinhome-green-paradise/09",
+    "heroImage": "vinhome-green-paradise/09",
     "publishedDate": "2026-09-28",
     "updatedDate": "2026-12-03",
     "author": "nguyen-anh-tu",
     "content": "content/articles/vinhome-green-paradise.html",
     "relatedArticles": [],
-    "seoTitle": "Vinhomes Green Paradise Cần Giờ: Dự Án 2.870ha",
-    "seoDescription": "Vinhomes Green Paradise tại Cần Giờ: 2.870ha, vốn dự kiến 217.000 tỷ đồng, lớn nhất lịch sử Vingroup. Phân tích SWOT, cầu Cần Giờ và sân bay Long Thành.",
+    "seoTitle": "Vinhomes Green Paradise Cần Giờ: Tổng Quan, Phân Khu, Tiến Độ",
+    "seoDescription": "Vinhomes Green Paradise Cần Giờ: đô thị lấn biển 2.870 ha của Vingroup, bốn phân khu, mẫu nhà Vịnh Ngọc, tiến độ tiện ích và hạ tầng kết nối.",
     "ogImage": "assets/images/og/vinhome-green-paradise.jpg",
     "section": "🏛️ Vùng Kinh Tế Biển",
     "accent": "#5280c8",
@@ -2711,7 +2711,21 @@
     "legacy": {
       "source": "v57",
       "panelId": "vinhome_can_gio"
-    }
+    },
+    "facts": [
+      {
+        "n": "2.870",
+        "l": "ha · 4 phân khu"
+      },
+      {
+        "n": "230.000",
+        "l": "dân dự kiến"
+      },
+      {
+        "n": "217.000",
+        "l": "tỷ đồng vốn đầu tư"
+      }
+    ]
   },
   {
     "id": "blanca",

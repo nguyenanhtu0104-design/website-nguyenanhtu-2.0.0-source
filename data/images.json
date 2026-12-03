@@ -2673,6 +2673,59 @@
 2048
 ]
 },
+"vinhome-green-paradise/04": {
+"w": 2048,
+"h": 1434,
+"v": [
+640,
+1280,
+2048
+]
+},
+"vinhome-green-paradise/05": {
+"w": 2048,
+"h": 1111,
+"v": [
+640,
+1280,
+2048
+]
+},
+"vinhome-green-paradise/06": {
+"w": 2048,
+"h": 1111,
+"v": [
+640,
+1280,
+2048
+]
+},
+"vinhome-green-paradise/07": {
+"w": 2048,
+"h": 1111,
+"v": [
+640,
+1280,
+2048
+]
+},
+"vinhome-green-paradise/08": {
+"w": 1200,
+"h": 630,
+"v": [
+640,
+1200
+]
+},
+"vinhome-green-paradise/09": {
+"w": 2048,
+"h": 1050,
+"v": [
+640,
+1280,
+2048
+]
+},
 "vung-khcn-cao-tpm-binh-duong/01": {
 "w": 900,
 "h": 629,
