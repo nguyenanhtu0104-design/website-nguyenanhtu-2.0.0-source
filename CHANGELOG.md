@@ -2,6 +2,14 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.77.0 · 03/12/2026 — Bản đồ: lớp "Dự án theo chủ đầu tư" (CapitaLand)
+- **Tú giao:** định vị các dự án CapitaLand ở Đông Nam Bộ và đưa thông tin lên bản đồ; phần chi tiết để dành cho Tìm nhà sau.
+- Bản đồ dự án & metro thêm mục **Dự án theo chủ đầu tư** (mặc định ẩn): chọn chủ đầu tư, danh sách dự án, bấm để bay tới; popup có CĐT, vị trí, quy mô, mở bán, bàn giao, giá (ghi rõ giá ra mắt hay giá rao thứ cấp, kèm thời điểm) và nguồn. Tìm "capitaland" trong ô tìm kiếm ra đủ dự án.
+- Dữ liệu ở `du-an-chu-dau-tu.json` (nhóm `capitaland`, 11 dự án ghim; Sycamore kèm 6 phân khu). Thêm chủ đầu tư khác = thêm nhóm và dự án vào file này, không sửa code.
+- Chưa ghim (chưa có toạ độ có nguồn): khu 8 ha Thủ Đức, D2eight. DEFINE đang là vị trí ước lượng.
+- Lớp "Dự án mở bán từ 2017": ZENITY đổi sang toạ độ Google Maps (trước là ước lượng).
+- Kiểm thử: build 0 lỗi, `check-dist` ĐẠT, trang bản đồ 0 lỗi JavaScript (máy tính và điện thoại).
+
 ## 2.76.0 · 01/12/2026 — Bản đồ: tách cụm tuyến đến 2030 và cụm dài hạn
 - **Tú chốt** (theo sơ đồ "Mạng lưới metro TP.HCM đến năm 2030" Tú gửi): trên bản đồ, metro chia hai cụm, không cần hướng tuyến chính xác tối đa.
 - **Cụm tuyến đến năm 2030** (1 đang vận hành + 8 dự kiến, mặc định hiện): Tuyến 1; Tuyến 2 Bến Thành – Tham Lương; Bến Thành – Thủ Thiêm; Bến Thành – Cần Giờ; Tuyến 1 kéo dài TP mới Bình Dương – Suối Tiên; Thủ Dầu Một – Tao Đàn; Tham Lương – An Hạ – KĐT Tây Bắc; Tuyến 6 giai đoạn 1; Thủ Thiêm – Long Thành. Năm tuyến chưa khởi công mang nhãn mới "Dự kiến triển khai đến 2030" (nét gạch – chấm). Ghi nguồn: mục tiêu khoảng 255 km đến 2030 (SGGP 30/7/2026); ghi rõ hướng tuyến gần đúng.
