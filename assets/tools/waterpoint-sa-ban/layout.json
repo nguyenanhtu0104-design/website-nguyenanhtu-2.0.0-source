@@ -1,5 +1,5 @@
 {
-"nguon": "Phiếu căn ERA từng căn The Aqua (thư mục \"Chỉ căn\" trong tài liệu dự án trên MY ERA, 02/11/2026): mặt bằng điển hình, hướng, vị trí, giá; Park Village chưa có phiếu căn. Rivera Nagomi: bản vẽ kỹ thuật từng căn của chủ đầu tư (thư mục \"Bản vẽ kỹ thuật các căn\", bản 04/11/2026): họa đồ vị trí, mặt bằng các tầng, mặt cắt.",
+"nguon": "Phiếu căn ERA từng căn The Aqua (thư mục \"Chỉ căn\" trong tài liệu dự án trên MY ERA, 02/11/2026): mặt bằng điển hình, hướng, vị trí, giá; Park Village: mặt bằng mẫu nhà theo \"Layout mặt bằng Park Village\" của chủ đầu tư, gắn từng căn theo mã mẫu nhà trên MY ERA (khớp bảng tổng hợp mã căn và mẫu nhà). Rivera Nagomi: bản vẽ kỹ thuật từng căn của chủ đầu tư (thư mục \"Bản vẽ kỹ thuật các căn\", bản 04/11/2026): họa đồ vị trí, mặt bằng các tầng, mặt cắt.",
 "khu": {
 "aqua1": [
 {
@@ -483,7 +483,7 @@
 ],
 "thongThuy": 102.0,
 "timTuong": 244.58,
-"anh": "layout/rn-a14-02.webp?v=2.82.0",
+"anh": "layout/rn-a14-02.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -496,7 +496,7 @@
 ],
 "thongThuy": 102.0,
 "timTuong": 244.58,
-"anh": "layout/rn-a14-04.webp?v=2.82.0",
+"anh": "layout/rn-a14-04.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -509,7 +509,7 @@
 ],
 "thongThuy": 102.0,
 "timTuong": 244.58,
-"anh": "layout/rn-a14-05.webp?v=2.82.0",
+"anh": "layout/rn-a14-05.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -522,7 +522,7 @@
 ],
 "thongThuy": 102.0,
 "timTuong": 244.58,
-"anh": "layout/rn-a14-07.webp?v=2.82.0",
+"anh": "layout/rn-a14-07.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -535,7 +535,7 @@
 ],
 "thongThuy": 90.0,
 "timTuong": 146.41,
-"anh": "layout/rn-b16-07.webp?v=2.82.0",
+"anh": "layout/rn-b16-07.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -548,7 +548,7 @@
 ],
 "thongThuy": 90.0,
 "timTuong": 146.41,
-"anh": "layout/rn-b17-04.webp?v=2.82.0",
+"anh": "layout/rn-b17-04.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -561,7 +561,7 @@
 ],
 "thongThuy": 90.0,
 "timTuong": 146.41,
-"anh": "layout/rn-b18-07.webp?v=2.82.0",
+"anh": "layout/rn-b18-07.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -574,7 +574,7 @@
 ],
 "thongThuy": 90.0,
 "timTuong": 146.41,
-"anh": "layout/rn-b18-08.webp?v=2.82.0",
+"anh": "layout/rn-b18-08.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -587,7 +587,7 @@
 ],
 "thongThuy": 150.0,
 "timTuong": 191.12,
-"anh": "layout/rn-c09-02.webp?v=2.82.0",
+"anh": "layout/rn-c09-02.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -600,7 +600,7 @@
 ],
 "thongThuy": 225.0,
 "timTuong": 224.07,
-"anh": "layout/rn-d18-02.webp?v=2.82.0",
+"anh": "layout/rn-d18-02.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -613,7 +613,7 @@
 ],
 "thongThuy": 225.0,
 "timTuong": 224.07,
-"anh": "layout/rn-d18-03.webp?v=2.82.0",
+"anh": "layout/rn-d18-03.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -626,7 +626,7 @@
 ],
 "thongThuy": 225.0,
 "timTuong": 224.07,
-"anh": "layout/rn-d18-04.webp?v=2.82.0",
+"anh": "layout/rn-d18-04.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
 },
@@ -639,9 +639,207 @@
 ],
 "thongThuy": 225.0,
 "timTuong": 224.07,
-"anh": "layout/rn-d19-02.webp?v=2.82.0",
+"anh": "layout/rn-d19-02.webp?v=2.83.0",
 "w": 1400,
 "h": 1966
+}
+],
+"pv": [
+{
+"id": "pv-vb1.1",
+"loai": "GG",
+"mau": [
+"VB1.1"
+],
+"ten": "Mẫu nhà VB1.1 · Park Village",
+"truc": [],
+"thongThuy": 332.95,
+"timTuong": 268.24,
+"anh": "layout/pv-vb1-1.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vb1.2",
+"loai": "GG",
+"mau": [
+"VB1.2"
+],
+"ten": "Mẫu nhà VB1.2 · Park Village",
+"truc": [],
+"thongThuy": 305.81,
+"timTuong": 303.86,
+"anh": "layout/pv-vb1-2.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vb3.2",
+"loai": "CG",
+"mau": [
+"VB3.2"
+],
+"ten": "Mẫu nhà VB3.2 · Park Village",
+"truc": [],
+"thongThuy": 474.07,
+"timTuong": 458.2,
+"anh": "layout/pv-vb3-2.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vb4.2",
+"loai": "GG",
+"mau": [
+"VB4.2"
+],
+"ten": "Mẫu nhà VB4.2 · Park Village",
+"truc": [],
+"thongThuy": 387.99,
+"timTuong": 396.73,
+"anh": "layout/pv-vb4-2.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vb5.2",
+"loai": "GG",
+"mau": [
+"VB5.2"
+],
+"ten": "Mẫu nhà VB5.2 · Park Village",
+"truc": [],
+"thongThuy": 405.2,
+"timTuong": 397.12,
+"anh": "layout/pv-vb5-2.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vb6.1",
+"loai": "PG",
+"mau": [
+"VB6.1"
+],
+"ten": "Mẫu nhà VB6.1 · Park Village",
+"truc": [],
+"thongThuy": 538.71,
+"timTuong": 392.45,
+"anh": "layout/pv-vb6-1.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vb7.1",
+"loai": "PG",
+"mau": [
+"VB7.1"
+],
+"ten": "Mẫu nhà VB7.1 · Park Village",
+"truc": [],
+"thongThuy": 465.27,
+"timTuong": 369.98,
+"anh": "layout/pv-vb7-1.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vb8.2",
+"loai": "GG",
+"mau": [
+"VB8.2"
+],
+"ten": "Mẫu nhà VB8.2 · Park Village",
+"truc": [],
+"thongThuy": 391.58,
+"timTuong": 315.41,
+"anh": "layout/pv-vb8-2.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vc1.1",
+"loai": "PG",
+"mau": [
+"VC1.1"
+],
+"ten": "Mẫu nhà VC1.1 · Park Village",
+"truc": [],
+"thongThuy": 748.4,
+"timTuong": 508.43,
+"anh": "layout/pv-vc1-1.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vc1.2",
+"loai": "CG",
+"mau": [
+"VC1.2"
+],
+"ten": "Mẫu nhà VC1.2 · Park Village",
+"truc": [],
+"thongThuy": 659.79,
+"timTuong": 508.43,
+"anh": "layout/pv-vc1-2.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vc3.1",
+"loai": "CG",
+"mau": [
+"VC3.1"
+],
+"ten": "Mẫu nhà VC3.1 · Park Village",
+"truc": [],
+"thongThuy": 805.37,
+"timTuong": 599.6,
+"anh": "layout/pv-vc3-1.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vc4.1",
+"loai": "PG",
+"mau": [
+"VC4.1"
+],
+"ten": "Mẫu nhà VC4.1 · Park Village",
+"truc": [],
+"thongThuy": 593.56,
+"timTuong": 529.53,
+"anh": "layout/pv-vc4-1.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vc5.1",
+"loai": "GG",
+"mau": [
+"VC5.1"
+],
+"ten": "Mẫu nhà VC5.1 · Park Village",
+"truc": [],
+"thongThuy": 656.4,
+"timTuong": 538.31,
+"anh": "layout/pv-vc5-1.webp?v=2.83.0",
+"w": 1400,
+"h": 990
+},
+{
+"id": "pv-vc6.1",
+"loai": "PG",
+"mau": [
+"VC6.1"
+],
+"ten": "Mẫu nhà VC6.1 · Park Village",
+"truc": [],
+"thongThuy": 549.97,
+"timTuong": 502.66,
+"anh": "layout/pv-vc6-1.webp?v=2.83.0",
+"w": 1400,
+"h": 990
 }
 ]
 }

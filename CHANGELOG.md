@@ -2,6 +2,29 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.83.0 · 05/12/2026 — Waterpoint: thêm Rivera Nagomi, dựng lại Park Village, nền vệ tinh ít mây
+- **Tú giao** (04–05/12): nền bản đồ mờ do mây; thêm Rivera Nagomi; thử nền Google Maps; đo lại vị trí từng căn.
+- Giỏ hàng: 13 căn Rivera Nagomi đang mở bán trên MY ERA (rổ hàng 04/12/2026): 4 shophouse TM1, 4 nhà phố vườn NP1, 1 song lập SL2, 4 đơn lập VA1, giá chuẩn 5,53–12,77 tỷ (gồm VAT, chưa phí bảo trì). Diện tích sàn theo giỏ hàng chung RI1 của chủ đầu tư (23/10/2026).
+- Chính sách `rn` theo TB A62/2026/CV-SG (Zone 1–4, HĐMB 06/10/2026–31/03/2027) và TB voucher 100 triệu (đến 31/12/2026): tiến độ chuẩn PM01, thanh toán nhanh PM02 (giá nhanh = 0,982252918 × giá chuẩn), vay BS01 (giá có tài trợ lãi suất = 1,094095424 × giá chuẩn; hỗ trợ lãi tối đa 10%/năm, 18 tháng từ hạn đợt 6, không quá 31/08/2029); ưu đãi sở hữu sớm 1%, không chọn bảo lãnh 0,4% (không áp cho phương thức vay); bàn giao 10/2028. Hai hệ số lấy từ ba cột giá của giỏ hàng chung; kiểm trên 9 căn, lệch dưới 1.000 đồng (giỏ hàng làm tròn nghìn).
+- Sa bàn: khu mới `rn` 143 lô theo mặt bằng tổng thể Nagomi (bản 04/11/2026): toạ độ nhãn lô và mẫu nhà lấy từ lớp chữ PDF, khớp ảnh vệ tinh bằng 3 điểm (nút giao D2–D3, hồ bơi clubhouse, khúc quẹo đường D3), sai số 3–4 m; chồng thử khung lô lên ảnh vệ tinh, lô rơi đúng các ô đất đã san nền. Kích thước lô theo bảng mẫu nhà.
+- Bản vẽ: 13 căn có ảnh bản vẽ kỹ thuật của chủ đầu tư (họa đồ vị trí, mặt bằng các tầng, mặt cắt) trong `layout/rn-*.webp`.
+- Nền: thêm `SB_DA.nen.khung` (khung ảnh nét khi dự án chưa có ranh, không vẽ đường ranh) và `nen.oCao` (số ô tối đa lớp nét) để lớp nét phủ cả The Aqua, Park Village và Nagomi; góc nhìn toàn cảnh lùi xa để thấy đủ ba khu.
+- Bài `water-point`: thêm dòng Rivera Nagomi vào bảng giỏ hàng, tóm tắt chính sách, khối sa bàn 72 căn. `data/project-inventory.json` cập nhật số căn.
+- Sa bàn nhận thêm `SB_DA.nen = {wayback, zMax, ghiNhan}`: chọn một bản chụp Esri World Imagery Wayback (ảnh công khai, không cần khoá). `/api/nen/{z}/{x}/{y}?wb=<mã>` lấy ô ảnh qua server và lưu đệm riêng theo mã; mở file cục bộ thì lấy thẳng Wayback. Dự án không khai báo vẫn dùng nguồn cũ.
+- Waterpoint dùng bản 06/2026 (mã 32246): chấm mây trên 7 ô z17 quanh The Aqua và Park Village qua 199 bản, bản này mây khoảng 1% so với 5% ở bản 11/2026. Đối chiếu z18 với nền hiện tại lệch 0–2 px (dưới 1,2 m), vị trí lô giữ nguyên. Wayback chỉ có tới z18 nên lớp gần dừng ở z18.
+- **Nền Google:** `/api/nen/{z}/{x}/{y}?g=1` lấy ảnh vệ tinh Google qua Map Tiles API (phiên dùng chung, bộ đệm theo tiêu đề của Google) khi máy chủ có biến `GOOGLE_MAPS_API_KEY`; `/api/nen-ban-do` báo `google`. Dự án bật bằng `SB_DA.nen.google` (Waterpoint đã bật). Chưa có khoá thì tự dùng Wayback như cũ, không lỗi.
+- **Đo lại vị trí:** chồng khung lô lên ảnh Google 2026 (nhà đang xây ở Park Village, nhà đã ở tại The Aqua) và Wayback 06/2026.
+  - Rivera Nagomi khớp, giữ nguyên.
+  - The Aqua lệch đều khoảng 6 m về Tây Bắc so với mái nhà: dời cả khu 2,9 m về Đông, 5,3 m về Nam (chấm độ phủ mái nhà trên 49 lô, tốt nhất ở độ dời này).
+  - **Park Village sai mã căn:** bản cũ gán mã theo nhãn ảnh flycam, đối chiếu mặt bằng phân khu của chủ đầu tư thì lệch trung bình 93 m theo mã. Dựng lại 96 lô theo nhãn mã căn trên "051124FN PV_MAT BANG" (đọc bằng OCR và soát tay), khớp ảnh vệ tinh bằng hồ bơi clubhouse và đầu cầu Tây Bắc (tỷ lệ 0,287 m/px, xoay 42,4°); lô rơi đúng các ô đất giữa đường nội khu và trùng nhà đang xây trên ảnh Google. Mã căn giỏ hàng V96-X00.NN = mã XNN trên mặt bằng (kiểm bằng bảng tổng hợp mã căn và mẫu nhà: D08, D12 = VB1.2; D01 = VC5.1; D04, D05 = VB5.2; D06 = VB8.2, khớp MY ERA).
+  - Park Village có layout: 14 mẫu nhà từ "Layout mặt bằng Park Village" của chủ đầu tư, gắn từng căn qua `mau` = mã mẫu nhà MY ERA. Kiểm thử "mọi căn trong quỹ có layout" nay đạt cho Waterpoint.
+
+## Nội dung · 04/12/2026 (3) — Waterpoint: rà vị trí căn và giỏ hàng
+- **Tú giao** kiểm tra lại vị trí từng căn và giỏ hàng Waterpoint.
+- Vị trí The Aqua: so 38 căn với keyplan trên phiếu căn ERA; 22 căn lệch dưới khoảng 5 m, các căn còn lại soát bằng mắt đều rơi đúng đầu đường dẫn keyplan (sai số lớn do bộ dò bắt nhầm đường dẫn). Park Village chưa có keyplan ERA để đối chiếu.
+- Giỏ hàng: The Aqua 38/38 khớp giá MY ERA. Park Village bỏ V96-C00.07 và V96-C00.12 (không còn trên rổ hàng MY ERA 04/12/2026), còn 21 căn 17,56–40,89 tỷ; hai lô vẫn trên sa bàn dạng trống. Ghi mã mẫu nhà PV (VB/VC) theo MY ERA vào trường `mauEra`, chưa có bản vẽ để gắn layout. Diện tích đất giữ theo phiếu tính giá CĐT; MY ERA ghi số làm tròn khác ở vài căn (ví dụ A00.05: 718 so với 748,4 m²).
+- Bài `water-point`: bảng giỏ hàng, ví dụ dòng tiền đổi sang V96-C00.11, Hỏi & Đáp "Park Village từ 17,56 tỷ", khối sa bàn 59 căn. `data/project-inventory.json` cập nhật số căn, giá bình quân.
+
 ## 2.82.0 · 04/12/2026 — The Global City: giỏ hàng, chính sách, bảng tính và sa bàn 3D toàn khu
 - **Tú giao:** cập nhật chính sách, giỏ hàng, bảng tính dự án, làm 3D toàn khu Global theo trang dự án trên MY ERA, thiếu thì tìm thêm nguồn ngoài.
 - Nguồn: giỏ hàng chung MY ERA ngày 04/12/2026 (165 căn đang mở bán / 4.137 mã); CSBH Masteri Cosmo Central 22/11–31/12/2026, Masteri Grand View 16/11–31/12/2026, Masteri Park Place và LUMIÈRE Midtown bản 01–30/11/2026 (bản mới nhất trên MY ERA); thông báo dự án; Factsheet The Global City 10/2026.

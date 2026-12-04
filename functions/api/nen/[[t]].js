@@ -39,6 +39,8 @@ export async function onRequestGet(ctx) {
   // ?wb=<mã bản chụp>: ảnh Esri World Imagery Wayback (công khai, không cần khoá), dự án chọn bản ít mây.
   const wb = new URL(request.url).searchParams.get('wb') || '';
   if (wb && !/^\d{1,8}$/.test(wb)) return new Response('Mã bản chụp không hợp lệ', { status: 400 });
+  // ?g=1: ảnh vệ tinh Google qua Map Tiles API (cần GOOGLE_MAPS_API_KEY). Bộ đệm theo tiêu đề của Google.
+  if (new URL(request.url).searchParams.get('g') === '1') return oGoogle(env, z, x, y);
 
   const cache = caches.default;
   const khoaCache = new Request(new URL(`/api/nen/${z}/${x}/${y}` + (wb ? `?wb=${wb}` : ''), request.url).toString(), { method: 'GET' });
@@ -75,4 +77,37 @@ export async function onRequestGet(ctx) {
   });
   ctx.waitUntil(cache.put(khoaCache, res.clone()));
   return res;
+}
+
+// ---- Google Map Tiles API (2D satellite) ----
+// Phiên (session) dùng chung cho mọi ô ảnh, tạo lại khi gần hết hạn.
+let PHIEN = null;
+async function phienGoogle(key) {
+  const now = Date.now() / 1000;
+  if (PHIEN && PHIEN.het - 3600 > now) return PHIEN.ma;
+  const r = await fetch(`https://tile.googleapis.com/v1/createSession?key=${encodeURIComponent(key)}`, {
+    method: 'POST', headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ mapType: 'satellite', language: 'vi-VN', region: 'VN' }),
+  });
+  if (!r.ok) throw new Error('createSession ' + r.status);
+  const d = await r.json();
+  PHIEN = { ma: d.session, het: Number(d.expiry) || now + 86400 };
+  return PHIEN.ma;
+}
+async function oGoogle(env, z, x, y) {
+  const key = (env.GOOGLE_MAPS_API_KEY || '').trim();
+  if (!key) return new Response('Chưa cấu hình GOOGLE_MAPS_API_KEY', { status: 501 });
+  try {
+    const ss = await phienGoogle(key);
+    const r = await fetch(`https://tile.googleapis.com/v1/2dtiles/${z}/${x}/${y}?session=${ss}&key=${encodeURIComponent(key)}`);
+    if (!r.ok || !(r.headers.get('content-type') || '').startsWith('image/')) {
+      if (r.status === 401 || r.status === 403) PHIEN = null;
+      return new Response('Không lấy được ô ảnh Google', { status: 502 });
+    }
+    return new Response(r.body, { status: 200, headers: {
+      'content-type': r.headers.get('content-type') || 'image/jpeg',
+      'cache-control': r.headers.get('cache-control') || 'private, max-age=3600',
+      'access-control-allow-origin': '*', 'x-nen': 'google',
+    } });
+  } catch (e) { PHIEN = null; return new Response('Không lấy được ô ảnh Google', { status: 502 }); }
 }

@@ -902,9 +902,18 @@ async function hoiNen() {
     if (d && d.ghiNhan) { NEN.kieu = d.kieu || NEN.kieu; NEN.ghiNhan = d.ghiNhan; }
     // Chưa cấu hình nhà cung cấp riêng thì lấy thẳng OpenStreetMap, khỏi gọi vòng qua API.
     if (!d || !d.rieng) NEN.qua = 'osm';
+    // Dự án chọn ảnh Google (DA.nen.google) và máy chủ đã có khoá Map Tiles API: dùng Google, còn lại dùng Wayback
+    if (d && d.google && DA && DA.nen && DA.nen.google) NEN.g = true;
   } catch { NEN.qua = 'osm'; }
+  if (NEN.g) { NEN.qua = 'api'; NEN.kieu = 've-tinh'; NEN.ghiNhan = 'Hình ảnh vệ tinh © Google'; NEN.zMax = DA.nen.zMaxGoogle || 19; return; }
+  // Dự án chọn một bản chụp Esri Wayback ít mây (DA.nen.wayback): ảnh công khai, không cần khoá.
+  if (WB) { NEN.kieu = 've-tinh'; NEN.ghiNhan = DA.nen.ghiNhan || 'Esri World Imagery Wayback'; NEN.zMax = DA.nen.zMax || 18; }
 }
-const urlTile = (z, x, y) => NEN.qua === 'api'
+const WB = DA && DA.nen && /^\d+$/.test(String(DA.nen.wayback || '')) ? String(DA.nen.wayback) : '';
+const urlTile = (z, x, y) => NEN.g ? `/api/nen/${z}/${x}/${y}?g=1` : WB
+  ? (NEN.qua === 'api' ? `/api/nen/${z}/${x}/${y}?wb=${WB}`
+    : `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${WB}/${z}/${y}/${x}`)
+  : NEN.qua === 'api'
   ? `/api/nen/${z}/${x}/${y}`
   : `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 const osm = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };
@@ -929,13 +938,15 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   // theoRanh: lấy khung theo ranh dự án (KML) thay vì cả tấm ảnh tổng mặt bằng — ảnh nét chỉ cần ở chỗ có căn.
   // sa bàn vùng: lớp gần phủ các dự án có khối (cách tâm vùng vài km), không chỉ quanh tâm vùng
   const vungDinh = theoRanh && VUNG && DAN ? DAN.duAn.filter(d => d.loai !== 'chua' && d.ll).flatMap(d => [-1, 1].flatMap(a => [-1, 1].map(b => [d.ll[0] + a * .0025, d.ll[1] + b * .0025]))) : null;
-  const dinh = vungDinh && vungDinh.length ? vungDinh : theoRanh && RANH && [...(RANH.dinh || RANH.diem || RANH.toaDo), ...(ART && ART.ranh ? ART.ranh : [])];
+  // DA.nen.khung: khung ảnh nền nét [[lat, lon], ...] cho dự án nhiều phân khu chưa có ranh (không vẽ đường ranh)
+  const dinh = vungDinh && vungDinh.length ? vungDinh : theoRanh && (RANH ? [...(RANH.dinh || RANH.diem || RANH.toaDo), ...(ART && ART.ranh ? ART.ranh : [])] : DA && DA.nen && DA.nen.khung);
   const goc = dinh && dinh.length > 2 ? dinh.map(p => [p[0], p[1]])
     : [[0, 0], [PLAN_W, 0], [PLAN_W, PLAN_H], [0, PLAN_H]].map(([px, py]) => geo.latLon(px, PLAN_H - py));
   const la = goc.map(g => g[0]), lo = goc.map(g => g[1]);
   const cLat = (Math.min(...la) + Math.max(...la)) / 2, cLon = (Math.min(...lo) + Math.max(...lo)) / 2;
   const nLat = (Math.max(...la) - Math.min(...la)) / 2 * ra, nLon = (Math.max(...lo) - Math.min(...lo)) / 2 * ra;
   const lats = [cLat - nLat, cLat + nLat], lons = [cLon - nLon, cLon + nLon];
+  if (NEN.zMax) { zCao = Math.min(zCao, NEN.zMax); zThap = Math.min(zThap, zCao); }
   let z = zCao, tx0, tx1, ty0, ty1, n;
   for (; z >= zThap; z--) {
     n = Math.pow(2, z);
@@ -957,7 +968,7 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   let duoc = (await keo()).filter(Boolean).length;
   if (!duoc && choPhepLui && NEN.qua === 'api') {
     // Nhà cung cấp riêng hỏng: quay về OpenStreetMap và sửa lại dòng ghi nguồn cho đúng.
-    NEN.qua = 'osm'; NEN.kieu = 'duong-pho'; NEN.ghiNhan = '© những người đóng góp OpenStreetMap';
+    NEN.qua = 'osm'; if (NEN.g) { NEN.g = false; NEN.ghiNhan = (DA.nen && DA.nen.ghiNhan) || 'Esri World Imagery Wayback'; NEN.zMax = (DA.nen && DA.nen.zMax) || 18; } if (!WB) { NEN.kieu = 'duong-pho'; NEN.ghiNhan = '© những người đóng góp OpenStreetMap'; }
     duoc = (await keo()).filter(Boolean).length;
   }
   if (!duoc) throw Error('khong tai duoc tile');
@@ -994,7 +1005,7 @@ async function loadOsm() {
     // Chỉ làm trên máy có texture đủ lớn; điện thoại yếu giữ z17. Hỏng thì giữ bản z17.
     if (CHUP || (gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
       const tam = { tex: null };
-      try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, 196, 19, 18, false, true));
+      try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, DA && DA.nen && DA.nen.oCao || 196, 19, 18, false, true));
         if (tam.soTile) { if (osm.tex) gl.deleteTexture(osm.tex); Object.assign(osm, tam); dirty = true; render(); } }
       catch (e) { if (tam.tex) gl.deleteTexture(tam.tex); }
     }

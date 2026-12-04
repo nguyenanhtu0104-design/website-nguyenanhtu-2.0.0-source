@@ -9,5 +9,6 @@ export const onRequestGet = ({ env }) => {
       || (rieng ? 'Ảnh vệ tinh: Esri, Vantor, Earthstar Geographics và cộng đồng GIS'
                 : '© những người đóng góp OpenStreetMap'),
     rieng,
+    google: !!(env.GOOGLE_MAPS_API_KEY || '').trim(),
   }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
 };
