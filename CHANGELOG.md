@@ -2,9 +2,6 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## Nội dung · 04/12/2026 — Luận điểm đầu tư cho một bất động sản
-- Thêm bài «Hiểu rõ tài sản trước khi quyết định mua» vào chương Tư duy đầu tư bất động sản, kèm sáu câu hỏi và một mẫu viết quyết định.
-
 ## 2.81.0 · 04/12/2026 — Tìm nhà: sa bàn 3D The Gió Riverside
 - **Tú gửi** trang thegio.vn và 3 ghim Google Maps, giao làm tiếp phần 3D trên Tìm nhà; sau đó gửi thêm phụ lục bản vẽ shophouse tháp A, B, căn terrace tầng 4 tháp A, B và 2 bảng kích thước.
 - Sa bàn mới `assets/tools/the-gio-sa-ban/` theo khung Nam Mekong (§17.2 bước 8): 2 khu Tháp Gió Nam (mã B, 43 căn/tầng) và Tháp Gió Đông (mã A, 40 căn/tầng): shophouse tầng 1 và căn hộ tầng 4–39, 3.070 mã. Mặt bằng tầng điển hình 05–39 và toạ độ từng căn lấy từ trang mặt bằng thegio.vn (ảnh cùng lớp SVG căn của chủ đầu tư); tầng 4 dùng chung mặt bằng điển hình. Khối tháp 40 tầng dựng theo đường bao căn trên mặt bằng; cánh chéo Gió Đông 2 là một khối xiên.
