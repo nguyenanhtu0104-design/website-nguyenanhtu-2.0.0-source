@@ -2,6 +2,15 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.82.0 · 04/12/2026 — Waterpoint: thêm Rivera Nagomi vào sa bàn và bản tính
+- **Tú hỏi** sao chưa có Rivera Nagomi, giao làm tiếp.
+- Giỏ hàng: 13 căn Rivera Nagomi đang mở bán trên MY ERA (rổ hàng 04/12/2026): 4 shophouse TM1, 4 nhà phố vườn NP1, 1 song lập SL2, 4 đơn lập VA1, giá chuẩn 5,53–12,77 tỷ (gồm VAT, chưa phí bảo trì). Diện tích sàn theo giỏ hàng chung RI1 của chủ đầu tư (23/10/2026).
+- Chính sách `rn` theo TB A62/2026/CV-SG (Zone 1–4, HĐMB 06/10/2026–31/03/2027) và TB voucher 100 triệu (đến 31/12/2026): tiến độ chuẩn PM01, thanh toán nhanh PM02 (giá nhanh = 0,982252918 × giá chuẩn), vay BS01 (giá có tài trợ lãi suất = 1,094095424 × giá chuẩn; hỗ trợ lãi tối đa 10%/năm, 18 tháng từ hạn đợt 6, không quá 31/08/2029); ưu đãi sở hữu sớm 1%, không chọn bảo lãnh 0,4% (không áp cho phương thức vay); bàn giao 10/2028. Hai hệ số lấy từ ba cột giá của giỏ hàng chung; kiểm trên 9 căn, lệch dưới 1.000 đồng (giỏ hàng làm tròn nghìn).
+- Sa bàn: khu mới `rn` 143 lô theo mặt bằng tổng thể Nagomi (bản 04/11/2026): toạ độ nhãn lô và mẫu nhà lấy từ lớp chữ PDF, khớp ảnh vệ tinh bằng 3 điểm (nút giao D2–D3, hồ bơi clubhouse, khúc quẹo đường D3), sai số 3–4 m; chồng thử khung lô lên ảnh vệ tinh, lô rơi đúng các ô đất đã san nền. Kích thước lô theo bảng mẫu nhà.
+- Bản vẽ: 13 căn có ảnh bản vẽ kỹ thuật của chủ đầu tư (họa đồ vị trí, mặt bằng các tầng, mặt cắt) trong `layout/rn-*.webp`.
+- Nền: thêm `SB_DA.nen.khung` (khung ảnh nét khi dự án chưa có ranh, không vẽ đường ranh) và `nen.oCao` (số ô tối đa lớp nét) để lớp nét phủ cả The Aqua, Park Village và Nagomi; góc nhìn toàn cảnh lùi xa để thấy đủ ba khu.
+- Bài `water-point`: thêm dòng Rivera Nagomi vào bảng giỏ hàng, tóm tắt chính sách, khối sa bàn 72 căn. `data/project-inventory.json` cập nhật số căn.
+
 ## 2.81.1 · 04/12/2026 — Sa bàn: nền vệ tinh ít mây theo từng dự án
 - **Tú báo** nền bản đồ Waterpoint mờ vì mây che nhiều.
 - Sa bàn nhận thêm `SB_DA.nen = {wayback, zMax, ghiNhan}`: chọn một bản chụp Esri World Imagery Wayback (ảnh công khai, không cần khoá). `/api/nen/{z}/{x}/{y}?wb=<mã>` lấy ô ảnh qua server và lưu đệm riêng theo mã; mở file cục bộ thì lấy thẳng Wayback. Dự án không khai báo vẫn dùng nguồn cũ.

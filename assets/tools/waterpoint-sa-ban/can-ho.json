@@ -1,7 +1,7 @@
 {
 "capNhat": "2026-12-04",
-"nguon": "Giỏ hàng ERA phân phối theo rổ hàng \"Đang mở bán\" trên MY ERA (quét 04/12/2026 21:50): The Aqua 38 căn, Park Village 21 căn (giá như phiếu tính giá chủ đầu tư 01/12/2026; diện tích đất theo phiếu tính giá, MY ERA ghi số làm tròn khác vài chục m² ở một số căn). Rivera 2 (3 căn) và Rivera Nagomi (13 căn) chưa đưa lên sa bàn.",
-"phamVi": "Quỹ ERA phân phối · The Aqua 38 căn, Park Village 21 căn",
+"nguon": "Giỏ hàng ERA phân phối theo rổ hàng \"Đang mở bán\" trên MY ERA (quét 04/12/2026): The Aqua 38 căn, Park Village 21 căn (giá như phiếu tính giá chủ đầu tư 01/12/2026; diện tích đất theo phiếu tính giá, MY ERA ghi số làm tròn khác vài chục m² ở một số căn), Rivera Nagomi 13 căn (giá chuẩn; diện tích sàn theo giỏ hàng chung RI1 của chủ đầu tư 23/10/2026). Rivera 2 (3 căn) chưa đưa lên sa bàn.",
+"phamVi": "Quỹ ERA phân phối · The Aqua 38 căn, Park Village 21 căn, Rivera Nagomi 13 căn",
 "giaGom": "Giá công bố đã gồm VAT, chưa gồm phí bảo trì",
 "tinhTrang": "Căn có trong bảng giá ERA là căn đang mở bán; lô khác để trống",
 "can": [
@@ -1242,6 +1242,266 @@
 "pv-vay"
 ],
 "mauEra": "VB1.2"
+},
+{
+"ma": "RIC-A14.02",
+"phanKhu": "rn",
+"toa": "RIC-A14",
+"tang": "1",
+"can": "02",
+"loai": "TM",
+"mau": "TM",
+"thongThuy": 102.0,
+"timTuong": 244.58,
+"soTang": 4,
+"gia": 8051322000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "TM1"
+},
+{
+"ma": "RIC-A14.04",
+"phanKhu": "rn",
+"toa": "RIC-A14",
+"tang": "1",
+"can": "04",
+"loai": "TM",
+"mau": "TM",
+"thongThuy": 102.0,
+"timTuong": 244.58,
+"soTang": 4,
+"gia": 8051322000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "TM1"
+},
+{
+"ma": "RIC-A14.05",
+"phanKhu": "rn",
+"toa": "RIC-A14",
+"tang": "1",
+"can": "05",
+"loai": "TM",
+"mau": "TM",
+"thongThuy": 102.0,
+"timTuong": 244.58,
+"soTang": 4,
+"gia": 8051322000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "TM1"
+},
+{
+"ma": "RIC-A14.07",
+"phanKhu": "rn",
+"toa": "RIC-A14",
+"tang": "1",
+"can": "07",
+"loai": "TM",
+"mau": "TM",
+"thongThuy": 102.0,
+"timTuong": 244.58,
+"soTang": 4,
+"gia": 8051322000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "TM1"
+},
+{
+"ma": "RIC-B16.07",
+"phanKhu": "rn",
+"toa": "RIC-B16",
+"tang": "1",
+"can": "07",
+"loai": "NP",
+"mau": "NP",
+"thongThuy": 90.0,
+"timTuong": 146.41,
+"soTang": 3,
+"gia": 6167566900,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "NP1"
+},
+{
+"ma": "RIC-B17.04",
+"phanKhu": "rn",
+"toa": "RIC-B17",
+"tang": "1",
+"can": "04",
+"loai": "NP",
+"mau": "NP",
+"thongThuy": 90.0,
+"timTuong": 146.41,
+"soTang": 3,
+"gia": 5571942000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "NP1"
+},
+{
+"ma": "RIC-B18.07",
+"phanKhu": "rn",
+"toa": "RIC-B18",
+"tang": "1",
+"can": "07",
+"loai": "NP",
+"mau": "NP",
+"thongThuy": 90.0,
+"timTuong": 146.41,
+"soTang": 3,
+"gia": 5525359000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "NP1"
+},
+{
+"ma": "RIC-B18.08",
+"phanKhu": "rn",
+"toa": "RIC-B18",
+"tang": "1",
+"can": "08",
+"loai": "NP",
+"mau": "NP",
+"thongThuy": 90.0,
+"timTuong": 146.41,
+"soTang": 3,
+"gia": 5525359000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "NP1"
+},
+{
+"ma": "RIC-C09.02",
+"phanKhu": "rn",
+"toa": "RIC-C09",
+"tang": "1",
+"can": "02",
+"loai": "SL",
+"mau": "SL",
+"thongThuy": 150.0,
+"timTuong": 191.12,
+"soTang": 3,
+"gia": 7929841000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "SL2"
+},
+{
+"ma": "RIC-D18.02",
+"phanKhu": "rn",
+"toa": "RIC-D18",
+"tang": "1",
+"can": "02",
+"loai": "VA",
+"mau": "VA",
+"thongThuy": 225.0,
+"timTuong": 224.07,
+"soTang": 3,
+"gia": 11166719000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "VA1"
+},
+{
+"ma": "RIC-D18.03",
+"phanKhu": "rn",
+"toa": "RIC-D18",
+"tang": "1",
+"can": "03",
+"loai": "VA",
+"mau": "VA",
+"thongThuy": 225.0,
+"timTuong": 224.07,
+"soTang": 3,
+"gia": 11166719000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "VA1"
+},
+{
+"ma": "RIC-D18.04",
+"phanKhu": "rn",
+"toa": "RIC-D18",
+"tang": "1",
+"can": "04",
+"loai": "VA",
+"mau": "VA",
+"thongThuy": 225.0,
+"timTuong": 224.07,
+"soTang": 3,
+"gia": 12771420200,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "VA1"
+},
+{
+"ma": "RIC-D19.02",
+"phanKhu": "rn",
+"toa": "RIC-D19",
+"tang": "1",
+"can": "02",
+"loai": "VA",
+"mau": "VA",
+"thongThuy": 225.0,
+"timTuong": 224.07,
+"soTang": 3,
+"gia": 10723056000,
+"tinhTrang": "trong",
+"pt": [
+"rn-chuan",
+"rn-nhanh",
+"rn-vay"
+],
+"mauEra": "VA1"
 }
 ]
 }

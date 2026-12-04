@@ -1,5 +1,5 @@
 {
- "nguon": "Khung lô theo đường bao căn trên ảnh flycam của trang 360° Waterpoint (ERA Vietnam, chụp 29/09/2026), quy về mặt đất theo độ cao bay; khớp vào ảnh vệ tinh Esri z18 bằng các điểm đã thi công (hồ bơi, sân tennis, vòng xoay, cầu tàu, công viên). Sai số trung bình 6 m ở The Aqua, 1,4 m ở 3 điểm của Park Village (ảnh vệ tinh chụp khi Park Village chưa xây xong).",
+ "nguon": "Khung lô theo đường bao căn trên ảnh flycam của trang 360° Waterpoint (ERA Vietnam, chụp 29/09/2026), quy về mặt đất theo độ cao bay; khớp vào ảnh vệ tinh Esri z18 bằng các điểm đã thi công (hồ bơi, sân tennis, vòng xoay, cầu tàu, công viên). Sai số trung bình 6 m ở The Aqua, 1,4 m ở 3 điểm của Park Village (ảnh vệ tinh chụp khi Park Village chưa xây xong). Rivera Nagomi: tâm lô lấy từ nhãn lô trên mặt bằng tổng thể Nagomi của chủ đầu tư (bản 04/11/2026), khớp vào ảnh vệ tinh Esri Wayback 06/2026 bằng 3 điểm (nút giao đường D2–D3, hồ bơi clubhouse, khúc quẹo đường D3), sai số 3–4 m; kích thước lô theo bảng mẫu nhà trên mặt bằng.",
  "khoi": {
   "aqua1": {
    "tam": [
@@ -26,6 +26,15 @@
    ],
    "rong": 294.99,
    "cao": 373.42,
+   "xoay": 0
+  },
+  "rn": {
+   "tam": [
+    471.62,
+    -582.51
+   ],
+   "rong": 344.03,
+   "cao": 346.82,
    "xoay": 0
   }
  }

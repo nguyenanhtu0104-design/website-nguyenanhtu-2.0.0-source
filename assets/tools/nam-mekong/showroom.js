@@ -935,7 +935,8 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   // theoRanh: lấy khung theo ranh dự án (KML) thay vì cả tấm ảnh tổng mặt bằng — ảnh nét chỉ cần ở chỗ có căn.
   // sa bàn vùng: lớp gần phủ các dự án có khối (cách tâm vùng vài km), không chỉ quanh tâm vùng
   const vungDinh = theoRanh && VUNG && DAN ? DAN.duAn.filter(d => d.loai !== 'chua' && d.ll).flatMap(d => [-1, 1].flatMap(a => [-1, 1].map(b => [d.ll[0] + a * .0025, d.ll[1] + b * .0025]))) : null;
-  const dinh = vungDinh && vungDinh.length ? vungDinh : theoRanh && RANH && [...(RANH.dinh || RANH.diem || RANH.toaDo), ...(ART && ART.ranh ? ART.ranh : [])];
+  // DA.nen.khung: khung ảnh nền nét [[lat, lon], ...] cho dự án nhiều phân khu chưa có ranh (không vẽ đường ranh)
+  const dinh = vungDinh && vungDinh.length ? vungDinh : theoRanh && (RANH ? [...(RANH.dinh || RANH.diem || RANH.toaDo), ...(ART && ART.ranh ? ART.ranh : [])] : DA && DA.nen && DA.nen.khung);
   const goc = dinh && dinh.length > 2 ? dinh.map(p => [p[0], p[1]])
     : [[0, 0], [PLAN_W, 0], [PLAN_W, PLAN_H], [0, PLAN_H]].map(([px, py]) => geo.latLon(px, PLAN_H - py));
   const la = goc.map(g => g[0]), lo = goc.map(g => g[1]);
@@ -1001,7 +1002,7 @@ async function loadOsm() {
     // Chỉ làm trên máy có texture đủ lớn; điện thoại yếu giữ z17. Hỏng thì giữ bản z17.
     if (CHUP || (gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
       const tam = { tex: null };
-      try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, 196, 19, 18, false, true));
+      try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, DA && DA.nen && DA.nen.oCao || 196, 19, 18, false, true));
         if (tam.soTile) { if (osm.tex) gl.deleteTexture(osm.tex); Object.assign(osm, tam); dirty = true; render(); } }
       catch (e) { if (tam.tex) gl.deleteTexture(tam.tex); }
     }

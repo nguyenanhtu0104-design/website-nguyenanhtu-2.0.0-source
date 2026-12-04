@@ -1,5 +1,5 @@
 {
-"nguon": "Phiếu căn ERA từng căn The Aqua (thư mục \"Chỉ căn\" trong tài liệu dự án trên MY ERA, 02/11/2026): mặt bằng điển hình, hướng, vị trí, giá; Park Village chưa có phiếu căn.",
+"nguon": "Phiếu căn ERA từng căn The Aqua (thư mục \"Chỉ căn\" trong tài liệu dự án trên MY ERA, 02/11/2026): mặt bằng điển hình, hướng, vị trí, giá; Park Village chưa có phiếu căn. Rivera Nagomi: bản vẽ kỹ thuật từng căn của chủ đầu tư (thư mục \"Bản vẽ kỹ thuật các căn\", bản 04/11/2026): họa đồ vị trí, mặt bằng các tầng, mặt cắt.",
 "khu": {
 "aqua1": [
 {
@@ -471,6 +471,177 @@
 "anh": "layout/d30-13.webp?v=2.81.0",
 "w": 960,
 "h": 1199
+}
+],
+"rn": [
+{
+"id": "rn-a14.02",
+"loai": "TM",
+"ten": "Bản vẽ RIC-A14.02 · TM1",
+"truc": [
+"RIC-A14-02"
+],
+"thongThuy": 102.0,
+"timTuong": 244.58,
+"anh": "layout/rn-a14-02.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-a14.04",
+"loai": "TM",
+"ten": "Bản vẽ RIC-A14.04 · TM1",
+"truc": [
+"RIC-A14-04"
+],
+"thongThuy": 102.0,
+"timTuong": 244.58,
+"anh": "layout/rn-a14-04.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-a14.05",
+"loai": "TM",
+"ten": "Bản vẽ RIC-A14.05 · TM1",
+"truc": [
+"RIC-A14-05"
+],
+"thongThuy": 102.0,
+"timTuong": 244.58,
+"anh": "layout/rn-a14-05.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-a14.07",
+"loai": "TM",
+"ten": "Bản vẽ RIC-A14.07 · TM1",
+"truc": [
+"RIC-A14-07"
+],
+"thongThuy": 102.0,
+"timTuong": 244.58,
+"anh": "layout/rn-a14-07.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-b16.07",
+"loai": "NP",
+"ten": "Bản vẽ RIC-B16.07 · NP1",
+"truc": [
+"RIC-B16-07"
+],
+"thongThuy": 90.0,
+"timTuong": 146.41,
+"anh": "layout/rn-b16-07.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-b17.04",
+"loai": "NP",
+"ten": "Bản vẽ RIC-B17.04 · NP1",
+"truc": [
+"RIC-B17-04"
+],
+"thongThuy": 90.0,
+"timTuong": 146.41,
+"anh": "layout/rn-b17-04.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-b18.07",
+"loai": "NP",
+"ten": "Bản vẽ RIC-B18.07 · NP1",
+"truc": [
+"RIC-B18-07"
+],
+"thongThuy": 90.0,
+"timTuong": 146.41,
+"anh": "layout/rn-b18-07.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-b18.08",
+"loai": "NP",
+"ten": "Bản vẽ RIC-B18.08 · NP1",
+"truc": [
+"RIC-B18-08"
+],
+"thongThuy": 90.0,
+"timTuong": 146.41,
+"anh": "layout/rn-b18-08.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-c09.02",
+"loai": "SL",
+"ten": "Bản vẽ RIC-C09.02 · SL2",
+"truc": [
+"RIC-C09-02"
+],
+"thongThuy": 150.0,
+"timTuong": 191.12,
+"anh": "layout/rn-c09-02.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-d18.02",
+"loai": "VA",
+"ten": "Bản vẽ RIC-D18.02 · VA1",
+"truc": [
+"RIC-D18-02"
+],
+"thongThuy": 225.0,
+"timTuong": 224.07,
+"anh": "layout/rn-d18-02.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-d18.03",
+"loai": "VA",
+"ten": "Bản vẽ RIC-D18.03 · VA1",
+"truc": [
+"RIC-D18-03"
+],
+"thongThuy": 225.0,
+"timTuong": 224.07,
+"anh": "layout/rn-d18-03.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-d18.04",
+"loai": "VA",
+"ten": "Bản vẽ RIC-D18.04 · VA1",
+"truc": [
+"RIC-D18-04"
+],
+"thongThuy": 225.0,
+"timTuong": 224.07,
+"anh": "layout/rn-d18-04.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
+},
+{
+"id": "rn-d19.02",
+"loai": "VA",
+"ten": "Bản vẽ RIC-D19.02 · VA1",
+"truc": [
+"RIC-D19-02"
+],
+"thongThuy": 225.0,
+"timTuong": 224.07,
+"anh": "layout/rn-d19-02.webp?v=2.82.0",
+"w": 1400,
+"h": 1966
 }
 ]
 }
