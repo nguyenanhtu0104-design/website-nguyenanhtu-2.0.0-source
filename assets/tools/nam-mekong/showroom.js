@@ -903,8 +903,14 @@ async function hoiNen() {
     // Chưa cấu hình nhà cung cấp riêng thì lấy thẳng OpenStreetMap, khỏi gọi vòng qua API.
     if (!d || !d.rieng) NEN.qua = 'osm';
   } catch { NEN.qua = 'osm'; }
+  // Dự án chọn một bản chụp Esri Wayback ít mây (DA.nen.wayback): ảnh công khai, không cần khoá.
+  if (WB) { NEN.kieu = 've-tinh'; NEN.ghiNhan = DA.nen.ghiNhan || 'Esri World Imagery Wayback'; NEN.zMax = DA.nen.zMax || 18; }
 }
-const urlTile = (z, x, y) => NEN.qua === 'api'
+const WB = DA && DA.nen && /^\d+$/.test(String(DA.nen.wayback || '')) ? String(DA.nen.wayback) : '';
+const urlTile = (z, x, y) => WB
+  ? (NEN.qua === 'api' ? `/api/nen/${z}/${x}/${y}?wb=${WB}`
+    : `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${WB}/${z}/${y}/${x}`)
+  : NEN.qua === 'api'
   ? `/api/nen/${z}/${x}/${y}`
   : `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 const osm = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };
@@ -936,6 +942,7 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   const cLat = (Math.min(...la) + Math.max(...la)) / 2, cLon = (Math.min(...lo) + Math.max(...lo)) / 2;
   const nLat = (Math.max(...la) - Math.min(...la)) / 2 * ra, nLon = (Math.max(...lo) - Math.min(...lo)) / 2 * ra;
   const lats = [cLat - nLat, cLat + nLat], lons = [cLon - nLon, cLon + nLon];
+  if (NEN.zMax) { zCao = Math.min(zCao, NEN.zMax); zThap = Math.min(zThap, zCao); }
   let z = zCao, tx0, tx1, ty0, ty1, n;
   for (; z >= zThap; z--) {
     n = Math.pow(2, z);
@@ -957,7 +964,7 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   let duoc = (await keo()).filter(Boolean).length;
   if (!duoc && choPhepLui && NEN.qua === 'api') {
     // Nhà cung cấp riêng hỏng: quay về OpenStreetMap và sửa lại dòng ghi nguồn cho đúng.
-    NEN.qua = 'osm'; NEN.kieu = 'duong-pho'; NEN.ghiNhan = '© những người đóng góp OpenStreetMap';
+    NEN.qua = 'osm'; if (!WB) { NEN.kieu = 'duong-pho'; NEN.ghiNhan = '© những người đóng góp OpenStreetMap'; }
     duoc = (await keo()).filter(Boolean).length;
   }
   if (!duoc) throw Error('khong tai duoc tile');

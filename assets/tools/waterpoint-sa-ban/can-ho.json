@@ -1,7 +1,7 @@
 {
 "capNhat": "2026-12-04",
-"nguon": "Giỏ hàng ERA phân phối độc quyền: The Aqua theo file \"20261021-WTP_Built Unit_Bang bao gia\" trên MY ERA (41 căn, gồm 3 căn Rivera 2 chưa đưa lên sa bàn); Park Village theo \"20261201_WTP_PV_phieu tinh gia\" (23 căn).",
-"phamVi": "Quỹ ERA phân phối · The Aqua 38 căn, Park Village 23 căn",
+"nguon": "Giỏ hàng ERA phân phối theo rổ hàng \"Đang mở bán\" trên MY ERA (quét 04/12/2026 21:50): The Aqua 38 căn, Park Village 21 căn (giá như phiếu tính giá chủ đầu tư 01/12/2026; diện tích đất theo phiếu tính giá, MY ERA ghi số làm tròn khác vài chục m² ở một số căn). Rivera 2 (3 căn) và Rivera Nagomi (13 căn) chưa đưa lên sa bàn.",
+"phamVi": "Quỹ ERA phân phối · The Aqua 38 căn, Park Village 21 căn",
 "giaGom": "Giá công bố đã gồm VAT, chưa gồm phí bảo trì",
 "tinhTrang": "Căn có trong bảng giá ERA là căn đang mở bán; lô khác để trống",
 "can": [
@@ -820,7 +820,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VC4.1"
 },
 {
 "ma": "V96-A00.02",
@@ -840,7 +841,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB8.2"
 },
 {
 "ma": "V96-A00.05",
@@ -860,7 +862,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VC1.1"
 },
 {
 "ma": "V96-A00.06",
@@ -880,7 +883,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB6.1"
 },
 {
 "ma": "V96-A00.17",
@@ -900,7 +904,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB7.1"
 },
 {
 "ma": "V96-A00.19",
@@ -920,7 +925,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB6.1"
 },
 {
 "ma": "V96-B00.01",
@@ -940,7 +946,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VC6.1"
 },
 {
 "ma": "V96-B00.02",
@@ -960,7 +967,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VC3.1"
 },
 {
 "ma": "V96-B00.04",
@@ -980,7 +988,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VC1.2"
 },
 {
 "ma": "V96-B00.05",
@@ -1000,7 +1009,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VC1.2"
 },
 {
 "ma": "V96-B00.08",
@@ -1020,7 +1030,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB3.2"
 },
 {
 "ma": "V96-C00.03",
@@ -1040,7 +1051,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB1.1"
 },
 {
 "ma": "V96-C00.04",
@@ -1060,27 +1072,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
-},
-{
-"ma": "V96-C00.07",
-"phanKhu": "pv",
-"toa": "V96-C00",
-"tang": "1",
-"can": "07",
-"loai": "GG",
-"mau": "GG",
-"thongThuy": 329.55,
-"timTuong": 268.24,
-"soTang": 2,
-"gia": 17689082000,
-"tinhTrang": "trong",
-"pt": [
-"pv-nhanh1",
-"pv-nhanh2",
-"pv-chuan",
-"pv-vay"
-]
+],
+"mauEra": "VB1.1"
 },
 {
 "ma": "V96-C00.11",
@@ -1100,27 +1093,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
-},
-{
-"ma": "V96-C00.12",
-"phanKhu": "pv",
-"toa": "V96-C00",
-"tang": "1",
-"can": "12",
-"loai": "GG",
-"mau": "GG",
-"thongThuy": 325.17,
-"timTuong": 268.24,
-"soTang": 2,
-"gia": 17530329000,
-"tinhTrang": "trong",
-"pt": [
-"pv-nhanh1",
-"pv-nhanh2",
-"pv-chuan",
-"pv-vay"
-]
+],
+"mauEra": "VB1.1"
 },
 {
 "ma": "V96-C00.18",
@@ -1140,7 +1114,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB4.2"
 },
 {
 "ma": "V96-D00.01",
@@ -1160,7 +1135,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VC5.1"
 },
 {
 "ma": "V96-D00.04",
@@ -1180,7 +1156,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB5.2"
 },
 {
 "ma": "V96-D00.05",
@@ -1200,7 +1177,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB5.2"
 },
 {
 "ma": "V96-D00.06",
@@ -1220,7 +1198,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB8.2"
 },
 {
 "ma": "V96-D00.08",
@@ -1240,7 +1219,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB1.2"
 },
 {
 "ma": "V96-D00.12",
@@ -1260,7 +1240,8 @@
 "pv-nhanh2",
 "pv-chuan",
 "pv-vay"
-]
+],
+"mauEra": "VB1.2"
 }
 ]
 }

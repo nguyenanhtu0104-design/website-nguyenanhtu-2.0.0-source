@@ -2,6 +2,17 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.81.1 · 04/12/2026 — Sa bàn: nền vệ tinh ít mây theo từng dự án
+- **Tú báo** nền bản đồ Waterpoint mờ vì mây che nhiều.
+- Sa bàn nhận thêm `SB_DA.nen = {wayback, zMax, ghiNhan}`: chọn một bản chụp Esri World Imagery Wayback (ảnh công khai, không cần khoá). `/api/nen/{z}/{x}/{y}?wb=<mã>` lấy ô ảnh qua server và lưu đệm riêng theo mã; mở file cục bộ thì lấy thẳng Wayback. Dự án không khai báo vẫn dùng nguồn cũ.
+- Waterpoint dùng bản 06/2026 (mã 32246): chấm mây trên 7 ô z17 quanh The Aqua và Park Village qua 199 bản, bản này mây khoảng 1% so với 5% ở bản 11/2026. Đối chiếu z18 với nền hiện tại lệch 0–2 px (dưới 1,2 m), vị trí lô giữ nguyên. Wayback chỉ có tới z18 nên lớp gần dừng ở z18.
+
+## Nội dung · 04/12/2026 (3) — Waterpoint: rà vị trí căn và giỏ hàng
+- **Tú giao** kiểm tra lại vị trí từng căn và giỏ hàng Waterpoint.
+- Vị trí The Aqua: so 38 căn với keyplan trên phiếu căn ERA; 22 căn lệch dưới khoảng 5 m, các căn còn lại soát bằng mắt đều rơi đúng đầu đường dẫn keyplan (sai số lớn do bộ dò bắt nhầm đường dẫn). Park Village chưa có keyplan ERA để đối chiếu.
+- Giỏ hàng: The Aqua 38/38 khớp giá MY ERA. Park Village bỏ V96-C00.07 và V96-C00.12 (không còn trên rổ hàng MY ERA 04/12/2026), còn 21 căn 17,56–40,89 tỷ; hai lô vẫn trên sa bàn dạng trống. Ghi mã mẫu nhà PV (VB/VC) theo MY ERA vào trường `mauEra`, chưa có bản vẽ để gắn layout. Diện tích đất giữ theo phiếu tính giá CĐT; MY ERA ghi số làm tròn khác ở vài căn (ví dụ A00.05: 718 so với 748,4 m²).
+- Bài `water-point`: bảng giỏ hàng, ví dụ dòng tiền đổi sang V96-C00.11, Hỏi & Đáp "Park Village từ 17,56 tỷ", khối sa bàn 59 căn. `data/project-inventory.json` cập nhật số căn, giá bình quân.
+
 ## 2.81.0 · 04/12/2026 — Tìm nhà: sa bàn 3D The Gió Riverside
 - **Tú gửi** trang thegio.vn và 3 ghim Google Maps, giao làm tiếp phần 3D trên Tìm nhà; sau đó gửi thêm phụ lục bản vẽ shophouse tháp A, B, căn terrace tầng 4 tháp A, B và 2 bảng kích thước.
 - Sa bàn mới `assets/tools/the-gio-sa-ban/` theo khung Nam Mekong (§17.2 bước 8): 2 khu Tháp Gió Nam (mã B, 43 căn/tầng) và Tháp Gió Đông (mã A, 40 căn/tầng): shophouse tầng 1 và căn hộ tầng 4–39, 3.070 mã. Mặt bằng tầng điển hình 05–39 và toạ độ từng căn lấy từ trang mặt bằng thegio.vn (ảnh cùng lớp SVG căn của chủ đầu tư); tầng 4 dùng chung mặt bằng điển hình. Khối tháp 40 tầng dựng theo đường bao căn trên mặt bằng; cánh chéo Gió Đông 2 là một khối xiên.

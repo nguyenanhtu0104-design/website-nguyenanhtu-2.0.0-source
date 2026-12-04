@@ -36,13 +36,17 @@ export async function onRequestGet(ctx) {
   const n = 2 ** z;
   if (x < 0 || x >= n || y < 0 || y >= n) return new Response('Ô ảnh ngoài phạm vi', { status: 400 });
 
+  // ?wb=<mã bản chụp>: ảnh Esri World Imagery Wayback (công khai, không cần khoá), dự án chọn bản ít mây.
+  const wb = new URL(request.url).searchParams.get('wb') || '';
+  if (wb && !/^\d{1,8}$/.test(wb)) return new Response('Mã bản chụp không hợp lệ', { status: 400 });
+
   const cache = caches.default;
-  const khoaCache = new Request(new URL(`/api/nen/${z}/${x}/${y}`, request.url).toString(), { method: 'GET' });
+  const khoaCache = new Request(new URL(`/api/nen/${z}/${x}/${y}` + (wb ? `?wb=${wb}` : ''), request.url).toString(), { method: 'GET' });
   const sanCo = await cache.match(khoaCache);
   if (sanCo) return sanCo;
 
   let r = null;
-  for (const mau of nguon(env)) {
+  for (const mau of (wb ? [`https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${wb}/{z}/{y}/{x}`] : nguon(env))) {
     const dich = mau.replace(/\{z\}/g, z).replace(/\{x\}/g, x).replace(/\{y\}/g, y);
     try {
       const th = await fetch(dich, {
@@ -66,7 +70,7 @@ export async function onRequestGet(ctx) {
       'content-type': r.headers.get('content-type') || 'image/png',
       'cache-control': `public, max-age=${MOT_NGAY}, s-maxage=${MOT_NGAY * 7}, immutable`,
       'access-control-allow-origin': '*',
-      'x-nen': (env.ARCGIS_API_KEY || env.NEN_TILE_URL) ? 'rieng' : 'osm',
+      'x-nen': wb ? 'wayback-' + wb : (env.ARCGIS_API_KEY || env.NEN_TILE_URL) ? 'rieng' : 'osm',
     },
   });
   ctx.waitUntil(cache.put(khoaCache, res.clone()));
