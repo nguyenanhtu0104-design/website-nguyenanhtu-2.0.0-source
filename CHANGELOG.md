@@ -2,6 +2,14 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 04/12/2026 — Water Point: nhúng tham quan 360°
+- **Tú gửi** `https://waterpoint.era.com.vn/`: thêm khối `.p-360` chế độ nhúng vào trang `water-point`; thêm host vào `embedHosts`. Đã kiểm: máy chủ không gửi X-Frame-Options/CSP chặn nhúng.
+
+## 2.79.0 · 04/12/2026 — Artisan Park: cập nhật giỏ hàng trên Tìm nhà và bản tính
+- Theo 2 ảnh giỏ hàng Tú gửi: 31 căn đang mở (4 nhà phố, 27 shophouse); giá niêm yết, diện tích đất khớp dữ liệu cũ, không đổi giá.
+- Mở lại G1B.24, G1C.29, G9C2.224, G9C2.229 (trước ghi đã bán). 32 căn trước đây còn/khoá nhưng không có trong ảnh chuyển trạng thái `ngoài giỏ` (không ghi là đã bán).
+- `artisan.json`, `showroom.js`, bảng tính Artisan Park, `data/project-inventory.json`; `tim-nha.js` lấy ngày bảng giá theo `snapshotDate`.
+
 ## 2.78.0 · 03/12/2026 — Tìm nhà: sa bàn minh hoạ Vinhomes Green Paradise
 - **Tú giao:** dựng khối, chia mặt bằng Vinhomes Green Paradise trên Tìm nhà; chọn dựng toàn dự án dạng minh hoạ (chưa có bảng hàng) và để Claude tự khớp theo bờ biển.
 - Sa bàn mới `assets/tools/green-paradise-sa-ban/` theo khung Nam Mekong: 4 phân khu (Haven Bay, Green Bay, Grand Island, Paradise theo keyplan), khoảng 12.159 lô thấp tầng tô màu liền kề / song lập / đơn lập / lô chưa công bố loại hình. Nguồn lô: **The Green Bay** tách từng lô trên tổng mặt bằng khu B (bản Tú gửi 03/12/2026, đúng hình từng lô; dãy chưa tách được thì chia đều theo bề ngang quy ước); **Haven Bay** tách từng lô trên tổng mặt bằng A0 (251025.TMB.A0); **Grand Island, Paradise** là lô nền kẻ ô chưa công bố loại hình, xếp theo dãy với bề ngang quy ước. 9 khối khách sạn, tiện ích có số tầng ghi trên tổng mặt bằng (Ritz-Carlton, Vinpearl Themed Hotel, InterContinental, Grand Hyatt & Marriott, KS 25 tầng, toà văn phòng 15 tầng, tháp 108 tầng, Vinmec 7 tầng, Vincom Plaza 4 tầng).
@@ -9,11 +17,6 @@ Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa
 - `showroom.js`: thêm lô minh hoạ (`SB_DA.loMinhHoa`), góc bay theo phân khu (`khuView`), ranh khai trong trang (`ranh`), số ô ảnh lớp gần (`nenToiDa`), kéo xa nhất (`xaNhat`). Các sa bàn cũ không đổi (Nam Mekong, Salacia chạy `tests/sa_ban_luong.py` đạt).
 - `data/project-inventory.json`: Vinhomes Green Paradise có sa bàn; ảnh đại diện chụp từ khối 3D.
 - PROJECT_RULES: §17.2 bước 11, §14.
-
-## Nội dung · 04/12/2026 — Vinhomes Green Paradise: nâng bài dự án lên chuẩn Norton Park
-- **Tú yêu cầu:** bài phải đạt chuẩn Norton Park. Viết lại theo đúng khung Norton: nhà phát triển kèm thẻ hệ sinh thái và liên kết bài Vinhomes; pháp lý & giai đoạn; khối giá & chính sách (p-price, p-offers: trần lãi suất 6%/năm · 5 năm, mức thu tối đa 70% trước bàn giao), không đưa giá truyền miệng; bảng cơ cấu sản phẩm; hộp CTA sa bàn 3D; **10 mẫu nhà Vịnh Ngọc** dạng thẻ vuốt ngang (4 liền kề, 4 song lập, 2 đơn lập: số phòng, sàn theo tầng, tổng sàn); tiện ích nội khu (thẻ + 15 phối cảnh vuốt ngang); kết nối & ngoại khu; tiến độ 11/2026 giữ nguyên.
-- Thêm **03 "Vì sao tôi chọn"** (cư dân · nhà đầu tư) và **04** SWOT viết lại có kết luận "→", **thang điểm 1–5** (19 chỉ số, tổng 4,00 — Tú chỉnh được), Hỏi & Đáp 7 câu, liên kết Vùng Kinh Tế Biển và Vinhomes, nguồn ghi rõ tầng (tài liệu CĐT · văn bản nhà nước · báo chí).
-- Ảnh mới 10–33: 7 layout salekit khu B còn lại (Drive), 17 phối cảnh tiện ích cắt từ tổng mặt bằng A0; tông ấm theo §8.4.
 
 ## Nội dung · 03/12/2026 (2) — Vinhomes Green Paradise: viết lại trang dự án
 - **Tú yêu cầu:** viết bài cho trang dự án. Bài `vinhome-green-paradise` dựng lại theo khung 01–04 (mẫu Nam Mekong): Prologue; 01 vị trí, thời gian di chuyển theo ba tuyến hạ tầng, quy mô, nhà phát triển, giai đoạn; 02 bốn phân khu, Vịnh Ngọc, mẫu liền kề / song lập / đơn lập, sa bàn 3D, giá & chính sách, tiến độ tiện ích 11/2026; 04 SWOT (giữ nguyên bản đã đăng); Hỏi & Đáp 8 câu; nguồn.
