@@ -2,6 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 04/12/2026 (2) — The Gió Riverside: trang dự án, chính sách, giỏ hàng, bản tính
+- **Tú gửi** link giỏ hàng MY ERA và thư mục Drive CSBH của The Gió Riverside, giao cập nhật thông tin dự án, chính sách, bản tính, giỏ hàng lên web.
+- Bài `the-gio-riverside` chuyển từ `stub` sang `published`, viết lại theo khung 01–02–04 (mẫu Nam Mekong): vị trí, Vành đai 3 và nút giao Tân Vạn, quy mô, nhà phát triển; CSBH số 10/2026/TB-DN-KHKD và chính sách giữ chỗ 08/2026/TB-AGHP-KHKD ngày 02/12/2026 (4 PT tự thanh toán, 3 PT Vay/ĐHTC, chiết khấu giữ chỗ 2%); tổng hợp giỏ hàng 50 căn đợt Mega Flash Day; tiến độ thi công; SWOT; Hỏi & Đáp 7 câu; nguồn. Mục 03 "Vì sao tôi chọn" và thang điểm chưa đưa lên, chờ Tú duyệt. Ảnh 01–03 lấy từ tài liệu bán hàng 02/12/2026 (tông ấm), ảnh OG mới; `facts`, mô tả, tiêu đề SEO.
+- Công cụ mới `assets/tools/the-gio-bang-tinh/` (khung bảng tính Palm River): chọn 1 trong 50 căn giỏ hàng (giá chưa VAT/gồm VAT, diện tích tim tường/thông thủy) hoặc nhập giá; chiết khấu giữ chỗ 2% tính đầu tiên, ô chiết khấu bổ sung (CSBH 09/2026 chưa có văn bản); 7 phương thức theo CSBH; tiền giữ chỗ 50 triệu trừ vào Đợt 1; bàn giao Quý I/2028; khối vay ngân hàng với mức hỗ trợ lãi theo ĐHTC 1–3.
+- `data/project-inventory.json`: The Gió có 50 căn sơ cấp, bảng giá 02/12/2026, link giỏ hàng trỏ tới bản tính. `assets/lead/lead-data.json`: thêm dự án để nhận yêu cầu tài liệu.
+- Chưa dựng sa bàn 3D Tìm nhà: cần tổng mặt bằng, mặt bằng tầng điển hình, layout căn (§17.1).
+
 ## Nội dung · 04/12/2026 — Water Point: nhúng tham quan 360°
 - **Tú gửi** `https://waterpoint.era.com.vn/`: thêm khối `.p-360` chế độ nhúng vào trang `water-point`; thêm host vào `embedHosts`. Đã kiểm: máy chủ không gửi X-Frame-Options/CSP chặn nhúng.
 

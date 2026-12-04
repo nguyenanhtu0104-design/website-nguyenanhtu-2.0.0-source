@@ -5238,35 +5238,58 @@
   {
     "id": "the_gio",
     "slug": "the-gio-riverside",
-    "status": "stub",
-    "title": "The Gió",
-    "subtitle": "Ven sông · Metro · Thủ Đức",
+    "status": "published",
+    "title": "The Gió Riverside",
+    "subtitle": "Ven sông · Vành đai 3 · Tân Vạn",
     "icon": "💨",
     "category": "du-an-chon-loc",
     "parent": "truc-metro-so-1-hcm",
     "tags": [
       "du-an-chon-loc",
       "truc-metro-so-1-hcm",
-      "dang-cap-nhat"
+      "an-gia",
+      "can-ho",
+      "vanh-dai-3"
     ],
-    "description": "Phân tích chi tiết về dự án 💨 The Gió Riverside đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "The Gió Riverside của An Gia ở nút giao Tân Vạn: vị trí, quy mô, chính sách bán hàng 02/12/2026, giỏ hàng 50 căn và bản tính 7 phương thức.",
+    "thumbnail": "the-gio-riverside/01",
+    "heroImage": "the-gio-riverside/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-04",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-gio-riverside.html",
-    "relatedArticles": [],
-    "seoTitle": "The Gió Riverside — Ven sông · Metro · Thủ Đức",
-    "seoDescription": "Phân tích chi tiết về dự án 💨 The Gió Riverside đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "an-gia-group",
+      "truc-metro-so-1-hcm"
+    ],
+    "seoTitle": "The Gió Riverside: Giá, Chính Sách, Giỏ Hàng 12/2026",
+    "seoDescription": "The Gió Riverside (An Gia) ven sông Đồng Nai, sát Vành đai 3: giá từ 2,25 tỷ, chiết khấu đến 9,4%, hỗ trợ lãi 30 tháng, bàn giao Quý I/2028.",
     "ogImage": "assets/images/og/the-gio-riverside.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "💨 The Gió Riverside Ven sông · Metro · Thủ Đức 💨 The Gió Riverside — Ven sông · Metro · Thủ Đức🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 💨 The Gió Riverside đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "The Gió Riverside An Gia Khu dân cư Ngãi Thắng Đông Hòa Bình An Dĩ An Tân Vạn Vành đai 3 sông Đồng Nai sông Ngọc Gió Đông Gió Nam căn hộ 2PN 65,1 m2 41,3 m2 giá bán chính sách bán hàng 12/2026 Mega Flash Day giữ chỗ chiết khấu 2% PT Nhanh 9,4% PT Vay hỗ trợ lãi suất 30 tháng đồng hành tài chính bản tính giỏ hàng bàn giao Quý I/2028 Ricons metro số 1 kéo dài ga S0 S2.1",
     "legacy": {
       "source": "v57",
       "panelId": "the_gio"
-    }
+    },
+    "facts": [
+      {
+        "n": "2,9 ha",
+        "l": "khu đất · ven sông"
+      },
+      {
+        "n": "2 tháp",
+        "l": "40 tầng · ~3.000 căn"
+      },
+      {
+        "n": "2,25 tỷ",
+        "l": "giá từ · chưa VAT"
+      },
+      {
+        "n": "Q1/2028",
+        "l": "bàn giao dự kiến"
+      }
+    ]
   },
   {
     "id": "the_meadow",

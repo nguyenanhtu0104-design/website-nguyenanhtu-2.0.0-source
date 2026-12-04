@@ -117,6 +117,28 @@
         "url": "/cam-nang/truc-nguyen-huu-tho-thuong-cang-hiep-phuoc/"
       },
       "related": []
+    },
+    "the-gio-riverside": {
+      "name": "The Gió Riverside",
+      "ready": true,
+      "region": "truc-metro-so-1-hcm",
+      "url": "/cam-nang/the-gio-riverside/",
+      "docs": {
+        "bang-tinh": {
+          "label": "Bảng tính dự án",
+          "url": "/assets/tools/the-gio-bang-tinh/"
+        },
+        "tong-quan": {
+          "label": "Tổng quan dự án",
+          "url": "/cam-nang/the-gio-riverside/"
+        }
+      },
+      "video": "",
+      "areaArticle": {
+        "title": "Trục Metro số 1",
+        "url": "/cam-nang/truc-metro-so-1-hcm/"
+      },
+      "related": []
     }
   }
 }
