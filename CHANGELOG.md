@@ -2,25 +2,15 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## 2.82.0 · 04/12/2026 — Waterpoint: thêm Rivera Nagomi vào sa bàn và bản tính
-- **Tú hỏi** sao chưa có Rivera Nagomi, giao làm tiếp.
-- Giỏ hàng: 13 căn Rivera Nagomi đang mở bán trên MY ERA (rổ hàng 04/12/2026): 4 shophouse TM1, 4 nhà phố vườn NP1, 1 song lập SL2, 4 đơn lập VA1, giá chuẩn 5,53–12,77 tỷ (gồm VAT, chưa phí bảo trì). Diện tích sàn theo giỏ hàng chung RI1 của chủ đầu tư (23/10/2026).
-- Chính sách `rn` theo TB A62/2026/CV-SG (Zone 1–4, HĐMB 06/10/2026–31/03/2027) và TB voucher 100 triệu (đến 31/12/2026): tiến độ chuẩn PM01, thanh toán nhanh PM02 (giá nhanh = 0,982252918 × giá chuẩn), vay BS01 (giá có tài trợ lãi suất = 1,094095424 × giá chuẩn; hỗ trợ lãi tối đa 10%/năm, 18 tháng từ hạn đợt 6, không quá 31/08/2029); ưu đãi sở hữu sớm 1%, không chọn bảo lãnh 0,4% (không áp cho phương thức vay); bàn giao 10/2028. Hai hệ số lấy từ ba cột giá của giỏ hàng chung; kiểm trên 9 căn, lệch dưới 1.000 đồng (giỏ hàng làm tròn nghìn).
-- Sa bàn: khu mới `rn` 143 lô theo mặt bằng tổng thể Nagomi (bản 04/11/2026): toạ độ nhãn lô và mẫu nhà lấy từ lớp chữ PDF, khớp ảnh vệ tinh bằng 3 điểm (nút giao D2–D3, hồ bơi clubhouse, khúc quẹo đường D3), sai số 3–4 m; chồng thử khung lô lên ảnh vệ tinh, lô rơi đúng các ô đất đã san nền. Kích thước lô theo bảng mẫu nhà.
-- Bản vẽ: 13 căn có ảnh bản vẽ kỹ thuật của chủ đầu tư (họa đồ vị trí, mặt bằng các tầng, mặt cắt) trong `layout/rn-*.webp`.
-- Nền: thêm `SB_DA.nen.khung` (khung ảnh nét khi dự án chưa có ranh, không vẽ đường ranh) và `nen.oCao` (số ô tối đa lớp nét) để lớp nét phủ cả The Aqua, Park Village và Nagomi; góc nhìn toàn cảnh lùi xa để thấy đủ ba khu.
-- Bài `water-point`: thêm dòng Rivera Nagomi vào bảng giỏ hàng, tóm tắt chính sách, khối sa bàn 72 căn. `data/project-inventory.json` cập nhật số căn.
-
-## 2.81.1 · 04/12/2026 — Sa bàn: nền vệ tinh ít mây theo từng dự án
-- **Tú báo** nền bản đồ Waterpoint mờ vì mây che nhiều.
-- Sa bàn nhận thêm `SB_DA.nen = {wayback, zMax, ghiNhan}`: chọn một bản chụp Esri World Imagery Wayback (ảnh công khai, không cần khoá). `/api/nen/{z}/{x}/{y}?wb=<mã>` lấy ô ảnh qua server và lưu đệm riêng theo mã; mở file cục bộ thì lấy thẳng Wayback. Dự án không khai báo vẫn dùng nguồn cũ.
-- Waterpoint dùng bản 06/2026 (mã 32246): chấm mây trên 7 ô z17 quanh The Aqua và Park Village qua 199 bản, bản này mây khoảng 1% so với 5% ở bản 11/2026. Đối chiếu z18 với nền hiện tại lệch 0–2 px (dưới 1,2 m), vị trí lô giữ nguyên. Wayback chỉ có tới z18 nên lớp gần dừng ở z18.
-
-## Nội dung · 04/12/2026 (3) — Waterpoint: rà vị trí căn và giỏ hàng
-- **Tú giao** kiểm tra lại vị trí từng căn và giỏ hàng Waterpoint.
-- Vị trí The Aqua: so 38 căn với keyplan trên phiếu căn ERA; 22 căn lệch dưới khoảng 5 m, các căn còn lại soát bằng mắt đều rơi đúng đầu đường dẫn keyplan (sai số lớn do bộ dò bắt nhầm đường dẫn). Park Village chưa có keyplan ERA để đối chiếu.
-- Giỏ hàng: The Aqua 38/38 khớp giá MY ERA. Park Village bỏ V96-C00.07 và V96-C00.12 (không còn trên rổ hàng MY ERA 04/12/2026), còn 21 căn 17,56–40,89 tỷ; hai lô vẫn trên sa bàn dạng trống. Ghi mã mẫu nhà PV (VB/VC) theo MY ERA vào trường `mauEra`, chưa có bản vẽ để gắn layout. Diện tích đất giữ theo phiếu tính giá CĐT; MY ERA ghi số làm tròn khác ở vài căn (ví dụ A00.05: 718 so với 748,4 m²).
-- Bài `water-point`: bảng giỏ hàng, ví dụ dòng tiền đổi sang V96-C00.11, Hỏi & Đáp "Park Village từ 17,56 tỷ", khối sa bàn 59 căn. `data/project-inventory.json` cập nhật số căn, giá bình quân.
+## 2.82.0 · 04/12/2026 — The Global City: giỏ hàng, chính sách, bảng tính và sa bàn 3D toàn khu
+- **Tú giao:** cập nhật chính sách, giỏ hàng, bảng tính dự án, làm 3D toàn khu Global theo trang dự án trên MY ERA, thiếu thì tìm thêm nguồn ngoài.
+- Nguồn: giỏ hàng chung MY ERA ngày 04/12/2026 (165 căn đang mở bán / 4.137 mã); CSBH Masteri Cosmo Central 22/11–31/12/2026, Masteri Grand View 16/11–31/12/2026, Masteri Park Place và LUMIÈRE Midtown bản 01–30/11/2026 (bản mới nhất trên MY ERA); thông báo dự án; Factsheet The Global City 10/2026.
+- Sa bàn mới `assets/tools/global-city-sa-ban/` (khung Nam Mekong): 6 khu (MCC toà A; MCC B1, B2; MPP A1, A2; MPP B1, B2; LUMIÈRE Midtown; Masteri Grand View), phân khu đặt theo 11 ghim Google Maps Tú gửi (CT1–CT6, SOLA, Oasis, LUMIÈRE Midtown, Spark, Glow), toà trong phân khu đặt trên ảnh vệ tinh z17; SOHO, SOLA, Oasis, trung tâm thương mại, CT1–CT3, CT6 khối minh hoạ (`cong-trinh.json`). 163 căn thắp sáng (CT9-B-06-05, CT8-B-07-05 thiếu phân khu, diện tích trên MY ERA nên chưa đưa lên). **Layout chính thức**: 10 bộ PDF mặt bằng của chủ đầu tư Tú tải về; mỗi căn gắn trang bản vẽ có đúng diện tích tim tường và thông thủy (162/163 căn, 67 trang; Masteri Grand View dùng mặt bằng tầng điển hình vì bộ tài liệu không có trang từng căn; CT5-B2-24-03 diện tích trên MY ERA không khớp bản vẽ nên dùng layout cùng loại gần nhất). Mặt bằng tầng trên sa bàn vẫn là sơ đồ vị trí căn minh hoạ. Phiếu tính giá 3 phương thức mỗi phân khu, khớp tổng tới đồng (978 phiếu).
+- Bảng tính mới `assets/tools/global-city-bang-tinh/`: chọn phân khu, căn hoặc nhập giá; giá cuối, tiến độ theo ngày cố định của chủ đầu tư, cân đối vay; dùng chung `ban-tinh.js` và dữ liệu sa bàn.
+- `showroom.js`: `SB_DA.tangCao`, `{tangP}` trong `maMau`. `ban-tinh.js`: `ck[].soLoai`. Các sa bàn cũ không đổi.
+- Bài `global-city`: mục "Giỏ hàng & chính sách bán hàng · 12/2026", hai khối mở sa bàn và bảng tính; số liệu đầu trang thay giá ước tính bằng 165 căn đang bán; cập nhật mốc bàn giao các phân khu, CT1, CT2 nhận đăng ký tư vấn. Không đăng thông tin phân khu mới ngoài thông báo chính thức (Masterise yêu cầu kiểm soát thông tin 11/11/2026).
+- `data/project-inventory.json`, `assets/lead/lead-data.json`: thêm The Global City. Ảnh đại diện chụp tạm trên ảnh nền z17; chụp lại sau khi lên web.
+- PROJECT_RULES: §17.2 bước 13, §14.
 
 ## 2.81.0 · 04/12/2026 — Tìm nhà: sa bàn 3D The Gió Riverside
 - **Tú gửi** trang thegio.vn và 3 ghim Google Maps, giao làm tiếp phần 3D trên Tìm nhà; sau đó gửi thêm phụ lục bản vẽ shophouse tháp A, B, căn terrace tầng 4 tháp A, B và 2 bảng kích thước.

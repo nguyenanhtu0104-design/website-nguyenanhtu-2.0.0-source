@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#12100d">
+<title>The Global City · Sa bàn 3D toàn khu, giỏ hàng và bản tính | Nguyễn Anh Tú</title>
+<meta name="description" content="Sa bàn 3D toàn khu The Global City trên ảnh vệ tinh thật: Masteri Cosmo Central, Masteri Park Place, LUMIÈRE Midtown, Masteri Grand View cùng SOHO, SOLA, trung tâm thương mại; 163 căn giỏ hàng chung thắp sáng theo loại, giá cuối theo phương thức thanh toán, phiếu tính giá và cân đối tài chính.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Global City · Sa bàn 3D toàn khu và giỏ hàng">
+<meta property="og:description" content="Sa bàn 3D toàn khu The Global City trên ảnh vệ tinh thật: Masteri Cosmo Central, Masteri Park Place, LUMIÈRE Midtown, Masteri Grand View cùng SOHO, SOLA, trung tâm thương mại; 163 căn giỏ hàng chung thắp sáng theo loại, giá cuối theo phương thức thanh toán, phiếu tính giá và cân đối tài chính.">
+<meta property="og:image" content="https://nguyenanhtu.vn/assets/images/og/global-city.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../nam-mekong/showroom.css?v=2.82.0">
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="Sa bàn 3D The Global City">
+    <canvas id="gl" tabindex="0" aria-label="Sa bàn 3D The Global City trên nền bản đồ thật. Kéo để di chuyển, cuộn hoặc chụm hai ngón để thu phóng, chạm vào khối để bóc tầng trên nền bản đồ thật. Kéo để di chuyển, cuộn hoặc chụm hai ngón để thu phóng, chạm vào khối để xem hồ sơ. Có thể dùng danh sách căn bên cạnh thay cho thao tác chạm."></canvas>
+    <div id="labels"></div>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <div id="tip" hidden></div>
+    <p id="touchHint" hidden><b>Chạm</b> để chọn căn · <b>Kéo</b> để di chuyển · <b>Hai ngón</b> chụm hoặc mở để phóng to, thu nhỏ</p>
+
+    <header class="topbar">
+      <a class="tb back" href="/cam-nang/global-city/" target="_top" aria-label="Về hồ sơ The Global City">←</a>
+      <div class="title"><b>The Global City</b><span>Đỗ Xuân Hợp · Bình Trưng · Masterise Homes</span></div>
+      <button class="tb" id="bNight" aria-pressed="false">☾ <span>Tối</span></button>
+      <button class="tb" id="bLabels" aria-pressed="false">👁 <span>Ẩn thông số</span></button>
+    </header>
+
+    <nav class="zonebar" id="zoneChips" aria-label="Chọn phân khu"></nav>
+
+    <nav class="rail" id="rail" aria-label="Công cụ">
+      <button class="rb" data-rail="cart"><i><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.6 11.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i><em id="railCart">0</em><span>Rổ giá</span></button>
+      <button class="rb" data-rail="floors"><i><svg viewBox="0 0 24 24"><path d="M3 18h18M3 13h18M3 8h18"/><path d="M8 8V5h8v3"/></svg></i><span>Mặt cắt</span></button>
+      <button class="rb" data-rail="env"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></i><span>Nắng</span></button>
+      <button class="rb" data-rail="metro"><i><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 16l-2 4M15 16l2 4M8.5 13.5h.01M15.5 13.5h.01"/></svg></i><span>Metro</span></button>
+      <button class="rb" data-rail="blocks"><i><svg viewBox="0 0 24 24"><path d="M4 20V9l5-3 5 3v11"/><path d="M14 20V12l6-2v10"/><path d="M4 20h16"/></svg></i><span>Khối 3D</span></button>
+    </nav>
+
+    <nav class="floors" id="floorRail" hidden aria-label="Chọn cao độ cắt"></nav>
+
+    <div class="tools" role="group" aria-label="Thu phóng">
+      <button type="button" id="bIn" aria-label="Phóng to">＋</button>
+      <button type="button" id="bOut" aria-label="Thu nhỏ">－</button>
+    </div>
+
+    <div id="compass" aria-hidden="true">
+      <svg viewBox="-50 -50 100 100" width="74" height="74">
+        <circle r="46" fill="#0b0a08cc" stroke="#3d382d"/>
+        <g id="cRose">
+          <path d="M0-40 8-6 0 2 -8-6Z" fill="#e9c683"/><path d="M0 40 8 6 0-2 -8 6Z" fill="#7b7466"/>
+          <text y="-30" text-anchor="middle" font-size="13" font-weight="700" fill="#12100d">B</text>
+        </g>
+        <g id="cSun" style="display:none"><circle cy="-38" r="5.5" fill="#ffd45e"/><circle cy="-38" r="10" fill="#ffd45e" opacity=".25"/></g>
+      </svg>
+    </div>
+
+    <footer class="bottombar">
+      <button class="bb" id="bNorth">▲ <span>Bắc</span></button>
+      <button class="bb" id="bHome">↻ <span>Toàn cảnh</span></button>
+      <div class="bb docao" role="group" aria-label="Góc nhìn theo độ cao">
+        <span class="mute">Độ cao <b id="doCao">—</b></span>
+        <button type="button" data-docao="500" title="Nhìn từ độ cao 500 m">500 m</button>
+        <button type="button" data-docao="1000" title="Nhìn từ độ cao 1 km">1 km</button>
+      </div>
+      <div class="bb time"><b id="clock">—</b><input id="sunh" type="range" min="0" max="143" step="1" aria-label="Giờ trong ngày để xem hướng nắng"></div>
+      <button class="bb" id="bBase" hidden>🗺 <span id="baseName">Bản đồ</span></button>
+      <button class="bb" id="bRanh" aria-pressed="true" hidden>⬠ <span>Ranh đất</span></button>
+    </footer>
+    <p class="caption" id="caption"></p>
+
+    <div id="nogl" hidden>
+      <b>Trình duyệt chưa bật được đồ họa 3D.</b>
+      <span>Anh/chị vẫn chọn căn, thêm vào giỏ và gửi yêu cầu bằng danh sách bên cạnh.</span>
+    </div>
+  </section>
+
+  <aside id="panel" aria-label="Chọn căn, bản tính và tham vấn">
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div id="pane" role="tabpanel" tabindex="-1"></div>
+    <div id="flow" class="flow" aria-label="Căn đã chọn và chat với tư vấn"></div>
+  </aside>
+</div>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ">
+  <button type="button" id="lbClose" aria-label="Đóng">×</button>
+  <img id="lbImg" alt="">
+</div>
+<noscript><p style="padding:20px;color:#eee">Trang này cần JavaScript để hiện sa bàn và giỏ hàng. Liên hệ Zalo 0978 618 149.</p></noscript>
+<script>window.SB_DA = {"ten": "The Global City", "dc": "Đỗ Xuân Hợp · phường Bình Trưng · 117,4 ha", "bai": "/cam-nang/global-city/", "ma": "global-city", "neo": [10.803124696046579, 106.77371978759766], "khu": [{"key": "mcca", "ten": "Masteri Cosmo Central · Toà A", "sub": "CT4 · toà A 27 tầng · bàn giao dự kiến Q3/2028", "col": [0.85, 0.63, 0.37], "hex": "#d8a15f", "so": 26, "nhan": [465.92, 363.85, 106.7]}, {"key": "mccb", "ten": "Masteri Cosmo Central · Toà B1, B2", "sub": "CT4 · toà B1, B2 · bàn giao dự kiến Q3/2028", "col": [0.81, 0.58, 0.33], "hex": "#cf9455", "so": 21, "nhan": [470.09, 468.9, 93.5]}, {"key": "mppa", "ten": "Masteri Park Place · Toà A1, A2", "sub": "CT5 · 2 toà 24 tầng · giáp sông Rạch Chiếc, kênh đào nhạc nước", "col": [0.79, 0.69, 0.42], "hex": "#c9b06a", "so": 40, "nhan": [372.65, -31.5, 96.8]}, {"key": "mppb", "ten": "Masteri Park Place · Toà B1, B2", "sub": "CT5 · 2 toà 27 tầng · giáp kênh đào nhạc nước", "col": [0.75, 0.64, 0.37], "hex": "#bfa45e", "so": 28, "nhan": [376.18, 76.43, 106.7]}, {"key": "lmt", "ten": "LUMIÈRE Midtown", "sub": "CT7 · 2 toà 27 tầng · mặt tiền Liên Phường, đối diện TTTM", "col": [0.56, 0.68, 0.48], "hex": "#8fae7a", "so": 16, "nhan": [694.11, 195.5, 106.7]}, {"key": "mgv", "ten": "Masteri Grand View", "sub": "CT8 Spark, CT9 Glow · 25 tầng · đã cất nóc 29/01/2026", "col": [0.83, 0.54, 0.42], "hex": "#d48a6a", "so": 32, "nhan": [885.33, 199.03, 100.1]}], "cao": {"tang": 3.3, "de": 4.5, "soTangDe": 3}, "tang": ["1", "2", "3", "3A", "5", "6", "6A", "7", "8", "9", "10", "11", "12", "12A", "12B", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29"], "tangCao": {"3A": 4, "6A": 7, "12A": 13, "12B": 14}, "tangMacDinh": "17", "dsTang": [3, 30], "floors": [25, 20, 15, 10, 5], "home": {"tx": 503.46, "ty": 363.85, "tz": 30, "dist": 1500, "yaw": 0.3, "pitch": 0.78}, "phuong": 196, "loaiTen": {"1BR": "1PN", "2BR": "2PN", "3BR": "3PN", "4BR": "4PN", "?": "Căn hộ"}, "mauLoai": {"?": [0.86, 0.84, 0.8]}, "maMau": "{toa}-{tangP}-{so}", "viDu": "CT4-A-17-16", "dtGia": "diện tích thông thủy", "banTinh": "/assets/tools/global-city-bang-tinh/", "congTrinh": "/assets/tools/global-city-sa-ban/cong-trinh.json?v=2.82.0", "oDen": true, "xaNhat": 6000, "nenToiDa": 60, "ranh": {"diem": [[10.8074455, 106.7657804], [10.8080778, 106.7678189], [10.8080251, 106.7702866], [10.8076563, 106.7717886], [10.8074982, 106.7737198], [10.8076563, 106.7768848], [10.803757, 106.7783868], [10.7965379, 106.7803717], [10.7964326, 106.7703938], [10.8016493, 106.7701793], [10.8020708, 106.7683554], [10.8035462, 106.7676044], [10.8046001, 106.7657804]], "dienTichHa": 117.4, "nguon": "Ranh vẽ gần đúng theo ảnh vệ tinh (Đỗ Xuân Hợp, cao tốc TP.HCM – Long Thành – Dầu Giây, sông Rạch Chiếc); quy mô 117,4 ha theo Factsheet 10/2026."}};</script>
+<script src="../nam-mekong/ban-tinh.js?v=2.82.0"></script>
+<script src="../nam-mekong/showroom.js?v=2.82.0"></script>
+</body>
+</html>

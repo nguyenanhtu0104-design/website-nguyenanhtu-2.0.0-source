@@ -1,0 +1,20 @@
+{
+ "duAn": "The Global City",
+ "trangThai": "so-hoa-tren-anh-ve-tinh-z17",
+ "nguonAnh": "Ô ảnh vệ tinh z17 qua /api/nen (Esri World Imagery), khung điểm ảnh gốc ô (104408, 61577)",
+ "giai": {
+  "metTrenPx": 1.1731615,
+  "neo": [
+   10.803124696046579,
+   106.77371978759766
+  ],
+  "neoAnh": [
+   800,
+   560
+  ],
+  "xoayDo": 0
+ },
+ "nghiemThu": {
+  "ghiChu": "Tâm phân khu theo ghim Tú gửi 04/12/2026; ghim Spark, Glow trùng mái toà đã cất nóc (lệch dưới 10 m). Vị trí từng toà trong phân khu Masteri Cosmo Central, Masteri Park Place, LUMIÈRE Midtown là bố trí gần đúng trong ô đất, sai số có thể 15–30 m. Không công bố số đo khoảng cách, diện tích suy từ phép chiếu (§14)."
+ }
+}

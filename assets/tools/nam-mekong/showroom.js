@@ -903,14 +903,8 @@ async function hoiNen() {
     // Chưa cấu hình nhà cung cấp riêng thì lấy thẳng OpenStreetMap, khỏi gọi vòng qua API.
     if (!d || !d.rieng) NEN.qua = 'osm';
   } catch { NEN.qua = 'osm'; }
-  // Dự án chọn một bản chụp Esri Wayback ít mây (DA.nen.wayback): ảnh công khai, không cần khoá.
-  if (WB) { NEN.kieu = 've-tinh'; NEN.ghiNhan = DA.nen.ghiNhan || 'Esri World Imagery Wayback'; NEN.zMax = DA.nen.zMax || 18; }
 }
-const WB = DA && DA.nen && /^\d+$/.test(String(DA.nen.wayback || '')) ? String(DA.nen.wayback) : '';
-const urlTile = (z, x, y) => WB
-  ? (NEN.qua === 'api' ? `/api/nen/${z}/${x}/${y}?wb=${WB}`
-    : `https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/${WB}/${z}/${y}/${x}`)
-  : NEN.qua === 'api'
+const urlTile = (z, x, y) => NEN.qua === 'api'
   ? `/api/nen/${z}/${x}/${y}`
   : `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 const osm = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };
@@ -935,15 +929,13 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   // theoRanh: lấy khung theo ranh dự án (KML) thay vì cả tấm ảnh tổng mặt bằng — ảnh nét chỉ cần ở chỗ có căn.
   // sa bàn vùng: lớp gần phủ các dự án có khối (cách tâm vùng vài km), không chỉ quanh tâm vùng
   const vungDinh = theoRanh && VUNG && DAN ? DAN.duAn.filter(d => d.loai !== 'chua' && d.ll).flatMap(d => [-1, 1].flatMap(a => [-1, 1].map(b => [d.ll[0] + a * .0025, d.ll[1] + b * .0025]))) : null;
-  // DA.nen.khung: khung ảnh nền nét [[lat, lon], ...] cho dự án nhiều phân khu chưa có ranh (không vẽ đường ranh)
-  const dinh = vungDinh && vungDinh.length ? vungDinh : theoRanh && (RANH ? [...(RANH.dinh || RANH.diem || RANH.toaDo), ...(ART && ART.ranh ? ART.ranh : [])] : DA && DA.nen && DA.nen.khung);
+  const dinh = vungDinh && vungDinh.length ? vungDinh : theoRanh && RANH && [...(RANH.dinh || RANH.diem || RANH.toaDo), ...(ART && ART.ranh ? ART.ranh : [])];
   const goc = dinh && dinh.length > 2 ? dinh.map(p => [p[0], p[1]])
     : [[0, 0], [PLAN_W, 0], [PLAN_W, PLAN_H], [0, PLAN_H]].map(([px, py]) => geo.latLon(px, PLAN_H - py));
   const la = goc.map(g => g[0]), lo = goc.map(g => g[1]);
   const cLat = (Math.min(...la) + Math.max(...la)) / 2, cLon = (Math.min(...lo) + Math.max(...lo)) / 2;
   const nLat = (Math.max(...la) - Math.min(...la)) / 2 * ra, nLon = (Math.max(...lo) - Math.min(...lo)) / 2 * ra;
   const lats = [cLat - nLat, cLat + nLat], lons = [cLon - nLon, cLon + nLon];
-  if (NEN.zMax) { zCao = Math.min(zCao, NEN.zMax); zThap = Math.min(zThap, zCao); }
   let z = zCao, tx0, tx1, ty0, ty1, n;
   for (; z >= zThap; z--) {
     n = Math.pow(2, z);
@@ -965,7 +957,7 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   let duoc = (await keo()).filter(Boolean).length;
   if (!duoc && choPhepLui && NEN.qua === 'api') {
     // Nhà cung cấp riêng hỏng: quay về OpenStreetMap và sửa lại dòng ghi nguồn cho đúng.
-    NEN.qua = 'osm'; if (!WB) { NEN.kieu = 'duong-pho'; NEN.ghiNhan = '© những người đóng góp OpenStreetMap'; }
+    NEN.qua = 'osm'; NEN.kieu = 'duong-pho'; NEN.ghiNhan = '© những người đóng góp OpenStreetMap';
     duoc = (await keo()).filter(Boolean).length;
   }
   if (!duoc) throw Error('khong tai duoc tile');
@@ -1002,7 +994,7 @@ async function loadOsm() {
     // Chỉ làm trên máy có texture đủ lớn; điện thoại yếu giữ z17. Hỏng thì giữ bản z17.
     if (CHUP || (gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
       const tam = { tex: null };
-      try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, DA && DA.nen && DA.nen.oCao || 196, 19, 18, false, true));
+      try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, 196, 19, 18, false, true));
         if (tam.soTile) { if (osm.tex) gl.deleteTexture(osm.tex); Object.assign(osm, tam); dirty = true; render(); } }
       catch (e) { if (tam.tex) gl.deleteTexture(tam.tex); }
     }
@@ -1027,7 +1019,7 @@ async function loadOsm() {
 // Tầng của Nam Mekong theo bảng hàng: 1, 2, 3, 3A, 5 … 30 (không có tầng 4). Chỉ số trong mảng + 1 = tầng vật lý.
 const TANG_BEACON = DA && DA.tang ? DA.tang : ['1', '2', '3', '3A', ...Array.from({ length: 26 }, (_, i) => String(i + 5))];
 const tangNhan = (t) => String(t).replace(/^0+(?=\d)/, '');
-const tangSo = (t) => TANG_BEACON.indexOf(tangNhan(t)) + 1;
+const tangSo = (t) => DA && DA.tangCao && DA.tangCao[tangNhan(t)] != null ? DA.tangCao[tangNhan(t)] : TANG_BEACON.indexOf(tangNhan(t)) + 1;   // tangCao (từ 2.82.0, The Global City): nhãn tầng -> số tầng thật (3A = 4, 6A = 7, 12A = 13…)
 const tangMa = (t) => tangNhan(t);
 const LOAI_TEN = { 'STU': 'Studio', '1BR': '1PN', '1BR+': '1PN+', '2BR': '2PN', '2BR+': '2PN+', '3BR': '3PN', 'PH': 'Penthouse', '?': 'Căn hộ' };
 Object.assign(LOAI_TEN, { TH: 'Nhà phố 3 tầng', SH: 'Shophouse 4 tầng' });   // lô Artisan Park dùng chung thẻ phiếu
@@ -1044,7 +1036,7 @@ function mbCua(khu, tang) {
   return MBC[key] || (MBC[key] = { anh: p.anh, can: p.can, rong: p.rong || M.rong, cao: p.cao || M.cao, ten: p.ten, tangDung: M.tangDung, tenTang: p.ten, khung: kh });
 }
 const mbDung = () => state.mb ? mbCua(state.mb.khu, state.mb.tang) : null;
-const maDayDu = (c, tang) => DA && DA.maMau ? DA.maMau.replace('{toa}', c.toa).replace('{tang2}', tangNhan(tang).padStart(2, '0')).replace('{tang}', tangNhan(tang)).replace('{so}', c.so) : `${c.toa}.${tangNhan(tang)}.${c.so}`;
+const maDayDu = (c, tang) => DA && DA.maMau ? DA.maMau.replace('{toa}', c.toa).replace('{tang2}', tangNhan(tang).padStart(2, '0')).replace('{tangP}', tangNhan(tang).replace(/^(\d)(?!\d)/, '0$1')).replace('{tang}', tangNhan(tang)).replace('{so}', c.so) : `${c.toa}.${tangNhan(tang)}.${c.so}`;
 const mbCoTang = (c) => !!mbCua(c.phanKhu, c.tang);
 const TEN_KHU = DA ? Object.fromEntries(DA.khu.map(k => [k.key, k.ten])) : { g1: 'Toà G1', g2: 'Toà G2' };
 const KHU_DAU = DA ? DA.khu[0].key : 'g1';

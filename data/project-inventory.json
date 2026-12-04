@@ -231,13 +231,13 @@
   "water-point": {
     "saBan": "waterpoint-sa-ban",
     "saBanTrang": "index.html",
-    "primaryCount": 72,
+    "primaryCount": 61,
     "secondaryCount": null,
-    "meanAskingVnd": 22474258668,
+    "meanAskingVnd": 25321520737,
     "inventoryUrl": null,
     "updatedAt": "2026-12-04",
     "snapshotDate": "2026-12-04",
-    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: lô biệt thự The Aqua (49) và Park Village (96) dựng theo đường bao trên ảnh flycam của ERA, Rivera Nagomi (143 lô) theo mặt bằng tổng thể của chủ đầu tư, khớp ảnh vệ tinh; 72 căn ERA phân phối đang mở bán (The Aqua 38, Park Village 21, Rivera Nagomi 13 theo rổ hàng MY ERA 04/12/2026), giá gồm VAT chưa gồm phí bảo trì; phiếu tính giá theo TB 479/2026 (02/11/2026), CSBH Park Village 02/12/2026 và CSBH Rivera Nagomi A62/2026 (06/10/2026)."
+    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: lô biệt thự The Aqua (49) và Park Village (96) dựng theo đường bao trên ảnh flycam của ERA, khớp ảnh vệ tinh; 61 căn ERA phân phối đang mở bán (The Aqua 38 theo bảng giá MY ERA, Park Village 23 theo phiếu tính giá 01/12/2026), giá gồm VAT chưa gồm phí bảo trì; phiếu tính giá theo TB 479/2026 (02/11/2026) và CSBH Park Village 02/12/2026."
   },
   "the-gio-riverside": {
     "saBan": "the-gio-sa-ban",
@@ -249,5 +249,16 @@
     "updatedAt": null,
     "snapshotDate": "2026-12-02",
     "ghiChu": "Sa bàn riêng theo khung Nam Mekong: 2 tháp Gió Nam, Gió Đông; 82 shophouse 2 tầng (tầng 1–2) và căn hộ tầng 4–39 theo mặt bằng thegio.vn, 3.070 mã; layout shophouse và căn tầng 4 (terrace) theo phụ lục 3 của chủ đầu tư. 50 sản phẩm giỏ hàng chung đợt Mega Flash Day (MY ERA, 04/12/2026) thắp sáng, có giá, phiếu tính giá 7 phương thức."
+  },
+  "global-city": {
+    "saBan": "global-city-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 163,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": "/assets/tools/global-city-bang-tinh/",
+    "updatedAt": null,
+    "snapshotDate": "2026-12-04",
+    "ghiChu": "Sa bàn toàn khu The Global City: Masteri Cosmo Central (CT4), Masteri Park Place (CT5), LUMIÈRE Midtown (CT7), Masteri Grand View (CT8, CT9) dựng khối theo ảnh vệ tinh và phối cảnh tổng thể; SOHO, SOLA, TTTM, CT1–CT3, CT6 khối minh hoạ. 163/165 căn giỏ hàng chung MY ERA (04/12/2026) thắp sáng, phiếu tính giá 3 phương thức mỗi phân khu. Sơ đồ vị trí căn minh hoạ, chưa có layout chính thức."
   }
 }

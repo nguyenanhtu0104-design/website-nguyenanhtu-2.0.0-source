@@ -1,0 +1,888 @@
+{
+"nguon": "Bản vẽ mặt bằng căn hộ và mặt bằng tầng của Masterise Homes (PDF trong tài liệu chủ đầu tư trên MY ERA, Tú tải về 04/12/2026). Mỗi căn gắn trang bản vẽ có đúng diện tích tim tường và thông thủy của căn; Masteri Grand View dùng mặt bằng tầng điển hình (bộ tài liệu không có trang từng căn).",
+"khu": {
+"mcca": [
+{
+"id": "ct4a-p13",
+"mau": [
+"ct4a-p13"
+],
+"loai": "2BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 13)",
+"timTuong": 83.7,
+"thongThuy": 76.6,
+"anh": "layout/ct4a-p13.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p20",
+"mau": [
+"ct4a-p20"
+],
+"loai": "3BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 20)",
+"timTuong": 106.7,
+"thongThuy": 99.2,
+"anh": "layout/ct4a-p20.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p12",
+"mau": [
+"ct4a-p12"
+],
+"loai": "2BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 12)",
+"timTuong": 78.9,
+"thongThuy": 72.5,
+"anh": "layout/ct4a-p12.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p08",
+"mau": [
+"ct4a-p08"
+],
+"loai": "1BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 8)",
+"timTuong": 57.0,
+"thongThuy": 52.1,
+"anh": "layout/ct4a-p08.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p09",
+"mau": [
+"ct4a-p09"
+],
+"loai": "1BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 9)",
+"timTuong": 57.6,
+"thongThuy": 52.6,
+"anh": "layout/ct4a-p09.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p16",
+"mau": [
+"ct4a-p16"
+],
+"loai": "3BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 16)",
+"timTuong": 98.7,
+"thongThuy": 91.7,
+"anh": "layout/ct4a-p16.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p07",
+"mau": [
+"ct4a-p07"
+],
+"loai": "1BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 7)",
+"timTuong": 51.6,
+"thongThuy": 46.2,
+"anh": "layout/ct4a-p07.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p19",
+"mau": [
+"ct4a-p19"
+],
+"loai": "3BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 19)",
+"timTuong": 111.6,
+"thongThuy": 102.4,
+"anh": "layout/ct4a-p19.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p14",
+"mau": [
+"ct4a-p14"
+],
+"loai": "2BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 14)",
+"timTuong": 78.3,
+"thongThuy": 71.4,
+"anh": "layout/ct4a-p14.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p22",
+"mau": [
+"ct4a-p22"
+],
+"loai": "4BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 22)",
+"timTuong": 141.8,
+"thongThuy": 132.1,
+"anh": "layout/ct4a-p22.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p15",
+"mau": [
+"ct4a-p15"
+],
+"loai": "2BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 15)",
+"timTuong": 84.3,
+"thongThuy": 77.7,
+"anh": "layout/ct4a-p15.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4a-p10",
+"mau": [
+"ct4a-p10"
+],
+"loai": "2BR",
+"ten": "Masteri Cosmo Central toà A · bản vẽ căn hộ (trang 10)",
+"timTuong": 75.8,
+"thongThuy": 69.9,
+"anh": "layout/ct4a-p10.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+}
+],
+"mccb": [
+{
+"id": "ct4b1-p15",
+"mau": [
+"ct4b1-p15"
+],
+"loai": "2BR",
+"ten": "Masteri Cosmo Central toà B1 · bản vẽ căn hộ (trang 15)",
+"timTuong": 81.8,
+"thongThuy": 75.2,
+"anh": "layout/ct4b1-p15.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4b2-p14",
+"mau": [
+"ct4b2-p14"
+],
+"loai": "4BR",
+"ten": "Masteri Cosmo Central toà B2 · bản vẽ căn hộ (trang 14)",
+"timTuong": 153.7,
+"thongThuy": 142.1,
+"anh": "layout/ct4b2-p14.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4b1-p10",
+"mau": [
+"ct4b1-p10"
+],
+"loai": "2BR",
+"ten": "Masteri Cosmo Central toà B1 · bản vẽ căn hộ (trang 10)",
+"timTuong": 80.8,
+"thongThuy": 74.7,
+"anh": "layout/ct4b1-p10.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4b1-p09",
+"mau": [
+"ct4b1-p09"
+],
+"loai": "1BR",
+"ten": "Masteri Cosmo Central toà B1 · bản vẽ căn hộ (trang 9)",
+"timTuong": 56.7,
+"thongThuy": 51.7,
+"anh": "layout/ct4b1-p09.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4b1-p07",
+"mau": [
+"ct4b1-p07"
+],
+"loai": "1BR",
+"ten": "Masteri Cosmo Central toà B1 · bản vẽ căn hộ (trang 7)",
+"timTuong": 54.6,
+"thongThuy": 49.6,
+"anh": "layout/ct4b1-p07.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4b1-p14",
+"mau": [
+"ct4b1-p14"
+],
+"loai": "2BR",
+"ten": "Masteri Cosmo Central toà B1 · bản vẽ căn hộ (trang 14)",
+"timTuong": 77.0,
+"thongThuy": 70.2,
+"anh": "layout/ct4b1-p14.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4b2-p10",
+"mau": [
+"ct4b2-p10"
+],
+"loai": "2BR",
+"ten": "Masteri Cosmo Central toà B2 · bản vẽ căn hộ (trang 10)",
+"timTuong": 74.7,
+"thongThuy": 70.3,
+"anh": "layout/ct4b2-p10.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4b2-p07",
+"mau": [
+"ct4b2-p07"
+],
+"loai": "1BR",
+"ten": "Masteri Cosmo Central toà B2 · bản vẽ căn hộ (trang 7)",
+"timTuong": 57.7,
+"thongThuy": 53.4,
+"anh": "layout/ct4b2-p07.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4b2-p06",
+"mau": [
+"ct4b2-p06"
+],
+"loai": "1BR",
+"ten": "Masteri Cosmo Central toà B2 · bản vẽ căn hộ (trang 6)",
+"timTuong": 53.3,
+"thongThuy": 48.4,
+"anh": "layout/ct4b2-p06.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct4b1-p21",
+"mau": [
+"ct4b1-p21"
+],
+"loai": "4BR",
+"ten": "Masteri Cosmo Central toà B1 · bản vẽ căn hộ (trang 21)",
+"timTuong": 147.1,
+"thongThuy": 136.7,
+"anh": "layout/ct4b1-p21.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+}
+],
+"mppa": [
+{
+"id": "ct5a1-p37",
+"mau": [
+"ct5a1-p37"
+],
+"loai": "1BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 37)",
+"timTuong": 55.5,
+"thongThuy": 51.0,
+"anh": "layout/ct5a1-p37.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a1-p44",
+"mau": [
+"ct5a1-p44"
+],
+"loai": "3BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 44)",
+"timTuong": 108.5,
+"thongThuy": 100.8,
+"anh": "layout/ct5a1-p44.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a2-p34",
+"mau": [
+"ct5a2-p34"
+],
+"loai": "1BR",
+"ten": "Masteri Park Place toà A2 · bản vẽ căn hộ (trang 34)",
+"timTuong": 57.2,
+"thongThuy": 52.3,
+"anh": "layout/ct5a2-p34.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a1-p35",
+"mau": [
+"ct5a1-p35"
+],
+"loai": "1BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 35)",
+"timTuong": 53.4,
+"thongThuy": 48.7,
+"anh": "layout/ct5a1-p35.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a1-p40",
+"mau": [
+"ct5a1-p40"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 40)",
+"timTuong": 77.7,
+"thongThuy": 72.7,
+"anh": "layout/ct5a1-p40.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a1-p42",
+"mau": [
+"ct5a1-p42"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 42)",
+"timTuong": 80.6,
+"thongThuy": 75.2,
+"anh": "layout/ct5a1-p42.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a1-p45",
+"mau": [
+"ct5a1-p45"
+],
+"loai": "3BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 45)",
+"timTuong": 103.0,
+"thongThuy": 95.6,
+"anh": "layout/ct5a1-p45.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a2-p39",
+"mau": [
+"ct5a2-p39"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà A2 · bản vẽ căn hộ (trang 39)",
+"timTuong": 75.8,
+"thongThuy": 70.4,
+"anh": "layout/ct5a2-p39.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a2-p36",
+"mau": [
+"ct5a2-p36"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà A2 · bản vẽ căn hộ (trang 36)",
+"timTuong": 77.5,
+"thongThuy": 72.0,
+"anh": "layout/ct5a2-p36.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a2-p40",
+"mau": [
+"ct5a2-p40"
+],
+"loai": "3BR",
+"ten": "Masteri Park Place toà A2 · bản vẽ căn hộ (trang 40)",
+"timTuong": 98.9,
+"thongThuy": 92.0,
+"anh": "layout/ct5a2-p40.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a1-p36",
+"mau": [
+"ct5a1-p36"
+],
+"loai": "1BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 36)",
+"timTuong": 57.1,
+"thongThuy": 53.1,
+"anh": "layout/ct5a1-p36.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a1-p39",
+"mau": [
+"ct5a1-p39"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 39)",
+"timTuong": 79.0,
+"thongThuy": 72.2,
+"anh": "layout/ct5a1-p39.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a1-p38",
+"mau": [
+"ct5a1-p38"
+],
+"loai": "1BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 38)",
+"timTuong": 58.3,
+"thongThuy": 53.8,
+"anh": "layout/ct5a1-p38.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a2-p07",
+"mau": [
+"ct5a2-p07"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà A2 · mặt bằng tầng điển hình (trang 7)",
+"timTuong": 77.5,
+"thongThuy": 71.4,
+"anh": "layout/ct5a2-p07.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a1-p41",
+"mau": [
+"ct5a1-p41"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà A1 · bản vẽ căn hộ (trang 41)",
+"timTuong": 74.5,
+"thongThuy": 69.2,
+"anh": "layout/ct5a1-p41.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5a2-p38",
+"mau": [
+"ct5a2-p38"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà A2 · bản vẽ căn hộ (trang 38)",
+"timTuong": 75.1,
+"thongThuy": 69.6,
+"anh": "layout/ct5a2-p38.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+}
+],
+"mppb": [
+{
+"id": "ct5b1-p30",
+"mau": [
+"ct5b1-p30"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà B1 · bản vẽ căn hộ (trang 30)",
+"timTuong": 80.5,
+"thongThuy": 74.2,
+"anh": "layout/ct5b1-p30.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b1-p35",
+"mau": [
+"ct5b1-p35"
+],
+"loai": "3BR",
+"ten": "Masteri Park Place toà B1 · bản vẽ căn hộ (trang 35)",
+"timTuong": 106.5,
+"thongThuy": 99.5,
+"anh": "layout/ct5b1-p35.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b1-p32",
+"mau": [
+"ct5b1-p32"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà B1 · bản vẽ căn hộ (trang 32)",
+"timTuong": 78.7,
+"thongThuy": 72.8,
+"anh": "layout/ct5b1-p32.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b2-p31",
+"mau": [
+"ct5b2-p31"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà B2 · bản vẽ căn hộ (trang 31)",
+"timTuong": 77.5,
+"thongThuy": 72.0,
+"anh": "layout/ct5b2-p31.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b2-p30",
+"mau": [
+"ct5b2-p30"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà B2 · bản vẽ căn hộ (trang 30)",
+"timTuong": 78.3,
+"thongThuy": 72.3,
+"anh": "layout/ct5b2-p30.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b2-p35",
+"mau": [
+"ct5b2-p35"
+],
+"loai": "3BR",
+"ten": "Masteri Park Place toà B2 · bản vẽ căn hộ (trang 35)",
+"timTuong": 106.5,
+"thongThuy": 99.5,
+"anh": "layout/ct5b2-p35.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b1-p31",
+"mau": [
+"ct5b1-p31"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà B1 · bản vẽ căn hộ (trang 31)",
+"timTuong": 77.5,
+"thongThuy": 72.0,
+"anh": "layout/ct5b1-p31.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b1-p29",
+"mau": [
+"ct5b1-p29"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà B1 · bản vẽ căn hộ (trang 29)",
+"timTuong": 79.0,
+"thongThuy": 72.9,
+"anh": "layout/ct5b1-p29.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b2-p28",
+"mau": [
+"ct5b2-p28"
+],
+"loai": "1BR",
+"ten": "Masteri Park Place toà B2 · bản vẽ căn hộ (trang 28)",
+"timTuong": 54.8,
+"thongThuy": 50.9,
+"anh": "layout/ct5b2-p28.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b2-p34",
+"mau": [
+"ct5b2-p34"
+],
+"loai": "3BR",
+"ten": "Masteri Park Place toà B2 · bản vẽ căn hộ (trang 34)",
+"timTuong": 98.4,
+"thongThuy": 91.8,
+"anh": "layout/ct5b2-p34.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b2-p36",
+"mau": [
+"ct5b2-p36"
+],
+"loai": "3BR",
+"ten": "Masteri Park Place toà B2 · bản vẽ căn hộ (trang 36)",
+"timTuong": 108.7,
+"thongThuy": 100.6,
+"anh": "layout/ct5b2-p36.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b1-p28",
+"mau": [
+"ct5b1-p28"
+],
+"loai": "1BR",
+"ten": "Masteri Park Place toà B1 · bản vẽ căn hộ (trang 28)",
+"timTuong": 54.8,
+"thongThuy": 50.9,
+"anh": "layout/ct5b1-p28.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b2-p29",
+"mau": [
+"ct5b2-p29"
+],
+"loai": "2BR",
+"ten": "Masteri Park Place toà B2 · bản vẽ căn hộ (trang 29)",
+"timTuong": 79.0,
+"thongThuy": 72.9,
+"anh": "layout/ct5b2-p29.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct5b1-p36",
+"mau": [
+"ct5b1-p36"
+],
+"loai": "3BR",
+"ten": "Masteri Park Place toà B1 · bản vẽ căn hộ (trang 36)",
+"timTuong": 108.7,
+"thongThuy": 100.6,
+"anh": "layout/ct5b1-p36.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+}
+],
+"lmt": [
+{
+"id": "ct7a-p12",
+"mau": [
+"ct7a-p12"
+],
+"loai": "2BR",
+"ten": "LUMIÈRE Midtown toà A · bản vẽ căn hộ (trang 12)",
+"timTuong": 76.4,
+"thongThuy": 71.6,
+"anh": "layout/ct7a-p12.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+},
+{
+"id": "ct7a-p02",
+"mau": [
+"ct7a-p02"
+],
+"loai": "1BR",
+"ten": "LUMIÈRE Midtown toà A · mặt bằng tầng điển hình (trang 2)",
+"timTuong": 48.0,
+"thongThuy": 44.0,
+"anh": "layout/ct7a-p02.webp?v=2.82.0",
+"w": 1287,
+"h": 910
+},
+{
+"id": "ct7a-p17",
+"mau": [
+"ct7a-p17"
+],
+"loai": "2BR",
+"ten": "LUMIÈRE Midtown toà A · bản vẽ căn hộ (trang 17)",
+"timTuong": 71.6,
+"thongThuy": 66.7,
+"anh": "layout/ct7a-p17.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+},
+{
+"id": "ct7a-p23",
+"mau": [
+"ct7a-p23"
+],
+"loai": "3BR",
+"ten": "LUMIÈRE Midtown toà A · bản vẽ căn hộ (trang 23)",
+"timTuong": 103.7,
+"thongThuy": 97.4,
+"anh": "layout/ct7a-p23.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+},
+{
+"id": "ct7a-p18",
+"mau": [
+"ct7a-p18"
+],
+"loai": "2BR",
+"ten": "LUMIÈRE Midtown toà A · bản vẽ căn hộ (trang 18)",
+"timTuong": 74.1,
+"thongThuy": 69.2,
+"anh": "layout/ct7a-p18.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+},
+{
+"id": "ct7a-p20",
+"mau": [
+"ct7a-p20"
+],
+"loai": "2BR",
+"ten": "LUMIÈRE Midtown toà A · bản vẽ căn hộ (trang 20)",
+"timTuong": 76.3,
+"thongThuy": 71.3,
+"anh": "layout/ct7a-p20.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+},
+{
+"id": "ct7b-p15",
+"mau": [
+"ct7b-p15"
+],
+"loai": "2BR",
+"ten": "LUMIÈRE Midtown toà B · bản vẽ căn hộ (trang 15)",
+"timTuong": 76.0,
+"thongThuy": 71.0,
+"anh": "layout/ct7b-p15.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+},
+{
+"id": "ct7b-p13",
+"mau": [
+"ct7b-p13"
+],
+"loai": "2BR",
+"ten": "LUMIÈRE Midtown toà B · bản vẽ căn hộ (trang 13)",
+"timTuong": 73.3,
+"thongThuy": 68.6,
+"anh": "layout/ct7b-p13.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+},
+{
+"id": "ct7a-p11",
+"mau": [
+"ct7a-p11"
+],
+"loai": "2BR",
+"ten": "LUMIÈRE Midtown toà A · bản vẽ căn hộ (trang 11)",
+"timTuong": 65.5,
+"thongThuy": 60.6,
+"anh": "layout/ct7a-p11.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+},
+{
+"id": "ct7b-p11",
+"mau": [
+"ct7b-p11"
+],
+"loai": "2BR",
+"ten": "LUMIÈRE Midtown toà B · bản vẽ căn hộ (trang 11)",
+"timTuong": 68.7,
+"thongThuy": 63.8,
+"anh": "layout/ct7b-p11.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+},
+{
+"id": "ct7a-p19",
+"mau": [
+"ct7a-p19"
+],
+"loai": "2BR",
+"ten": "LUMIÈRE Midtown toà A · bản vẽ căn hộ (trang 19)",
+"timTuong": 75.9,
+"thongThuy": 71.2,
+"anh": "layout/ct7a-p19.webp?v=2.82.0",
+"w": 910,
+"h": 1287
+}
+],
+"mgv": [
+{
+"id": "mgv-p07",
+"mau": [
+"mgv-p07"
+],
+"loai": "4BR",
+"ten": "Masteri Grand View · mặt bằng tầng điển hình (trang 7)",
+"timTuong": 136.6,
+"thongThuy": 127.9,
+"anh": "layout/mgv-p07.webp?v=2.82.0",
+"w": 1400,
+"h": 991
+},
+{
+"id": "mgv-p10",
+"mau": [
+"mgv-p10"
+],
+"loai": "1BR",
+"ten": "Masteri Grand View · mặt bằng tầng điển hình (trang 10)",
+"timTuong": 61.0,
+"thongThuy": 54.8,
+"anh": "layout/mgv-p10.webp?v=2.82.0",
+"w": 1400,
+"h": 991
+},
+{
+"id": "mgv-p11",
+"mau": [
+"mgv-p11"
+],
+"loai": "4BR",
+"ten": "Masteri Grand View · mặt bằng tầng điển hình (trang 11)",
+"timTuong": 138.4,
+"thongThuy": 128.8,
+"anh": "layout/mgv-p11.webp?v=2.82.0",
+"w": 1400,
+"h": 991
+},
+{
+"id": "mgv-p06",
+"mau": [
+"mgv-p06"
+],
+"loai": "2BR",
+"ten": "Masteri Grand View · mặt bằng tầng điển hình (trang 6)",
+"timTuong": 83.0,
+"thongThuy": 76.7,
+"anh": "layout/mgv-p06.webp?v=2.82.0",
+"w": 1400,
+"h": 991
+}
+]
+}
+}

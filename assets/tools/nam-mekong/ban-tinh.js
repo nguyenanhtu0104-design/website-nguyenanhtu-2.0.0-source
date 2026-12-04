@@ -15,6 +15,7 @@
      giải ngân tính trên dư nợ đã giải ngân khi không có hỗ trợ lãi suất;
    - biệt thự, nhà phố giá đã gồm VAT (vatKpbt 1, vat 0): kpbtCo = kinh phí bảo trì cố định theo loại căn (đồng),
      lamTron = làm tròn chiết khấu và từng đợt như bảng tính chủ đầu tư (vd 1000 đồng), phần lẻ dồn vào đợt bàn giao.
+   - ưu đãi số tiền theo loại căn (ck[].soLoai) (từ 2.82.0, The Global City);
    - ưu đãi số tiền cố định (ck[].so, đồng) trừ trước ưu đãi phần trăm; phương thức có giá riêng (pttt[].heSoGia) (từ 2.80.0, Waterpoint). */
 (function (root) {
   'use strict';
@@ -50,7 +51,7 @@
   function kpbtCo(pol, loai) { var k = nhomLoai(loai), m = pol.kpbtCo; return m[k] != null ? m[k] : m['*'] || 0; }
   function tinhGia(niemYet, pol, p, khongVat, loai) {
     var P0 = niemYet * (p.heSoGia || 1) / pol.vatKpbt, con = P0, ck = [];   // heSoGia: phương thức dùng giá riêng (vd giá có tài trợ lãi suất = giá công bố × hệ số)
-    (p.ck || []).forEach(function (c) { var so = c.so != null ? c.so : lamTron(pol, c.tyLe * con); ck.push({ ten: c.ten, tyLe: c.so != null ? null : c.tyLe, luc: c.luc || 'HĐTHNV', so: so }); con -= so; });   // c.so: ưu đãi số tiền cố định
+    (p.ck || []).forEach(function (c) { var so = c.soLoai ? (c.soLoai[nhomLoai(loai)] || 0) : c.so != null ? c.so : lamTron(pol, c.tyLe * con); ck.push({ ten: c.ten, tyLe: c.so != null || c.soLoai ? null : c.tyLe, luc: c.luc || 'HĐTHNV', so: so }); con -= so; });   // c.so: ưu đãi số tiền cố định
     var P = R(con), V = R(Math.max(0, P - (khongVat || 0)) * pol.vat), K = pol.kpbtCo ? kpbtCo(pol, loai) : R(P * pol.kpbt);   // khongVat: phần không chịu VAT (tiền sử dụng đất)
     return { niemYet: niemYet, P0: R(P0), ck: ck, tongCk: ck.reduce(function (s, c) { return s + c.so; }, 0), P: P, V: V, K: K, T: P + V + K };
   }

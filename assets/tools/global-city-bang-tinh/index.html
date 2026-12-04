@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>The Global City – Bảng Tính Phương Thức Thanh Toán</title>
+<meta name="description" content="Bảng tính The Global City: chọn căn trong giỏ hàng chung Masteri Cosmo Central, Masteri Park Place, LUMIÈRE Midtown, Masteri Grand View hoặc nhập giá; giá cuối, tiến độ thanh toán và cân đối vay theo chính sách bán hàng từng phân khu.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-l:#E8C96A;--navy:#0B1F3A;--navy-m:#152D50;--navy-l:#1E3F6E;--mut:#8A9BB5;--wht:#fff;--grn:#5DD4A0;--org:#F5956A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--navy);font-family:'Be Vietnam Pro',sans-serif;color:var(--wht);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 15% 15%,rgba(201,168,76,.08) 0%,transparent 50%),radial-gradient(ellipse at 85% 85%,rgba(30,63,110,.6) 0%,transparent 50%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:36px 18px 80px}
+.hdr{text-align:center;margin-bottom:28px}
+.hdr-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 20px;border-radius:2px;margin-bottom:14px}
+.hdr h1{font-family:'Playfair Display',serif;font-size:clamp(24px,4.5vw,40px);font-weight:900;background:linear-gradient(135deg,#FFF 0%,var(--gold-l) 60%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.hdr-sub{color:var(--mut);font-size:13px}
+.card{background:rgba(255,255,255,.035);border:1px solid rgba(201,168,76,.22);border-radius:10px;padding:18px;margin-bottom:16px}
+.card h2{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{background:var(--navy-m);border:1px solid rgba(255,255,255,.12);color:#dfe6f0;border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.opt.on{border-color:var(--gold);color:var(--gold-l);background:rgba(201,168,76,.12)}
+label.l{display:block;font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin:10px 0 5px}
+select,input{background:var(--navy-m);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:6px;padding:9px 10px;font:inherit;font-size:14px;width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top}
+th{color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.nh td{color:#9fd3ff} tr.tot td{font-weight:700;color:var(--gold-l);border-top:1px solid var(--gold)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}
+.kpi div{background:rgba(255,255,255,.04);border-radius:8px;padding:10px}
+.kpi b{display:block;font-size:17px;color:var(--gold-l)} .kpi span{font-size:11px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);line-height:1.6} .note li{margin-left:18px;margin-bottom:4px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.pt{background:var(--navy-m);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px;cursor:pointer;text-align:left;color:#fff;font:inherit}
+.pt.on{border-color:var(--gold);background:rgba(201,168,76,.1)} .pt b{display:block;font-size:13px} .pt em{display:block;font-style:normal;font-size:16px;color:var(--gold-l);margin-top:4px} .pt small{color:var(--mut);font-size:11px}
+a{color:var(--gold-l)}
+.back{display:inline-block;margin-bottom:14px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="/cam-nang/global-city/">← Hồ sơ The Global City</a> · <a class="back" href="/assets/tools/global-city-sa-ban/">Sa bàn 3D toàn khu</a>
+<div class="hdr"><div class="hdr-badge">Masterise Homes · The Global City</div><h1>Bảng tính phương thức thanh toán</h1><div class="hdr-sub" id="sub">Giỏ hàng chung MY ERA · chính sách bán hàng từng phân khu</div></div>
+
+<div class="card"><h2>1 · Phân khu và căn</h2>
+<div class="row" id="khu"></div>
+<div class="grid2">
+ <div><label class="l" for="can">Căn trong giỏ hàng chung</label><select id="can"></select></div>
+ <div><label class="l" for="gia">Hoặc nhập giá bán thuần (chưa VAT, chưa KPBT)</label><input id="gia" inputmode="numeric" placeholder="vd 10.000.000.000"></div>
+</div>
+<div class="grid2">
+ <div><label class="l" for="loai">Loại căn (khi nhập giá)</label><select id="loai"><option value="1BR">1PN</option><option value="2BR" selected>2PN</option><option value="3BR">3PN</option><option value="4BR">4PN</option></select></div>
+ <div><label class="l" for="ky">Ngày ký xác nhận đăng ký</label><input id="ky" type="date"></div>
+</div>
+<p class="note" id="canTxt" style="margin-top:10px"></p>
+</div>
+
+<div class="card"><h2>2 · Phương thức thanh toán</h2><div class="pts" id="pts"></div></div>
+
+<div class="card"><h2>3 · Giá cuối</h2><table id="gt"></table></div>
+<div class="card"><h2>4 · Tiến độ thanh toán</h2><table id="td"></table></div>
+<div class="card"><h2>5 · Cân đối tài chính</h2>
+<div class="grid2"><div><label class="l" for="lai">Lãi suất sau hỗ trợ (%/năm)</label><input id="lai" value="10,5"></div><div><label class="l" for="nam">Thời hạn vay (năm)</label><input id="nam" value="25"></div></div>
+<div class="kpi" id="cd"></div><table id="cdn" style="margin-top:10px"></table></div>
+<div class="card"><h2>Chính sách áp dụng</h2><div class="note" id="cs"></div></div>
+<p class="note">Bảng tính tham khảo theo giỏ hàng chung và chính sách bán hàng của chủ đầu tư; giá và tiến độ chính thức theo phiếu tính giá, hợp đồng mua bán của Masterise Homes. Tư vấn: Nguyễn Anh Tú · Zalo 0978 618 149.</p>
+</div>
+<script src="/assets/tools/nam-mekong/ban-tinh.js?v=2.82.0"></script>
+<script>
+(async function(){
+const $=id=>document.getElementById(id),B=window.BanTinh;
+const vnd=n=>Math.round(n).toLocaleString('vi-VN')+' đ',ty=n=>(n/1e9).toFixed(2).replace('.',',')+' tỷ',pc=x=>String(+(x*100).toFixed(2)).replace('.',',')+'%';
+const dmy=s=>s?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const [CS,CH]=await Promise.all(['chinh-sach.json','can-ho.json'].map(f=>fetch('/assets/tools/global-city-sa-ban/'+f+'?v=2.82.0',{cache:'no-cache'}).then(r=>r.json())));
+const KHU=[['mcc','Masteri Cosmo Central','mcca',['mcca','mccb']],['mpp','Masteri Park Place','mppa',['mppa','mppb']],['lmt','LUMIÈRE Midtown','lmt',['lmt']],['mgv','Masteri Grand View','mgv',['mgv']]];
+const TL={'1BR':'1PN','2BR':'2PN','3BR':'3PN','4BR':'4PN'};
+const q=new URLSearchParams(location.search);
+const st={k:0,ma:'',pt:0};
+$('ky').value=B.homNay();
+$('sub').textContent='Giỏ hàng chung MY ERA ngày '+dmy(CS.capNhat)+' · '+CH.can.length+' căn có đủ thông tin';
+function khuBtn(){$('khu').innerHTML=KHU.map((k,i)=>`<button class="opt${i===st.k?' on':''}" data-k="${i}">${k[1]} · ${CH.can.filter(c=>k[3].includes(c.phanKhu)).length} căn</button>`).join('');}
+function canSel(){const k=KHU[st.k];const ds=CH.can.filter(c=>k[3].includes(c.phanKhu)).sort((a,b)=>a.gia-b.gia);
+ $('can').innerHTML='<option value="">— Chọn căn ('+ds.length+') —</option>'+ds.map(c=>`<option value="${c.ma}"${c.ma===st.ma?' selected':''}>${c.ma} · ${TL[c.loai]} · ${String(c.thongThuy).replace('.',',')} m² TT · ${ty(c.giaChuaVat)} chưa VAT</option>`).join('');}
+function pol(){return CS.khu[KHU[st.k][2]];}
+function input(){const c=CH.can.find(x=>x.ma===st.ma);
+ if(c) return {gia:c.gia,loai:c.loai,c};
+ const g=parseInt($('gia').value.replace(/\D/g,''))||0; return g?{gia:g*1.12,loai:$('loai').value,c:null}:null;}
+function render(){
+ khuBtn();canSel();const P=pol(),inp=input(),ky=$('ky').value||B.homNay();
+ $('cs').innerHTML='<b>'+esc(P.ma)+'</b><br>'+esc(P.nguon)+'<ul style="margin-top:8px">'+P.uuDai.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul>';
+ if(!inp){$('canTxt').textContent='Chọn một căn hoặc nhập giá để xem bảng tính.';['pts','gt','td','cd','cdn'].forEach(i=>$(i).innerHTML='');return;}
+ const c=inp.c;$('canTxt').innerHTML=c?`<b>${c.ma}</b> · ${TL[c.loai]} · tim tường ${String(c.timTuong).replace('.',',')} m², thông thủy ${String(c.thongThuy).replace('.',',')} m² · giá chưa VAT ${vnd(c.giaChuaVat)} · đơn giá ${vnd(c.giaChuaVat/c.thongThuy)}/m² thông thủy`:'Giá nhập tay, loại '+TL[inp.loai];
+ const opt={ngayKy:ky,laiSau:parseFloat($('lai').value.replace(',','.'))||10.5,namVay:parseFloat($('nam').value.replace(',','.'))||25};
+ const ds=B.ptttHieuLuc(P,ky).map(p=>({p,ph:B.phieu(inp.gia,inp.loai,P,p,opt)}));
+ if(st.pt>=ds.length)st.pt=0;
+ $('pts').innerHTML=ds.map((x,i)=>`<button class="pt${i===st.pt?' on':''}" data-pt="${i}"><b>${esc(x.p.ten)}</b><small>${esc(x.p.tom||x.p.phu||'')}</small><em>${ty(x.ph.gia.T)}</em><small>tổng phải thanh toán (gồm VAT, KPBT)</small></button>`).join('');
+ const r=ds[st.pt].ph,g=r.gia;
+ $('gt').innerHTML='<tr><td>Giá bán thuần trước chiết khấu (chưa VAT, KPBT)</td><td class="n">'+vnd(g.P0)+'</td></tr>'+
+  g.ck.map(k=>`<tr><td>− ${esc(k.ten)} ${k.tyLe!=null?'('+pc(k.tyLe)+')':''}</td><td class="n">−${vnd(k.so)}</td></tr>`).join('')+
+  `<tr><td>Giá bán thuần sau chiết khấu</td><td class="n">${vnd(g.P)}</td></tr><tr><td>VAT 10%</td><td class="n">${vnd(g.V)}</td></tr><tr><td>Kinh phí bảo trì 2%</td><td class="n">${vnd(g.K)}</td></tr><tr class="tot"><td>Tổng phải thanh toán</td><td class="n">${vnd(g.T)}</td></tr>`;
+ $('td').innerHTML='<tr><th>Đợt</th><th>Ngày</th><th>Tỷ lệ</th><th style="text-align:right">Số tiền</th><th style="text-align:right">Luỹ kế</th></tr>'+
+  r.tienDo.rows.map(x=>x.moc?`<tr><td colspan="5" style="color:var(--mut)">${esc(x.ten)} · ${dmy(x.ngay)}</td></tr>`:`<tr class="${x.nguon==='nh'?'nh':''}"><td>${esc(x.ten)}${x.ghi?'<br><small style="color:var(--mut)">'+esc(x.ghi)+'</small>':''}</td><td>${x.ngayTxt&&x.ngayTxt.length<12?esc(x.ngayTxt):dmy(x.ngay)}</td><td>${x.pt!=null?pc(x.pt)+(x.phan?' '+esc(x.phan):''):esc(x.phan||'')}</td><td class="n">${vnd(x.so)}</td><td class="n">${ty(x.luyKe)}</td></tr>`).join('')+
+  `<tr class="tot"><td colspan="3">Tổng</td><td class="n">${vnd(r.tienDo.tong)}</td><td></td></tr>`;
+ const cd=r.canDoi,v=cd.vay;
+ $('cd').innerHTML=`<div><b>${ty(cd.tuCo)}</b><span>vốn tự có</span></div><div><b>${ty(cd.trong12Thang)}</b><span>tự có trong 12 tháng đầu</span></div>`+(v?`<div><b>${ty(v.L)}</b><span>ngân hàng giải ngân</span></div><div><b>${v.htlsThang} tháng</b><span>hỗ trợ lãi 0% đến ${dmy(v.htlsDen)}</span></div><div><b>${ty(v.traThang)}</b><span>trả góp/tháng từ ${dmy(v.traTu)} (lãi ${String(v.laiNam).replace('.',',')}%, ${v.namVay} năm)</span></div><div><b>${ty(v.thuNhapGoiY)}</b><span>thu nhập gợi ý/tháng</span></div>`:'');
+ $('cdn').innerHTML='<tr><th>Năm</th><th style="text-align:right">Tự có</th><th style="text-align:right">Ngân hàng</th><th style="text-align:right">Trả ngân hàng</th></tr>'+cd.theoNam.filter(n=>n.kh||n.nh||n.nam<=new Date().getFullYear()+4).slice(0,8).map(n=>`<tr><td>${n.nam}</td><td class="n">${ty(n.kh)}</td><td class="n">${n.nh?ty(n.nh):'—'}</td><td class="n">${n.tra?ty(n.tra):'—'}</td></tr>`).join('');
+ const lp=$('leadPt');if(lp)lp.value=st.pt+1;
+}
+document.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),p=e.target.closest('[data-pt]');
+ if(k){st.k=+k.dataset.k;st.ma='';st.pt=0;$('gia').value='';render();}
+ if(p){st.pt=+p.dataset.pt;render();}});
+$('can').onchange=e=>{st.ma=e.target.value;if(st.ma)$('gia').value='';render();};
+['gia','loai','ky','lai','nam'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='gia'&&$('gia').value){st.ma='';}render();}));
+const m0=q.get('can');if(m0){const c=CH.can.find(x=>x.ma===m0);if(c){st.ma=c.ma;st.k=KHU.findIndex(k=>k[3].includes(c.phanKhu));}}
+render();
+})();
+</script>
+<meta name="lead-project" content="global-city"><link rel="stylesheet" href="/assets/lead/lead.css?v=2.17.3"><script src="/assets/lead/lead.js?v=2.17.3" defer></script>
+<input type="hidden" id="leadPt" value="1" data-lead-input="pt" data-lead-label="Phương thức thanh toán số"><button type="button" data-lead-open style="position:fixed;right:14px;bottom:14px;z-index:90;padding:11px 16px;border:0;border-radius:24px;background:#b8894a;color:#fff;font-weight:600;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)">Nhận phương án này</button>
+</body>
+</html>

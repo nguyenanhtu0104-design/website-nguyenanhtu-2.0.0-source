@@ -139,6 +139,28 @@
         "url": "/cam-nang/truc-metro-so-1-hcm/"
       },
       "related": []
+    },
+    "global-city": {
+      "name": "The Global City",
+      "ready": true,
+      "region": "vung-rach-chiec-truong-tho",
+      "url": "/cam-nang/global-city/",
+      "docs": {
+        "bang-tinh": {
+          "label": "Bảng tính dự án",
+          "url": "/assets/tools/global-city-bang-tinh/"
+        },
+        "tong-quan": {
+          "label": "Tổng quan dự án",
+          "url": "/cam-nang/global-city/"
+        }
+      },
+      "video": "",
+      "areaArticle": {
+        "title": "Rạch Chiếc · Trường Thọ",
+        "url": "/cam-nang/vung-rach-chiec-truong-tho/"
+      },
+      "related": []
     }
   }
 }

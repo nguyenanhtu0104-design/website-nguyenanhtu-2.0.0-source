@@ -1,0 +1,1396 @@
+{
+ "capNhat": "2026-12-04",
+ "khu": {
+  "mcca": {
+   "ten": "Masteri Cosmo Central",
+   "ma": "CSBH căn hộ Masteri Cosmo Central 22/11–31/12/2026",
+   "tu": "2026-11-22",
+   "nguon": "Chính sách bán hàng căn hộ CT4A, CT4B Masteri Cosmo Central áp dụng từ 22/11/2026 đến hết 31/12/2026 (tài liệu chủ đầu tư trên MY ERA). Chiết khấu trừ lần lượt trên giá bán thuần.",
+   "tieuDe": "THE GLOBAL CITY · MASTERI COSMO CENTRAL",
+   "banTinh": "/assets/tools/global-city-bang-tinh/",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2028-09-30",
+   "banGiao": "2028-09-30",
+   "htls": {
+    "thang": 28,
+    "den": "2029-03-28",
+    "tyLeVay": 0.7
+   },
+   "nhan": {
+    "p0": "Giá bán thuần (chưa gồm VAT &amp; KPBT) trước chiết khấu",
+    "p0Phu": "theo giỏ hàng chung",
+    "p": "Giá bán thuần sau chiết khấu (chưa gồm VAT &amp; KPBT)",
+    "dt": "Diện tích thông thủy"
+   },
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-01-20",
+      "ngayTxt": "20/01/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-20",
+      "ngayTxt": "20/03/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-05-20",
+      "ngayTxt": "20/05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-08-20",
+      "ngayTxt": "20/08/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-11-20",
+      "ngayTxt": "20/11/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-02-20",
+      "ngayTxt": "20/02/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-05-20",
+      "ngayTxt": "20/05/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05
+     }
+    ],
+    "som": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.7,
+      "ngay": 67,
+      "ghi": "trong 30 ngày từ hạn Đợt 2"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "vốn tự có, trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.7,
+      "sauHdmb": 30,
+      "ghi": "Techcombank giải ngân 70% gồm VAT trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ]
+   },
+   "uuDai": [
+    "Bàn giao dự kiến Q3/2028 (phiếu đặt 30/09/2028). Các đợt theo ngày cố định của chủ đầu tư; đợt nào đã qua so với ngày ký thì đóng ngay.",
+    "Vay 70%: hỗ trợ lãi 0% từ giải ngân đầu đến 6 tháng sau bàn giao hoặc 28/03/2029; ân hạn gốc thêm 24 tháng; sau đó chủ đầu tư đảm bảo lãi 7,5%/năm 24 tháng; miễn phí trả nợ trước hạn đến 28/03/2029. Có thêm tiến độ giải ngân linh hoạt (45% + 25% + 15%), xem CSBH.",
+    "Khách hàng mới chiết khấu 1%, cư dân Masterise Homes và người thân 2% (chỉ khi thanh toán bằng vốn tự có); phiếu tính mặc định 1%.",
+    "Tiền đặt trước 100 triệu khi ký xác nhận đăng ký, trừ vào Đợt 1. Đợt 1 gồm 10% giá gồm VAT và 5% giá chưa VAT vào thoả thuận đặt cọc (chủ đầu tư trả lãi 9%/năm, khấu trừ ở đợt nhận sổ, nên phiếu không có dòng tiền đợt cấp sổ).",
+    "Chủ đầu tư hỗ trợ phí quản lý vận hành 24 tháng kể từ thông báo bàn giao. Chiết khấu từ chối chứng thư bảo lãnh tối đa 0,35% (tuỳ chọn, chưa tính trong phiếu).",
+    "Thanh toán sớm hơn lịch chuẩn ít nhất 7 ngày (tròn đợt) được chiết khấu 9%/năm trên số tiền và số ngày trả sớm.",
+    "Giải pháp tài chính cho thanh toán chuẩn/sớm: vay Techcombank tối đa 70% giá gồm VAT, chủ đầu tư đảm bảo lãi 7,5%/năm 24 tháng, ân hạn lãi 6 tháng, ân hạn gốc 24 tháng."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "ten": "Thanh toán chuẩn",
+     "phu": "10% + cọc 5% ký HĐMB, 9 đợt theo lịch đến 05/2028, 25% bàn giao",
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 6% + 1% khách mới",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán chuẩn",
+       "tyLe": 0.06,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Khách hàng mới (cư dân Masterise và người thân: 2%)",
+       "tyLe": 0.01,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "som",
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong khoảng 60 ngày",
+     "tienDo": "som",
+     "tom": "Chiết khấu 14% + 1% khách mới",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán sớm",
+       "tyLe": 0.14,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Khách hàng mới (cư dân Masterise và người thân: 2%)",
+       "tyLe": 0.01,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "vay",
+     "ten": "Vay 70% Techcombank · HTLS 0%",
+     "phu": "Tự có 30%, ngân hàng giải ngân 70%",
+     "tienDo": "vay",
+     "tom": "Không chiết khấu · lãi 0% đến 6 tháng sau bàn giao",
+     "ck": []
+    }
+   ]
+  },
+  "mccb": {
+   "ten": "Masteri Cosmo Central",
+   "ma": "CSBH căn hộ Masteri Cosmo Central 22/11–31/12/2026",
+   "tu": "2026-11-22",
+   "nguon": "Chính sách bán hàng căn hộ CT4A, CT4B Masteri Cosmo Central áp dụng từ 22/11/2026 đến hết 31/12/2026 (tài liệu chủ đầu tư trên MY ERA). Chiết khấu trừ lần lượt trên giá bán thuần.",
+   "tieuDe": "THE GLOBAL CITY · MASTERI COSMO CENTRAL",
+   "banTinh": "/assets/tools/global-city-bang-tinh/",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2028-09-30",
+   "banGiao": "2028-09-30",
+   "htls": {
+    "thang": 28,
+    "den": "2029-03-28",
+    "tyLeVay": 0.7
+   },
+   "nhan": {
+    "p0": "Giá bán thuần (chưa gồm VAT &amp; KPBT) trước chiết khấu",
+    "p0Phu": "theo giỏ hàng chung",
+    "p": "Giá bán thuần sau chiết khấu (chưa gồm VAT &amp; KPBT)",
+    "dt": "Diện tích thông thủy"
+   },
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-01-20",
+      "ngayTxt": "20/01/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-20",
+      "ngayTxt": "20/03/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-05-20",
+      "ngayTxt": "20/05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-08-20",
+      "ngayTxt": "20/08/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-11-20",
+      "ngayTxt": "20/11/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-02-20",
+      "ngayTxt": "20/02/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-05-20",
+      "ngayTxt": "20/05/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05
+     }
+    ],
+    "som": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.7,
+      "ngay": 67,
+      "ghi": "trong 30 ngày từ hạn Đợt 2"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "vốn tự có, trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.7,
+      "sauHdmb": 30,
+      "ghi": "Techcombank giải ngân 70% gồm VAT trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ]
+   },
+   "uuDai": [
+    "Bàn giao dự kiến Q3/2028 (phiếu đặt 30/09/2028). Các đợt theo ngày cố định của chủ đầu tư; đợt nào đã qua so với ngày ký thì đóng ngay.",
+    "Vay 70%: hỗ trợ lãi 0% từ giải ngân đầu đến 6 tháng sau bàn giao hoặc 28/03/2029; ân hạn gốc thêm 24 tháng; sau đó chủ đầu tư đảm bảo lãi 7,5%/năm 24 tháng; miễn phí trả nợ trước hạn đến 28/03/2029. Có thêm tiến độ giải ngân linh hoạt (45% + 25% + 15%), xem CSBH.",
+    "Khách hàng mới chiết khấu 1%, cư dân Masterise Homes và người thân 2% (chỉ khi thanh toán bằng vốn tự có); phiếu tính mặc định 1%.",
+    "Tiền đặt trước 100 triệu khi ký xác nhận đăng ký, trừ vào Đợt 1. Đợt 1 gồm 10% giá gồm VAT và 5% giá chưa VAT vào thoả thuận đặt cọc (chủ đầu tư trả lãi 9%/năm, khấu trừ ở đợt nhận sổ, nên phiếu không có dòng tiền đợt cấp sổ).",
+    "Chủ đầu tư hỗ trợ phí quản lý vận hành 24 tháng kể từ thông báo bàn giao. Chiết khấu từ chối chứng thư bảo lãnh tối đa 0,35% (tuỳ chọn, chưa tính trong phiếu).",
+    "Thanh toán sớm hơn lịch chuẩn ít nhất 7 ngày (tròn đợt) được chiết khấu 9%/năm trên số tiền và số ngày trả sớm.",
+    "Giải pháp tài chính cho thanh toán chuẩn/sớm: vay Techcombank tối đa 70% giá gồm VAT, chủ đầu tư đảm bảo lãi 7,5%/năm 24 tháng, ân hạn lãi 6 tháng, ân hạn gốc 24 tháng."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "ten": "Thanh toán chuẩn",
+     "phu": "10% + cọc 5% ký HĐMB, 9 đợt theo lịch đến 05/2028, 25% bàn giao",
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 6% + 1% khách mới",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán chuẩn",
+       "tyLe": 0.06,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Khách hàng mới (cư dân Masterise và người thân: 2%)",
+       "tyLe": 0.01,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "som",
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong khoảng 60 ngày",
+     "tienDo": "som",
+     "tom": "Chiết khấu 14% + 1% khách mới",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán sớm",
+       "tyLe": 0.14,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Khách hàng mới (cư dân Masterise và người thân: 2%)",
+       "tyLe": 0.01,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "vay",
+     "ten": "Vay 70% Techcombank · HTLS 0%",
+     "phu": "Tự có 30%, ngân hàng giải ngân 70%",
+     "tienDo": "vay",
+     "tom": "Không chiết khấu · lãi 0% đến 6 tháng sau bàn giao",
+     "ck": []
+    }
+   ]
+  },
+  "mppa": {
+   "ten": "Masteri Park Place",
+   "ma": "CSBH căn hộ Masteri Park Place 01/11–30/11/2026",
+   "tu": "2026-11-01",
+   "nguon": "Chính sách bán hàng căn hộ CT5A, CT5B Masteri Park Place, văn bản áp dụng 01/11–30/11/2026 \"hoặc đến khi có chính sách khác thay thế\"; đến 04/12/2026 thư mục tài liệu chủ đầu tư trên MY ERA chưa có văn bản tháng 12.",
+   "tieuDe": "THE GLOBAL CITY · MASTERI PARK PLACE",
+   "banTinh": "/assets/tools/global-city-bang-tinh/",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2028-04-30",
+   "banGiao": "2028-04-30",
+   "htls": {
+    "thang": 22,
+    "den": "2028-10-31",
+    "tyLeVay": 0.7
+   },
+   "nhan": {
+    "p0": "Giá bán thuần (chưa gồm VAT &amp; KPBT) trước chiết khấu",
+    "p0Phu": "theo giỏ hàng chung",
+    "p": "Giá bán thuần sau chiết khấu (chưa gồm VAT &amp; KPBT)",
+    "dt": "Diện tích thông thủy"
+   },
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-20",
+      "ngayTxt": "20/12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-01-20",
+      "ngayTxt": "20/01/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-20",
+      "ngayTxt": "20/03/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-05-20",
+      "ngayTxt": "20/05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-08-20",
+      "ngayTxt": "20/08/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-11-20",
+      "ngayTxt": "20/11/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-02-20",
+      "ngayTxt": "20/02/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05
+     }
+    ],
+    "som": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.7,
+      "ngay": 67,
+      "ghi": "trong 30 ngày từ hạn Đợt 2"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "vốn tự có, trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.7,
+      "sauHdmb": 30,
+      "ghi": "Techcombank giải ngân 70% gồm VAT trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ]
+   },
+   "uuDai": [
+    "Văn bản CSBH mới nhất trên MY ERA là bản 01–30/11/2026; cần đối chiếu chính sách tháng 12 với chủ đầu tư trước khi chốt.",
+    "Bàn giao dự kiến 2028 (phiếu đặt 30/04/2028). Vay 70%: lãi 0% đến 6 tháng sau bàn giao hoặc 31/10/2028; ân hạn gốc thêm 24 tháng; sau đó đảm bảo lãi 7,5%/năm 24 tháng.",
+    "Tiền đặt trước 100 triệu khi ký xác nhận đăng ký, trừ vào Đợt 1. Đợt 1 gồm 10% giá gồm VAT và 5% giá chưa VAT vào thoả thuận đặt cọc (chủ đầu tư trả lãi 9%/năm, khấu trừ ở đợt nhận sổ, nên phiếu không có dòng tiền đợt cấp sổ).",
+    "Chủ đầu tư hỗ trợ phí quản lý vận hành 24 tháng kể từ thông báo bàn giao. Chiết khấu từ chối chứng thư bảo lãnh tối đa 0,35% (tuỳ chọn, chưa tính trong phiếu).",
+    "Thanh toán sớm hơn lịch chuẩn ít nhất 7 ngày (tròn đợt) được chiết khấu 9%/năm trên số tiền và số ngày trả sớm.",
+    "Giải pháp tài chính cho thanh toán chuẩn/sớm: vay Techcombank tối đa 70% giá gồm VAT, chủ đầu tư đảm bảo lãi 7,5%/năm 24 tháng, ân hạn lãi 6 tháng, ân hạn gốc 24 tháng."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "ten": "Thanh toán chuẩn",
+     "phu": "10% + cọc 5% ký HĐMB, 7 đợt đến 02/2028, 25% bàn giao",
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 5,5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán chuẩn",
+       "tyLe": 0.055,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "som",
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong khoảng 60 ngày",
+     "tienDo": "som",
+     "tom": "Chiết khấu 11,5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán sớm",
+       "tyLe": 0.115,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "vay",
+     "ten": "Vay 70% Techcombank · HTLS 0%",
+     "phu": "Tự có 30%, ngân hàng giải ngân 70%",
+     "tienDo": "vay",
+     "tom": "Không chiết khấu · lãi 0% đến 31/10/2028",
+     "ck": []
+    }
+   ]
+  },
+  "mppb": {
+   "ten": "Masteri Park Place",
+   "ma": "CSBH căn hộ Masteri Park Place 01/11–30/11/2026",
+   "tu": "2026-11-01",
+   "nguon": "Chính sách bán hàng căn hộ CT5A, CT5B Masteri Park Place, văn bản áp dụng 01/11–30/11/2026 \"hoặc đến khi có chính sách khác thay thế\"; đến 04/12/2026 thư mục tài liệu chủ đầu tư trên MY ERA chưa có văn bản tháng 12.",
+   "tieuDe": "THE GLOBAL CITY · MASTERI PARK PLACE",
+   "banTinh": "/assets/tools/global-city-bang-tinh/",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2028-04-30",
+   "banGiao": "2028-04-30",
+   "htls": {
+    "thang": 22,
+    "den": "2028-10-31",
+    "tyLeVay": 0.7
+   },
+   "nhan": {
+    "p0": "Giá bán thuần (chưa gồm VAT &amp; KPBT) trước chiết khấu",
+    "p0Phu": "theo giỏ hàng chung",
+    "p": "Giá bán thuần sau chiết khấu (chưa gồm VAT &amp; KPBT)",
+    "dt": "Diện tích thông thủy"
+   },
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-12-20",
+      "ngayTxt": "20/12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-01-20",
+      "ngayTxt": "20/01/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-20",
+      "ngayTxt": "20/03/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-05-20",
+      "ngayTxt": "20/05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-08-20",
+      "ngayTxt": "20/08/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-11-20",
+      "ngayTxt": "20/11/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-02-20",
+      "ngayTxt": "20/02/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05
+     }
+    ],
+    "som": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.7,
+      "ngay": 67,
+      "ghi": "trong 30 ngày từ hạn Đợt 2"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "vốn tự có, trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.7,
+      "sauHdmb": 30,
+      "ghi": "Techcombank giải ngân 70% gồm VAT trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ]
+   },
+   "uuDai": [
+    "Văn bản CSBH mới nhất trên MY ERA là bản 01–30/11/2026; cần đối chiếu chính sách tháng 12 với chủ đầu tư trước khi chốt.",
+    "Bàn giao dự kiến 2028 (phiếu đặt 30/04/2028). Vay 70%: lãi 0% đến 6 tháng sau bàn giao hoặc 31/10/2028; ân hạn gốc thêm 24 tháng; sau đó đảm bảo lãi 7,5%/năm 24 tháng.",
+    "Tiền đặt trước 100 triệu khi ký xác nhận đăng ký, trừ vào Đợt 1. Đợt 1 gồm 10% giá gồm VAT và 5% giá chưa VAT vào thoả thuận đặt cọc (chủ đầu tư trả lãi 9%/năm, khấu trừ ở đợt nhận sổ, nên phiếu không có dòng tiền đợt cấp sổ).",
+    "Chủ đầu tư hỗ trợ phí quản lý vận hành 24 tháng kể từ thông báo bàn giao. Chiết khấu từ chối chứng thư bảo lãnh tối đa 0,35% (tuỳ chọn, chưa tính trong phiếu).",
+    "Thanh toán sớm hơn lịch chuẩn ít nhất 7 ngày (tròn đợt) được chiết khấu 9%/năm trên số tiền và số ngày trả sớm.",
+    "Giải pháp tài chính cho thanh toán chuẩn/sớm: vay Techcombank tối đa 70% giá gồm VAT, chủ đầu tư đảm bảo lãi 7,5%/năm 24 tháng, ân hạn lãi 6 tháng, ân hạn gốc 24 tháng."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "ten": "Thanh toán chuẩn",
+     "phu": "10% + cọc 5% ký HĐMB, 7 đợt đến 02/2028, 25% bàn giao",
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 5,5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán chuẩn",
+       "tyLe": 0.055,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "som",
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong khoảng 60 ngày",
+     "tienDo": "som",
+     "tom": "Chiết khấu 11,5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán sớm",
+       "tyLe": 0.115,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "vay",
+     "ten": "Vay 70% Techcombank · HTLS 0%",
+     "phu": "Tự có 30%, ngân hàng giải ngân 70%",
+     "tienDo": "vay",
+     "tom": "Không chiết khấu · lãi 0% đến 31/10/2028",
+     "ck": []
+    }
+   ]
+  },
+  "lmt": {
+   "ten": "LUMIÈRE Midtown",
+   "ma": "CSBH căn hộ LUMIÈRE Midtown 01/11–30/11/2026",
+   "tu": "2026-11-01",
+   "nguon": "Chính sách bán hàng căn hộ CT7 LUMIÈRE Midtown, văn bản áp dụng 01/11–30/11/2026 \"hoặc đến khi có chính sách khác thay thế\"; đến 04/12/2026 MY ERA chưa có văn bản tháng 12. Giá giỏ hàng dành cho người Việt Nam.",
+   "tieuDe": "THE GLOBAL CITY · LUMIÈRE MIDTOWN",
+   "banTinh": "/assets/tools/global-city-bang-tinh/",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-09-30",
+   "banGiao": "2027-09-30",
+   "htls": {
+    "thang": 15,
+    "den": "2028-02-29",
+    "tyLeVay": 0.8,
+    "nhieuLan": true
+   },
+   "nhan": {
+    "p0": "Giá bán thuần (chưa gồm VAT &amp; KPBT) trước chiết khấu",
+    "p0Phu": "theo giỏ hàng chung",
+    "p": "Giá bán thuần sau chiết khấu (chưa gồm VAT &amp; KPBT)",
+    "dt": "Diện tích thông thủy"
+   },
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngayCo": "2026-12-20",
+      "ngayTxt": "20/12/2026"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngayCo": "2027-01-20",
+      "ngayTxt": "20/01/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-20",
+      "ngayTxt": "20/03/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-05-20",
+      "ngayTxt": "20/05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-07-20",
+      "ngayTxt": "20/07/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05
+     }
+    ],
+    "som": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.7,
+      "ngay": 67,
+      "ghi": "trong 30 ngày từ hạn Đợt 2"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.7,
+      "sauHdmb": 30,
+      "ghi": "Techcombank giải ngân 70% gồm VAT trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.1,
+      "theo": "banGiao",
+      "ghi": "Techcombank giải ngân 10% gồm VAT khi bàn giao"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ]
+   },
+   "uuDai": [
+    "Văn bản CSBH mới nhất trên MY ERA là bản 01–30/11/2026; cần đối chiếu chính sách tháng 12 với chủ đầu tư trước khi chốt.",
+    "Bàn giao dự kiến 2027 (phiếu đặt 30/09/2027). Vay 80%: Đợt 1 15% + cọc 5%; lãi 0% đến 5 tháng sau bàn giao hoặc 29/02/2028; ân hạn gốc thêm 24 tháng; sau đó đảm bảo lãi 7,5%/năm 24 tháng.",
+    "Tiền đặt trước 100 triệu khi ký xác nhận đăng ký, trừ vào Đợt 1. Đợt 1 gồm 10% giá gồm VAT và 5% giá chưa VAT vào thoả thuận đặt cọc (chủ đầu tư trả lãi 9%/năm, khấu trừ ở đợt nhận sổ, nên phiếu không có dòng tiền đợt cấp sổ).",
+    "Chủ đầu tư hỗ trợ phí quản lý vận hành 24 tháng kể từ thông báo bàn giao. Chiết khấu từ chối chứng thư bảo lãnh tối đa 0,35% (tuỳ chọn, chưa tính trong phiếu).",
+    "Thanh toán sớm hơn lịch chuẩn ít nhất 7 ngày (tròn đợt) được chiết khấu 9%/năm trên số tiền và số ngày trả sớm.",
+    "Giải pháp tài chính cho thanh toán chuẩn/sớm: vay Techcombank tối đa 70% giá gồm VAT, chủ đầu tư đảm bảo lãi 7,5%/năm 24 tháng, ân hạn lãi 6 tháng, ân hạn gốc 24 tháng."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "ten": "Thanh toán chuẩn",
+     "phu": "10% + cọc 5% ký HĐMB, 5 đợt đến 07/2027, 25% bàn giao",
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 9%",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán chuẩn",
+       "tyLe": 0.09,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "som",
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong khoảng 60 ngày",
+     "tienDo": "som",
+     "tom": "Chiết khấu 15%",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán sớm",
+       "tyLe": 0.15,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "vay",
+     "ten": "Vay 80% Techcombank · HTLS 0%",
+     "phu": "Tự có 15% + cọc 5%, ngân hàng 70% + 10% khi bàn giao",
+     "tienDo": "vay",
+     "tom": "Không chiết khấu · lãi 0% đến 29/02/2028",
+     "ck": []
+    }
+   ]
+  },
+  "mgv": {
+   "ten": "Masteri Grand View",
+   "ma": "CSBH căn hộ Masteri Grand View 16/11–31/12/2026",
+   "tu": "2026-11-16",
+   "nguon": "Chính sách bán hàng căn hộ CT8 (Spark), CT9 (Glow) Masteri Grand View áp dụng từ 16/11/2026 đến hết 31/12/2026 (tài liệu chủ đầu tư trên MY ERA). Giá giỏ hàng dành cho người Việt Nam.",
+   "tieuDe": "THE GLOBAL CITY · MASTERI GRAND VIEW",
+   "banTinh": "/assets/tools/global-city-bang-tinh/",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "htls": {
+    "thang": 13,
+    "den": "2027-12-31",
+    "tyLeVay": 0.8,
+    "nhieuLan": true
+   },
+   "nhan": {
+    "p0": "Giá bán thuần (chưa gồm VAT &amp; KPBT) trước chiết khấu",
+    "p0Phu": "theo giỏ hàng chung",
+    "p": "Giá bán thuần sau chiết khấu (chưa gồm VAT &amp; KPBT)",
+    "dt": "Diện tích thông thủy"
+   },
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-01-20",
+      "ngayTxt": "20/01/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-03-20",
+      "ngayTxt": "20/03/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-05-20",
+      "ngayTxt": "20/05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-07-20",
+      "ngayTxt": "20/07/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-20",
+      "ngayTxt": "20/09/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-11-20",
+      "ngayTxt": "20/11/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.5,
+      "vatThem": 0.05
+     }
+    ],
+    "som": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 37,
+      "ghi": "trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.7,
+      "ngay": 67,
+      "ghi": "trong 30 ngày từ hạn Đợt 2"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB (trong 7 ngày từ xác nhận đăng ký)"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 7,
+      "chuaVat": true,
+      "tenDot": "Thoả thuận đặt cọc 5% giá chưa VAT",
+      "ghi": "chủ đầu tư trả lãi 9%/năm, khấu trừ khi nhận sổ"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 37,
+      "ghi": "vốn tự có, trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.7,
+      "sauHdmb": 30,
+      "ghi": "Techcombank giải ngân 70% gồm VAT trong 30 ngày từ hạn Đợt 1"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.1,
+      "theo": "banGiao",
+      "ghi": "Techcombank giải ngân 10% gồm VAT khi bàn giao"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     }
+    ]
+   },
+   "uuDai": [
+    "Đã cất nóc 29/01/2026; đợt bàn giao theo lịch chủ đầu tư 31/12/2027.",
+    "Quà tặng nội thất (1PN 200 triệu, 2PN 300 triệu, 3PN 400 triệu, 4PN 500 triệu): thanh toán sớm và vay 80% trừ thẳng vào giá khi ký HĐMB; thanh toán chuẩn nhận bằng tiền khi trả đủ 100% trước 31/03/2027 (phiếu chuẩn chưa trừ).",
+    "Vay 80%: hỗ trợ lãi 0% từ giải ngân đầu đến 12 tháng sau bàn giao hoặc 31/12/2027; ân hạn gốc thêm 24 tháng; sau đó đảm bảo lãi 7,5%/năm 24 tháng.",
+    "Sự kiện 05/12/2026: khách mua 16/11–31/12/2026 nhận thêm iPhone 18 Pro Max, gói nội thất nhận nhà sớm và rút thăm tháng 01/2027 (theo thông báo ERA).",
+    "Tiền đặt trước 100 triệu khi ký xác nhận đăng ký, trừ vào Đợt 1. Đợt 1 gồm 10% giá gồm VAT và 5% giá chưa VAT vào thoả thuận đặt cọc (chủ đầu tư trả lãi 9%/năm, khấu trừ ở đợt nhận sổ, nên phiếu không có dòng tiền đợt cấp sổ).",
+    "Chủ đầu tư hỗ trợ phí quản lý vận hành 24 tháng kể từ thông báo bàn giao. Chiết khấu từ chối chứng thư bảo lãnh tối đa 0,35% (tuỳ chọn, chưa tính trong phiếu).",
+    "Thanh toán sớm hơn lịch chuẩn ít nhất 7 ngày (tròn đợt) được chiết khấu 9%/năm trên số tiền và số ngày trả sớm.",
+    "Giải pháp tài chính cho thanh toán chuẩn/sớm: vay Techcombank tối đa 70% giá gồm VAT, chủ đầu tư đảm bảo lãi 7,5%/năm 24 tháng, ân hạn lãi 6 tháng, ân hạn gốc 24 tháng."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "ten": "Thanh toán chuẩn",
+     "phu": "10% + cọc 5% ký HĐMB, 6 đợt đến 11/2027, 50% bàn giao 31/12/2027",
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 8% · quà nội thất bằng tiền khi trả đủ trước 31/03/2027",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán chuẩn",
+       "tyLe": 0.08,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "som",
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong khoảng 60 ngày",
+     "tienDo": "som",
+     "tom": "Chiết khấu 15% + quà nội thất trừ vào giá",
+     "ck": [
+      {
+       "ten": "Quà tặng nội thất theo loại căn",
+       "soLoai": {
+        "1BR": 200000000,
+        "2BR": 300000000,
+        "3BR": 400000000,
+        "4BR": 500000000
+       },
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu thanh toán sớm",
+       "tyLe": 0.15,
+       "luc": "HĐMB"
+      }
+     ]
+    },
+    {
+     "id": "vay",
+     "ten": "Vay 80% Techcombank · HTLS 0%",
+     "phu": "Tự có khoảng 20%, ngân hàng 70% + 10% khi bàn giao",
+     "tienDo": "vay",
+     "tom": "Quà nội thất trừ vào giá · lãi 0% đến 31/12/2027",
+     "ck": [
+      {
+       "ten": "Quà tặng nội thất theo loại căn",
+       "soLoai": {
+        "1BR": 200000000,
+        "2BR": 300000000,
+        "3BR": 400000000,
+        "4BR": 500000000
+       },
+       "luc": "HĐMB"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
