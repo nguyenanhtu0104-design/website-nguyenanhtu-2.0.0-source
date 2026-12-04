@@ -14,7 +14,8 @@
    - ngân hàng giải ngân nhiều lần (ngayCo hoặc theo: 'banGiao'); cân đối gộp các lần giải ngân, lãi trong thời gian
      giải ngân tính trên dư nợ đã giải ngân khi không có hỗ trợ lãi suất;
    - biệt thự, nhà phố giá đã gồm VAT (vatKpbt 1, vat 0): kpbtCo = kinh phí bảo trì cố định theo loại căn (đồng),
-     lamTron = làm tròn chiết khấu và từng đợt như bảng tính chủ đầu tư (vd 1000 đồng), phần lẻ dồn vào đợt bàn giao. */
+     lamTron = làm tròn chiết khấu và từng đợt như bảng tính chủ đầu tư (vd 1000 đồng), phần lẻ dồn vào đợt bàn giao.
+   - ưu đãi số tiền cố định (ck[].so, đồng) trừ trước ưu đãi phần trăm; phương thức có giá riêng (pttt[].heSoGia) (từ 2.80.0, Waterpoint). */
 (function (root) {
   'use strict';
   var DAY = 864e5, R = Math.round;
@@ -48,8 +49,8 @@
   function lamTron(pol, x) { return pol.lamTron ? R(x / pol.lamTron) * pol.lamTron : R(x); }
   function kpbtCo(pol, loai) { var k = nhomLoai(loai), m = pol.kpbtCo; return m[k] != null ? m[k] : m['*'] || 0; }
   function tinhGia(niemYet, pol, p, khongVat, loai) {
-    var P0 = niemYet / pol.vatKpbt, con = P0, ck = [];
-    (p.ck || []).forEach(function (c) { var so = lamTron(pol, c.tyLe * con); ck.push({ ten: c.ten, tyLe: c.tyLe, luc: c.luc || 'HĐTHNV', so: so }); con -= so; });
+    var P0 = niemYet * (p.heSoGia || 1) / pol.vatKpbt, con = P0, ck = [];   // heSoGia: phương thức dùng giá riêng (vd giá có tài trợ lãi suất = giá công bố × hệ số)
+    (p.ck || []).forEach(function (c) { var so = c.so != null ? c.so : lamTron(pol, c.tyLe * con); ck.push({ ten: c.ten, tyLe: c.so != null ? null : c.tyLe, luc: c.luc || 'HĐTHNV', so: so }); con -= so; });   // c.so: ưu đãi số tiền cố định
     var P = R(con), V = R(Math.max(0, P - (khongVat || 0)) * pol.vat), K = pol.kpbtCo ? kpbtCo(pol, loai) : R(P * pol.kpbt);   // khongVat: phần không chịu VAT (tiền sử dụng đất)
     return { niemYet: niemYet, P0: R(P0), ck: ck, tongCk: ck.reduce(function (s, c) { return s + c.so; }, 0), P: P, V: V, K: K, T: P + V + K };
   }
@@ -163,14 +164,18 @@
       var laiNam2 = opt.laiSau == null ? 10.5 : +opt.laiSau, r2 = laiNam2 / 100 / 12, laiTruoc = 0;
       nhs.forEach(function (x) { cong(x.ngay.slice(0, 4), 'nh', x.so); });
       var tongTh = thangGiua(nh.ngay, cuoi);
+      // htls.nhieuLan (từ 2.80.0, Waterpoint): chủ đầu tư hỗ trợ lãi từ lần giải ngân đầu, tối đa htls.thang tháng, không quá htls.den; hết hỗ trợ mới bắt đầu trả góp
+      var nHt = pol.htls && pol.htls.nhieuLan ? Math.max(0, Math.min(pol.htls.thang, thangGiua(nh.ngay, pol.htls.den))) : 0;
+      if (nHt > tongTh) tongTh = nHt;
       for (var q = 1; q <= tongTh; q++) {
-        var ngQ = congThang(nh.ngay, q), du = nhs.filter(function (x) { return x.ngay < ngQ; }).reduce(function (s, x) { return s + x.so; }, 0), li = du * r2;
-        laiTruoc += li; cong(ngQ.slice(0, 4), 'tra', li);
+        var ngQ = congThang(nh.ngay, q), du = nhs.filter(function (x) { return x.ngay < ngQ; }).reduce(function (s, x) { return s + x.so; }, 0), li = q <= nHt ? 0 : du * r2;
+        laiTruoc += li; if (li) cong(ngQ.slice(0, 4), 'tra', li);
       }
       var N2 = R((opt.namVay == null ? 25 : +opt.namVay) * 12), m2 = Math.max(1, N2 - tongTh);
       var A2 = r2 ? L2 * r2 / (1 - Math.pow(1 + r2, -m2)) : L2 / m2;
-      for (var k2 = 1; k2 <= m2; k2++) cong(congThang(cuoi, k2).slice(0, 4), 'tra', A2);
-      vay = { L: L2, ngayGiaiNgan: nh.ngay, ngayCuoi: cuoi, soLan: nhs.length, htlsThang: 0, laiTruoc: R(laiTruoc), htlsDen: nh.ngay, traTu: congThang(cuoi, 1), laiNam: laiNam2, namVay: N2 / 12, soKy: m2, traThang: R(A2), tongLai: R(A2 * m2 - L2 + laiTruoc), thuNhapGoiY: R(A2 / 0.5), ketThuc: congThang(cuoi, m2) };
+      var goc0 = nHt ? congThang(nh.ngay, tongTh) : cuoi;   // mốc bắt đầu trả góp
+      for (var k2 = 1; k2 <= m2; k2++) cong(congThang(goc0, k2).slice(0, 4), 'tra', A2);
+      vay = { L: L2, ngayGiaiNgan: nh.ngay, ngayCuoi: cuoi, soLan: nhs.length, htlsThang: nHt, laiTruoc: R(laiTruoc), htlsDen: nHt ? congThang(nh.ngay, nHt) : nh.ngay, traTu: congThang(goc0, 1), laiNam: laiNam2, namVay: N2 / 12, soKy: m2, traThang: R(A2), tongLai: R(A2 * m2 - L2 + laiTruoc), thuNhapGoiY: R(A2 / 0.5), ketThuc: congThang(goc0, m2) };
     }
     var dsNam = Object.keys(nam).sort().map(function (y) { var o = nam[y]; o.kh = R(o.kh); o.nh = R(o.nh); o.tra = R(o.tra); o.chi = o.kh + o.tra; return o; });
     return { tuCo: tuCo, tuCoNhanNha: tuCoNhanNha, trong12Thang: trong12, vay: vay, theoNam: dsNam };

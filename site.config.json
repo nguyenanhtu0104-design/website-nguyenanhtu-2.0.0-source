@@ -1,5 +1,5 @@
 {
-  "version": "2.79.0",
+  "version": "2.80.0",
   "danhGia": { "congBo": true, "ghiChu": "false = bản xem thử: không có trong menu, không có nút ở bài dự án, gắn noindex; điểm chuyên gia nháp (duyet:false) vẫn hiện để xem thử. Đổi thành true khi công bố — khi đó chỉ điểm chuyên gia duyet:true mới hiện." },
   "timNha": { "congBo": true, "ghiChu": "false = chưa công bố: không có trong menu, không có liên kết từ bài, gắn noindex; trang vẫn tạo để xem thử qua link trực tiếp. Đổi thành true khi muốn công bố." },
   "traSoat": { "congBo": true, "ghiChu": "false = bản xem thử: không có trong menu, gắn noindex, không vào sitemap; trang vẫn mở được qua link trực tiếp /tra-soat-nha-dat/. Đổi thành true khi Tú duyệt công bố (đồng thời đặt data/tra-soat/khung.json > donGia.duyet = true sau khi Tú duyệt đơn giá)." },

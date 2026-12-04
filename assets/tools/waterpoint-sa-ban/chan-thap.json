@@ -1,0 +1,32 @@
+{
+ "nguon": "Khung lô theo đường bao căn trên ảnh flycam của trang 360° Waterpoint (ERA Vietnam, chụp 29/09/2026), quy về mặt đất theo độ cao bay; khớp vào ảnh vệ tinh Esri z18 bằng các điểm đã thi công (hồ bơi, sân tennis, vòng xoay, cầu tàu, công viên). Sai số trung bình 6 m ở The Aqua, 1,4 m ở 3 điểm của Park Village (ảnh vệ tinh chụp khi Park Village chưa xây xong).",
+ "khoi": {
+  "aqua1": {
+   "tam": [
+    97.21,
+    887.63
+   ],
+   "rong": 368.37,
+   "cao": 182.34,
+   "xoay": 0
+  },
+  "aqua2": {
+   "tam": [
+    497.2,
+    776.66
+   ],
+   "rong": 368.51,
+   "cao": 325.87,
+   "xoay": 0
+  },
+  "pv": {
+   "tam": [
+    685.79,
+    -139.87
+   ],
+   "rong": 294.99,
+   "cao": 373.42,
+   "xoay": 0
+  }
+ }
+}

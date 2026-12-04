@@ -1401,7 +1401,7 @@ function phieuHtml(o, pol, p, ph) {
   // Bảng 3 cột cho vừa khung hẹp: thời điểm áp dụng và mức chiết khấu ghi dòng nhỏ dưới nội dung.
   const dong = (stt, ten, phu, c, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><td class="c">${stt}</td><td>${ten}${phu ? `<small>${phu}</small>` : ''}</td><td class="r">${c}</td></tr>`;
   let ck = '';
-  g.ck.forEach(c => { ck += dong('', esc(c.ten), `áp dụng tại ${esc(c.luc)} · mức ${ptVN(c.tyLe)}`, '−' + soVN(c.so), 'ck'); });
+  g.ck.forEach(c => { ck += dong('', esc(c.ten), `áp dụng tại ${esc(c.luc)} · ${c.tyLe == null ? 'số tiền cố định' : 'mức ' + ptVN(c.tyLe)}`, '−' + soVN(c.so), 'ck'); });
   if (!g.ck.length) ck = dong('', 'Chiết khấu', 'phương thức này không có chiết khấu', '0', 'ck');
   const nnRow = td.rows.find(r => r.moc === 'nhanNha');
   const thieu = nnRow ? Math.max(0, Math.round(.7 * (g.P + g.V) - nnRow.luyKe)) : 0;
@@ -1415,7 +1415,7 @@ function phieuHtml(o, pol, p, ph) {
       ${dong(1, N.toa, '', esc(o.toa))}${N.tang ? dong(2, N.tang, '', esc(o.tang)) : ''}${dong(N.tang ? 3 : 2, N.can, '', esc(o.so))}${dong(N.tang ? 4 : 3, N.ma, '', '<b>' + esc(o.ma) + '</b>')}
       ${dong(N.tang ? 5 : 4, N.loai, '', esc(tenLoai(o.loai)))}${dong(N.tang ? 6 : 5, N.dt, '', m2(o.thongThuy))}
       ${pol.vatKpbt === 1 ? '' : dong(7, N.ny, N.nyPhu, soVN(g.niemYet))}
-      ${dong(N.tang ? (pol.vatKpbt === 1 ? 7 : 8) : 6, N.p0, N.p0Phu, soVN(g.P0))}
+      ${dong(N.tang ? (pol.vatKpbt === 1 ? 7 : 8) : 6, N.p0, p.heSoGia ? esc(p.heSoTen || 'giá riêng của phương thức') : N.p0Phu, soVN(g.P0))}
       ${ck}
       ${dong(N.tang ? 9 : 7, N.p, '', soVN(g.P), 'b')}
       ${pol.vat === 0 ? '' : dong('', 'Thuế VAT (tạm tính)', N.vatPhu, soVN(g.V))}${pol.kpbt || pol.kpbtCo ? dong('', 'Kinh phí bảo trì' + (pol.kpbtCo ? '' : ' (tạm tính)'), N.kpbtPhu || '2% giá sau chiết khấu', soVN(g.K)) : ''}

@@ -1,0 +1,477 @@
+{
+"nguon": "Phiếu căn ERA từng căn The Aqua (thư mục \"Chỉ căn\" trong tài liệu dự án trên MY ERA, 02/11/2026): mặt bằng điển hình, hướng, vị trí, giá; Park Village chưa có phiếu căn.",
+"khu": {
+"aqua1": [
+{
+"id": "d04.06",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D04.06 · VC2.2",
+"truc": [
+"AQU-D04-06"
+],
+"thongThuy": 665.59,
+"timTuong": 405.84,
+"anh": "layout/d04-06.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d13.04",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D13.04 · VC2.2",
+"truc": [
+"AQU-D13-04"
+],
+"thongThuy": 520.0,
+"timTuong": 405.84,
+"anh": "layout/d13-04.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d13.11",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D13.11 · VC2.1",
+"truc": [
+"AQU-D13-11"
+],
+"thongThuy": 600.0,
+"timTuong": 415.67,
+"anh": "layout/d13-11.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d14.02",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D14.02 · VC2.2A",
+"truc": [
+"AQU-D14-02"
+],
+"thongThuy": 600.0,
+"timTuong": 415.67,
+"anh": "layout/d14-02.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d14.04",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D14.04 · VC2.1",
+"truc": [
+"AQU-D14-04"
+],
+"thongThuy": 588.42,
+"timTuong": 415.67,
+"anh": "layout/d14-04.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d14.06",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D14.06 · VC2.2",
+"truc": [
+"AQU-D14-06"
+],
+"thongThuy": 682.0,
+"timTuong": 415.67,
+"anh": "layout/d14-06.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d14.07",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D14.07 · VC2.1",
+"truc": [
+"AQU-D14-07"
+],
+"thongThuy": 682.0,
+"timTuong": 416.05,
+"anh": "layout/d14-07.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d14.08",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D14.08 · VC2.1",
+"truc": [
+"AQU-D14-08"
+],
+"thongThuy": 600.0,
+"timTuong": 405.84,
+"anh": "layout/d14-08.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d14.09",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D14.09 · VC2.1",
+"truc": [
+"AQU-D14-09"
+],
+"thongThuy": 600.0,
+"timTuong": 405.84,
+"anh": "layout/d14-09.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d15.09",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D15.09 · VC1.1",
+"truc": [
+"AQU-D15-09"
+],
+"thongThuy": 714.03,
+"timTuong": 443.68,
+"anh": "layout/d15-09.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d15.10",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D15.10 · VC1.1A",
+"truc": [
+"AQU-D15-10"
+],
+"thongThuy": 682.0,
+"timTuong": 463.19,
+"anh": "layout/d15-10.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d15.13",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D15.13 · VC1.1A",
+"truc": [
+"AQU-D15-13"
+],
+"thongThuy": 682.0,
+"timTuong": 463.19,
+"anh": "layout/d15-13.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+}
+],
+"aqua2": [
+{
+"id": "d16.01",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D16.01 · VC2.1C",
+"truc": [
+"AQU-D16-01"
+],
+"thongThuy": 712.0,
+"timTuong": 435.76,
+"anh": "layout/d16-01.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d16.02",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D16.02 · VC2.1C",
+"truc": [
+"AQU-D16-02"
+],
+"thongThuy": 600.0,
+"timTuong": 435.76,
+"anh": "layout/d16-02.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d17.01",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D17.01 · VC2.1",
+"truc": [
+"AQU-D17-01"
+],
+"thongThuy": 682.0,
+"timTuong": 414.92,
+"anh": "layout/d17-01.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d17.03",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D17.03 · VC2.1",
+"truc": [
+"AQU-D17-03"
+],
+"thongThuy": 600.0,
+"timTuong": 414.92,
+"anh": "layout/d17-03.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d19.02",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D19.02 · VB1.2",
+"truc": [
+"AQU-D19-02"
+],
+"thongThuy": 300.0,
+"timTuong": 266.8,
+"anh": "layout/d19-02.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d19.05",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D19.05 · VB1.2",
+"truc": [
+"AQU-D19-05"
+],
+"thongThuy": 480.0,
+"timTuong": 365.98,
+"anh": "layout/d19-05.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d21.03",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D21.03 · VB6.1",
+"truc": [
+"AQU-D21-03"
+],
+"thongThuy": 427.33,
+"timTuong": 387.06,
+"anh": "layout/d21-03.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d22.11",
+"loai": "GV",
+"ten": "Phiếu căn AQU-D22.11 · VA1",
+"truc": [
+"AQU-D22-11"
+],
+"thongThuy": 225.0,
+"timTuong": 204.84,
+"anh": "layout/d22-11.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d26.02",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D26.02 · VC1.2A",
+"truc": [
+"AQU-D26-02"
+],
+"thongThuy": 571.55,
+"timTuong": 477.57,
+"anh": "layout/d26-02.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d26.04",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D26.04 · VC1.2A",
+"truc": [
+"AQU-D26-04"
+],
+"thongThuy": 523.47,
+"timTuong": 477.57,
+"anh": "layout/d26-04.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d27.05",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D27.05 · VC1.2A",
+"truc": [
+"AQU-D27-05"
+],
+"thongThuy": 597.63,
+"timTuong": 477.57,
+"anh": "layout/d27-05.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d27.06",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D27.06 · VC2.1B",
+"truc": [
+"AQU-D27-06"
+],
+"thongThuy": 586.16,
+"timTuong": 443.72,
+"anh": "layout/d27-06.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d27.07",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D27.07 · VB7.2",
+"truc": [
+"AQU-D27-07"
+],
+"thongThuy": 516.78,
+"timTuong": 371.51,
+"anh": "layout/d27-07.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d27.08",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D27.08 · VB7.2",
+"truc": [
+"AQU-D27-08"
+],
+"thongThuy": 467.32,
+"timTuong": 371.51,
+"anh": "layout/d27-08.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d27.10",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D27.10 · VB9.2",
+"truc": [
+"AQU-D27-10"
+],
+"thongThuy": 469.63,
+"timTuong": 370.0,
+"anh": "layout/d27-10.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d28.02",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D28.02 · VC2.1D",
+"truc": [
+"AQU-D28-02"
+],
+"thongThuy": 600.0,
+"timTuong": 423.87,
+"anh": "layout/d28-02.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d29.09",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D29.09 · VC2.1A",
+"truc": [
+"AQU-D29-09"
+],
+"thongThuy": 600.0,
+"timTuong": 431.27,
+"anh": "layout/d29-09.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d29.10",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D29.10 · VC2.2",
+"truc": [
+"AQU-D29-10"
+],
+"thongThuy": 600.0,
+"timTuong": 414.25,
+"anh": "layout/d29-10.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d29.11",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D29.11",
+"truc": [
+"AQU-D29-11"
+],
+"thongThuy": 600.0,
+"timTuong": 414.25,
+"anh": "layout/d29-11.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d29.12",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D29.12 · VC2.2",
+"truc": [
+"AQU-D29-12"
+],
+"thongThuy": 600.0,
+"timTuong": 414.25,
+"anh": "layout/d29-12.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d29.13",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D29.13 · VC2.2A",
+"truc": [
+"AQU-D29-13"
+],
+"thongThuy": 674.0,
+"timTuong": 426.38,
+"anh": "layout/d29-13.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d30.07",
+"loai": "CG",
+"ten": "Phiếu căn AQU-D30.07 · VB8.1",
+"truc": [
+"AQU-D30-07"
+],
+"thongThuy": 540.5,
+"timTuong": 377.79,
+"anh": "layout/d30-07.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d30.08",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D30.08 · VB8.1",
+"truc": [
+"AQU-D30-08"
+],
+"thongThuy": 540.5,
+"timTuong": 377.79,
+"anh": "layout/d30-08.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+},
+{
+"id": "d30.13",
+"loai": "GG",
+"ten": "Phiếu căn AQU-D30.13 · VC2.2A",
+"truc": [
+"AQU-D30-13"
+],
+"thongThuy": 764.0,
+"timTuong": 540.86,
+"anh": "layout/d30-13.webp?v=2.80.0",
+"w": 960,
+"h": 1199
+}
+]
+}
+}

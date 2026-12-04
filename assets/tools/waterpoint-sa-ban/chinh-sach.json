@@ -1,0 +1,936 @@
+{
+ "capNhat": "2026-12-04",
+ "khu": {
+  "aqua1": {
+   "ten": "The Aqua · Waterpoint",
+   "ma": "TB 479/2026/CV-SG ngày 02/11/2026",
+   "tu": "2026-11-02",
+   "nguon": "Thông báo chính sách bán hàng và tiến độ thanh toán phân khu Rivera và Aquaria (sản phẩm đã xây), số 479/2026/CV-SG ngày 02/11/2026 của Công ty CP Southgate; áp dụng cho HĐMB ký đến 31/03/2027. Thứ tự trừ: ưu đãi bằng tiền trước, ưu đãi phần trăm sau, theo bảng chào giá của chủ đầu tư.",
+   "tieuDe": "WATERPOINT · THE AQUA",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0.015,
+   "lamTron": 1,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-11-01",
+   "banGiao": "2027-11-01",
+   "ghiGia": "Giá công bố của chủ đầu tư, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Chưa tính ưu đãi Nam Long Club (theo hạng thẻ của khách) và ưu đãi sinh nhật 340 triệu (hết hạn 30/11/2026).",
+   "nhan": {
+    "toa": "Block",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm phí bảo trì)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau ưu đãi (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau ưu đãi + phí bảo trì 1,5%",
+    "kpbtPhu": "1,5% giá sau ưu đãi, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.65,
+    "thang": 18,
+    "den": "2028-10-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Miễn phí dịch vụ quản lý vận hành 36 tháng từ ngày bàn giao, khi thanh toán đủ và nhận nhà đúng hạn.",
+    "Ưu đãi Nam Long Club theo hạng thẻ (Silver 1%, Gold 1,5%, Platinum/Diamond/Signature 2%) áp thêm theo thẻ của khách, chưa tính trong phiếu.",
+    "Phương thức vay: chủ đầu tư hỗ trợ lãi suất tối đa 11%/năm trong 18 tháng từ hạn đợt 3 (không quá 31/10/2028), dư nợ tối đa 65% giá trị HĐMB."
+   ],
+   "pttt": [
+    {
+     "id": "nhanh",
+     "ten": "Thanh toán nhanh 95%",
+     "phu": "Chiết khấu 10% + ưu đãi nhẹ nhàng an cư 5%, nhận nhà sau 3 ngày",
+     "ck": [
+      {
+       "ten": "Voucher Nam Long Experience (đến 31/12/2026)",
+       "so": 100000000,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Sở hữu dễ dàng, nhẹ nhàng an cư\"",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu tiến độ thanh toán nhanh",
+       "tyLe": 0.1,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "10% ký HĐMB · 85% sau 3 ngày khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "id": "ho2027",
+     "ten": "Tiến độ chuẩn · bàn giao 11/2027",
+     "phu": "Chiết khấu 6% + ưu đãi nhẹ nhàng an cư 3,3%",
+     "ck": [
+      {
+       "ten": "Voucher Nam Long Experience (đến 31/12/2026)",
+       "so": 100000000,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Sở hữu dễ dàng, nhẹ nhàng an cư\"",
+       "tyLe": 0.033,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu tiến độ thanh toán chuẩn",
+       "tyLe": 0.06,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "ho2027",
+     "tom": "10% ký · 10% sau 3 tháng · 15% 05/2027 · 15% 08/2027 · 45% bàn giao 11/2027 · 5% khi có sổ"
+    },
+    {
+     "id": "ho2028",
+     "ten": "Tiến độ giãn · bàn giao 11/2028",
+     "phu": "Không chiết khấu tiến độ, 10 đợt",
+     "ck": [
+      {
+       "ten": "Voucher Nam Long Experience (đến 31/12/2026)",
+       "so": 100000000,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "ho2028",
+     "tom": "10% ký · 5% mỗi quý đến 06/2028 · 10% 09/2028 · 45% bàn giao 11/2028 · 5% khi có sổ"
+    },
+    {
+     "id": "vay",
+     "ten": "Vay ngân hàng · hỗ trợ lãi suất",
+     "phu": "Giá có tài trợ lãi suất, ưu đãi nhẹ nhàng an cư 3,3%",
+     "heSoGia": 1.03461035383,
+     "heSoTen": "giá bán có tài trợ lãi suất",
+     "ck": [
+      {
+       "ten": "Voucher Nam Long Experience (đến 31/12/2026)",
+       "so": 100000000,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Sở hữu dễ dàng, nhẹ nhàng an cư\"",
+       "tyLe": 0.033,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "vay",
+     "tom": "Tự có 30% · ngân hàng 70% (20% tháng 05/2027, 45% khi bàn giao 11/2027, 5% khi có sổ) · hỗ trợ lãi tối đa 11%/năm trong 18 tháng"
+    }
+   ],
+   "tienDo": {
+    "nhanh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.85,
+      "ngay": 4,
+      "ngayCo": "2026-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "ho2027": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 91,
+      "ngayTxt": "3 tháng sau đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngayCo": "2027-05-01",
+      "ngayTxt": "tháng 05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngayCo": "2027-08-01",
+      "ngayTxt": "tháng 08/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2027-11-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "ho2028": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 121,
+      "ngayTxt": "4 tháng sau đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-01",
+      "ngayTxt": "tháng 09/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-03-01",
+      "ngayTxt": "tháng 03/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2028-09-01",
+      "ngayTxt": "tháng 09/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2028-11-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 91,
+      "ngayTxt": "3 tháng sau đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-05-01",
+      "ngayTxt": "tháng 05/2027"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "ngayCo": "2027-05-01",
+      "ghi": "đợt có hỗ trợ lãi suất"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-08-01",
+      "ngayTxt": "tháng 08/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05,
+      "ngayCo": "2027-11-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.45,
+      "theo": "banGiao",
+      "ghi": "đợt có hỗ trợ lãi suất"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  },
+  "aqua2": {
+   "ten": "The Aqua · Waterpoint",
+   "ma": "TB 479/2026/CV-SG ngày 02/11/2026",
+   "tu": "2026-11-02",
+   "nguon": "Thông báo chính sách bán hàng và tiến độ thanh toán phân khu Rivera và Aquaria (sản phẩm đã xây), số 479/2026/CV-SG ngày 02/11/2026 của Công ty CP Southgate; áp dụng cho HĐMB ký đến 31/03/2027. Thứ tự trừ: ưu đãi bằng tiền trước, ưu đãi phần trăm sau, theo bảng chào giá của chủ đầu tư.",
+   "tieuDe": "WATERPOINT · THE AQUA",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0.015,
+   "lamTron": 1,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-11-01",
+   "banGiao": "2027-11-01",
+   "ghiGia": "Giá công bố của chủ đầu tư, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Chưa tính ưu đãi Nam Long Club (theo hạng thẻ của khách) và ưu đãi sinh nhật 340 triệu (hết hạn 30/11/2026).",
+   "nhan": {
+    "toa": "Block",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm phí bảo trì)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau ưu đãi (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau ưu đãi + phí bảo trì 1,5%",
+    "kpbtPhu": "1,5% giá sau ưu đãi, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.65,
+    "thang": 18,
+    "den": "2028-10-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Miễn phí dịch vụ quản lý vận hành 36 tháng từ ngày bàn giao, khi thanh toán đủ và nhận nhà đúng hạn.",
+    "Ưu đãi Nam Long Club theo hạng thẻ (Silver 1%, Gold 1,5%, Platinum/Diamond/Signature 2%) áp thêm theo thẻ của khách, chưa tính trong phiếu.",
+    "Phương thức vay: chủ đầu tư hỗ trợ lãi suất tối đa 11%/năm trong 18 tháng từ hạn đợt 3 (không quá 31/10/2028), dư nợ tối đa 65% giá trị HĐMB."
+   ],
+   "pttt": [
+    {
+     "id": "nhanh",
+     "ten": "Thanh toán nhanh 95%",
+     "phu": "Chiết khấu 10% + ưu đãi nhẹ nhàng an cư 5%, nhận nhà sau 3 ngày",
+     "ck": [
+      {
+       "ten": "Voucher Nam Long Experience (đến 31/12/2026)",
+       "so": 100000000,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Sở hữu dễ dàng, nhẹ nhàng an cư\"",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu tiến độ thanh toán nhanh",
+       "tyLe": 0.1,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "10% ký HĐMB · 85% sau 3 ngày khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "id": "ho2027",
+     "ten": "Tiến độ chuẩn · bàn giao 11/2027",
+     "phu": "Chiết khấu 6% + ưu đãi nhẹ nhàng an cư 3,3%",
+     "ck": [
+      {
+       "ten": "Voucher Nam Long Experience (đến 31/12/2026)",
+       "so": 100000000,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Sở hữu dễ dàng, nhẹ nhàng an cư\"",
+       "tyLe": 0.033,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu tiến độ thanh toán chuẩn",
+       "tyLe": 0.06,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "ho2027",
+     "tom": "10% ký · 10% sau 3 tháng · 15% 05/2027 · 15% 08/2027 · 45% bàn giao 11/2027 · 5% khi có sổ"
+    },
+    {
+     "id": "ho2028",
+     "ten": "Tiến độ giãn · bàn giao 11/2028",
+     "phu": "Không chiết khấu tiến độ, 10 đợt",
+     "ck": [
+      {
+       "ten": "Voucher Nam Long Experience (đến 31/12/2026)",
+       "so": 100000000,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "ho2028",
+     "tom": "10% ký · 5% mỗi quý đến 06/2028 · 10% 09/2028 · 45% bàn giao 11/2028 · 5% khi có sổ"
+    },
+    {
+     "id": "vay",
+     "ten": "Vay ngân hàng · hỗ trợ lãi suất",
+     "phu": "Giá có tài trợ lãi suất, ưu đãi nhẹ nhàng an cư 3,3%",
+     "heSoGia": 1.03461035383,
+     "heSoTen": "giá bán có tài trợ lãi suất",
+     "ck": [
+      {
+       "ten": "Voucher Nam Long Experience (đến 31/12/2026)",
+       "so": 100000000,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Ưu đãi \"Sở hữu dễ dàng, nhẹ nhàng an cư\"",
+       "tyLe": 0.033,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "vay",
+     "tom": "Tự có 30% · ngân hàng 70% (20% tháng 05/2027, 45% khi bàn giao 11/2027, 5% khi có sổ) · hỗ trợ lãi tối đa 11%/năm trong 18 tháng"
+    }
+   ],
+   "tienDo": {
+    "nhanh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.85,
+      "ngay": 4,
+      "ngayCo": "2026-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "ho2027": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 91,
+      "ngayTxt": "3 tháng sau đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngayCo": "2027-05-01",
+      "ngayTxt": "tháng 05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngayCo": "2027-08-01",
+      "ngayTxt": "tháng 08/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2027-11-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "ho2028": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 121,
+      "ngayTxt": "4 tháng sau đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-01",
+      "ngayTxt": "tháng 06/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-01",
+      "ngayTxt": "tháng 09/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-01",
+      "ngayTxt": "tháng 12/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-03-01",
+      "ngayTxt": "tháng 03/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-01",
+      "ngayTxt": "tháng 06/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2028-09-01",
+      "ngayTxt": "tháng 09/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2028-11-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 91,
+      "ngayTxt": "3 tháng sau đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-05-01",
+      "ngayTxt": "tháng 05/2027"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "ngayCo": "2027-05-01",
+      "ghi": "đợt có hỗ trợ lãi suất"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-08-01",
+      "ngayTxt": "tháng 08/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05,
+      "ngayCo": "2027-11-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.45,
+      "theo": "banGiao",
+      "ghi": "đợt có hỗ trợ lãi suất"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  },
+  "pv": {
+   "ten": "Park Village · Waterpoint",
+   "ma": "TB CSBH & TĐTT Park Village 02/12/2026",
+   "tu": "2026-12-02",
+   "nguon": "Thông báo chính sách bán hàng và tiến độ thanh toán phân khu Park Village của Công ty CP Southgate (02/12/2026); áp dụng cho HĐMB ký đến 31/03/2027. Phí bảo trì 1,5% tính trên giá chưa VAT như phiếu tính giá ngày 01/12/2026.",
+   "tieuDe": "WATERPOINT · PARK VILLAGE",
+   "banTinh": false,
+   "vatKpbt": 1,
+   "vat": 0,
+   "kpbt": 0.01363636,
+   "lamTron": 1,
+   "coc": {
+    "*": 0
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2028-10-01",
+   "banGiao": "2028-10-01",
+   "ghiGia": "Giá công bố của chủ đầu tư, đã gồm VAT, chưa gồm phí bảo trì. Chưa tính ưu đãi 0,5% khi không chọn bảo lãnh ngân hàng và ưu đãi Nam Long Club theo hạng thẻ.",
+   "nhan": {
+    "toa": "Dãy",
+    "tang": "",
+    "can": "Lô số",
+    "loai": "Loại biệt thự",
+    "dt": "Diện tích đất",
+    "p0": "Giá bán công bố (đã gồm VAT, chưa gồm phí bảo trì)",
+    "p0Phu": "theo bảng giá chủ đầu tư",
+    "p": "Giá bán sau ưu đãi (đã gồm VAT)",
+    "ma": "Mã căn",
+    "tPhu": "giá sau ưu đãi + phí bảo trì 1,5% giá chưa VAT",
+    "kpbtPhu": "1,5% giá chưa VAT, đóng cùng đợt bàn giao"
+   },
+   "htls": {
+    "tyLeVay": 0.65,
+    "thang": 24,
+    "den": "2029-06-30",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Miễn phí dịch vụ quản lý vận hành 36 tháng từ ngày bàn giao, khi thanh toán đủ và nhận nhà đúng hạn.",
+    "Không chọn bảo lãnh ngân hàng khi ký HĐMB: ưu đãi thêm 0,5% (nên kiểm tra với ngân hàng cho vay có bắt buộc bảo lãnh không).",
+    "Ưu đãi Nam Long Club theo hạng thẻ, chưa tính trong phiếu.",
+    "Phương thức vay: hỗ trợ lãi suất tối đa 11%/năm trong 24 tháng từ hạn đợt 3 (không quá 30/06/2029), tối đa 65% giá trị HĐMB."
+   ],
+   "pttt": [
+    {
+     "id": "pv-nhanh1",
+     "ten": "Thanh toán nhanh 1 · 95% trong 1 tháng",
+     "phu": "Chiết khấu 10,9%",
+     "ck": [
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu tiến độ thanh toán nhanh 1",
+       "tyLe": 0.109,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "pv-nhanh1",
+     "tom": "10% ký · 85% sau 1 tháng (bàn giao) · 5% khi có sổ"
+    },
+    {
+     "id": "pv-nhanh2",
+     "ten": "Thanh toán nhanh 2 · bàn giao 11/2027",
+     "phu": "Chiết khấu 5,5%",
+     "ck": [
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu tiến độ thanh toán nhanh 2",
+       "tyLe": 0.055,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "pv-nhanh2",
+     "tom": "10% ký · 10% sau 3 tháng · 10% 05/2027 · 10% 08/2027 · 55% bàn giao 11/2027 · 5% khi có sổ"
+    },
+    {
+     "id": "pv-chuan",
+     "ten": "Tiến độ chuẩn · bàn giao 10/2028",
+     "phu": "Không chiết khấu tiến độ, 10 đợt",
+     "ck": [
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "pv-chuan",
+     "tom": "10% ký · 5% mỗi quý đến 08/2028 · 50% bàn giao 10/2028 · 5% khi có sổ"
+    },
+    {
+     "id": "pv-vay",
+     "ten": "Vay ngân hàng · hỗ trợ lãi suất",
+     "phu": "Giá có tài trợ lãi suất, chiết khấu 4,8%",
+     "heSoGia": 1.19401292,
+     "heSoTen": "giá bán có tài trợ lãi suất",
+     "ck": [
+      {
+       "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu tiến độ có tài trợ lãi suất",
+       "tyLe": 0.048,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "pv-vay",
+     "tom": "Tự có 30% · ngân hàng 70% (10% tháng 07/2027, 55% khi bàn giao 11/2027, 5% khi có sổ) · hỗ trợ lãi tối đa 11%/năm trong 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "pv-nhanh1": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.85,
+      "ngay": 31,
+      "ngayCo": "2026-12-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "pv-nhanh2": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 91,
+      "ngayTxt": "3 tháng sau đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-05-01",
+      "ngayTxt": "tháng 05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-08-01",
+      "ngayTxt": "tháng 08/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.55,
+      "ngayCo": "2027-11-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "pv-chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 91,
+      "ngayTxt": "3 tháng sau đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-05-01",
+      "ngayTxt": "tháng 05/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-08-01",
+      "ngayTxt": "tháng 08/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-11-01",
+      "ngayTxt": "tháng 11/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-02-01",
+      "ngayTxt": "tháng 02/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-05-01",
+      "ngayTxt": "tháng 05/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-08-01",
+      "ngayTxt": "tháng 08/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.5,
+      "ngayCo": "2028-10-01"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "pv-vay": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 151,
+      "ngayTxt": "5 tháng sau đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-07-01",
+      "ngayTxt": "tháng 07/2027"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.1,
+      "ngayCo": "2027-07-01",
+      "ghi": "đợt có hỗ trợ lãi suất"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2027-11-01"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.55,
+      "theo": "banGiao",
+      "ghi": "đợt có hỗ trợ lãi suất"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   },
+   "dotTuKy": true
+  }
+ }
+}
