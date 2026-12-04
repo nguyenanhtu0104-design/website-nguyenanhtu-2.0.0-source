@@ -2,6 +2,16 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.81.0 · 04/12/2026 — Waterpoint: trang dự án, sa bàn 3D, giỏ hàng và phiếu tính giá
+- **Tú giao:** bài trang chủ dự án Waterpoint (phân khu con làm sau), cập nhật chính sách, hình ảnh, giỏ hàng, bản tính và phần 3D trong Tìm nhà, nguồn từ MY ERA.
+- Bài `water-point` (trước là trang đang cập nhật) viết lại theo khung 01–04: vị trí, quy mô, nhà phát triển, mốc triển khai; phân khu; giỏ hàng ERA 04/12/2026 (The Aqua 38, Park Village 23, Rivera 2 3 căn); chính sách TB 479/2026 (02/11/2026) và CSBH Park Village 02/12/2026; ví dụ dòng tiền theo 4 phương thức; SWOT; Hỏi & Đáp; giữ khối 360°. 12 ảnh thực tế lấy từ hồ sơ dự án trên MY ERA (ảnh Nam Long), đã xoá logo và chỉnh tông ấm; ảnh đầu bài (cổng chào) làm ảnh đại diện và ảnh chia sẻ.
+- Sa bàn mới `assets/tools/waterpoint-sa-ban/` theo khung Salacia (thấp tầng): The Aqua 1 (17 lô), The Aqua 2 (32 lô), Park Village (96 lô); 61 căn đang mở bán tô màu theo loại biệt thự, lô khác để trống. Vị trí lô lấy từ đường bao căn trên ảnh flycam của trang 360° Waterpoint (ERA), quy về mặt đất theo độ cao bay, khớp ảnh vệ tinh z18 bằng điểm đã thi công (sai số trung bình 6 m ở The Aqua; Park Village 3 điểm, ảnh vệ tinh chụp lúc chưa xây xong). Mặt bằng lô là sơ đồ dựng từ chính các khung này. Thẻ căn The Aqua hiện phiếu căn ERA của đúng căn đó (36/38 căn; thiếu D30.11, D30.12) gồm mặt bằng điển hình, hướng, vị trí; Park Village chưa có phiếu căn.
+- `ban-tinh.js`: ưu đãi số tiền cố định (`ck[].so`, trừ trước ưu đãi %), phương thức dùng giá riêng (`heSoGia`, giá có tài trợ lãi suất), hỗ trợ lãi khi ngân hàng giải ngân nhiều lần (`htls.nhieuLan`). `showroom.js` ghi "số tiền cố định" và tên giá riêng trên phiếu. Phiếu khớp bảng chào giá chủ đầu tư AQU-D04.06 đến đồng.
+- `data/project-inventory.json`: Waterpoint vào Tìm nhà (`saBan: waterpoint-sa-ban`).
+- PROJECT_RULES: §17.2 bước 12, §14.
+
+- **Gộp lại (19:00):** gói The Gió Riverside (cũng mang số 2.80.0, dựng trên bản cũ) đã ghi đè `data/articles.json`, `data/images.json`, `data/project-inventory.json`, CHANGELOG, PROJECT_RULES, làm Waterpoint mất khỏi Tìm nhà và bài về trạng thái đang cập nhật; bản này gộp lại cả hai, đổi số Waterpoint thành 2.81.0.
+
 ## 2.80.0 · 04/12/2026 — Tìm nhà: sa bàn 3D The Gió Riverside
 - **Tú gửi** trang thegio.vn và 3 ghim Google Maps, giao làm tiếp phần 3D trên Tìm nhà; sau đó gửi thêm phụ lục bản vẽ shophouse tháp A, B, căn terrace tầng 4 tháp A, B và 2 bảng kích thước.
 - Sa bàn mới `assets/tools/the-gio-sa-ban/` theo khung Nam Mekong (§17.2 bước 8): 2 khu Tháp Gió Nam (mã B, 43 căn/tầng) và Tháp Gió Đông (mã A, 40 căn/tầng): shophouse tầng 1 và căn hộ tầng 4–39, 3.070 mã. Mặt bằng tầng điển hình 05–39 và toạ độ từng căn lấy từ trang mặt bằng thegio.vn (ảnh cùng lớp SVG căn của chủ đầu tư); tầng 4 dùng chung mặt bằng điển hình. Khối tháp 40 tầng dựng theo đường bao căn trên mặt bằng; cánh chéo Gió Đông 2 là một khối xiên.

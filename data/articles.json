@@ -5492,20 +5492,19 @@
   {
     "id": "water_point",
     "slug": "water-point",
-    "status": "stub",
-    "title": "Water Point",
-    "subtitle": "Nam Long · Long An · Ven sông",
+    "status": "published",
+    "title": "Waterpoint",
+    "subtitle": "Nam Long · Bến Lức · Thành phố bên sông",
     "icon": "🌊",
     "category": "du-an-chon-loc",
     "parent": "truc-giao-thuong-mien-tay",
     "tags": [
       "du-an-chon-loc",
-      "truc-giao-thuong-mien-tay",
-      "dang-cap-nhat"
+      "truc-giao-thuong-mien-tay"
     ],
-    "description": "Phân tích chi tiết về dự án 🌊 Water Point đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Waterpoint 355 ha của Nam Long bên sông Vàm Cỏ Đông: phân khu, giỏ hàng biệt thự The Aqua và Park Village ERA phân phối, chính sách bán hàng 12/2026, sa bàn 3D và phiếu tính giá.",
+    "thumbnail": "water-point/01",
+    "heroImage": "water-point/01",
     "publishedDate": "2026-09-28",
     "updatedDate": "2026-12-04",
     "author": "nguyen-anh-tu",
@@ -5515,12 +5514,12 @@
       "the-aqua",
       "park-village"
     ],
-    "seoTitle": "Water Point — Nam Long · Long An · Ven sông",
-    "seoDescription": "Phân tích chi tiết về dự án 🌊 Water Point đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "seoTitle": "Waterpoint Bến Lức — Giỏ hàng The Aqua, Park Village và chính sách 12/2026",
+    "seoDescription": "Waterpoint 355 ha của Nam Long bên sông Vàm Cỏ Đông: phân khu, giỏ hàng biệt thự The Aqua và Park Village ERA phân phối, chính sách bán hàng 12/2026, sa bàn 3D và phiếu tính giá.",
     "ogImage": "assets/images/og/water-point.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "🌊 Water Point Nam Long · Long An · Ven sông 🌊 Water Point — Nam Long · Long An · Ven sông🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🌊 Water Point đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "Waterpoint Nam Long Bến Lức Tây Ninh Long An The Aqua Aquaria Park Village Rivera Rivera Nagomi The Pearl Solaria giỏ hàng biệt thự chính sách bán hàng sa bàn 3D",
     "legacy": {
       "source": "v57",
       "panelId": "water_point"
