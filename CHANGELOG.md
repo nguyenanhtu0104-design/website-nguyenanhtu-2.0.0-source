@@ -2,13 +2,21 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## 2.80.0 · 04/12/2026 — Waterpoint: trang dự án, sa bàn 3D, giỏ hàng và phiếu tính giá
-- **Tú giao:** bài trang chủ dự án Waterpoint (phân khu con làm sau), cập nhật chính sách, hình ảnh, giỏ hàng, bản tính và phần 3D trong Tìm nhà, nguồn từ MY ERA.
-- Bài `water-point` (trước là trang đang cập nhật) viết lại theo khung 01–04: vị trí, quy mô, nhà phát triển, mốc triển khai; phân khu; giỏ hàng ERA 04/12/2026 (The Aqua 38, Park Village 23, Rivera 2 3 căn); chính sách TB 479/2026 (02/11/2026) và CSBH Park Village 02/12/2026; ví dụ dòng tiền theo 4 phương thức; SWOT; Hỏi & Đáp; giữ khối 360°. 12 ảnh thực tế lấy từ hồ sơ dự án trên MY ERA (ảnh Nam Long), đã xoá logo và chỉnh tông ấm; ảnh đầu bài (cổng chào) làm ảnh đại diện và ảnh chia sẻ.
-- Sa bàn mới `assets/tools/waterpoint-sa-ban/` theo khung Salacia (thấp tầng): The Aqua 1 (17 lô), The Aqua 2 (32 lô), Park Village (96 lô); 61 căn đang mở bán tô màu theo loại biệt thự, lô khác để trống. Vị trí lô lấy từ đường bao căn trên ảnh flycam của trang 360° Waterpoint (ERA), quy về mặt đất theo độ cao bay, khớp ảnh vệ tinh z18 bằng điểm đã thi công (sai số trung bình 6 m ở The Aqua; Park Village 3 điểm, ảnh vệ tinh chụp lúc chưa xây xong). Mặt bằng lô là sơ đồ dựng từ chính các khung này. Thẻ căn The Aqua hiện phiếu căn ERA của đúng căn đó (36/38 căn; thiếu D30.11, D30.12) gồm mặt bằng điển hình, hướng, vị trí; Park Village chưa có phiếu căn.
-- `ban-tinh.js`: ưu đãi số tiền cố định (`ck[].so`, trừ trước ưu đãi %), phương thức dùng giá riêng (`heSoGia`, giá có tài trợ lãi suất), hỗ trợ lãi khi ngân hàng giải ngân nhiều lần (`htls.nhieuLan`). `showroom.js` ghi "số tiền cố định" và tên giá riêng trên phiếu. Phiếu khớp bảng chào giá chủ đầu tư AQU-D04.06 đến đồng.
-- `data/project-inventory.json`: Waterpoint vào Tìm nhà (`saBan: waterpoint-sa-ban`).
-- PROJECT_RULES: §17.2 bước 12, §14.
+## 2.80.0 · 04/12/2026 — Tìm nhà: sa bàn 3D The Gió Riverside
+- **Tú gửi** trang thegio.vn và 3 ghim Google Maps, giao làm tiếp phần 3D trên Tìm nhà.
+- Sa bàn mới `assets/tools/the-gio-sa-ban/` theo khung Nam Mekong (§17.2 bước 8): 2 khu Tháp Gió Nam (mã B, 43 căn/tầng) và Tháp Gió Đông (mã A, 40 căn/tầng), căn hộ tầng 4–39, 2.988 mã. Mặt bằng tầng điển hình 05–39 và toạ độ từng căn lấy từ trang mặt bằng thegio.vn (ảnh cùng lớp SVG căn của chủ đầu tư); tầng 4 dùng chung mặt bằng điển hình. Khối tháp 40 tầng dựng theo đường bao căn trên mặt bằng; cánh chéo Gió Đông 2 là một khối xiên.
+- Định vị: giải phép đồng dạng từ ghim 1 (cổng chính) và ghim 2 (cổng phụ) đặt theo nhãn cổng trên mặt bằng; ghim 3 rơi đúng đầu Tây khối Gió Đông 1, lệch 1,8 m. Tỷ lệ giải từ ghim 0,1308 m/px, tỷ lệ suy từ diện tích tim tường 83 căn 0,1302 m/px (lệch 0,6%). Chi tiết `georef.json`.
+- 45 căn hộ giỏ hàng chung đợt Mega Flash Day thắp sáng, giá gồm VAT và KPBT; phiếu tính giá 7 phương thức theo CSBH 02/12/2026 (`chinh-sach.json`, kiểm khớp bản tính dự án tới đồng), layout chính thức 1PN, 2PN 65 m², 2PN 75 m² từ thegio.vn. 5 shophouse tầng 1 trong giỏ hàng chưa lên sa bàn: chờ layout chính thức, vẫn có trong bản tính dự án.
+- Giỏ hàng: căn 41,3 m² là 1PN1WC theo mặt bằng chủ đầu tư (MY ERA ghi 2 PN); sửa nhãn trong bản tính và bài.
+- `data/project-inventory.json`: The Gió có sa bàn. Bài `the-gio-riverside` thêm khối mở sa bàn 3D. `tests/sa_ban_luong.py` đạt cho The Gió, SkySOLIS vẫn đạt.
+- Ảnh đại diện từ khối 3D (§17.2 bước 6) chụp sau khi lên web vì cần ảnh nền vệ tinh thật.
+
+## Nội dung · 04/12/2026 (2) — The Gió Riverside: trang dự án, chính sách, giỏ hàng, bản tính
+- **Tú gửi** link giỏ hàng MY ERA và thư mục Drive CSBH của The Gió Riverside, giao cập nhật thông tin dự án, chính sách, bản tính, giỏ hàng lên web.
+- Bài `the-gio-riverside` chuyển từ `stub` sang `published`, viết lại theo khung 01–02–04 (mẫu Nam Mekong): vị trí, Vành đai 3 và nút giao Tân Vạn, quy mô, nhà phát triển; CSBH số 10/2026/TB-DN-KHKD và chính sách giữ chỗ 08/2026/TB-AGHP-KHKD ngày 02/12/2026 (4 PT tự thanh toán, 3 PT Vay/ĐHTC, chiết khấu giữ chỗ 2%); tổng hợp giỏ hàng 50 căn đợt Mega Flash Day; tiến độ thi công; SWOT; Hỏi & Đáp 7 câu; nguồn. Mục 03 "Vì sao tôi chọn" và thang điểm chưa đưa lên, chờ Tú duyệt. Ảnh 01–03 lấy từ tài liệu bán hàng 02/12/2026 (tông ấm), ảnh OG mới; `facts`, mô tả, tiêu đề SEO.
+- Công cụ mới `assets/tools/the-gio-bang-tinh/` (khung bảng tính Palm River): chọn 1 trong 50 căn giỏ hàng (giá chưa VAT/gồm VAT, diện tích tim tường/thông thủy) hoặc nhập giá; chiết khấu giữ chỗ 2% tính đầu tiên, ô chiết khấu bổ sung (CSBH 09/2026 chưa có văn bản); 7 phương thức theo CSBH; tiền giữ chỗ 50 triệu trừ vào Đợt 1; bàn giao Quý I/2028; khối vay ngân hàng với mức hỗ trợ lãi theo ĐHTC 1–3.
+- `data/project-inventory.json`: The Gió có 50 căn sơ cấp, bảng giá 02/12/2026, link giỏ hàng trỏ tới bản tính. `assets/lead/lead-data.json`: thêm dự án để nhận yêu cầu tài liệu.
+- Chưa dựng sa bàn 3D Tìm nhà: cần tổng mặt bằng, mặt bằng tầng điển hình, layout căn (§17.1).
 
 ## Nội dung · 04/12/2026 — Water Point: nhúng tham quan 360°
 - **Tú gửi** `https://waterpoint.era.com.vn/`: thêm khối `.p-360` chế độ nhúng vào trang `water-point`; thêm host vào `embedHosts`. Đã kiểm: máy chủ không gửi X-Frame-Options/CSP chặn nhúng.
