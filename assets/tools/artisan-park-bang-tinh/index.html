@@ -291,7 +291,7 @@ table.sched tbody td:not(:first-child):not(:nth-child(3)){text-align:right}
 <div class="hdr">
   <div class="hdr-badge">Artisan Park · A Gamuda Land Community</div>
   <h1>Bảng Tính Chiết Khấu &amp; Phương Thức Thanh Toán</h1>
-  <div class="hdr-sub">Nhà Phố Thương Mại · Phân Khu G · Bình Dương<br>CTBH số 15.2 · Áp dụng 01–31/07/2026</div>
+  <div class="hdr-sub">Nhà Phố Thương Mại · Phân Khu G · Bình Dương<br>Giỏ hàng cập nhật 04/12/2026 · CTBH số 15.2 · Áp dụng 01–31/07/2026</div>
   <div class="div-gold"></div>
 </div>
 
@@ -376,30 +376,30 @@ table.sched tbody td:not(:first-child):not(:nth-child(3)){text-align:right}
 <!-- NOTE: fix subtitle -->
 <script>
 // ── PRICE LIST — Artisan Park (cập nhật 03/07/2026 — theo BẢNG GIÁ AP_-QUOTATION_-_020726.xlsx + CTBH 15.2) ──
-// Giỏ hàng (ảnh CẬP NHẬT GIỎ HÀNG 09:45 03/07/2026 — chỉ ĐỎ = đã bán): 49 đã bán · 45 còn hàng · 11 cam kết cho thuê · 3 LOCK. pt = 'GRR'|'CN'|'60'|'ALL'
+// Giỏ hàng 04/12/2026 (2 ảnh giỏ nhà phố + shophouse): 31 căn đang mở; căn ngoài 2 ảnh mà trước đó chưa bán ghi 'ngoài giỏ'. pt = 'GRR'|'CN'|'60'|'ALL'
 // LUR = Giá Bán − Giá Nhà Thuần (từ phiếu báo giá CĐT)
-// status: '' (còn hàng) | 'đã bán' | 'cam kết cho thuê' | 'lock'
+// status: '' (còn hàng) | 'đã bán' | 'cam kết cho thuê' | 'lock' | 'ngoài giỏ'
 const PRICE_LIST = {
   // ━━ G1a ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'G1A.01': { subPlot:'G1a', type:'TH1a1', floors:3, landArea:190.0, gfa:285.0, price:19658932154, lurFee:6583535720, group:'Group 1', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'01 TH1al' },
   'G1A.02': { subPlot:'G1a', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:10197171586, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'02 TH2aM' },
   'G1A.03': { subPlot:'G1a', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:10197171586, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'03 TH3a' },
-  'G1A.04': { subPlot:'G1a', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'04 TH1bM' },
-  'G1A.06': { subPlot:'G1a', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'06 TH3aM' },
+  'G1A.04': { subPlot:'G1a', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'04 TH1bM' },
+  'G1A.06': { subPlot:'G1a', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'06 TH3aM' },
   'G1A.07': { subPlot:'G1a', type:'TH1b', floors:3, landArea:100.0, gfa:216.2, price:10197171586, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'07 TH1lb' },
-  'G1A.11': { subPlot:'G1a', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'11 TH2a' },
-  'G1A.12': { subPlot:'G1a', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'12 TH3aM' },
-  'G1A.13': { subPlot:'G1a', type:'TH1b', floors:3, landArea:100.0, gfa:216.2, price:10197171586, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'13 TH1b' },
+  'G1A.11': { subPlot:'G1a', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'11 TH2a' },
+  'G1A.12': { subPlot:'G1a', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'12 TH3aM' },
+  'G1A.13': { subPlot:'G1a', type:'TH1b', floors:3, landArea:100.0, gfa:216.2, price:10197171586, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'13 TH1b' },
   'G1A.15': { subPlot:'G1a', type:'TH1c1', floors:3, landArea:163.0, gfa:277.7, price:16497913578, lurFee:5683878786, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'15 TH1c1' },
   // ━━ G1b ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  'G1B.22': { subPlot:'G1b', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:10197171586, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'22 TH1bM' },
+  'G1B.22': { subPlot:'G1b', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:10197171586, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'22 TH1bM' },
   'G1B.23': { subPlot:'G1b', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'23 TH2a' },
-  'G1B.24': { subPlot:'G1b', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'24 TH3aM' },
+  'G1B.24': { subPlot:'G1b', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:10049933376, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'24 TH3aM' },
   'G1B.26': { subPlot:'G1b', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:10189621326, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'26 TH2aM' },
   'G1B.27': { subPlot:'G1b', type:'TH1d2', floors:3, landArea:220.0, gfa:291.3, price:22605182067, lurFee:7671492840, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'27 TH1d2' },
   // ━━ G1c ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'G1C.28': { subPlot:'G1c', type:'SH1a', floors:4, landArea:141.0, gfa:419.7, price:17113530007, lurFee:5064231435, group:'Group 2', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'28 SH1a' },
-  'G1C.29': { subPlot:'G1c', type:'SH2aM', floors:4, landArea:100.0, gfa:348.3, price:12222425018, lurFee:3591653500, group:'Group 2', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'29 SH2aM' },
+  'G1C.29': { subPlot:'G1c', type:'SH2aM', floors:4, landArea:100.0, gfa:348.3, price:12222425018, lurFee:3591653500, group:'Group 2', gioHang:'Thường', pt:'ALL', status:'', unitCode:'29 SH2aM' },
   'G1C.31': { subPlot:'G1c', type:'SH1bM', floors:4, landArea:100.0, gfa:348.3, price:12222425018, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'31 SH1bM' },
   'G1C.33': { subPlot:'G1c', type:'SH1cM', floors:4, landArea:133.0, gfa:402.7, price:16102123197, lurFee:4776899155, group:'Group 2', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'33 SH1cM' },
   // ━━ G1d ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -416,7 +416,7 @@ const PRICE_LIST = {
   // ━━ G1i ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'G1I.90': { subPlot:'G1i', type:'SH1dM', floors:4, landArea:118.5, gfa:354.0, price:15469097631, lurFee:4132145007, group:'Group 1', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'90 SH1dM' },
   // ━━ G1j1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  'G1J1.91': { subPlot:'G1j1', type:'SH1dM', floors:4, landArea:118.5, gfa:354.0, price:15245596911, lurFee:4106047278, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'91 SH1dM' },
+  'G1J1.91': { subPlot:'G1j1', type:'SH1dM', floors:4, landArea:118.5, gfa:354.0, price:15245596911, lurFee:4106047278, group:'Group 2', gioHang:'Thường', pt:'CN', status:'ngoài giỏ', unitCode:'91 SH1dM' },
   // ━━ G1m ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'G1M.139': { subPlot:'G1m', type:'SH1jM', floors:4, landArea:114.0, gfa:344.3, price:17122655319, lurFee:3950121432, group:'Group 2', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'139 SH1jM' },
   // ━━ G1n ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -425,8 +425,8 @@ const PRICE_LIST = {
   'G1N.157': { subPlot:'G1n', type:'SH1i', floors:4, landArea:95.0, gfa:335.2, price:15010257560, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'GRR', status:'cam kết cho thuê', unitCode:'157 SH1i' },
   'G1N.158': { subPlot:'G1n', type:'SH3cM', floors:4, landArea:95.0, gfa:335.2, price:15010257560, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'GRR', status:'cam kết cho thuê', unitCode:'158 SH3cM' },
   'G1N.159': { subPlot:'G1n', type:'SH2c', floors:4, landArea:95.0, gfa:335.1, price:15010257560, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'GRR', status:'cam kết cho thuê', unitCode:'159 SH2c' },
-  'G1N.160': { subPlot:'G1n', type:'SH1iM', floors:4, landArea:95.0, gfa:335.2, price:15010257560, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'GRR', status:'cam kết cho thuê', unitCode:'160 SH1iM' },
-  'G1N.161': { subPlot:'G1n', type:'SH3c', floors:4, landArea:95.0, gfa:335.2, price:15010257560, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'GRR', status:'cam kết cho thuê', unitCode:'161 SH3c' },
+  'G1N.160': { subPlot:'G1n', type:'SH1iM', floors:4, landArea:95.0, gfa:335.2, price:15010257560, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'GRR', status:'ngoài giỏ', unitCode:'160 SH1iM' },
+  'G1N.161': { subPlot:'G1n', type:'SH3c', floors:4, landArea:95.0, gfa:335.2, price:15010257560, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'GRR', status:'ngoài giỏ', unitCode:'161 SH3c' },
   'G1N.162': { subPlot:'G1n', type:'SH2cM', floors:4, landArea:95.0, gfa:335.1, price:15010257560, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'GRR', status:'cam kết cho thuê', unitCode:'162 SH2cM' },
   'G1N.163': { subPlot:'G1n', type:'SH1i', floors:4, landArea:95.0, gfa:335.2, price:15010257560, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'163 SH1i' },
   'G1N.164': { subPlot:'G1n', type:'SH3cM', floors:4, landArea:95.0, gfa:335.2, price:23472553571, lurFee:3291767860, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'164 SH3cM' },
@@ -444,13 +444,13 @@ const PRICE_LIST = {
   'G9A1.187': { subPlot:'G9a1', type:'SH2a', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3591653500, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'187 SH2a' },
   'G9A1.188': { subPlot:'G9a1', type:'SH1lM', floors:4, landArea:100.0, gfa:348.5, price:13680243380, lurFee:3591653500, group:'Group 2', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'188 SH1lM' },
   // ━━ G9a2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  'G9A2.190': { subPlot:'G9a2', type:'SH3aM', floors:4, landArea:100.0, gfa:348.5, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'190 SH3aM' },
-  'G9A2.191': { subPlot:'G9a2', type:'SH2a', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'191 SH2a' },
+  'G9A2.190': { subPlot:'G9a2', type:'SH3aM', floors:4, landArea:100.0, gfa:348.5, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'ngoài giỏ', unitCode:'190 SH3aM' },
+  'G9A2.191': { subPlot:'G9a2', type:'SH2a', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'ngoài giỏ', unitCode:'191 SH2a' },
   'G9A2.192': { subPlot:'G9a2', type:'SH1bM', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'192 SH1bM' },
   'G9A2.193': { subPlot:'G9a2', type:'SH3a', floors:4, landArea:100.0, gfa:348.5, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'193 SH3a' },
   'G9A2.194': { subPlot:'G9a2', type:'SH2aM', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'194 SH2aM' },
-  'G9A2.197': { subPlot:'G9a2', type:'SH2a', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'lock', unitCode:'197 SH2a' },
-  'G9A2.198': { subPlot:'G9a2', type:'SH1mM', floors:4, landArea:120.0, gfa:357.5, price:15915250580, lurFee:4158022560, group:'Group 2', gioHang:'Thường', pt:'CN', status:'lock', unitCode:'198 SH1mM' },
+  'G9A2.197': { subPlot:'G9a2', type:'SH2a', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'ngoài giỏ', unitCode:'197 SH2a' },
+  'G9A2.198': { subPlot:'G9a2', type:'SH1mM', floors:4, landArea:120.0, gfa:357.5, price:15915250580, lurFee:4158022560, group:'Group 2', gioHang:'Thường', pt:'CN', status:'ngoài giỏ', unitCode:'198 SH1mM' },
   // ━━ G9b ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'G9B.199': { subPlot:'G9b', type:'SH1m', floors:4, landArea:120.0, gfa:357.5, price:15915250580, lurFee:4184450640, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'199 SH1m' },
   'G9B.201': { subPlot:'G9b', type:'SH2a', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'201 SH2a' },
@@ -465,50 +465,50 @@ const PRICE_LIST = {
   'G9C1.214': { subPlot:'G9c1', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'214 TH3a' },
   'G9C1.215': { subPlot:'G9c1', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'215 TH1bM' },
   'G9C1.216': { subPlot:'G9c1', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3591653500, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'216 TH2a' },
-  'G9C1.217': { subPlot:'G9c1', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'217 TH3aM' },
+  'G9C1.217': { subPlot:'G9c1', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'217 TH3aM' },
   'G9C1.218': { subPlot:'G9c1', type:'TH1b', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'218 TH1b' },
-  'G9C1.219': { subPlot:'G9c1', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'219 TH2aM' },
-  'G9C1.220': { subPlot:'G9c1', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'220 TH3a' },
+  'G9C1.219': { subPlot:'G9c1', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'219 TH2aM' },
+  'G9C1.220': { subPlot:'G9c1', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'220 TH3a' },
   // ━━ G9c2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'G9C2.222': { subPlot:'G9c2', type:'TH1h', floors:3, landArea:100.0, gfa:216.2, price:10180827588, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'222 TH1h' },
-  'G9C2.223': { subPlot:'G9c2', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'223 TH2aM' },
-  'G9C2.224': { subPlot:'G9c2', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'224 TH3a' },
-  'G9C2.225': { subPlot:'G9c2', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'225 TH1bM' },
+  'G9C2.223': { subPlot:'G9c2', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'223 TH2aM' },
+  'G9C2.224': { subPlot:'G9c2', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'224 TH3a' },
+  'G9C2.225': { subPlot:'G9c2', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'225 TH1bM' },
   'G9C2.226': { subPlot:'G9c2', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'226 TH2a' },
   'G9C2.227': { subPlot:'G9c2', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'227 TH3aM' },
-  'G9C2.228': { subPlot:'G9c2', type:'TH1b', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'228 TH1b' },
-  'G9C2.229': { subPlot:'G9c2', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'229 TH2aM' },
-  'G9C2.230': { subPlot:'G9c2', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'230 TH3a' },
+  'G9C2.228': { subPlot:'G9c2', type:'TH1b', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'228 TH1b' },
+  'G9C2.229': { subPlot:'G9c2', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'229 TH2aM' },
+  'G9C2.230': { subPlot:'G9c2', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'230 TH3a' },
   'G9C2.231': { subPlot:'G9c2', type:'TH1iM', floors:3, landArea:120.0, gfa:226.4, price:12220271658, lurFee:4158022560, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'231 TH1iM' },
   // ━━ G9d ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  'G9D.235': { subPlot:'G9d', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'235 TH1bM' },
-  'G9D.236': { subPlot:'G9d', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3487042200, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'236 TH2a' },
+  'G9D.235': { subPlot:'G9d', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'235 TH1bM' },
+  'G9D.236': { subPlot:'G9d', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3487042200, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'236 TH2a' },
   'G9D.237': { subPlot:'G9d', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3487042200, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'237 TH3aM' },
   'G9D.238': { subPlot:'G9d', type:'TH1b', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'238 TH1b' },
-  'G9D.239': { subPlot:'G9d', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'239 TH2aM' },
-  'G9D.240': { subPlot:'G9d', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'240 TH3a' },
+  'G9D.239': { subPlot:'G9d', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'239 TH2aM' },
+  'G9D.240': { subPlot:'G9d', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'240 TH3a' },
   'G9D.241': { subPlot:'G9d', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'241 TH1bM' },
-  'G9D.242': { subPlot:'G9d', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'242 TH2a' },
-  'G9D.243': { subPlot:'G9d', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'243 TH3aM' },
+  'G9D.242': { subPlot:'G9d', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'242 TH2a' },
+  'G9D.243': { subPlot:'G9d', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:9979510330, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'243 TH3aM' },
   'G9D.244': { subPlot:'G9d', type:'TH1eM', floors:3, landArea:141.0, gfa:277.2, price:13804715983, lurFee:4885676508, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'244 TH1eM' },
   // ━━ G9e1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'G9E1.245': { subPlot:'G9e1', type:'TH1j', floors:3, landArea:133.0, gfa:275.7, price:13497402493, lurFee:4776899155, group:'Group 1', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'245 TH1j' },
   'G9E1.249': { subPlot:'G9e1', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'249 TH2aM' },
   'G9E1.251': { subPlot:'G9e1', type:'TH1bM', floors:3, landArea:100.0, gfa:216.2, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'251 TH1bM' },
   // ━━ G9e2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  'G9E2.256': { subPlot:'G9e2', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'256 TH2a' },
-  'G9E2.257': { subPlot:'G9e2', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'257 TH3aM' },
+  'G9E2.256': { subPlot:'G9e2', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'256 TH2a' },
+  'G9E2.257': { subPlot:'G9e2', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'257 TH3aM' },
   'G9E2.259': { subPlot:'G9e2', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'259 TH2aM' },
-  'G9E2.260': { subPlot:'G9e2', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'', unitCode:'260 TH3a' },
+  'G9E2.260': { subPlot:'G9e2', type:'TH3a', floors:3, landArea:100.0, gfa:216.1, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'260 TH3a' },
   'G9E2.263': { subPlot:'G9e2', type:'TH3aM', floors:3, landArea:100.0, gfa:216.1, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'263 TH3aM' },
   'G9E2.264': { subPlot:'G9e2', type:'TH1i', floors:3, landArea:120.0, gfa:226.4, price:12454947414, lurFee:4158022560, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'264 TH1i' },
   // ━━ G9f ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'G9F.266': { subPlot:'G9f', type:'TH2a', floors:3, landArea:100.0, gfa:216.2, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'ALL', status:'đã bán', unitCode:'266 TH2a' },
-  'G9F.269': { subPlot:'G9f', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'lock', unitCode:'269 TH2aM' },
+  'G9F.269': { subPlot:'G9f', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:10203011050, lurFee:3465018800, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'ngoài giỏ', unitCode:'269 TH2aM' },
   'G9F.277': { subPlot:'G9f', type:'TH1e', floors:3, landArea:141.0, gfa:277.2, price:14112029473, lurFee:4916729502, group:'Group 1', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'277 TH1e' },
   // ━━ G9g ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-  'G9G.282': { subPlot:'G9g', type:'SH2aM', floors:4, landArea:100.0, gfa:348.3, price:14585784791, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'282 SH2aM' },
-  'G9G.283': { subPlot:'G9g', type:'SH1b', floors:4, landArea:100.0, gfa:348.3, price:14585784791, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'283 SH1b' },
+  'G9G.282': { subPlot:'G9g', type:'SH2aM', floors:4, landArea:100.0, gfa:348.3, price:14585784791, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'ngoài giỏ', unitCode:'282 SH2aM' },
+  'G9G.283': { subPlot:'G9g', type:'SH1b', floors:4, landArea:100.0, gfa:348.3, price:14585784791, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'ngoài giỏ', unitCode:'283 SH1b' },
   'G9G.288': { subPlot:'G9g', type:'SH2aM', floors:4, landArea:100.0, gfa:348.3, price:14585784791, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'288 SH2aM' },
 };
 
@@ -1300,13 +1300,16 @@ function exportPDF() {
         <div><span>Diện tích sàn (GFA)</span><b>${u.gfa?u.gfa+' m²':'—'}</b></div>
         <div><span>Phân nhóm</span><b>${u.group||'—'}</b></div>
         <div><span>Giỏ PTTT</span><b>${PT_BUCKET_NAME[u.pt]||'—'}</b></div>
-        <div><span>Trạng thái</span><b>${u.status==='đã bán'?'ĐÃ BÁN':u.status==='cam kết cho thuê'?'Cam kết cho thuê':'Còn hàng'}</b></div>
+        <div><span>Trạng thái</span><b>${u.status==='đã bán'?'ĐÃ BÁN':u.status==='ngoài giỏ'?'Ngoài giỏ hàng':u.status==='cam kết cho thuê'?'Cam kết cho thuê':'Còn hàng'}</b></div>
         <div><span>Mã lô CĐT</span><b>${u.unitCode||'—'}</b></div>
        </div>`
     : `<div class="ps-note">Không chọn mã căn — báo giá tính theo đơn giá nhập tay: <b>${fmtS(price)} đ</b></div>`;
 
   const soldWarn = (u && u.status==='đã bán')
     ? `<div style="background:#fdecea;border:1px solid #e0a49c;color:#b23b2e;font-size:11px;font-weight:600;padding:7px 12px;border-radius:6px;margin-bottom:12px">⚠️ Căn này đã được bán — báo giá chỉ mang tính tham khảo.</div>` : '';
+
+  const outWarn = (u && u.status==='ngoài giỏ')
+    ? `<div style="background:#fdf3e0;border:1px solid #e0c48c;color:#8a5a12;font-size:11px;font-weight:600;padding:7px 12px;border-radius:6px;margin-bottom:12px">⚠️ Căn này không nằm trong giỏ hàng đang mở — báo giá chỉ mang tính tham khảo.</div>` : '';
 
   const today = new Date().toLocaleDateString('vi-VN');
 
@@ -1322,7 +1325,7 @@ function exportPDF() {
         Chuyên viên tư vấn: <b>${(document.getElementById('agentInp').value||'').replace(/[<>&]/g,'')||'______________'}</b>
       </div>
     </div>
-    ${soldWarn}
+    ${soldWarn}${outWarn}
     <h2>Thông Tin Căn</h2>
     ${unitInfo}
 
@@ -1433,6 +1436,8 @@ function unitRow(k) {
   const isCKT  = u.status === 'cam kết cho thuê';
   const badge = isSold
     ? `<span class="di-badge" style="background:#7f1d1d;color:#fca5a5">ĐÃ BÁN</span>`
+    : u.status === 'ngoài giỏ'
+    ? `<span class="di-badge" style="background:#374151;color:#d1d5db">NGOÀI GIỎ</span>`
     : isLock
     ? `<span class="di-badge" style="background:#78350f;color:#fcd34d">LOCK</span>`
     : isCKT
@@ -1461,7 +1466,7 @@ function renderDDList(q) {
     if (query && !k.includes(query) && !u.subPlot.toUpperCase().includes(query) && !u.type.toUpperCase().includes(query) && !(u.unitCode||'').toUpperCase().includes(query)) return false;
     if (ddTab === '60t'   && u.gioHang !== '60 tháng') return false;
     if (ddTab === 'usual' && u.gioHang === '60 tháng') return false;
-    if (ddTab === 'avail' && (u.status === 'đã cọc' || u.status === 'đã bán' || u.status === 'lock')) return false;
+    if (ddTab === 'avail' && (u.status === 'đã cọc' || u.status === 'đã bán' || u.status === 'lock' || u.status === 'ngoài giỏ')) return false;
     return true;
   });
   list.innerHTML = keys.length
@@ -1525,7 +1530,9 @@ function selectUnit(key) {
         margin-bottom:10px;font-size:12px;color:#fca5a5;font-weight:600">
         ⚠️ Căn này đã được bán — bảng tính chỉ mang tính tham khảo</div>` : '';
   const soldEl = document.getElementById('sold-banner');
-  if (soldEl) soldEl.innerHTML = soldBanner;
+  if (soldEl) soldEl.innerHTML = u.status === 'ngoài giỏ'
+    ? `<div style="background:#374151;border:1px solid #9ca3af;border-radius:6px;padding:7px 14px;margin-bottom:10px;font-size:12px;color:#e5e7eb;font-weight:600">⚠️ Căn này không nằm trong giỏ hàng đang mở — bảng tính chỉ mang tính tham khảo</div>`
+    : soldBanner;
 
   document.getElementById('unit-meta').innerHTML =
     `${u.subPlot} · ${u.unitCode ? `<span style="color:var(--gold-l);font-weight:700">${u.unitCode}</span> · ` : ''}${u.floors} tầng · ${u.group} · <b style="color:var(--gold)">${u.gioHang}</b>${sBadge}${noteStr}`;

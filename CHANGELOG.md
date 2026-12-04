@@ -2,6 +2,11 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.79.0 · 04/12/2026 — Artisan Park: cập nhật giỏ hàng trên Tìm nhà và bản tính
+- Theo 2 ảnh giỏ hàng Tú gửi: 31 căn đang mở (4 nhà phố, 27 shophouse); giá niêm yết, diện tích đất khớp dữ liệu cũ, không đổi giá.
+- Mở lại G1B.24, G1C.29, G9C2.224, G9C2.229 (trước ghi đã bán). 32 căn trước đây còn/khoá nhưng không có trong ảnh chuyển trạng thái `ngoài giỏ` (không ghi là đã bán).
+- `artisan.json`, `showroom.js`, bảng tính Artisan Park, `data/project-inventory.json`; `tim-nha.js` lấy ngày bảng giá theo `snapshotDate`.
+
 ## 2.78.0 · 03/12/2026 — Tìm nhà: sa bàn minh hoạ Vinhomes Green Paradise
 - **Tú giao:** dựng khối, chia mặt bằng Vinhomes Green Paradise trên Tìm nhà; chọn dựng toàn dự án dạng minh hoạ (chưa có bảng hàng) và để Claude tự khớp theo bờ biển.
 - Sa bàn mới `assets/tools/green-paradise-sa-ban/` theo khung Nam Mekong: 4 phân khu (Haven Bay, Green Bay, Grand Island, Paradise theo keyplan), khoảng 12.159 lô thấp tầng tô màu liền kề / song lập / đơn lập / lô chưa công bố loại hình. Nguồn lô: **The Green Bay** tách từng lô trên tổng mặt bằng khu B (bản Tú gửi 03/12/2026, đúng hình từng lô; dãy chưa tách được thì chia đều theo bề ngang quy ước); **Haven Bay** tách từng lô trên tổng mặt bằng A0 (251025.TMB.A0); **Grand Island, Paradise** là lô nền kẻ ô chưa công bố loại hình, xếp theo dãy với bề ngang quy ước. 9 khối khách sạn, tiện ích có số tầng ghi trên tổng mặt bằng (Ritz-Carlton, Vinpearl Themed Hotel, InterContinental, Grand Hyatt & Marriott, KS 25 tầng, toà văn phòng 15 tầng, tháp 108 tầng, Vinmec 7 tầng, Vincom Plaza 4 tầng).

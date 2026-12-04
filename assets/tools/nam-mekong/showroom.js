@@ -200,7 +200,7 @@ function dungArtisan() {
   for (const l of ART.lo) {
     const q = l.q, tang = (q && q.tang) || (l.loai === 'SH' ? 4 : 3), cao = tang * AP_TANG + AP_MAI, con = apCon(q);
     const goc = rad(l.xoay), w = l.rong - .35, h = l.sau;
-    const ten = `${l.ma} · ${AP_TEN[l.loai]}` + (q ? (con ? ' · còn trong quỹ' : q.tt === 'daban' ? ' · đã bán' : ' · đang khoá') : '');
+    const ten = `${l.ma} · ${AP_TEN[l.loai]}` + (q ? (con ? ' · còn trong quỹ' : q.tt === 'daban' ? ' · đã bán' : q.tt === 'ngoai' ? ' · ngoài giỏ hàng' : ' · đang khoá') : '');
     t.push({ x: l.tam[0], y: l.tam[1], w, h, rot: goc, z0: 0, z: cao, khoi: 'artisan', zone: 'artisan', ap: l.ma, col: con ? AP_MAU[l.loai] : [.80, .78, .74], mau: con ? 1 : 0, name: ten });
     t.push({ x: l.tam[0], y: l.tam[1], w: w - .4, h: h - .4, rot: goc, z0: cao, z: cao + .35, khoi: 'artisan', zone: 'artisan', ap: l.ma, col: con ? AP_MAU[l.loai].map(v => v * .55 + .42) : MAU_MAI, mau: 1, name: ten });
   }
@@ -2058,7 +2058,7 @@ function apO(l) {
   return { ma: l.ma, khu: 'artisan', toa: l.lo.toUpperCase(), tang: String(q.tang), so: String(l.so), loai: l.loai, thongThuy: q.san, k: { gia: q.gia }, khongVat: q.sdd, ptDuoc: apPTDuoc(q).map(i => 'pt0' + (i + 1)) };
 }
 function apGiaPT(q, i) { const pre = q.gia * (1 - AP_PT[i][2]); return pre + Math.max(0, pre - q.sdd) * .1; }
-const apTT = (q) => !q ? ['Ngoài quỹ đại lý', ''] : q.tt === 'con' ? ['Còn hàng', 'trong'] : q.tt === 'ckt' ? ['Còn · cam kết thuê', 'trong'] : q.tt === 'lock' ? ['Đang khoá', 'coc'] : ['Đã bán', 'coc'];
+const apTT = (q) => !q ? ['Ngoài quỹ đại lý', ''] : q.tt === 'con' ? ['Còn hàng', 'trong'] : q.tt === 'ckt' ? ['Còn · cam kết thuê', 'trong'] : q.tt === 'ngoai' ? ['Ngoài giỏ hàng', 'coc'] : q.tt === 'lock' ? ['Đang khoá', 'coc'] : ['Đã bán', 'coc'];
 const apBT = (ma, pt) => `/assets/tools/artisan-park-bang-tinh/?can=${encodeURIComponent(ma)}${pt != null ? '&pt=' + pt : ''}`;
 function moArtisan(ma, o = {}) {
   const l = apLo(String(ma || '').toUpperCase().trim()); if (!l) return false;
@@ -2097,7 +2097,7 @@ function apCardHtml(l) {
       const pol = chinhSach('artisan');
       if (pol) h += ptttHtml(apO(l), pol).replace('Giá từ theo đơn giá thấp nhất của trục căn; tư vấn xác nhận giá đúng căn.', 'Giá gồm VAT, chỉ trừ chiết khấu của phương thức. Ưu đãi cộng thêm (booking, gói nội thất, nhóm khách, ký HĐMB, mua sỉ) áp trong bản tính.');
       h += `<p><a class="btn block" href="${apBT(l.ma)}" target="_blank" rel="noopener">Mở bản tính đầy đủ: ưu đãi cộng thêm, tiến độ, vay ↗</a></p>`;
-    } else h += `<div class="note small">Căn này ${q.tt === 'daban' ? 'đã bán' : 'đang khoá'} trong quỹ đại lý. Chọn để tham vấn nếu muốn hỏi căn tương tự hoặc căn thứ cấp.</div>`;
+    } else h += `<div class="note small">Căn này ${q.tt === 'daban' ? 'đã bán trong quỹ đại lý' : q.tt === 'ngoai' ? 'không nằm trong giỏ hàng đang mở' : 'đang khoá trong quỹ đại lý'}. Chọn để tham vấn nếu muốn hỏi căn tương tự hoặc căn thứ cấp.</div>`;
   }
   h += `<div class="row"><button class="btn ${chon ? '' : 'primary'}" data-apchon="${esc(l.ma)}">${chon ? '✓ Đã chọn để tham vấn · bỏ chọn' : 'Chọn căn này để tham vấn'}</button></div>
     <p class="mute small">Chủ căn này muốn bán hoặc cho thuê? <button class="lk" data-mbky="Artisan Park ${esc(l.ma)}">Ký gửi căn</button></p></div>
@@ -2111,11 +2111,11 @@ function apDsHtml() {
     .sort((a, b) => (apCon(b.q) - apCon(a.q)) || a.q.gia - b.q.gia);
   const gMin = con.length ? Math.min(...con.map(l => apGiaVAT(l.q))) : null;
   return `<p><button class="chip" data-zone="all">← Toàn cảnh Thành phố mới</button></p><h2>Artisan Park</h2>
-  <p class="mute small">Gamuda Land · đường Lê Hoàn · 349 căn nhà phố 3 tầng và shophouse 4 tầng · đã bàn giao. Trên sa bàn: ${nf.format(ART.lo.length)} lô theo mặt bằng phân lô; căn còn trong quỹ đại lý tô màu, căn đã bán để trống.</p>
+  <p class="mute small">Gamuda Land · đường Lê Hoàn · 349 căn nhà phố 3 tầng và shophouse 4 tầng · đã bàn giao. Trên sa bàn: ${nf.format(ART.lo.length)} lô theo mặt bằng phân lô; căn còn trong quỹ đại lý tô màu, các lô khác để trống.</p>
   <div class="zones"><div class="zone"><span class="dot" style="background:${rgb(AP_MAU.TH)}"></span><b>Nhà phố 3 tầng</b><span>${con.filter(l => l.loai === 'TH').length} căn còn trong quỹ</span></div><div class="zone"><span class="dot" style="background:${rgb(AP_MAU.SH)}"></span><b>Shophouse 4 tầng</b><span>${con.filter(l => l.loai === 'SH').length} căn còn trong quỹ</span></div></div>
   <form class="timcan" data-aptim="1" role="search"><label class="sr" for="apTim">Nhập mã căn Artisan</label><input id="apTim" name="ma" placeholder="Mã căn, ví dụ G9C1.215" autocomplete="off" maxlength="12"><button class="btn" type="submit">Mở căn</button></form>
   <h3 id="roGia">Rổ giá Artisan Park</h3>
-  <p class="mute small">Quỹ đại lý ${quy.length} căn, còn ${con.length}${gMin ? ` · giá niêm yết từ ${tien(gMin)}` : ''} (gồm VAT, bảng giá 17/11/2026). Chạm một căn để xem giá cuối theo phương thức thanh toán.</p>
+  <p class="mute small">Quỹ đại lý ${quy.length} căn, còn ${con.length}${gMin ? ` · giá niêm yết từ ${tien(gMin)}` : ''} (gồm VAT, giỏ hàng 04/12/2026). Chạm một căn để xem giá cuối theo phương thức thanh toán.</p>
   <div class="canloc">
     <label class="small">Loại căn<select data-aploc="apLoai"><option value="">Tất cả</option><option value="TH"${state.apLoai === 'TH' ? ' selected' : ''}>Nhà phố 3 tầng</option><option value="SH"${state.apLoai === 'SH' ? ' selected' : ''}>Shophouse 4 tầng</option></select></label>
     <label class="small">Tình trạng<select data-aploc="apTT"><option value="con"${state.apTT === 'con' ? ' selected' : ''}>Còn hàng</option><option value=""${state.apTT !== 'con' ? ' selected' : ''}>Cả quỹ</option></select></label>
@@ -2856,7 +2856,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     lay('chinh-sach.json', { cache: 'no-cache' }),
     lay('layout.json'),
     layNM('metro.json'),
-    layNM('artisan.json?v=2.56.0'),
+    layNM('artisan.json?v=2.79.0'),
     VUNG || DA ? ((VUNG || DA).congTrinh ? fetch((VUNG || DA).congTrinh).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)) : lay('cong-trinh.json?v=2.56.0'),
     DA ? Promise.resolve(null) : fetch(VUNG ? VUNG.duAn : 'du-an-nen.json?v=2.56.0').then(r => r.ok ? r.json() : null).catch(() => null),
   ]);

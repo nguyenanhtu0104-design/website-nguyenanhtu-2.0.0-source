@@ -5,7 +5,7 @@ let projects={},slug=root.dataset.project;
 let showPlatform=false;
 function paint(){
  const p=projects[slug];if(!p)return;drawDirectory();
- el('invStamp').textContent=p.updatedAt?'Nguồn cập nhật '+format(p.updatedAt)+' (giờ Việt Nam)':p.snapshotDate?'Bảng giá ngày 17/11/2026 · chưa có giờ nguồn':'Chưa có thời điểm cập nhật từ nguồn';
+ el('invStamp').textContent=p.updatedAt?'Nguồn cập nhật '+format(p.updatedAt)+' (giờ Việt Nam)':p.snapshotDate?'Bảng giá ngày '+p.snapshotDate.split('-').reverse().join('/')+' · chưa có giờ nguồn':'Chưa có thời điểm cập nhật từ nguồn';
  try{const t=localStorage.getItem('inventory.check.'+slug);el('checkedAt').textContent=t?'Lần kiểm tra: '+format(t):''}catch{}
  const a=el('invSource');a.hidden=!p.inventoryUrl;
  if(p.inventoryUrl)a.href=p.inventoryUrl;
