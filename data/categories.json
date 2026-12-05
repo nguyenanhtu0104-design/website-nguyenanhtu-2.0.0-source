@@ -57,7 +57,7 @@
   "icon": "💡",
   "title": "Tư Duy Đầu Tư Bất Động Sản",
   "tagline": "22 nguyên tắc · Dòng tiền · Tư duy nhà đầu tư chuyên nghiệp",
-  "badge": "5 bài phân tích",
+  "badge": "6 bài phân tích",
   "layout": "list",
   "items": [
    {
@@ -74,6 +74,9 @@
    },
    {
     "article": "tod-la-gi-loi-giai-do-thi-viet-nam"
+   },
+   {
+    "article": "bat-day-hay-nam-giu-gia-tri-loi"
    }
   ]
  },

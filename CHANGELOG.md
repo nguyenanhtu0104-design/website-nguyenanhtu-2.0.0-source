@@ -2,6 +2,9 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 05/12/2026 — Bài mới: Bắt Đáy Hay Nắm Giữ Giá Trị Lõi?
+- Thêm `/cam-nang/bat-day-hay-nam-giu-gia-tri-loi/` vào CH.03 Tư Duy Đầu Tư Bất Động Sản, biên tập từ bài Tú gửi; không thêm số liệu mới. Cập nhật nhãn số bài của chương.
+
 ## 2.83.0 · 05/12/2026 — Waterpoint: thêm Rivera Nagomi, dựng lại Park Village, nền vệ tinh ít mây
 - **Tú giao** (04–05/12): nền bản đồ mờ do mây; thêm Rivera Nagomi; thử nền Google Maps; đo lại vị trí từng căn.
 - Giỏ hàng: 13 căn Rivera Nagomi đang mở bán trên MY ERA (rổ hàng 04/12/2026): 4 shophouse TM1, 4 nhà phố vườn NP1, 1 song lập SL2, 4 đơn lập VA1, giá chuẩn 5,53–12,77 tỷ (gồm VAT, chưa phí bảo trì). Diện tích sàn theo giỏ hàng chung RI1 của chủ đầu tư (23/10/2026).
