@@ -1,2 +1,1 @@
-functions/api/doc-so.js
-tests/doc-so-api.mjs
+content/articles/thu-thiem-zeit-river.html

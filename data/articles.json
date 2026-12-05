@@ -547,7 +547,7 @@
     "relatedArticles": [
       "metropole-thu-thiem",
       "sun-thu-thiem-2c",
-      "thu-thiem-zeit-river",
+      "suro-collection-saigon",
       "the-empire-city",
       "the-river-thu-thiem",
       "eco-smart-city",
@@ -3264,34 +3264,53 @@
     "slug": "gs-e-c",
     "status": "published",
     "title": "GS E&C",
-    "subtitle": "Kỹ thuật Hàn Quốc · Xi branding · GS Metrocity · Chất lượng bền vững",
+    "subtitle": "Tổng thầu 55 năm · 2 + 4 giá trị cốt lõi · Xi · Zeitgeist · SURO",
     "icon": "🇰🇷",
     "category": "nha-phat-trien",
     "parent": null,
     "tags": [
       "nha-phat-trien"
     ],
-    "description": "GS Engineering & Construction là tập đoàn xây dựng Hàn Quốc hàng đầu, nổi tiếng với thương hiệu nhà ở Xi — biểu tượng căn hộ cao cấp Hàn Quốc.",
+    "description": "GS E&C thành lập năm 1969, từ tổng thầu kỹ thuật thành nhà phát triển bất động sản; tại Việt Nam từ 2004 và nay đưa thương hiệu SURO vào Thủ Thiêm.",
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-05",
     "author": "nguyen-anh-tu",
     "content": "content/articles/gs-e-c.html",
     "relatedArticles": [
+      "suro-collection-saigon",
       "gs-zeitgeist-city",
-      "thu-thiem-zeit-river"
+      "vung-loi-thu-thiem"
     ],
-    "seoTitle": "GS E&C: Nhà Thầu Hàn Quốc Và Thương Hiệu Xi",
-    "seoDescription": "GS Engineering & Construction là tập đoàn xây dựng Hàn Quốc hàng đầu, nổi tiếng với thương hiệu nhà ở Xi — biểu tượng căn hộ cao cấp Hàn Quốc.",
+    "seoTitle": "GS E&C: Giá Trị Cốt Lõi, Xi Và Thương Hiệu SURO",
+    "seoDescription": "Lịch sử, hệ sinh thái, năng lực lõi và định vị phân khúc của GS E&C tại Việt Nam: Xi Riverview Palace, Zeitgeist Nhà Bè, Suro Collection Saigon.",
     "ogImage": "assets/images/og/gs-e-c.jpg",
     "section": "🏗️ Giá Trị Cốt Lõi CĐT",
     "accent": "#9b72cf",
-    "searchKeywords": "GS E&C Hàn Quốc Xi Riverview Palace GS Metrocity Nhà Bè kỹ thuật xây dựng FDI Hàn Quốc expat yield",
+    "searchKeywords": "GS E&C GS Engineering Construction Hàn Quốc chủ đầu tư giá trị cốt lõi sứ mệnh Customer Trust tự chủ trách nhiệm chính trực hướng tương lai chuyên nghiệp lịch sử 1969 Lucky Development LG GS Group hệ sinh thái tổng thầu EPC năng lực lõi Xi Riverview Palace Thảo Điền Zeitgeist Nhà Bè 349ha River County VGSE VGSI GAYA Singapore SURO Suro Collection Saigon Thu Thiem Zeit River Suro Premia lô 3-11 3-7 3-3 Thủ Thiêm cầu Vàm Cống Metro số 1 Phạm Văn Đồng Xi S&D",
     "legacy": {
       "source": "v57",
       "panelId": "dev_gs"
-    }
+    },
+    "facts": [
+      {
+        "n": "1969",
+        "l": "năm thành lập"
+      },
+      {
+        "n": "2004",
+        "l": "có mặt tại Việt Nam"
+      },
+      {
+        "n": "349 ha",
+        "l": "đại đô thị Zeitgeist Nhà Bè"
+      },
+      {
+        "n": "3 lô",
+        "l": "quỹ đất Thủ Thiêm 3-3 · 3-7 · 3-11"
+      }
+    ]
   },
   {
     "id": "dev_trungthu",
@@ -5392,11 +5411,11 @@
   },
   {
     "id": "tt_zeit",
-    "slug": "thu-thiem-zeit-river",
+    "slug": "suro-collection-saigon",
     "status": "stub",
-    "title": "Thủ Thiêm Zeit River",
-    "subtitle": "Zeitgeist · Ven sông · Thủ Thiêm",
-    "icon": "⌚",
+    "title": "Suro Collection Saigon",
+    "subtitle": "Tên cũ Thu Thiem Zeit River · GS E&C · Lô 3-11 Thủ Thiêm",
+    "icon": "💠",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
@@ -5404,20 +5423,23 @@
       "vung-loi-thu-thiem",
       "dang-cap-nhat"
     ],
-    "description": "Phân tích chi tiết về dự án ⌚ Thủ Thiêm Zeit River đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "description": "Suro Collection Saigon, tên cũ Thu Thiem Zeit River, là dự án căn hộ của GS E&C tại lô 3-11 Thủ Thiêm; phân tích chi tiết đang được biên soạn.",
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-05",
     "author": "nguyen-anh-tu",
-    "content": "content/articles/thu-thiem-zeit-river.html",
-    "relatedArticles": [],
-    "seoTitle": "Thủ Thiêm Zeit River — Zeitgeist · Ven sông · Thủ Thiêm",
-    "seoDescription": "Phân tích chi tiết về dự án ⌚ Thủ Thiêm Zeit River đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "ogImage": "assets/images/og/thu-thiem-zeit-river.jpg",
+    "content": "content/articles/suro-collection-saigon.html",
+    "relatedArticles": [
+      "gs-e-c",
+      "vung-loi-thu-thiem"
+    ],
+    "seoTitle": "Suro Collection Saigon (Thu Thiem Zeit River)",
+    "seoDescription": "Suro Collection Saigon, tên cũ Thu Thiem Zeit River, là dự án căn hộ của GS E&C tại lô 3-11 Thủ Thiêm; phân tích chi tiết đang được biên soạn.",
+    "ogImage": "assets/images/og/suro-collection-saigon.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "⌚ Thủ Thiêm Zeit River Zeitgeist · Ven sông · Thủ Thiêm ⌚ Thủ Thiêm Zeit River — Zeitgeist · Ven sông · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án ⌚ Thủ Thiêm Zeit River đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "Suro Collection Saigon SURO GS E&C Thu Thiem Zeit River Thủ Thiêm Zeit River Zeit River lô 3-11 Nguyễn Cơ Thạch Thủ Thiêm VGSE GAYA căn hộ cao cấp ven sông Sài Gòn",
     "legacy": {
       "source": "v57",
       "panelId": "tt_zeit"

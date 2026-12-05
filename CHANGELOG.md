@@ -2,6 +2,11 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 05/12/2026 (2) — GS E&C: biên soạn lại giá trị cốt lõi; Thủ Thiêm Zeit River đổi tên Suro Collection Saigon
+- **Tú giao:** biên soạn giá trị cốt lõi GS E&C (lịch sử, hệ sinh thái, năng lực lõi, định vị phân khúc, giá trị cho khách hàng) từ bộ dữ liệu `gs_enc_suro_dataset`; đổi tên dự án Thủ Thiêm Zeit River thành Suro Collection Saigon.
+- Bài `gs-e-c` viết lại theo khung trang CĐT mẫu Gamuda Land: 5 trụ cột, dòng thời gian 1969 → 2026, hệ sinh thái, hệ giá trị 2 + 4 (tuyên ngôn 7/2024), năng lực lõi, Xi · Zeitgeist · SURO, giá trị cho khách hàng, SWOT, khuyến nghị, nguồn. Thêm `facts`. Đã đối chiếu nguồn: bỏ các mục trong bộ dữ liệu không kiểm chứng được hoặc sai (Laguna Lăng Cô thuộc Banyan Tree; Nghi Sơn, cao tốc Hà Nội – Hải Phòng, nhà máy LG Hải Phòng, AI Home/Clima System/IX Wall chưa có nguồn đối chiếu). Tên SURO Premia cho lô 3-7 ghi rõ là thông tin thị trường.
+- Đổi slug `thu-thiem-zeit-river` → `suro-collection-saigon` (bài đang `stub`, chưa nằm trong khóa URL), thêm 301 ở `data/redirects.json`, ảnh OG mới; cập nhật menu CH.04, bài Vùng Thủ Thiêm, `project-inventory.json`, sa bàn vùng Trung tâm và bản đồ dự án (toạ độ lấy theo sa bàn vùng, bỏ cờ ước lượng). Xoá `content/articles/thu-thiem-zeit-river.html` (đã chuyển tên).
+
 ## Nội dung · 05/12/2026 — Bài mới: Bắt Đáy Hay Nắm Giữ Giá Trị Lõi?
 - Thêm `/cam-nang/bat-day-hay-nam-giu-gia-tri-loi/` vào CH.03 Tư Duy Đầu Tư Bất Động Sản, biên tập từ bài Tú gửi; không thêm số liệu mới. Cập nhật nhãn số bài của chương.
 
