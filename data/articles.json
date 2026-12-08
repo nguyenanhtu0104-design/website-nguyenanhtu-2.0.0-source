@@ -547,7 +547,7 @@
     "relatedArticles": [
       "metropole-thu-thiem",
       "sun-thu-thiem-2c",
-      "thu-thiem-zeit-river",
+      "suro-collection-saigon",
       "the-empire-city",
       "the-river-thu-thiem",
       "eco-smart-city",
@@ -3280,7 +3280,7 @@
     "content": "content/articles/gs-e-c.html",
     "relatedArticles": [
       "gs-zeitgeist-city",
-      "thu-thiem-zeit-river"
+      "suro-collection-saigon"
     ],
     "seoTitle": "GS E&C: Nhà Thầu Hàn Quốc Và Thương Hiệu Xi",
     "seoDescription": "GS Engineering & Construction là tập đoàn xây dựng Hàn Quốc hàng đầu, nổi tiếng với thương hiệu nhà ở Xi — biểu tượng căn hộ cao cấp Hàn Quốc.",
@@ -5392,11 +5392,11 @@
   },
   {
     "id": "tt_zeit",
-    "slug": "thu-thiem-zeit-river",
+    "slug": "suro-collection-saigon",
     "status": "stub",
-    "title": "Thủ Thiêm Zeit River",
-    "subtitle": "Zeitgeist · Ven sông · Thủ Thiêm",
-    "icon": "⌚",
+    "title": "Suro Collection Saigon",
+    "subtitle": "Tên cũ Thu Thiem Zeit River · GS E&C · Lô 3-11",
+    "icon": "💠",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
@@ -5404,20 +5404,20 @@
       "vung-loi-thu-thiem",
       "dang-cap-nhat"
     ],
-    "description": "Phân tích chi tiết về dự án ⌚ Thủ Thiêm Zeit River đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "description": "Phân tích chi tiết về dự án 💠 Suro Collection Saigon (GS E&C, tên cũ Thu Thiem Zeit River) đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
     "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
-    "content": "content/articles/thu-thiem-zeit-river.html",
+    "content": "content/articles/suro-collection-saigon.html",
     "relatedArticles": [],
-    "seoTitle": "Thủ Thiêm Zeit River — Zeitgeist · Ven sông · Thủ Thiêm",
-    "seoDescription": "Phân tích chi tiết về dự án ⌚ Thủ Thiêm Zeit River đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "ogImage": "assets/images/og/thu-thiem-zeit-river.jpg",
+    "seoTitle": "Suro Collection Saigon — GS E&C · Tên cũ Thu Thiem Zeit River",
+    "seoDescription": "Phân tích chi tiết về dự án 💠 Suro Collection Saigon (GS E&C, tên cũ Thu Thiem Zeit River) đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "ogImage": "assets/images/og/suro-collection-saigon.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "⌚ Thủ Thiêm Zeit River Zeitgeist · Ven sông · Thủ Thiêm ⌚ Thủ Thiêm Zeit River — Zeitgeist · Ven sông · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án ⌚ Thủ Thiêm Zeit River đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "💠 Suro Collection Saigon GS E&C Tên cũ Thu Thiem Zeit River Lô 3-11 💠 Suro Collection Saigon — GS E&C · Tên cũ Thu Thiem Zeit River🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "tt_zeit"

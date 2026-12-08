@@ -2,6 +2,11 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Kỹ thuật · 08/12/2026 — Sửa lỗi build (chặn deploy từ sáng)
+- `data/articles.json`: hoàn tất đổi slug `thu-thiem-zeit-river` → `suro-collection-saigon` (title, content, ogImage, ảnh OG đã có sẵn) — việc đổi tên dự án này bị bỏ dở từ trước (categories.json, redirects.json, 2 bài liên quan và 3 file công cụ bản đồ đã trỏ sang tên mới nhưng bài gốc chưa đổi theo), khiến build lỗi và Cloudflare không deploy được từ commit sáng nay.
+- `data/categories.json`: bỏ mục trỏ tới bài không tồn tại `bat-day-hay-nam-giu-gia-tri-loi` trong chương "Tư Duy Đầu Tư Bất Động Sản" (badge 6→5 bài).
+- Không liên quan tới nội dung Celesta Gold hay Luật 2026 — lỗi có sẵn trước đó.
+
 ## Nội dung · 08/12/2026 — Công bố bài Celesta Gold
 - `celesta-gold`: chuyển `stub` → `published`. Thêm mục "Góc nhìn nhà tư vấn": Vì sao tôi chọn Celesta Gold, phân tích SWOT (4 góc) và thang điểm đánh giá 1–5 (tổng 3,90/5), theo nội dung Nguyễn Anh Tú gửi.
 - `data/danh-gia/du-an.json`: thêm dữ kiện 29 thẻ (bộ tiêu chí tự đánh giá) cho Celesta Gold, lấy từ bài trên web — chưa có điểm/nhận xét của Tú, cần Tú duyệt và chấm sau.
