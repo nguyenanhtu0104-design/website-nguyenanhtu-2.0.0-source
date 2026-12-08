@@ -6286,7 +6286,7 @@
   {
     "id": "celesta_gold",
     "slug": "celesta-gold",
-    "status": "stub",
+    "status": "published",
     "title": "Celesta Gold",
     "subtitle": "Celesta City · Đang xây dựng · Bàn giao dự kiến Q4/2027",
     "icon": "🏢",
@@ -6301,14 +6301,14 @@
     "thumbnail": "celesta-gold/07",
     "heroImage": "celesta-gold/07",
     "publishedDate": "2026-10-04",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-08",
     "author": "nguyen-anh-tu",
     "content": "content/articles/celesta-gold.html",
     "relatedArticles": [
       "celesta-city"
     ],
     "seoTitle": "Celesta Gold Nguyễn Hữu Thọ: Thông Tin Dự Án",
-    "seoDescription": "Celesta Gold, giai đoạn 3 Khu đô thị CELESTA, Nguyễn Hữu Thọ, Nhà Bè: 420 căn hộ 25 tầng, giá dự kiến 98 triệu/m², chính sách thanh toán, bàn giao dự kiến quý IV/2027.",
+    "seoDescription": "Celesta Gold, giai đoạn 3 Khu đô thị CELESTA, Nguyễn Hữu Thọ, Nhà Bè: 420 căn hộ 25 tầng, giá dự kiến 98 triệu/m², bàn giao dự kiến quý IV/2027.",
     "ogImage": "assets/images/og/celesta-gold.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",

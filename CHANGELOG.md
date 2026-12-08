@@ -2,6 +2,10 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 08/12/2026 — Công bố bài Celesta Gold
+- `celesta-gold`: chuyển `stub` → `published`. Thêm mục "Góc nhìn nhà tư vấn": Vì sao tôi chọn Celesta Gold, phân tích SWOT (4 góc) và thang điểm đánh giá 1–5 (tổng 3,90/5), theo nội dung Nguyễn Anh Tú gửi.
+- `data/danh-gia/du-an.json`: thêm dữ kiện 29 thẻ (bộ tiêu chí tự đánh giá) cho Celesta Gold, lấy từ bài trên web — chưa có điểm/nhận xét của Tú, cần Tú duyệt và chấm sau.
+
 ## Nội dung · 05/12/2026 — Sửa 2 lỗi bài Luật Kinh doanh BĐS 2026
 - `luat-kinh-doanh-bat-dong-san-2026`: sửa "19 tháng" (sai) → "hơn 7 tháng" (từ thông qua 21/11/2026 đến hiệu lực 01/7/2027), ở câu cảnh báo mốc thời gian và dòng timeline cho môi giới/sàn.
 - Sửa dòng "Ủy quyền cho sàn ký hợp đồng" trong bảng so sánh: Luật 2023 (khoản 4 Điều 17) **đã cấm** việc này chứ không phải "không cấm" như bản cũ ghi sai; đổi badge ĐỔI → RÕ HƠN và viết lại nội dung hai cột cho đúng — cái mới ở Luật 2026 là ngoại lệ dự án 2 nhà đầu tư và quy định cấm đẩy trách nhiệm sang sàn/môi giới. Viết lại tiêu đề và đoạn mở mục ② cùng hướng.

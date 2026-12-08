@@ -1,176 +1,362 @@
 {
-  "ghiChu": "Dữ kiện tham khảo (bước 2 của thẻ) và bản đánh giá chi tiết của Tú theo từng dự án. Khoá = slug bài dự án; trong \"the\" và \"chuyenGia.the\", khoá là mã thẻ (A1…F6). Bản đánh giá chi tiết là riêng, KHÔNG lấy từ \"Thang điểm đánh giá 1–5\" trong bài (đó là nhận định tổng quan, giữ nguyên). Mẫu: \"chuyenGia\": {\"duyet\": false, \"ngay\": \"2026-..\", \"the\": {\"A1\": {\"s\": 4, \"nx\": \"nhận xét\"}, ...}}. duyet=false chỉ hiện khi trang chưa công bố.",
-  "nam-mekong-grand-plaza": {
-    "ten": "Nam Mekong Grand Plaza",
-    "khuVuc": "Thành phố mới Bình Dương",
-    "capNhat": "Hồ sơ dự án cập nhật 9/2026",
-    "the": {
-      "A1": {
-        "duKien": [
-          "Chủ đầu tư: Công ty CP Tập đoàn Nam Mê Kông (mã VC3, niêm yết HNX), thành lập 05/05/1993; lĩnh vực bất động sản, năng lượng tái tạo, cảng biển – logistics.",
-          "Tư vấn thiết kế: CDC và DK LAUD Việt Nam. Đơn vị vận hành: CBRE. Tổng thầu: đang cập nhật.",
-          "Hợp đồng mua bán ký trực tiếp với Công ty CP Tập đoàn Nam Mê Kông."
-        ]
-      },
-      "A2": {
-        "duKien": [
-          "Đủ điều kiện bán hàng theo hồ sơ cập nhật 9/2026.",
-          "Vietinbank bảo lãnh nghĩa vụ tài chính của chủ đầu tư với người mua.",
-          "Căn hộ sở hữu lâu dài; người nước ngoài sở hữu 50 năm.",
-          "Tình trạng thế chấp, giải chấp: chưa có trong hồ sơ công khai."
-        ]
-      },
-      "B1": {
-        "duKien": [
-          "Lô A4, vòng xoay WTC Gateway (vòng xoay A1), Thành phố mới Bình Dương.",
-          "Định hướng chức năng của khu vực: xem bài phân tích vùng (liên kết bên dưới)."
-        ],
-        "lienKet": [
-          {
-            "nhan": "Bài phân tích Thành phố mới Bình Dương",
-            "url": "/cam-nang/thanh-pho-moi-binh-duong/"
-          }
-        ]
-      },
-      "B3": {
-        "duKien": [
-          "Theo hồ sơ dự án, tại khối đế và liền kề: trung tâm thương mại 6 tầng, nhà ga metro trung tâm, trung tâm hội nghị triển lãm, quảng trường đi bộ.",
-          "Trong khu vực: Aeon Mall, Hikari, công viên 70 ha, Trung tâm Khoa học – Công nghệ, trường quốc tế. Khoảng cách và thời gian di chuyển: chưa có số liệu."
-        ]
-      },
-      "B5": {
-        "duKien": [
-          "Lô A4, vòng xoay WTC Gateway (vòng xoay A1), Thành phố mới Bình Dương.",
-          "Thời gian di chuyển giờ cao điểm: chưa có số liệu."
-        ]
-      },
-      "B6": {
-        "duKien": [
-          "Theo hồ sơ dự án: nhà ga metro trung tâm nằm cạnh dự án; tuyến metro dự kiến khởi công cuối 2026.",
-          "Mốc hoàn thiện hạ tầng vùng theo kế hoạch: năm 2031."
-        ],
-        "lienKet": [
-          {
-            "nhan": "Bài phân tích Thành phố mới Bình Dương",
-            "url": "/cam-nang/thanh-pho-moi-binh-duong/"
-          }
-        ]
-      },
-      "B8": {
-        "duKien": [
-          "Liền kề: quần thể WTC, trung tâm hội nghị triển lãm, Trung tâm Khoa học – Công nghệ."
-        ]
-      },
-      "D1": {
-        "duKien": [
-          "Giá tham chiếu trung bình 55 triệu/m² thông thủy.",
-          "54 tiện ích nội khu; đơn vị vận hành CBRE."
-        ]
-      },
-      "D2": {
-        "duKien": [
-          "1.622 căn; cơ cấu theo thiết kế: Studio 6,0% · 1PN+ 52,5% · 2PN+ 6,2% · 3PN 10,4% · Penthouse 0,9%."
-        ]
-      },
-      "D3": {
-        "duKien": [
-          "Theo hồ sơ thiết kế: kiến trúc lấy cảm hứng gốm đất nung Bình Dương, mái giật cấp phủ mảng xanh.",
-          "Mật độ xây dựng 57,26%."
-        ]
-      },
-      "D4": {
-        "duKien": [
-          "Chủ đầu tư: Công ty CP Tập đoàn Nam Mê Kông (mã VC3, niêm yết HNX), thành lập 05/05/1993; lĩnh vực bất động sản, năng lượng tái tạo, cảng biển – logistics.",
-          "Tư vấn thiết kế: CDC và DK LAUD Việt Nam. Đơn vị vận hành: CBRE.",
-          "Tiến độ bàn giao và thời gian ra sổ của các dự án trước: chưa có trong hồ sơ."
-        ]
-      },
-      "D5": {
-        "duKien": [
-          "Khu đất 13.095 m²; hệ số sử dụng đất 11,91; mật độ xây dựng 57,26%.",
-          "1.622 căn trong 2 tháp: G1 905 căn (36 căn/sàn tầng 3–23), G2 717 căn (29 căn/sàn tầng 3–23); tối đa 30 tầng.",
-          "12 thang máy chính + 2 thang hàng; chiều cao tầng 3,3 m; hành lang 1,8 m; 50 căn sân vườn tầng 3–4; các tầng 12, 19, 27, 29, 30 cao 6,6 m.",
-          "Số chỗ đậu ô tô và danh mục vật liệu bàn giao: đang cập nhật.",
-          "54 tiện ích nội khu chia 5 nhóm: sống hằng ngày, sức khỏe, gia đình, làm việc, thư giãn."
-        ]
-      },
-      "D6": {
-        "duKien": [
-          "Hệ số sử dụng đất 11,91: 1.622 căn trên khu đất 13.095 m².",
-          "12 thang máy chính + 2 thang hàng cho 2 tháp; số chỗ đậu ô tô đang cập nhật."
-        ]
-      },
-      "E1": {
-        "duKien": [
-          "Mở bán giai đoạn 1 tháng 10/2026; bàn giao dự kiến quý 4/2028.",
-          "Mốc hoàn thiện hạ tầng vùng theo kế hoạch: năm 2031."
-        ]
-      },
-      "E4": {
-        "duKien": [
-          "Liền kề: quần thể WTC, trung tâm hội nghị triển lãm, Trung tâm Khoa học – Công nghệ.",
-          "Quanh vòng xoay A1 có 6 lô đất ở theo quy hoạch; dự án là lô đầu tiên mở bán.",
-          "Tỷ lệ lấp đầy và giá thuê thực tế của các dự án lân cận: chưa có số liệu công bố."
-        ]
-      },
-      "F1": {
-        "duKien": [
-          "Giá tham chiếu trung bình 55 triệu/m² thông thủy.",
-          "Chiết khấu tối đa 9,5%; hỗ trợ lãi vay 24 tháng."
-        ]
-      },
-      "F2": {
-        "duKien": [
-          "5 phương thức thanh toán: chuẩn · vay 30% · vay 20% · thanh toán sớm 70% · thanh toán sớm 95%.",
-          "7 ngân hàng hỗ trợ vay: Vietcombank, MBBank, BIDV, VPBank, VietinBank, ACB, HDBank."
-        ],
-        "lienKet": [
-          {
-            "nhan": "Bảng tính thanh toán Nam Mekong Grand Plaza",
-            "url": "/assets/tools/nam-mekong-bang-tinh/"
-          },
-          {
-            "nhan": "Bản tính tài chính · vay ngân hàng",
-            "url": "/ban-tinh-tai-chinh/"
-          }
-        ],
-        "luaChon": [
-          "Thanh toán chuẩn",
-          "Vay 30%",
-          "Vay 20%",
-          "Thanh toán sớm 70%",
-          "Thanh toán sớm 95%"
-        ]
-      },
-      "F3": {
-        "duKien": [
-          "1.622 căn; cơ cấu theo thiết kế: Studio 6,0% · 1PN+ 52,5% · 2PN+ 6,2% · 3PN 10,4% · Penthouse 0,9%."
-        ],
-        "lienKet": [
-          {
-            "nhan": "Bảng tính thanh toán Nam Mekong Grand Plaza",
-            "url": "/assets/tools/nam-mekong-bang-tinh/"
-          }
-        ]
-      },
-      "B4": {
-        "duKien": [
-          "Theo hồ sơ dự án, tại khối đế và liền kề: trung tâm thương mại 6 tầng, nhà ga metro trung tâm, trung tâm hội nghị triển lãm, quảng trường đi bộ.",
-          "Trong khu vực: Aeon Mall, Hikari, công viên 70 ha, Trung tâm Khoa học – Công nghệ, trường quốc tế. Khoảng cách và thời gian di chuyển: chưa có số liệu."
-        ]
-      },
-      "B7": {
-        "duKien": [
-          "Theo hồ sơ dự án: nhà ga metro trung tâm nằm cạnh dự án; tuyến metro dự kiến khởi công cuối 2026.",
-          "Mốc hoàn thiện hạ tầng vùng theo kế hoạch: năm 2031."
-        ],
-        "lienKet": [
-          {
-            "nhan": "Bài phân tích Thành phố mới Bình Dương",
-            "url": "/cam-nang/thanh-pho-moi-binh-duong/"
-          }
-        ]
-      }
+    "ghiChu": "Dữ kiện tham khảo (bước 2 của thẻ) và bản đánh giá chi tiết của Tú theo từng dự án. Khoá = slug bài dự án; trong \"the\" và \"chuyenGia.the\", khoá là mã thẻ (A1…F6). Bản đánh giá chi tiết là riêng, KHÔNG lấy từ \"Thang điểm đánh giá 1–5\" trong bài (đó là nhận định tổng quan, giữ nguyên). Mẫu: \"chuyenGia\": {\"duyet\": false, \"ngay\": \"2026-..\", \"the\": {\"A1\": {\"s\": 4, \"nx\": \"nhận xét\"}, ...}}. duyet=false chỉ hiện khi trang chưa công bố.",
+    "nam-mekong-grand-plaza": {
+        "ten": "Nam Mekong Grand Plaza",
+        "khuVuc": "Thành phố mới Bình Dương",
+        "capNhat": "Hồ sơ dự án cập nhật 9/2026",
+        "the": {
+            "A1": {
+                "duKien": [
+                    "Chủ đầu tư: Công ty CP Tập đoàn Nam Mê Kông (mã VC3, niêm yết HNX), thành lập 05/05/1993; lĩnh vực bất động sản, năng lượng tái tạo, cảng biển – logistics.",
+                    "Tư vấn thiết kế: CDC và DK LAUD Việt Nam. Đơn vị vận hành: CBRE. Tổng thầu: đang cập nhật.",
+                    "Hợp đồng mua bán ký trực tiếp với Công ty CP Tập đoàn Nam Mê Kông."
+                ]
+            },
+            "A2": {
+                "duKien": [
+                    "Đủ điều kiện bán hàng theo hồ sơ cập nhật 9/2026.",
+                    "Vietinbank bảo lãnh nghĩa vụ tài chính của chủ đầu tư với người mua.",
+                    "Căn hộ sở hữu lâu dài; người nước ngoài sở hữu 50 năm.",
+                    "Tình trạng thế chấp, giải chấp: chưa có trong hồ sơ công khai."
+                ]
+            },
+            "B1": {
+                "duKien": [
+                    "Lô A4, vòng xoay WTC Gateway (vòng xoay A1), Thành phố mới Bình Dương.",
+                    "Định hướng chức năng của khu vực: xem bài phân tích vùng (liên kết bên dưới)."
+                ],
+                "lienKet": [
+                    {
+                        "nhan": "Bài phân tích Thành phố mới Bình Dương",
+                        "url": "/cam-nang/thanh-pho-moi-binh-duong/"
+                    }
+                ]
+            },
+            "B3": {
+                "duKien": [
+                    "Theo hồ sơ dự án, tại khối đế và liền kề: trung tâm thương mại 6 tầng, nhà ga metro trung tâm, trung tâm hội nghị triển lãm, quảng trường đi bộ.",
+                    "Trong khu vực: Aeon Mall, Hikari, công viên 70 ha, Trung tâm Khoa học – Công nghệ, trường quốc tế. Khoảng cách và thời gian di chuyển: chưa có số liệu."
+                ]
+            },
+            "B5": {
+                "duKien": [
+                    "Lô A4, vòng xoay WTC Gateway (vòng xoay A1), Thành phố mới Bình Dương.",
+                    "Thời gian di chuyển giờ cao điểm: chưa có số liệu."
+                ]
+            },
+            "B6": {
+                "duKien": [
+                    "Theo hồ sơ dự án: nhà ga metro trung tâm nằm cạnh dự án; tuyến metro dự kiến khởi công cuối 2026.",
+                    "Mốc hoàn thiện hạ tầng vùng theo kế hoạch: năm 2031."
+                ],
+                "lienKet": [
+                    {
+                        "nhan": "Bài phân tích Thành phố mới Bình Dương",
+                        "url": "/cam-nang/thanh-pho-moi-binh-duong/"
+                    }
+                ]
+            },
+            "B8": {
+                "duKien": [
+                    "Liền kề: quần thể WTC, trung tâm hội nghị triển lãm, Trung tâm Khoa học – Công nghệ."
+                ]
+            },
+            "D1": {
+                "duKien": [
+                    "Giá tham chiếu trung bình 55 triệu/m² thông thủy.",
+                    "54 tiện ích nội khu; đơn vị vận hành CBRE."
+                ]
+            },
+            "D2": {
+                "duKien": [
+                    "1.622 căn; cơ cấu theo thiết kế: Studio 6,0% · 1PN+ 52,5% · 2PN+ 6,2% · 3PN 10,4% · Penthouse 0,9%."
+                ]
+            },
+            "D3": {
+                "duKien": [
+                    "Theo hồ sơ thiết kế: kiến trúc lấy cảm hứng gốm đất nung Bình Dương, mái giật cấp phủ mảng xanh.",
+                    "Mật độ xây dựng 57,26%."
+                ]
+            },
+            "D4": {
+                "duKien": [
+                    "Chủ đầu tư: Công ty CP Tập đoàn Nam Mê Kông (mã VC3, niêm yết HNX), thành lập 05/05/1993; lĩnh vực bất động sản, năng lượng tái tạo, cảng biển – logistics.",
+                    "Tư vấn thiết kế: CDC và DK LAUD Việt Nam. Đơn vị vận hành: CBRE.",
+                    "Tiến độ bàn giao và thời gian ra sổ của các dự án trước: chưa có trong hồ sơ."
+                ]
+            },
+            "D5": {
+                "duKien": [
+                    "Khu đất 13.095 m²; hệ số sử dụng đất 11,91; mật độ xây dựng 57,26%.",
+                    "1.622 căn trong 2 tháp: G1 905 căn (36 căn/sàn tầng 3–23), G2 717 căn (29 căn/sàn tầng 3–23); tối đa 30 tầng.",
+                    "12 thang máy chính + 2 thang hàng; chiều cao tầng 3,3 m; hành lang 1,8 m; 50 căn sân vườn tầng 3–4; các tầng 12, 19, 27, 29, 30 cao 6,6 m.",
+                    "Số chỗ đậu ô tô và danh mục vật liệu bàn giao: đang cập nhật.",
+                    "54 tiện ích nội khu chia 5 nhóm: sống hằng ngày, sức khỏe, gia đình, làm việc, thư giãn."
+                ]
+            },
+            "D6": {
+                "duKien": [
+                    "Hệ số sử dụng đất 11,91: 1.622 căn trên khu đất 13.095 m².",
+                    "12 thang máy chính + 2 thang hàng cho 2 tháp; số chỗ đậu ô tô đang cập nhật."
+                ]
+            },
+            "E1": {
+                "duKien": [
+                    "Mở bán giai đoạn 1 tháng 10/2026; bàn giao dự kiến quý 4/2028.",
+                    "Mốc hoàn thiện hạ tầng vùng theo kế hoạch: năm 2031."
+                ]
+            },
+            "E4": {
+                "duKien": [
+                    "Liền kề: quần thể WTC, trung tâm hội nghị triển lãm, Trung tâm Khoa học – Công nghệ.",
+                    "Quanh vòng xoay A1 có 6 lô đất ở theo quy hoạch; dự án là lô đầu tiên mở bán.",
+                    "Tỷ lệ lấp đầy và giá thuê thực tế của các dự án lân cận: chưa có số liệu công bố."
+                ]
+            },
+            "F1": {
+                "duKien": [
+                    "Giá tham chiếu trung bình 55 triệu/m² thông thủy.",
+                    "Chiết khấu tối đa 9,5%; hỗ trợ lãi vay 24 tháng."
+                ]
+            },
+            "F2": {
+                "duKien": [
+                    "5 phương thức thanh toán: chuẩn · vay 30% · vay 20% · thanh toán sớm 70% · thanh toán sớm 95%.",
+                    "7 ngân hàng hỗ trợ vay: Vietcombank, MBBank, BIDV, VPBank, VietinBank, ACB, HDBank."
+                ],
+                "lienKet": [
+                    {
+                        "nhan": "Bảng tính thanh toán Nam Mekong Grand Plaza",
+                        "url": "/assets/tools/nam-mekong-bang-tinh/"
+                    },
+                    {
+                        "nhan": "Bản tính tài chính · vay ngân hàng",
+                        "url": "/ban-tinh-tai-chinh/"
+                    }
+                ],
+                "luaChon": [
+                    "Thanh toán chuẩn",
+                    "Vay 30%",
+                    "Vay 20%",
+                    "Thanh toán sớm 70%",
+                    "Thanh toán sớm 95%"
+                ]
+            },
+            "F3": {
+                "duKien": [
+                    "1.622 căn; cơ cấu theo thiết kế: Studio 6,0% · 1PN+ 52,5% · 2PN+ 6,2% · 3PN 10,4% · Penthouse 0,9%."
+                ],
+                "lienKet": [
+                    {
+                        "nhan": "Bảng tính thanh toán Nam Mekong Grand Plaza",
+                        "url": "/assets/tools/nam-mekong-bang-tinh/"
+                    }
+                ]
+            },
+            "B4": {
+                "duKien": [
+                    "Theo hồ sơ dự án, tại khối đế và liền kề: trung tâm thương mại 6 tầng, nhà ga metro trung tâm, trung tâm hội nghị triển lãm, quảng trường đi bộ.",
+                    "Trong khu vực: Aeon Mall, Hikari, công viên 70 ha, Trung tâm Khoa học – Công nghệ, trường quốc tế. Khoảng cách và thời gian di chuyển: chưa có số liệu."
+                ]
+            },
+            "B7": {
+                "duKien": [
+                    "Theo hồ sơ dự án: nhà ga metro trung tâm nằm cạnh dự án; tuyến metro dự kiến khởi công cuối 2026.",
+                    "Mốc hoàn thiện hạ tầng vùng theo kế hoạch: năm 2031."
+                ],
+                "lienKet": [
+                    {
+                        "nhan": "Bài phân tích Thành phố mới Bình Dương",
+                        "url": "/cam-nang/thanh-pho-moi-binh-duong/"
+                    }
+                ]
+            }
+        }
+    },
+    "celesta-gold": {
+        "ten": "Celesta Gold",
+        "khuVuc": "Trục Nguyễn Hữu Thọ – Thương Cảng Hiệp Phước",
+        "capNhat": "Dữ kiện lấy từ bài trên web, cập nhật 08/12/2026 — Tú duyệt lại trước khi chấm điểm",
+        "the": {
+            "A1": {
+                "duKien": [
+                    "Chủ đầu tư: Công ty Cổ phần Địa ốc Nhà Bè (theo thông tin tại lễ khởi công).",
+                    "Liên danh phát triển: Keppel – Phú Long – Nomura Real Estate Vietnam; đây là giai đoạn 3 của Khu đô thị CELESTA.",
+                    "Tổng thầu Coteccons; thang máy KONE; cơ điện Kurihara Vietnam; nhôm kính mặt dựng Tacheng (theo brochure).",
+                    "Pháp nhân đứng tên trên hợp đồng mua bán: chưa có trong bài."
+                ]
+            },
+            "A2": {
+                "duKien": [
+                    "Dự án đã khởi công 07/05/2026.",
+                    "Mật độ xây dựng 35% theo trang tổng hợp CafeLand — chưa phải số liệu chính thức.",
+                    "Quy hoạch 1/500, giấy phép xây dựng, văn bản đủ điều kiện bán nhà ở hình thành trong tương lai: chưa có trong bài.",
+                    "Loại đất, thời hạn sử dụng, tình trạng thế chấp/giải chấp: chưa có trong bài."
+                ]
+            },
+            "B1": {
+                "duKien": [
+                    "Mặt tiền đường Nguyễn Hữu Thọ, trong Khu đô thị CELESTA (quy hoạch khoảng 6,2 ha theo brochure), Nhà Bè, TP.HCM — khu Nam Sài Gòn."
+                ],
+                "lienKet": [
+                    {
+                        "nhan": "Bài tổng thể Celesta City",
+                        "url": "/cam-nang/celesta-city/"
+                    }
+                ]
+            },
+            "B2": {
+                "duKien": [
+                    "Brochure nhấn mạnh vị trí gần Phú Mỹ Hưng.",
+                    "Mật độ dân số phường/xã, các khu dân cư cụ thể quanh khu: chưa có trong bài."
+                ]
+            },
+            "B3": {
+                "duKien": [
+                    "Theo bảng chú thích brochure, nhóm tiện ích 5–10 phút: Bệnh viện Nhà Bè, Trường Victoria, Menas Mall, SC VivoCity, Tâm Anh, Wellspring, RMIT, Đại học Tôn Đức Thắng, trạm metro số 4 (tương lai).",
+                    "Nhóm tiện ích 10–15 phút: Crescent Mall, FV, Lotte Mart, SECC, Saigon Centre, Chợ Bến Thành, Nhà thờ Đức Bà, Bệnh viện Tâm Đức, Phương Nam."
+                ]
+            },
+            "B4": {
+                "duKien": [
+                    "Thời gian di chuyển theo sơ đồ brochure: nhóm tiện ích 5–10 phút và 10–15 phút nêu ở B3.",
+                    "Sân bay quốc tế Long Thành: khoảng 45 phút qua đường Bến Lức – Long Thành (phụ thuộc hạ tầng liên vùng hoàn thành)."
+                ]
+            },
+            "B5": {
+                "duKien": [
+                    "Bàn giao dự kiến quý IV/2027 (theo Keppel).",
+                    "Tuyến metro số 4 chạy dọc Nguyễn Hữu Thọ hiện chưa vận hành — brochure liệt kê là hạ tầng tương lai.",
+                    "Tuyến xe buýt đang vận hành: chưa có trong bài."
+                ]
+            },
+            "B6": {
+                "duKien": [
+                    "Hạ tầng brochure nêu sẽ hưởng lợi: Vành đai 3, cầu Phú Mỹ 2, cầu Thủ Thiêm 4, mở rộng đường Nguyễn Hữu Thọ, cầu Cần Giờ, cầu vượt biển Cần Giờ – Vũng Tàu, tuyến metro số 4 — đang ở các giai đoạn khác nhau (đang sử dụng, đang xây dựng, dự kiến).",
+                    "Mốc hoàn thành cụ thể từng công trình: chưa có trong bài."
+                ]
+            },
+            "B7": {
+                "duKien": [
+                    "Mặt tiền đường Nguyễn Hữu Thọ.",
+                    "Theo brochure, dự án được kỳ vọng hưởng lợi từ Vành đai 3, cầu Phú Mỹ 2, cầu Thủ Thiêm 4, cầu Cần Giờ, cầu vượt biển Cần Giờ – Vũng Tàu, tuyến metro số 4.",
+                    "Sân bay quốc tế Long Thành qua đường Bến Lức – Long Thành, khoảng 45 phút theo sơ đồ brochure."
+                ]
+            },
+            "B8": {
+                "duKien": [
+                    "Khoảng cách tới các vùng việc làm, học tập lớn: chưa có trong bài."
+                ]
+            },
+            "C1": {
+                "duKien": [
+                    "Theo brochure: chuyển đổi đường đô thị Nguyễn Hữu Thọ, tuyến metro số 4, hệ thống chống ngập, Vành đai 3, cầu Phú Mỹ 2, cầu Thủ Thiêm 4, cầu Cần Giờ, cầu vượt biển Cần Giờ – Vũng Tàu."
+                ]
+            },
+            "C2": {
+                "duKien": [
+                    "Mốc hoàn thành chính thức của từng công trình hạ tầng trên: chưa có trong bài."
+                ]
+            },
+            "C3": {
+                "duKien": [
+                    "Bài ghi các hạ tầng trên \"ở các giai đoạn khác nhau (đang sử dụng, đang xây dựng, dự kiến)\"; khuyến nghị tách phần đang dùng được khỏi phần dự kiến khi đánh giá.",
+                    "Khoảng cách cụ thể từ dự án tới từng công trình: chưa có trong bài."
+                ]
+            },
+            "C4": {
+                "duKien": [
+                    "Nguồn thông tin quy hoạch trong bài là brochure của chủ đầu tư (nguồn quảng bá), không phải văn bản nhà nước hay đề xuất tư vấn độc lập."
+                ]
+            },
+            "D1": {
+                "duKien": [
+                    "Giá dự kiến khoảng 98 triệu đồng/m² (ghi nhận tại sự kiện kickoff phân khu căn hộ thứ 3).",
+                    "Chứng nhận BCA Green Mark Gold (Singapore); giải \"Best Well-Being Condo Development\" PropertyGuru Vietnam Property Awards (theo brochure).",
+                    "Đơn vị vận hành cụ thể: chưa công bố — chính sách tặng 2 năm miễn phí quản lý tiêu chuẩn 5 sao."
+                ]
+            },
+            "D2": {
+                "duKien": [
+                    "420 căn hộ 1–4 phòng ngủ; tỷ lệ từng loại căn chưa công bố.",
+                    "Diện tích tim tường 51,9–147,3 m² tuỳ loại căn; giá dự kiến khoảng 98 triệu đồng/m²."
+                ]
+            },
+            "D3": {
+                "duKien": [
+                    "Mật độ xây dựng 35% theo CafeLand — chưa phải số liệu chính thức.",
+                    "Hơn 50 tiện ích nội khu; hồ bơi điện phân muối dài 50 m; bên cạnh dự án có kênh nước.",
+                    "Khối đế thương mại tách riêng lối vào cư dân và lối vào thương mại để giữ riêng tư (theo brochure)."
+                ]
+            },
+            "D4": {
+                "duKien": [
+                    "Ba đơn vị phát triển: Keppel, Phú Long, Nomura Real Estate Vietnam (giới thiệu trong brochure).",
+                    "Tổng thầu Coteccons.",
+                    "Các dự án đã bàn giao, tiến độ thực tế so với cam kết, thời gian ra sổ của các đơn vị này: chưa có trong bài."
+                ]
+            },
+            "D5": {
+                "duKien": [
+                    "Ý tưởng kiến trúc AWP Architects, nội thất Ong & Ong, cảnh quan Belt Collins, hoàn thiện nội thất Takashimaya Interior; ý tưởng lấy cảm hứng từ El Dorado (theo Keppel).",
+                    "Chứng nhận BCA Green Mark Gold; giải PropertyGuru \"Best Well-Being Condo Development\" (theo brochure)."
+                ]
+            },
+            "D6": {
+                "duKien": [
+                    "Mật độ xây dựng 35% theo nguồn chưa chính thức (CafeLand).",
+                    "Số căn mỗi thang máy, chỗ đậu xe, hướng nắng, khoảng cách giữa hai khối tháp: chưa có trong bài."
+                ]
+            },
+            "E1": {
+                "duKien": [
+                    "Dự án khởi công 07/05/2026, đang thi công phần móng và tầng hầm theo ảnh công trường (ảnh không ghi ngày chụp).",
+                    "Lịch sử giá khu vực: chưa có trong bài."
+                ]
+            },
+            "E2": {
+                "duKien": [
+                    "Theo brochure, khu vực kỳ vọng hưởng lợi từ Vành đai 3, các cầu mới (Phú Mỹ 2, Thủ Thiêm 4, Cần Giờ, cầu vượt biển Cần Giờ – Vũng Tàu), tuyến metro số 4 và chuyển đổi đường đô thị Nguyễn Hữu Thọ."
+                ]
+            },
+            "E3": {
+                "duKien": [
+                    "Số lượng sản phẩm căn hộ tương tự trong khu vực để so sánh: chưa có trong bài."
+                ]
+            },
+            "E4": {
+                "duKien": [
+                    "Tốc độ tăng dân số khu vực, khu việc làm lân cận, giá thuê và thời gian rao bán ở dự án lân cận: chưa có trong bài."
+                ]
+            },
+            "F1": {
+                "duKien": [
+                    "Giá dự kiến khoảng 98 triệu đồng/m² (ghi nhận tại kickoff); chủ đầu tư chưa công bố bảng giá chính thức; một số trang tổng hợp ghi mức tham khảo quanh 100 triệu đồng/m². Brochure không nêu giá.",
+                    "Giá 3 dự án cùng phân khúc gần nhất để so sánh: chưa có trong bài."
+                ]
+            },
+            "F2": {
+                "duKien": [
+                    "Theo ghi nhận tại thời điểm kickoff (11/2026): thanh toán 5% khi ký HĐMB; thanh toán nhanh 50% nhận cashback 7%; vốn tự có 20% nhận nhà, hỗ trợ vay đến 75%, hỗ trợ lãi suất 36 tháng, bàn giao nhà sau 12 tháng; ưu đãi 2% cho khách booking sớm; tặng 2 năm miễn phí quản lý tiêu chuẩn 5 sao.",
+                    "Chính sách có thể thay đổi theo thông báo của chủ đầu tư; cách tính cashback và lịch các đợt trung gian chưa có văn bản để đối chiếu."
+                ]
+            },
+            "F3": {
+                "duKien": [
+                    "Bảng giá theo từng loại căn: chưa công bố chính thức.",
+                    "Tỷ lệ từng loại căn (1–4 phòng ngủ) trong 420 căn: chưa công bố."
+                ]
+            },
+            "F5": {
+                "duKien": [
+                    "Thời gian bán lại trung bình ở khu vực, khả năng thế chấp tài sản: chưa có trong bài."
+                ]
+            },
+            "F6": {
+                "duKien": [
+                    "Dự án cùng khu vực, cùng tầm giá; lợi suất các kênh đầu tư khác: chưa có trong bài."
+                ]
+            }
+        }
     }
-  }
 }
