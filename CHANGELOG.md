@@ -2,20 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## 2.83.1 · 08/12/2026 — Bản đồ: cập nhật vị trí ga Metro số 2 Bình Dương, rà các tuyến khác
-- **Tú giao:** "Tuyến metro số 2 Bình Dương có sự cập nhật về các vị trí nhà ga… Dò luôn các tuyến khác."
-- **Metro số 2 Thủ Dầu Một – TP.HCM:** theo phương án tuyến được chấp thuận (QĐ 6569/QĐ-UBND ngày 3/10/2026), ga đầu C0 dùng chung khu vực ga S5 của Tuyến 1 Bình Dương trên đường Hùng Vương. Bỏ đoạn nối thẳng lên ga S4 vẽ trước đây; đặt C0 trùng S5. Đặt lại tên ga theo mô tả được duyệt: C14 trước depot Hiệp Bình Phước, C20 nút Xô Viết Nghệ Tĩnh – Nguyễn Cửu Vân, C23 nút Nguyễn Thị Minh Khai – CMT8. Số liệu: 17,7 km trên cao (11 ga), 15,5 km ngầm (13 ga). Thêm ga trung chuyển. Đối chiếu ga với mốc OpenStreetMap (Thanh Lễ, Lotte Mart, chợ đầu mối Thủ Đức, Hoa Lư, Nhà văn hóa Thanh Niên, Tao Đàn): lệch 100–400 m quanh mốc, trong mức mô tả.
-- **Tuyến TP mới Bình Dương – Suối Tiên:** theo ĐTM 10/2026 và báo cáo Sở Xây dựng 11/2026, tuyến kết thúc tại ga S17 (Đông Hòa), cách ga Bến xe Suối Tiên khoảng 1,9 km. Bỏ đoạn nối ước lượng S17 → Suối Tiên; ghi rõ Báo Chính phủ (3/10/2026) vẫn ghi đến Bến xe Suối Tiên, nguồn còn vênh. Ghi việc ga S2 dời khoảng 500 m, S5 dời khoảng 630 m so với tiền khả thi (bản vẽ đã theo vị trí mới). Chiều dài 30,7 km, hai depot Phú Chánh và Bình Thắng, mốc bồi thường 25/12/2026 và bàn giao mặt bằng 30/1/2027.
-- **Các tuyến khác (chỉ cập nhật tình trạng, không đổi vị trí ga):** Tuyến 6 có thể chậm khởi công (vướng đất quốc phòng); Tham Lương – An Hạ dời mốc sang quý I/2027; Thủ Thiêm – Long Thành 46,4 km, 18 ga, giai đoạn 1 xây 14 ga; Bến Thành – Thủ Thiêm ký hợp đồng BT trong 12/2026; Tuyến 4 dự kiến khởi công quý II/2027; Bến Thành – Cần Giờ một số hạng mục chậm khoảng 10%. Tuyến 1, Tuyến 2 Bến Thành – Tham Lương: không có thay đổi.
-- Nguồn: Trung tâm Báo chí TP.HCM, Tuổi Trẻ, Znews (6/10/2026); CafeLand (4/11/2026); Reatimes (1/12/2026); Dân trí (2/12/2026); HouseZy.
+## Nội dung · 05/12/2026 — Sửa 2 lỗi bài Luật Kinh doanh BĐS 2026
+- `luat-kinh-doanh-bat-dong-san-2026`: sửa "19 tháng" (sai) → "hơn 7 tháng" (từ thông qua 21/11/2026 đến hiệu lực 01/7/2027), ở câu cảnh báo mốc thời gian và dòng timeline cho môi giới/sàn.
+- Sửa dòng "Ủy quyền cho sàn ký hợp đồng" trong bảng so sánh: Luật 2023 (khoản 4 Điều 17) **đã cấm** việc này chứ không phải "không cấm" như bản cũ ghi sai; đổi badge ĐỔI → RÕ HƠN và viết lại nội dung hai cột cho đúng — cái mới ở Luật 2026 là ngoại lệ dự án 2 nhà đầu tư và quy định cấm đẩy trách nhiệm sang sàn/môi giới. Viết lại tiêu đề và đoạn mở mục ② cùng hướng.
 
-## Nội dung · 05/12/2026 (2) — GS E&C: biên soạn lại giá trị cốt lõi; Thủ Thiêm Zeit River đổi tên Suro Collection Saigon
-- **Tú giao:** biên soạn giá trị cốt lõi GS E&C (lịch sử, hệ sinh thái, năng lực lõi, định vị phân khúc, giá trị cho khách hàng) từ bộ dữ liệu `gs_enc_suro_dataset`; đổi tên dự án Thủ Thiêm Zeit River thành Suro Collection Saigon.
-- Bài `gs-e-c` viết lại theo khung trang CĐT mẫu Gamuda Land: 5 trụ cột, dòng thời gian 1969 → 2026, hệ sinh thái, hệ giá trị 2 + 4 (tuyên ngôn 7/2024), năng lực lõi, Xi · Zeitgeist · SURO, giá trị cho khách hàng, SWOT, khuyến nghị, nguồn. Thêm `facts`. Đã đối chiếu nguồn: bỏ các mục trong bộ dữ liệu không kiểm chứng được hoặc sai (Laguna Lăng Cô thuộc Banyan Tree; Nghi Sơn, cao tốc Hà Nội – Hải Phòng, nhà máy LG Hải Phòng, AI Home/Clima System/IX Wall chưa có nguồn đối chiếu). Tên SURO Premia cho lô 3-7 ghi rõ là thông tin thị trường.
-- Đổi slug `thu-thiem-zeit-river` → `suro-collection-saigon` (bài đang `stub`, chưa nằm trong khóa URL), thêm 301 ở `data/redirects.json`, ảnh OG mới; cập nhật menu CH.04, bài Vùng Thủ Thiêm, `project-inventory.json`, sa bàn vùng Trung tâm và bản đồ dự án (toạ độ lấy theo sa bàn vùng, bỏ cờ ước lượng). Xoá `content/articles/thu-thiem-zeit-river.html` (đã chuyển tên).
-
-## Nội dung · 05/12/2026 — Bài mới: Bắt Đáy Hay Nắm Giữ Giá Trị Lõi?
-- Thêm `/cam-nang/bat-day-hay-nam-giu-gia-tri-loi/` vào CH.03 Tư Duy Đầu Tư Bất Động Sản, biên tập từ bài Tú gửi; không thêm số liệu mới. Cập nhật nhãn số bài của chương.
+## Nội dung · 05/12/2026 — Công bố Nhật san kỳ 8
+- Thêm `publications/nhat-san/2026-12-07-so-08/` (`trang-thai: cong-bo`): Luật Kinh doanh BĐS sửa đổi (booking, khoản 5% cuối hợp đồng, sáu nhóm điều khoản bất lợi), bàn luận vì sao Đông Nam Bộ cần cả Long Thành và Tân Sơn Nhất, ba dự án theo dõi (Salacia Villas, Blanca City, SkySOLIS). Thêm ảnh ba dự án, 3 sơ đồ minh họa mục luật (dòng tiền, hai khoản 5%, sáu nhóm điều khoản) và biểu đồ so sánh công suất hai sân bay, kèm bìa.
 
 ## 2.83.0 · 05/12/2026 — Waterpoint: thêm Rivera Nagomi, dựng lại Park Village, nền vệ tinh ít mây
 - **Tú giao** (04–05/12): nền bản đồ mờ do mây; thêm Rivera Nagomi; thử nền Google Maps; đo lại vị trí từng căn.

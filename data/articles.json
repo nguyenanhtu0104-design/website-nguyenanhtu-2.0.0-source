@@ -547,7 +547,7 @@
     "relatedArticles": [
       "metropole-thu-thiem",
       "sun-thu-thiem-2c",
-      "suro-collection-saigon",
+      "thu-thiem-zeit-river",
       "the-empire-city",
       "the-river-thu-thiem",
       "eco-smart-city",
@@ -3264,53 +3264,34 @@
     "slug": "gs-e-c",
     "status": "published",
     "title": "GS E&C",
-    "subtitle": "Tổng thầu 55 năm · 2 + 4 giá trị cốt lõi · Xi · Zeitgeist · SURO",
+    "subtitle": "Kỹ thuật Hàn Quốc · Xi branding · GS Metrocity · Chất lượng bền vững",
     "icon": "🇰🇷",
     "category": "nha-phat-trien",
     "parent": null,
     "tags": [
       "nha-phat-trien"
     ],
-    "description": "GS E&C thành lập năm 1969, từ tổng thầu kỹ thuật thành nhà phát triển bất động sản; tại Việt Nam từ 2004 và nay đưa thương hiệu SURO vào Thủ Thiêm.",
+    "description": "GS Engineering & Construction là tập đoàn xây dựng Hàn Quốc hàng đầu, nổi tiếng với thương hiệu nhà ở Xi — biểu tượng căn hộ cao cấp Hàn Quốc.",
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-05",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/gs-e-c.html",
     "relatedArticles": [
-      "suro-collection-saigon",
       "gs-zeitgeist-city",
-      "vung-loi-thu-thiem"
+      "thu-thiem-zeit-river"
     ],
-    "seoTitle": "GS E&C: Giá Trị Cốt Lõi, Xi Và Thương Hiệu SURO",
-    "seoDescription": "Lịch sử, hệ sinh thái, năng lực lõi và định vị phân khúc của GS E&C tại Việt Nam: Xi Riverview Palace, Zeitgeist Nhà Bè, Suro Collection Saigon.",
+    "seoTitle": "GS E&C: Nhà Thầu Hàn Quốc Và Thương Hiệu Xi",
+    "seoDescription": "GS Engineering & Construction là tập đoàn xây dựng Hàn Quốc hàng đầu, nổi tiếng với thương hiệu nhà ở Xi — biểu tượng căn hộ cao cấp Hàn Quốc.",
     "ogImage": "assets/images/og/gs-e-c.jpg",
     "section": "🏗️ Giá Trị Cốt Lõi CĐT",
     "accent": "#9b72cf",
-    "searchKeywords": "GS E&C GS Engineering Construction Hàn Quốc chủ đầu tư giá trị cốt lõi sứ mệnh Customer Trust tự chủ trách nhiệm chính trực hướng tương lai chuyên nghiệp lịch sử 1969 Lucky Development LG GS Group hệ sinh thái tổng thầu EPC năng lực lõi Xi Riverview Palace Thảo Điền Zeitgeist Nhà Bè 349ha River County VGSE VGSI GAYA Singapore SURO Suro Collection Saigon Thu Thiem Zeit River Suro Premia lô 3-11 3-7 3-3 Thủ Thiêm cầu Vàm Cống Metro số 1 Phạm Văn Đồng Xi S&D",
+    "searchKeywords": "GS E&C Hàn Quốc Xi Riverview Palace GS Metrocity Nhà Bè kỹ thuật xây dựng FDI Hàn Quốc expat yield",
     "legacy": {
       "source": "v57",
       "panelId": "dev_gs"
-    },
-    "facts": [
-      {
-        "n": "1969",
-        "l": "năm thành lập"
-      },
-      {
-        "n": "2004",
-        "l": "có mặt tại Việt Nam"
-      },
-      {
-        "n": "349 ha",
-        "l": "đại đô thị Zeitgeist Nhà Bè"
-      },
-      {
-        "n": "3 lô",
-        "l": "quỹ đất Thủ Thiêm 3-3 · 3-7 · 3-11"
-      }
-    ]
+    }
   },
   {
     "id": "dev_trungthu",
@@ -5411,11 +5392,11 @@
   },
   {
     "id": "tt_zeit",
-    "slug": "suro-collection-saigon",
+    "slug": "thu-thiem-zeit-river",
     "status": "stub",
-    "title": "Suro Collection Saigon",
-    "subtitle": "Tên cũ Thu Thiem Zeit River · GS E&C · Lô 3-11 Thủ Thiêm",
-    "icon": "💠",
+    "title": "Thủ Thiêm Zeit River",
+    "subtitle": "Zeitgeist · Ven sông · Thủ Thiêm",
+    "icon": "⌚",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
@@ -5423,23 +5404,20 @@
       "vung-loi-thu-thiem",
       "dang-cap-nhat"
     ],
-    "description": "Suro Collection Saigon, tên cũ Thu Thiem Zeit River, là dự án căn hộ của GS E&C tại lô 3-11 Thủ Thiêm; phân tích chi tiết đang được biên soạn.",
+    "description": "Phân tích chi tiết về dự án ⌚ Thủ Thiêm Zeit River đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-05",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
-    "content": "content/articles/suro-collection-saigon.html",
-    "relatedArticles": [
-      "gs-e-c",
-      "vung-loi-thu-thiem"
-    ],
-    "seoTitle": "Suro Collection Saigon (Thu Thiem Zeit River)",
-    "seoDescription": "Suro Collection Saigon, tên cũ Thu Thiem Zeit River, là dự án căn hộ của GS E&C tại lô 3-11 Thủ Thiêm; phân tích chi tiết đang được biên soạn.",
-    "ogImage": "assets/images/og/suro-collection-saigon.jpg",
+    "content": "content/articles/thu-thiem-zeit-river.html",
+    "relatedArticles": [],
+    "seoTitle": "Thủ Thiêm Zeit River — Zeitgeist · Ven sông · Thủ Thiêm",
+    "seoDescription": "Phân tích chi tiết về dự án ⌚ Thủ Thiêm Zeit River đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "ogImage": "assets/images/og/thu-thiem-zeit-river.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Suro Collection Saigon SURO GS E&C Thu Thiem Zeit River Thủ Thiêm Zeit River Zeit River lô 3-11 Nguyễn Cơ Thạch Thủ Thiêm VGSE GAYA căn hộ cao cấp ven sông Sài Gòn",
+    "searchKeywords": "⌚ Thủ Thiêm Zeit River Zeitgeist · Ven sông · Thủ Thiêm ⌚ Thủ Thiêm Zeit River — Zeitgeist · Ven sông · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án ⌚ Thủ Thiêm Zeit River đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "tt_zeit"
@@ -8153,7 +8131,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-11-27",
-    "updatedDate": "2026-11-27",
+    "updatedDate": "2026-12-05",
     "author": "nguyen-anh-tu",
     "content": "content/articles/luat-kinh-doanh-bat-dong-san-2026.html",
     "relatedArticles": [
@@ -8166,41 +8144,6 @@
     "section": "⚖️ Pháp Luật & Quy Định",
     "accent": "#5280c8",
     "searchKeywords": "Luật Kinh doanh bất động sản sửa đổi 2026 Quốc hội thông qua 21/11/2026 hiệu lực 01/7/2027 10 chương 63 điều cấm thu tiền giữ chỗ booking phiếu thiện chí phí ưu tiên huy động vốn trá hình cấm ủy quyền ký hợp đồng đặt cọc 5% đặt cọc thanh toán 30% 70% 95% trần trước khi có sổ bảo lãnh ngân hàng quyền lựa chọn thư bảo lãnh tài khoản phong tỏa bị rút hợp đồng mẫu điều khoản bị cấm mã định danh điện tử bất động sản chứng chỉ môi giới chuyển nhượng dự án UBND cấp tỉnh nghĩa vụ tài chính về đất điều tiết thị trường người nước ngoài tỷ lệ diện tích sàn vốn chủ sở hữu 20% 15% 50 ngày cấp giấy chứng nhận Luật 29/2023/QH15 chuyển tiếp Đông Nam Bộ TP.HCM Bình Dương Đồng Nai",
-    "legacy": null
-  },
-  {
-    "id": "bat_day_hay_nam_giu_gia_tri_loi",
-    "slug": "bat-day-hay-nam-giu-gia-tri-loi",
-    "status": "published",
-    "title": "Bắt Đáy Hay Nắm Giữ Giá Trị Lõi?",
-    "subtitle": "Giá rẻ thuộc về giao dịch, giá trị tốt thuộc về tài sản",
-    "icon": "⚓",
-    "category": "tu-duy-dau-tu",
-    "parent": null,
-    "tags": [
-      "tu-duy-dau-tu",
-      "gia-tri-loi",
-      "chu-ky-thi-truong"
-    ],
-    "description": "Không cần mua đúng đáy, nhưng phải hiểu mình mua gì: phân biệt giá và giá trị, ba lớp giá trị, ba nguyên tắc và phép thử 5 năm.",
-    "thumbnail": null,
-    "heroImage": null,
-    "publishedDate": "2026-12-05",
-    "updatedDate": "2026-12-05",
-    "author": "nguyen-anh-tu",
-    "content": "content/articles/bat-day-hay-nam-giu-gia-tri-loi.html",
-    "relatedArticles": [
-      "22-nguyen-tac-tu-duy-dau-tu-bds",
-      "dinh-kien-ve-dong-tien-bat-dong-san",
-      "thi-truong-dan-trai-nhung-rat-tap-trung",
-      "tod-la-gi-loi-giai-do-thi-viet-nam"
-    ],
-    "seoTitle": "Bắt Đáy Bất Động Sản Hay Nắm Giữ Giá Trị Lõi?",
-    "seoDescription": "Không cần mua đúng đáy, nhưng phải hiểu mình mua gì: phân biệt giá và giá trị, ba lớp giá trị, ba nguyên tắc và phép thử 5 năm.",
-    "ogImage": "assets/images/og/bat-day-hay-nam-giu-gia-tri-loi.jpg",
-    "section": "💡 Tư Duy Chiến Lược",
-    "accent": "#c89540",
-    "searchKeywords": "Bắt Đáy Hay Nắm Giữ Giá Trị Lõi? — Không cần mua đúng đáy, nhưng phải hiểu mình đang mua gì Một trong những tư tưởng quan trọng trong triết lý đầu tư của Warren Buffett là tập trung vào năng lực tạo ra giá trị của tài sản , thay vì cố đoán những biến động ngắn hạn của thị trường. Tư tưởng ấy không chỉ đúng với chứng khoán mà còn đặc biệt có ý nghĩa với bất động sản. Mua đúng đáy là năng lực phán đoán thị trường. Hiểu rõ thứ mình sở hữu là năng lực nhận diện giá trị. 📌 Luận điểm cốt lõi Giá rẻ là một đặc điểm của giao dịch. Giá trị tốt là một đặc điểm của tài sản. ⏳ 01. Đáy Là Một Khái Niệm Của Quá Khứ Trong mỗi chu kỳ bất động sản, nhà đầu tư thường dành nhiều thời gian cho những c",
     "legacy": null
   }
 ]
