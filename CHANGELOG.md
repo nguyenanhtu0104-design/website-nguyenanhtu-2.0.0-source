@@ -2,6 +2,18 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Kỹ thuật · 09/12/2026 — 2.85.1: Điền tiêu đề 12 video trang YouTube
+- `data/youtube.json`: tiêu đề từng video theo thứ tự 1–12 Tú đánh số trên ảnh kênh; mô tả vẫn để trống.
+- Kiểm thử: build 0 lỗi; check-dist ĐẠT.
+
+## Kỹ thuật · 09/12/2026 — 2.85.0: Trang YouTube liệt kê video
+- **Tú giao:** trong mục YouTube, gắn link kèm hình ảnh và thông tin của từng video; bấm mục YouTube thì vào trang chứa các video.
+- `/youtube/` (mới): 12 video theo đúng thứ tự Tú gửi, mỗi thẻ có ảnh thumbnail, tiêu đề và link mở trên YouTube. Dữ liệu nằm ở `data/youtube.json`; tiêu đề và mô tả để trống thì hiện "Video n" tới khi bổ sung.
+- Menu NAT: mục YouTube trỏ tới `/youtube/` thay vì mở thẳng kênh (kênh vẫn có ở chân trang và khối tác giả).
+- `scripts/build.mjs`: khối sinh trang YouTube, dùng khung thư viện ấn phẩm (`publication-index.html`, `pub-grid`/`pub-card`) để không đổi giao diện; thêm vào sitemap.
+- Ảnh thumbnail lấy trực tiếp từ `i.ytimg.com` (chưa tải về `assets/images/`).
+- Kiểm thử: build 0 lỗi; check-dist ĐẠT.
+
 ## Kỹ thuật · 09/12/2026 — 2.84.0: Dò lại hướng tuyến và vị trí ga metro trên bản đồ
 - **Tú giao:** "dò lại vị trí ga, hướng tuyến cho chính xác nhất ở thời điểm hiện tại, tránh việc đi lấn lên các phần đất ở (nếu không phải là ga ngầm) làm ở tất cả các tuyến."
 - `assets/tools/ban-do-du-an-hcm/index.html`: dựng lại 17 tuyến (trừ Tuyến 1 đã theo đường ray OSM, 4B và monorail Vũng Tàu giữ nguyên). Đoạn đi theo trục đường bám tim đường OpenStreetMap (lấy qua Nominatim, giữa hai làn khi có dải phân cách); đoạn ngầm cắt khối nhà, vượt sông, chưa có đường giữ theo hồ sơ, đồ án. Ga chiếu lên tim tuyến mới.

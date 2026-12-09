@@ -1,0 +1,65 @@
+{
+  "_ghiChu": "Danh sách video trang /youtube/. Mỗi mục: url (link YouTube gốc), title (tiêu đề — để trống thì hiện 'Video n'), desc (mô tả ngắn, tùy chọn). Ảnh thumbnail lấy tự động từ mã video trong url.",
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=P2JDKPn1g-Q&t=844s",
+      "title": "Trải nghiệm Quy hoạch đô thị thành phố Hồ Chí Minh",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/nU2RkAM1ftA?si=W8XUONUGXoqpMMaw",
+      "title": "NHẬN DIỆN GIÁ TRỊ THỰC CỦA BẤT ĐỘNG SẢN GẮN MÁC TOD",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/4LRTfoSY_sg?si=131O1iAvL3anmt1V",
+      "title": "Cùng Gần Metro, Sao Chỗ Tăng Giá, Chỗ Không? | Cách Chọn Vị Trí TOD Đúng - Nguyễn Anh Tú",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/t62og8f0iTk?si=IbfWhFvj4JG1eVKa",
+      "title": "Tất cả về thành phố mới Bình Dương, và lý do nào để kỳ vọng vào đô thị này?",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/-u_dY6v-xME?si=nvxN1Whg4-Hqy5Lj",
+      "title": "HIỂU 03 GIÁ TRỊ CỦA SUN GROUP | ĐỂ BIẾT THƯƠNG HIỆU NÀY CÓ ĐÁNG ĐỂ ĐẦU TƯ HAY KHÔNG?",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/aC1KjC4jPYk?si=Os66H-dqHUxgg5CY",
+      "title": "TUYẾN ĐƯỜNG SẮT CẦN GIỜ VÀ DOMINO HẠ TẦNG HƯỚNG BIỂN",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/qnpdHZFw29c?si=dFT60zjG-VOe8yfC",
+      "title": "Vì Sao Gamuda Land Tồn Tại Ở Việt Nam Hơn 30 Năm? | 5 Giá Trị Cốt Lõi - Nguyễn Anh Tú",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/Isuxj_lbXC0?si=0Enzsb0Wr9F-YC0y",
+      "title": "TOÀN CẢNH VÙNG LÕI TP.HCM MỚI VÀ CÁC DỰ ÁN TRỌNG ĐIỂM",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/Gtm4WXMteOs?si=UyKjC-2F5W45en1i",
+      "title": "GIÁ TRỊ CỐT LÕI của MASTERISE HOME | NGƯỜI KẾ CHUYỆN HÀNG HIỆU",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/3v8YV-hNXxQ?si=Ds924NO-_yqCvpC0",
+      "title": "TOÀN CẢNH CÁC DỰ ÁN TẠI RẠCH CHIẾC NĂM 2026 | RẠCH CHIẾC CÓ GÌ ĐỂ ĐẦU TƯ?",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/TV_hW8EE1hw?si=R2P6IOVgBbtut7e5",
+      "title": "GIÁ TRỊ CỐT LÕI TRONG SẢN PHẨM CỦA GAMUDA LAND",
+      "desc": ""
+    },
+    {
+      "url": "https://youtu.be/gCLRyRUI4_4?si=PlA5-WXp7zJUjswo",
+      "title": "04 \"GIÁ TRỊ CỐT LÕI\" trong sản phẩm của Capitaland",
+      "desc": ""
+    }
+  ]
+}

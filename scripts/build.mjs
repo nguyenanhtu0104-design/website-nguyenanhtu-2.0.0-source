@@ -207,7 +207,7 @@ const fanHome = au.fanpage ? `\n        <a class="author-cr" href="${esc(au.fanp
         </a>` : '';
 const fanFoot = au.fanpage ? `\n      <a class="pf-btn pf-btn-fb" href="${esc(au.fanpage)}" target="_blank" rel="noopener">Fanpage</a>` : '';
 const navTpl = rd('templates/partials/global-nav.html');
-const NAV_KEYS = ['nav_camnang', 'nav_timnha', 'nav_danhgia', 'nav_trasoat', ...(cfg.publications || []).map((p) => p.navKey)];
+const NAV_KEYS = ['nav_camnang', 'nav_timnha', 'nav_danhgia', 'nav_trasoat', 'nav_youtube', ...(cfg.publications || []).map((p) => p.navKey)];
 // 2.21.1: menu mục ấn phẩm mở thẳng kỳ mới nhất đã công bố (bản đọc nếu chỉ có HTML); chưa có kỳ nào thì về thư viện
 const pubOpenHref = (navKey) => {
   const sec = pubSections.find((s) => s.navKey === navKey);
@@ -691,6 +691,20 @@ for (const sec of pubSections) {
     canonical: SITE + secUrl, ogImage: abs('assets/images/og/trang-chu.jpg'), label: esc(sec.label), title: esc(sec.title), intro: esc(sec.description), library, footer: pubFooter }));
   pubUrls.push({ loc: SITE + secUrl });
 }
+
+// ── YouTube (2.85.0): trang /youtube/ liệt kê video trên kênh; dữ liệu data/youtube.json; khung dùng lại thư viện ấn phẩm (pub-grid/pub-card)
+const ytData = json('data/youtube.json');
+const ytCards = ytData.videos.map((v, i) => {
+  const id = (String(v.url || '').match(/(?:v=|youtu\.be\/)([\w-]{11})/) || [])[1];
+  if (!id) { errors.push(`youtube.json: link không có mã video (mục ${i + 1}): ${v.url}`); return ''; }
+  const title = v.title || `Video ${i + 1}`;
+  return `<a class="pub-card" href="${esc(v.url)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${esc(title)}" width="480" height="360" loading="lazy" decoding="async" style="aspect-ratio:16/9"><div class="pub-card-body"><div class="pub-card-meta">VIDEO ${String(i + 1).padStart(2, '0')}</div><div class="pub-card-title">${esc(title)}</div>${v.desc ? `<p class="pub-card-excerpt">${esc(v.desc)}</p>` : ''}<span class="pub-card-more">Xem trên YouTube ↗</span></div></a>`;
+}).filter(Boolean).join('\n');
+write('youtube/index.html', fill(tplPubIndex, { ...common, nav: navHtml('nav_youtube'), pageTitle: esc(`YouTube | ${au.name}`), description: esc(`Video phân tích bất động sản trên kênh YouTube @nguyenanhtu.kienphat, mỗi video có link xem trực tiếp.`),
+  canonical: abs('youtube/'), ogImage: abs('assets/images/og/trang-chu.jpg'), label: esc('VIDEO · KÊNH @NGUYENANHTU.KIENPHAT'), title: esc('YouTube'),
+  intro: esc(`Các video trên kênh YouTube của ${au.name}. Bấm vào từng video để xem trực tiếp trên YouTube.`),
+  library: `<section class="edition-list"><div class="pub-label">DANH SÁCH VIDEO</div><div class="pub-grid">${ytCards}</div></section>`, footer: pubFooter }));
+pubUrls.push({ loc: abs('youtube/') });
 
 // ── SEO: sitemap, robots; hosting: _headers (Cloudflare Pages / Netlify)
 const pub = articles.filter((a) => a.status === 'published');
