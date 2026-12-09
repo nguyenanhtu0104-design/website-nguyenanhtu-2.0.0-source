@@ -2,18 +2,9 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## Nội dung · 08/12/2026 — Atlas: công bố World Atlas v1.5.28, nháp v1.5.29 (so sánh Việt Nam – châu Á), Atlas VietNam số 11 tháng
-- **Tú giao:** "Bản v1.5.28 công bố đi. Các số liệu dò lại và làm mới/bổ sung thêm (phần Atlas World các chỉ số so sánh của Việt Nam với các nước Asia còn thiếu nhiều)."
-- **World Atlas v1.5.28** (`publications/atlas/2026-q3-v1-5-28/`): `trang-thai: nhap` → `cong-bo`. Không đổi nội dung.
-- **World Atlas v1.5.29** (`publications/atlas/2026-q3-v1-5-29/`, `nhap`): bản sao v1.5.28, sửa hồ sơ Việt Nam:
-  - Mục "So sánh với quốc gia khác", 6 bảng Hàn Quốc · Thái Lan · Indonesia · Đài Loan · Singapore · Malaysia: từ 7 lên 31 dòng, thêm cột B − A (chỉ trừ khi hai bên cùng nguồn, cùng năm). IMF WEO 10/2026 (GDP, GDP/người, tăng trưởng 2025 và dự báo 2026, lạm phát, thất nghiệp, cán cân vãng lai — lấy từ khối JSON đã có trong file; nợ chính phủ chung GGXWDG_NGDP — IMF DataMapper, truy xuất 08/12/2026); UNCTAD WIR 2026 Annex table 1 (FDI vào 2024–2025; Việt Nam 20.350 triệu USD khớp số cũ); World Bank WDI (dân số 15–64 tuổi, tuổi thọ, tăng trưởng 2021–2025 — API lastupdated 11/11/2026; các chỉ tiêu cơ cấu, vốn, dự trữ đã có trong file); HDI, GNI/người, R&D, Internet, CO₂ lấy từ mục Phát triển & hạ tầng. Giữ 4 dòng FDI/đầu tư danh mục World Bank cũ.
-  - 10 thẻ so sánh còn lại: GDP, GDP/người, tăng trưởng, lạm phát, nợ công chuyển IMF WEO 04/2026 → 10/2026 (lạm phát nay năm 2025). Chỉ số chính Việt Nam: nợ công 30,3% → 30,5% GDP.
-  - Tiêu đề, dòng thương hiệu, tên file PDF xuất ra ghi v1.5.29; thêm mục "Cập nhật 08/12/2026 (v1.5.29)".
-  - Tuổi trung vị 2025 (UN WPP 2024, kịch bản trung bình, CSV Our World in Data; Việt Nam 33,42 khớp số cũ). Xếp hạng Hạnh phúc WHR 2026 (Statistical Appendix, Figure 7–8; đối chiếu bảng đầy đủ của Happier Lives Institute; Việt Nam #45 khớp số cũ).
-  - Đài Loan (không có trong WDI/HDR), số chính thức ghi nguồn riêng, không trừ chênh lệch: HDI 0,934 năm 2023 (DGBAS tính theo phương pháp UNDP, thông cáo 11/06/2025); GNI/người 40.743 USD, xuất khẩu/GDP 73,49%, chế biến chế tạo/GDP 38,49% năm 2025 (DGBAS, bản 27/11/2026); tỷ lệ 15–64 tuổi 68,43% cuối 2025 (Bộ Nội vụ, hộ tịch); tuổi thọ 80,77 năm 2024 (Bộ Nội vụ, qua Focus Taiwan); dự trữ ngoại hối 602,55 tỷ USD cuối 12/2025 (Ngân hàng Trung ương); R&D 3,96% GDP năm 2025 (NSTC, qua China Times).
-  - Còn trống ở Đài Loan: đô thị hóa, Internet, CO₂, vốn hóa, tín dụng tư nhân.
-- **Atlas VietNam** (sửa tại chỗ): khối "Cập nhật 10T/2026" → "Cập nhật 11T/2026" theo báo cáo Cục Thống kê đăng 03/12/2026 (XNK 1.137,17 tỷ USD +35,2%; XK 564,68; NK 572,49; nhập siêu 7,81 tỷ; FDI đăng ký 58,11 tỷ +72,5%; FDI thực hiện 26,80 tỷ +13,6%; IIP +13,0%; CPI bq 4,44%; lạm phát cơ bản 4,19%; bán lẻ 7.343,0 nghìn tỷ; khách quốc tế 21,6 triệu; thu NSNN 2.673,0 nghìn tỷ, chi 2.337,9 nghìn tỷ). Thêm thẻ vốn đầu tư từ NSNN 913,7 nghìn tỷ (77,4% kế hoạch). Tín dụng: 21,1 triệu tỷ, +13,63% đến 20/11/2026 (Phó Thống đốc NHNN, họp báo Chính phủ 02/12). PMI giữ số tháng 10 (chưa đọc được thông cáo gốc S&P Global tháng 11). Nguồn chuyển sang trang NSO thay cho báo.
-- Kiểm thử: build 0 lỗi; check-dist ĐẠT; bảng so sánh mới hiển thị đúng ở màn hình 390 px, 0 lỗi JavaScript.
+## Nội dung · 09/12/2026 — Công bố bài Imperia Sensa Park
+- `imperia-sensa-park`: chuyển `stub` → `published`. Thêm mục "Góc nhìn nhà tư vấn": Vì sao tôi chọn Imperia Sensa Park, phân tích SWOT (4 góc) và thang điểm đánh giá 1–5 (tổng 3,95/5), theo nội dung Nguyễn Anh Tú gửi. Rút ngắn description/seoDescription cho dưới 160 ký tự.
+- `data/danh-gia/du-an.json`: thêm dữ kiện 29 thẻ cho Imperia Sensa Park, lấy từ bài trên web — chưa có điểm/nhận xét của Tú, cần Tú duyệt và chấm sau.
 
 ## Kỹ thuật · 08/12/2026 — Sửa lỗi build (chặn deploy từ sáng)
 - `data/articles.json`: hoàn tất đổi slug `thu-thiem-zeit-river` → `suro-collection-saigon` (title, content, ogImage, ảnh OG đã có sẵn) — việc đổi tên dự án này bị bỏ dở từ trước (categories.json, redirects.json, 2 bài liên quan và 3 file công cụ bản đồ đã trỏ sang tên mới nhưng bài gốc chưa đổi theo), khiến build lỗi và Cloudflare không deploy được từ commit sáng nay.
