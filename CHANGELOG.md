@@ -2,6 +2,15 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 09/12/2026 — Vinhomes Green Paradise: Góc nhìn, SWOT, Thang điểm theo đánh giá của Tú
+- **Tú giao:** viết lại phần đánh giá theo mẫu "Đánh giá VGP" (Phần 1) của Tú.
+- Mục 03: thêm "Một Biểu Tượng Sống" và "Ai Sẽ Sống Ở Vinhomes Green Paradise?" (ba dòng cư dân: lõi TP.HCM, Vũng Tàu, cụm cảng quốc tế Cần Giờ – Cái Mép); viết lại "Vì sao tôi chọn" và thêm khối "Lời của Tú".
+- Mục 04: SWOT thay bằng nội dung của Tú (Điểm yếu: "Chưa xác định" vì chưa bàn giao); Thang điểm 1–5 theo điểm Tú chấm, tổng = trung bình 6 tiêu chí = 4,44 (trước là 4,00, trung bình 19 chỉ số). Hỏi đáp 07 viết lại theo hướng nắm giữ dài hạn, không dùng đòn bẩy lớn.
+- Số liệu mới có nguồn: mật độ xây dựng 16–17%, hơn 930 ha cây xanh và mặt nước (thông cáo chủ đầu tư, 11/2026); cảng trung chuyển quốc tế Cần Giờ khoảng 571 ha, trao quyết định đầu tư 4/2026, 6.000–8.000 việc làm trực tiếp (báo chí). `relatedArticles` thêm Vùng Kinh Tế Biển, Vinhomes.
+- **Tú gửi** `https://360.vinhome.com.vn/can-gio-360/`: thêm khối Tham quan 360° (chế độ mở tab mới) cuối mục 02; thêm host `360.vinhome.com.vn` vào `embedHosts` trong `site.config.json`.
+- Mục 02 "Bốn Phân Khu Quanh Biển Hồ" tách thành 4 phân khu riêng (Vịnh Tiên, Vịnh Ngọc, Đảo Mặt Trời, Mũi Danh Vọng), mỗi khu gồm chức năng, tiện ích chính kèm mốc tiến độ, sản phẩm, điểm mạnh riêng, "phù hợp với" và link mở đúng phân khu trên sa bàn 3D; thêm bảng "Chọn phân khu theo mục tiêu". Bổ sung các cảnh công viên từ tour 360° của chủ đầu tư, tháp 108 tầng, cảng Landmark Harbour, sản phẩm khu C (báo chí).
+- Kiểm thử: build 0 lỗi; check-dist ĐẠT; smoke ĐẠT.
+
 ## Kỹ thuật · 09/12/2026 — 2.85.1: Điền tiêu đề 12 video trang YouTube
 - `data/youtube.json`: tiêu đề từng video theo thứ tự 1–12 Tú đánh số trên ảnh kênh; mô tả vẫn để trống.
 - Kiểm thử: build 0 lỗi; check-dist ĐẠT.

@@ -2698,10 +2698,13 @@
     "thumbnail": "vinhome-green-paradise/09",
     "heroImage": "vinhome-green-paradise/09",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-03",
+    "updatedDate": "2026-12-09",
     "author": "nguyen-anh-tu",
     "content": "content/articles/vinhome-green-paradise.html",
-    "relatedArticles": [],
+    "relatedArticles": [
+      "vung-kinh-te-bien",
+      "vinhomes"
+    ],
     "seoTitle": "Vinhomes Green Paradise Cần Giờ: Tổng Quan, Phân Khu, Tiến Độ",
     "seoDescription": "Vinhomes Green Paradise Cần Giờ: đô thị lấn biển 2.870 ha của Vingroup, bốn phân khu, mẫu nhà Vịnh Ngọc, tiến độ tiện ích và hạ tầng kết nối.",
     "ogImage": "assets/images/og/vinhome-green-paradise.jpg",
