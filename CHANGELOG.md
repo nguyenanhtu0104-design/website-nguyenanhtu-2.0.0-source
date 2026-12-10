@@ -7,6 +7,7 @@ Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa
 - 4.473 lô Vịnh Ngọc (file đổ màu phong cách) giờ được đặt theo chính các dải lô của tổng mặt bằng (khớp toàn bộ hình lô với nền, sai lệch dưới 1 px ảnh), thay vì neo theo một mốc; kích thước và hướng lô tính lại theo vị trí.
 - Khu C: thêm mốc dọc đê bao bắc và đông bắc trên ảnh Esri; mép dải đất bám theo đê. Mã căn, màu phong cách, Vịnh Tiên giữ nguyên.
 - Kiểm thử: build 0 lỗi; check-dist ĐẠT; chồng lô và ranh lên ảnh Esri.
+- **Nội dung:** ảnh bản đồ tiện ích bốn phân khu (ảnh 34 trên trang Cẩm nang) thay bằng bản gốc 2560 px từ tài liệu Vincom Collection; giữ tông ấm như các ảnh 34–48.
 
 ## 2.87.1 · 10/12/2026 — Tìm nhà: Green Paradise khớp lại ranh đất khu C theo đê bao
 - **Tú báo:** ranh đất lệch (ảnh chụp sa bàn: mép nam dải đất Mũi Danh Vọng nằm lệch lên phía bắc so với đê bao trên ảnh vệ tinh).
