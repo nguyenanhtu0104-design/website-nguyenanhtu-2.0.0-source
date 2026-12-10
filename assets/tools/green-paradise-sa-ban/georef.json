@@ -1,7 +1,7 @@
 {
  "duAn": "Vinhomes Green Paradise",
  "trangThai": "tps-5-moc-10-12-2026",
- "phuongPhap": "Ảnh tổng mặt bằng 03 (2048 px; ảnh 09 trùng khít, lệch 39,6 px dọc) chiếu sang mét Đông/Bắc quanh neo bằng phép uốn mỏng (thin-plate spline) qua 5 mốc: 3 mốc Tú cắm trên ảnh vệ tinh Google 10/12/2026 và 2 mốc dải đất khu C lấy trên đê bao ảnh Esri. Đi qua đúng 5 mốc; xa mốc thì gần như đồng dạng (khoảng 7,1–8,0 m/điểm ảnh).",
+ "phuongPhap": "Ảnh tổng mặt bằng 03 chiếu sang mét Đông/Bắc quanh neo bằng phép uốn mỏng: 3 mốc Tú cắm (10/12/2026), 2 mốc chỗ gãy và mũi dải đất khu C, 5 mốc dọc đê bao phía nam dải đất khu C (ảnh Esri, 2.87.1). Các khu xa đê nam (Vịnh Tiên, Vịnh Ngọc, Đảo Mặt Trời) được giữ nguyên như bản 5 mốc bằng lưới neo, để chỉnh khu C không kéo lệch khu đã khớp.",
  "moc": [
   {
    "ten": "Mốc 1 · đầu tây đại lộ ven biển",
@@ -56,6 +56,61 @@
    "ll": [
     10.363471,
     106.995678
+   ]
+  },
+  {
+   "ten": "Mốc 6 · khu C, đê bao phía nam dải đất (ảnh Esri)",
+   "anh03": [
+    1370.5,
+    728.4
+   ],
+   "ll": [
+    10.373001,
+    106.964811
+   ]
+  },
+  {
+   "ten": "Mốc 7 · khu C, đê bao phía nam dải đất (ảnh Esri)",
+   "anh03": [
+    1447.3,
+    706.8
+   ],
+   "ll": [
+    10.374045,
+    106.968802
+   ]
+  },
+  {
+   "ten": "Mốc 8 · khu C, đê bao phía nam dải đất (ảnh Esri)",
+   "anh03": [
+    1574.2,
+    700.2
+   ],
+   "ll": [
+    10.373602,
+    106.975722
+   ]
+  },
+  {
+   "ten": "Mốc 9 · khu C, đê bao phía nam dải đất (ảnh Esri)",
+   "anh03": [
+    1670.3,
+    721.3
+   ],
+   "ll": [
+    10.372336,
+    106.979778
+   ]
+  },
+  {
+   "ten": "Mốc 10 · khu C, đê bao phía nam dải đất (ảnh Esri)",
+   "anh03": [
+    1744.1,
+    766.9
+   ],
+   "ll": [
+    10.367523,
+    106.984348
    ]
   }
  ],

@@ -2,6 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.87.1 · 10/12/2026 — Tìm nhà: Green Paradise khớp lại ranh đất khu C theo đê bao
+- **Tú báo:** ranh đất lệch (ảnh chụp sa bàn: mép nam dải đất Mũi Danh Vọng nằm lệch lên phía bắc so với đê bao trên ảnh vệ tinh).
+- Thêm 5 mốc dọc đê bao phía nam dải đất khu C trên ảnh Esri; dải đất giờ nằm gọn giữa đê bao phía nam và đê bao phía đông bắc, mũi ở góc đê. Vịnh Tiên, Vịnh Ngọc, Đảo Mặt Trời giữ nguyên vị trí (lưới neo theo bản 5 mốc), không xê dịch lô có mã.
+- Ranh đất vẽ lại theo đường bao tổng mặt bằng đã làm trơn: bỏ các răng cưa do đường nét đứt và các ô chú thích dính mép; nền tổng mặt bằng lấp các chỗ khuyết ở mép.
+- Kiểm thử: build 0 lỗi; check-dist ĐẠT; chồng ranh lên ảnh Esri.
+
 ## 2.87.0 · 10/12/2026 — Tìm nhà: Vinhomes Green Paradise có mã căn Vịnh Tiên, ảnh mẫu nhà từ photobook
 - **Tú gửi:** mặt bằng khu A mới cập nhật (ảnh 13.780 px), tổng mặt bằng A0, photobook mẫu nhà khu Vịnh Tiên và photobook khu B (điện hoa MKT).
 - **The Haven Bay · Vịnh Tiên:** dựng lại 2.775 lô theo mặt bằng khu A (tách thửa theo màu và đường ranh; khối liền kề dày chữ thì tách theo lưới đường ranh). Mã lô đọc tự động: 1.470 mã đọc thẳng trên bản vẽ, 364 mã suy từ hai lô kề có mã (thẻ lô ghi rõ "mã suy theo thứ tự dãy"); 941 lô chữ bị che, chưa nhận mã nên chỉ tô màu. Kiểm ngẫu nhiên: mã đọc thẳng đúng 12/12, mã suy đúng khoảng 9/10. Loại hình lấy đúng màu bản vẽ (vàng liền kề, tím song lập, hồng đơn lập). Diện tích lấy số ghi trên thửa; thửa không đọc được thì ghi "≈ … m² (đo trên bản vẽ)".
