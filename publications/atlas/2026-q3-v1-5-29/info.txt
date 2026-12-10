@@ -3,4 +3,4 @@ so: 05
 ngay: 2026-12-08
 mo-ta: World Atlas v1.5.29: hồ sơ Việt Nam có bảng so sánh đầy đủ với Hàn Quốc, Thái Lan, Indonesia, Đài Loan, Singapore, Malaysia (31 chỉ tiêu, cùng nguồn và cùng năm; Đài Loan bổ sung số thống kê chính thức), số GDP, lạm phát, nợ công cập nhật theo IMF WEO 10/2026.
 trich-doan: Việt Nam đứng ở đâu so với các nền kinh tế châu Á lân cận? Bảng so sánh mới đặt cạnh nhau quy mô GDP, tăng trưởng, nợ công, FDI, dân số, đô thị hóa, xuất khẩu và mức phát triển, mỗi ô kèm nguồn và năm số liệu.
-trang-thai: nhap
+trang-thai: cong-bo
