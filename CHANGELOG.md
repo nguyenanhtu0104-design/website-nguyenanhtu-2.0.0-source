@@ -2,6 +2,14 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 10/12/2026 — Nhật san kỳ 30/11/2026: biên tập lại, bổ sung hình ảnh, dữ liệu và công bố
+- **Tú giao:** tìm thêm hình ảnh, dữ liệu, biên tập lại Nhật san kỳ 30/11 và công bố luôn.
+- Thư mục mới `publications/nhat-san/2026-11-30-ky-30-11/` (`trang-thai: cong-bo`). Không ghi `so:` vì số 07 (23/11) và số 08 (07/12) đã dùng; thư viện hiện ngày 30/11/2026 và xếp giữa hai kỳ đó.
+- Viết lại theo mạch Sự kiện → Diễn biến → Nút thắt → Thách thức → Niềm tin, thêm mục lục đầu bài.
+- Dữ liệu bổ sung (cập nhật đến 10/12): Vành đai 3 trên cao 17 km HLD – Tân Vạn kiểm tra nghiệm thu 05–10/12, mục tiêu khai thác giữa tháng 12; bảng phân luồng ga ST08 Nguyễn Hồng Đào; gói TV-02 đường sắt tốc độ cao (30 tháng, liên danh 8 thành viên, tuyến 1.541 km, 23 ga); giá chào Bình Dương cũ 48,8 tr/m², BR–VT cũ 51 tr/m² (Cushman & Wakefield Q3/2026); chi tiết NOXH Bảo Vinh (CC1 160 căn, CC2 188 căn, lịch mới 04/12/2026–11/01/2027) và Bàu Xéo; bảng "phiếu đo hành trình".
+- Hình: 4 biểu đồ/sơ đồ dựng mới (dòng thời gian Vành đai 3, căn hộ Q3/2026, lịch NOXH Đồng Nai, chuyển tiếp Luật 48/2026) và 2 bản đồ lấy lại từ Cẩm nang (năm trục quy hoạch 100 năm, sơ đồ Metro số 2); ảnh bìa chia sẻ mới.
+- Kiểm thử: build 0 lỗi; check-dist ĐẠT; mở bản đọc trên trình duyệt, 6 ảnh tải đủ, không lỗi console.
+
 ## Nội dung · 09/12/2026 (tối) — Vinhomes Green Paradise: thêm ảnh trực quan, kiến trúc Vịnh Ngọc, Cosmo Bay, ESG++
 - **Tú giao:** lấy phối cảnh, mẫu căn từ tài liệu Tú gửi (photobook kiến trúc Vịnh Ngọc, tài liệu ESG++, deck Vincom Collection, ảnh Sportia, bản đồ tiện ích) để bổ sung ảnh cho bài.
 - Thêm 15 ảnh (34–48, đã xử lý tông ấm; bản đồ 70%; cắt dải logo/chú thích của photobook và dòng miễn trừ ở ảnh Sportia).
