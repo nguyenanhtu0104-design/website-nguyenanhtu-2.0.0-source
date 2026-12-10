@@ -84,7 +84,7 @@
   "icon": "🏛️",
   "title": "Dự Án Đã Chọn Lọc",
   "tagline": "19 vùng chức năng · 79 dự án · ⭐ vùng & dự án tác giả đề xuất",
-  "badge": "19 vùng · 80 dự án",
+  "badge": "19 vùng · 81 dự án",
   "layout": "zones",
   "items": [
    {
@@ -149,7 +149,7 @@
       "star": true
      },
      {
-      "article": "the-petropolis",
+      "article": "the-metropolis",
       "star": true
      },
      {
@@ -245,6 +245,9 @@
      },
      {
       "article": "mt-eastmark-city"
+     },
+     {
+      "article": "the-upper-east-saigon"
      }
     ]
    },

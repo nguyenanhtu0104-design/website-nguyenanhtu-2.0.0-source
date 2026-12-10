@@ -1,2 +1,2 @@
-DELETED_FILES.txt
-content/articles/thu-thiem-zeit-river.html
+assets/images/og/the-petropolis.jpg
+content/articles/the-petropolis.html
