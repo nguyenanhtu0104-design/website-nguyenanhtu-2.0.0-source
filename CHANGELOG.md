@@ -2,6 +2,14 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 09/12/2026 (tối) — Vinhomes Green Paradise: thêm ảnh trực quan, kiến trúc Vịnh Ngọc, Cosmo Bay, ESG++
+- **Tú giao:** lấy phối cảnh, mẫu căn từ tài liệu Tú gửi (photobook kiến trúc Vịnh Ngọc, tài liệu ESG++, deck Vincom Collection, ảnh Sportia, bản đồ tiện ích) để bổ sung ảnh cho bài.
+- Thêm 15 ảnh (34–48, đã xử lý tông ấm; bản đồ 70%; cắt dải logo/chú thích của photobook và dòng miễn trừ ở ảnh Sportia).
+- Mục 4 phân khu: thêm bản đồ tiện ích bốn phân khu; bổ sung tiện ích theo bản đồ (Vincom Mega Mall 7,3 ha, ga depot, Young Paradise Hub, outlet ở Vịnh Tiên; Vinmec 2 và Cosmo Bay ở Vịnh Ngọc; Vinmec 2,7 ha, Vincom Center Luxury, bến du thuyền ở Mũi Danh Vọng). Vịnh Ngọc thêm khối Sportia Complex (nhà thi đấu) và Vincom Collection Cosmo Bay (7 tổ hợp, điểm check-in, 3 kiểu shophouse).
+- Mục mới "Năm Phong Cách Kiến Trúc Vịnh Ngọc": tổng mặt bằng phong cách, bảng mẫu CH theo phong cách, 6 phối cảnh.
+- Mục mới "Siêu Đô Thị ESG++" trước phần Kết nối: ba lớp tư vấn – tiêu chuẩn – hạ tầng công nghệ, infographic, ghi rõ BREEAM là mục tiêu và chỉ tiêu 100% là cam kết thiết kế.
+- Kiểm thử: build 0 lỗi; check-dist ĐẠT. smoke.py dừng ở bước nav "World Atlas" cả trên bản gốc chưa sửa (lỗi sẵn có, không liên quan bài này).
+
 ## Nội dung · 09/12/2026 — Vinhomes Green Paradise: Góc nhìn, SWOT, Thang điểm theo đánh giá của Tú
 - **Tú giao:** viết lại phần đánh giá theo mẫu "Đánh giá VGP" (Phần 1) của Tú.
 - Mục 03: thêm "Một Biểu Tượng Sống" và "Ai Sẽ Sống Ở Vinhomes Green Paradise?" (ba dòng cư dân: lõi TP.HCM, Vũng Tàu, cụm cảng quốc tế Cần Giờ – Cái Mép); viết lại "Vì sao tôi chọn" và thêm khối "Lời của Tú".
