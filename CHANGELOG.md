@@ -2,25 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## Nội dung · 10/12/2026 — Thêm dự án The Upper East Saigon (Bách Lộc · HASCO) vào vùng Đông Thành Phố
-- **Tú gửi:** link theuppereast.com, giao cập nhật dự án lên web.
-- Bài mới `/cam-nang/the-upper-east-saigon/` theo khung 01–04: vị trí Thạnh Mỹ Lợi (phường Cát Lái), 8 mốc di chuyển, quy mô (9.513 m², 5 tòa 22 tầng, 336 căn, 3–4 căn/sàn), chủ đầu tư Bách Lộc – HASCO, lịch sử tên (Swiss-Belresidences 2021, Skypark Atria), tiện ích, hạ tầng phía Đông, 2 loại căn, SWOT, Hỏi & Đáp; giá, pháp lý, thang điểm để "đang cập nhật". 
-- Gắn vào menu vùng Đông Thành Phố (badge 81 dự án) và hub `vung-khcn-hcm-ii-hub-icd`.
-- **Bổ sung cùng ngày (Tú gửi 12 ảnh, clip 16 giây, toạ độ 10.7735950, 106.7615221):** clip mở đầu `introClip` (`assets/clips/du-an/the-upper-east-saigon.mp4`, 3,9 MB, 720p, faststart; poster lấy khung hình tòa tháp); 12 ảnh (phối cảnh ven sông làm ảnh đầu bài và OG, sơ đồ vị trí, toàn cảnh sông, mục Phối cảnh mới gồm mặt đường, khối đế, sân vườn tầng cao, phác thảo; tiện ích gồm hồ bơi, sinh hoạt chung, gym, golf giả lập, yoga). Ghim mới trên bản đồ dự án và khối 5 tháp 22 tầng (minh hoạ) trên sa bàn vùng trung tâm.
-- Kiểm thử: build 0 lỗi; check-dist ĐẠT.
-
-## Nội dung · 10/12/2026 — Thêm dự án The Metropolis (SonKim Land) vào Vùng lõi Thủ Thiêm
-- **Tú gửi:** thông tin giai đoạn 1 (2 tháp 53 và 60 tầng, ~1.000 căn, 7 tầng đế, 2 hầm, 9–13 căn/sàn), lộ trình kickoff – nhà mẫu – mở bán, 8 ảnh phối cảnh/vị trí, clip teaser.
-- Bài mới `/cam-nang/the-metropolis/` theo khung 01–04: vị trí, quy mô, nhà phát triển (Sun City · GWC/SonKim Land), lịch sử tên Saigon Broadway – The East Valley, giai đoạn, phối cảnh, vùng chức năng ga Thủ Thiêm, SWOT, Hỏi & Đáp 5 câu; thang điểm để "đang cập nhật" chờ pháp lý và chính sách bán hàng. 7 ảnh đã chỉnh tông ấm, cắt bỏ logo.
-- **Gộp The Petropolis (Tú duyệt 10/12/2026):** toạ độ Tú gửi cho The Metropolis (10.7852216, 106.7413210) trùng khu đất của bài The Petropolis (cách ~60 m). Bỏ bài `the-petropolis` (xoá file nội dung và ảnh OG), chuyển 301 `/cam-nang/the-petropolis/` → `/cam-nang/the-metropolis/`; bảng ba tuyến đường sắt về ga Thủ Thiêm chuyển sang bài mới. The Metropolis thay chỗ (có ⭐) trong menu vùng và hub `vung-loi-thu-thiem`; badge giữ 80 dự án.
-- Bản đồ dự án và sa bàn vùng trung tâm: ghim Petropolis đổi thành The Metropolis theo toạ độ Tú gửi; sa bàn dựng 2 tháp 53 và 60 tầng (khối minh hoạ).
-- Kiểm thử: build 0 lỗi; check-dist ĐẠT.
-
 ## 2.87.2 · 10/12/2026 — Tìm nhà: Green Paradise khớp dải lô Vịnh Ngọc với nền, chỉnh ranh khu C
 - **Tú báo (ảnh chụp):** dải lô phía đông mũi bắc Vịnh Ngọc nằm ra mép ranh/ra nước, lệch khỏi dải lô trên nền tổng mặt bằng; cánh khu C còn hụt so với đê bao bắc và đông bắc.
 - 4.473 lô Vịnh Ngọc (file đổ màu phong cách) giờ được đặt theo chính các dải lô của tổng mặt bằng (khớp toàn bộ hình lô với nền, sai lệch dưới 1 px ảnh), thay vì neo theo một mốc; kích thước và hướng lô tính lại theo vị trí.
 - Khu C: thêm mốc dọc đê bao bắc và đông bắc trên ảnh Esri; mép dải đất bám theo đê. Mã căn, màu phong cách, Vịnh Tiên giữ nguyên.
 - Kiểm thử: build 0 lỗi; check-dist ĐẠT; chồng lô và ranh lên ảnh Esri.
+- **Nội dung:** viết lại bài Vinhomes Green Paradise (từ ~9.100 xuống ~1.700 từ): trọng tâm định vị, tiện ích độc đáo, môi trường sống, năng lượng và hạ tầng tương lai; thêm ảnh minh hoạ và ảnh tham khảo có ghi chú.
 - **Nội dung:** ảnh bản đồ tiện ích bốn phân khu (ảnh 34 trên trang Cẩm nang) thay bằng bản gốc 2560 px từ tài liệu Vincom Collection; giữ tông ấm như các ảnh 34–48.
 
 ## 2.87.1 · 10/12/2026 — Tìm nhà: Green Paradise khớp lại ranh đất khu C theo đê bao

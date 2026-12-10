@@ -551,11 +551,11 @@
       "the-empire-city",
       "the-river-thu-thiem",
       "eco-smart-city",
+      "the-petropolis",
       "sala-dai-quang-minh",
       "vifc-hcm-dac-khu-tai-chinh",
       "mice-hub-thu-thiem",
-      "mo-hinh-tod-hanh-lang-metro",
-      "the-metropolis"
+      "mo-hinh-tod-hanh-lang-metro"
     ],
     "seoTitle": "Vùng Thủ Thiêm: Tiềm Năng Đầu Tư Lõi Tài Chính",
     "seoDescription": "Thủ Thiêm đang chuyển từ một \"khu đô thị đẹp nhưng vắng\" thành lõi biểu tượng của Trung tâm Tài chính Quốc tế (VIFC-HCMC).",
@@ -2694,7 +2694,7 @@
       "du-an-chon-loc",
       "vung-kinh-te-bien"
     ],
-    "description": "Vinhomes Green Paradise Cần Giờ: đô thị lấn biển 2.870 ha của Vingroup, bốn phân khu, mẫu nhà Vịnh Ngọc, tiến độ tiện ích và hạ tầng kết nối.",
+    "description": "Vinhomes Green Paradise Cần Giờ: đô thị biển 2.870 ha với biển hồ 800 ha giữa đô thị, công viên chủ đề, Cosmo Bay và hạ tầng kết nối 2029.",
     "thumbnail": "vinhome-green-paradise/09",
     "heroImage": "vinhome-green-paradise/09",
     "publishedDate": "2026-09-28",
@@ -2766,6 +2766,38 @@
     "legacy": {
       "source": "v57",
       "panelId": "blanca"
+    }
+  },
+  {
+    "id": "petropolis",
+    "slug": "the-petropolis",
+    "status": "published",
+    "title": "The Petropolis",
+    "subtitle": "Ngay Cạnh Nhà Ga Đường Sắt Tốc Độ Cao Thủ Thiêm",
+    "icon": "",
+    "category": "du-an-chon-loc",
+    "parent": "vung-loi-thu-thiem",
+    "tags": [
+      "du-an-chon-loc",
+      "vung-loi-thu-thiem"
+    ],
+    "description": "Dự án TOD tọa lạc sát khu vực ga Thủ Thiêm — ga cuối của tuyến ĐSTĐC Bắc-Nam 1.541km, đồng thời là nút giao hạ tầng 3 tuyến đường sắt chiến lược của TP.HCM.",
+    "thumbnail": null,
+    "heroImage": null,
+    "publishedDate": "2026-09-28",
+    "updatedDate": "2026-09-28",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/the-petropolis.html",
+    "relatedArticles": [],
+    "seoTitle": "The Petropolis: Dự Án TOD Cạnh Ga Thủ Thiêm",
+    "seoDescription": "Dự án TOD tọa lạc sát khu vực ga Thủ Thiêm — ga cuối của tuyến ĐSTĐC Bắc-Nam 1.541km, đồng thời là nút giao hạ tầng 3 tuyến đường sắt chiến lược của TP.HCM.",
+    "ogImage": "assets/images/og/the-petropolis.jpg",
+    "section": "🏛️ Dự Án Chọn Lọc",
+    "accent": "#5280c8",
+    "searchKeywords": "The Petropolis Ngay Cạnh Nhà Ga Đường Sắt Tốc Độ Cao Thủ Thiêm 🚆 TOD · Ga ĐSTĐC Bắc-Nam · An Phú · Thủ Đức The Petropolis — Ngay Cạnh Nhà Ga Đường Sắt Tốc Độ Cao Thủ Thiêm Dự án TOD tọa lạc sát khu vực ga Thủ Thiêm — ga cuối của tuyến ĐSTĐC Bắc-Nam 1.541km, đồng thời là nút giao hạ tầng 3 tuyến đường sắt chiến lược của TP.HCM. Tầm nhìn 10–15 năm. ⚠️ Lưu ý: The Petropolis là dự án trong giai đoạn đề xuất/tiền khởi công — thông tin chi tiết pháp lý chưa được công bố chính thức (tính đến 5/2026). Tất cả dữ liệu dưới đây phản ánh bối cảnh vĩ mô, hạ tầng và tiềm",
+    "legacy": {
+      "source": "v57",
+      "panelId": "petropolis"
     }
   },
   {
@@ -8116,110 +8148,5 @@
     "accent": "#5280c8",
     "searchKeywords": "Luật Kinh doanh bất động sản sửa đổi 2026 Quốc hội thông qua 21/11/2026 hiệu lực 01/7/2027 10 chương 63 điều cấm thu tiền giữ chỗ booking phiếu thiện chí phí ưu tiên huy động vốn trá hình cấm ủy quyền ký hợp đồng đặt cọc 5% đặt cọc thanh toán 30% 70% 95% trần trước khi có sổ bảo lãnh ngân hàng quyền lựa chọn thư bảo lãnh tài khoản phong tỏa bị rút hợp đồng mẫu điều khoản bị cấm mã định danh điện tử bất động sản chứng chỉ môi giới chuyển nhượng dự án UBND cấp tỉnh nghĩa vụ tài chính về đất điều tiết thị trường người nước ngoài tỷ lệ diện tích sàn vốn chủ sở hữu 20% 15% 50 ngày cấp giấy chứng nhận Luật 29/2023/QH15 chuyển tiếp Đông Nam Bộ TP.HCM Bình Dương Đồng Nai",
     "legacy": null
-  },
-  {
-    "id": "the_metropolis",
-    "slug": "the-metropolis",
-    "status": "published",
-    "title": "The Metropolis",
-    "subtitle": "SonKim Land · TOD ga Thủ Thiêm · Mai Chí Thọ",
-    "icon": "🚉",
-    "category": "du-an-chon-loc",
-    "parent": "vung-loi-thu-thiem",
-    "tags": [
-      "du-an-chon-loc",
-      "vung-loi-thu-thiem"
-    ],
-    "description": "The Metropolis là khu phức hợp gần 10 ha của SonKim Land trên đại lộ Mai Chí Thọ, cạnh ga Thủ Thiêm; giai đoạn 1 gồm hai tháp 53 và 60 tầng.",
-    "thumbnail": "the-metropolis/01",
-    "heroImage": "the-metropolis/01",
-    "publishedDate": "2026-12-10",
-    "updatedDate": "2026-12-10",
-    "author": "nguyen-anh-tu",
-    "content": "content/articles/the-metropolis.html",
-    "relatedArticles": [
-      "vung-loi-thu-thiem",
-      "metropole-thu-thiem",
-      "mo-hinh-tod-hanh-lang-metro"
-    ],
-    "seoTitle": "The Metropolis Thủ Thiêm: Dự Án TOD Cạnh Ga Của SonKim Land",
-    "seoDescription": "The Metropolis là khu phức hợp gần 10 ha của SonKim Land trên đại lộ Mai Chí Thọ, cạnh ga Thủ Thiêm; giai đoạn 1 gồm hai tháp 53 và 60 tầng.",
-    "ogImage": "assets/images/og/the-metropolis.jpg",
-    "section": "🏛️ Dự Án Chọn Lọc",
-    "accent": "#b05040",
-    "searchKeywords": "The Metropolis Thủ Thiêm SonKim Land Sơn Kim Land Saigon Broadway The East Valley Sun City GWC Mai Chí Thọ An Khánh ga Thủ Thiêm TOD 5.0 khu đô thị phức hợp ga Thủ Thiêm đường sắt tốc độ cao Bắc Nam Thủ Thiêm Long Thành metro số 2 VIFC tháp 53 tầng 60 tầng 1000 căn hộ 1PN 2PN 3PN 4PN duplex penthouse khách sạn boutique booking 300 triệu kickoff 14/12 nhà mẫu mở bán quý 1 2027 ốc đảo xanh The Petropolis Petropolis",
-    "legacy": null,
-    "facts": [
-      {
-        "n": "9,6 ha",
-        "l": "khu đất · Mai Chí Thọ"
-      },
-      {
-        "n": "~1.000",
-        "l": "căn hộ · giai đoạn 1"
-      },
-      {
-        "n": "53–60",
-        "l": "tầng · 2 tòa tháp"
-      },
-      {
-        "n": "Q1/2027",
-        "l": "dự kiến mở bán"
-      }
-    ]
-  },
-  {
-    "id": "the_upper_east_saigon",
-    "slug": "the-upper-east-saigon",
-    "status": "published",
-    "title": "The Upper East Saigon",
-    "subtitle": "Bách Lộc · HASCO · 336 căn ven sông · Thạnh Mỹ Lợi",
-    "icon": "🌇",
-    "category": "du-an-chon-loc",
-    "parent": "vung-khcn-hcm-ii-hub-icd",
-    "tags": [
-      "du-an-chon-loc",
-      "vung-khcn-hcm-ii-hub-icd"
-    ],
-    "description": "The Upper East Saigon của Bách Lộc (HASCO) gồm 336 căn hộ 3–4 phòng ngủ trên 5 tòa 22 tầng, ven sông Sài Gòn tại Thạnh Mỹ Lợi, phường Cát Lái.",
-    "thumbnail": "the-upper-east-saigon/01",
-    "heroImage": "the-upper-east-saigon/01",
-    "publishedDate": "2026-12-10",
-    "updatedDate": "2026-12-10",
-    "author": "nguyen-anh-tu",
-    "content": "content/articles/the-upper-east-saigon.html",
-    "relatedArticles": [
-      "vung-khcn-hcm-ii-hub-icd",
-      "vung-loi-thu-thiem"
-    ],
-    "seoTitle": "The Upper East Saigon: 336 Căn Hộ Đa Thế Hệ Ven Sông Thạnh Mỹ Lợi",
-    "seoDescription": "The Upper East Saigon của Bách Lộc (HASCO) gồm 336 căn hộ 3–4 phòng ngủ trên 5 tòa 22 tầng, ven sông Sài Gòn tại Thạnh Mỹ Lợi, phường Cát Lái.",
-    "ogImage": "assets/images/og/the-upper-east-saigon.jpg",
-    "section": "🏛️ Dự Án Chọn Lọc",
-    "accent": "#b05040",
-    "searchKeywords": "The Upper East Saigon Upper East Bách Lộc HASCO Holdings Hasco Swiss-Belresidences Upper East Saigon Skypark Atria Saigon Thạnh Mỹ Lợi Cát Lái Nguyễn Địa Lô Đường số 65 Đồng Văn Cống Thủ Đức quận 2 căn hộ hạng sang đa thế hệ 336 căn 5 tòa 22 tầng căn góc 3 phòng ngủ 4 phòng ngủ Panorama Condo Terrace Suite ven sông Sài Gòn PropertyGuru 2026 Best Multigeneration Living nút giao Mỹ Thủy cầu Cát Lái Nguyễn Thị Định",
-    "legacy": null,
-    "facts": [
-      {
-        "n": "9.513",
-        "l": "m² đất · Thạnh Mỹ Lợi"
-      },
-      {
-        "n": "336",
-        "l": "căn hộ · 5 tòa"
-      },
-      {
-        "n": "22",
-        "l": "tầng mỗi tòa"
-      },
-      {
-        "n": "3–4",
-        "l": "căn/sàn · 100% căn góc"
-      }
-    ],
-    "introClip": {
-      "src": "assets/clips/du-an/the-upper-east-saigon.mp4",
-      "poster": "assets/clips/du-an/the-upper-east-saigon.webp"
-    }
   }
 ]
