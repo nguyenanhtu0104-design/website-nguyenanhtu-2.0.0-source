@@ -45,7 +45,8 @@ const donVi = (met) => met / (GEO && GEO.tyLe ? GEO.tyLe.metTrenDonVi : 2.1958);
 // Thứ tự toà con từ trái sang phải trên tổng mặt bằng, khớp mã căn trong layout tầng.
 let CHAN = null;
 let CAN = null;   // quỹ căn hộ chủ đầu tư chia cho đại lý, nạp từ can-ho.json
-let MB = null;    // mặt bằng tầng đã số hoá (mat-bang.json, scripts/so-hoa-mat-bang.py)
+let MB = null;
+const LO_MA = {};   // mã lô -> thông tin lô có mã (sa bàn dự án thấp tầng, DA.loMinhHoa)    // mặt bằng tầng đã số hoá (mat-bang.json, scripts/so-hoa-mat-bang.py)
 let CS = null;    // chính sách bán hàng từng phân khu (chinh-sach.json), tính bằng ban-tinh.js
 let LAYOUT = null; // layout căn chính thức trong hồ sơ tư vấn (layout.json)
 let METRO = null;  // tuyến metro số 1 và các ga (metro.json)
@@ -104,12 +105,15 @@ function dungThap() {
     // hộp khối khai theo tầng: [x, y, rộng, sâu, góc độ, tầng từ, tầng đến] (toạ độ sa bàn); tháp trên khối đế khai tầng từ > 1
     if (mbk && mbk.hop) {
       const top = Math.max(...mbk.hop.map(b => b[6]));
-      for (const [x, y, w, h, g, t0, t1, ten, ma, loai] of mbk.hop) {
+      for (const [x, y, w, h, g, t0, t1, ten, ma, loai, lh, suy] of mbk.hop) {
         const z0 = t0 > 1 ? donVi(caoM(t0 - 1)) : 0, zt = donVi(caoM(t1)), nm = ten || `${k.ten} · ${t1} tầng`;
         if (loai && DA && DA.loMinhHoa) {   // lô minh hoạ theo tổng mặt bằng, chưa có bảng hàng (từ 2.78.0)
-          const L = DA.loMinhHoa[loai] || {}, col = L.mau || k.col, name = `${k.ten} · ${L.ten || 'Lô thấp tầng'} · minh hoạ`;
-          t.push({ x, y, w, h, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col, mau: 1, name });
-          t.push({ x, y, w: w * .9, h: h * .9, rot: rad(g), z0: zt, z: zt + donVi(1), khoi: k.zone, zone: k.zone, col: col.map(v => v * .8), mau: 1, name });
+          const L = DA.loMinhHoa[loai] || {}, col = L.mau || k.col, name = ma ? `${ma} · ${L.ten || 'Lô thấp tầng'}` : `${k.ten} · ${L.ten || 'Lô thấp tầng'} · minh hoạ`;
+          // lô có mã căn (từ 2.86.0): chạm vào là mở thẻ lô, mẫu thiết kế; chưa có bảng hàng
+          const loMH = ma ? { ma, dt: ten, loai, lh, suy, khu: k.zone, x, y, w, h } : undefined;
+          if (loMH) LO_MA[ma] = loMH;
+          t.push({ x, y, w, h, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col, mau: 1, name, loMH });
+          t.push({ x, y, w: w * .9, h: h * .9, rot: rad(g), z0: zt, z: zt + donVi(1), khoi: k.zone, zone: k.zone, col: col.map(v => v * .8), mau: 1, name, loMH });
           continue;
         }
         if (ma) {   // lô thấp tầng: chạm vào là mở thẻ căn
@@ -308,7 +312,7 @@ const rgb = c => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '
 /* ---------- dữ liệu ---------- */
 const U = [];            // căn Casa Villa mô phỏng
 let inv = { updatedAt: null, source: null, units: {} };
-const state = { zone: 'all', type: -1, sel: -1, hover: -1, tab: 'chon', mode: 'type', cart: [], q: '', sheet: 0, base: 'osm', sunT: null, osm: 'chua', night: false, hideLabels: matchMedia('(pointer:coarse)').matches && innerWidth < 860, blocks: true, cut: 0, market: 'all', rail: null, ranh: true, canToa: '', canTT: '', canLoai: '', canKhu: '', qcan: '',
+const state = { pcMo: DA && DA.phoiCanh ? (DA.phoiCanh.mo ?? .7) : 0, loSel: null, zone: 'all', type: -1, sel: -1, hover: -1, tab: 'chon', mode: 'type', cart: [], q: '', sheet: 0, base: 'osm', sunT: null, osm: 'chua', night: false, hideLabels: matchMedia('(pointer:coarse)').matches && innerWidth < 860, blocks: true, cut: 0, market: 'all', rail: null, ranh: true, canToa: '', canTT: '', canLoai: '', canKhu: '', qcan: '',
   canMa: null, apMa: null, apLoai: '', apTT: 'con', pttt: null, bt: { ngayKy: null, tyLeVay: .7, laiSau: 10.5, namVay: 25 }, phieu: null, daChat: null, tvTen: '', tvNhan: '', chiTrong: !!(DA && DA.chiTrongMacDinh) };
 let GEO = null, SUN = null;
 // Danh sách căn tham vấn: chỉ giữ căn cụ thể (căn hộ theo mã, căn Casa trên sa bàn); bỏ mục "quan tâm phân khu" của bản cũ.
@@ -507,6 +511,7 @@ const canvas = $('#gl');
 const CHUP = new URLSearchParams(location.search).get('chup') === '1';
 if (CHUP) document.documentElement.classList.add('chup');
 const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: CHUP });
+let pcTex = null;   // nền tổng mặt bằng dán lên bản đồ (DA.phoiCanh)
 let dirty = true, pickDirty = true, nInst = 0, prog, gprog, lprog, ranhVAO = null, ranhN = 0, ranhN2 = 0, RANH = null, boxVAO, roofVAO, gVAO, stat, dyn, planTex, fbo, fboTex, fboDepth, fboW = 0, fboH = 0;
 const dynArr = [];
 const U_ = {};
@@ -604,6 +609,12 @@ void main(){
     // Mặt bằng khối đế (tầng 1, 2) dán trên mặt cắt: ảnh đã cắt theo đường bao khối đế, ngoài khối trong suốt.
     vec4 t=texture(uTex,uv); if(t.a<.5) discard;
     o=vec4(mix(t.rgb,t.rgb*vec3(.55,.62,.86),uNight*.5),1.); return;
+  }
+  if(uMask==7){
+    // Nền tổng mặt bằng của chủ đầu tư dán lên bản đồ thật (DA.phoiCanh): ảnh có kênh trong suốt ngoài khu đất.
+    vec4 t=texture(uTex,uv); if(t.a<.02) discard;
+    vec3 c=t.rgb*.94; c=mix(c,c*vec3(.55,.62,.86),uNight*.6);
+    o=vec4(c,uAlpha*t.a); return;
   }
   vec3 c=texture(uTex,uv).rgb;
   if(uMask==2){
@@ -740,6 +751,12 @@ function refreshStates() {
       lech = state.market === 'primary' ? !sc : !(it && it.status === 'sold');
     }
     if (out || lech) s = 4;
+    const lm = i >= U.length && TOWERS[i - U.length].loMH;
+    if (lm) {
+      const hv = state.hover >= U.length && TOWERS[state.hover - U.length];
+      s = out ? 4 : state.loSel && state.loSel.ma === lm.ma ? 3 : (hv && hv.loMH && hv.loMH.ma === lm.ma) ? 1 : 0;
+      a[i * 2] = s; a[i * 2 + 1] = i + 1; continue;
+    }
     const lo = i >= U.length && TOWERS[i - U.length].lo;   // lô thấp tầng: tô theo trạng thái như khối, không phải ô đèn
     if (lo) {
       const ma = TOWERS[i - U.length].can, hv = state.hover >= U.length && TOWERS[state.hover - U.length];
@@ -761,7 +778,7 @@ function refreshStates() {
 }
 
 function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+  const dpr = Math.min(devicePixelRatio || 1, COARSE ? 1.5 : 2), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; dirty = pickDirty = true; }
 }
 function viewProj() {
@@ -842,7 +859,41 @@ function drawGround(vp) {
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.uniform1f(U_.g_uFeather, 0); gl.disable(gl.BLEND);
   }
+  // lớp 4: nền tổng mặt bằng của chủ đầu tư, độ đậm theo thanh kéo
+  if (pcTex && state.pcMo > 0.01) {
+    const P = DA.phoiCanh;
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.bindTexture(gl.TEXTURE_2D, pcTex);
+    gl.uniform2f(U_.g_uOrigin, P.tam[0], P.tam[1]); gl.uniform2f(U_.g_uSize, P.rong, P.cao);
+    gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, 0); gl.uniform1f(U_.g_uFeather, 0);
+    gl.uniform1i(U_.g_uMask, 7); gl.uniform1f(U_.g_uDim, 0); gl.uniform1f(U_.g_uAlpha, state.pcMo);
+    gl.drawArrays(gl.TRIANGLES, 0, 6);
+    gl.disable(gl.BLEND);
+  }
   gl.depthMask(true);
+}
+function napPhoiCanh() {
+  if (!DA || !DA.phoiCanh || !gl) return;
+  const im = new Image(); im.decoding = 'async';
+  im.onload = () => {
+    pcTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, pcTex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
+    dirty = true;
+  };
+  im.src = DA.phoiCanh.anh;
+}
+function thanhPhoiCanh() {
+  if (!DA || !DA.phoiCanh) return;
+  const ranh = $('#bRanh'); if (!ranh || $('#pcMo')) return;
+  const d = document.createElement('div'); d.className = 'bb pcmo'; d.title = DA.phoiCanh.ghi || '';
+  d.innerHTML = `<label for="pcMo" class="mute"><span class="dai">${esc(DA.phoiCanh.ten || 'Nền tổng mặt bằng')}</span><span class="ngan">Nền</span></label><input id="pcMo" type="range" min="0" max="100" step="5" value="${Math.round(state.pcMo * 100)}" aria-label="Độ đậm nền tổng mặt bằng">`;
+  ranh.parentNode.insertBefore(d, ranh);
+  d.querySelector('input').addEventListener('input', e => { state.pcMo = +e.target.value / 100; dirty = true; });
 }
 function ensureFbo() {
   if (fbo && fboW === canvas.width && fboH === canvas.height) return;
@@ -857,14 +908,24 @@ function ensureFbo() {
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 }
 const px = new Uint8Array(4);
-function pickAt(cx, cy) {
+function pickAt(cx, cy, banKinh = 0) {
   ensureFbo();
   gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); drawScene(true);
   const r = canvas.getBoundingClientRect(), x = Math.floor((cx - r.left) * canvas.width / r.width), y = Math.floor(canvas.height - (cy - r.top) * canvas.height / r.height - 1);
-  gl.readPixels(Math.max(0, Math.min(canvas.width - 1, x)), Math.max(0, Math.min(canvas.height - 1, y)), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  // Chạm bằng ngón tay: dò một ô vuông quanh điểm chạm (theo điểm ảnh CSS) và lấy khối gần tâm nhất,
+  // để lô nhỏ vẫn chọn được khi nhìn từ xa mà không phải chạm trúng từng điểm ảnh.
+  const rk = Math.round(banKinh * canvas.width / r.width);
+  const x0 = Math.max(0, Math.min(canvas.width - 1, x - rk)), y0 = Math.max(0, Math.min(canvas.height - 1, y - rk));
+  const w = Math.min(canvas.width - x0, 2 * rk + 1), h = Math.min(canvas.height - y0, 2 * rk + 1);
+  const buf = w * h > 1 ? new Uint8Array(w * h * 4) : px;
+  gl.readPixels(x0, y0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  const id = px[0] | px[1] << 8 | px[2] << 16;
-  return id > 0 && id <= nInst ? id - 1 : -1;
+  let best = -1, bd = Infinity;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const o = (j * w + i) * 4, id = buf[o] | buf[o + 1] << 8 | buf[o + 2] << 16; if (!(id > 0 && id <= nInst)) continue;
+    const d = (x0 + i - x) ** 2 + (y0 + j - y) ** 2; if (d < bd) { bd = d; best = id - 1; }
+  }
+  return best;
 }
 
 /* ---------- ranh khu đất thật ---------- */
@@ -1602,7 +1663,10 @@ function hienDoCao() {
 }
 
 /* ---------- vòng lặp ---------- */
+const COARSE = matchMedia('(pointer:coarse)').matches;   // điện thoại, máy tính bảng: hạ độ phân giải vẽ cho mượt
 let last = 0, hoverReq = null;
+// Quán tính sau khi buông ngón (như Google Maps): vận tốc tâm bản đồ, đơn vị sa bàn mỗi giây, giảm dần.
+let quan = null; const vetKeo = [];
 function frame(t) {
   requestAnimationFrame(frame);
   const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
@@ -1617,6 +1681,11 @@ function frame(t) {
   for (const key of ['tx', 'ty', 'tz', 'dist', 'yaw', 'pitch']) {
     const d = T[key] - C[key];
     if (Math.abs(d) > (key === 'dist' ? C.dist * 5e-4 : 5e-4)) { C[key] += d * k; moving = true; } else C[key] = T[key];
+  }
+  if (quan && !ptrs.size) {
+    const f = Math.exp(-dt * 4.2);
+    datTam(C.tx + quan.vx * dt, C.ty + quan.vy * dt); quan.vx *= f; quan.vy *= f; moving = true;
+    if (Math.hypot(quan.vx, quan.vy) < C.dist * .02) quan = null;
   }
   if (hoverReq) { const r = hoverReq; hoverReq = null; doHover(r.x, r.y); }
   if (moving || dirty) { resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); hienDoCao(); dirty = false; }
@@ -1661,6 +1730,19 @@ function showTip(id, x, y) {
 //   cảm ứng: một ngón = di chuyển (điểm dưới ngón tay bám theo tay); hai ngón chụm/mở = chỉ thu phóng.
 const ptrs = new Map(); let down = null, hai = null;
 const GIOI_HAN = { x0: -2600, x1: 3600, y0: -2600, y1: 3200 };
+// Giới hạn kéo mặc định là khung Blanca; sa bàn khác (nhất là dự án lớn như Green Paradise) mở rộng theo
+// khối, ranh, nền tổng mặt bằng thật của chính nó, để kéo tới phân khu xa không bị khựng hay giật ngược (2.86.1).
+function capNhatGioiHan() {
+  const xs = [], ys = [];
+  for (const t of TOWERS) { xs.push(t.x); ys.push(W(t.y)); }
+  if (RANH && geo.ok) for (const [la, lo] of (RANH.diem || [])) { const [x, y] = geo.world(la, lo); xs.push(x); ys.push(y); }
+  if (DA && DA.phoiCanh) { const P = DA.phoiCanh; xs.push(P.tam[0] - P.rong / 2, P.tam[0] + P.rong / 2); ys.push(P.tam[1] - P.cao / 2, P.tam[1] + P.cao / 2); }
+  if (!xs.length) return;
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const m = Math.max(1500, .25 * Math.max(x1 - x0, y1 - y0));
+  GIOI_HAN.x0 = Math.min(GIOI_HAN.x0, x0 - m); GIOI_HAN.x1 = Math.max(GIOI_HAN.x1, x1 + m);
+  GIOI_HAN.y0 = Math.min(GIOI_HAN.y0, y0 - m); GIOI_HAN.y1 = Math.max(GIOI_HAN.y1, y1 + m);
+}
 function tiaMatDat(cx, cy, h = 0) {
   // Tia từ camera hiện tại qua điểm màn hình (cx, cy) cắt mặt đất z = 0. Trả về null nếu tia hướng lên trời.
   const r = canvas.getBoundingClientRect(), nx = ((cx - r.left) / r.width) * 2 - 1, ny = 1 - ((cy - r.top) / r.height) * 2;
@@ -1689,7 +1771,7 @@ function phongTai(cx, cy, he) {      // thu phóng giữ nguyên điểm dưới
   dirty = true;
 }
 canvas.addEventListener('pointerdown', e => {
-  canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); quan = null; vetKeo.length = 0;
   Object.assign(T, { tx: C.tx, ty: C.ty, dist: C.dist, yaw: C.yaw, pitch: C.pitch });   // dừng mọi chuyển động bay
   if (ptrs.size === 1) {
     const xoay = e.pointerType !== 'touch' && (e.button === 2 || e.button === 1 || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
@@ -1714,12 +1796,17 @@ canvas.addEventListener('pointermove', e => {
     dirty = true; return;
   }
   if (!down) return;
-  if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > (down.touch ? 14 : 6)) { down.moved = true; canvas.classList.add('drag'); $('#tip').hidden = true; }
+  if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > (down.touch ? 9 : 5)) {
+    down.moved = true; canvas.classList.add('drag'); $('#tip').hidden = true;
+    // bắt đầu kéo từ đúng chỗ ngón tay đang đứng: không giật bản đồ một đoạn cho kịp ngưỡng
+    if (!down.xoay) { down.g0 = tiaMatDat(e.clientX, e.clientY); return; }
+  }
   if (!down.moved) return;
   // một ngón (hoặc chuột trái): điểm đất dưới ngón tay bám theo tay, nên bản đồ đi theo đúng chiều tay kéo
   if (down.xoay) { T.yaw = C.yaw = C.yaw + dx * .006; T.pitch = C.pitch = Math.max(.2, Math.min(1.5, C.pitch + dy * .005)); }
   else if (down.g0) keoTheoDiem(down.g0, e.clientX, e.clientY);
   else pan(dx, dy);
+  if (!down.xoay) { const n = performance.now(); vetKeo.push([n, C.tx, C.ty]); while (vetKeo.length > 2 && n - vetKeo[0][0] > 90) vetKeo.shift(); }
   dirty = true;
 });
 function pan(dx, dy) {
@@ -1728,7 +1815,13 @@ function pan(dx, dy) {
 }
 const endPtr = e => {
   ptrs.delete(e.pointerId); if (ptrs.size < 2) hai = null; canvas.classList.remove('drag');
-  if (down && e.type === 'pointerup' && !down.moved && performance.now() - down.t < (down.touch ? 700 : 600) && ptrs.size === 0) clickAt(e.clientX, e.clientY);
+  if (down && e.type === 'pointerup' && !down.moved && performance.now() - down.t < (down.touch ? 700 : 600) && ptrs.size === 0) clickAt(e.clientX, e.clientY, down.touch);
+  // buông tay khi đang lướt một ngón: bản đồ trôi tiếp rồi dừng dần
+  if (down && down.moved && !down.xoay && e.type === 'pointerup' && ptrs.size === 0 && !reduce && vetKeo.length >= 2) {
+    const a = vetKeo[0], b = vetKeo[vetKeo.length - 1], dtk = (b[0] - a[0]) / 1000, cu = performance.now() - b[0];
+    if (dtk > .012 && cu < 100) { const vx = (b[1] - a[1]) / dtk, vy = (b[2] - a[2]) / dtk; if (Math.hypot(vx, vy) > C.dist * .25) quan = { vx, vy }; }
+  }
+  vetKeo.length = 0;
   if (ptrs.size === 0) down = null;
   else if (ptrs.size === 1 && down) { const [q] = [...ptrs.values()]; down.g0 = tiaMatDat(q.x, q.y); down.xoay = false; }
 };
@@ -1741,16 +1834,17 @@ canvas.addEventListener('wheel', e => {
   phongTai(e.clientX, e.clientY, Math.exp(Math.max(-300, Math.min(300, dy)) * .0016));
 }, { passive: false });
 let lastTap = 0;
-function clickAt(x, y) {
-  const id = pickAt(x, y);
+function clickAt(x, y, touch) {
+  const id = pickAt(x, y, touch ? 12 : 0);
   const now = performance.now(), dbl = now - lastTap < 350; lastTap = now;
   if (state.mb && mbDung()) { const k = mbHit(x, y); if (k >= 0) { chonCanMB(k); return; } }
   if (vtBat()) { const m = vtHit(x, y); if (m && m.ma) { chonCanVung(m.ma); return; } if (m) return; }
-  if (id < 0) { if (dbl) phongTai(x, y, .5); return; }
+  if (id < 0) { if (dbl) phongTai(x, y, .5); else if (state.loSel) { state.loSel = null; refreshStates(); loNho(); state.keepScroll = true; render(); } return; }
   if (id < U.length) { selectUnit(id, { fly: true }); if (dbl) fly({ ...T, dist: 55, pitch: 1.05 }); }
   else if (TOWERS[id - U.length].da) moDuAn(TOWERS[id - U.length].da, TOWERS[id - U.length].toa);
   else if (TOWERS[id - U.length].ct) moCongTrinh(TOWERS[id - U.length].ct);
   else if (TOWERS[id - U.length].ap) moArtisan(TOWERS[id - U.length].ap, { fly: dbl });
+  else if (TOWERS[id - U.length].loMH) moLoMH(TOWERS[id - U.length].loMH.ma, { fly: dbl });
   else if (TOWERS[id - U.length].can) {
     const c = CAN.can.find(x => x.ma === TOWERS[id - U.length].can); if (c) moMatBang(tangNhan(c.tang), c.toa + c.can, c.phanKhu);
   } else {
@@ -1999,6 +2093,71 @@ function moCongTrinh(id) {
   refreshStates(); render();
   if (innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
 }
+/* ---------- Lô có mã căn trên sa bàn thấp tầng (DA.loMinhHoa, từ 2.86.0) ---------- */
+const TEN_LH = { LK: 'Liền kề', SL: 'Biệt thự song lập', DL: 'Biệt thự đơn lập' };
+function loaiHinhLo(o) {
+  if (o.lh && TEN_LH[o.lh]) return TEN_LH[o.lh];
+  const ngan = Math.min(o.w, o.h);
+  return ngan <= 6.5 ? 'Liền kề' : (Math.abs(o.dt) >= 380 || ngan > 12) ? 'Đơn lập' : 'Song lập';
+}
+// diện tích âm = chưa đọc được số ghi trên thửa, lấy diện tích đo trên bản vẽ (ước)
+const dtLo = o => o.dt > 0 ? `${nf.format(o.dt)} m²` : `≈ ${nf.format(Math.abs(o.dt))} m²`;
+function moLoMH(ma, op = {}) {
+  const k = String(ma || '').toUpperCase().replace(/\s+/g, '');
+  const o = LO_MA[k]; if (!o) return false;
+  if (state.mb) { state.mb = null; dirty = true; }
+  state.loSel = o; state.zone = o.khu; state.tab = 'chon'; state.tatCa = false; state.ctSel = null; state.keepScroll = false; state.cuon = 'loThe';
+  fly({ tx: o.x, ty: W(o.y), tz: 4, dist: op.fly ? 120 : Math.min(T.dist, 450), pitch: Math.min(T.pitch, .95), yaw: T.yaw });
+  refreshStates(); render(); loNho();
+  return true;
+}
+// Điện thoại: chạm lô thì giữ nguyên bản đồ trên màn hình, hiện thẻ nhỏ nổi trên sa bàn;
+// bấm "Xem mẫu" mới cuộn xuống thẻ đầy đủ. Không kéo trang đi mất mỗi lần chạm (2.86.1).
+function loNho() {
+  let el = $('#loNho');
+  if (!el) { el = document.createElement('div'); el.id = 'loNho'; el.className = 'lonho'; el.hidden = true; $('#stage').appendChild(el); }
+  const o = state.loSel;
+  if (!o || innerWidth >= 860) { el.hidden = true; return; }
+  const L = (DA.loMinhHoa || {})[o.loai] || {}, mau = `rgb(${(L.mau || [.8, .8, .8]).map(v => Math.round(v * 255)).join(',')})`;
+  el.innerHTML = `<i style="background:${mau}"></i><span><b>${esc(o.ma)}</b><small>${esc(L.ten || '')} · ${dtLo(o)}</small></span><button type="button" class="btn primary" data-xemlo="1">Xem mẫu</button><button type="button" class="x" data-donglo="1" aria-label="Đóng">×</button>`;
+  el.hidden = false;
+}
+function loTomTat(o) {
+  const L = DA.loMinhHoa[o.loai] || {};
+  return `${DA.ten} · ${ZONES.find(z => z.key === o.khu)?.name || ''}\nLô ${o.ma} · ${loaiHinhLo(o)}${o.lh ? '' : ' (ước)'} · đất ${dtLo(o)}\n${L.ten || ''}\nNhờ tư vấn giá, chính sách và tình trạng lô này.`;
+}
+function loTheHtml(z) {
+  const o = state.loSel; if (!o || o.khu !== z) return '';
+  const L = DA.loMinhHoa[o.loai] || {}, mau = `rgb(${(L.mau || [.8, .8, .8]).map(v => Math.round(v * 255)).join(',')})`;
+  const lay = (L.layout || []).map(x => `<figure style="margin:8px 0"><img src="${esc(x.anh)}" alt="Mặt bằng mẫu ${esc(x.ma)}" loading="lazy" data-zoom="${esc(x.anh)}" style="width:100%;border-radius:8px"><figcaption class="mute small">${esc(x.ten)} · ${esc(x.ma)}</figcaption></figure>`).join('');
+  return `<div class="card" id="loThe" style="border-left:4px solid ${mau}">
+    <h3 style="margin:0 0 4px">Lô ${esc(o.ma)}</h3>${o.suy ? '<p class="mute small" style="margin:0 0 6px">Mã suy theo thứ tự dãy (chữ trên bản vẽ bị che), cần đối chiếu bảng hàng.</p>' : ''}
+    <table class="kv"><tbody>
+      <tr><td>Phân khu</td><td class="r">${esc(ZONES.find(x => x.key === z)?.name || '')}</td></tr>
+      <tr><td>Mẫu thiết kế</td><td class="r"><span class="dot" style="background:${mau};display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px"></span>${esc(L.ten || 'Chưa công bố')}</td></tr>
+      <tr><td>Diện tích đất</td><td class="r">${dtLo(o)}${o.dt > 0 ? '' : ' <span class="mute small">(đo trên bản vẽ)</span>'}</td></tr>
+      <tr><td>Loại hình</td><td class="r">${loaiHinhLo(o)}${o.lh ? '' : ' <span class="mute small">(ước theo kích thước lô)</span>'}</td></tr>
+    </tbody></table>
+    ${(L.anhs || (L.anh ? [L.anh] : [])).length ? `<figure style="margin:10px 0 0">${(L.anhs || [L.anh]).map((a, i) => `<img src="${esc(a)}" alt="Phối cảnh ${esc(L.ten)}${i ? ' ' + (i + 1) : ''}" loading="lazy" data-zoom="${esc(a)}" style="${i ? 'width:calc(50% - 3px);margin:6px 6px 0 0' : 'width:100%'};border-radius:8px;cursor:zoom-in">`).join('')}<figcaption class="mute small">Phối cảnh mẫu ${esc(L.ten)} · photobook chủ đầu tư, chạm để phóng to</figcaption></figure>` : ''}
+    ${lay ? `<details class="small"><summary><b>Mặt bằng mẫu cùng phong cách</b></summary>${lay}</details>` : ''}
+    <p class="mute small">${esc((DA.loThe && DA.loThe.nguon) || '')} Chưa có bảng hàng: giá và tình trạng lô hỏi trực tiếp tư vấn.</p>
+    <p><button class="btn primary block" type="button" data-hoilo="${esc(o.ma)}">Hỏi lô này qua Zalo</button></p>
+  </div>`;
+}
+function loChuGiaiHtml(z) {
+  const dem = {};
+  for (const t of TOWERS) if (t.loMH && t.loMH.khu === z && t.z0 === 0) dem[t.loMH.loai] = (dem[t.loMH.loai] || 0) + 1;
+  const ds = Object.entries(dem).sort((a, b) => b[1] - a[1]); if (!ds.length) return '';
+  return `<h3>Mẫu thiết kế · ${nf.format(ds.reduce((s, x) => s + x[1], 0))} lô có mã</h3><p class="mute small">Chạm một lô trên sa bàn hoặc nhập mã lô để xem mẫu căn.</p>${timNhanh()}
+  <div class="small">${ds.map(([k, n]) => { const L = DA.loMinhHoa[k] || {}; return `<div style="display:flex;align-items:center;gap:8px;padding:3px 0"><span style="width:12px;height:12px;border-radius:3px;flex:none;background:rgb(${(L.mau || [.8, .8, .8]).map(v => Math.round(v * 255)).join(',')})"></span><span style="flex:1">${esc(L.ten || k)}</span><span class="mute">${nf.format(n)}</span></div>`; }).join('')}</div>`;
+}
+function hoiLoZalo(ma) {
+  const o = LO_MA[ma]; if (!o) return;
+  const txt = loTomTat(o); const daChep = saoChep(txt);
+  const w = window.open('https://zalo.me/' + ZALO, '_blank'); if (w) try { w.opener = null; } catch {}
+  thongBao(daChep ? 'Đã chép thông tin lô ' + ma + '. Dán vào Zalo để gửi tư vấn.' : 'Mở Zalo ' + ZALO_TXT + ' và gửi mã lô ' + ma + ' cho tư vấn.');
+  try { fetch('/api/tim-nha', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ kind: 'thamvan', project: DA.ten, zone: o.khu, maPhieu: 'LO-' + ma, units: [txt.replace(/\n/g, ' · ')], name: '', note: '', link: location.href, website: '', t: Math.round(performance.now()), page: location.pathname }), keepalive: true }).catch(() => {}); } catch {}
+}
 function phoiCanhHtml(ds, nguon) {
   return ds.map(([a, t]) => `<figure style="margin:0 0 10px"><img src="${a}" alt="${esc(t)}" loading="lazy" data-zoom="${a}" style="width:100%;border-radius:8px"><figcaption class="mute small">${esc(t)} · ${nguon}</figcaption></figure>`).join('');
 }
@@ -2048,8 +2207,9 @@ function tienIchHtml() {
 function toaHtml(z) {
   const o = ZONES.find(x => x.key === z);
   return `<p><button class="chip" data-zone="all">← Toàn dự án</button></p><h2>${esc(o.name)}</h2><p class="mute small">${esc(o.sub)}</p>
-  ${MB && MB[z] && !MB[z].mb.length ? `<div class="note small">${esc(o.sub)}. Chưa có mặt bằng tầng và bảng hàng.</div>` : ''}<div class="card mbmo"${MB && MB[z] && !MB[z].mb.length ? ' hidden' : ''}><b>Bóc tầng, chọn căn trên mặt bằng</b><span class="mute small">Mặt bằng từng tầng dán lên khối 3D. Chạm vào căn để xem layout và giá.</span><button class="btn primary" data-mbtang="${tangMacDinh()}" data-mbkhu="${z}">Mở tầng ${tangMacDinh()}</button></div>
+  ${MB && MB[z] && !MB[z].mb.length && !(DA && DA.loMinhHoa) ? `<div class="note small">${esc(o.sub)}. Chưa có mặt bằng tầng và bảng hàng.</div>` : ''}<div class="card mbmo"${MB && MB[z] && !MB[z].mb.length ? ' hidden' : ''}><b>Bóc tầng, chọn căn trên mặt bằng</b><span class="mute small">Mặt bằng từng tầng dán lên khối 3D. Chạm vào căn để xem layout và giá.</span><button class="btn primary" data-mbtang="${tangMacDinh()}" data-mbkhu="${z}">Mở tầng ${tangMacDinh()}</button></div>
   ${DA ? '' : '<div class="row"><button class="btn" data-detang="1">Khối đế tầng 1 · thương mại</button><button class="btn" data-detang="2">Tầng 2 · văn phòng</button></div>'}
+  ${DA && DA.loMinhHoa ? loTheHtml(z) + loChuGiaiHtml(z) : ''}
   ${canHoHtml(z)}
   <p><a class="btn block" href="${esc(DU_AN.nmk.bai)}" target="_top">Hồ sơ dự án →</a></p>`;
 }
@@ -2702,6 +2862,9 @@ document.addEventListener('change', e => {
   state[k] = e.target.value; state.keepScroll = true; render();
 });
 document.addEventListener('click', e => {
+  const hl = e.target.closest('[data-hoilo]'); if (hl) { hoiLoZalo(hl.dataset.hoilo); return; }
+  if (e.target.closest('[data-xemlo]')) { const t = $('#loThe'); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (e.target.closest('[data-donglo]')) { state.loSel = null; refreshStates(); loNho(); state.keepScroll = true; render(); return; }
   const el = e.target.closest('[data-tab],[data-zone],[data-go],[data-type],[data-unit],[data-cart],[data-mode],[data-zoom],[data-base],[data-sun]'); if (!el) return;
   const d = el.dataset;
   if (d.tab) { state.tab = d.tab; render(); }
@@ -2749,7 +2912,7 @@ document.addEventListener('submit', e => {
   const ta = e.target.closest('form[data-aptim]');
   if (ta) { e.preventDefault(); const v = ta.elements.ma.value.toUpperCase().replace(/\s+/g, ''); if (!moArtisan(v)) { const s = ta.querySelector('input'); s.setCustomValidity('Không tìm thấy mã căn này'); s.reportValidity(); setTimeout(() => s.setCustomValidity(''), 2500); } return; }
   const t = e.target.closest('form[data-timcan]');
-  if (t) { e.preventDefault(); const v = t.elements.ma.value; if (!moCan(v) && !moArtisan(v.toUpperCase().replace(/\s+/g, ''))) { const s = t.querySelector('input'); s.setCustomValidity('Không tìm thấy mã căn này'); s.reportValidity(); setTimeout(() => s.setCustomValidity(''), 2500); } return; }
+  if (t) { e.preventDefault(); const v = t.elements.ma.value; if (!moLoMH(v) && !moCan(v) && !moArtisan(v.toUpperCase().replace(/\s+/g, ''))) { const s = t.querySelector('input'); s.setCustomValidity('Không tìm thấy mã căn này'); s.reportValidity(); setTimeout(() => s.setCustomValidity(''), 2500); } return; }
   const f = e.target.closest('form[data-kind]'); if (f) { e.preventDefault(); submitForm(f); }
 });
 document.addEventListener('toggle', e => { if (e.target.id === 'consignBox') state.openConsign = e.target.open; }, true);
@@ -2863,7 +3026,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     lay('chan-thap.json'),
     lay('can-ho.json', { cache: 'no-cache' }),
     layNM('ranh-du-an.json'),
-    lay('mat-bang.json'),
+    lay(DA && DA.matBang || 'mat-bang.json'),
     lay('chinh-sach.json', { cache: 'no-cache' }),
     lay('layout.json'),
     layNM('metro.json'),
@@ -2902,7 +3065,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   buildUnits(geoRaw);
   datThucDia(); VT.dich = viTriDich(); datViTri(VT.dich);
   if (gl) {
-    try { initGL(plan); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: h.dist * 1.6, pitch: 1.3 }); fly(h); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
+    try { initGL(plan); napPhoiCanh(); thanhPhoiCanh(); capNhatGioiHan(); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: h.dist * 1.6, pitch: 1.3 }); fly(h); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
     catch (err) { console.error(err); $('#nogl').hidden = false; }
   } else $('#nogl').hidden = false;
   render(); openHash();

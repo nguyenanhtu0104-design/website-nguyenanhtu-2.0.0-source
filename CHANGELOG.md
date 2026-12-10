@@ -2,13 +2,40 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## Nội dung · 10/12/2026 — Nhật san kỳ 30/11/2026: biên tập lại, bổ sung hình ảnh, dữ liệu và công bố
-- **Tú giao:** tìm thêm hình ảnh, dữ liệu, biên tập lại Nhật san kỳ 30/11 và công bố luôn.
-- Thư mục mới `publications/nhat-san/2026-11-30-ky-30-11/` (`trang-thai: cong-bo`). Không ghi `so:` vì số 07 (23/11) và số 08 (07/12) đã dùng; thư viện hiện ngày 30/11/2026 và xếp giữa hai kỳ đó.
-- Viết lại theo mạch Sự kiện → Diễn biến → Nút thắt → Thách thức → Niềm tin, thêm mục lục đầu bài.
-- Dữ liệu bổ sung (cập nhật đến 10/12): Vành đai 3 trên cao 17 km HLD – Tân Vạn kiểm tra nghiệm thu 05–10/12, mục tiêu khai thác giữa tháng 12; bảng phân luồng ga ST08 Nguyễn Hồng Đào; gói TV-02 đường sắt tốc độ cao (30 tháng, liên danh 8 thành viên, tuyến 1.541 km, 23 ga); giá chào Bình Dương cũ 48,8 tr/m², BR–VT cũ 51 tr/m² (Cushman & Wakefield Q3/2026); chi tiết NOXH Bảo Vinh (CC1 160 căn, CC2 188 căn, lịch mới 04/12/2026–11/01/2027) và Bàu Xéo; bảng "phiếu đo hành trình".
-- Hình: 4 biểu đồ/sơ đồ dựng mới (dòng thời gian Vành đai 3, căn hộ Q3/2026, lịch NOXH Đồng Nai, chuyển tiếp Luật 48/2026) và 2 bản đồ lấy lại từ Cẩm nang (năm trục quy hoạch 100 năm, sơ đồ Metro số 2); ảnh bìa chia sẻ mới.
-- Kiểm thử: build 0 lỗi; check-dist ĐẠT; mở bản đọc trên trình duyệt, 6 ảnh tải đủ, không lỗi console.
+## 2.87.0 · 10/12/2026 — Tìm nhà: Vinhomes Green Paradise có mã căn Vịnh Tiên, ảnh mẫu nhà từ photobook
+- **Tú gửi:** mặt bằng khu A mới cập nhật (ảnh 13.780 px), tổng mặt bằng A0, photobook mẫu nhà khu Vịnh Tiên và photobook khu B (điện hoa MKT).
+- **The Haven Bay · Vịnh Tiên:** dựng lại 2.775 lô theo mặt bằng khu A (tách thửa theo màu và đường ranh; khối liền kề dày chữ thì tách theo lưới đường ranh). Mã lô đọc tự động: 1.470 mã đọc thẳng trên bản vẽ, 364 mã suy từ hai lô kề có mã (thẻ lô ghi rõ "mã suy theo thứ tự dãy"); 941 lô chữ bị che, chưa nhận mã nên chỉ tô màu. Kiểm ngẫu nhiên: mã đọc thẳng đúng 12/12, mã suy đúng khoảng 9/10. Loại hình lấy đúng màu bản vẽ (vàng liền kề, tím song lập, hồng đơn lập). Diện tích lấy số ghi trên thửa; thửa không đọc được thì ghi "≈ … m² (đo trên bản vẽ)".
+- Màu từng lô theo 18 mẫu của "Tổng mặt bằng phong cách kiến trúc khu Vịnh Tiên" (photobook trang 3): Cổ điển có mái, Cổ điển không mái, Tân cổ điển không mái, Nhật Bản điểm nhấn; khớp ảnh với mặt bằng khu A bằng ECC (0,905).
+- Định vị khu A: ảnh mặt bằng khớp vào tổng mặt bằng bằng SIFT (265 cặp điểm) rồi theo phép uốn 5 mốc; đã chồng kiểm trên nền tổng mặt bằng. Phía nam Vịnh Tiên (ngoài mặt bằng khu A) chưa có mã, xem trên nền tổng mặt bằng.
+- **Ảnh mẫu nhà:** thẻ lô hiện ảnh phối cảnh của đúng mẫu từ hai photobook (46 ảnh trong `green-paradise-sa-ban/mau/`, chỉ tải khi mở thẻ, chạm để phóng to): 16 mẫu khu A, 15 mẫu CH khu B.
+- Khung chung `showroom.js`: thẻ lô đọc thêm loại hình và dấu "mã suy" theo từng lô, hiện nhiều ảnh mẫu.
+- Kiểm thử: build 0 lỗi; check-dist ĐẠT; tìm mã VT56-25, SX28-05 mở đúng thẻ, không lỗi JavaScript.
+
+## 2.86.1 · 10/12/2026 — Sa bàn: thao tác trên điện thoại mượt hơn
+- **Tú giao:** kiểm lỗi thao tác trên điện thoại phần bản đồ sa bàn cho mượt.
+- **Lỗi chính:** giới hạn kéo bản đồ cứng theo khung Blanca (±3 km quanh tâm). Ở Green Paradise (dài 13 km), kéo về Vịnh Tiên bị khựng, và đang ở Vịnh Tiên (bay tới bằng nút phân khu) mà chạm kéo thì bản đồ giật ngược về giữa. Nay giới hạn tính theo khối, ranh, nền tổng mặt bằng của từng sa bàn.
+- Bắt đầu kéo không còn giật một đoạn cho kịp ngưỡng nhận kéo (ngưỡng 14 → 9 điểm ảnh, tính từ chỗ ngón tay đang đứng).
+- Buông tay khi đang lướt thì bản đồ trôi tiếp rồi dừng dần, như Google Maps (tắt khi máy đặt giảm chuyển động).
+- Chạm chọn bằng ngón tay dò quanh điểm chạm 12 điểm ảnh, lấy khối gần nhất: lô nhỏ nhìn từ xa vẫn chạm trúng.
+- Điện thoại vẽ ở độ phân giải 1,5× thay vì 2× cho nhẹ máy. Cả khung sa bàn chặn thu phóng trang khi chụm hai ngón trên nhãn, nút.
+- Chạm lô có mã trên điện thoại: không cuộn trang đi mất nữa, hiện thẻ nhỏ nổi trên sa bàn (mã, mẫu, diện tích, nút "Xem mẫu" và đóng); chạm ra chỗ trống để bỏ chọn; camera chỉ kéo gần tới 450 m thay vì 260 m. Thanh nền tổng mặt bằng có nhãn ngắn "Nền". Ô tìm mã của Green Paradise gợi ý "VN48-710".
+- Áp dụng cho mọi sa bàn dùng khung chung. Kiểm thử giả lập iPhone 13: kéo, chụm, lướt, chạm lô ở Green Paradise, Nam Mekong, Norton Park, The Gió không lỗi; build 0 lỗi; check-dist ĐẠT.
+
+## 2.86.0 · 10/12/2026 — Tìm nhà: Vinhomes Green Paradise có mã căn Vịnh Ngọc, nền tổng mặt bằng, thêm mốc khu C
+- **Tú giao:** lấy thêm mốc dải đất khu C trên nền Esri; nhập mã căn và màu loại thiết kế từng căn (chạm vào hiện mẫu căn); khu chưa có mã căn và tiện ích thì dùng nền tổng mặt bằng có thanh kéo mờ.
+- **Định vị:** thêm 2 mốc khu C trên đê bao ảnh Esri (chỗ gãy phía đông bắc và mũi đông nam dải đất). Chuyển từ phép đồng dạng sang phép uốn mỏng qua 5 mốc: đi đúng 3 mốc Tú cắm và 2 mốc khu C; dải đất Mũi Danh Vọng giờ nằm theo đê bao thật.
+- **The Green Bay · Vịnh Ngọc:** dựng lại toàn bộ 4.473 lô từ file vector "Tổng mặt bằng phong cách kiến trúc phân khu B" trong Drive của Tú (bản vẽ 1:1000, kiểm bằng diện tích ghi trên thửa): mỗi lô có mã (VN, AS, TĐX, TĐ, TL), diện tích đất, màu theo 15 mẫu CH thuộc 5 phong cách (Indochine, Nhật Bản, Hội An, Đông Âu, Shanghai), 276 thửa điều chỉnh tô xám. Chạm lô hoặc nhập mã lô mở thẻ lô: mẫu thiết kế, diện tích, loại hình ước theo kích thước lô, phối cảnh và mặt bằng mẫu cùng phong cách (ảnh có sẵn trong bài), nút hỏi lô qua Zalo. Khung phân khu có chú giải màu kèm số lô.
+- **Nền tổng mặt bằng:** ảnh tổng mặt bằng chủ đầu tư (11/2026) uốn theo phép chiếu, dán lên bản đồ thật, ngoài khu đất trong suốt (`phoi-canh.webp`, 411 KB); thanh "Nền tổng mặt bằng" ở đáy sa bàn chỉnh độ đậm. Grand Island và Paradise bỏ lô kẻ ô minh hoạ, xem trên nền này. Ranh đất lấy theo đường bao tổng mặt bằng.
+- **The Haven Bay · Vịnh Tiên:** giữ lô minh hoạ, chiếu lại theo phép mới; chờ file mã căn khu A (các file trên Drive đều trên 10 MB, không tải qua kết nối được).
+- Khung dùng chung `nam-mekong/showroom.js`, `showroom.css`: thêm lớp nền ảnh có kênh trong suốt (`DA.phoiCanh`), thẻ lô có mã (`DA.loMinhHoa` + mã lô), tìm theo mã lô, nạp `DA.matBang` có số phiên bản. Chỉ bật khi trang dự án khai báo, các sa bàn khác không đổi.
+- Bài `vinhome-green-paradise`: sửa đoạn giới thiệu sa bàn cho đúng nội dung mới. `data/project-inventory.json` cập nhật ghi chú.
+- Kiểm thử: build 0 lỗi; check-dist ĐẠT; sa bàn mở không lỗi JavaScript, tìm mã VN48-710 mở đúng thẻ lô, chuyển 4 phân khu không lỗi.
+
+## 2.85.2 · 10/12/2026 — Tìm nhà: định vị lại sa bàn Vinhomes Green Paradise theo 3 mốc Tú cắm
+- **Tú giao:** cắm 3 mốc trên ảnh vệ tinh mới (10°22'36.42"N 106°52'51.68"E · 10°24'26.36"N 106°58'16.21"E · 10°23'06.07"N 106°55'57.85"E), dò lại và đặt sa bàn đúng khuôn đất.
+- Ba mốc khớp với tổng mặt bằng: đầu tây đại lộ ven biển (góc tây bắc Haven Bay), đầu đông đại lộ ven biển (nút giao đi TT Cần Thạnh), nút giao đường vòng sân golf với trục Welcome Park. Giải phép đồng dạng từ 3 mốc (7,70 m/điểm ảnh bản 03, xoay 0,36°, lệch mốc 60–125 m).
+- Bản trước (3 ghim 03/12, cùng nằm phía tây) nhỏ hơn thực tế khoảng 7,5% nên phía đông lệch vài trăm mét. Toàn bộ khoảng 12.159 lô, 9 khối khách sạn/tiện ích, nhãn phân khu, góc nhìn và đường ranh được chiếu lại; kích thước lô, khối giãn theo cùng tỷ lệ. Đã đối chiếu: lô Haven Bay nằm trên nền bồi phía tây cạnh VAP, lô Green Bay trên nền bồi phía đông dọc bờ Cần Thạnh.
+- `georef.json` ghi lại 3 mốc mới, phép chiếu và số liệu bản trước. Kiểm thử: build 0 lỗi; check-dist ĐẠT; sa bàn mở không lỗi JavaScript.
 
 ## Nội dung · 09/12/2026 (tối) — Vinhomes Green Paradise: thêm ảnh trực quan, kiến trúc Vịnh Ngọc, Cosmo Bay, ESG++
 - **Tú giao:** lấy phối cảnh, mẫu căn từ tài liệu Tú gửi (photobook kiến trúc Vịnh Ngọc, tài liệu ESG++, deck Vincom Collection, ảnh Sportia, bản đồ tiện ích) để bổ sung ảnh cho bài.

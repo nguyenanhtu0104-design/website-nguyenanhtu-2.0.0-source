@@ -401,3 +401,22 @@ ol.pv li{margin:6px 0}
  #app.them-mo #compass{display:none}
  .bb.them span{display:inline!important}
 }
+/* 2.86.0: thanh kéo độ đậm nền tổng mặt bằng (sa bàn có DA.phoiCanh) */
+.bb.pcmo{gap:8px;padding:0 12px}
+.bb.pcmo label{font-size:12px;cursor:pointer}
+.bb.pcmo input{width:92px;accent-color:var(--gold)}
+@media (max-width:860px){.bb.pcmo label{display:none}.bb.pcmo input{width:72px}}
+/* 2.86.1: cả khung sa bàn nhận thao tác của sa bàn, chụm hai ngón trên nhãn hay nút cũng không phóng to cả trang */
+#stage{touch-action:none}
+#labels>*,#tip,.topbar,.zonebar,.rail,.tools,.bottombar{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.bb.pcmo .ngan{display:none}
+@media (max-width:860px){.bb.pcmo label{display:inline}.bb.pcmo .dai{display:none}.bb.pcmo .ngan{display:inline}}
+/* thẻ lô nhỏ nổi trên sa bàn (điện thoại) */
+.lonho{position:absolute;left:8px;right:8px;bottom:calc(64px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;border:1px solid var(--gold);border-radius:12px;background:#15130fee;backdrop-filter:blur(6px);box-shadow:0 6px 20px #0008}
+.lonho[hidden]{display:none}
+.lonho i{width:12px;height:12px;border-radius:3px;flex:none}
+.lonho span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.lonho b{font-size:14px}.lonho small{font-size:12px;color:var(--mute,#a89f8e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lonho .btn{padding:7px 12px;font-size:13px;white-space:nowrap}
+.lonho .x{border:0;background:none;color:var(--ink);font-size:22px;line-height:1;padding:0 4px;cursor:pointer}
+@media (min-width:861px){.lonho{display:none}}
