@@ -2,6 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.87.2 · 10/12/2026 — Tìm nhà: Green Paradise khớp dải lô Vịnh Ngọc với nền, chỉnh ranh khu C
+- **Tú báo (ảnh chụp):** dải lô phía đông mũi bắc Vịnh Ngọc nằm ra mép ranh/ra nước, lệch khỏi dải lô trên nền tổng mặt bằng; cánh khu C còn hụt so với đê bao bắc và đông bắc.
+- 4.473 lô Vịnh Ngọc (file đổ màu phong cách) giờ được đặt theo chính các dải lô của tổng mặt bằng (khớp toàn bộ hình lô với nền, sai lệch dưới 1 px ảnh), thay vì neo theo một mốc; kích thước và hướng lô tính lại theo vị trí.
+- Khu C: thêm mốc dọc đê bao bắc và đông bắc trên ảnh Esri; mép dải đất bám theo đê. Mã căn, màu phong cách, Vịnh Tiên giữ nguyên.
+- Kiểm thử: build 0 lỗi; check-dist ĐẠT; chồng lô và ranh lên ảnh Esri.
+
 ## 2.87.1 · 10/12/2026 — Tìm nhà: Green Paradise khớp lại ranh đất khu C theo đê bao
 - **Tú báo:** ranh đất lệch (ảnh chụp sa bàn: mép nam dải đất Mũi Danh Vọng nằm lệch lên phía bắc so với đê bao trên ảnh vệ tinh).
 - Thêm 5 mốc dọc đê bao phía nam dải đất khu C trên ảnh Esri; dải đất giờ nằm gọn giữa đê bao phía nam và đê bao phía đông bắc, mũi ở góc đê. Vịnh Tiên, Vịnh Ngọc, Đảo Mặt Trời giữ nguyên vị trí (lưới neo theo bản 5 mốc), không xê dịch lô có mã.
