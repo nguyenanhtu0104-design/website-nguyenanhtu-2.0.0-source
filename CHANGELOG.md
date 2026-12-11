@@ -2,6 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 11/12/2026 — Bài "Nghị định 249 và nhân tài công nghệ" (CH.02)
+- **Tú giao:** biên tập bài phân tích từ bản nháp doc: Nghị định 249 là công cụ để bên tuyển trả đãi ngộ cạnh tranh; tiềm năng nhân lực công nghệ; kỳ vọng; thách thức; hướng đi quy hoạch lấy công nghệ làm trọng tâm; bảng ngành – vùng – dự án; góc nhìn nhà tư vấn.
+- Thêm 2 biểu đồ cột SVG (thu nhập bình quân 2024; mốc lương phát triển phần mềm theo PPP) và bảng dự án có liên kết tới các bài Cẩm nang.
+- Đưa bài vào CH.02 (Chiến Lược & Quy Hoạch), ảnh OG `nghi-dinh-249-nhan-tai-cong-nghe.jpg`.
+- **Khôi phục dữ liệu:** bài The Metropolis và The Upper East Saigon (nội dung, ảnh, mục dữ liệu) được đưa lại; bài The Petropolis đã gộp vào The Metropolis (chuyển hướng 301 giữ nguyên).
+- **Nội dung:** Elysian đổi dòng phụ từ "Nhà Bè" thành "Vùng công nghệ cao".
+
 ## 2.87.2 · 10/12/2026 — Tìm nhà: Green Paradise khớp dải lô Vịnh Ngọc với nền, chỉnh ranh khu C
 - **Tú báo (ảnh chụp):** dải lô phía đông mũi bắc Vịnh Ngọc nằm ra mép ranh/ra nước, lệch khỏi dải lô trên nền tổng mặt bằng; cánh khu C còn hụt so với đê bao bắc và đông bắc.
 - 4.473 lô Vịnh Ngọc (file đổ màu phong cách) giờ được đặt theo chính các dải lô của tổng mặt bằng (khớp toàn bộ hình lô với nền, sai lệch dưới 1 px ảnh), thay vì neo theo một mốc; kích thước và hướng lô tính lại theo vị trí.

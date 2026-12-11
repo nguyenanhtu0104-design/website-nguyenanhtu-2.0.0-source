@@ -30,7 +30,7 @@
   "icon": "🧭",
   "title": "Chiến Lược & Quy Hoạch",
   "tagline": "Chiến lược vùng Đông Nam Bộ · Trải nghiệm quy hoạch thế giới · Bài học từ các đô thị hàng đầu",
-  "badge": "5 chủ đề · 22 bài phân tích",
+  "badge": "5 chủ đề · 23 bài phân tích",
   "layout": "list",
   "items": [
    {
@@ -47,6 +47,9 @@
    },
    {
     "article": "luat-phat-trien-do-thi-2026"
+   },
+   {
+    "article": "nghi-dinh-249-nhan-tai-cong-nghe"
    }
   ]
  },
