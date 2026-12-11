@@ -2,6 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 11/12/2026 — Bài "Bản Đồ Hạt Nhân Công Nghệ TP.HCM" (CH.02)
+- **Tú giao:** viết chi tiết phần "phía cầu" của bài Nghị định 249: Khu Công nghệ cao, Trung tâm Phát triển Công nghệ Chiến lược 52,92 ha, Công viên Khoa học và Công nghệ 194,84 ha (Long Phước), đề án khu công nghệ số tập trung; xác định vị trí và đánh dấu trên bản đồ.
+- Bài mới `ban-do-hat-nhan-cong-nghe-tp-hcm` trong CH.02, thuộc bài Chiến Lược Quy Hoạch Vùng Đông Nam Bộ (thêm thẻ liên kết trong bài này, kèm thẻ bài Nghị định 249). Bài Nghị định 249 và bài mới liên kết hai chiều.
+- Hai bản đồ SVG dựng từ toạ độ thật: ranh Khu Công nghệ cao, phường Long Phước, ranh TP.HCM, vị trí xã/phường lấy từ OpenStreetMap (Nominatim, 11/12/2026); Vành đai 3, Vành đai 4, metro, cao tốc lấy từ dữ liệu công cụ Bản đồ của website. Ba biểu đồ: lộ trình bốn lớp hạt nhân, cơ cấu đất Trung tâm 52,92 ha, diện tích 17 khu công nghệ số theo cụm. Bảng độ chính xác vị trí từng hạng mục.
+- Xoá lại `the-petropolis` (nội dung và ảnh OG) vì gói 1326 chưa áp lệnh xoá; chuyển hướng 301 sang The Metropolis giữ nguyên.
+
 ## Nội dung · 11/12/2026 — Bài "Nghị định 249 và nhân tài công nghệ" (CH.02)
 - **Tú giao:** biên tập bài phân tích từ bản nháp doc: Nghị định 249 là công cụ để bên tuyển trả đãi ngộ cạnh tranh; tiềm năng nhân lực công nghệ; kỳ vọng; thách thức; hướng đi quy hoạch lấy công nghệ làm trọng tâm; bảng ngành – vùng – dự án; góc nhìn nhà tư vấn.
 - Thêm 2 biểu đồ cột SVG (thu nhập bình quân 2024; mốc lương phát triển phần mềm theo PPP) và bảng dự án có liên kết tới các bài Cẩm nang.

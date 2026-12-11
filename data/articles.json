@@ -7931,6 +7931,7 @@
     "author": "nguyen-anh-tu",
     "content": "content/articles/nghi-dinh-249-nhan-tai-cong-nghe.html",
     "relatedArticles": [
+      "ban-do-hat-nhan-cong-nghe-tp-hcm",
       "luat-phat-trien-do-thi-2026",
       "thanh-pho-moi-binh-duong",
       "vifc-hcm-dac-khu-tai-chinh"
@@ -7941,6 +7942,39 @@
     "section": "🧭 Chiến Lược & Quy Hoạch",
     "accent": "#4aaa7f",
     "searchKeywords": "Nghị định 249/2025 chuyên gia khoa học công nghệ nhân tài thu nhập ITviec lương Back-end khu công nghệ cao Long Phước công viên khoa học khu công nghệ số Long Sơn Củ Chi Thủ Thiêm Trung tâm tài chính quốc tế Elysian Global City Eaton Park Imperia Sensa Park Palm River The Gió Riverside Norton Park SkySOLIS Artisan Park Nam Mekong"
+  },
+  {
+    "id": "ban_do_hat_nhan_cong_nghe_tp_hcm",
+    "slug": "ban-do-hat-nhan-cong-nghe-tp-hcm",
+    "status": "published",
+    "title": "Bản Đồ Hạt Nhân Công Nghệ TP.HCM",
+    "subtitle": "KCNC · Trung tâm CN Chiến lược · Công viên KH&CN Long Phước · 17 khu công nghệ số",
+    "icon": "🗺️",
+    "category": "chien-luoc-quy-hoach",
+    "parent": "chien-luoc-quy-hoach",
+    "tags": [
+      "chien-luoc-quy-hoach"
+    ],
+    "description": "TP.HCM dựng ba lớp hạt nhân việc làm công nghệ quanh Khu Công nghệ cao 913 ha. Bài đặt từng lớp lên bản đồ để thấy nhân lực công nghệ sẽ tập trung ở đâu.",
+    "thumbnail": null,
+    "heroImage": null,
+    "publishedDate": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/ban-do-hat-nhan-cong-nghe-tp-hcm.html",
+    "relatedArticles": [
+      "nghi-dinh-249-nhan-tai-cong-nghe",
+      "chien-luoc-quy-hoach",
+      "vung-khcn-hcm-ii-hub-icd",
+      "tpm-binh-duong",
+      "thanh-pho-moi-binh-duong"
+    ],
+    "seoTitle": "Bản Đồ Hạt Nhân Công Nghệ TP.HCM 2026–2030",
+    "seoDescription": "TP.HCM dựng ba lớp hạt nhân việc làm công nghệ quanh Khu Công nghệ cao 913 ha. Bài đặt từng lớp lên bản đồ để thấy nhân lực công nghệ sẽ tập trung ở đâu.",
+    "ogImage": "assets/images/og/ban-do-hat-nhan-cong-nghe-tp-hcm.jpg",
+    "section": "🧭 Chiến Lược & Quy Hoạch",
+    "accent": "#4aaa7f",
+    "searchKeywords": "Khu Công nghệ cao TP.HCM SHTP 913 ha 166 dự án Trung tâm Phát triển Công nghệ Chiến lược 52,92 ha AI bán dẫn data center Công viên Khoa học và Công nghệ 194,84 ha Long Phước Quyết định 1061/QĐ-TTg 4109/QĐ-UBND khu công nghệ số tập trung 17 khu Củ Chi Trung Mỹ Tây Bình Dương VSIP 3 Cây Trường Riverside Long Sơn Châu Pha Châu Đức Tân Thuận Nhà Bè Bình Chánh F-Soft bản đồ vị trí"
   },
   {
     "id": "vifc_quy_che_van_hanh_tien_do_2026",
