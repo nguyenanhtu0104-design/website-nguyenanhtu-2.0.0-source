@@ -2,6 +2,18 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 11/12/2026 (2) — Masteri CT2: công bố trang, ảnh brochure, bảng tính theo mã căn
+- **Tú yêu cầu:** CT2 đã nhận booking; dò thêm bài, chỉnh ảnh cho đẹp, lập bản tính theo phương thức và mã căn, chuyển sang "đang triển khai". Tú chọn đăng công khai giá, chính sách và ghi rõ là khảo sát dự kiến (dù Masterise đã lưu ý ngày 11/11/2026).
+- Bài `global-city-ct2` đổi tên "Masteri CT2", chuyển sang `published`, khung 01–02: vị trí cụm CT1 – CT2, kết nối, thông tin dự án; tiện ích, không gian căn hộ, mặt bằng tòa B (tầng 7 – 24, tầng 25), bảng giá All-in khảo sát theo 3 hướng view, 3 phương thức, nút mở bảng tính. Ảnh `global-city-ct2` 01–09 từ brochure kick-off (xoá logo, cắt dải chữ, làm nét nhẹ, tông ấm; mặt bằng giữ nguyên màu).
+- Bảng tính `global-city-bang-tinh`: thêm khu "Masteri CT2 · khảo sát" (dữ liệu `ct2.json`: 46 mã căn tòa B, hướng view đối chiếu theo diện tích trong bảng giá, khoảng giá All-in từng nhóm); chọn mã căn + tầng, giá mặc định mức thấp nhất của nhóm và chỉnh được; ba phương thức: tiến độ 6%, sớm 12%, vay 70% HTLS đến 30/06/2029. Mở thẳng bằng `?khu=ct2`.
+- Hub `global-city`: CT2 chuyển sang nhóm "Đang triển khai" (nhận booking · giao Q3/2029); cập nhật đoạn cụm CT1 – CT2 và mốc giai đoạn.
+
+## Nội dung · 11/12/2026 — The Global City: bài chính theo khung Green Paradise, ảnh chính thức các phân khu
+- **Tú yêu cầu:** phát triển bài Global City như Vinhomes Green Paradise (dự án, tiềm năng, cơ hội, điểm đặc biệt, phát triển từ đánh giá của Tú); phân khu trước tiên lấy ảnh chính thức (phối cảnh, layout, tiện ích, vị trí trên khu đô thị), phần viết để khung cho Tú bổ sung thiên kiến.
+- Bài `global-city` viết lại theo khung 01–04: vị trí, kết nối, định vị, giai đoạn; bốn cụm phân khu, điểm đặc biệt (kênh đào nhạc nước, City Park, SOHO, quỹ đất TTTM), hạ tầng; 03 "Ai sẽ sống ở đây", "Vì sao tôi chọn, và vì sao tôi dè dặt", "Tiềm năng và cơ hội" (phát triển từ SWOT của Tú, chờ Tú duyệt); 04 giữ nguyên SWOT. Giữ nguyên giỏ hàng, chính sách, sa bàn, bảng tính, hub phân khu. Thêm `facts`; bỏ số "<500 m tới ga Metro Rạch Chiếc" (không khớp bản đồ chủ đầu tư).
+- Ảnh mới (tài liệu Masterise trên MY ERA: factsheet 10/2026, training file MCC 01/2026, thư mục marketing từng phân khu; cắt bỏ logo, tông ấm §8.4): `global-city` 01–06, `masteri-grand-view` 01–06, `masteri-cosmo-central` 01–06, `masteri-cosmo-central-nexus` 01–02, `masteri-park-place` 01–04, `lumiere-midtown` 01–05, `global-city-soho` 01. Mặt bằng căn lấy từ bản vẽ chủ đầu tư đã dùng cho sa bàn.
+- Trang phân khu Masteri Grand View, Masteri Cosmo Central, Nexus, Masteri Park Place, LUMIÈRE Midtown, SOHO: khung 01 (vị trí trong khu đô thị, quy mô, giai đoạn, giỏ hàng) và 02 (phối cảnh, tiện ích, mặt bằng); vẫn `stub`, chờ thiên kiến của Tú (tài liệu "Global City — khung thiên kiến phân khu"). SOLA, LUMIÈRE Plus, Oasis, CT1, CT2 chưa đổi.
+
 ## Nội dung · 11/12/2026 — Gỡ hai bài trùng ở menu CH.02
 - **Tú báo:** thấy hai bài trùng ở mục 249.
 - Bài "Nghị Định 249 & Nhân Tài Công Nghệ" và "Bản Đồ Hạt Nhân Công Nghệ TP.HCM" vừa đứng riêng trong menu CH.02, vừa có thẻ trong bài Chiến Lược Quy Hoạch Vùng Đông Nam Bộ. Gỡ khỏi danh sách riêng của CH.02, chỉ giữ trong bài Chiến Lược Quy Hoạch Vùng Đông Nam Bộ. URL hai bài giữ nguyên.

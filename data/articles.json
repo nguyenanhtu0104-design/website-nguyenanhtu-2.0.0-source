@@ -2641,7 +2641,7 @@
     "slug": "global-city",
     "status": "published",
     "title": "Global City",
-    "subtitle": "Masterise Homes · 117ha · Thu Thiêm mở rộng · 11 phân khu",
+    "subtitle": "Masterise Homes · 117,4ha · Rạch Chiếc · 11 phân khu",
     "icon": "🌐",
     "category": "du-an-chon-loc",
     "parent": "vung-rach-chiec-truong-tho",
@@ -2650,11 +2650,11 @@
       "phan-khu",
       "vung-rach-chiec-truong-tho"
     ],
-    "description": "The Global City 117,4 ha của Masterise: giỏ hàng 165 căn, chính sách 12/2026 bốn phân khu cao tầng, sa bàn 3D toàn khu và bảng tính.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "The Global City 117,4 ha của Masterise bên kênh đào nhạc nước 2 km: vị trí, bốn cụm phân khu, điểm đặc biệt, giỏ hàng 12/2026 và góc nhìn tư vấn.",
+    "thumbnail": "global-city/01",
+    "heroImage": "global-city/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-04",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/global-city.html",
     "relatedArticles": [
@@ -2670,16 +2670,30 @@
       "global-city-ct1",
       "global-city-ct2"
     ],
-    "seoTitle": "Global City — Masterise · 117ha · Thủ Đức",
-    "seoDescription": "The Global City (Masterise, 117,4 ha): giỏ hàng 165 căn, chính sách bán hàng 12/2026 bốn phân khu, sa bàn 3D toàn khu và bảng tính thanh toán.",
+    "seoTitle": "The Global City Masterise: Tổng Quan, Phân Khu, Tiềm Năng",
+    "seoDescription": "The Global City 117,4 ha của Masterise bên kênh đào nhạc nước 2 km: vị trí, bốn cụm phân khu, điểm đặc biệt, giỏ hàng 12/2026 và góc nhìn tư vấn.",
     "ogImage": "assets/images/og/global-city.jpg",
     "section": "🏛️ Rạch Chiếc · Trường Thọ",
     "accent": "#c06050",
-    "searchKeywords": "⭐ Rạch Chiếc – Trường Thọ · Metro Line 1 Global City — Masterise · 117ha · Thủ Đức Global City là masterplan 117ha của Masterise Homes tại cửa ngõ Rạch Chiếc — Trường Thọ, tiếp giáp khu thể thao 500ha, cách ga Metro Rạch Chiếc dưới 500m. Một trong những dự án quy mô và vị thế tốt nhất phía Đông TP.HCM năm 2026. 117 ha Tổng quy mô masterplan 500 m Đến ga Metro Rạch Chiếc — bán kính vàng TOD 65–90 tr Giá sơ cấp ước tính (triệu/m²) 📊 SWOT Analysis ✅ Strengths Quy mô lớn nhất vùng Rạch Chiếc — tạo cộng đồng đầy đủ Masterise — thương hiệu uy tín, tiến độ đáng tin cậy Hưởng lợi trực tiếp Metro Line",
+    "searchKeywords": "The Global City Masterise Homes Rạch Chiếc Đỗ Xuân Hợp Liên Phường Foster + Partners kênh đào nhạc nước City Park SOHO SOLA Masteri Grand View LUMIÈRE Midtown Masteri Park Place Masteri Cosmo Central Nexus khu liên hợp thể thao Rạch Chiếc giỏ hàng chính sách",
     "legacy": {
       "source": "v57",
       "panelId": "global_city"
-    }
+    },
+    "facts": [
+      {
+        "n": "117,4",
+        "l": "ha · Foster + Partners"
+      },
+      {
+        "n": "~2",
+        "l": "km kênh đào nhạc nước"
+      },
+      {
+        "n": "165",
+        "l": "căn đang mở bán · 12/2026"
+      }
+    ]
   },
   {
     "id": "vinhome_can_gio",
@@ -6635,10 +6649,10 @@
       "dang-cap-nhat"
     ],
     "description": "SOHO là khu nhà phố thương mại của The Global City, mở bán năm 2021, đã bàn giao và có sổ.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "global-city-soho/01",
+    "heroImage": "global-city-soho/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/global-city-soho.html",
     "relatedArticles": [
@@ -6701,10 +6715,10 @@
       "dang-cap-nhat"
     ],
     "description": "Masteri Grand View là phân khu căn hộ đầu tiên của The Global City, mở bán 12/2024, bàn giao dự kiến quý 4/2026.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "masteri-grand-view/01",
+    "heroImage": "masteri-grand-view/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/masteri-grand-view.html",
     "relatedArticles": [
@@ -6734,10 +6748,10 @@
       "dang-cap-nhat"
     ],
     "description": "Masteri Cosmo Central (CT4) là phân khu căn hộ cao tầng của The Global City, mở bán 1/2026, bàn giao dự kiến quý 3/2028.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "masteri-cosmo-central/01",
+    "heroImage": "masteri-cosmo-central/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/masteri-cosmo-central.html",
     "relatedArticles": [
@@ -6767,10 +6781,10 @@
       "dang-cap-nhat"
     ],
     "description": "Masteri Park Place (CT5) là phân khu căn hộ cao tầng của The Global City, mở bán 10/2025, bàn giao dự kiến quý 1/2028.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "masteri-park-place/01",
+    "heroImage": "masteri-park-place/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/masteri-park-place.html",
     "relatedArticles": [
@@ -6800,10 +6814,10 @@
       "dang-cap-nhat"
     ],
     "description": "LUMIÈRE Midtown là phân khu căn hộ hạng sang của The Global City, mở bán 6/2025, bàn giao dự kiến quý 3/2027.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "lumiere-midtown/01",
+    "heroImage": "lumiere-midtown/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/lumiere-midtown.html",
     "relatedArticles": [
@@ -7160,8 +7174,8 @@
       "global-city",
       "dang-cap-nhat"
     ],
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "masteri-cosmo-central-nexus/01",
+    "heroImage": "masteri-cosmo-central-nexus/01",
     "publishedDate": "2026-11-03",
     "author": "nguyen-anh-tu",
     "content": "content/articles/masteri-cosmo-central-nexus.html",
@@ -7179,7 +7193,7 @@
     "seoDescription": "Masteri Cosmo Central Nexus (CT3) là phân khu căn hộ cao tầng của The Global City, hiện đang triển khai.",
     "seoTitle": "Masteri Cosmo Central Nexus (CT3) — The Global City",
     "searchKeywords": "Masteri Cosmo Central Nexus (CT3) The Global City Masterise Homes Đang triển khai",
-    "updatedDate": "2026-11-03"
+    "updatedDate": "2026-12-11"
   },
   {
     "id": "lumiere_plus",
@@ -7250,35 +7264,48 @@
   {
     "id": "global_city_ct2",
     "slug": "global-city-ct2",
-    "status": "stub",
-    "title": "CT2",
-    "subtitle": "The Global City · Chưa triển khai",
+    "status": "published",
+    "title": "Masteri CT2",
+    "subtitle": "The Global City · Nhận booking · Giao Q3/2029",
     "icon": "🏙️",
     "category": "du-an-chon-loc",
     "parent": "global-city",
     "tags": [
       "du-an-chon-loc",
       "vung-rach-chiec-truong-tho",
-      "global-city",
-      "dang-cap-nhat"
+      "global-city"
     ],
-    "description": "CT2 là một khối công trình trong quy hoạch The Global City, chưa triển khai.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Masteri CT2 The Global City nhận booking 12/2026: tòa 25 tầng Studio–4PN bên hồ và Liên Phường, mặt bằng, tiện ích, giá khảo sát và bảng tính theo mã căn.",
+    "thumbnail": "global-city-ct2/01",
+    "heroImage": "global-city-ct2/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/global-city-ct2.html",
     "relatedArticles": [
       "global-city"
     ],
-    "seoTitle": "CT2 — The Global City",
-    "seoDescription": "CT2 là một khối công trình trong quy hoạch The Global City, chưa triển khai.",
+    "seoTitle": "Masteri CT2 The Global City: Mặt Bằng, Giá Khảo Sát, Bảng Tính",
+    "seoDescription": "Masteri CT2 The Global City nhận booking 12/2026: tòa 25 tầng Studio–4PN bên hồ và Liên Phường, mặt bằng, tiện ích, giá khảo sát và bảng tính theo mã căn.",
     "ogImage": "assets/images/og/global-city-ct2.jpg",
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "CT2 The Global City Masterise Homes Chưa triển khai",
-    "legacy": null
+    "searchKeywords": "Masteri CT2 The Global City Masterise Homes Liên Phường kick-off booking studio 1PN 2PN 3PN 4PN giá khảo sát chính sách bảng tính mặt bằng tòa B King's College School Wimbledon",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "25",
+        "l": "tầng · Studio – 4PN"
+      },
+      {
+        "n": "2,83",
+        "l": "tỷ All-in từ (khảo sát)"
+      },
+      {
+        "n": "Q3/2029",
+        "l": "bàn giao dự kiến"
+      }
+    ]
   },
   {
     "id": "celesta_rise",

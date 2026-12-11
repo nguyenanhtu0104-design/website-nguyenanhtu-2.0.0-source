@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>The Global City – Bảng Tính Phương Thức Thanh Toán</title>
-<meta name="description" content="Bảng tính The Global City: chọn căn trong giỏ hàng chung Masteri Cosmo Central, Masteri Park Place, LUMIÈRE Midtown, Masteri Grand View hoặc nhập giá; giá cuối, tiến độ thanh toán và cân đối vay theo chính sách bán hàng từng phân khu.">
+<meta name="description" content="Bảng tính The Global City: chọn căn trong giỏ hàng chung Masteri Cosmo Central, Masteri Park Place, LUMIÈRE Midtown, Masteri Grand View, mã căn Masteri CT2 hoặc nhập giá; giá cuối, tiến độ thanh toán và cân đối vay theo chính sách bán hàng từng phân khu.">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#C9A84C;--gold-l:#E8C96A;--navy:#0B1F3A;--navy-m:#152D50;--navy-l:#1E3F6E;--mut:#8A9BB5;--wht:#fff;--grn:#5DD4A0;--org:#F5956A}
@@ -57,6 +57,10 @@ a{color:var(--gold-l)}
  <div><label class="l" for="loai">Loại căn (khi nhập giá)</label><select id="loai"><option value="1BR">1PN</option><option value="2BR" selected>2PN</option><option value="3BR">3PN</option><option value="4BR">4PN</option></select></div>
  <div><label class="l" for="ky">Ngày ký xác nhận đăng ký</label><input id="ky" type="date"></div>
 </div>
+<div class="grid2" id="ct2x" style="display:none">
+ <div><label class="l" for="tang">Tầng</label><select id="tang"></select></div>
+ <div><label class="l" for="giaCt2">Giá All-in khảo sát (tỷ, gồm VAT &amp; KPBT)</label><input id="giaCt2" inputmode="decimal"></div>
+</div>
 <p class="note" id="canTxt" style="margin-top:10px"></p>
 </div>
 
@@ -78,24 +82,34 @@ const vnd=n=>Math.round(n).toLocaleString('vi-VN')+' đ',ty=n=>(n/1e9).toFixed(2
 const dmy=s=>s?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const [CS,CH]=await Promise.all(['chinh-sach.json','can-ho.json'].map(f=>fetch('/assets/tools/global-city-sa-ban/'+f+'?v=2.82.0',{cache:'no-cache'}).then(r=>r.json())));
-const KHU=[['mcc','Masteri Cosmo Central','mcca',['mcca','mccb']],['mpp','Masteri Park Place','mppa',['mppa','mppb']],['lmt','LUMIÈRE Midtown','lmt',['lmt']],['mgv','Masteri Grand View','mgv',['mgv']]];
-const TL={'1BR':'1PN','2BR':'2PN','3BR':'3PN','4BR':'4PN'};
+let CT=null;try{CT=await fetch('/assets/tools/global-city-bang-tinh/ct2.json?v=20261211',{cache:'no-cache'}).then(r=>r.json());CS.khu.ct2=CT.chinhSach;}catch(e){}
+const KHU=[['mcc','Masteri Cosmo Central','mcca',['mcca','mccb']],['mpp','Masteri Park Place','mppa',['mppa','mppb']],['lmt','LUMIÈRE Midtown','lmt',['lmt']],['mgv','Masteri Grand View','mgv',['mgv']]].concat(CT?[['ct2','Masteri CT2 · khảo sát','ct2',['ct2']]]:[]);
+const TL={'1BR':'1PN','2BR':'2PN','3BR':'3PN','4BR':'4PN','STU':'Studio','1BRS':'1PN','1BRL':'1PN lớn','2BR+':'2PN+','3BRL':'3PN lớn'};
+const isCt2=()=>KHU[st.k][0]==='ct2';
+const ctCan=()=>CT.can.find(x=>x.id===st.ma);
 const q=new URLSearchParams(location.search);
-const st={k:0,ma:'',pt:0};
+const st={k:0,ma:'',pt:0,tang:0,gia:0};
 $('ky').value=B.homNay();
 $('sub').textContent='Giỏ hàng chung MY ERA ngày '+dmy(CS.capNhat)+' · '+CH.can.length+' căn có đủ thông tin';
-function khuBtn(){$('khu').innerHTML=KHU.map((k,i)=>`<button class="opt${i===st.k?' on':''}" data-k="${i}">${k[1]} · ${CH.can.filter(c=>k[3].includes(c.phanKhu)).length} căn</button>`).join('');}
-function canSel(){const k=KHU[st.k];const ds=CH.can.filter(c=>k[3].includes(c.phanKhu)).sort((a,b)=>a.gia-b.gia);
+function khuBtn(){$('khu').innerHTML=KHU.map((k,i)=>`<button class="opt${i===st.k?' on':''}" data-k="${i}">${k[1]} · ${k[0]==='ct2'?CT.can.length+' mã căn':CH.can.filter(c=>k[3].includes(c.phanKhu)).length+' căn'}</button>`).join('');}
+function canSel(){$('ct2x').style.display=isCt2()?'':'none';$('gia').parentElement.style.display=$('loai').parentElement.style.display=isCt2()?'none':'';
+ if(isCt2()){const og=(n,t)=>`<optgroup label="${t}">`+CT.can.filter(c=>c.nhom===n).map(c=>`<option value="${c.id}"${c.id===st.ma?' selected':''}>${c.ch} · ${TL[c.loai]} · ${String(c.thongThuy).replace('.',',')} m² TT · ${esc(CT.view[c.view].replace('View ',''))}</option>`).join('')+'</optgroup>';
+  $('can').innerHTML='<option value="">— Chọn mã căn (tòa B) —</option>'+og('dh','Tầng điển hình 7 – 24')+og('t25','Tầng 25');
+  const c=ctCan();$('tang').innerHTML=c?c.tang.map(t=>`<option${t===st.tang?' selected':''}>${t}</option>`).join(''):'';return;}
+ const k=KHU[st.k];const ds=CH.can.filter(c=>k[3].includes(c.phanKhu)).sort((a,b)=>a.gia-b.gia);
  $('can').innerHTML='<option value="">— Chọn căn ('+ds.length+') —</option>'+ds.map(c=>`<option value="${c.ma}"${c.ma===st.ma?' selected':''}>${c.ma} · ${TL[c.loai]} · ${String(c.thongThuy).replace('.',',')} m² TT · ${ty(c.giaChuaVat)} chưa VAT</option>`).join('');}
 function pol(){return CS.khu[KHU[st.k][2]];}
-function input(){const c=CH.can.find(x=>x.ma===st.ma);
+function input(){if(isCt2()){const c=ctCan();if(!c)return null;if(!c.tang.includes(st.tang))st.tang=c.tang[0];if(!st.gia)st.gia=c.allInMin;const g=st.gia;
+  return {gia:g,loai:c.loai,c:{ma:'CT2-B-'+String(st.tang).padStart(2,'0')+'-'+c.ch.slice(3),loai:c.loai,timTuong:c.timTuong,thongThuy:c.thongThuy,giaChuaVat:g/1.12,view:CT.view[c.view],min:c.allInMin,max:c.allInMax}};}
+ const c=CH.can.find(x=>x.ma===st.ma);
  if(c) return {gia:c.gia,loai:c.loai,c};
  const g=parseInt($('gia').value.replace(/\D/g,''))||0; return g?{gia:g*1.12,loai:$('loai').value,c:null}:null;}
 function render(){
  khuBtn();canSel();const P=pol(),inp=input(),ky=$('ky').value||B.homNay();
  $('cs').innerHTML='<b>'+esc(P.ma)+'</b><br>'+esc(P.nguon)+'<ul style="margin-top:8px">'+P.uuDai.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul>';
  if(!inp){$('canTxt').textContent='Chọn một căn hoặc nhập giá để xem bảng tính.';['pts','gt','td','cd','cdn'].forEach(i=>$(i).innerHTML='');return;}
- const c=inp.c;$('canTxt').innerHTML=c?`<b>${c.ma}</b> · ${TL[c.loai]} · tim tường ${String(c.timTuong).replace('.',',')} m², thông thủy ${String(c.thongThuy).replace('.',',')} m² · giá chưa VAT ${vnd(c.giaChuaVat)} · đơn giá ${vnd(c.giaChuaVat/c.thongThuy)}/m² thông thủy`:'Giá nhập tay, loại '+TL[inp.loai];
+ const c=inp.c;if(isCt2()){$('giaCt2').value=(st.gia/1e9).toFixed(2).replace('.',',');}
+ $('canTxt').innerHTML=c&&c.view?`<b>${c.ma}</b> · ${TL[c.loai]} · ${esc(c.view)} · tim tường ${String(c.timTuong).replace('.',',')} m², thông thủy ${String(c.thongThuy).replace('.',',')} m²<br>Giá All-in khảo sát nhóm này: <b>${c.min===c.max?ty(c.min):ty(c.min)+' – '+ty(c.max)}</b> (theo tầng, vị trí). Phiếu mặc định giá thấp nhất; chỉnh ô giá theo căn cụ thể. <b style="color:var(--org)">Giá và chính sách khảo sát dự kiến, chưa chính thức.</b>`:c?`<b>${c.ma}</b> · ${TL[c.loai]} · tim tường ${String(c.timTuong).replace('.',',')} m², thông thủy ${String(c.thongThuy).replace('.',',')} m² · giá chưa VAT ${vnd(c.giaChuaVat)} · đơn giá ${vnd(c.giaChuaVat/c.thongThuy)}/m² thông thủy`:'Giá nhập tay, loại '+TL[inp.loai];
  const opt={ngayKy:ky,laiSau:parseFloat($('lai').value.replace(',','.'))||10.5,namVay:parseFloat($('nam').value.replace(',','.'))||25};
  const ds=B.ptttHieuLuc(P,ky).map(p=>({p,ph:B.phieu(inp.gia,inp.loai,P,p,opt)}));
  if(st.pt>=ds.length)st.pt=0;
@@ -113,10 +127,13 @@ function render(){
  const lp=$('leadPt');if(lp)lp.value=st.pt+1;
 }
 document.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),p=e.target.closest('[data-pt]');
- if(k){st.k=+k.dataset.k;st.ma='';st.pt=0;$('gia').value='';render();}
+ if(k){st.k=+k.dataset.k;st.ma='';st.pt=0;st.gia=0;$('gia').value='';render();}
  if(p){st.pt=+p.dataset.pt;render();}});
-$('can').onchange=e=>{st.ma=e.target.value;if(st.ma)$('gia').value='';render();};
+$('can').onchange=e=>{st.ma=e.target.value;st.gia=0;st.tang=0;if(st.ma)$('gia').value='';render();};
+$('tang').onchange=e=>{st.tang=+e.target.value;render();};
+$('giaCt2').addEventListener('change',e=>{const v=parseFloat(e.target.value.replace(',','.'));if(v>0)st.gia=Math.round(v*1e9);render();});
 ['gia','loai','ky','lai','nam'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='gia'&&$('gia').value){st.ma='';}render();}));
+if(q.get('khu')==='ct2'&&CT)st.k=KHU.length-1;
 const m0=q.get('can');if(m0){const c=CH.can.find(x=>x.ma===m0);if(c){st.ma=c.ma;st.k=KHU.findIndex(k=>k[3].includes(c.phanKhu));}}
 render();
 })();
