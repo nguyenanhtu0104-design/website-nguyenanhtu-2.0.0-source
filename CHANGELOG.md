@@ -2,20 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## Nội dung · 10/12/2026 — Công bố VIFC và World Atlas v1.5.29, sửa lỗi build
-- **Công bố:** hai bài VIFC (Mục tiêu & cấu trúc bộ quy chế; VIFC Kỳ 1 tháng 11/2026) đã đủ nội dung, không còn mục "Đang cập nhật".
-- **Công bố:** World Atlas quý III/2026 bản v1.5.29 (so sánh Việt Nam với châu Á).
-- **Sửa lỗi build (6 lỗi):** đăng ký The Metropolis và The Upper East Saigon vào dữ liệu với trạng thái stub, vì còn 5 mục "Đang cập nhật" mỗi bài; thêm ảnh của hai bài vào bảng ảnh. Các link và chuyển hướng liên quan hết lỗi.
-- **Gỡ The Petropolis:** bỏ bài và file theo DELETED_FILES.txt; chuyển hướng /cam-nang/the-petropolis/ → The Metropolis được giữ.
-- **Water Point:** rút mô tả và SEO description còn dưới 160 ký tự; thêm bốn số liệu nổi bật đầu trang.
-- **Serena Riverside:** tạo ảnh chia sẻ 1200×630.
-- Kiểm thử: build 0 lỗi; check-dist ĐẠT; không còn link hỏng.
-
 ## 2.87.2 · 10/12/2026 — Tìm nhà: Green Paradise khớp dải lô Vịnh Ngọc với nền, chỉnh ranh khu C
 - **Tú báo (ảnh chụp):** dải lô phía đông mũi bắc Vịnh Ngọc nằm ra mép ranh/ra nước, lệch khỏi dải lô trên nền tổng mặt bằng; cánh khu C còn hụt so với đê bao bắc và đông bắc.
 - 4.473 lô Vịnh Ngọc (file đổ màu phong cách) giờ được đặt theo chính các dải lô của tổng mặt bằng (khớp toàn bộ hình lô với nền, sai lệch dưới 1 px ảnh), thay vì neo theo một mốc; kích thước và hướng lô tính lại theo vị trí.
 - Khu C: thêm mốc dọc đê bao bắc và đông bắc trên ảnh Esri; mép dải đất bám theo đê. Mã căn, màu phong cách, Vịnh Tiên giữ nguyên.
 - Kiểm thử: build 0 lỗi; check-dist ĐẠT; chồng lô và ranh lên ảnh Esri.
+- **Nội dung:** thêm 4 ảnh biệt thự Vịnh Ngọc (mục Môi trường sống và Góc nhìn nhà tư vấn); ảnh sân golf/bãi cát dạng AI không đăng.
 - **Nội dung:** viết lại bài Vinhomes Green Paradise (từ ~9.100 xuống ~1.700 từ): trọng tâm định vị, tiện ích độc đáo, môi trường sống, năng lượng và hạ tầng tương lai; thêm ảnh minh hoạ và ảnh tham khảo có ghi chú.
 - **Nội dung:** ảnh bản đồ tiện ích bốn phân khu (ảnh 34 trên trang Cẩm nang) thay bằng bản gốc 2560 px từ tài liệu Vincom Collection; giữ tông ấm như các ảnh 34–48.
 
