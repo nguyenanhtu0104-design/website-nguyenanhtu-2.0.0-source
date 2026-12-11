@@ -1,0 +1,687 @@
+{
+ "capNhat": "2026-12-01",
+ "nguon": "Phiếu tính giá tham khảo Solaria Rise của ERA Vietnam (17/09/2026), giỏ hàng đại lý cập nhật 01/12/2026 và factsheet 10/2026 của Nam Long. Giá bán dự kiến chưa gồm VAT và kinh phí bảo trì; ưu đãi bằng tiền trừ trước, ưu đãi phần trăm trừ lần lượt trên phần còn lại.",
+ "loaiTen": {
+  "STU": "Studio",
+  "1PN+1": "1PN+1",
+  "2PN": "2PN",
+  "3PN": "3PN",
+  "DUP": "Căn hộ 2 tầng"
+ },
+ "can": [
+  {
+   "ma": "SRB-003.02",
+   "thap": "B",
+   "tang": "3",
+   "loai": "1PN+1",
+   "timTuong": 49.26,
+   "thongThuy": 45.9,
+   "giaChuaVat": 2099241136
+  },
+  {
+   "ma": "SRB-003.03",
+   "thap": "B",
+   "tang": "3",
+   "loai": "1PN+1",
+   "timTuong": 49.22,
+   "thongThuy": 45.73,
+   "giaChuaVat": 2097536299
+  },
+  {
+   "ma": "SRC-004.02",
+   "thap": "C",
+   "tang": "4",
+   "loai": "1PN+1",
+   "timTuong": 49.27,
+   "thongThuy": 46.06,
+   "giaChuaVat": 2061010919
+  },
+  {
+   "ma": "SRC-004.05",
+   "thap": "C",
+   "tang": "4",
+   "loai": "1PN+1",
+   "timTuong": 49.22,
+   "thongThuy": 45.73,
+   "giaChuaVat": 2038594150
+  },
+  {
+   "ma": "SRC-12A.02",
+   "thap": "C",
+   "tang": "12A",
+   "loai": "1PN+1",
+   "timTuong": 49.27,
+   "thongThuy": 45.97,
+   "giaChuaVat": 2101702070
+  },
+  {
+   "ma": "SRC-12A.09",
+   "thap": "C",
+   "tang": "12A",
+   "loai": "1PN+1",
+   "timTuong": 49.27,
+   "thongThuy": 45.73,
+   "giaChuaVat": 2122047645
+  },
+  {
+   "ma": "SRB-006.07",
+   "thap": "B",
+   "tang": "6",
+   "loai": "STU",
+   "timTuong": 39.03,
+   "thongThuy": 35.96,
+   "giaChuaVat": 1679401372
+  },
+  {
+   "ma": "SRB-007.07",
+   "thap": "B",
+   "tang": "7",
+   "loai": "STU",
+   "timTuong": 39.03,
+   "thongThuy": 35.96,
+   "giaChuaVat": 1679401372
+  },
+  {
+   "ma": "SRD-003.16",
+   "thap": "D",
+   "tang": "3",
+   "loai": "STU",
+   "timTuong": 38.94,
+   "thongThuy": 35.84,
+   "giaChuaVat": 1622464717
+  },
+  {
+   "ma": "SRD-003.17",
+   "thap": "D",
+   "tang": "3",
+   "loai": "STU",
+   "timTuong": 38.93,
+   "thongThuy": 35.83,
+   "giaChuaVat": 1622048251
+  },
+  {
+   "ma": "SRD-007.01",
+   "thap": "D",
+   "tang": "7",
+   "loai": "STU",
+   "timTuong": 38.78,
+   "thongThuy": 35.76,
+   "giaChuaVat": 1615799038
+  },
+  {
+   "ma": "SRB-007.11",
+   "thap": "B",
+   "tang": "7",
+   "loai": "2PN",
+   "timTuong": 77.29,
+   "thongThuy": 72.9,
+   "giaChuaVat": 3517167732
+  },
+  {
+   "ma": "SRB-007.12",
+   "thap": "B",
+   "tang": "7",
+   "loai": "2PN",
+   "timTuong": 77.28,
+   "thongThuy": 72.9,
+   "giaChuaVat": 3644361264
+  },
+  {
+   "ma": "SRB-010.01",
+   "thap": "B",
+   "tang": "10",
+   "loai": "2PN",
+   "timTuong": 74.46,
+   "thongThuy": 70.15,
+   "giaChuaVat": 3480628989
+  },
+  {
+   "ma": "SRB-010.05",
+   "thap": "B",
+   "tang": "10",
+   "loai": "2PN",
+   "timTuong": 74.5,
+   "thongThuy": 70.28,
+   "giaChuaVat": 3513262531
+  },
+  {
+   "ma": "SRB-12A.08",
+   "thap": "B",
+   "tang": "12A",
+   "loai": "2PN",
+   "timTuong": 77.25,
+   "thongThuy": 72.8,
+   "giaChuaVat": 3483448484
+  },
+  {
+   "ma": "SRC-003.03",
+   "thap": "C",
+   "tang": "3",
+   "loai": "2PN",
+   "timTuong": 77.28,
+   "thongThuy": 72.9,
+   "giaChuaVat": 3487991747
+  },
+  {
+   "ma": "SRC-004.03",
+   "thap": "C",
+   "tang": "4",
+   "loai": "2PN",
+   "timTuong": 74.5,
+   "thongThuy": 70.28,
+   "giaChuaVat": 3362518642
+  },
+  {
+   "ma": "SRC-007.11",
+   "thap": "C",
+   "tang": "7",
+   "loai": "2PN",
+   "timTuong": 77.29,
+   "thongThuy": 72.9,
+   "giaChuaVat": 3424611009
+  },
+  {
+   "ma": "SRC-007.15",
+   "thap": "C",
+   "tang": "7",
+   "loai": "2PN",
+   "timTuong": 77.25,
+   "thongThuy": 72.8,
+   "giaChuaVat": 3327139099
+  },
+  {
+   "ma": "SRC-011.15",
+   "thap": "C",
+   "tang": "11",
+   "loai": "2PN",
+   "timTuong": 77.25,
+   "thongThuy": 72.8,
+   "giaChuaVat": 3359038815
+  },
+  {
+   "ma": "SRD-003.04",
+   "thap": "D",
+   "tang": "3",
+   "loai": "2PN",
+   "timTuong": 77.46,
+   "thongThuy": 73.05,
+   "giaChuaVat": 3355376366
+  },
+  {
+   "ma": "SRD-005.04",
+   "thap": "D",
+   "tang": "5",
+   "loai": "2PN",
+   "timTuong": 77.46,
+   "thongThuy": 73.05,
+   "giaChuaVat": 3531300841
+  },
+  {
+   "ma": "SRD-006.04",
+   "thap": "D",
+   "tang": "6",
+   "loai": "2PN",
+   "timTuong": 74.59,
+   "thongThuy": 70.58,
+   "giaChuaVat": 3415861888
+  },
+  {
+   "ma": "SRB-001.01",
+   "thap": "B",
+   "tang": "1 – 2",
+   "loai": "DUP",
+   "timTuong": 135.37,
+   "thongThuy": 127.22,
+   "giaChuaVat": 7917092469
+  },
+  {
+   "ma": "SRB-001.02",
+   "thap": "B",
+   "tang": "1 – 2",
+   "loai": "DUP",
+   "timTuong": 132.56,
+   "thongThuy": 124.71,
+   "giaChuaVat": 7263838143
+  },
+  {
+   "ma": "SRC-001.11",
+   "thap": "C",
+   "tang": "1 – 2",
+   "loai": "DUP",
+   "timTuong": 132.56,
+   "thongThuy": 124.71,
+   "giaChuaVat": 7263838143
+  },
+  {
+   "ma": "SRC-001.12",
+   "thap": "C",
+   "tang": "1 – 2",
+   "loai": "DUP",
+   "timTuong": 132.56,
+   "thongThuy": 124.71,
+   "giaChuaVat": 7263838143
+  },
+  {
+   "ma": "SRD-001.22",
+   "thap": "D",
+   "tang": "1 – 2",
+   "loai": "DUP",
+   "timTuong": 150.5,
+   "thongThuy": 142.05,
+   "giaChuaVat": 8326185413
+  },
+  {
+   "ma": "SRD-001.23",
+   "thap": "D",
+   "tang": "1 – 2",
+   "loai": "DUP",
+   "timTuong": 150.5,
+   "thongThuy": 142.05,
+   "giaChuaVat": 8326185413
+  }
+ ],
+ "chinhSach": {
+  "ten": "Solaria Rise · Waterpoint",
+  "ma": "Phiếu tính giá tham khảo ERA Vietnam ngày 17/09/2026",
+  "tu": "2026-09-17",
+  "nguon": "Phiếu tính giá tham khảo Solaria Rise của ERA Vietnam (17/09/2026), giỏ hàng đại lý cập nhật 01/12/2026 và factsheet 10/2026 của Nam Long. Giá bán dự kiến chưa gồm VAT và kinh phí bảo trì; ưu đãi bằng tiền trừ trước, ưu đãi phần trăm trừ lần lượt trên phần còn lại.",
+  "tieuDe": "WATERPOINT · SOLARIA RISE",
+  "banTinh": "/assets/tools/solaria-rise-bang-tinh/",
+  "vatKpbt": 1,
+  "vat": 0.1,
+  "kpbt": 0.02,
+  "lamTron": 1,
+  "coc": {
+   "*": 0
+  },
+  "hdmbSau": 1,
+  "dotTuKy": true,
+  "nhanNha": "2027-09-30",
+  "banGiao": "2027-09-30",
+  "htls": {
+   "tyLeVay": 0.65,
+   "thang": 15,
+   "den": "2028-11-30"
+  },
+  "uuDai": [
+   "Giá và chính sách theo phiếu tính giá tham khảo ngày 17/09/2026; đối chiếu bảng giá, thông báo chính sách mới nhất của chủ đầu tư khi đặt chỗ.",
+   "Bàn giao dự kiến tháng 09/2027 theo phiếu tính giá (phiếu đặt 30/09/2027). Đợt cuối 5% thanh toán khi có thông báo cấp giấy chứng nhận.",
+   "Ưu đãi \"Đặc quyền sở hữu sớm\": Studio, 1PN+1 2%; 2PN, căn hộ 2 tầng 3%; 3PN không áp dụng. Ưu đãi không chọn bảo lãnh ngân hàng 0,4% áp cho phương thức tự thanh toán.",
+   "Phương thức vay: chủ đầu tư hỗ trợ lãi suất tối đa 11%/năm (phần vượt do khách trả), khoản vay tối đa 65% giá trị HĐMB, 15 tháng kể từ hạn đợt 4 (bàn giao) nhưng không quá 30/11/2028.",
+   "Chưa tính trong phiếu: voucher Nam Long Expo 50 triệu và Flash Sale 1% (chương trình sự kiện tháng 9/2026), ưu đãi Nam Long Club 1 – 2% theo hạng thẻ, ưu đãi mua nhiều căn 1 – 2%.",
+   "Cung ứng dịch vụ quản lý vận hành không thu tiền 24 tháng kể từ ngày bàn giao."
+  ],
+  "pttt": [
+   {
+    "id": "pm01",
+    "ten": "Tiến độ chuẩn (PM01)",
+    "phu": "Chiết khấu 6%",
+    "tienDo": "pm01",
+    "tom": "10% ký · 5% + 5% hai tháng đầu · 10% T8/2027 · 65% bàn giao · 5% sổ",
+    "ck": [
+     {
+      "ten": "Ưu đãi \"Kiến tạo tổ ấm\"",
+      "so": 100000000,
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+      "tyLeLoai": {
+       "STU": 0.02,
+       "1PN+1": 0.02,
+       "2PN": 0.03,
+       "DUP": 0.03,
+       "3PN": 0
+      },
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Ưu đãi không chọn bảo lãnh ngân hàng",
+      "tyLe": 0.004,
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Chiết khấu theo tiến độ thanh toán",
+      "tyLe": 0.06,
+      "luc": "HĐMB"
+     }
+    ]
+   },
+   {
+    "id": "pm02",
+    "ten": "Thanh toán nhanh 1 (PM02)",
+    "phu": "Chiết khấu 7%",
+    "tienDo": "pm02",
+    "tom": "15% ký · 5% · 2% × 5 đợt · 10% T8/2027 · 55% bàn giao · 5% sổ",
+    "ck": [
+     {
+      "ten": "Ưu đãi \"Kiến tạo tổ ấm\"",
+      "so": 100000000,
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+      "tyLeLoai": {
+       "STU": 0.02,
+       "1PN+1": 0.02,
+       "2PN": 0.03,
+       "DUP": 0.03,
+       "3PN": 0
+      },
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Ưu đãi không chọn bảo lãnh ngân hàng",
+      "tyLe": 0.004,
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Chiết khấu theo tiến độ thanh toán",
+      "tyLe": 0.07,
+      "luc": "HĐMB"
+     }
+    ]
+   },
+   {
+    "id": "pm03",
+    "ten": "Thanh toán nhanh 2 (PM03)",
+    "phu": "Chiết khấu 8%",
+    "tienDo": "pm03",
+    "tom": "15% ký · 5% · 10% · 10% T4/2027 · 10% T8/2027 · 45% bàn giao · 5% sổ",
+    "ck": [
+     {
+      "ten": "Ưu đãi \"Kiến tạo tổ ấm\"",
+      "so": 100000000,
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+      "tyLeLoai": {
+       "STU": 0.02,
+       "1PN+1": 0.02,
+       "2PN": 0.03,
+       "DUP": 0.03,
+       "3PN": 0
+      },
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Ưu đãi không chọn bảo lãnh ngân hàng",
+      "tyLe": 0.004,
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Chiết khấu theo tiến độ thanh toán",
+      "tyLe": 0.08,
+      "luc": "HĐMB"
+     }
+    ]
+   },
+   {
+    "id": "pm04",
+    "ten": "Thanh toán nhanh 3 (PM04)",
+    "phu": "Chiết khấu 9%",
+    "tienDo": "pm04",
+    "tom": "15% ký · 35% sau 1 tháng · 45% bàn giao · 5% sổ",
+    "ck": [
+     {
+      "ten": "Ưu đãi \"Kiến tạo tổ ấm\"",
+      "so": 100000000,
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+      "tyLeLoai": {
+       "STU": 0.02,
+       "1PN+1": 0.02,
+       "2PN": 0.03,
+       "DUP": 0.03,
+       "3PN": 0
+      },
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Ưu đãi không chọn bảo lãnh ngân hàng",
+      "tyLe": 0.004,
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Chiết khấu theo tiến độ thanh toán",
+      "tyLe": 0.09,
+      "luc": "HĐMB"
+     }
+    ]
+   },
+   {
+    "id": "bs01",
+    "ten": "Vay ngân hàng (BS01) · hỗ trợ lãi suất",
+    "phu": "Không chiết khấu tiến độ",
+    "tienDo": "bs01",
+    "tom": "Tự có 20% trước bàn giao + 10% khi bàn giao · ngân hàng 65% khi bàn giao · 5% sổ",
+    "ck": [
+     {
+      "ten": "Ưu đãi \"Kiến tạo tổ ấm\"",
+      "so": 100000000,
+      "luc": "HĐMB"
+     },
+     {
+      "ten": "Ưu đãi \"Đặc quyền sở hữu sớm\"",
+      "tyLeLoai": {
+       "STU": 0.02,
+       "1PN+1": 0.02,
+       "2PN": 0.03,
+       "DUP": 0.03,
+       "3PN": 0
+      },
+      "luc": "HĐMB"
+     }
+    ]
+   }
+  ],
+  "tienDo": {
+   "pm01": [
+    {
+     "loai": "dot",
+     "pt": 0.1,
+     "ngay": 1,
+     "tenDot": "Đợt 1 · ký HĐMB"
+    },
+    {
+     "loai": "hdmb"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.05,
+     "ngay": 31,
+     "ngayTxt": "1 tháng sau đợt 1"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.05,
+     "ngay": 61,
+     "ngayTxt": "2 tháng sau đợt 1"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.1,
+     "ngayCo": "2027-08-15",
+     "ngayTxt": "tháng 08/2027"
+    },
+    {
+     "loai": "banGiao",
+     "pt": 0.65
+    },
+    {
+     "loai": "gcn",
+     "pt": 0.05
+    }
+   ],
+   "pm02": [
+    {
+     "loai": "dot",
+     "pt": 0.15,
+     "ngay": 1,
+     "tenDot": "Đợt 1 · ký HĐMB"
+    },
+    {
+     "loai": "hdmb"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.05,
+     "ngay": 31,
+     "ngayTxt": "1 tháng sau đợt 1"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.02,
+     "ngay": 61,
+     "ngayTxt": "2 tháng sau đợt 1"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.02,
+     "ngay": 91,
+     "ngayTxt": "3 tháng sau đợt 1"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.02,
+     "ngayCo": "2027-02-15",
+     "ngayTxt": "tháng 02/2027"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.02,
+     "ngayCo": "2027-04-15",
+     "ngayTxt": "tháng 04/2027"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.02,
+     "ngayCo": "2027-06-15",
+     "ngayTxt": "tháng 06/2027"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.1,
+     "ngayCo": "2027-08-15",
+     "ngayTxt": "tháng 08/2027"
+    },
+    {
+     "loai": "banGiao",
+     "pt": 0.55
+    },
+    {
+     "loai": "gcn",
+     "pt": 0.05
+    }
+   ],
+   "pm03": [
+    {
+     "loai": "dot",
+     "pt": 0.15,
+     "ngay": 1,
+     "tenDot": "Đợt 1 · ký HĐMB"
+    },
+    {
+     "loai": "hdmb"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.05,
+     "ngay": 31,
+     "ngayTxt": "1 tháng sau đợt 1"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.1,
+     "ngay": 91,
+     "ngayTxt": "3 tháng sau đợt 1"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.1,
+     "ngayCo": "2027-04-15",
+     "ngayTxt": "tháng 04/2027"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.1,
+     "ngayCo": "2027-08-15",
+     "ngayTxt": "tháng 08/2027"
+    },
+    {
+     "loai": "banGiao",
+     "pt": 0.45
+    },
+    {
+     "loai": "gcn",
+     "pt": 0.05
+    }
+   ],
+   "pm04": [
+    {
+     "loai": "dot",
+     "pt": 0.15,
+     "ngay": 1,
+     "tenDot": "Đợt 1 · ký HĐMB"
+    },
+    {
+     "loai": "hdmb"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.35,
+     "ngay": 31,
+     "ngayTxt": "1 tháng sau đợt 1"
+    },
+    {
+     "loai": "banGiao",
+     "pt": 0.45
+    },
+    {
+     "loai": "gcn",
+     "pt": 0.05
+    }
+   ],
+   "bs01": [
+    {
+     "loai": "dot",
+     "pt": 0.1,
+     "ngay": 1,
+     "tenDot": "Đợt 1 · ký HĐMB"
+    },
+    {
+     "loai": "hdmb"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.05,
+     "ngay": 31,
+     "ngayTxt": "1 tháng sau đợt 1"
+    },
+    {
+     "loai": "dot",
+     "pt": 0.05,
+     "ngay": 61,
+     "ngayTxt": "2 tháng sau đợt 1"
+    },
+    {
+     "loai": "banGiao",
+     "pt": 0.1
+    },
+    {
+     "loai": "nganHang",
+     "pt": 0.65,
+     "theo": "banGiao",
+     "ghi": "đợt có hỗ trợ lãi suất"
+    },
+    {
+     "loai": "gcn",
+     "pt": 0.05
+    }
+   ]
+  }
+ }
+}

@@ -64,6 +64,13 @@ a{color:var(--gold-l)}
 <p class="note" id="canTxt" style="margin-top:10px"></p>
 </div>
 
+<div class="card" id="mbCard" style="display:none"><h2>Vị trí căn trên mặt bằng · mẫu căn</h2>
+<div class="row" id="mbTab" style="margin-bottom:10px"></div>
+<div style="overflow-x:auto;border-radius:6px"><div id="mbWrap" style="position:relative;min-width:720px;background:#fff;border-radius:6px"><img id="mbImg" alt="Mặt bằng tầng tòa B Masteri CT2" style="width:100%;display:block"><svg id="mbSvg" style="position:absolute;inset:0;width:100%;height:100%"></svg></div></div>
+<p class="note" id="mbLeg" style="margin-top:8px"></p>
+<div id="mauWrap" style="display:none;margin-top:12px"><label class="l">Mẫu căn</label><img id="mauImg" alt="" style="max-width:100%;max-height:420px;display:block;background:#fff;border-radius:6px;padding:6px"><p class="note" id="mauTxt" style="margin-top:6px"></p></div>
+</div>
+
 <div class="card"><h2>2 · Phương thức thanh toán</h2><div class="pts" id="pts"></div></div>
 
 <div class="card"><h2>3 · Giá cuối</h2><table id="gt"></table></div>
@@ -88,7 +95,8 @@ const TL={'1BR':'1PN','2BR':'2PN','3BR':'3PN','4BR':'4PN','STU':'Studio','1BRS':
 const isCt2=()=>KHU[st.k][0]==='ct2';
 const ctCan=()=>CT.can.find(x=>x.id===st.ma);
 const q=new URLSearchParams(location.search);
-const st={k:0,ma:'',pt:0,tang:0,gia:0};
+const st={k:0,ma:'',pt:0,tang:0,gia:0,mb:'dh'};
+const VC={lp:'#c47834',kenh:'#2c80be',tp:'#469650'};
 $('ky').value=B.homNay();
 $('sub').textContent='Giỏ hàng chung MY ERA ngày '+dmy(CS.capNhat)+' · '+CH.can.length+' căn có đủ thông tin';
 function khuBtn(){$('khu').innerHTML=KHU.map((k,i)=>`<button class="opt${i===st.k?' on':''}" data-k="${i}">${k[1]} · ${k[0]==='ct2'?CT.can.length+' mã căn':CH.can.filter(c=>k[3].includes(c.phanKhu)).length+' căn'}</button>`).join('');}
@@ -104,8 +112,19 @@ function input(){if(isCt2()){const c=ctCan();if(!c)return null;if(!c.tang.includ
  const c=CH.can.find(x=>x.ma===st.ma);
  if(c) return {gia:c.gia,loai:c.loai,c};
  const g=parseInt($('gia').value.replace(/\D/g,''))||0; return g?{gia:g*1.12,loai:$('loai').value,c:null}:null;}
+function mbDraw(){const on=isCt2()&&CT&&CT.matBang;$('mbCard').style.display=on?'':'none';if(!on)return;
+ const c=ctCan();if(c)st.mb=c.nhom;const M=CT.matBang[st.mb];
+ $('mbTab').innerHTML=Object.keys(CT.matBang).map(k=>`<button class="opt${k===st.mb?' on':''}" data-mb="${k}">${esc(CT.matBang[k].ten)}</button>`).join('');
+ const src='/assets/tools/global-city-bang-tinh/'+M.anh;if(!$('mbImg').src.endsWith(M.anh))$('mbImg').src=src;
+ const sv=$('mbSvg');sv.setAttribute('viewBox',`0 0 ${M.w} ${M.h}`);
+ sv.innerHTML=CT.can.filter(u=>u.nhom===st.mb).map(u=>{const [x,y,w,h]=u.o,sel=c&&u.id===c.id,col=VC[u.view];
+  return `<g data-u="${u.id}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${sel?'#E8C96A':col}" fill-opacity="${sel?.55:.16}" stroke="${sel?'#B8892A':col}" stroke-width="${sel?6:2.5}"/><rect x="${x+w/2-19}" y="${y+h/2-12}" width="38" height="24" rx="4" fill="#fff" fill-opacity=".92" stroke="${sel?'#B8892A':col}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#4a1e1e" font-family="Be Vietnam Pro,sans-serif">${u.ch.slice(3)}</text><title>${u.ch} · ${TL[u.loai]} · ${esc(CT.view[u.view])}</title></g>`;}).join('');
+ $('mbLeg').innerHTML='Chạm vào ô căn để chọn. Màu theo hướng view: '+Object.keys(VC).map(k=>`<span style="display:inline-block;width:10px;height:10px;background:${VC[k]};border-radius:2px;margin:0 4px 0 8px"></span>${esc(CT.view[k].replace('View ',''))}`).join('')+'. Vị trí căn đối chiếu theo mặt bằng tầng điển hình của brochure.';
+ if(c&&CT.mau&&CT.mau[c.loai]){$('mauWrap').style.display='';$('mauImg').src='/assets/tools/global-city-bang-tinh/'+CT.mau[c.loai];$('mauImg').alt='Mẫu căn '+TL[c.loai]+' Masteri CT2';
+  $('mauTxt').textContent='Mẫu căn '+TL[c.loai]+' điển hình theo brochure kick-off. Căn '+c.ch+' đang chọn: '+String(c.timTuong).replace('.',',')+' m² tim tường, '+String(c.thongThuy).replace('.',',')+' m² thông thủy; bố trí chi tiết có thể khác mẫu, xem bản vẽ căn trong hợp đồng.';}
+ else $('mauWrap').style.display='none';}
 function render(){
- khuBtn();canSel();const P=pol(),inp=input(),ky=$('ky').value||B.homNay();
+ khuBtn();canSel();const P=pol(),inp=input(),ky=$('ky').value||B.homNay();mbDraw();
  $('cs').innerHTML='<b>'+esc(P.ma)+'</b><br>'+esc(P.nguon)+'<ul style="margin-top:8px">'+P.uuDai.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul>';
  if(!inp){$('canTxt').textContent='Chọn một căn hoặc nhập giá để xem bảng tính.';['pts','gt','td','cd','cdn'].forEach(i=>$(i).innerHTML='');return;}
  const c=inp.c;if(isCt2()){$('giaCt2').value=(st.gia/1e9).toFixed(2).replace('.',',');}
@@ -126,7 +145,9 @@ function render(){
  $('cdn').innerHTML='<tr><th>Năm</th><th style="text-align:right">Tự có</th><th style="text-align:right">Ngân hàng</th><th style="text-align:right">Trả ngân hàng</th></tr>'+cd.theoNam.filter(n=>n.kh||n.nh||n.nam<=new Date().getFullYear()+4).slice(0,8).map(n=>`<tr><td>${n.nam}</td><td class="n">${ty(n.kh)}</td><td class="n">${n.nh?ty(n.nh):'—'}</td><td class="n">${n.tra?ty(n.tra):'—'}</td></tr>`).join('');
  const lp=$('leadPt');if(lp)lp.value=st.pt+1;
 }
-document.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),p=e.target.closest('[data-pt]');
+document.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),p=e.target.closest('[data-pt]'),u=e.target.closest('[data-u]'),mb=e.target.closest('[data-mb]');
+ if(u){st.ma=u.dataset.u;st.gia=0;st.tang=0;render();$('canTxt').scrollIntoView({behavior:'smooth',block:'center'});return;}
+ if(mb){st.mb=mb.dataset.mb;if(ctCan()&&ctCan().nhom!==st.mb)st.ma='';render();return;}
  if(k){st.k=+k.dataset.k;st.ma='';st.pt=0;st.gia=0;$('gia').value='';render();}
  if(p){st.pt=+p.dataset.pt;render();}});
 $('can').onchange=e=>{st.ma=e.target.value;st.gia=0;st.tang=0;if(st.ma)$('gia').value='';render();};

@@ -2,6 +2,24 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.88.0 · 11/12/2026 — Waterpoint: 5 phân khu mới, ảnh thực tế 09/2026, bảng tính Solaria Rise
+- **Tú yêu cầu:** tạm giữ dàn ý Waterpoint; tìm và bổ sung các phân khu, hình ảnh (ưu tiên hình thực tế mới nhất), bản tính nếu có.
+- Trang mới (stub, khung 01–02, chờ góc nhìn của Tú): `solaria-rise` (4 tháp, 698 căn; giỏ hàng đại lý 01/12/2026 30 mã; 5 phương thức thanh toán), `aquaria`, `rivera` (3 biệt thự đã xây Rivera 2), `the-pearl`, `ehome-southgate`. Nguồn: factsheet, tờ rơi, Q&A Solaria Rise; Q&A WTP; tài liệu giới thiệu 10/2026; phiếu tính giá tham khảo 17/09/2026; báo chí cho EHome Southgate.
+- Ảnh mới (Drive đại lý; cắt bỏ logo, tông ấm §8.4): `solaria-rise` 01–06 (phối cảnh), `rivera-nagomi` 01–07 (phối cảnh clubhouse + 6 ảnh thực tế bộ lifestyle Nam Long 09/2026), `the-aqua` 01–03, `aquaria` 01 (flycam thực tế 10/2024).
+- Bài `rivera-nagomi`: thêm ảnh đầu bài và mục "Hình thực tế Waterpoint · 09/2026". Bài `the-aqua`: thêm ảnh đầu bài và 2 phối cảnh mẫu nhà. Bài `water-point`: hub thêm 5 phân khu (không đổi nội dung bài).
+- Công cụ mới `assets/tools/solaria-rise-bang-tinh/` (dữ liệu `sr.json`): chọn mã căn theo tháp hoặc nhập giá; PM01 6%, PM02 7%, PM03 8%, PM04 9%, vay BS01 hỗ trợ lãi tối đa 11%/năm 15 tháng (≤ 30/11/2028); ưu đãi Kiến tạo tổ ấm 100 triệu, sở hữu sớm theo loại căn, 0,4% không bảo lãnh. Không cộng voucher Expo 50 triệu và Flash Sale 1% (ưu đãi sự kiện 9/2026).
+- `ban-tinh.js`: thêm `ck[].tyLeLoai` (tỷ lệ ưu đãi theo loại căn); dự án cũ không đổi kết quả.
+
+## Nội dung · 11/12/2026 (4) — Waterpoint: bài chính dựng lại theo dàn ý của Tú
+- **Tú yêu cầu:** làm Waterpoint theo cách đã làm Global City, theo dàn ý viết tay (Lời dẫn: con đường Nam Long và điểm nhấn Waterpoint · Vì sao Nam Long chọn quỹ đất: Bến Lức và các huyết mạch, bãi bồi Vàm Cỏ Đông cho đô thị điểm, vùng chiến lược sau sáp nhập · Waterpoint khu đô thị đáng sống: mặt tiền nước, bản thiết kế, tài sản thực vì giá trị thực).
+- Bài `water-point`: 01 thêm "Con đường Nam Long và điểm nhấn Waterpoint", "Vì sao Nam Long chọn quỹ đất này" (3 mục, gộp phần Vị trí cũ); 02 thêm "Waterpoint, khu đô thị đáng sống". Giữ nguyên quy mô, nhà phát triển, giai đoạn, phân khu, giỏ hàng, chính sách, sa bàn, 360°, 03, SWOT, Hỏi & Đáp. Thêm `facts`, rút `description` dưới 160 ký tự.
+- Tài liệu "Waterpoint — khung bài theo dàn ý của Tú" (Claude Docs) để Tú bổ sung thiên kiến từng mục.
+
+## Nội dung · 11/12/2026 (3) — Masteri CT2: đánh dấu mã căn, vị trí và mẫu căn trên mặt bằng
+- **Tú yêu cầu:** đánh dấu và thể hiện mẫu, vị trí căn theo mã trên mỗi layout mặt bằng.
+- Ảnh mới `global-city-ct2` 10, 11: mặt bằng tòa B tầng 7 – 24 và tầng 25 có ô từng căn, mã căn, loại căn và màu theo hướng view (Liên Phường · kênh nhạc nước & công viên · thành phố & Landmark 81); thay cho ảnh 07, 08 trong bài (ảnh cũ giữ nguyên, không xoá).
+- Bảng tính CT2: thêm khối "Vị trí căn trên mặt bằng · mẫu căn": hai tab tầng 7 – 24 và tầng 25, chạm ô căn để chọn, căn đang chọn tô vàng; hiện mẫu căn điển hình theo loại (studio, 1PN, 1PN lớn, 2PN, 2PN+, 3PN, 4PN). Toạ độ ô căn lưu trong `ct2.json` (`o`), ảnh ở `assets/tools/global-city-bang-tinh/mb/`.
+
 ## Nội dung · 11/12/2026 (2) — Masteri CT2: công bố trang, ảnh brochure, bảng tính theo mã căn
 - **Tú yêu cầu:** CT2 đã nhận booking; dò thêm bài, chỉnh ảnh cho đẹp, lập bản tính theo phương thức và mã căn, chuyển sang "đang triển khai". Tú chọn đăng công khai giá, chính sách và ghi rõ là khảo sát dự kiến (dù Masterise đã lưu ý ngày 11/11/2026).
 - Bài `global-city-ct2` đổi tên "Masteri CT2", chuyển sang `published`, khung 01–02: vị trí cụm CT1 – CT2, kết nối, thông tin dự án; tiện ích, không gian căn hộ, mặt bằng tòa B (tầng 7 – 24, tầng 25), bảng giá All-in khảo sát theo 3 hướng view, 3 phương thức, nút mở bảng tính. Ảnh `global-city-ct2` 01–09 từ brochure kick-off (xoá logo, cắt dải chữ, làm nét nhẹ, tông ấm; mặt bằng giữ nguyên màu).

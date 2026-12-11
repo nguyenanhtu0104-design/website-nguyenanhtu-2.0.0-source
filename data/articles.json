@@ -5487,20 +5487,25 @@
       "du-an-chon-loc",
       "truc-giao-thuong-mien-tay"
     ],
-    "description": "Waterpoint 355 ha của Nam Long bên sông Vàm Cỏ Đông: phân khu, giỏ hàng biệt thự The Aqua và Park Village ERA phân phối, chính sách bán hàng 12/2026, sa bàn 3D và phiếu tính giá.",
+    "description": "Waterpoint 355 ha của Nam Long bên sông Vàm Cỏ Đông, Bến Lức: vì sao chọn quỹ đất, đô thị đáng sống, giỏ hàng, chính sách 12/2026 và sa bàn 3D.",
     "thumbnail": "water-point/01",
     "heroImage": "water-point/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-04",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/water-point.html",
     "relatedArticles": [
       "rivera-nagomi",
       "the-aqua",
-      "park-village"
+      "park-village",
+      "solaria-rise",
+      "the-pearl",
+      "aquaria",
+      "rivera",
+      "ehome-southgate"
     ],
     "seoTitle": "Waterpoint Bến Lức — Giỏ hàng The Aqua, Park Village và chính sách 12/2026",
-    "seoDescription": "Waterpoint 355 ha của Nam Long bên sông Vàm Cỏ Đông: phân khu, giỏ hàng biệt thự The Aqua và Park Village ERA phân phối, chính sách bán hàng 12/2026, sa bàn 3D và phiếu tính giá.",
+    "seoDescription": "Waterpoint 355 ha của Nam Long bên sông Vàm Cỏ Đông, Bến Lức: vì sao chọn quỹ đất, đô thị đáng sống, giỏ hàng, chính sách 12/2026 và sa bàn 3D.",
     "ogImage": "assets/images/og/water-point.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
@@ -5508,7 +5513,21 @@
     "legacy": {
       "source": "v57",
       "panelId": "water_point"
-    }
+    },
+    "facts": [
+      {
+        "n": "355",
+        "l": "ha · ba mặt sông Vàm Cỏ Đông"
+      },
+      {
+        "n": "5,8",
+        "l": "km bờ sông"
+      },
+      {
+        "n": "1.500+",
+        "l": "sản phẩm đã bàn giao"
+      }
+    ]
   },
   {
     "id": "chuc_nang_giao_duc",
@@ -6448,10 +6467,10 @@
       "nam-long"
     ],
     "description": "Rivera Nagomi là phân khu thấp tầng 158 căn ven sông trong đô thị Waterpoint của Nam Long, mặt tiền ĐT.830 tại Bến Lức, Tây Ninh.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "rivera-nagomi/01",
+    "heroImage": "rivera-nagomi/01",
     "publishedDate": "2026-10-18",
-    "updatedDate": "2026-10-18",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/rivera-nagomi.html",
     "relatedArticles": [
@@ -6502,10 +6521,10 @@
       "nam-long"
     ],
     "description": "The Aqua là compound biệt thự biệt lập thuộc phân khu Aquaria, bên Vịnh Cảng nước ngọt 8,6 ha trong đô thị Waterpoint của Nam Long.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "the-aqua/01",
+    "heroImage": "the-aqua/01",
     "publishedDate": "2026-10-18",
-    "updatedDate": "2026-10-18",
+    "updatedDate": "2026-12-11",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-aqua.html",
     "relatedArticles": [
@@ -8266,5 +8285,284 @@
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
     "searchKeywords": "The Upper East Saigon Bách Lộc HASCO Thạnh Mỹ Lợi 336 căn 5 tòa 22 tầng căn góc đa thế hệ sông Sài Gòn Upper East Side"
+  },
+  {
+    "id": "solaria_rise",
+    "slug": "solaria-rise",
+    "status": "stub",
+    "title": "Solaria Rise",
+    "subtitle": "Waterpoint · Căn hộ cao tầng · 698 căn · Giao dự kiến 2027",
+    "icon": "🌅",
+    "category": "du-an-chon-loc",
+    "parent": "water-point",
+    "tags": [
+      "du-an-chon-loc",
+      "truc-giao-thuong-mien-tay",
+      "water-point",
+      "nam-long",
+      "dang-cap-nhat"
+    ],
+    "description": "Solaria Rise là phân khu căn hộ 4 tháp, 698 căn của Waterpoint (Nam Long), cạnh Central Park 25 ha, giá dự kiến từ khoảng 1,5 tỷ chưa VAT.",
+    "thumbnail": "solaria-rise/01",
+    "heroImage": "solaria-rise/01",
+    "publishedDate": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/solaria-rise.html",
+    "relatedArticles": [
+      "water-point",
+      "rivera-nagomi",
+      "the-aqua",
+      "park-village"
+    ],
+    "seoTitle": "Solaria Rise Waterpoint: Giá, Chính Sách, Bảng Tính",
+    "seoDescription": "Solaria Rise là phân khu căn hộ 4 tháp, 698 căn của Waterpoint (Nam Long), cạnh Central Park 25 ha, giá dự kiến từ khoảng 1,5 tỷ chưa VAT.",
+    "ogImage": "assets/images/og/solaria-rise.jpg",
+    "section": "🏛️ Waterpoint · Phân khu",
+    "accent": "#b05040",
+    "searchKeywords": "Solaria Rise, Solaria Rise Waterpoint, căn hộ Waterpoint, chung cư ST5 Southgate, căn hộ Bến Lức, Nam Long Nishi-Nippon Railroad, căn hộ Resort Living, EDGE",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "698",
+        "l": "căn · 4 tháp"
+      },
+      {
+        "n": "3,1 ha",
+        "l": "phân khu · cạnh Central Park 25 ha"
+      },
+      {
+        "n": "1,5 tỷ",
+        "l": "giá dự kiến từ (studio, chưa VAT)"
+      },
+      {
+        "n": "09/2027",
+        "l": "bàn giao dự kiến"
+      }
+    ]
+  },
+  {
+    "id": "aquaria",
+    "slug": "aquaria",
+    "status": "stub",
+    "title": "Aquaria",
+    "subtitle": "Waterpoint · Phân khu thấp tầng đầu tiên · 1.207 sản phẩm · Đã bàn giao phần lớn",
+    "icon": "🌊",
+    "category": "du-an-chon-loc",
+    "parent": "water-point",
+    "tags": [
+      "du-an-chon-loc",
+      "truc-giao-thuong-mien-tay",
+      "water-point",
+      "nam-long",
+      "dang-cap-nhat"
+    ],
+    "description": "Aquaria là phân khu thấp tầng 41,8 ha, khoảng 1.207 sản phẩm của Waterpoint, gồm khu mở và compound The Aqua bên vịnh nước ngọt, đã bàn giao phần lớn.",
+    "thumbnail": "aquaria/01",
+    "heroImage": "aquaria/01",
+    "publishedDate": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/aquaria.html",
+    "relatedArticles": [
+      "water-point",
+      "solaria-rise",
+      "rivera-nagomi",
+      "the-aqua",
+      "park-village"
+    ],
+    "seoTitle": "Aquaria Waterpoint: Quy Mô, Tiện Ích, Tiến Độ",
+    "seoDescription": "Aquaria là phân khu thấp tầng 41,8 ha, khoảng 1.207 sản phẩm của Waterpoint, gồm khu mở và compound The Aqua bên vịnh nước ngọt, đã bàn giao phần lớn.",
+    "ogImage": "assets/images/og/aquaria.jpg",
+    "section": "🏛️ Waterpoint · Phân khu",
+    "accent": "#b05040",
+    "searchKeywords": "Aquaria, Aquaria Waterpoint, The Aqua, biệt thự Waterpoint, phân khu Aquaria, Nam Long Bến Lức",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "41,8 ha",
+        "l": "phân khu"
+      },
+      {
+        "n": "1.207",
+        "l": "sản phẩm thấp tầng"
+      },
+      {
+        "n": "33%",
+        "l": "mật độ xây dựng"
+      },
+      {
+        "n": "2027",
+        "l": "hoàn thành cụm Aqua 2C"
+      }
+    ]
+  },
+  {
+    "id": "rivera",
+    "slug": "rivera",
+    "status": "stub",
+    "title": "Rivera",
+    "subtitle": "Waterpoint · Phân khu thấp tầng ven sông · 493 sản phẩm · Đã bàn giao",
+    "icon": "🌴",
+    "category": "du-an-chon-loc",
+    "parent": "water-point",
+    "tags": [
+      "du-an-chon-loc",
+      "truc-giao-thuong-mien-tay",
+      "water-point",
+      "nam-long",
+      "dang-cap-nhat"
+    ],
+    "description": "Rivera là phân khu thấp tầng ven sông 18,78 ha, 493 sản phẩm của Waterpoint, đã bàn giao; còn 3 biệt thự đã xây Rivera 2 trong giỏ hàng ERA.",
+    "thumbnail": null,
+    "heroImage": null,
+    "publishedDate": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/rivera.html",
+    "relatedArticles": [
+      "water-point",
+      "solaria-rise",
+      "rivera-nagomi",
+      "the-aqua",
+      "park-village"
+    ],
+    "seoTitle": "Rivera Waterpoint: Biệt Thự Ven Sông Đã Bàn Giao",
+    "seoDescription": "Rivera là phân khu thấp tầng ven sông 18,78 ha, 493 sản phẩm của Waterpoint, đã bàn giao; còn 3 biệt thự đã xây Rivera 2 trong giỏ hàng ERA.",
+    "ogImage": "assets/images/og/rivera.jpg",
+    "section": "🏛️ Waterpoint · Phân khu",
+    "accent": "#b05040",
+    "searchKeywords": "Rivera, Rivera Waterpoint, Rivera 2, biệt thự ven sông Waterpoint, Riverfront Grand Villa, Nam Long Bến Lức",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "18,78 ha",
+        "l": "phân khu ven sông"
+      },
+      {
+        "n": "493",
+        "l": "sản phẩm"
+      },
+      {
+        "n": "16,62 tỷ",
+        "l": "biệt thự đã xây Rivera 2 từ"
+      },
+      {
+        "n": "2027",
+        "l": "hoàn thành cụm Rivera 1C"
+      }
+    ]
+  },
+  {
+    "id": "the_pearl",
+    "slug": "the-pearl",
+    "status": "stub",
+    "title": "The Pearl",
+    "subtitle": "Waterpoint · Compound biệt thự Legacy Collection · Đang triển khai",
+    "icon": "🦪",
+    "category": "du-an-chon-loc",
+    "parent": "water-point",
+    "tags": [
+      "du-an-chon-loc",
+      "truc-giao-thuong-mien-tay",
+      "water-point",
+      "nam-long",
+      "dang-cap-nhat"
+    ],
+    "description": "The Pearl là compound biệt thự cao cấp nhất Waterpoint, dự án đầu tiên dòng Legacy Collection của Nam Long, kiến trúc Địa Trung Hải, có marina club riêng.",
+    "thumbnail": null,
+    "heroImage": null,
+    "publishedDate": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/the-pearl.html",
+    "relatedArticles": [
+      "water-point",
+      "solaria-rise",
+      "rivera-nagomi",
+      "the-aqua",
+      "park-village"
+    ],
+    "seoTitle": "The Pearl Waterpoint: Compound Legacy Collection",
+    "seoDescription": "The Pearl là compound biệt thự cao cấp nhất Waterpoint, dự án đầu tiên dòng Legacy Collection của Nam Long, kiến trúc Địa Trung Hải, có marina club riêng.",
+    "ogImage": "assets/images/og/the-pearl.jpg",
+    "section": "🏛️ Waterpoint · Phân khu",
+    "accent": "#b05040",
+    "searchKeywords": "The Pearl, The Pearl Waterpoint, Legacy Collection Nam Long, biệt thự Địa Trung Hải, Canal Villa, Marina Club Waterpoint",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "~27 ha",
+        "l": "compound"
+      },
+      {
+        "n": "320",
+        "l": "sản phẩm"
+      },
+      {
+        "n": "~17%",
+        "l": "mật độ xây dựng"
+      },
+      {
+        "n": "2027",
+        "l": "dự kiến hoàn thành"
+      }
+    ]
+  },
+  {
+    "id": "ehome_southgate",
+    "slug": "ehome-southgate",
+    "status": "stub",
+    "title": "EHome Southgate",
+    "subtitle": "Waterpoint · Căn hộ vừa túi tiền · Đã bàn giao",
+    "icon": "🏢",
+    "category": "du-an-chon-loc",
+    "parent": "water-point",
+    "tags": [
+      "du-an-chon-loc",
+      "truc-giao-thuong-mien-tay",
+      "water-point",
+      "nam-long",
+      "dang-cap-nhat"
+    ],
+    "description": "EHome Southgate là dự án căn hộ vừa túi tiền 7 block ở cửa ngõ Waterpoint của Nam Long và Nishi-Nippon Railroad, đã bàn giao hơn 1.400 căn.",
+    "thumbnail": null,
+    "heroImage": null,
+    "publishedDate": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/ehome-southgate.html",
+    "relatedArticles": [
+      "water-point",
+      "solaria-rise",
+      "rivera-nagomi",
+      "the-aqua",
+      "park-village"
+    ],
+    "seoTitle": "EHome Southgate Waterpoint: Căn Hộ Đã Bàn Giao",
+    "seoDescription": "EHome Southgate là dự án căn hộ vừa túi tiền 7 block ở cửa ngõ Waterpoint của Nam Long và Nishi-Nippon Railroad, đã bàn giao hơn 1.400 căn.",
+    "ogImage": "assets/images/og/ehome-southgate.jpg",
+    "section": "🏛️ Waterpoint · Phân khu",
+    "accent": "#b05040",
+    "searchKeywords": "EHome Southgate, căn hộ EHome Waterpoint, chung cư Bến Lức, căn hộ 1 tỷ Long An, Nam Long EHome",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "4,5 ha",
+        "l": "7 block căn hộ"
+      },
+      {
+        "n": "1.433",
+        "l": "căn"
+      },
+      {
+        "n": "1.400+",
+        "l": "căn đã bàn giao"
+      },
+      {
+        "n": "2021",
+        "l": "ra mắt"
+      }
+    ]
   }
 ]
