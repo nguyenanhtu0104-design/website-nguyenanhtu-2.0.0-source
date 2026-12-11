@@ -2,6 +2,10 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 11/12/2026 — Gỡ hai bài trùng ở menu CH.02
+- **Tú báo:** thấy hai bài trùng ở mục 249.
+- Bài "Nghị Định 249 & Nhân Tài Công Nghệ" và "Bản Đồ Hạt Nhân Công Nghệ TP.HCM" vừa đứng riêng trong menu CH.02, vừa có thẻ trong bài Chiến Lược Quy Hoạch Vùng Đông Nam Bộ. Gỡ khỏi danh sách riêng của CH.02, chỉ giữ trong bài Chiến Lược Quy Hoạch Vùng Đông Nam Bộ. URL hai bài giữ nguyên.
+
 ## Nội dung · 11/12/2026 — Bài "Bản Đồ Hạt Nhân Công Nghệ TP.HCM" (CH.02)
 - **Tú giao:** viết chi tiết phần "phía cầu" của bài Nghị định 249: Khu Công nghệ cao, Trung tâm Phát triển Công nghệ Chiến lược 52,92 ha, Công viên Khoa học và Công nghệ 194,84 ha (Long Phước), đề án khu công nghệ số tập trung; xác định vị trí và đánh dấu trên bản đồ.
 - Bài mới `ban-do-hat-nhan-cong-nghe-tp-hcm` trong CH.02, thuộc bài Chiến Lược Quy Hoạch Vùng Đông Nam Bộ (thêm thẻ liên kết trong bài này, kèm thẻ bài Nghị định 249). Bài Nghị định 249 và bài mới liên kết hai chiều.
