@@ -3,6 +3,10 @@
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
 ## Nội dung · 12/12/2026 (4) — Nhật san Số 09 (14/12/2026): công bố
+- **Tú báo** bài dài dòng, thiếu logic, biểu đồ quá nhỏ khi xem trên điện thoại. Đã viết gọn lại toàn bài (bản sinh `gen_so09_v3.py`). Bảy biểu đồ SVG được thay bằng biểu đồ thanh và thẻ dựng bằng HTML, chữ giữ cỡ thật trên điện thoại. Bản đồ đầu bài đổi sang dạng đánh số 7 cụm, có danh sách bên dưới.
+- Bỏ poster và năm ảnh tài liệu dự án. Thêm ảnh phối cảnh Đô thị KHCN Bắc (vùng lõi 20 ha) và Saigon Innovation Campus, lấy từ kho ảnh Cẩm nang. Chưa có ảnh Khu Công nghệ cao Thủ Đức trong kho.
+- Năm dự án thành thẻ dẫn link tới bài Cẩm nang: `/cam-nang/nam-mekong-grand-plaza/`, `norton-park`, `skysolis`, `imperia-sensa-park`, `global-city-ct2`; đã kiểm tra cả năm link trả về 200. Lời mở đầu thu gọn, kèm ảnh đại diện tác giả. Ghi chú cuối bài bỏ chữ "Bản nháp".
+
 - Thêm kỳ `publications/nhat-san/2026-12-14-so-09/` (Số 09, `trang-thai: nhap`): "Thu hút nhân tài công nghệ: họ làm việc ở đâu, sẽ sống ở đâu?". Mạch bài theo yêu cầu của Tú: ngành và mục tiêu kinh tế số (NQ57: ≥30% GDP năm 2030; thực tế 2025 14,02%; TP.HCM 30–40% GRDP) → sáu vùng chức năng công nghệ TP.HCM → cơ chế NĐ249 và ưu đãi thuế theo địa bàn → thu nhập ngành → thuế Mỹ (12,5% / 25% Mục 232 / đề xuất 20% và ≤35%) và FDI → nền tảng đô thị và năm dự án (Nam Mekong Grand Plaza, Norton Park, SkySOLIS, Imperia Sensa Park, Masteri CT2).
 - Bảy sơ đồ SVG tự dựng (tỷ trọng kinh tế số, vùng chức năng, hai lớp cơ chế, thu nhập, thuế và FDI, dự án trên cụm, mốc bàn giao) và năm ảnh bản đồ từ kho Cẩm nang có ghi nguồn.
 - Kiểm chứng: SkySOLIS ghi Q3/2029 (CBRE) thay cho Q2/2029 trong bài Cẩm nang; mật độ Imperia Sensa Park (28% hay 30,5%) không đưa vào bài.
