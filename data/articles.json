@@ -3456,7 +3456,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-10-10",
+    "updatedDate": "2026-12-12",
     "author": "nguyen-anh-tu",
     "content": "content/articles/chien-luoc-quy-hoach.html",
     "relatedArticles": [
@@ -7977,10 +7977,11 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-12-11",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-12",
     "author": "nguyen-anh-tu",
     "content": "content/articles/nghi-dinh-249-nhan-tai-cong-nghe.html",
     "relatedArticles": [
+      "de-an-khu-cong-nghe-so-tap-trung-tp-hcm",
       "ban-do-hat-nhan-cong-nghe-tp-hcm",
       "luat-phat-trien-do-thi-2026",
       "thanh-pho-moi-binh-duong",
@@ -8009,10 +8010,11 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-12-11",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-12",
     "author": "nguyen-anh-tu",
     "content": "content/articles/ban-do-hat-nhan-cong-nghe-tp-hcm.html",
     "relatedArticles": [
+      "de-an-khu-cong-nghe-so-tap-trung-tp-hcm",
       "nghi-dinh-249-nhan-tai-cong-nghe",
       "chien-luoc-quy-hoach",
       "vung-khcn-hcm-ii-hub-icd",
@@ -8568,5 +8570,39 @@
         "l": "ra mắt"
       }
     ]
+  },
+  {
+    "id": "de_an_khu_cong_nghe_so_tap_trung_tp_hcm",
+    "slug": "de-an-khu-cong-nghe-so-tap-trung-tp-hcm",
+    "status": "published",
+    "title": "Đề Án 17 Khu Công Nghệ Số Tập Trung TP.HCM",
+    "subtitle": "Quyết định 5787/QĐ-UBND · 17 vị trí khảo sát · 11 vị trí đề xuất · lộ trình 2030",
+    "icon": "🏙️",
+    "category": "chien-luoc-quy-hoach",
+    "parent": "chien-luoc-quy-hoach",
+    "tags": [
+      "chien-luoc-quy-hoach"
+    ],
+    "description": "TP.HCM duyệt đề án khu công nghệ số tập trung: 17 vị trí khảo sát, 11 vị trí đề xuất 1.231,5 ha. Bài đọc đề án qua ba bộ lọc đất, nhà đầu tư và người làm việc.",
+    "thumbnail": "de-an-khu-cong-nghe-so-tap-trung-tp-hcm/01",
+    "heroImage": "de-an-khu-cong-nghe-so-tap-trung-tp-hcm/01",
+    "publishedDate": "2026-12-12",
+    "updatedDate": "2026-12-12",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/de-an-khu-cong-nghe-so-tap-trung-tp-hcm.html",
+    "relatedArticles": [
+      "ban-do-hat-nhan-cong-nghe-tp-hcm",
+      "nghi-dinh-249-nhan-tai-cong-nghe",
+      "tpm-binh-duong",
+      "vung-khcn-cao-tpm-binh-duong",
+      "chien-luoc-quy-hoach"
+    ],
+    "seoTitle": "Đề Án 17 Khu Công Nghệ Số Tập Trung TP.HCM (QĐ 5787)",
+    "seoDescription": "TP.HCM duyệt đề án khu công nghệ số tập trung: 17 vị trí khảo sát, 11 vị trí đề xuất 1.231,5 ha. Bài đọc đề án qua ba bộ lọc đất, nhà đầu tư và người làm việc.",
+    "ogImage": "assets/images/og/de-an-khu-cong-nghe-so-tap-trung-tp-hcm.jpg",
+    "section": "🧭 Chiến Lược & Quy Hoạch",
+    "accent": "#4aaa7f",
+    "searchKeywords": "Quyết định 5787/QĐ-UBND đề án khu công nghệ số tập trung TP.HCM 17 khu 11 vị trí 1.231,5 ha 750–1.000 ha Củ Chi Tân An Hội Trung Mỹ Tây Quang Trung Thủ Đức Long Phước Bình Dương Võ Văn Kiệt Tân Định Châu Đức Châu Pha Nhà Bè GS Smart City Tân Thuận Hi-Tech Center Bình Hòa F-Soft Tân Đông Hiệp Bình An Riverside ISC Long Nguyên Tây Nam Cây Trường Bàu Bàng VSIP 3 Long Sơn Bình Chánh Nam Sài Gòn R&D chip bán dẫn AI data center mật độ 40% Sở Khoa học và Công nghệ",
+    "legacy": null
   }
 ]

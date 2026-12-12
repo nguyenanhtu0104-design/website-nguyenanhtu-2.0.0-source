@@ -2,6 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 12/12/2026 (5) — Bài mới: Đề án 17 khu công nghệ số tập trung (CH.02)
+- **Tú yêu cầu** đọc tin VnEconomy về đề án, kiểm tra Nhật san và bài nhân lực công nghệ đã đủ thông tin chưa, rồi viết bài riêng trong CH.02. Kết quả kiểm tra: các bài cũ đã có danh sách 17 khu, nhu cầu 750–1.000 ha, mục tiêu 400.000–500.000 việc làm và tỷ lệ 1:9. Còn thiếu số Quyết định 5787/QĐ-UBND, chi phí từng khu, vị trí khu Riverside, việc rút còn 11 vị trí (1.231,5 ha), mật độ 40% với hệ số sử dụng đất 1,6–1,8, mục tiêu doanh thu, mốc hạ tầng 2027–2028 và cơ quan chủ trì.
+- Bài mới `de-an-khu-cong-nghe-so-tap-trung-tp-hcm`, con của hub `chien-luoc-quy-hoach`, có khối liên kết trong hub; badge CH.02 lên 25 bài. Khung phân tích: ba bộ lọc đất, nhà đầu tư, người làm việc. Bài có bảng 17 vị trí kèm chi phí dự kiến, phần giải thích từ 17 xuống 11 vị trí và đối chiếu với các cụm đất công nghệ của QĐ 7308. Bốn ảnh (phối cảnh phường Bình Dương, trục công viên khoa học, Khu Công nghệ cao có logo nhà đầu tư, bản đồ đất công nghệ) đã chỉnh tông ấm theo §8.4 rồi thêm qua `images.py`; có ảnh OG. Chỗ các nguồn vênh nhau được ghi rõ: tổng diện tích, việc làm 400–500 nghìn so với sức chứa 800 nghìn–1 triệu, và 11.199 tỷ đồng so với chi phí từng khu.
+- `ban-do-hat-nhan-cong-nghe-tp-hcm`: thêm số QĐ 5787; khu Riverside nay ghi phường Long Nguyên và Tây Nam; thêm dòng về 11 vị trí đề xuất kèm link sang bài mới. `nghi-dinh-249-nhan-tai-cong-nghe`: thêm số quyết định, 11 vị trí và link.
+- Nhật san Số 09: thêm một đoạn ngắn về phê duyệt ở mục 02, chú thích ảnh phối cảnh nói rõ trục Võ Văn Kiệt, và hai nguồn mới.
+
 ## Nội dung · 12/12/2026 (4) — Nhật san Số 09 (14/12/2026): công bố
 - **Tú báo** bài dài dòng, thiếu logic, biểu đồ quá nhỏ khi xem trên điện thoại. Đã viết gọn lại toàn bài (bản sinh `gen_so09_v3.py`). Bảy biểu đồ SVG được thay bằng biểu đồ thanh và thẻ dựng bằng HTML, chữ giữ cỡ thật trên điện thoại. Bản đồ đầu bài đổi sang dạng đánh số 7 cụm, có danh sách bên dưới.
 - Bỏ poster và năm ảnh tài liệu dự án. Thêm ảnh phối cảnh Đô thị KHCN Bắc (vùng lõi 20 ha) và Saigon Innovation Campus, lấy từ kho ảnh Cẩm nang. Chưa có ảnh Khu Công nghệ cao Thủ Đức trong kho.
