@@ -2,6 +2,11 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Tìm nhà · 12/12/2026 — Nam Mekong: bảng giá all-in mới cho G1 và G2
+- **Tú gửi** bảng min–max theo loại căn (bản mới, áp dụng cả G1 và G2). **Tú chốt tạm:** giá trong bảng là giá all-in của phương thức vay, đã gồm VAT 10%, chưa gồm phí bảo trì 2%; đơn giá/m² chưa VAT = giá all-in ÷ 1,1 ÷ diện tích. Bảng tính `nam-mekong-bang-tinh`: bảng "Chọn căn theo giá" thay bằng 9 dòng mới, hiện đúng số của chủ đầu tư (1PN đổi lại: min 2,4 / max 2,88 theo Tú); bỏ quy tắc max = min + 20%; ngân sách lọc theo all-in; hệ số quy đổi `BG_VK = 1.1`.
+- `can-ho.json` (G1 và G2): giá từng căn ước tính = thông thủy × đơn giá all-in min của khoảng, chặn trong khoảng min–max của chủ đầu tư, quy về chưa VAT (÷ 1,1) rồi lưu theo quy ước dữ liệu gồm VAT và KPBT (× 1,12). Căn ngoài khoảng diện tích (2PN+ 84,91 m² ở G1, 85,33 m² ở G2: 28 căn) áp khoảng gần nhất. 203 căn "Liên hệ" giữ nguyên. Giá giảm trung bình 7,6% so với dữ liệu 20/11/2026.
+- `project-inventory.json`: ghi chú và ngày cập nhật Nam Mekong theo bảng mới.
+
 ## Nội dung · 12/12/2026 (3) — Solaria Rise: ảnh 5K chính thức, chọn căn trên mặt bằng tầng
 - **Tú báo** ảnh Solaria Rise bị mờ. Nguồn: các ảnh trích clip và ảnh chụp màn hình (`/06`–`/11`).
 - Thay bằng phối cảnh 5K từ sales kit Nam Long (thư mục 3D render): thêm `/12` (mặt đứng tháp), `/13` (ban công nhìn kênh đào). Mục Quy mô dùng `/12` thay ảnh 4 tháp có chữ (số tầng đã có trong thẻ Quy mô); bỏ ảnh chuỗi Solaria (giữ đoạn chữ); bỏ cặp ảnh hồ bơi/lối vào trích clip (trùng `/03`); mục Thiết kế dùng lại cổng chính `/05` (bản sắc nét) và `/13`. Ảnh `/06`–`/11` giữ trong dữ liệu, không dùng.

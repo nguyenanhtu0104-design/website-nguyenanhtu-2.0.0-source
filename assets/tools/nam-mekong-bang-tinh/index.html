@@ -23,11 +23,11 @@
 <!-- CHỌN THEO GIÁ (bảng giá theo trục căn 20/11/2026) -->
 <div class="card">
   <div class="card-title">💰 Chọn Căn Theo Giá (Min – Max)</div>
-  <div class="inp-note" style="margin-bottom:12px;font-size:12px">Bảng giá theo trục căn, <b>chưa gồm VAT</b>, áp dụng theo phương án hỗ trợ lãi suất 50% trong 24 tháng (chính sách 20/11/2026). <b>Giá min</b> theo bảng của chủ đầu tư; <b>giá max</b> tạm tính: đơn giá min + 20%, nhân diện tích lớn nhất của khoảng. Diện tích là thông thủy.</div>
+  <div class="inp-note" style="margin-bottom:12px;font-size:12px">Bảng giá min–max theo loại căn, <b>giá all-in theo phương thức vay, đã gồm VAT 10%, chưa gồm phí bảo trì 2%</b> (tạm tính), áp dụng theo phương án hỗ trợ lãi suất 50% trong 24 tháng (chính sách 20/11/2026). <b>Giá min</b> và <b>giá max</b> theo bảng giá mới của chủ đầu tư (12/12/2026, cả G1 và G2). Diện tích là thông thủy. Đơn giá/m² quy về giá chưa VAT (giá all-in ÷ 1,1) để điền vào bảng tính.</div>
   <div class="radio-group horizontal" id="bg-type" style="margin-bottom:12px"></div>
   <div class="prop-grid" style="margin-bottom:12px">
-    <div class="input-group"><label for="bgMin">Ngân sách từ (tỷ, chưa VAT)</label><input class="price-inp" id="bgMin" type="text" inputmode="decimal" placeholder="VD: 2,5" autocomplete="off" style="font-size:16px"></div>
-    <div class="input-group"><label for="bgMax">Ngân sách đến (tỷ, chưa VAT)</label><input class="price-inp" id="bgMax" type="text" inputmode="decimal" placeholder="VD: 4" autocomplete="off" style="font-size:16px"></div>
+    <div class="input-group"><label for="bgMin">Ngân sách từ (tỷ, all-in)</label><input class="price-inp" id="bgMin" type="text" inputmode="decimal" placeholder="VD: 2,5" autocomplete="off" style="font-size:16px"></div>
+    <div class="input-group"><label for="bgMax">Ngân sách đến (tỷ, all-in)</label><input class="price-inp" id="bgMax" type="text" inputmode="decimal" placeholder="VD: 4" autocomplete="off" style="font-size:16px"></div>
   </div>
   <div class="cmp-wrap" id="bg-tbl"></div>
   <div id="bg-units" style="margin-top:12px"></div>
@@ -517,22 +517,21 @@ function pdfDeck(){
   NATLoan.printPdf(ctx,{pages:[['Báo giá căn hộ',cover],['Lịch thanh toán · '+SC[i].name,lightSchedule(i)],['So sánh các phương thức thanh toán',lightCompare()]],contact});
 }
 
-/* ── CHỌN THEO GIÁ: bảng giá theo trục căn (chưa VAT) · họp đại lý 20/11/2026 ──
-   a0–a1: diện tích thông thủy (m²) · g: giá min (tỷ) · d: đơn giá min (triệu/m²) · max = đơn giá min × 1,2 */
+/* ── CHỌN THEO GIÁ: bảng giá min–max theo loại căn (all-in phương thức vay: gồm VAT 10%, chưa KPBT) · bảng CĐT 12/12/2026 ──
+   a0–a1: diện tích thông thủy (m²) · g, gMax: giá all-in (tỷ) · d, dMax: đơn giá chưa VAT (triệu/m²) = giá all-in ÷ 1,1 ÷ diện tích · max = theo bảng CĐT 12/12/2026 */
 const BG=[
- {l:'STU',a0:35.85,a1:36.34,g:1.93,d:53.58},
- {l:'1PN',a0:39.32,a1:40.29,g:2.17,d:55.1},
- {l:'1PN+',a0:52.56,a1:54.3,g:2.88,d:54.7},
- {l:'1PN+',a0:65.07,a1:68.26,g:3.46,d:53.1},
- {l:'1PN+',a0:84.08,a1:86.58,g:4.35,d:50.5},
- {l:'2PN',a0:65.35,a1:66.37,g:3.36,d:51.5},
- {l:'2PN+',a0:84.3,a1:85.33,g:4.61,d:54.7},
- {l:'2PN+',a0:101.49,a1:101.49,g:5.4,d:52.7},
- {l:'3PN',a0:77.31,a1:108.65,g:4.24,d:51.7},
- {l:'3PN',a0:119.79,a1:124.27,g:6.37,d:52.9}
+ {l:'STU',a0:35.85,a1:36.34,g:1.93,gMax:2.18},
+ {l:'1PN',a0:39.32,a1:40.29,g:2.40,gMax:2.88},
+ {l:'1PN+',a0:52.56,a1:66.68,g:2.80,gMax:4.42},
+ {l:'1PN+',a0:66.54,a1:86.58,g:3.46,gMax:4.80},
+ {l:'2PN',a0:65.35,a1:66.37,g:3.36,gMax:4.01},
+ {l:'2PN+',a0:84.30,a1:84.81,g:4.61,gMax:5.33},
+ {l:'2PN+',a0:101.49,a1:101.49,g:5.40,gMax:5.40},
+ {l:'3PN',a0:78.13,a1:110.00,g:4.20,gMax:5.90},
+ {l:'3PN',a0:119.79,a1:124.27,g:6.50,gMax:6.90}
 ];
-const BG_UP=1.2, BG_TOL=0.05;
-BG.forEach(x=>{x.dMax=Math.round(x.d*BG_UP*100)/100;x.gMax=Math.round(x.a1*x.d*BG_UP/10)/100;});
+const BG_TOL=0.05, BG_VK=1.1;   /* tạm tính: all-in = chưa VAT × 1,1 (gồm VAT 10%, chưa KPBT) */
+BG.forEach(x=>{x.d=Math.round(x.g/BG_VK/x.a0*1000*100)/100;x.dMax=Math.round(x.gMax/BG_VK/x.a1*1000*100)/100;});
 const bgPpm=d=>Math.round(d*1000)*1000;           /* triệu/m² → đ/m², làm tròn nghìn */
 const t2=n=>n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const aRng=x=>x.a0===x.a1?t2(x.a0):`${t2(x.a0)} – ${t2(x.a1)}`;
@@ -544,7 +543,7 @@ function bgRender(){
   const types=['',...new Set(BG.map(x=>x.l))];
   $('bg-type').innerHTML=types.map(t=>`<button class="opt-btn${bgF.l===t?' active-ck':''}" onclick="bgType('${t}')">${t||'Tất cả'}</button>`).join('');
   const rs=bgRows();
-  $('bg-tbl').innerHTML=rs.length?`<table class="cmp-table" style="min-width:0"><thead><tr><th>Loại · diện tích (m²)</th><th>Giá min → max (tỷ)</th><th>Đơn giá (tr/m²)</th></tr></thead><tbody>`+
+  $('bg-tbl').innerHTML=rs.length?`<table class="cmp-table" style="min-width:0"><thead><tr><th>Loại · diện tích (m²)</th><th>Giá all-in min → max (tỷ)</th><th>Đơn giá chưa VAT (tr/m²)</th></tr></thead><tbody>`+
     rs.map(x=>`<tr class="${x.i===bgF.sel?'sel':''}" onclick="bgPick(${x.i})"><td><b>${x.l}</b><span class="cmp-sub">${aRng(x)}</span></td><td style="padding:11px 6px">${t2(x.g)} → ${t2(x.gMax)}</td><td style="padding:11px 6px">${t2(x.d)} → ${t2(x.dMax)}</td></tr>`).join('')+
     `</tbody></table>`:'<div class="lay-info" style="text-align:center">Không có dòng nào trong khoảng ngân sách này.</div>';
   if(bgF.sel>=0&&!rs.some(x=>x.i===bgF.sel)){bgF.sel=-1;$('bg-units').innerHTML='';}
