@@ -2,6 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.89.0 · 12/12/2026 — Masteri CT2: mặt bằng chính thức tòa B, tầng 6, bản vẽ theo mã căn
+- **Tú gửi** thư mục Drive CT2 (ảnh ED/ID, clip, mặt bằng tòa B, leaflet). Tên thương mại giữ nguyên **Masteri CT2** (leaflet, fanpage chính thức).
+- Bảng tính CT2 (`assets/tools/global-city-bang-tinh/`): mặt bằng tầng thay bằng bản vector của chủ đầu tư (`mb/b-tang-06|07-24|25.webp`), định vị lại ô căn; thêm tab **tầng 6** (27 căn, cùng bố trí tầng 7–24; khoảng giá lấy theo cùng mã căn vì bảng giá khảo sát chưa tách tầng 6); mỗi mã căn hiện **bản vẽ đúng loại Type** (33 bản vẽ `mb/can-*.webp`). Sửa diện tích CH-12 (49,5/45,0 m²) và tầng 25 CH-09 (99,3/92,8 m²) theo mặt bằng chính thức. `index.html`: trường `mau` theo căn, nhãn ô căn co theo kích thước ảnh.
+- Bài `global-city-ct2`: quy mô theo leaflet (2 tháp 25–26 tầng, 5 tầng khối đế TM-DV-văn phòng, 2 hầm; phường Bình Trưng); mục Mặt bằng tòa B dùng 3 mặt bằng chính thức (`/15`–`/17`); thêm phối cảnh chính thức khối đế ven hồ, gym, phòng khách – bếp (`/12`–`/14`, đã bỏ logo, tông ấm §8.4).
+- **Tú gửi bổ sung** 12 ảnh và clip `CT2_1080.mp4` (83 giây): thêm 10 phối cảnh chính thức `/18`–`/27` (ảnh đầu bài đổi sang `/18`, ảnh `/01` giữ nguyên không dùng), đặt ở mục Vị trí (nhìn từ trên cao, về đêm), Thông tin dự án (hoàng hôn, mặt hồ, mặt đứng), Tiện ích (công viên ven hồ, sảnh chính, khu trẻ em). Ảnh OG làm lại.
+- Màn mở đầu bằng clip (`introClip`, cơ chế 2.22.0): cắt mood clip còn 30 giây (đoạn 0:18–0:42 có cảnh dự án, nối đoạn kết 1:09–1:16 phối cảnh dự án), H.264 1080p ~10 MB + poster `assets/clips/du-an/global-city-ct2.*`. Mở trang CT2 là clip tự chạy, có nút Bỏ qua và bật/tắt tiếng.
+
 ## Nội dung · 12/12/2026 (2) — Waterpoint: cập nhật tiến độ Park Village, Solaria Rise
 - **Tú gửi:** Park Village đã bàn giao những căn đầu tiên và có cư dân (SWOT `water-point`, không còn ghi "chưa xây"); V96-C00.11 chưa có xác nhận riêng, giỏ hàng (cập nhật 04/12/2026) chỉ ghi "còn hàng", không xác nhận tiến độ xây/bàn giao — đoạn phân tích dòng tiền cho căn này giữ nguyên, chờ Tú xác nhận thêm.
 - Solaria Rise: mốc tổng quan ở `water-point` đổi "quý IV/2027" → "quý III/2027" theo cập nhật Nam Long 09/12/2026; mốc từng căn vẫn theo hợp đồng (không đổi).

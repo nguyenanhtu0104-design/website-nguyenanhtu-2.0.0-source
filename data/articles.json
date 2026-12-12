@@ -7294,27 +7294,31 @@
       "vung-rach-chiec-truong-tho",
       "global-city"
     ],
-    "description": "Masteri CT2 The Global City nhận booking 12/2026: tòa 25 tầng Studio–4PN bên hồ và Liên Phường, mặt bằng, tiện ích, giá khảo sát và bảng tính theo mã căn.",
-    "thumbnail": "global-city-ct2/01",
-    "heroImage": "global-city-ct2/01",
+    "description": "Masteri CT2 The Global City nhận booking 12/2026: 2 tháp 25–26 tầng Studio–4PN bên hồ, mặt bằng tòa B tầng 6–25, giá khảo sát và bảng tính theo mã căn.",
+    "thumbnail": "global-city-ct2/18",
+    "heroImage": "global-city-ct2/18",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-12",
     "author": "nguyen-anh-tu",
     "content": "content/articles/global-city-ct2.html",
     "relatedArticles": [
       "global-city"
     ],
+    "introClip": {
+      "src": "assets/clips/du-an/global-city-ct2.mp4",
+      "poster": "assets/clips/du-an/global-city-ct2.webp"
+    },
     "seoTitle": "Masteri CT2 The Global City: Mặt Bằng, Giá Khảo Sát, Bảng Tính",
-    "seoDescription": "Masteri CT2 The Global City nhận booking 12/2026: tòa 25 tầng Studio–4PN bên hồ và Liên Phường, mặt bằng, tiện ích, giá khảo sát và bảng tính theo mã căn.",
+    "seoDescription": "Masteri CT2 The Global City nhận booking 12/2026: 2 tháp 25–26 tầng Studio–4PN bên hồ, mặt bằng tòa B tầng 6–25, giá khảo sát và bảng tính theo mã căn.",
     "ogImage": "assets/images/og/global-city-ct2.jpg",
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "Masteri CT2 The Global City Masterise Homes Liên Phường kick-off booking studio 1PN 2PN 3PN 4PN giá khảo sát chính sách bảng tính mặt bằng tòa B King's College School Wimbledon",
+    "searchKeywords": "Masteri CT2 The Global City Masterise Homes Liên Phường kick-off booking studio 1PN 2PN 3PN 4PN giá khảo sát chính sách bảng tính mặt bằng tòa B tầng 6 tầng 25 bản vẽ căn hộ 2 tháp 25 26 tầng phường Bình Trưng Đỗ Xuân Hợp King's College School Wimbledon",
     "legacy": null,
     "facts": [
       {
-        "n": "25",
-        "l": "tầng · Studio – 4PN"
+        "n": "25–26",
+        "l": "tầng · 2 tháp · Studio – 4PN"
       },
       {
         "n": "2,83",

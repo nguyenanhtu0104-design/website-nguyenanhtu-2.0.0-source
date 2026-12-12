@@ -89,7 +89,7 @@ const vnd=n=>Math.round(n).toLocaleString('vi-VN')+' đ',ty=n=>(n/1e9).toFixed(2
 const dmy=s=>s?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const [CS,CH]=await Promise.all(['chinh-sach.json','can-ho.json'].map(f=>fetch('/assets/tools/global-city-sa-ban/'+f+'?v=2.82.0',{cache:'no-cache'}).then(r=>r.json())));
-let CT=null;try{CT=await fetch('/assets/tools/global-city-bang-tinh/ct2.json?v=20261211',{cache:'no-cache'}).then(r=>r.json());CS.khu.ct2=CT.chinhSach;}catch(e){}
+let CT=null;try{CT=await fetch('/assets/tools/global-city-bang-tinh/ct2.json?v=20261212',{cache:'no-cache'}).then(r=>r.json());CS.khu.ct2=CT.chinhSach;}catch(e){}
 const KHU=[['mcc','Masteri Cosmo Central','mcca',['mcca','mccb']],['mpp','Masteri Park Place','mppa',['mppa','mppb']],['lmt','LUMIÈRE Midtown','lmt',['lmt']],['mgv','Masteri Grand View','mgv',['mgv']]].concat(CT?[['ct2','Masteri CT2 · khảo sát','ct2',['ct2']]]:[]);
 const TL={'1BR':'1PN','2BR':'2PN','3BR':'3PN','4BR':'4PN','STU':'Studio','1BRS':'1PN','1BRL':'1PN lớn','2BR+':'2PN+','3BRL':'3PN lớn'};
 const isCt2=()=>KHU[st.k][0]==='ct2';
@@ -117,11 +117,12 @@ function mbDraw(){const on=isCt2()&&CT&&CT.matBang;$('mbCard').style.display=on?
  $('mbTab').innerHTML=Object.keys(CT.matBang).map(k=>`<button class="opt${k===st.mb?' on':''}" data-mb="${k}">${esc(CT.matBang[k].ten)}</button>`).join('');
  const src='/assets/tools/global-city-bang-tinh/'+M.anh;if(!$('mbImg').src.endsWith(M.anh))$('mbImg').src=src;
  const sv=$('mbSvg');sv.setAttribute('viewBox',`0 0 ${M.w} ${M.h}`);
- sv.innerHTML=CT.can.filter(u=>u.nhom===st.mb).map(u=>{const [x,y,w,h]=u.o,sel=c&&u.id===c.id,col=VC[u.view];
-  return `<g data-u="${u.id}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${sel?'#E8C96A':col}" fill-opacity="${sel?.55:.16}" stroke="${sel?'#B8892A':col}" stroke-width="${sel?6:2.5}"/><rect x="${x+w/2-19}" y="${y+h/2-12}" width="38" height="24" rx="4" fill="#fff" fill-opacity=".92" stroke="${sel?'#B8892A':col}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#4a1e1e" font-family="Be Vietnam Pro,sans-serif">${u.ch.slice(3)}</text><title>${u.ch} · ${TL[u.loai]} · ${esc(CT.view[u.view])}</title></g>`;}).join('');
- $('mbLeg').innerHTML='Chạm vào ô căn để chọn. Màu theo hướng view: '+Object.keys(VC).map(k=>`<span style="display:inline-block;width:10px;height:10px;background:${VC[k]};border-radius:2px;margin:0 4px 0 8px"></span>${esc(CT.view[k].replace('View ',''))}`).join('')+'. Vị trí căn đối chiếu theo mặt bằng tầng điển hình của brochure.';
- if(c&&CT.mau&&CT.mau[c.loai]){$('mauWrap').style.display='';$('mauImg').src='/assets/tools/global-city-bang-tinh/'+CT.mau[c.loai];$('mauImg').alt='Mẫu căn '+TL[c.loai]+' Masteri CT2';
-  $('mauTxt').textContent='Mẫu căn '+TL[c.loai]+' điển hình theo brochure kick-off. Căn '+c.ch+' đang chọn: '+String(c.timTuong).replace('.',',')+' m² tim tường, '+String(c.thongThuy).replace('.',',')+' m² thông thủy; bố trí chi tiết có thể khác mẫu, xem bản vẽ căn trong hợp đồng.';}
+ const k=Math.max(1,M.w/1448);sv.innerHTML=CT.can.filter(u=>u.nhom===st.mb).map(u=>{const [x,y,w,h]=u.o,sel=c&&u.id===c.id,col=VC[u.view];
+  return `<g data-u="${u.id}" style="cursor:pointer"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${sel?'#E8C96A':col}" fill-opacity="${sel?.55:.16}" stroke="${sel?'#B8892A':col}" stroke-width="${sel?6:2.5}"/><rect x="${x+w/2-19*k}" y="${y+h/2-12*k}" width="${38*k}" height="${24*k}" rx="4" fill="#fff" fill-opacity=".92" stroke="${sel?'#B8892A':col}" stroke-width="1.5"/><text x="${x+w/2}" y="${y+h/2+6*k}" text-anchor="middle" font-size="${17*k}" font-weight="700" fill="#4a1e1e" font-family="Be Vietnam Pro,sans-serif">${u.ch.slice(3)}</text><title>${u.ch} · ${TL[u.loai]} · ${esc(CT.view[u.view])}</title></g>`;}).join('');
+ $('mbLeg').innerHTML='Chạm vào ô căn để chọn. Màu theo hướng view: '+Object.keys(VC).map(k=>`<span style="display:inline-block;width:10px;height:10px;background:${VC[k]};border-radius:2px;margin:0 4px 0 8px"></span>${esc(CT.view[k].replace('View ',''))}`).join('')+'. Vị trí căn theo mặt bằng tầng tòa B của chủ đầu tư (12/2026).';
+ const mA=c&&(c.mau||(CT.mau&&CT.mau[c.loai]));
+ if(mA){$('mauWrap').style.display='';$('mauImg').src='/assets/tools/global-city-bang-tinh/'+mA;$('mauImg').alt=(c.mau?'Bản vẽ căn '+c.ch:'Mẫu căn '+TL[c.loai])+' Masteri CT2';
+  $('mauTxt').textContent=(c.mau?'Bản vẽ căn '+c.ch+' ('+TL[c.loai]+') theo mặt bằng căn hộ tòa B của chủ đầu tư.':'Mẫu căn '+TL[c.loai]+' điển hình theo brochure kick-off.')+' Căn '+c.ch+' đang chọn: '+String(c.timTuong).replace('.',',')+' m² tim tường, '+String(c.thongThuy).replace('.',',')+' m² thông thủy; bố trí chi tiết có thể khác mẫu, xem bản vẽ căn trong hợp đồng.';}
  else $('mauWrap').style.display='none';}
 function render(){
  khuBtn();canSel();const P=pol(),inp=input(),ky=$('ky').value||B.homNay();mbDraw();
