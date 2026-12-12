@@ -2,6 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 12/12/2026 (3) — Solaria Rise: ảnh 5K chính thức, chọn căn trên mặt bằng tầng
+- **Tú báo** ảnh Solaria Rise bị mờ. Nguồn: các ảnh trích clip và ảnh chụp màn hình (`/06`–`/11`).
+- Thay bằng phối cảnh 5K từ sales kit Nam Long (thư mục 3D render): thêm `/12` (mặt đứng tháp), `/13` (ban công nhìn kênh đào). Mục Quy mô dùng `/12` thay ảnh 4 tháp có chữ (số tầng đã có trong thẻ Quy mô); bỏ ảnh chuỗi Solaria (giữ đoạn chữ); bỏ cặp ảnh hồ bơi/lối vào trích clip (trùng `/03`); mục Thiết kế dùng lại cổng chính `/05` (bản sắc nét) và `/13`. Ảnh `/06`–`/11` giữ trong dữ liệu, không dùng.
+- **Tú gửi** 11 file mặt bằng tầng và bộ 3D render đầy đủ. Bảng tính `solaria-rise-bang-tinh`: thêm thẻ "Vị trí căn trên mặt bằng tầng" — chọn tháp A–D và tầng (A, D: tầng 1–8; B: 2–17; C: 2–14 theo mặt bằng), ảnh cắt theo từng tháp (`mb/t{tháp}-{nhóm tầng}.webp`, 27 ảnh); vị trí 359 số căn đọc tự động từ mặt bằng và kiểm lại bằng mắt; căn có trong giỏ hàng đại lý được khoanh vòng vàng, bấm vào để chọn và tính giá; chọn mã căn ở danh sách thì mặt bằng tự chuyển đúng tháp, tầng và nhấp nháy vị trí căn. 24/24 căn căn hộ trong giỏ hàng khớp vị trí; 6 căn hộ 2 tầng chưa có số trên mặt bằng nên chỉ ghi chú. Dữ liệu trong `sr.json` (`matBang`).
+- **Tú gửi** tài liệu Power Monday 07/12/2026: lấy 4 mặt bằng căn điển hình (Studio, 1PN+1, 2PN, 3PN tầng 1). Bảng tính hiện mẫu căn theo loại căn đang chọn (`mb/mau-*.webp`, `sr.json` → `mau`); bài thêm 4 mặt bằng căn `/18`–`/21` ở mục Loại căn.
+- Bài `solaria-rise`: mục Loại căn thêm phối cảnh phòng khách – bếp 1PN+1, phòng ngủ và dãy căn hộ 2 tầng dọc kênh đào (`/14`–`/16`); khung giới thiệu bảng tính nêu thêm tính năng chạm căn trên mặt bằng.
+
 ## 2.89.0 · 12/12/2026 — Masteri CT2: mặt bằng chính thức tòa B, tầng 6, bản vẽ theo mã căn
 - **Tú gửi** thư mục Drive CT2 (ảnh ED/ID, clip, mặt bằng tòa B, leaflet). Tên thương mại giữ nguyên **Masteri CT2** (leaflet, fanpage chính thức).
 - Bảng tính CT2 (`assets/tools/global-city-bang-tinh/`): mặt bằng tầng thay bằng bản vector của chủ đầu tư (`mb/b-tang-06|07-24|25.webp`), định vị lại ô căn; thêm tab **tầng 6** (27 căn, cùng bố trí tầng 7–24; khoảng giá lấy theo cùng mã căn vì bảng giá khảo sát chưa tách tầng 6); mỗi mã căn hiện **bản vẽ đúng loại Type** (33 bản vẽ `mb/can-*.webp`). Sửa diện tích CH-12 (49,5/45,0 m²) và tầng 25 CH-09 (99,3/92,8 m²) theo mặt bằng chính thức. `index.html`: trường `mau` theo căn, nhãn ô căn co theo kích thước ảnh.

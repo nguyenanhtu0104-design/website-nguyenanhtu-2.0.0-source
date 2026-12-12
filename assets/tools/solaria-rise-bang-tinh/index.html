@@ -40,6 +40,12 @@ tr.nh td{color:#9fd3ff} tr.tot td{font-weight:700;color:var(--gold-l);border-top
 .pt.on{border-color:var(--gold);background:rgba(201,168,76,.1)} .pt b{display:block;font-size:13px} .pt em{display:block;font-style:normal;font-size:16px;color:var(--gold-l);margin-top:4px} .pt small{color:var(--mut);font-size:11px}
 a{color:var(--gold-l)}
 .back{display:inline-block;margin-bottom:14px;font-size:13px}
+.mbw{position:relative;margin-top:10px;border-radius:8px;overflow:hidden;background:#0a1830}
+.mbw img{display:block;width:100%;height:auto}
+.mbw svg{position:absolute;inset:0;width:100%;height:100%}
+.mbw .u{cursor:pointer}
+@keyframes mbp{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+.mbw .sel{animation:mbp 1.4s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -60,6 +66,13 @@ a{color:var(--gold-l)}
 <p class="note" id="canTxt" style="margin-top:10px"></p>
 </div>
 
+<div class="card" id="mbCard"><h2>Vị trí căn trên mặt bằng tầng</h2>
+<div class="row" id="mbTh"></div>
+<div class="grid2" style="margin-top:4px"><div><label class="l" for="mbTang">Tầng</label><select id="mbTang"></select></div><div><p class="note" id="mbInfo" style="margin-top:28px"></p></div></div>
+<div class="mbw" id="mbW"><img id="mbImg" alt="Mặt bằng tầng Solaria Rise"><svg id="mbSvg" preserveAspectRatio="none"></svg></div>
+<p class="note" id="mbLeg" style="margin-top:8px"></p>
+<div id="mauW" style="display:none;margin-top:14px"><label class="l">Mẫu căn điển hình</label><img id="mauImg" alt="" style="max-width:100%;max-height:460px;display:block;background:#fff;border-radius:6px;padding:6px"><p class="note" id="mauTxt" style="margin-top:6px"></p></div>
+</div>
 <div class="card"><h2>2 · Phương thức thanh toán</h2><div class="pts" id="pts"></div></div>
 <div class="card"><h2>3 · Giá cuối</h2><table id="gt"></table></div>
 <div class="card"><h2>4 · Tiến độ thanh toán</h2><table id="td"></table></div>
@@ -77,9 +90,10 @@ const vnd=n=>Math.round(n).toLocaleString('vi-VN')+' đ',ty=n=>(n/1e9).toFixed(2
 const dmy=s=>s?s.slice(8)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=x=>String(x).replace('.',',');
-const D=await fetch('/assets/tools/solaria-rise-bang-tinh/sr.json?v=20261211',{cache:'no-cache'}).then(r=>r.json());
+const D=await fetch('/assets/tools/solaria-rise-bang-tinh/sr.json?v=20261212b',{cache:'no-cache'}).then(r=>r.json());
 const P=D.chinhSach,TL=D.loaiTen,q=new URLSearchParams(location.search);
-const st={th:'',ma:'',pt:0};
+const st={th:'',ma:'',pt:0,mt:'B',mf:'3'};const MB=D.matBang;
+const maCan=(t,f,ch)=>'SR'+t+'-'+(/A$/.test(f)?f.padStart(3,'0'):String(f).padStart(3,'0'))+'.'+ch;
 $('ky').value=B.homNay();
 $('sub').textContent='Giỏ hàng đại lý cập nhật '+dmy(D.capNhat)+' · '+D.can.length+' mã căn · phiếu tính giá tham khảo '+dmy(P.tu);
 function loc(){const ths=[...new Set(D.can.map(c=>c.thap))].sort();
@@ -89,8 +103,25 @@ function canSel(){const ds=D.can.filter(c=>!st.th||c.thap===st.th);
  $('can').innerHTML='<option value="">— Chọn mã căn ('+ds.length+') —</option>'+['STU','1PN+1','2PN','3PN','DUP'].map(og).join('');}
 function input(){const c=D.can.find(x=>x.ma===st.ma);if(c)return {gia:c.giaChuaVat,loai:c.loai,c};
  const g=parseInt($('gia').value.replace(/\D/g,''))||0;return g?{gia:g,loai:$('loai').value,c:null}:null;}
+function mbDraw(){if(!MB){$('mbCard').style.display='none';return;}
+ const c=D.can.find(x=>x.ma===st.ma);
+ if(c&&c.loai!=='DUP'){st.mt=c.thap;st.mf=String(c.tang);}
+ const T=MB.thap[st.mt];if(!T.tang.some(z=>z[0]===st.mf))st.mf=T.tang[0][0];
+ $('mbTh').innerHTML=['A','B','C','D'].filter(t=>MB.thap[t]).map(t=>`<button class="opt${t===st.mt?' on':''}" data-mt="${t}">Tháp ${t}</button>`).join('');
+ $('mbTang').innerHTML=T.tang.map(([f])=>{const n=D.can.filter(x=>x.thap===st.mt&&String(x.tang)===f).length;return `<option value="${f}"${f===st.mf?' selected':''}>Tầng ${f}${n?' · '+n+' căn trong giỏ hàng':''}</option>`;}).join('');
+ const g=T.tang.find(z=>z[0]===st.mf)[1],N=MB.nhom[st.mt+'|'+g];
+ const src='/assets/tools/solaria-rise-bang-tinh/'+N.anh;if(!$('mbImg').src.endsWith(N.anh))$('mbImg').src=src;
+ const sv=$('mbSvg');sv.setAttribute('viewBox',`0 0 ${N.w} ${N.h}`);let co=0;
+ sv.innerHTML=N.can.map(u=>{const ma=maCan(st.mt,st.mf,u.ch),k=D.can.find(x=>x.ma===ma);if(!k)return '';co++;const sel=k.ma===st.ma,R=N.r+10;
+  return `<g class="u" data-u="${ma}"><circle cx="${u.x}" cy="${u.y}" r="${R}" fill="${sel?'rgba(232,201,106,.35)':'rgba(0,0,0,0)'}" stroke="#E8C96A" stroke-width="${sel?10:6}" class="${sel?'sel':''}"/><title>${ma} · ${TL[k.loai]} · ${num(k.thongThuy)} m² TT · ${ty(k.giaChuaVat)}</title></g>`;}).join('');
+ $('mbInfo').textContent=`Tháp ${st.mt} · tầng ${st.mf}: ${N.can.length} căn trên mặt bằng, ${co} căn đang có trong giỏ hàng đại lý.`;
+ $('mbLeg').innerHTML=(c&&c.loai==='DUP'?'<b>Căn hộ 2 tầng</b> nằm ở dãy thấp tầng bao quanh tháp; mặt bằng tầng của chủ đầu tư chưa đánh số các căn này nên không đánh dấu được vị trí. ':'')+'Vòng vàng: căn đang có trong giỏ hàng đại lý, bấm vào để chọn và tính giá. Số trong vòng tròn xanh là số căn trên tầng (mã căn = tháp, tầng, số căn). Mặt bằng: '+esc(MB.nguon)+'; hình minh hoạ, bố trí chính thức theo hợp đồng.';}
+function mauDraw(){const inp=input(),l=inp?inp.loai:'',M=D.mau&&D.mau[l];
+ if(!M){$('mauW').style.display='none';return;}
+ $('mauW').style.display='';if(!$('mauImg').src.endsWith(M.anh))$('mauImg').src='/assets/tools/solaria-rise-bang-tinh/'+M.anh;$('mauImg').alt='Mặt bằng căn '+TL[l]+' điển hình Solaria Rise';
+ const c=inp.c;$('mauTxt').textContent='Mẫu '+TL[l]+' điển hình: '+M.dt+'. '+(c?'Căn '+c.ma+' đang chọn: tim tường '+num(c.timTuong)+' m², thông thủy '+num(c.thongThuy)+' m²; bố trí từng căn có thể khác mẫu, xem bản vẽ trong hợp đồng. ':'')+'Nguồn: '+D.mauNguon+'.';}
 function render(){
- loc();canSel();const inp=input(),ky=$('ky').value||B.homNay();
+ loc();canSel();mbDraw();mauDraw();const inp=input(),ky=$('ky').value||B.homNay();
  $('cs').innerHTML='<b>'+esc(P.ma)+'</b><br>'+esc(P.nguon)+'<ul style="margin-top:8px">'+P.uuDai.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul>';
  if(!inp){$('canTxt').textContent='Chọn một mã căn hoặc nhập giá để xem bảng tính.';['pts','gt','td','cd','cdn'].forEach(i=>$(i).innerHTML='');return;}
  const c=inp.c;
@@ -111,9 +142,12 @@ function render(){
  $('cdn').innerHTML='<tr><th>Năm</th><th style="text-align:right">Tự có</th><th style="text-align:right">Ngân hàng</th><th style="text-align:right">Trả ngân hàng</th></tr>'+cd.theoNam.filter(n=>n.kh||n.nh||n.nam<=new Date().getFullYear()+4).slice(0,8).map(n=>`<tr><td>${n.nam}</td><td class="n">${ty(n.kh)}</td><td class="n">${n.nh?ty(n.nh):'—'}</td><td class="n">${n.tra?ty(n.tra):'—'}</td></tr>`).join('');
  const lp=$('leadPt');if(lp)lp.value=st.pt+1;
 }
-document.addEventListener('click',e=>{const t=e.target.closest('[data-th]'),p=e.target.closest('[data-pt]');
+document.addEventListener('click',e=>{const t=e.target.closest('[data-th]'),p=e.target.closest('[data-pt]'),mt=e.target.closest('[data-mt]'),u=e.target.closest('[data-u]');
+ if(mt){st.mt=mt.dataset.mt;const c=D.can.find(x=>x.ma===st.ma);if(c&&c.thap!==st.mt)st.ma='';render();return;}
+ if(u){st.ma=u.dataset.u;st.th='';$('gia').value='';render();$('canTxt').scrollIntoView({behavior:'smooth',block:'center'});return;}
  if(t){st.th=t.dataset.th;const c=D.can.find(x=>x.ma===st.ma);if(c&&st.th&&c.thap!==st.th)st.ma='';render();}
  if(p){st.pt=+p.dataset.pt;render();}});
+$('mbTang').onchange=e=>{st.mf=e.target.value;const c=D.can.find(x=>x.ma===st.ma);if(c&&(c.thap!==st.mt||String(c.tang)!==st.mf))st.ma='';render();};
 $('can').onchange=e=>{st.ma=e.target.value;if(st.ma)$('gia').value='';render();};
 ['gia','loai','ky','lai','nam'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='gia'&&$('gia').value){st.ma='';}render();}));
 const m0=q.get('can');if(m0&&D.can.some(x=>x.ma===m0))st.ma=m0;
