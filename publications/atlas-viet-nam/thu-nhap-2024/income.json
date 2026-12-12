@@ -1,0 +1,670 @@
+{
+  "period": 2024,
+  "edition": 2026,
+  "sources": {
+    "white": "https://api.vcci.com.vn/storage/fileskhac/6ae2fb0d6d5d5.pdf",
+    "lfs": "https://www.nso.gov.vn/wp-content/uploads/2026/05/02-Sach-Bao-cao-lao-dong-viec-lam-2024.pdf.pdf",
+    "it": "https://itviec.com/report/vietnam-it-salary-and-recruitment-market",
+    "adecco": "https://www.adecco.com/-/jssmedia/project/adecco/adeccovn/pdf/adecco-vietnam-salary-guide-2026.pdf#page=48",
+    "persol": "https://www.persolvietnam.com/salary-guides",
+    "trs": "https://edm.talentnet.vn/downloads/2026%20HCS%20Brochure%20%28EN%29%20-%20Full.pdf#page=5",
+    "returnee": "https://www.robertwalters.com.vn/content/dam/robert-walters-redesign/country/vietnam/files/icm/icm-survey/RWVN%20-%20ICM%20Infographic%20Survey%20-%20ENG.pdf#page=4",
+    "mobility": "https://mobilityexchange.mercer.com/insights/article/local-approaches-for-internationally-mobile-employees"
+  },
+  "whiteColumns": [
+    "Bình quân 2016–2020",
+    "2023",
+    "2024",
+    "2024 / 2023 (%)",
+    "BQ 2021–2024 / BQ 2016–2020 (%)"
+  ],
+  "white": [
+    [
+      "CẢ NƯỚC",
+      8717,
+      11621,
+      12481,
+      107.4,
+      131.8
+    ],
+    [
+      "Nông nghiệp, lâm nghiệp và thuỷ sản",
+      5479,
+      7733,
+      8062,
+      104.3,
+      140
+    ],
+    [
+      "Công nghiệp và xây dựng",
+      8159,
+      10642,
+      11487,
+      107.9,
+      130
+    ],
+    [
+      "Công nghiệp",
+      8400,
+      10870,
+      11716,
+      107.8,
+      128.8
+    ],
+    [
+      "Khai khoáng",
+      11903,
+      17598,
+      18007,
+      102.3,
+      140.1
+    ],
+    [
+      "Công nghiệp chế biến, chế tạo",
+      8158,
+      10569,
+      11434,
+      108.2,
+      129.3
+    ],
+    [
+      "Ngành công nghệ thấp",
+      7498,
+      9530,
+      10456,
+      109.7,
+      127.9
+    ],
+    [
+      "Ngành công nghệ trung bình",
+      8722,
+      11291,
+      12070,
+      106.9,
+      129.3
+    ],
+    [
+      "Ngành công nghệ cao",
+      9878,
+      13007,
+      13698,
+      105.3,
+      129.5
+    ],
+    [
+      "Sản xuất và phân phối điện",
+      16809,
+      19791,
+      20275,
+      102.5,
+      114.6
+    ],
+    [
+      "Cung cấp nước, xử lý rác thải, nước thải",
+      8692,
+      10835,
+      11690,
+      107.9,
+      122
+    ],
+    [
+      "Xây dựng",
+      7066,
+      9243,
+      10099,
+      109.3,
+      132
+    ],
+    [
+      "Dịch vụ",
+      9922,
+      13310,
+      14189,
+      106.6,
+      131.9
+    ],
+    [
+      "Bán buôn và bán lẻ; sửa chữa ô tô, mô tô, xe máy và xe có động cơ khác",
+      8132,
+      10557,
+      11327,
+      107.3,
+      128.2
+    ],
+    [
+      "Vận tải kho bãi",
+      9217,
+      13406,
+      14168,
+      105.7,
+      139.9
+    ],
+    [
+      "Dịch vụ lưu trú và ăn uống",
+      6312,
+      9211,
+      9467,
+      102.8,
+      135.9
+    ],
+    [
+      "Thông tin và truyền thông",
+      15725,
+      23281,
+      24499,
+      105.2,
+      142.8
+    ],
+    [
+      "Hoạt động tài chính, ngân hàng và bảo hiểm",
+      22548,
+      25577,
+      28222,
+      110.3,
+      115.6
+    ],
+    [
+      "Hoạt động kinh doanh bất động sản",
+      11422,
+      13905,
+      15832,
+      113.9,
+      123.7
+    ],
+    [
+      "Hoạt động chuyên môn, khoa học và công nghệ",
+      10736,
+      14800,
+      15466,
+      104.5,
+      132.9
+    ],
+    [
+      "Hoạt động hành chính và dịch vụ hỗ trợ",
+      7076,
+      8287,
+      8801,
+      106.2,
+      117
+    ],
+    [
+      "Giáo dục và đào tạo",
+      9842,
+      13312,
+      14040,
+      105.5,
+      130.6
+    ],
+    [
+      "Y tế và hoạt động trợ giúp xã hội",
+      11325,
+      14260,
+      14987,
+      105.1,
+      126
+    ],
+    [
+      "Nghệ thuật, vui chơi và giải trí",
+      8821,
+      12577,
+      12721,
+      101.2,
+      137.3
+    ],
+    [
+      "Hoạt động dịch vụ khác",
+      6310,
+      10101,
+      10326,
+      102.2,
+      147.4
+    ]
+  ],
+  "details": [
+    [
+      "Khai thác, nuôi trồng thủy sản",
+      8400
+    ],
+    [
+      "Lâm nghiệp và dịch vụ liên quan",
+      8300
+    ],
+    [
+      "Nông nghiệp và dịch vụ liên quan",
+      8000
+    ],
+    [
+      "Khai thác dầu thô và khí đốt tự nhiên",
+      47600
+    ],
+    [
+      "Sản xuất than cốc và sản phẩm dầu mỏ tinh chế",
+      28600
+    ],
+    [
+      "Dịch vụ hỗ trợ khai khoáng",
+      23100
+    ],
+    [
+      "Sản xuất sản phẩm thuốc lá",
+      21000
+    ],
+    [
+      "Khai thác than cứng và than non",
+      18800
+    ],
+    [
+      "Sản xuất hóa chất và sản phẩm hóa chất",
+      15300
+    ],
+    [
+      "Sản xuất ô tô và xe có động cơ khác",
+      14300
+    ],
+    [
+      "Sản xuất điện tử, máy vi tính và sản phẩm quang học",
+      13400
+    ],
+    [
+      "Dệt",
+      11600
+    ],
+    [
+      "Sản xuất, chế biến thực phẩm",
+      11300
+    ],
+    [
+      "Sản xuất trang phục",
+      10000
+    ],
+    [
+      "Sản xuất da và sản phẩm liên quan",
+      9600
+    ],
+    [
+      "Viễn thông",
+      26800
+    ],
+    [
+      "Lập trình máy vi tính, tư vấn và hoạt động liên quan",
+      26400
+    ],
+    [
+      "Xuất bản",
+      20300
+    ],
+    [
+      "Dịch vụ thông tin",
+      20100
+    ]
+  ],
+  "lfsIndustry": [
+    [
+      "Cả nước",
+      8673.6,
+      9115.2,
+      8115.2
+    ],
+    [
+      "Nông nghiệp, lâm nghiệp và thủy sản",
+      5824.4,
+      6457.2,
+      4686.3
+    ],
+    [
+      "Khai khoáng",
+      11617.4,
+      12151,
+      9398.4
+    ],
+    [
+      "Công nghiệp chế biến, chế tạo",
+      8413.1,
+      9065.1,
+      7890.4
+    ],
+    [
+      "Sản xuất và phân phối điện, khí đốt, nước nóng, hơi nước",
+      11579.8,
+      11701.5,
+      11032.8
+    ],
+    [
+      "Cung cấp nước; quản lý và xử lý rác thải",
+      8916.4,
+      9541.3,
+      7867.5
+    ],
+    [
+      "Xây dựng",
+      8165.5,
+      8269,
+      7282.1
+    ],
+    [
+      "Bán buôn, bán lẻ và sửa chữa xe",
+      8859.2,
+      9253.9,
+      8335.3
+    ],
+    [
+      "Vận tải kho bãi",
+      10617.9,
+      10754.5,
+      9773.5
+    ],
+    [
+      "Lưu trú và ăn uống",
+      6761.7,
+      7602.9,
+      6220.4
+    ],
+    [
+      "Thông tin và truyền thông",
+      12908.6,
+      13458.3,
+      11827.5
+    ],
+    [
+      "Tài chính, ngân hàng và bảo hiểm",
+      12866.6,
+      13351.8,
+      12479.9
+    ],
+    [
+      "Kinh doanh bất động sản",
+      10820,
+      11076.6,
+      10484.2
+    ],
+    [
+      "Chuyên môn, khoa học và công nghệ",
+      11812,
+      12496.7,
+      10895
+    ],
+    [
+      "Hành chính và dịch vụ hỗ trợ",
+      9283.3,
+      9485.1,
+      9005.9
+    ],
+    [
+      "Hoạt động của Đảng, cơ quan nhà nước và tổ chức chính trị – xã hội",
+      9882.9,
+      10279.7,
+      9053.1
+    ],
+    [
+      "Giáo dục và đào tạo",
+      10074.1,
+      11340.8,
+      9654.6
+    ],
+    [
+      "Y tế và trợ giúp xã hội",
+      10128.9,
+      11207.9,
+      9591.1
+    ],
+    [
+      "Nghệ thuật, vui chơi và giải trí",
+      8022.3,
+      8586.6,
+      7414.7
+    ],
+    [
+      "Dịch vụ khác",
+      7218.1,
+      7846.9,
+      6728.3
+    ],
+    [
+      "Hoạt động làm thuê trong hộ gia đình",
+      5352.9,
+      6202.9,
+      5318.3
+    ],
+    [
+      "Tổ chức và cơ quan quốc tế (*)",
+      15547.5,
+      15734.6,
+      15407
+    ]
+  ],
+  "lfsJob": [
+    [
+      "Cả nước",
+      8673.6,
+      9115.2,
+      8115.2
+    ],
+    [
+      "Nhà lãnh đạo",
+      14312.1,
+      14688,
+      13517.8
+    ],
+    [
+      "Chuyên môn kỹ thuật bậc cao",
+      12100,
+      13553.8,
+      11037.6
+    ],
+    [
+      "Chuyên môn kỹ thuật bậc trung",
+      10123,
+      11321.8,
+      9247.7
+    ],
+    [
+      "Nhân viên",
+      9312.8,
+      9370.7,
+      9263.5
+    ],
+    [
+      "Dịch vụ cá nhân, bảo vệ và bán hàng",
+      7306.8,
+      7798.4,
+      6823.8
+    ],
+    [
+      "Nghề nông, lâm, ngư nghiệp",
+      6406,
+      6876.1,
+      5472.9
+    ],
+    [
+      "Thợ thủ công và nghề liên quan",
+      8206.3,
+      8536.5,
+      7177.4
+    ],
+    [
+      "Thợ lắp ráp, vận hành máy móc",
+      8715.7,
+      9434.9,
+      8017.6
+    ],
+    [
+      "Nghề giản đơn",
+      6482.8,
+      6925.4,
+      5830.6
+    ]
+  ],
+  "techPeriod": "2025–2026",
+  "techColumns": [
+    "Tất cả",
+    "Dưới 1 năm",
+    "1–2 năm",
+    "3–4 năm",
+    "5–8 năm",
+    "Trên 8 năm"
+  ],
+  "tech": [
+    [
+      "Back-end Developer",
+      37.8,
+      12.4,
+      25.35,
+      30.1,
+      39.9,
+      54.9
+    ],
+    [
+      "Front-end Developer",
+      34.8,
+      null,
+      null,
+      30.8,
+      41.8,
+      46.3
+    ],
+    [
+      "Full-stack Developer",
+      37.25,
+      10.1,
+      20.35,
+      34.5,
+      41.8,
+      44.8
+    ],
+    [
+      "Mobile Developer",
+      36.85,
+      14.15,
+      28.8,
+      29.05,
+      37.35,
+      45.7
+    ],
+    [
+      "Game Developer",
+      33.35,
+      null,
+      26.5,
+      40.4,
+      57.85,
+      null
+    ],
+    [
+      "Embedded Engineer",
+      34.35,
+      21.4,
+      23.9,
+      28.4,
+      39.4,
+      60.65
+    ],
+    [
+      "Product Owner / Product Manager",
+      50.1,
+      null,
+      25.3,
+      42.7,
+      60.4,
+      75
+    ],
+    [
+      "Business Analyst",
+      30,
+      12.2,
+      14,
+      28,
+      37.4,
+      41.35
+    ],
+    [
+      "Project Leader / Project Manager",
+      50.1,
+      17.2,
+      29.85,
+      48.4,
+      58.45,
+      null
+    ],
+    [
+      "Tech Lead",
+      51.8,
+      null,
+      45.3,
+      53.85,
+      null,
+      68.45
+    ],
+    [
+      "IT Manager",
+      50.25,
+      null,
+      46.4,
+      null,
+      null,
+      50.3
+    ],
+    [
+      "CTO / CIO / VPoE",
+      101.25,
+      null,
+      null,
+      100.3,
+      null,
+      null
+    ],
+    [
+      "Tester",
+      28.8,
+      14.15,
+      14.2,
+      20.7,
+      25.3,
+      36.5
+    ],
+    [
+      "QA / QC",
+      31.2,
+      null,
+      18,
+      24.4,
+      29.75,
+      38.5
+    ],
+    [
+      "Data Analyst / Data Scientist / BI Analyst",
+      40.65,
+      null,
+      23.8,
+      null,
+      42.5,
+      null
+    ],
+    [
+      "Data Engineer",
+      41.3,
+      null,
+      null,
+      56.9,
+      null,
+      null
+    ],
+    [
+      "ERP Engineer / Consultant",
+      30.2,
+      15.2,
+      16.1,
+      19.5,
+      35.6,
+      null
+    ],
+    [
+      "IT Support / Helpdesk",
+      20,
+      null,
+      8.6,
+      18.7,
+      22.5,
+      null
+    ]
+  ]
+}
