@@ -2,6 +2,17 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 12/12/2026 (2) — Waterpoint: cập nhật tiến độ Park Village, Solaria Rise
+- **Tú gửi:** Park Village đã bàn giao những căn đầu tiên và có cư dân (SWOT `water-point`, không còn ghi "chưa xây"); V96-C00.11 chưa có xác nhận riêng, giỏ hàng (cập nhật 04/12/2026) chỉ ghi "còn hàng", không xác nhận tiến độ xây/bàn giao — đoạn phân tích dòng tiền cho căn này giữ nguyên, chờ Tú xác nhận thêm.
+- Solaria Rise: mốc tổng quan ở `water-point` đổi "quý IV/2027" → "quý III/2027" theo cập nhật Nam Long 09/12/2026; mốc từng căn vẫn theo hợp đồng (không đổi).
+
+## Nội dung · 12/12/2026 — Waterpoint: tổng mặt bằng, bản đồ tiện ích, ảnh Solaria Rise
+- **Tú gửi** 7 ảnh: tổng mặt bằng đô thị, bản đồ 12 tiện ích mới, 4 tháp Solaria Rise, chuỗi Solaria ST5–ST10, 3 ảnh trích clip Solaria Rise.
+- Ảnh mới (cắt/xoá logo, tông ấm §8.4; bản đồ 70%): `water-point/13` (tổng mặt bằng), `water-point/14` (12 tiện ích), `solaria-rise/07`–`11`.
+- `water-point`: tổng mặt bằng đặt ngay trên danh sách phân khu; bản đồ tiện ích đặt cuối mục "Waterpoint, khu đô thị đáng sống" (không đổi chữ của bài).
+- `solaria-rise`: thêm chuỗi Solaria (ST5 là giai đoạn đầu; tài liệu marketing ghi hơn 4.000 căn, Q&A ghi hơn 3.800), ảnh 4 tháp ở mục Quy mô, hồ bơi và lối vào sảnh ở mục Tiện ích; cổng chính đổi sang ảnh ngang tầm mắt (ảnh 05 giữ nguyên, không dùng).
+- `the-pearl`, `aquaria`, `rivera`: dùng tổng mặt bằng để chỉ vị trí phân khu (The Pearl thay ảnh minh hoạ cũ).
+
 ## 2.88.0 · 11/12/2026 — Waterpoint: 5 phân khu mới, ảnh thực tế 09/2026, bảng tính Solaria Rise
 - **Tú yêu cầu:** tạm giữ dàn ý Waterpoint; tìm và bổ sung các phân khu, hình ảnh (ưu tiên hình thực tế mới nhất), bản tính nếu có.
 - Trang mới (stub, khung 01–02, chờ góc nhìn của Tú): `solaria-rise` (4 tháp, 698 căn; giỏ hàng đại lý 01/12/2026 30 mã; 5 phương thức thanh toán), `aquaria`, `rivera` (3 biệt thự đã xây Rivera 2), `the-pearl`, `ehome-southgate`. Nguồn: factsheet, tờ rơi, Q&A Solaria Rise; Q&A WTP; tài liệu giới thiệu 10/2026; phiếu tính giá tham khảo 17/09/2026; báo chí cho EHome Southgate.
