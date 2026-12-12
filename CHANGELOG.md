@@ -2,10 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## Tìm nhà · 12/12/2026 — Nam Mekong: bảng giá all-in mới cho G1 và G2
-- **Tú gửi** bảng min–max theo loại căn (bản mới, áp dụng cả G1 và G2). **Tú chốt tạm:** giá trong bảng là giá all-in của phương thức vay, đã gồm VAT 10%, chưa gồm phí bảo trì 2%; đơn giá/m² chưa VAT = giá all-in ÷ 1,1 ÷ diện tích. Bảng tính `nam-mekong-bang-tinh`: bảng "Chọn căn theo giá" thay bằng 9 dòng mới, hiện đúng số của chủ đầu tư (1PN đổi lại: min 2,4 / max 2,88 theo Tú); bỏ quy tắc max = min + 20%; ngân sách lọc theo all-in; hệ số quy đổi `BG_VK = 1.1`.
-- `can-ho.json` (G1 và G2): giá từng căn ước tính = thông thủy × đơn giá all-in min của khoảng, chặn trong khoảng min–max của chủ đầu tư, quy về chưa VAT (÷ 1,1) rồi lưu theo quy ước dữ liệu gồm VAT và KPBT (× 1,12). Căn ngoài khoảng diện tích (2PN+ 84,91 m² ở G1, 85,33 m² ở G2: 28 căn) áp khoảng gần nhất. 203 căn "Liên hệ" giữ nguyên. Giá giảm trung bình 7,6% so với dữ liệu 20/11/2026.
-- `project-inventory.json`: ghi chú và ngày cập nhật Nam Mekong theo bảng mới.
+## Nội dung · 12/12/2026 (4) — Nhật san Số 09 (14/12/2026): bản nháp
+- Thêm kỳ `publications/nhat-san/2026-12-14-so-09/` (Số 09, `trang-thai: nhap`): "Thu hút nhân tài công nghệ: họ làm việc ở đâu, sẽ sống ở đâu?". Mạch bài theo yêu cầu của Tú: ngành và mục tiêu kinh tế số (NQ57: ≥30% GDP năm 2030; thực tế 2025 14,02%; TP.HCM 30–40% GRDP) → sáu vùng chức năng công nghệ TP.HCM → cơ chế NĐ249 và ưu đãi thuế theo địa bàn → thu nhập ngành → thuế Mỹ (12,5% / 25% Mục 232 / đề xuất 20% và ≤35%) và FDI → nền tảng đô thị và năm dự án (Nam Mekong Grand Plaza, Norton Park, SkySOLIS, Imperia Sensa Park, Masteri CT2).
+- Bảy sơ đồ SVG tự dựng (tỷ trọng kinh tế số, vùng chức năng, hai lớp cơ chế, thu nhập, thuế và FDI, dự án trên cụm, mốc bàn giao) và năm ảnh bản đồ từ kho Cẩm nang có ghi nguồn.
+- Kiểm chứng: SkySOLIS ghi Q3/2029 (CBRE) thay cho Q2/2029 trong bài Cẩm nang; mật độ Imperia Sensa Park (28% hay 30,5%) không đưa vào bài.
+- Tiêu đề và lời dẫn viết lại theo hướng chọn vị trí: "Kinh tế số phải lớn gấp đôi. Người làm ra nó sẽ sống ở đâu?"; thêm khối Lời mở đầu, poster chân dung tác giả (cũng là `bia.jpg` để chia sẻ) và watermark chân dung mờ theo mẫu Số 05.
+- Khi công bố: xóa thẻ `robots noindex` trong `nhat-san-so-09.html` và đổi `trang-thai: cong-bo`. Build chưa tự gắn noindex cho trang `/doc/` của kỳ nháp (việc của làn kỹ thuật).
 
 ## Nội dung · 12/12/2026 (3) — Solaria Rise: ảnh 5K chính thức, chọn căn trên mặt bằng tầng
 - **Tú báo** ảnh Solaria Rise bị mờ. Nguồn: các ảnh trích clip và ảnh chụp màn hình (`/06`–`/11`).
