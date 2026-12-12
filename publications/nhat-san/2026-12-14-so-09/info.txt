@@ -3,4 +3,4 @@ so: 09
 ngay: 2026-12-14
 mo-ta: Nhật san BĐS kỳ 9 (14/12/2026): kinh tế số phải tăng từ khoảng 14% lên ít nhất 30% GDP vào 2030. Người làm ra nó sẽ sống ở đâu? Từ chính sách, vùng chức năng TP.HCM, thu nhập, thuế quan đến năm dự án đề xuất.
 trich-doan: Mua ở đâu thì đúng? Hãy hỏi người giỏi đi làm ở đâu. Kinh tế số phải lớn gấp đôi trong năm năm, TP.HCM đã ghi tên từng hạt nhân việc làm công nghệ, chính sách đã mở cửa cho chuyên gia về. Kỳ này đọc tấm bản đồ việc làm ấy trước khi đọc bảng giá.
-trang-thai: nhap
+trang-thai: cong-bo

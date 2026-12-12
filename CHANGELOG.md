@@ -2,13 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## Nội dung · 12/12/2026 (4) — Nhật san Số 09 (14/12/2026): bản nháp
+## Nội dung · 12/12/2026 (4) — Nhật san Số 09 (14/12/2026): công bố
 - Thêm kỳ `publications/nhat-san/2026-12-14-so-09/` (Số 09, `trang-thai: nhap`): "Thu hút nhân tài công nghệ: họ làm việc ở đâu, sẽ sống ở đâu?". Mạch bài theo yêu cầu của Tú: ngành và mục tiêu kinh tế số (NQ57: ≥30% GDP năm 2030; thực tế 2025 14,02%; TP.HCM 30–40% GRDP) → sáu vùng chức năng công nghệ TP.HCM → cơ chế NĐ249 và ưu đãi thuế theo địa bàn → thu nhập ngành → thuế Mỹ (12,5% / 25% Mục 232 / đề xuất 20% và ≤35%) và FDI → nền tảng đô thị và năm dự án (Nam Mekong Grand Plaza, Norton Park, SkySOLIS, Imperia Sensa Park, Masteri CT2).
 - Bảy sơ đồ SVG tự dựng (tỷ trọng kinh tế số, vùng chức năng, hai lớp cơ chế, thu nhập, thuế và FDI, dự án trên cụm, mốc bàn giao) và năm ảnh bản đồ từ kho Cẩm nang có ghi nguồn.
 - Kiểm chứng: SkySOLIS ghi Q3/2029 (CBRE) thay cho Q2/2029 trong bài Cẩm nang; mật độ Imperia Sensa Park (28% hay 30,5%) không đưa vào bài.
 - Tiêu đề và lời dẫn viết lại theo hướng chọn vị trí: "Kinh tế số phải lớn gấp đôi. Người làm ra nó sẽ sống ở đâu?"; thêm khối Lời mở đầu, poster chân dung tác giả (cũng là `bia.jpg` để chia sẻ) và watermark chân dung mờ theo mẫu Số 05.
 - Đầu bài có bản đồ "Đất dành cho công nghệ trên quy hoạch TP.HCM 2025–2050", dựng từ tờ 15 (sử dụng đất toàn thành phố, QĐ 7308). Hai màu khu công nghệ giữ nguyên pixel gốc theo chú giải: màu đặc 116,204,197 và gạch chéo 75,177,149/128,201,129; phần còn lại làm xám. Đã dò được 31 khu ở 7 cụm, tổng khoảng 10.300 ha. Tọa độ quy đổi qua lớp `ban-do-du-an-hcm/quy-hoach/sdd-do-thi`, kiểm bằng hai sân bay, sai lệch khoảng 300–500 m. Sơ đồ vùng chức năng trả về mục 02.
-- Khi công bố: xóa thẻ `robots noindex` trong `nhat-san-so-09.html` và đổi `trang-thai: cong-bo`. Build chưa tự gắn noindex cho trang `/doc/` của kỳ nháp (việc của làn kỹ thuật).
+- Đã công bố theo lệnh của Tú: `trang-thai: cong-bo`, đã xóa thẻ `robots noindex` trong `nhat-san-so-09.html`. Build vẫn chưa tự gắn noindex cho trang `/doc/` của kỳ nháp (việc của làn kỹ thuật).
 
 ## Nội dung · 12/12/2026 (3) — Solaria Rise: ảnh 5K chính thức, chọn căn trên mặt bằng tầng
 - **Tú báo** ảnh Solaria Rise bị mờ. Nguồn: các ảnh trích clip và ảnh chụp màn hình (`/06`–`/11`).
