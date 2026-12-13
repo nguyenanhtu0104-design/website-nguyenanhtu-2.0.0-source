@@ -2,6 +2,24 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 12/12/2026 (9) — Tú chọn thêm hai số liệu metro
+- `muc-tieu-metro-hcm-2030`: vốn Bến Thành – Thủ Thiêm đổi thành khoảng 46.300 tỷ, Metro số 1 kéo dài đổi thành 32,8 km. Theo đó đã tính lại vốn/km, tỷ lệ từng hạng mục trong bảng vốn, vốn cộng dồn ba trục (321.000, 296.000, 348.000 tỷ), tổng bốn trục (1.185.000 tỷ), hai đoạn dùng chung (180.400 tỷ), tổng chiều dài (~260 km) và bảng nấc trạng thái. Tổng vốn đầu bài giữ khoảng 680.000 tỷ theo lựa chọn của Tú; chú thích bảng vốn không còn ghi số tổng cộng từng hạng mục.
+
+## Nội dung · 12/12/2026 (8) — Tú chọn số liệu metro
+- `muc-tieu-metro-hcm-2030`: tổng vốn ghi khoảng 680.000 tỷ, tương đương khoảng 27,2 tỷ USD (sửa cả mô tả và từ khoá trong `articles.json`). Thủ Thiêm – Long Thành ghi 47,7 km ở mọi chỗ, vốn/km khoảng 2.810. Bỏ hai ghi chú lệch số chưa hỏi Tú: Bến Thành – Thủ Thiêm "~46.300 tỷ" và Metro 1 kéo dài "32–32,8 km"; tạm giữ 36.744 tỷ và 31,6 km, chờ Tú chọn.
+- Trung tâm Công nghệ chiến lược: giữ phương án tháng 8/2026 như bài đang ghi, không phải sửa.
+
+## Nội dung · 12/12/2026 (7) — Rà chương Chiến lược quy hoạch theo §8.1A
+- **Tú yêu cầu** rà các bài CH.02. Đã sửa 15 bài: bỏ khối "Nguồn/Nguồn xác minh/Nguồn bổ sung/Kiểm chứng số liệu", các mục "Nguồn tham khảo" cuối bài (metro 2030, Nghị định 249, bản đồ hạt nhân công nghệ), các cụm "(theo …)", "(Nguồn: VIUP)" và "… cho biết", chú thích phương pháp và sai số, mục "Độ chính xác của vị trí trên bản đồ", các câu về chỗ số liệu lệch nhau. Khối "Phân tầng nguồn" đổi thành một câu nói rõ điều gì đã quyết, điều gì mới là đề xuất (BCG, Roland Berger, danh sách khu công nghệ số).
+- Sửa thêm một dấu ">" thừa hiển thị trong bài TOD; ở bài bản đồ hạt nhân công nghệ, câu "danh sách sẽ còn sàng lọc" nay ghi kết quả 11 vị trí.
+- 12 bài không có dẫn nguồn trong thân bài nên giữ nguyên.
+
+## Nội dung · 12/12/2026 (6) — Nguyên tắc §8.1A: giọng tác giả, không dẫn giải nguồn
+- **Tú chốt** (thêm §8.1A vào PROJECT_RULES): dữ kiện các nguồn mâu thuẫn thì báo Tú chọn trước khi viết; dữ kiện chỉ phục vụ luận điểm của Tú; không dẫn giải nguồn trong thân bài.
+- Tú chọn dữ liệu cho bài đề án: lấy nguồn mới nhất làm trục (11 vị trí, 1.231,5 ha), dùng 400–500 nghìn việc làm số, không nêu chi phí (chỉ nêu hình thức bỏ vốn), khu Bình Dương ghi trên 100 ha.
+- Viết lại bài `de-an-khu-cong-nghe-so-tap-trung-tp-hcm` theo giọng tác giả: đổi tiêu đề thành "Đề Án Khu Công Nghệ Số Tập Trung TP.HCM" (slug giữ nguyên, bài chưa đăng); bỏ khối phân tầng nguồn, cột chi phí, các đoạn về chỗ vênh, dòng nguồn và chú thích phương pháp. Sửa câu dẫn ở hub, `ban-do-hat-nhan-cong-nghe-tp-hcm` và `nghi-dinh-249-nhan-tai-cong-nghe`.
+- Nhật san Số 09: bỏ dòng nguồn dưới biểu đồ, chú thích phương pháp ở bản đồ, link nguồn trong thân bài và danh sách nguồn ở cuối.
+
 ## Nội dung · 12/12/2026 (5) — Bài mới: Đề án 17 khu công nghệ số tập trung (CH.02)
 - **Tú yêu cầu** đọc tin VnEconomy về đề án, kiểm tra Nhật san và bài nhân lực công nghệ đã đủ thông tin chưa, rồi viết bài riêng trong CH.02. Kết quả kiểm tra: các bài cũ đã có danh sách 17 khu, nhu cầu 750–1.000 ha, mục tiêu 400.000–500.000 việc làm và tỷ lệ 1:9. Còn thiếu số Quyết định 5787/QĐ-UBND, chi phí từng khu, vị trí khu Riverside, việc rút còn 11 vị trí (1.231,5 ha), mật độ 40% với hệ số sử dụng đất 1,6–1,8, mục tiêu doanh thu, mốc hạ tầng 2027–2028 và cơ quan chủ trì.
 - Bài mới `de-an-khu-cong-nghe-so-tap-trung-tp-hcm`, con của hub `chien-luoc-quy-hoach`, có khối liên kết trong hub; badge CH.02 lên 25 bài. Khung phân tích: ba bộ lọc đất, nhà đầu tư, người làm việc. Bài có bảng 17 vị trí kèm chi phí dự kiến, phần giải thích từ 17 xuống 11 vị trí và đối chiếu với các cụm đất công nghệ của QĐ 7308. Bốn ảnh (phối cảnh phường Bình Dương, trục công viên khoa học, Khu Công nghệ cao có logo nhà đầu tư, bản đồ đất công nghệ) đã chỉnh tông ấm theo §8.4 rồi thêm qua `images.py`; có ảnh OG. Chỗ các nguồn vênh nhau được ghi rõ: tổng diện tích, việc làm 400–500 nghìn so với sức chứa 800 nghìn–1 triệu, và 11.199 tỷ đồng so với chi phí từng khu.

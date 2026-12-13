@@ -165,8 +165,15 @@ Sau khi đăng bài quan trọng: dán URL vào Facebook Sharing Debugger rồi 
 
 ## 8. Chuẩn biên tập (bất biến)
 
-### 8.1 Phân tầng nguồn — bắt buộc
-Văn bản pháp lý chính thức (Nghị quyết, Quyết định, Nghị định, Luật) mang giá trị pháp lý. Tài liệu tư vấn (BCG, Roland Berger, Knight Frank, CBRE) phải ghi rõ là **đề xuất/dự báo**. Báo chí thứ cấp có thể sai và phải đối chiếu lại. Không trộn lẫn các tầng nguồn.
+### 8.1 Phân tầng nguồn — bắt buộc (dùng để chọn dữ liệu, không để dẫn giải trong bài)
+Văn bản pháp lý chính thức (Nghị quyết, Quyết định, Nghị định, Luật) mang giá trị pháp lý. Tài liệu tư vấn (BCG, Roland Berger, Knight Frank, CBRE) là **đề xuất/dự báo**. Báo chí thứ cấp có thể sai và phải đối chiếu lại. Không trộn lẫn các tầng nguồn. Phân tầng này là việc kiểm chứng **trước khi viết**; trong bài chỉ cần nói đúng bản chất ("đã có quyết định", "mới là đề xuất"), không kể lại nguồn.
+
+### 8.1A Giọng tác giả và dữ kiện (Tú chốt 12/12/2026, áp dụng mọi bài, Nhật san, Atlas và khi sửa bài cũ)
+1. **Dữ kiện mâu thuẫn → báo Tú chọn trước khi viết.** Khi các nguồn vênh nhau (số liệu, mốc, diện tích, tên gọi, số khu…), Claude liệt kê ngắn từng chỗ vênh kèm phương án, hỏi Tú chọn, rồi mới viết. Không tự chọn, không viết đoạn "các nguồn vênh nhau" vào bài.
+2. **Dữ kiện phục vụ luận điểm của Tú.** Bài nói theo góc nhìn và nhận định của Tú; số liệu chỉ được đưa vào khi đỡ cho luận điểm. Không liệt kê dữ kiện cho đủ.
+3. **Không dẫn giải nguồn trong thân bài.** Không viết "theo báo X", "VnEconomy ghi", "CafeLand cho biết", không đặt link nguồn sau từng câu, không viết khối "Phân tầng nguồn" hay chú thích dài về nguồn và sai số. Văn bản pháp lý được gọi tên khi tên văn bản là một phần của sự việc (vd "Quyết định 5787"), không phải để trích dẫn.
+4. Danh sách nguồn (nếu có) chỉ một dòng ngắn cuối bài; không bắt buộc.
+5. Chú thích ảnh, biểu đồ chỉ nói ảnh cho thấy gì; không ghi phương pháp, sai số hay nguồn trừ khi Tú yêu cầu.
 
 ### 8.2 Kiến trúc nội dung
 Chương Chiến Lược & Quy Hoạch giải thích logic quy hoạch và **chức năng** của vùng: vùng *làm gì* cho đô thị đứng trước, hạ tầng đứng sau. Khuyến nghị dự án nằm riêng ở Dự Án Chọn Lọc, hai phần nối với nhau bằng link. Mỗi phân tích xoay quanh một khung phân tích có tên. Góc nhìn chủ đạo: "nhà phát triển nền tảng đô thị".
@@ -262,6 +269,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-12 — Không đổi version (nguyên tắc biên tập, Tú: "dẫn chứng nguồn báo quá nhiều… dữ kiện mâu thuẫn hãy báo lại cho tôi quyết chọn… mọi dữ kiện chỉ phục vụ những luận điểm của tôi… đừng cố dẫn giải nguồn"): thêm **§8.1A Giọng tác giả và dữ kiện**; §8.1 giữ phân tầng nguồn làm bước kiểm chứng trước khi viết, không dẫn giải trong bài. Áp dụng cho mọi bài mới và mỗi lần sửa bài cũ.
 - 2026-12-09 — **2.84.0** (Tú: "dò lại vị trí ga, hướng tuyến cho chính xác nhất ở thời điểm hiện tại, tránh việc đi lấn lên các phần đất ở (nếu không phải là ga ngầm) làm ở tất cả các tuyến"): thay nguyên tắc "không cần hướng tuyến chính xác tối đa" của 2.76.0. **Tuyến metro trên bản đồ đi trên cao hoặc chưa rõ nổi/ngầm phải nằm trên trục đường hoặc hành lang nêu trong hồ sơ, không cắt qua khu dân cư**: đoạn đi theo trục đường bám tim đường OpenStreetMap (giữa hai làn khi đường có dải phân cách); đoạn ngầm cắt khối nhà, đoạn vượt sông, đoạn không có đường đi kèm giữ theo hồ sơ, đồ án. Tuyến quy hoạch dài hạn giữ nguyên nét đồ án trong khoảng 5,5 km quanh Bến Thành (nhiều khả năng đi ngầm). Ga chiếu lên tim tuyến mới; ga dời trên 100 m phải ghi trong ghi chú tuyến. Mỗi tuyến ghi rõ đoạn nào bám đường, đoạn nào giữ theo nguồn.
 - 2026-12-05 — **2.83.0** (Tú: nền mờ do mây, thêm Rivera Nagomi, thử nền Google, đo lại vị trí căn): nền sa bàn chọn bản Wayback ít mây hoặc ảnh Google (khi có khoá); phân khu định vị lô từ nhãn mã căn trên mặt bằng của chủ đầu tư; mã căn dựng từ flycam phải đối chiếu mặt bằng chủ đầu tư (§17.2 bước 14).
 - 2026-12-04 — **2.82.0** (Tú giao "làm 3D toàn khu Global", nguồn MY ERA, "không đủ thì search thêm bên ngoài"): **đại đô thị nhiều phân khu chưa có tổng mặt bằng gắn toạ độ** dựng chung một sa bàn toàn khu, mỗi nhóm toà một khu (mỗi ảnh mặt bằng tối đa 64 ô căn); vị trí toà số hoá trên ảnh vệ tinh z17 đối chiếu phối cảnh tổng thể của chủ đầu tư, ghi sai số trong `georef.json`. Khi chưa có layout chính thức: dựng **sơ đồ vị trí căn minh hoạ** (ghi rõ trên ảnh), không cắt từ mặt bằng; thẻ căn báo chưa có layout. Phân khu khác của khu đô thị dựng khối minh hoạ trong `cong-trinh.json`.
