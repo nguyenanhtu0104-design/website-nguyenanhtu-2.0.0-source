@@ -46,6 +46,11 @@ Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa
 - **Tú gửi** tài liệu Power Monday 07/12/2026: lấy 4 mặt bằng căn điển hình (Studio, 1PN+1, 2PN, 3PN tầng 1). Bảng tính hiện mẫu căn theo loại căn đang chọn (`mb/mau-*.webp`, `sr.json` → `mau`); bài thêm 4 mặt bằng căn `/18`–`/21` ở mục Loại căn.
 - Bài `solaria-rise`: mục Loại căn thêm phối cảnh phòng khách – bếp 1PN+1, phòng ngủ và dãy căn hộ 2 tầng dọc kênh đào (`/14`–`/16`); khung giới thiệu bảng tính nêu thêm tính năng chạm căn trên mặt bằng.
 
+## 2.90.0 · 13/12/2026 — Tìm nhà: Masteri CT2 lên sa bàn The Global City
+- Tách CT1 và CT2 (trước gộp một thẻ). Masteri CT2 dựng khối 3D hai tòa 25–26 tầng trên khối đế 5 tầng, hình dáng theo tổng mặt bằng trong phối cảnh chính thức của chủ đầu tư, đặt theo hai ghim Tòa A (10.800634, 106.770263) và Tòa B (10.801635, 106.769928) Tú gửi 13/12/2026: ghim cho vị trí, hướng xoay (khoảng −74°, khối đế phía xa hồ) và tỷ lệ (khoảng 0,18 m/điểm ảnh của ảnh tổng mặt bằng). Giả định ghim đặt giữa mỗi tòa, sai số khoảng 10–20 m, chưa đối chiếu được trên ảnh vệ tinh. Kích thước đo từ ảnh nên là khối minh hoạ, chưa theo tổng mặt bằng 1/500; chênh một tầng giữa hai tòa chỉ để minh hoạ. Chưa có giỏ hàng nên chưa chọn căn.
+- Thẻ công trình hỗ trợ thêm `anh` (thư viện phối cảnh, chạm để phóng to) và `lienKet` (nút sang hồ sơ); CT2 có 6 phối cảnh và nút "Xem hồ sơ Masteri CT2". Các sa bàn khác không đổi.
+- Sửa `assets/tools/nam-mekong/showroom.js` (hàm `ctAnhHtml`), `global-city-sa-ban/cong-trinh.json`, thư mục `phoi-canh/`; nâng `?v=` của trang sa bàn Global City.
+
 ## 2.89.0 · 12/12/2026 — Masteri CT2: mặt bằng chính thức tòa B, tầng 6, bản vẽ theo mã căn
 - **Tú gửi** thư mục Drive CT2 (ảnh ED/ID, clip, mặt bằng tòa B, leaflet). Tên thương mại giữ nguyên **Masteri CT2** (leaflet, fanpage chính thức).
 - Bảng tính CT2 (`assets/tools/global-city-bang-tinh/`): mặt bằng tầng thay bằng bản vector của chủ đầu tư (`mb/b-tang-06|07-24|25.webp`), định vị lại ô căn; thêm tab **tầng 6** (27 căn, cùng bố trí tầng 7–24; khoảng giá lấy theo cùng mã căn vì bảng giá khảo sát chưa tách tầng 6); mỗi mã căn hiện **bản vẽ đúng loại Type** (33 bản vẽ `mb/can-*.webp`). Sửa diện tích CH-12 (49,5/45,0 m²) và tầng 25 CH-09 (99,3/92,8 m²) theo mặt bằng chính thức. `index.html`: trường `mau` theo căn, nhãn ô căn co theo kích thước ảnh.

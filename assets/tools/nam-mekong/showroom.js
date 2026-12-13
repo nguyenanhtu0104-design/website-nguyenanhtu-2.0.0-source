@@ -2164,12 +2164,18 @@ function phoiCanhHtml(ds, nguon) {
 function ctDsHtml() {
   return `<div class="zones">${CT.congTrinh.map(c => `<button class="zone" type="button" data-ct="${esc(c.id)}" aria-pressed="${state.ctSel === c.id}"><span class="dot" style="background:#9fb3c4"></span><b>${esc(c.ten)}</b><span>${esc(c.phu)}</span></button>`).join('')}</div>`;
 }
+function ctAnhHtml(c) {
+  const lk = c.lienKet ? `<p><a class="btn block" href="${esc(c.lienKet[0])}" target="_top">${esc(c.lienKet[1])} →</a></p>` : '';
+  if (!c.anh || !c.anh.length) return lk;
+  const g = c.anh.map(([a, t], i) => `<figure style="margin:0 0 10px"><img src="${esc(a)}" alt="${esc(t)}" loading="lazy" data-zoom="${esc(a)}" style="width:100%;border-radius:8px;cursor:zoom-in"><figcaption class="mute small">${esc(t)}${i === 0 && c.nguonAnh ? ' · ' + esc(c.nguonAnh) : ''} · chạm để phóng to</figcaption></figure>`).join('');
+  return `${lk}<h3>Phối cảnh</h3>${g}`;
+}
 function metroHtml() {
   if (VUNG || DA) {
     const c = state.ctSel && CT && CT.congTrinh.find(x => x.id === state.ctSel);
     const ds = CT ? ctDsHtml() : '';
     const vt = Object.values(VTBS).map(v => `<p><button class="btn block" data-da="${esc(v.da)}">Về ${esc(v.d.ten)} →</button></p>`).join('');
-    if (c) return `<p><button class="chip" data-zone="${DA ? 'all' : 'tatca'}">${DA ? '← ' + esc(DA.ten) : '← Tất cả dự án'}</button></p><h2>${esc(c.ten)}</h2><p class="mute small">${esc(c.phu)}</p><p>${esc(c.moTa)}</p>${vt}<h3>Quanh dự án</h3>${ds}`;
+    if (c) return `<p><button class="chip" data-zone="${DA ? 'all' : 'tatca'}">${DA ? '← ' + esc(DA.ten) : '← Tất cả dự án'}</button></p><h2>${esc(c.ten)}</h2><p class="mute small">${esc(c.phu)}</p><p>${esc(c.moTa)}</p>${ctAnhHtml(c)}${vt}<h3>Quanh dự án</h3>${ds}`;
     return `<h2>Quanh dự án</h2>${ds}${vt}`;
   }
   const ct = state.ctSel && CT && CT.congTrinh.find(x => x.id === state.ctSel);
