@@ -46,6 +46,14 @@ Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa
 - **Tú gửi** tài liệu Power Monday 07/12/2026: lấy 4 mặt bằng căn điển hình (Studio, 1PN+1, 2PN, 3PN tầng 1). Bảng tính hiện mẫu căn theo loại căn đang chọn (`mb/mau-*.webp`, `sr.json` → `mau`); bài thêm 4 mặt bằng căn `/18`–`/21` ở mục Loại căn.
 - Bài `solaria-rise`: mục Loại căn thêm phối cảnh phòng khách – bếp 1PN+1, phòng ngủ và dãy căn hộ 2 tầng dọc kênh đào (`/14`–`/16`); khung giới thiệu bảng tính nêu thêm tính năng chạm căn trên mặt bằng.
 
+## 2.91.0 · 13/12/2026 — Tìm nhà: Masteri Grand View dựng lại theo ghim mới và mặt bằng chính thức
+- **Tú yêu cầu**: đặt đúng Spark (CT8) và Glow (CT9) theo hai ghim 13/12/2026 và dùng booklet mặt bằng tầng điển hình. Hai toà dời khỏi vị trí cũ (theo ghim 04/12) 46–49 m; hướng toà lấy từ mũi tên Bắc trên bản vẽ (trục dài của mỗi toà chạy theo phương vị 73°), nên Glow nằm lệch về phía đông nam Spark, không còn xếp chồng bắc – nam.
+- Mỗi toà dựng gồm khối đế (tầng 1–5) và hai cánh A, B (tầng 6–25), kích thước đo từ bản vẽ; tỷ lệ mét/điểm ảnh suy từ diện tích thông thuỷ ghi trên bản vẽ, các căn lệch nhau không quá 6%.
+- Ô căn lấy từ màu loại căn và đường dẫn nhãn trong PDF vector: 6 mặt bằng mỗi toà (tầng 5, 6, 7–14, 15–20, 21, 22), 17 căn mỗi tầng điển hình, 6 căn ở tầng 5; mỗi mặt bằng là một ảnh chung cho cả hai toà. Đối chiếu với 32 căn trong giỏ hàng: 31 căn khớp loại và diện tích; CT8-B-07-08 giỏ hàng ghi thông thuỷ 76,7 m², bản vẽ ghi 74,1 m².
+- Booklet không có tầng 23–25 nên các tầng này dựng khối nhưng chưa có mặt bằng. Mặt bằng căn là bản tham khảo của chủ đầu tư (§14), không công bố số đo suy từ phép chiếu.
+- Sai số vị trí 10–20 m; chưa chồng được lên ảnh vệ tinh vì môi trường làm việc không tải được ô ảnh nền.
+- Không đổi mã, chỉ đổi dữ liệu (`mat-bang.json`, `chan-thap.json`, `georef.json`, 6 ảnh trong `mb/`); tăng version để làm mới bộ nhớ đệm.
+
 ## 2.90.0 · 13/12/2026 — Tìm nhà: Masteri CT2 lên sa bàn The Global City
 - Tách CT1 và CT2 (trước gộp một thẻ). Masteri CT2 dựng khối 3D hai tòa 25–26 tầng trên khối đế 5 tầng, hình dáng theo tổng mặt bằng trong phối cảnh chính thức của chủ đầu tư, đặt theo hai ghim Tòa A (10.800634, 106.770263) và Tòa B (10.801635, 106.769928) Tú gửi 13/12/2026: ghim cho vị trí, hướng xoay (khoảng −74°, khối đế phía xa hồ) và tỷ lệ (khoảng 0,18 m/điểm ảnh của ảnh tổng mặt bằng). Giả định ghim đặt giữa mỗi tòa, sai số khoảng 10–20 m, chưa đối chiếu được trên ảnh vệ tinh. Kích thước đo từ ảnh nên là khối minh hoạ, chưa theo tổng mặt bằng 1/500; chênh một tầng giữa hai tòa chỉ để minh hoạ. Chưa có giỏ hàng nên chưa chọn căn.
 - Thẻ công trình hỗ trợ thêm `anh` (thư viện phối cảnh, chạm để phóng to) và `lienKet` (nút sang hồ sơ); CT2 có 6 phối cảnh và nút "Xem hồ sơ Masteri CT2". Các sa bàn khác không đổi.
