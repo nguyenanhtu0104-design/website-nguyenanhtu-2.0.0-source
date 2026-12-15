@@ -83,8 +83,8 @@
   "num": "CH.04",
   "icon": "🏛️",
   "title": "Dự Án Đã Chọn Lọc",
-  "tagline": "19 vùng chức năng · 79 dự án · ⭐ vùng & dự án tác giả đề xuất",
-  "badge": "19 vùng · 81 dự án",
+  "tagline": "19 vùng chức năng · 88 dự án · ⭐ vùng & dự án tác giả đề xuất",
+  "badge": "19 vùng · 88 dự án",
   "layout": "zones",
   "items": [
    {
@@ -153,21 +153,13 @@
       "star": true
      },
      {
-      "article": "the-orbis",
-      "star": true,
-      "label": "↳ The Orbis · đang triển khai"
+      "article": "sala-dai-quang-minh"
      },
      {
-      "article": "sala-dai-quang-minh",
-      "star": true
+      "article": "sarene-sala"
      },
      {
-      "article": "sarene-sala",
-      "label": "↳ Sarene · đang triển khai"
-     },
-     {
-      "article": "savila-sala",
-      "label": "↳ Savila · đang triển khai"
+      "article": "savila-sala"
      }
     ]
    },
@@ -355,6 +347,10 @@
     "highlight": true,
     "projects": [
      {
+      "article": "altus-city",
+      "star": true
+     },
+     {
       "article": "izumi-city",
       "star": true
      },
@@ -519,7 +515,7 @@
   "icon": "🏗️",
   "title": "Giá Trị Cốt Lõi Nhà Phát Triển BĐS",
   "tagline": "Hiểu đúng DNA của từng chủ đầu tư — nền tảng để đưa ra quyết định đầu tư chuẩn xác và bền vững nhất",
-  "badge": "16 chủ đầu tư · DNA thị trường",
+  "badge": "17 chủ đầu tư · DNA thị trường",
   "layout": "list",
   "items": [
    {
@@ -533,6 +529,9 @@
    },
    {
     "article": "capitaland"
+   },
+   {
+    "article": "frasers-property"
    },
    {
     "article": "becamex-tokyu"

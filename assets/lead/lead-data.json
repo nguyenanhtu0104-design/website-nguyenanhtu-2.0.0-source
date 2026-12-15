@@ -205,6 +205,24 @@
         "url": "/cam-nang/vung-loi-thu-thiem/"
       },
       "related": []
+    },
+    "altus-city": {
+      "name": "Altus City",
+      "ready": true,
+      "region": "long-thanh",
+      "url": "/cam-nang/altus-city/",
+      "docs": {
+        "tong-quan": {
+          "label": "Tổng quan dự án",
+          "url": "/cam-nang/altus-city/"
+        }
+      },
+      "video": "",
+      "areaArticle": {
+        "title": "Vùng Vệ tinh sân bay Long Thành",
+        "url": "/cam-nang/vung-ve-tinh-san-bay-long-thanh/"
+      },
+      "related": []
     }
   }
 }
