@@ -2,6 +2,11 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 15/12/2026 — Metronas, The Orbis, nhãn đang triển khai
+- Đổi tên The Metropolis thành **Metronas** ở bài Metronas, vùng Thủ Thiêm, Nghị định 249, bảng dự án vùng trung tâm và bản đồ dự án TP.HCM. Địa chỉ `/cam-nang/the-metropolis/` giữ nguyên, chuyển hướng cũ không đổi.
+- Thêm **The Orbis** (bài stub, phân khu con của Metronas, có sao). Bài chờ nội dung.
+- Vùng Thủ Thiêm: Sala Đại Quang Minh có sao; Sarene và Savila hiển thị "↳ … · đang triển khai" ngay dưới Sala. Chip chưa lồng nhau vì giao diện chưa đổi.
+
 ## 2.96.0 · 15/12/2026 — Sarene: mặt bằng tầng, mã căn, layout theo tài liệu bán hàng 28/09/2026
 - **Tú gửi "DỰ ÁN SARENE - SALA.pdf"** (28/09/2026, mới hơn tờ giới thiệu 21/05/2026) để chốt số căn mỗi sàn. Lấy theo file này: tháp A 9 căn, B 8, C 3, D 4 (tầng 5); mã C là Edition E2, mã D là Edition E1; toàn dự án 493 căn hộ, 60 căn hộ khối đế.
 - Sa bàn dựng lại khối, mặt bằng, đường bao và diện tích từng căn; mã căn dạng A-15-06. Thay 11 layout bằng bản vẽ kỹ thuật trong file, thêm nhãn phòng tiếng Việt. Căn 2PN loại D, 2PN và 3PN Edition có layout.

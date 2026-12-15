@@ -153,13 +153,21 @@
       "star": true
      },
      {
-      "article": "sala-dai-quang-minh"
+      "article": "the-orbis",
+      "star": true,
+      "label": "↳ The Orbis · đang triển khai"
      },
      {
-      "article": "sarene-sala"
+      "article": "sala-dai-quang-minh",
+      "star": true
      },
      {
-      "article": "savila-sala"
+      "article": "sarene-sala",
+      "label": "↳ Sarene · đang triển khai"
+     },
+     {
+      "article": "savila-sala",
+      "label": "↳ Savila · đang triển khai"
      }
     ]
    },
