@@ -2,6 +2,11 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.91.1 · 15/12/2026 — Bản đồ metro: ga Bà Quẹo và nét nối chuyển tuyến
+- **Tú báo:** hai ga chuyển tiếp ở Bà Quẹo đặt tách xa nhau. Tuyến 6: dời ga Bà Quẹo lên chếch tây bắc nút Trường Chinh – Tân Kỳ Tân Quý theo bình đồ MAUR (cách ga Tuyến 2 còn khoảng 125 m; khoảng cách dời là ước lượng). Ga Tuyến 2 giữ nguyên, chưa có bình đồ.
+- Toàn mạng: thêm nét nối giữa các ga chuyển tuyến (dưới 400 m, đúng quy ước chấm vàng), chỉ hiện khi bật cả hai tuyến.
+- **Chưa sửa, chờ xác minh:** ga trùng tên nhưng cách xa: An Phú (T1–T5, ~580 m), Công viên Hoàng Văn Thụ (T4–T5, ~780 m), Đỗ Xuân Hợp (đường sắt Long Thành–T5, ~810 m), Liên Phường (T5–T6, ~1,1 km), Phú Hữu (T6–đường sắt Long Thành, ~1,5 km). Đoạn rẽ đầu Tuyến 6 (quy hoạch nêu đường C12) giữ theo My Maps.
+
 ## Nội dung · 12/12/2026 (9) — Tú chọn thêm hai số liệu metro
 - `muc-tieu-metro-hcm-2030`: vốn Bến Thành – Thủ Thiêm đổi thành khoảng 46.300 tỷ, Metro số 1 kéo dài đổi thành 32,8 km. Theo đó đã tính lại vốn/km, tỷ lệ từng hạng mục trong bảng vốn, vốn cộng dồn ba trục (321.000, 296.000, 348.000 tỷ), tổng bốn trục (1.185.000 tỷ), hai đoạn dùng chung (180.400 tỷ), tổng chiều dài (~260 km) và bảng nấc trạng thái. Tổng vốn đầu bài giữ khoảng 680.000 tỷ theo lựa chọn của Tú; chú thích bảng vốn không còn ghi số tổng cộng từng hạng mục.
 
