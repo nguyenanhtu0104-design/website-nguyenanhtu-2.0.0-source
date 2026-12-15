@@ -2,6 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.92.0 · 15/12/2026 — Tìm nhà: khối toà nhà lấy từ đường nét layout căn hộ, mẫu Masteri Grand View
+- **Tú chốt** nguyên tắc dựng khối: lấy từ đường nét layout căn hộ trên mặt bằng tầng (PROJECT_RULES §17.2 bước 3, bước 15). Làm mẫu Masteri Grand View trước, các dự án còn lại chờ Tú duyệt mẫu.
+- Masteri Grand View: bốn hộp vuông của hai toà Spark, Glow thay bằng khối theo đường bao căn, hành lang và lõi thang của bốn nhóm tầng (6, 7–14, 15–20, 21–25): có khấc giật, khe thông tầng và cầu nối hai cánh ở tầng 15–20, khớp phối cảnh chính thức. Diện tích sàn khối một tầng (cả hai toà) từ 8.619 m² còn khoảng 6.250 m². Tầng 23–25 chưa có bản vẽ nên lấy theo tầng 21–22. Khối đế tầng 1–5 giữ hình chữ nhật như bản vẽ. Vị trí, hướng toà không đổi.
+- Ô đèn căn còn trống của hai toà này ôm theo mép khối thật.
+- **Sửa lỗi cao độ tầng ở sa bàn The Global City**: nhãn tầng bằng số bị tính cao hơn 1–3 tầng (tầng 27 vẽ ở cao độ tầng 30), nên một số ô đèn nổi trên mái các toà Masteri Cosmo Central, Park Place. Nay tầng 27 nằm đúng tầng 27.
+- Kỹ thuật: `assets/tools/nam-mekong/showroom.js` vẽ được khối theo đa giác (`bao`), bóng đổ không chồng đậm; thêm `scripts/khoi-tu-layout.py`. Sa bàn chưa có `bao` vẽ như cũ; tăng `?v=` các trang dùng chung. Ảnh đại diện The Global City chưa chụp lại (cần ảnh vệ tinh trên trang thật).
+
 ## Nội dung · 15/12/2026 — Atlas VietNam: biên tập lại toàn bộ, thêm thu nhập theo ngành, chức danh, nơi làm việc
 - **Tú yêu cầu** đưa số liệu Sách trắng về ngành, lao động, thu nhập vào Atlas VietNam (top 5, còn lại nút "Xem tất cả"), đi từ ngành → nhóm chuyên ngành → chức danh, phủ mọi ngành; mục tiêu là đánh giá mức thu nhập, khả năng chi trả, vị trí tập trung để chọn nơi ở. Đồng thời biên tập lại toàn bộ bản Atlas cho dễ đọc.
 - Sắp xếp lại thành 11 phần đánh số: tăng trưởng & sản xuất · cầu & giá cả · đầu tư & doanh nghiệp · FDI (gộp hai khối FDI cũ) · thương mại · lao động · thu nhập · địa phương · dân số, đô thị & hạ tầng · ngân sách · tín dụng & nợ. Bỏ các nhóm chỉ có một thẻ.

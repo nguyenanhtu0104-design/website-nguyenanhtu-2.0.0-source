@@ -84,7 +84,9 @@ function oDenCan() {
     const us = c.poly.map(q => q[0] / d.rong), vs = c.poly.map(q => q[1] / d.cao);
     const u0 = Math.min(...us), u1 = Math.max(...us), v0 = Math.min(...vs), v1 = Math.max(...vs);
     const [x, y] = uvSaBan(f, (u0 + u1) / 2, (v0 + v1) / 2), ts = tangSo(k.tang), dz = donVi(caoM(ts)) - donVi(caoM(ts - 1));
-    t.push({ x, y, w: (u1 - u0) * f.w + donVi(.8), h: (v1 - v0) * f.h + donVi(.8), rot: f.rot, z0: donVi(caoM(ts - 1)) + dz * .18, z: donVi(caoM(ts)) - dz * .12, khoi: k.phanKhu, zone: k.phanKhu, col: MAU_LOAI[k.loai] || [.98, .8, .4], can: k.ma, name: `${k.ma} · ${tenLoai(k.loai)} · còn trống` });
+    const mauDen = { khoi: k.phanKhu, zone: k.phanKhu, col: MAU_LOAI[k.loai] || [.98, .8, .4], can: k.ma, name: `${k.ma} · ${tenLoai(k.loai)} · còn trống` };
+    if (c.den) { t.push(khoiBao(c.den.map(q => uvSaBan(f, q[0] / d.rong, q[1] / d.cao)), { ...mauDen, z0: donVi(caoM(ts - 1)) + dz * .18, z: donVi(caoM(ts)) - dz * .12 })); continue; }   // ô đèn theo mép khối thật
+    t.push({ x, y, w: (u1 - u0) * f.w + donVi(.8), h: (v1 - v0) * f.h + donVi(.8), rot: f.rot, z0: donVi(caoM(ts - 1)) + dz * .18, z: donVi(caoM(ts)) - dz * .12, ...mauDen });
   }
   return t;
 }
@@ -98,13 +100,28 @@ function uvSaBan(k, u, v) {
   const lx = (u - .5) * k.w, ly = (.5 - v) * k.h, c = Math.cos(k.rot), sn = Math.sin(k.rot);
   return [k.x + c * lx - sn * ly, k.y - (sn * lx + c * ly)];
 }
+// Khối theo đường nét layout căn hộ (từ 2.92.0, PROJECT_RULES §17.2 bước 15): mat-bang.json > bao[] = {ten, tu, den, dinh},
+// đường bao sàn của từng nhóm tầng do scripts/khoi-tu-layout.py lấy từ mặt bằng tầng, dựng thẳng lên theo số tầng.
+function khoiBao(dinh, o) {
+  const xs = dinh.map(p => p[0]), ys = dinh.map(p => p[1]), x = (Math.min(...xs) + Math.max(...xs)) / 2, y = (Math.min(...ys) + Math.max(...ys)) / 2;
+  return { ...o, x, y, w: 0, h: 0, rot: o.dinhCao || o.z, bao: dinh.map(([a, b]) => [a - x, y - b]) };   // rot (iZ.w): cao độ đỉnh toà, để sáng tối liền mạch qua các nhóm tầng
+}
+function dungBao(t, k, bao, top) {
+  const dinhCao = donVi(caoM(top));
+  for (const b of bao) {
+    const z = donVi(caoM(b.den)), o = { khoi: k.zone, zone: k.zone, dinhCao };
+    t.push(khoiBao(b.dinh, { ...o, z0: b.tu > 1 ? donVi(caoM(b.tu - 1)) : 0, z, col: k.col, name: b.ten || `${k.ten} · ${top} tầng` }));
+    if (b.den >= top) t.push(khoiBao(b.dinh, { ...o, z0: z, z: z + donVi(CAO_TANG * .8), col: MAU_MAI, name: `${k.ten} · mái` }));
+  }
+}
 function dungThap() {
   const t = [];
   for (const k of KHOI) {
     const f = khungToa(k.zone), mbk = MB && MB[k.zone];
     // hộp khối khai theo tầng: [x, y, rộng, sâu, góc độ, tầng từ, tầng đến] (toạ độ sa bàn); tháp trên khối đế khai tầng từ > 1
     if (mbk && mbk.hop) {
-      const top = Math.max(...mbk.hop.map(b => b[6]));
+      const top = Math.max(...mbk.hop.map(b => b[6]), ...(mbk.bao || []).map(b => b.den));
+      dungBao(t, k, mbk.bao || [], top);
       for (const [x, y, w, h, g, t0, t1, ten, ma, loai, lh, suy] of mbk.hop) {
         const z0 = t0 > 1 ? donVi(caoM(t0 - 1)) : 0, zt = donVi(caoM(t1)), nm = ten || `${k.ten} · ${t1} tầng`;
         if (loai && DA && DA.loMinhHoa) {   // lô minh hoạ theo tổng mặt bằng, chưa có bảng hàng (từ 2.78.0)
@@ -510,7 +527,7 @@ const canvas = $('#gl');
 // ?chup=1: chế độ chụp ảnh đại diện giỏ hàng từ khối 3D (scripts/chup-anh-sa-ban.py). Ẩn toàn bộ giao diện.
 const CHUP = new URLSearchParams(location.search).get('chup') === '1';
 if (CHUP) document.documentElement.classList.add('chup');
-const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: CHUP });
+const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, stencil: true, preserveDrawingBuffer: CHUP });
 let pcTex = null;   // nền tổng mặt bằng dán lên bản đồ (DA.phoiCanh)
 let dirty = true, pickDirty = true, nInst = 0, prog, gprog, lprog, ranhVAO = null, ranhN = 0, ranhN2 = 0, RANH = null, boxVAO, roofVAO, gVAO, stat, dyn, planTex, fbo, fboTex, fboDepth, fboW = 0, fboH = 0;
 const dynArr = [];
@@ -520,7 +537,7 @@ const VS = `#version 300 es
 precision highp float; precision highp int;
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm;
 layout(location=2) in vec4 iBox; layout(location=3) in vec4 iZ; layout(location=4) in vec4 iCol; layout(location=5) in vec2 iSt;
-uniform mat4 uVP; uniform int uPass; uniform vec2 uShadow; uniform float uUnits; uniform float uCut; uniform float uCutNhom;
+uniform mat4 uVP; uniform int uPass; uniform vec2 uShadow; uniform float uUnits; uniform float uCut; uniform float uCutNhom; uniform int uBao;
 out vec3 vN; out vec3 vCol; out float vH; out float vSt; out float vId; out vec3 vW; out float vMau;
 void main(){
   vec3 p; vec3 n=aNrm; vH=aPos.z; vMau=iCol.a;
@@ -528,12 +545,14 @@ void main(){
     float top=iZ.y;
     // mặt cắt: uCutNhom = 0 cắt mọi tháp, > 0 chỉ cắt khối cùng nhóm (iZ.z); khối nằm trọn trên mặt cắt thì ẩn
     if(uCut>0.&&iSt.y>uUnits&&(uCutNhom<.5||abs(iZ.z-uCutNhom)<.5||(uCutNhom>2.5&&iZ.z>.5&&iZ.z<2.5))){ top=min(top,uCut); if(top<=iZ.x+.001){ gl_Position=vec4(2.,2.,2.,1.); return; } }
-    float cr=cos(iZ.w), sr=sin(iZ.w); vec2 q=aPos.xy*iBox.zw; n.xy=vec2(cr*aNrm.x-sr*aNrm.y, sr*aNrm.x+cr*aNrm.y);
-    p=vec3(iBox.xy+vec2(cr*q.x-sr*q.y, sr*q.x+cr*q.y), iZ.x+aPos.z*(top-iZ.x));
+    if(uBao==1) p=vec3(iBox.xy+aPos.xy, iZ.x+aPos.z*(top-iZ.x)), vH=p.z/max(iZ.w,.001);   // khối theo đường bao: lưới đã đúng kích thước, iZ.w = cao độ đỉnh toà
+    else { float cr=cos(iZ.w), sr=sin(iZ.w); vec2 q=aPos.xy*iBox.zw; n.xy=vec2(cr*aNrm.x-sr*aNrm.y, sr*aNrm.x+cr*aNrm.y);
+    p=vec3(iBox.xy+vec2(cr*q.x-sr*q.y, sr*q.x+cr*q.y), iZ.x+aPos.z*(top-iZ.x)); }
   }
   else if(uPass==1){
     bool ax=iZ.z>.5; vec2 q=ax?vec2(aPos.y,aPos.x):aPos.xy; n.xy=ax?aNrm.yx:aNrm.xy;
     p=vec3(iBox.xy+q*iBox.zw*1.07, iZ.y+aPos.z*iZ.w);
+  } else if(uBao==1){ p=vec3(iBox.xy+aPos.xy+uShadow*iZ.y*aPos.z,.1);
   } else { vec2 off=uShadow*iZ.y; float cr=cos(iZ.w), sr=sin(iZ.w); vec2 q=aPos.xy*iBox.zw; q=vec2(cr*q.x-sr*q.y, sr*q.x+cr*q.y); p=vec3(iBox.xy+q+off*step(0.,dot(q,off)),.1); }
   vN=n; vCol=iCol.rgb; vSt=iSt.x; vId=iSt.y; vW=p;
   gl_Position=uVP*vec4(p,1.);
@@ -691,9 +710,65 @@ function roofMesh() {
   return new Float32Array(v);
 }
 
+// Lưới khối theo đường bao: tường từng cạnh và mặt trên cắt tam giác (cắt tai). Mỗi hình một lưới, dùng lại cho mọi tầng cùng hình.
+function tamGiac(p) {
+  const v = p.map((_, i) => i), ra = [], cheo = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  let dem = 0;
+  while (v.length > 3 && dem < 4000) {
+    let cat = false;
+    for (let i = 0; i < v.length; i++) {
+      const ia = v[(i + v.length - 1) % v.length], ib = v[i], ic = v[(i + 1) % v.length], a = p[ia], b = p[ib], c = p[ic], s = cheo(a, b, c); dem++;
+      if (s < -1e-9) continue;
+      if (s > 1e-9 && v.some(j => j !== ia && j !== ib && j !== ic && cheo(a, b, p[j]) >= 0 && cheo(b, c, p[j]) >= 0 && cheo(c, a, p[j]) >= 0)) continue;
+      if (s > 1e-9) ra.push(ia, ib, ic);
+      v.splice(i, 1); cat = true; break;
+    }
+    if (!cat) break;
+  }
+  if (v.length === 3) ra.push(...v);
+  return ra;
+}
+function baoMesh(p) {
+  const dt = p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0); if (dt < 0) p = [...p].reverse();
+  const v = [];
+  for (const i of tamGiac(p)) v.push(p[i][0], p[i][1], 1, 0, 0, 1);
+  p.forEach((a, i) => {
+    const b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1e-6) return;
+    const n = [(b[1] - a[1]) / l, (a[0] - b[0]) / l, 0], q = [[...a, 0], [...b, 0], [...b, 1], [...a, 1]];
+    for (const j of [0, 1, 2, 0, 2, 3]) v.push(...q[j], ...n);
+  });
+  return new Float32Array(v);
+}
+const baoLuoi = new Map(); let baoVe = [];   // baoVe: [VAO, số đỉnh, có đổ bóng] cho từng khối theo đường bao
+function dungLuoiBao() {
+  for (const b of baoVe) gl.deleteVertexArray(b.vao);
+  baoVe = [];
+  TOWERS.forEach((t, j) => {
+    if (!t.bao) return;
+    const khoa = t.bao.map(q => q.map(x => x.toFixed(2))).join(';'); let L = baoLuoi.get(khoa);
+    if (!L) { const m = baoMesh(t.bao); L = { b: gl.createBuffer(), n: m.length / 6 }; gl.bindBuffer(gl.ARRAY_BUFFER, L.b); gl.bufferData(gl.ARRAY_BUFFER, m, gl.STATIC_DRAW); baoLuoi.set(khoa, L); }
+    const vao = gl.createVertexArray(), i = U.length + j; gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, L.b);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+    gl.bindBuffer(gl.ARRAY_BUFFER, stat);
+    [[2, 0], [3, 16], [4, 32]].forEach(([loc, off]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 48, i * 48 + off); gl.vertexAttribDivisor(loc, 1); });
+    gl.bindBuffer(gl.ARRAY_BUFFER, dyn);
+    gl.enableVertexAttribArray(5); gl.vertexAttribPointer(5, 2, gl.FLOAT, false, 8, i * 8); gl.vertexAttribDivisor(5, 1);
+    baoVe.push({ vao, n: L.n, bong: !t.can });
+  });
+  gl.bindVertexArray(null);
+}
+function veBao(bong) {
+  if (!baoVe.length) return;
+  gl.uniform1i(U_.uBao, 1);
+  for (const b of baoVe) if (!bong || b.bong) { gl.bindVertexArray(b.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, b.n, 1); }
+  gl.uniform1i(U_.uBao, 0);
+}
+
 function initGL(plan) {
   prog = mk(VS, FS); gprog = mk(GVS, GFS);
-  for (const k of ['uVP', 'uPass', 'uShadow', 'uPick', 'uEye', 'uFog', 'uUnits', 'uSun', 'uNight', 'uCut', 'uCutNhom', 'uTang']) U_[k] = gl.getUniformLocation(prog, k);
+  for (const k of ['uVP', 'uPass', 'uShadow', 'uPick', 'uEye', 'uFog', 'uUnits', 'uSun', 'uNight', 'uCut', 'uCutNhom', 'uTang', 'uBao']) U_[k] = gl.getUniformLocation(prog, k);
   for (const k of ['uVP', 'uFog', 'uTex', 'uOrigin', 'uSize', 'uPad', 'uRot', 'uMask', 'uDim', 'uAlpha', 'uNight', 'uFeather', 'uZ', 'uId', 'uSt']) U_['g_' + k] = gl.getUniformLocation(gprog, k);
   nInst = U.length + TOWERS.length;
   stat = gl.createBuffer(); dyn = gl.createBuffer();
@@ -720,7 +795,7 @@ function initGL(plan) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   const ext = gl.getExtension('EXT_texture_filter_anisotropic'); if (ext) gl.texParameterf(gl.TEXTURE_2D, ext.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-  uploadStatic(); refreshStates();
+  uploadStatic(); refreshStates(); dungLuoiBao();
 }
 
 function colorOf(u) {
@@ -809,11 +884,17 @@ function drawScene(pick) {
   gl.uniform2f(U_.uShadow, -hz[0] * len, -hz[1] * len);
   if (!pick) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    if (state.blocks) { gl.uniform1i(U_.uPass, 2); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, nInst); }
+    if (state.blocks) {
+      gl.uniform1i(U_.uPass, 2);
+      // bóng của khối theo đường bao gồm nhiều mảnh chồng nhau: stencil giữ mỗi điểm chỉ tối một lần
+      const st = baoVe.length > 0; if (st) { gl.clear(gl.STENCIL_BUFFER_BIT); gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, 0, 255); gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR); }
+      gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, nInst); veBao(true);
+      if (st) gl.disable(gl.STENCIL_TEST);
+    }
     gl.depthMask(true); gl.disable(gl.BLEND);
   }
   if (state.blocks || pick) {
-    gl.uniform1i(U_.uPass, 0); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, boxVAO.n, nInst);
+    gl.uniform1i(U_.uPass, 0); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, boxVAO.n, nInst); veBao(false);
     gl.uniform1i(U_.uPass, 1); gl.bindVertexArray(roofVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, roofVAO.n, U.length);
   }
   if (!pick) { veMatBang(vp); veDe(vp); veTangVung(vp); drawRanh(vp); }
@@ -1091,7 +1172,7 @@ async function loadOsm() {
 // Tầng của Nam Mekong theo bảng hàng: 1, 2, 3, 3A, 5 … 30 (không có tầng 4). Chỉ số trong mảng + 1 = tầng vật lý.
 const TANG_BEACON = DA && DA.tang ? DA.tang : ['1', '2', '3', '3A', ...Array.from({ length: 26 }, (_, i) => String(i + 5))];
 const tangNhan = (t) => String(t).replace(/^0+(?=\d)/, '');
-const tangSo = (t) => DA && DA.tangCao && DA.tangCao[tangNhan(t)] != null ? DA.tangCao[tangNhan(t)] : TANG_BEACON.indexOf(tangNhan(t)) + 1;   // tangCao (từ 2.82.0, The Global City): nhãn tầng -> số tầng thật (3A = 4, 6A = 7, 12A = 13…)
+const tangSo = (t) => DA && DA.tangCao && DA.tangCao[tangNhan(t)] != null ? DA.tangCao[tangNhan(t)] : DA && DA.tangCao && /^\d+$/.test(tangNhan(t)) ? +tangNhan(t) : TANG_BEACON.indexOf(tangNhan(t)) + 1;   // tangCao (từ 2.82.0, The Global City): nhãn tầng -> số tầng thật (3A = 4, 6A = 7, 12A = 13…)
 const tangMa = (t) => tangNhan(t);
 const LOAI_TEN = { 'STU': 'Studio', '1BR': '1PN', '1BR+': '1PN+', '2BR': '2PN', '2BR+': '2PN+', '3BR': '3PN', 'PH': 'Penthouse', '?': 'Căn hộ' };
 Object.assign(LOAI_TEN, { TH: 'Nhà phố 3 tầng', SH: 'Shophouse 4 tầng' });   // lô Artisan Park dùng chung thẻ phiếu
@@ -1340,7 +1421,7 @@ async function napRoHang(moi) {
 }
 // Dựng lại ô đèn sau khi rổ đổi
 function dungLaiKhoi() {
-  TOWERS = dungThap(); if (gl) { nInst = U.length + TOWERS.length; datThucDia(); datViTri(VT.t); uploadStatic(); refreshStates(); }
+  TOWERS = dungThap(); if (gl) { nInst = U.length + TOWERS.length; datThucDia(); datViTri(VT.t); uploadStatic(); refreshStates(); dungLuoiBao(); }
   buildLabels(); if (state.mb) capNhatTrangThaiMB(); render();
 }
 function roHangHtml() {
