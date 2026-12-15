@@ -1,21 +1,21 @@
 /* Giao diện bảng tính Sarene · Savila. Dữ liệu dự án ở DA; công thức ở tinh.js. Khi có bảng hàng: thêm danh sách căn vào DA.<id>.can. */
 (function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); }, S = window.SalaTinh, MB = '/assets/tools/sala-bang-tinh/mb/', BAN = '?v=2.95.0';
+  var $ = function (id) { return document.getElementById(id); }, S = window.SalaTinh, MB = '/assets/tools/sala-bang-tinh/mb/', BAN = '?v=2.96.0';
   var DA = {
     sarene: { ten: 'Sarene', bai: 'sarene-sala', phu: 'Sarene · lô 6.8, Bắc Sala · bàn giao dự kiến quý IV/2027', bg: 'Quý IV/2027', bgDen: '2027-12-31', loai: [
-      { id: '1PN', ten: '1 phòng ngủ · Residence', dt: 'khoảng 68 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-1br.webp' },
-      { id: '2A', ten: '2 phòng ngủ loại A · Residence', dt: 'khoảng 100 – 101 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-2bra.webp' },
-      { id: '2B', ten: '2 phòng ngủ loại B · Residence', dt: 'khoảng 100 – 101 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-2brb.webp' },
-      { id: '2C', ten: '2 phòng ngủ loại C · Residence', dt: 'khoảng 78 – 79 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-2brc.webp' },
-      { id: '2D', ten: '2 phòng ngủ loại D · Residence', dt: 'khoảng 81 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản' },
-      { id: '3A', ten: '3 phòng ngủ loại A · Residence', dt: 'khoảng 151 – 157 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-3bra.webp' },
-      { id: '3B', ten: '3 phòng ngủ loại B · Residence', dt: 'khoảng 149 – 150 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-3brb.webp' },
-      { id: '3C', ten: '3 phòng ngủ loại C · Residence', dt: 'khoảng 150 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-3brc.webp' },
-      { id: '3D', ten: '3 phòng ngủ loại D · Residence', dt: 'khoảng 150 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-3brd.webp' },
-      { id: 'E2N', ten: '2 phòng ngủ nhỏ · Edition', dt: 'khoảng 89 m² thông thủy', phi: 47000, bgiao: 'thô' },
-      { id: 'E2', ten: '2 phòng ngủ · Edition', dt: 'khoảng 106 – 107 m² thông thủy', phi: 47000, bgiao: 'thô', anh: 'sarene-2bred.webp' },
-      { id: 'E4', ten: '4 phòng ngủ · Edition', dt: 'khoảng 179 – 180 m² thông thủy', phi: 47000, bgiao: 'thô', anh: 'sarene-4bred.webp' },
+      { id: '1PN', ten: '1 phòng ngủ+ · Residence', dt: '67,7 m² thông thủy, 74,5 – 75,5 m² tim tường', tt: 67.7, phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-1br.webp' },
+      { id: '2A', ten: '2 phòng ngủ loại A · Residence', dt: '101,1 m² thông thủy, 111,4 m² tim tường', tt: 101.1, phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-2bra.webp' },
+      { id: '2B', ten: '2 phòng ngủ loại B · Residence', dt: '100,9 m² thông thủy, 110,3 m² tim tường', tt: 100.9, phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-2brb.webp' },
+      { id: '2C', ten: '2 phòng ngủ loại C · Residence', dt: '79 m² thông thủy, 86,7 – 87,7 m² tim tường', tt: 79, phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-2brc.webp' },
+      { id: '2D', ten: '2 phòng ngủ loại D · Residence', dt: '81 m² thông thủy, 90,1 m² tim tường', tt: 81, phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-2brd.webp' },
+      { id: '3A', ten: '3 phòng ngủ loại A · Residence', dt: '144,1 m² thông thủy, 155,6 m² tim tường', tt: 144.1, phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-3bra.webp' },
+      { id: '3B', ten: '3 phòng ngủ loại B · Residence', dt: '150,3 m² thông thủy, 162,2 m² tim tường', tt: 150.3, phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-3brb.webp' },
+      { id: '3C', ten: '3 phòng ngủ loại C · Residence', dt: '150,3 m² thông thủy, 162,7 m² tim tường', tt: 150.3, phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-3brc.webp' },
+      { id: '3D', ten: '3 phòng ngủ loại D · Residence', dt: '150,9 m² thông thủy, 162,7 m² tim tường', tt: 150.9, phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-3bra.webp' },
+      { id: 'E2', ten: '2 phòng ngủ · Edition', dt: '88,9 m² thông thủy, 98,7 m² tim tường', tt: 88.9, phi: 47000, bgiao: 'thô', anh: 'sarene-2bred.webp' },
+      { id: 'E3', ten: '3 phòng ngủ · Edition', dt: '106,9 m² thông thủy, 117,6 m² tim tường', tt: 106.9, phi: 47000, bgiao: 'thô', anh: 'sarene-3bred.webp' },
+      { id: 'E4', ten: '4 phòng ngủ · Edition', dt: '180,2 m² thông thủy, 197,4 m² tim tường', tt: 180.2, phi: 47000, bgiao: 'thô', anh: 'sarene-4bred.webp' },
       { id: 'SA', ten: 'Căn hộ khối đế (Shop Apartment)', dt: 'khoảng 259 – 512 m²', phi: 38500, bgiao: '' }] },
     savila: { ten: 'Savila', bai: 'savila-sala', phu: 'Savila · lô C2, Nam Sala · bàn giao dự kiến quý III/2027', bg: 'Quý III/2027', bgDen: '2027-09-30', loai: [
       { id: 'P1A', ten: 'Panorama Villa 1A', dt: '290,13 m² thông thủy, 311,74 m² tim tường', tt: 290.13, phi: 90000, bgiao: 'thô', anh: 'savila-1a.webp' },

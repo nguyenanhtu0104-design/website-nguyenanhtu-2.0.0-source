@@ -2,6 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.96.0 · 15/12/2026 — Sarene: mặt bằng tầng, mã căn, layout theo tài liệu bán hàng 28/09/2026
+- **Tú gửi "DỰ ÁN SARENE - SALA.pdf"** (28/09/2026, mới hơn tờ giới thiệu 21/05/2026) để chốt số căn mỗi sàn. Lấy theo file này: tháp A 9 căn, B 8, C 3, D 4 (tầng 5); mã C là Edition E2, mã D là Edition E1; toàn dự án 493 căn hộ, 60 căn hộ khối đế.
+- Sa bàn dựng lại khối, mặt bằng, đường bao và diện tích từng căn; mã căn dạng A-15-06. Thay 11 layout bằng bản vẽ kỹ thuật trong file, thêm nhãn phòng tiếng Việt. Căn 2PN loại D, 2PN và 3PN Edition có layout.
+- Bảng tính: diện tích từng loại căn điền sẵn. Bài viết: số căn mỗi sàn, bảng diện tích, mặt bằng tầng 5 kèm mã căn.
+- Tài liệu tự lệch ở căn 3BR-A: mặt bằng tầng ghi 155,6/144,1 m², trang layout ghi 162,7/150,9 m² (bằng loại D). Lấy theo mặt bằng tầng vì gắn với mã căn.
+- **Còn chờ**: tháp D có tầng ghép hai căn 2PN thành một căn 4PN, chưa rõ tầng nào; sa bàn tạm dùng mặt bằng tầng 5 cho tầng 5–24.
+
 ## 2.95.0 · 15/12/2026 — Sala: layout nét, chiết khấu theo phương thức, link pháp lý, clip mở đầu, sơ đồ vị trí
 - **Tú báo layout mờ** (ảnh trong hồ sơ chỉ rộng 562 px với Savila, 400–1.170 px với Sarene): 14 layout căn và mặt bằng tầng được làm nét bằng mô hình tăng độ phân giải, lên 1.600–2.000 px, tên phòng đánh lại bằng tiếng Việt. Dùng ở bảng tính, hai sa bàn và hai bài. Nhãn căn 1A trong hồ sơ bị in ngược; ở Garden Villa nhãn Bếp ướt và Giặt đặt theo thiết bị trên bản vẽ (phòng có bếp, chậu là Bếp ướt; phòng có máy giặt là Giặt), ngược với hồ sơ.
 - **Chiết khấu theo phương thức (Tú chọn phương án A)**: điền sẵn thanh toán nhanh 70% giảm 4%, lịch chuẩn 0%, ghi "dự kiến, chủ đầu tư duyệt từng căn"; vẫn sửa được. Thẻ phương thức ghi số tiền thấp hơn. Mức sẵn nằm ở `PT[].ck` trong `sala-bang-tinh/tinh.js`.

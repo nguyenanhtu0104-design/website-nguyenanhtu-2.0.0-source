@@ -17,7 +17,7 @@ def check(c, m):
 DUNG = "(()=>{const b=window.__blanca; Object.assign(b.C,b.T)})()"
 with sync_playwright() as p:
     br = p.chromium.launch(args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--no-sandbox'])
-    for da, so, ma, loai, tt in (('sarene', 420, 'A-15-06', '1PN', '67,78'), ('savila', 56, 'B-08-04', 'P1B', '290,02')):
+    for da, so, ma, loai, tt in (('sarene', 480, 'A-15-06', '1PN', '67,7'), ('savila', 56, 'B-08-04', 'P1B', '290,02')):
         for nhan, vp, mob in (('may-tinh', {'width': 1366, 'height': 900}, False), ('dien-thoai', {'width': 390, 'height': 844}, True)):
             print(f'\n== {da} · {nhan} ==')
             ctx = br.new_context(viewport=vp, is_mobile=mob, has_touch=mob); ctx.grant_permissions(['clipboard-read', 'clipboard-write'], origin=BASE)
