@@ -2,10 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## 2.91.1 · 15/12/2026 — Bản đồ metro: ga Bà Quẹo và nét nối chuyển tuyến
-- **Tú báo:** hai ga chuyển tiếp ở Bà Quẹo đặt tách xa nhau. Tuyến 6: dời ga Bà Quẹo lên chếch tây bắc nút Trường Chinh – Tân Kỳ Tân Quý theo bình đồ MAUR (cách ga Tuyến 2 còn khoảng 125 m; khoảng cách dời là ước lượng). Ga Tuyến 2 giữ nguyên, chưa có bình đồ.
-- Toàn mạng: thêm nét nối giữa các ga chuyển tuyến (dưới 400 m, đúng quy ước chấm vàng), chỉ hiện khi bật cả hai tuyến.
-- **Chưa sửa, chờ xác minh:** ga trùng tên nhưng cách xa: An Phú (T1–T5, ~580 m), Công viên Hoàng Văn Thụ (T4–T5, ~780 m), Đỗ Xuân Hợp (đường sắt Long Thành–T5, ~810 m), Liên Phường (T5–T6, ~1,1 km), Phú Hữu (T6–đường sắt Long Thành, ~1,5 km). Đoạn rẽ đầu Tuyến 6 (quy hoạch nêu đường C12) giữ theo My Maps.
+## Nội dung · 15/12/2026 — Atlas VietNam: biên tập lại toàn bộ, thêm thu nhập theo ngành, chức danh, nơi làm việc
+- **Tú yêu cầu** đưa số liệu Sách trắng về ngành, lao động, thu nhập vào Atlas VietNam (top 5, còn lại nút "Xem tất cả"), đi từ ngành → nhóm chuyên ngành → chức danh, phủ mọi ngành; mục tiêu là đánh giá mức thu nhập, khả năng chi trả, vị trí tập trung để chọn nơi ở. Đồng thời biên tập lại toàn bộ bản Atlas cho dễ đọc.
+- Sắp xếp lại thành 11 phần đánh số: tăng trưởng & sản xuất · cầu & giá cả · đầu tư & doanh nghiệp · FDI (gộp hai khối FDI cũ) · thương mại · lao động · thu nhập · địa phương · dân số, đô thị & hạ tầng · ngân sách · tín dụng & nợ. Bỏ các nhóm chỉ có một thẻ.
+- Phần 07 mới: bốn thước đo thu nhập; khối "Đọc để chọn nơi ở"; năm tầng gồm ngành (Sách trắng DN 2026, số 2024), nhóm chuyên ngành, vị trí công việc (Điều tra lao động 2024), chức danh (Adecco 2026), nhân lực IT (ITviec), nơi làm việc theo 8 tỉnh Đông Nam Bộ cũ và Hà Nội, theo vùng; rồi các thẻ mức sống.
+- Điền ô so sánh "kỳ trước / cùng kỳ / 5 năm" từ báo cáo Cục Thống kê quý II/2026, quý III/2025, quý III/2021; sửa ô GDP đặt nhầm cột; ô không có số được ẩn (cả khi xem kỳ cũ). Cột 5 năm chỉ dùng cho chỉ tiêu số lượng và tỷ lệ lao động.
+- **Tú chọn** thống nhất GDP theo số điều chỉnh mới nhất (báo cáo quý III/2026) ở cả các kỳ lưu trữ: quý I/2026 7,83% → 8,15%, quý II/2026 8,39% → 8,81%; quý III/2025 giữ 8,25%. Tính lại ô kỳ trước, cùng kỳ của hai quý này.
+- Việt hóa nhãn (LIVE, YoY, Pulse, Vintage…); gập bảng "Source Alignment" vào "Ghi chú kỹ thuật"; bỏ ô "Kỷ luật dữ liệu" và ghi chú "Field keys"; bỏ thanh mini không còn khớp số.
 
 ## Nội dung · 12/12/2026 (9) — Tú chọn thêm hai số liệu metro
 - `muc-tieu-metro-hcm-2030`: vốn Bến Thành – Thủ Thiêm đổi thành khoảng 46.300 tỷ, Metro số 1 kéo dài đổi thành 32,8 km. Theo đó đã tính lại vốn/km, tỷ lệ từng hạng mục trong bảng vốn, vốn cộng dồn ba trục (321.000, 296.000, 348.000 tỷ), tổng bốn trục (1.185.000 tỷ), hai đoạn dùng chung (180.400 tỷ), tổng chiều dài (~260 km) và bảng nấc trạng thái. Tổng vốn đầu bài giữ khoảng 680.000 tỷ theo lựa chọn của Tú; chú thích bảng vốn không còn ghi số tổng cộng từng hạng mục.
