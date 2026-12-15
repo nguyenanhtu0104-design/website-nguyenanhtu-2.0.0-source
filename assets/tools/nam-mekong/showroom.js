@@ -1530,7 +1530,7 @@ function canCard(o) {
   return h;
 }
 function ptttHtml(o, pol) {
-  if (!o.k || !o.k.gia) return `<h4 class="pt-h">Giá cuối theo phương thức thanh toán</h4><div class="note small">Căn ${esc(o.ma)} ${DA && DA.nhanThe && DA.nhanThe.chuaMo ? esc(DA.nhanThe.chuaMo) : 'chưa có trong bảng giá theo trục'}. Chọn căn để tham vấn, tư vấn sẽ báo giá và gửi bản tính đúng căn này.</div>`;
+  if (!o.k || !o.k.gia) return `<h4 class="pt-h">Giá cuối theo phương thức thanh toán</h4><div class="note small">Căn ${esc(o.ma)} ${DA && DA.nhanThe && DA.nhanThe.chuaMo ? esc(DA.nhanThe.chuaMo) : 'chưa có trong bảng giá theo trục'}. Chọn căn để tham vấn, tư vấn sẽ báo giá và gửi bản tính đúng căn này.</div>${DA && DA.tinhTay ? `<p><a class="btn block" href="${esc(DA.tinhTay)}&can=${encodeURIComponent(o.ma)}${o.k && DA.tinhLoai && DA.tinhLoai[o.k.mau] ? '&loai=' + DA.tinhLoai[o.k.mau] : ''}" target="_top">Nhập giá, tính lịch thanh toán căn ${esc(o.ma)} →</a></p>` : ''}`;   // tinhTay (từ 2.94.0): dự án chưa có giá, mở bảng tính nhập giá tay
   if (!pol) return '';
   const opt = btOpt(), ds = giaCuoi(o, opt);
   const vay = ds.find(x => x.p.id === 'vay');

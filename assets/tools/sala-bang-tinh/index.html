@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sarene · Savila – Bảng Tính Phương Thức Thanh Toán</title>
+<meta name="description" content="Bảng tính Sarene và Savila (Khu đô thị Sala): nhập giá căn, xem tổng phải trả, lịch thanh toán chuẩn và thanh toán nhanh 70%, phí quản lý và phương án vay.">
+<meta name="lead-project" id="leadProject" content="sarene-sala">
+<script>(function(){if(/[?&]da=savila/.test(location.search))document.getElementById('leadProject').content='savila-sala';})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C9A84C;--gold-l:#E8C96A;--navy:#0B1F3A;--navy-m:#152D50;--navy-l:#1E3F6E;--mut:#8A9BB5;--wht:#fff;--grn:#5DD4A0;--org:#F5956A}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--navy);font-family:'Be Vietnam Pro',sans-serif;color:var(--wht);min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 15% 15%,rgba(201,168,76,.08) 0%,transparent 50%),radial-gradient(ellipse at 85% 85%,rgba(30,63,110,.6) 0%,transparent 50%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:36px 18px 80px}
+.hdr{text-align:center;margin-bottom:28px}
+.hdr-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 20px;border-radius:2px;margin-bottom:14px}
+.hdr h1{font-family:'Playfair Display',serif;font-size:clamp(24px,4.5vw,40px);font-weight:900;background:linear-gradient(135deg,#FFF 0%,var(--gold-l) 60%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.hdr-sub{color:var(--mut);font-size:13px}
+.card{background:rgba(255,255,255,.035);border:1px solid rgba(201,168,76,.22);border-radius:10px;padding:18px;margin-bottom:16px}
+.card h2{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt{background:var(--navy-m);border:1px solid rgba(255,255,255,.12);color:#dfe6f0;border-radius:6px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+.opt.on{border-color:var(--gold);color:var(--gold-l);background:rgba(201,168,76,.12)}
+label.l{display:block;font-size:11px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin:10px 0 5px}
+select,input{background:var(--navy-m);border:1px solid rgba(255,255,255,.15);color:#fff;border-radius:6px;padding:9px 10px;font:inherit;font-size:14px;width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top}
+th{color:var(--gold);font-size:10px;letter-spacing:1px;text-transform:uppercase}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.nh td{color:#9fd3ff} tr.tot td{font-weight:700;color:var(--gold-l);border-top:1px solid var(--gold)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:6px}
+.kpi div{background:rgba(255,255,255,.04);border-radius:8px;padding:10px}
+.kpi b{display:block;font-size:17px;color:var(--gold-l)} .kpi span{font-size:11px;color:var(--mut)}
+.note{font-size:12px;color:var(--mut);line-height:1.6} .note li{margin-left:18px;margin-bottom:4px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.pt{background:var(--navy-m);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px;cursor:pointer;text-align:left;color:#fff;font:inherit}
+.pt.on{border-color:var(--gold);background:rgba(201,168,76,.1)} .pt b{display:block;font-size:13px} .pt em{display:block;font-style:normal;font-size:16px;color:var(--gold-l);margin-top:4px} .pt small{color:var(--mut);font-size:11px}
+a{color:var(--gold-l)}
+.back{display:inline-block;margin-bottom:14px;font-size:13px}
+
+.tw{overflow-x:auto}
+.warn{font-size:12px;line-height:1.6;color:#ffd9b0;background:rgba(245,149,106,.1);border:1px solid rgba(245,149,106,.35);border-radius:8px;padding:10px 12px;margin-top:10px}
+.pl{position:relative;margin-top:8px;border-radius:8px;overflow:hidden;background:#EAD9CB}
+.pl img{display:block;width:100%;height:auto}
+.pl button{position:absolute;border:2px solid rgba(60,26,22,.35);background:rgba(255,255,255,0);border-radius:5px;cursor:pointer;padding:0}
+.pl button:hover{background:rgba(176,60,44,.16)}
+.pl button.on{border-color:#b03c2c;background:rgba(176,60,44,.28);box-shadow:0 0 0 2px #fff}
+.ly{margin-top:12px;background:#EAD9CB;border-radius:8px;padding:6px}
+.ly img{display:block;margin:auto;width:100%;max-width:620px;height:auto;border-radius:6px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold-l);outline-offset:2px}
+td small{color:var(--mut)}
+@media print{body{background:#fff}body::before{display:none}}
+@media(max-width:640px){.hs{display:none} th,td{padding:7px 4px} .wrap{padding:26px 14px 90px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" id="back" href="/cam-nang/sarene-sala/">← Hồ sơ dự án</a> · <a class="back" href="/cam-nang/sala-dai-quang-minh/">Khu đô thị Sala</a>
+<div class="hdr"><div class="hdr-badge">Đại Quang Minh · Khu đô thị Sala</div><h1>Bảng tính phương thức thanh toán</h1><div class="hdr-sub" id="sub"></div></div>
+
+<div class="card"><h2>1 · Dự án và căn</h2>
+<div class="row" id="da"></div>
+<div id="svW" hidden>
+ <label class="l">Chọn vị trí Sky Villa trên mặt bằng tầng 5 – 11</label>
+ <div class="pl" id="pl"><img src="/assets/tools/sala-bang-tinh/mb/savila-tang.webp" alt="Mặt bằng tầng Sky Villa Savila: tháp A bên trái, tháp B bên phải, mỗi tháp 4 căn" width="1980" height="304"></div>
+ <div class="row" id="vt" style="margin-top:8px"></div>
+</div>
+<div class="grid2">
+ <div><label class="l" for="loai">Loại căn</label><select id="loai" data-lead-input="type" data-lead-label="Loại căn"></select></div>
+ <div><label class="l" for="ma">Mã căn (nếu có)</label><input id="ma" data-lead-input="unit" data-lead-label="Mã căn" autocomplete="off" placeholder="theo bảng hàng" style="text-transform:uppercase"></div>
+</div>
+<div class="grid2">
+ <div><label class="l" for="dt">Diện tích thông thủy (m²)</label><input id="dt" data-lead-input="area" data-lead-label="Diện tích thông thủy (m²)" inputmode="decimal" autocomplete="off" placeholder="theo bảng hàng"></div>
+ <div><label class="l" for="ky">Ngày ký HĐMB dự kiến</label><input id="ky" type="date"></div>
+</div>
+<p class="note" id="loaiTxt" style="margin-top:10px"></p>
+<div class="ly" id="ly" hidden><img id="lyImg" alt=""></div>
+</div>
+
+<div class="card"><h2>2 · Giá căn</h2>
+<div class="grid2">
+ <div><label class="l" for="gia">Giá căn trên bảng hàng (đồng)</label><input id="gia" data-lead-input="price" data-lead-label="Giá căn (đồng)" inputmode="numeric" autocomplete="off" placeholder="vd 20.000.000.000"></div>
+ <div><label class="l" for="kieu">Giá này là</label><select id="kieu" data-lead-input="kieu" data-lead-label="Kiểu giá"><option value="gom">Giá đã gồm VAT và kinh phí bảo trì</option><option value="chua">Giá chưa VAT, chưa kinh phí bảo trì</option></select></div>
+</div>
+<div class="grid2">
+ <div><label class="l" for="ck0">Chiết khấu khi thanh toán chuẩn (%)</label><input id="ck0" data-lead-input="ckchuan" data-lead-label="Chiết khấu thanh toán chuẩn (%)" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+ <div><label class="l" for="ck1">Chiết khấu khi thanh toán nhanh 70% (%)</label><input id="ck1" data-lead-input="cknhanh" data-lead-label="Chiết khấu thanh toán nhanh (%)" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+</div>
+<p class="note" style="margin-top:10px">Chiết khấu thay đổi theo từng thời điểm và từng căn, chỉ nhập khi đã được xác nhận. Chiết khấu trừ trên giá chưa VAT.</p>
+</div>
+
+<div id="kq" hidden>
+<div class="card"><h2>3 · Phương thức thanh toán</h2><div class="pts" id="pts"></div></div>
+<div class="card"><h2>4 · Tổng phải trả</h2><table id="gt"></table></div>
+<div class="card"><h2>5 · Lịch thanh toán</h2><table id="td"></table><div id="muon"></div></div>
+<div class="card"><h2>6 · Cân đối vốn</h2><div class="kpi" id="cd"></div></div>
+<div class="card" id="dL"></div>
+<div class="card"><h2>Bản in cho khách</h2>
+<div class="grid2"><div><label class="l" for="xCl">Tên khách hàng</label><input id="xCl" autocomplete="off"></div><div><label class="l" for="xCo">Chuyên viên tư vấn</label><input id="xCo" value="Nguyễn Anh Tú" autocomplete="off"></div></div>
+<button type="button" class="opt on" id="pdf" style="margin-top:12px">Lưu phương án ra PDF</button></div>
+</div>
+<p class="note" id="cho">Nhập giá căn để xem tổng phải trả và lịch thanh toán. Chưa có giá, nhắn Zalo 0978 618 149 để nhận bảng hàng.</p>
+
+<div class="card"><h2>Chính sách áp dụng</h2><div class="note"><ul>
+<li>Đặt cọc 500 triệu đồng, đã nằm trong 30% của đợt 1.</li>
+<li>VAT tạm tính 10%. Số thuế chính thức theo phiếu tính giá của chủ đầu tư.</li>
+<li>Kinh phí bảo trì 2% giá chưa VAT, đóng cùng đợt bàn giao.</li>
+<li>Đặc quyền hệ sinh thái THACO: bộ Cash Voucher tương đương 0,2% giá trị hợp đồng sau chiết khấu. Voucher không quy đổi thành tiền mặt, không trừ vào giá bán, mỗi loại có điều khoản và hạn dùng riêng.</li>
+<li>Mua từ 2 sản phẩm hoặc mua thêm: ưu đãi 1% trên tổng giá trị mua lũy tiến sau chiết khấu, gồm 0,5% trừ vào giá bán và 0,5% bằng Cash Voucher. Bảng tính chưa cộng khoản này.</li>
+</ul></div></div>
+<p class="note">Bảng tính tham khảo, lập theo lịch thanh toán và chính sách tháng 12/2026. Giá, chiết khấu và tiến độ chính thức theo chủ đầu tư và hợp đồng mua bán.</p>
+</div>
+<input type="hidden" id="leadDa" data-lead-input="da" data-lead-label="Dự án"><input type="hidden" id="leadPt" value="1" data-lead-input="pt" data-lead-label="Phương thức thanh toán số">
+<script src="/assets/tools/shared/zalo-qr.js?v=2.18.0"></script>
+<script src="/assets/tools/shared/vay-ngan-hang.js?v=2.18.0"></script>
+<script src="/assets/tools/sala-bang-tinh/tinh.js?v=2.93.0"></script>
+<script src="/assets/tools/sala-bang-tinh/giao-dien.js?v=2.94.0"></script>
+<link rel="stylesheet" href="/assets/lead/lead.css?v=2.17.3"><script src="/assets/lead/lead.js?v=2.17.3" defer></script>
+<button type="button" data-lead-open style="position:fixed;right:14px;bottom:14px;z-index:90;padding:11px 16px;border:0;border-radius:24px;background:#b8894a;color:#fff;font-weight:600;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)">Nhận phương án này</button>
+</body>
+</html>

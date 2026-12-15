@@ -2,6 +2,24 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.94.0 · 15/12/2026 — Tìm nhà: sa bàn 3D Sarene và Savila (đợt 2, phương án A)
+- **Tú chọn phương án A**: dựng sa bàn trước, giá để "Liên hệ", chưa thắp đèn căn vì chưa có bảng hàng.
+- `assets/tools/sarene-sa-ban/`: bốn tháp A, B, E1, E2, 420 căn tầng 5–24, mã dạng A-15-06, layout 10 loại căn, theo tờ giới thiệu 21/05/2026. Số căn mỗi sàn (8, 7, 3, 3) khác tài liệu bán hàng (9, 8, 3–4), **chờ Tú chọn**; phiếu tính giá mẫu của đại lý xác nhận căn A-05-06 là 1 phòng ngủ 76,16 m², trùng tờ giới thiệu.
+- `assets/tools/savila-sa-ban/`: hai tháp, 56 Sky Villa tầng 5–11, layout 4 loại.
+- Khối tháp theo đường bao căn trên mặt bằng tầng (§17.2 bước 15). Hai tháp Edition và Savila có cạnh xiên, vát góc nên dùng thẳng đường bao tách từ bản vẽ, không nắn vuông. Tầng 4 (tiện ích) và penthouse tầng 25 Sarene chưa có bản vẽ, lấy theo tầng điển hình. Chiều cao tầng là ước lượng.
+- **Vị trí tạm**: giải từ toạ độ gần đúng của hai ga metro Cung Thiếu Nhi, Bệnh viện Quốc tế đối chiếu ảnh tổng mặt bằng, chưa có mốc thứ ba để đo sai số, có thể lệch vài chục mét (`georef.json`). Chờ ghim từng tháp.
+- Thẻ căn của dự án chưa có giá có nút mở bảng tính đúng mã, đúng loại căn (`SB_DA.tinhTay`, `tinhLoai` trong `showroom.js`; `?can=`, `?loai=` ở `sala-bang-tinh`). Dự án không khai thì như cũ.
+- Thêm hai dự án vào danh mục vùng Thủ Thiêm và Tìm nhà; nút mở sa bàn trong ba bài Sala. Ảnh đại diện 3D chụp sau khi trang lên mạng. Kiểm thử `tests/sala-sa-ban.py`.
+
+## 2.93.0 · 15/12/2026 — Khu đô thị Sala: trang tổng, Sarene, Savila và bảng tính (đợt 1)
+- **Tú giao** đưa toàn bộ thông tin dự án của Đại Quang Minh lên web, duyệt làm 2 đợt. Đợt 1: bài và bảng tính. Đợt 2 (chờ bảng hàng, ghim toạ độ từng tháp): giỏ hàng và sa bàn 3D trong Tìm nhà.
+- `sala-dai-quang-minh`: từ stub thành trang tổng `published`, giữ nguyên địa chỉ; so sánh hai dự án, lịch thanh toán chung.
+- Bài mới `sarene-sala` (Bắc Sala, lô 6.8) và `savila-sala` (Nam Sala, lô C2), con của trang tổng, khung 01–02; góc nhìn và thang điểm (03–04) chờ Tú. Ảnh, mặt bằng Savila cắt từ tài liệu bán hàng. Ảnh, mặt bằng từng loại căn, tiện ích, khối đế Sarene cắt từ tờ giới thiệu 21/05/2026 và ảnh Tú gửi; vật liệu theo phụ lục 01 hợp đồng.
+- Chưa đưa mặt bằng tầng căn hộ và tổng số căn Sarene: tờ giới thiệu 5/2026 (8, 7, 3, 3 căn/sàn) khác tài liệu bán hàng (9, 8, 3–4 căn/sàn), chờ Tú chọn.
+- Bảng tính mới `assets/tools/sala-bang-tinh/` (`?da=sarene`, `?da=savila`): lịch chuẩn 7 đợt và thanh toán nhanh 70%, nhận giá đã gồm hoặc chưa gồm VAT + KPBT, chiết khấu do người dùng nhập, chọn vị trí Sky Villa trên mặt bằng, khối vay ngân hàng và bản PDF dùng chung. Kiểm thử `node tests/sala-bang-tinh.mjs`; đã đối chiếu ngoài kho với phiếu tính giá mẫu của đại lý, khớp tới đồng.
+- **Quyết định theo phương án Tú duyệt:** bàn giao ghi quý IV/2027 (Sarene), quý III/2027 (Savila); không ghi tổng số căn và giá từ của Sarene vì các nguồn lệch nhau; không công khai mức chiết khấu và giá căn mẫu trong phiếu tham khảo của đại lý; bài Savila không ghi đã đủ điều kiện bán vì chưa có văn bản.
+- `vung-loi-thu-thiem`, `dai-quang-minh`: cập nhật nhãn và link tới hai dự án. `lead-data.json`: thêm Sarene, Savila cho form nhận tài liệu.
+
 ## 2.92.0 · 15/12/2026 — Tìm nhà: khối toà nhà lấy từ đường nét layout căn hộ, mẫu Masteri Grand View
 - **Tú chốt** nguyên tắc dựng khối: lấy từ đường nét layout căn hộ trên mặt bằng tầng (PROJECT_RULES §17.2 bước 3, bước 15). Làm mẫu Masteri Grand View trước, các dự án còn lại chờ Tú duyệt mẫu.
 - Masteri Grand View: bốn hộp vuông của hai toà Spark, Glow thay bằng khối theo đường bao căn, hành lang và lõi thang của bốn nhóm tầng (6, 7–14, 15–20, 21–25): có khấc giật, khe thông tầng và cầu nối hai cánh ở tầng 15–20, khớp phối cảnh chính thức. Diện tích sàn khối một tầng (cả hai toà) từ 8.619 m² còn khoảng 6.250 m². Tầng 23–25 chưa có bản vẽ nên lấy theo tầng 21–22. Khối đế tầng 1–5 giữ hình chữ nhật như bản vẽ. Vị trí, hướng toà không đổi.

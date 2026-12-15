@@ -3358,11 +3358,13 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-15",
     "author": "nguyen-anh-tu",
     "content": "content/articles/dai-quang-minh.html",
     "relatedArticles": [
-      "sala-dai-quang-minh"
+      "sala-dai-quang-minh",
+      "sarene-sala",
+      "savila-sala"
     ],
     "seoTitle": "Đại Quang Minh: Chủ Đầu Tư Sala Thủ Thiêm",
     "seoDescription": "Đại Quang Minh là chủ đầu tư Việt Nam sở hữu quỹ đất đắc địa nhất Thủ Thiêm — khu đô thị mới trung tâm phía Đông TP.HCM.",
@@ -4928,35 +4930,57 @@
   {
     "id": "sala",
     "slug": "sala-dai-quang-minh",
-    "status": "stub",
+    "status": "published",
     "title": "Sala Đại Quang Minh",
-    "subtitle": "Low-rise · DQM · Thủ Thiêm",
+    "subtitle": "DQM · Đang mở bán Sarene và Savila",
     "icon": "🏡",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
       "du-an-chon-loc",
-      "vung-loi-thu-thiem",
-      "dang-cap-nhat"
+      "vung-loi-thu-thiem"
     ],
-    "description": "Phân tích chi tiết về dự án 🏡 Sala Đại Quang Minh đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Khu đô thị Sala ở Thủ Thiêm: phần đã có cư dân, hai dự án đang bán Sarene và Savila, so sánh quy mô, lịch thanh toán và bảng tính.",
+    "thumbnail": "sala-dai-quang-minh/01",
+    "heroImage": "sala-dai-quang-minh/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-15",
     "author": "nguyen-anh-tu",
     "content": "content/articles/sala-dai-quang-minh.html",
-    "relatedArticles": [],
-    "seoTitle": "Sala Đại Quang Minh — Low-rise · DQM · Thủ Thiêm",
-    "seoDescription": "Phân tích chi tiết về dự án 🏡 Sala Đại Quang Minh đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "sarene-sala",
+      "savila-sala",
+      "dai-quang-minh",
+      "vung-loi-thu-thiem"
+    ],
+    "seoTitle": "Sala Đại Quang Minh: Sarene, Savila, Thanh Toán 2026",
+    "seoDescription": "Khu đô thị Sala ở Thủ Thiêm: phần đã có cư dân, hai dự án đang bán Sarene và Savila, so sánh quy mô, lịch thanh toán và bảng tính.",
     "ogImage": "assets/images/og/sala-dai-quang-minh.jpg",
-    "section": "🏛️ Dự Án Chọn Lọc",
+    "section": "🏛️ Vùng Thủ Thiêm · Khu đô thị",
     "accent": "#b05040",
-    "searchKeywords": "🏡 Sala Đại Quang Minh Low-rise · DQM · Thủ Thiêm 🏡 Sala Đại Quang Minh — Low-rise · DQM · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🏡 Sala Đại Quang Minh đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "Sala Đại Quang Minh khu đô thị Sala Thủ Thiêm Mai Chí Thọ An Khánh Bắc Sala Nam Sala Sarene Savila Sarimi Sarica Sarina Sadora Saroma Villa Sari Town THACO Thiso Nguyễn Cơ Thạch Hoàng Thế Thiện bến du thuyền căn hộ sky villa lịch thanh toán bảng tính",
     "legacy": {
       "source": "v57",
       "panelId": "sala"
-    }
+    },
+    "facts": [
+      {
+        "n": "2",
+        "l": "dự án đang mở bán"
+      },
+      {
+        "n": "68–290",
+        "l": "m² thông thủy căn hộ"
+      },
+      {
+        "n": "70%",
+        "l": "đóng trước khi nhận nhà"
+      },
+      {
+        "n": "2027",
+        "l": "bàn giao dự kiến"
+      }
+    ]
   },
   {
     "id": "senturia",
@@ -8604,5 +8628,109 @@
     "accent": "#4aaa7f",
     "searchKeywords": "Quyết định 5787/QĐ-UBND đề án khu công nghệ số tập trung TP.HCM 17 khu 11 vị trí 1.231,5 ha 750–1.000 ha Củ Chi Tân An Hội Trung Mỹ Tây Quang Trung Thủ Đức Long Phước Bình Dương Võ Văn Kiệt Tân Định Châu Đức Châu Pha Nhà Bè GS Smart City Tân Thuận Hi-Tech Center Bình Hòa F-Soft Tân Đông Hiệp Bình An Riverside ISC Long Nguyên Tây Nam Cây Trường Bàu Bàng VSIP 3 Long Sơn Bình Chánh Nam Sài Gòn R&D chip bán dẫn AI data center mật độ 40% Sở Khoa học và Công nghệ",
     "legacy": null
+  },
+  {
+    "id": "sarene_sala",
+    "slug": "sarene-sala",
+    "status": "published",
+    "title": "Sarene",
+    "subtitle": "Bắc Sala · Căn hộ 1–4PN có sân vườn · Giao dự kiến Q4/2027",
+    "icon": "🌿",
+    "category": "du-an-chon-loc",
+    "parent": "sala-dai-quang-minh",
+    "tags": [
+      "du-an-chon-loc",
+      "vung-loi-thu-thiem",
+      "sala-dai-quang-minh"
+    ],
+    "description": "Sarene ở Bắc Sala, Thủ Thiêm: 4 tháp 25 tầng, căn 1–4 phòng ngủ đều có sân vườn riêng, pháp lý, lịch thanh toán và bảng tính từng căn.",
+    "thumbnail": "sarene-sala/01",
+    "heroImage": "sarene-sala/01",
+    "publishedDate": "2026-12-15",
+    "updatedDate": "2026-12-15",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/sarene-sala.html",
+    "relatedArticles": [
+      "sala-dai-quang-minh",
+      "savila-sala",
+      "dai-quang-minh"
+    ],
+    "seoTitle": "Sarene Sala: Mặt Bằng, Pháp Lý, Thanh Toán 2026",
+    "seoDescription": "Sarene ở Bắc Sala, Thủ Thiêm: 4 tháp 25 tầng, căn 1–4 phòng ngủ đều có sân vườn riêng, pháp lý, lịch thanh toán và bảng tính từng căn.",
+    "ogImage": "assets/images/og/sarene-sala.jpg",
+    "section": "🏛️ Khu đô thị Sala · Dự án",
+    "accent": "#b05040",
+    "searchKeywords": "Sarene Sala Sarene Residence Thủ Thiêm Đại Quang Minh lô 6.8 VI-8 Bắc Sala An Khánh Mai Chí Thọ căn hộ 1PN 2PN 3PN 4PN sân vườn riêng Residence Edition shop apartment Ong & Ong Central metro số 2 đủ điều kiện bán 28646 lịch thanh toán 70% phí quản lý bảng tính",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "4",
+        "l": "tháp · 25 tầng"
+      },
+      {
+        "n": "68–180",
+        "l": "m² thông thủy · 1–4PN"
+      },
+      {
+        "n": "100%",
+        "l": "căn hộ có sân vườn riêng"
+      },
+      {
+        "n": "Q4/2027",
+        "l": "bàn giao dự kiến"
+      }
+    ]
+  },
+  {
+    "id": "savila_sala",
+    "slug": "savila-sala",
+    "status": "published",
+    "title": "Savila",
+    "subtitle": "Nam Sala · 56 Sky Villa · Giao dự kiến Q3/2027",
+    "icon": "🎼",
+    "category": "du-an-chon-loc",
+    "parent": "sala-dai-quang-minh",
+    "tags": [
+      "du-an-chon-loc",
+      "vung-loi-thu-thiem",
+      "sala-dai-quang-minh"
+    ],
+    "description": "Savila ở Nam Sala, Thủ Thiêm: 56 Sky Villa gần 300 m², thang máy và sân vườn riêng, mặt bằng từng vị trí, phí quản lý, lịch thanh toán, bảng tính.",
+    "thumbnail": "savila-sala/01",
+    "heroImage": "savila-sala/01",
+    "publishedDate": "2026-12-15",
+    "updatedDate": "2026-12-15",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/savila-sala.html",
+    "relatedArticles": [
+      "sala-dai-quang-minh",
+      "sarene-sala",
+      "dai-quang-minh"
+    ],
+    "seoTitle": "Savila Sala: Sky Villa, Mặt Bằng, Thanh Toán 2026",
+    "seoDescription": "Savila ở Nam Sala, Thủ Thiêm: 56 Sky Villa gần 300 m², thang máy và sân vườn riêng, mặt bằng từng vị trí, phí quản lý, lịch thanh toán, bảng tính.",
+    "ogImage": "assets/images/og/savila-sala.jpg",
+    "section": "🏛️ Khu đô thị Sala · Dự án",
+    "accent": "#b05040",
+    "searchKeywords": "Savila Sala Sky Villa Thủ Thiêm Đại Quang Minh lô C2 Nam Sala An Khánh Hoàng Thế Thiện bến du thuyền Panorama Villa Garden Villa shop apartment căn hộ khối đế DP Consulting Sol E&C thang máy riêng sân vườn riêng bàn giao thô lịch thanh toán 70% phí quản lý 90.000 bảng tính",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "56",
+        "l": "Sky Villa · 2 tháp"
+      },
+      {
+        "n": "274–290",
+        "l": "m² thông thủy"
+      },
+      {
+        "n": "4",
+        "l": "căn mỗi sàn mỗi tháp"
+      },
+      {
+        "n": "Q3/2027",
+        "l": "bàn giao dự kiến"
+      }
+    ]
   }
 ]

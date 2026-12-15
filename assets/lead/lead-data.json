@@ -161,6 +161,50 @@
         "url": "/cam-nang/vung-rach-chiec-truong-tho/"
       },
       "related": []
+    },
+    "sarene-sala": {
+      "name": "Sarene",
+      "ready": true,
+      "region": "thu-thiem",
+      "url": "/cam-nang/sarene-sala/",
+      "docs": {
+        "bang-tinh": {
+          "label": "Bảng tính dự án",
+          "url": "/assets/tools/sala-bang-tinh/?da=sarene"
+        },
+        "tong-quan": {
+          "label": "Tổng quan dự án",
+          "url": "/cam-nang/sarene-sala/"
+        }
+      },
+      "video": "",
+      "areaArticle": {
+        "title": "Vùng Thủ Thiêm",
+        "url": "/cam-nang/vung-loi-thu-thiem/"
+      },
+      "related": []
+    },
+    "savila-sala": {
+      "name": "Savila",
+      "ready": true,
+      "region": "thu-thiem",
+      "url": "/cam-nang/savila-sala/",
+      "docs": {
+        "bang-tinh": {
+          "label": "Bảng tính dự án",
+          "url": "/assets/tools/sala-bang-tinh/?da=savila"
+        },
+        "tong-quan": {
+          "label": "Tổng quan dự án",
+          "url": "/cam-nang/savila-sala/"
+        }
+      },
+      "video": "",
+      "areaArticle": {
+        "title": "Vùng Thủ Thiêm",
+        "url": "/cam-nang/vung-loi-thu-thiem/"
+      },
+      "related": []
     }
   }
 }
