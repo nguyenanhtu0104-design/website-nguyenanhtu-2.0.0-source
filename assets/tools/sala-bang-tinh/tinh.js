@@ -21,12 +21,12 @@
   }
   /* dot: { ten, pt, thang | ngay | banGiao | so } */
   var PT = [
-    { id: 'chuan', ten: 'Lịch thanh toán chuẩn', tom: '30% khi ký HĐMB, 4 đợt 10% trong 7 tháng, 25% khi bàn giao, 5% khi cấp sổ', dot: [
+    { id: 'chuan', ck: 0, ten: 'Lịch thanh toán chuẩn', tom: '30% khi ký HĐMB, 4 đợt 10% trong 7 tháng, 25% khi bàn giao, 5% khi cấp sổ', dot: [
       { pt: 0.3, ngay: 0, nd: 'Ký hợp đồng mua bán, trong 7 ngày làm việc từ ngày đặt cọc' },
       { pt: 0.1, thang: 2, nd: 'Trong 2 tháng từ ngày ký HĐMB' }, { pt: 0.1, thang: 3, nd: 'Trong 3 tháng từ ngày ký HĐMB' },
       { pt: 0.1, thang: 5, nd: 'Trong 5 tháng từ ngày ký HĐMB' }, { pt: 0.1, thang: 7, nd: 'Trong 7 tháng từ ngày ký HĐMB' },
       { pt: 0.25, banGiao: 1, nd: 'Theo thông báo bàn giao nhà' }, { pt: 0.05, so: 1, nd: 'Trong 15 ngày làm việc từ thông báo bàn giao giấy chứng nhận' }] },
-    { id: 'nhanh', ten: 'Thanh toán nhanh 70%', tom: '30% khi ký HĐMB, 40% trong 2 ngày, 25% khi bàn giao, 5% khi cấp sổ', dot: [
+    { id: 'nhanh', ck: 4, ten: 'Thanh toán nhanh 70%', tom: '30% khi ký HĐMB, 40% trong 2 ngày, 25% khi bàn giao, 5% khi cấp sổ', dot: [
       { pt: 0.3, ngay: 0, nd: 'Ký hợp đồng mua bán' }, { pt: 0.4, ngay: 2, nd: 'Trong 2 ngày từ ngày ký HĐMB' },
       { pt: 0.25, banGiao: 1, nd: 'Theo thông báo bàn giao nhà' }, { pt: 0.05, so: 1, nd: 'Trong 15 ngày làm việc từ thông báo bàn giao giấy chứng nhận' }] }
   ];

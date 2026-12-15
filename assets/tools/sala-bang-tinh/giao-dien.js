@@ -1,7 +1,7 @@
 /* Giao diện bảng tính Sarene · Savila. Dữ liệu dự án ở DA; công thức ở tinh.js. Khi có bảng hàng: thêm danh sách căn vào DA.<id>.can. */
 (function () {
   'use strict';
-  var $ = function (id) { return document.getElementById(id); }, S = window.SalaTinh, MB = '/assets/tools/sala-bang-tinh/mb/';
+  var $ = function (id) { return document.getElementById(id); }, S = window.SalaTinh, MB = '/assets/tools/sala-bang-tinh/mb/', BAN = '?v=2.95.0';
   var DA = {
     sarene: { ten: 'Sarene', bai: 'sarene-sala', phu: 'Sarene · lô 6.8, Bắc Sala · bàn giao dự kiến quý IV/2027', bg: 'Quý IV/2027', bgDen: '2027-12-31', loai: [
       { id: '1PN', ten: '1 phòng ngủ · Residence', dt: 'khoảng 68 m² thông thủy', phi: 35000, bgiao: 'hoàn thiện cơ bản', anh: 'sarene-1br.webp' },
@@ -67,12 +67,13 @@
   function ve() {
     veVT(); var d = DA[st.da], l = loai(), dt = so('dt'), K = tinh();
     $('loaiTxt').innerHTML = '<b>' + (st.vt ? 'Vị trí ' + st.vt + ' · ' : '') + esc(l.ten) + '</b>: ' + esc(l.dt) + (l.bgiao ? ', bàn giao ' + l.bgiao : '') + '. Phí quản lý ' + (l.phi * 1.1).toLocaleString('vi-VN') + ' đ/m²/tháng đã gồm VAT' + (dt ? ', tương đương ' + vnd(dt * l.phi * 1.1) + '/tháng' : '') + '.';
-    $('ly').hidden = !l.anh; if (l.anh) { if ($('lyImg').src.indexOf(l.anh) < 0) $('lyImg').src = MB + l.anh; $('lyImg').alt = 'Mặt bằng căn ' + l.ten + ' ' + d.ten; }
+    $('ly').hidden = !l.anh; if (l.anh) { if ($('lyImg').src.indexOf(l.anh) < 0) $('lyImg').src = MB + l.anh + BAN; $('lyImg').alt = 'Mặt bằng căn ' + l.ten + ' ' + d.ten; }
     $('kq').hidden = !K; $('cho').hidden = !!K; $('leadPt').value = st.pt + 1;
     if (window.NATLoan) window.NATLoan.refresh(); if (!K) return;
-    $('pts').innerHTML = K.map(function (k, i) { return '<button type="button" class="pt' + (i === st.pt ? ' on' : '') + '" data-pt="' + i + '" aria-pressed="' + (i === st.pt) + '"><b>' + esc(k.p.ten) + '</b><em>' + ty(k.g.T) + '</em><small>' + esc(k.p.tom) + (k.g.ck ? ' · chiết khấu ' + pc(k.g.ck) : '') + '</small></button>'; }).join('');
+    var caoNhat = Math.max.apply(null, K.map(function (k) { return k.g.T; }));
+    $('pts').innerHTML = K.map(function (k, i) { return '<button type="button" class="pt' + (i === st.pt ? ' on' : '') + '" data-pt="' + i + '" aria-pressed="' + (i === st.pt) + '"><b>' + esc(k.p.ten) + '</b><em>' + ty(k.g.T) + '</em><small>' + esc(k.p.tom) + (k.g.ck ? ' · chiết khấu ' + pc(k.g.ck) : '') + (caoNhat - k.g.T >= 1e6 ? ' · thấp hơn ' + ty(caoNhat - k.g.T) : '') + '</small></button>'; }).join('');
     var k = K[st.pt], g = k.g;
-    $('gt').innerHTML = '<tr><td>Giá chưa VAT, chưa kinh phí bảo trì</td><td class="n">' + vnd(g.P0) + '</td></tr>' + (g.C ? '<tr><td>− Chiết khấu ' + pc(g.ck) + '</td><td class="n">−' + vnd(g.C) + '</td></tr><tr><td>Giá sau chiết khấu</td><td class="n">' + vnd(g.P) + '</td></tr>' : '') +
+    $('gt').innerHTML = '<tr><td>Giá chưa VAT, chưa kinh phí bảo trì</td><td class="n">' + vnd(g.P0) + '</td></tr>' + (g.C ? '<tr><td>− Chiết khấu dự kiến ' + pc(g.ck) + '</td><td class="n">−' + vnd(g.C) + '</td></tr><tr><td>Giá sau chiết khấu</td><td class="n">' + vnd(g.P) + '</td></tr>' : '') +
       (dt ? '<tr><td>Đơn giá chưa VAT trên m² thông thủy</td><td class="n">' + vnd(g.P / dt) + '</td></tr>' : '') +
       '<tr><td>VAT tạm tính 10%</td><td class="n">' + vnd(g.V) + '</td></tr><tr><td>Kinh phí bảo trì 2%</td><td class="n">' + vnd(g.K) + '</td></tr><tr class="tot"><td>Tổng phải trả</td><td class="n" data-lead-result data-lead-label="Tổng phải trả">' + vnd(g.T) + '</td></tr>';
     var moc = function (r) { return r.ngay ? dmy(r.ngay) : r.txt ? r.txt : r.gcn ? 'sau bàn giao' : d.bg; };
@@ -97,7 +98,7 @@
       return { no: i + 1, name: x.p.ten, full: x.p.ten, ck: pc(x.g.ck), D: x.g.T, S: { total: x.g.T, ownTotal: x.g.T, bankTotal: 0, ownPre: t.truoc, ownHand: t.bg, ownPink: t.gcn,
         rows: x.l.rows.map(function (r, n) { var vat = r.kpbt || !r.pt ? 0 : x.g.V * r.pt; return { n: r.pt ? n - (r.gcn ? 1 : 0) : r.kpbt ? '+' : 'Cọc', w: r.ngay ? dmy(r.ngay) : r.gcn ? 'Cấp sổ' : r.banGiao ? d.bg : 'Trước ký', g: '', d: r.nd, pct: r.pt, pre: r.pt ? r.so - vat : null, vat: vat, tot: r.so, own: r.so, bank: 0 }; }) } };
     });
-    var img = l.anh ? '<img src="' + MB + l.anh + '" alt="" style="max-height:95mm;max-width:100%;display:block;margin:auto">' : '';
+    var img = l.anh ? '<img src="' + MB + l.anh + BAN + '" alt="" style="max-height:95mm;max-width:100%;display:block;margin:auto">' : '';
     window.NATLoan.printPdf(c, { pages: window.NATLoan.deckPages({ heading: c.brand.project + ' · ' + c.brand.unit, client: cl, kv: kv, extra: img, sel: st.pt, methods: ms }), contact: window.NATQR ? window.NATQR.contact({ client: cl, agent: $('xCo').value.trim(), phone: '0978618149' }) : '' });
   }
   document.addEventListener('click', function (e) {
@@ -111,7 +112,7 @@
   $('leadDa').addEventListener('change', function () { if (DA[this.value] && this.value !== st.da) { datDuAn(this.value); ve(); } });
   $('leadPt').addEventListener('change', function () { var n = parseInt(this.value, 10) - 1; if (S.PT[n]) { st.pt = n; ve(); } });
   $('pdf').addEventListener('click', pdf);
-  $('ky').value = homNay(); datDuAn(st.da);
+  $('ky').value = homNay(); S.PT.forEach(function (p, i) { if ($('ck' + i).value === '') $('ck' + i).value = String(p.ck || 0); }); datDuAn(st.da);
   // mở từ sa bàn 3D: ?can=A-15-06&loai=1PN
   (function () {
     var c = String(q.get('can') || '').toUpperCase(), l = q.get('loai'), m = c.match(/^([A-E]\d?)-(\d{1,2})-(\d{2})$/);

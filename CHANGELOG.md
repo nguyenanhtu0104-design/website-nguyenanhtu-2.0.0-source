@@ -2,6 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.95.0 · 15/12/2026 — Sala: layout nét, chiết khấu theo phương thức, link pháp lý, clip mở đầu, sơ đồ vị trí
+- **Tú báo layout mờ** (ảnh trong hồ sơ chỉ rộng 562 px với Savila, 400–1.170 px với Sarene): 14 layout căn và mặt bằng tầng được làm nét bằng mô hình tăng độ phân giải, lên 1.600–2.000 px, tên phòng đánh lại bằng tiếng Việt. Dùng ở bảng tính, hai sa bàn và hai bài. Nhãn căn 1A trong hồ sơ bị in ngược; ở Garden Villa nhãn Bếp ướt và Giặt đặt theo thiết bị trên bản vẽ (phòng có bếp, chậu là Bếp ướt; phòng có máy giặt là Giặt), ngược với hồ sơ.
+- **Chiết khấu theo phương thức (Tú chọn phương án A)**: điền sẵn thanh toán nhanh 70% giảm 4%, lịch chuẩn 0%, ghi "dự kiến, chủ đầu tư duyệt từng căn"; vẫn sửa được. Thẻ phương thức ghi số tiền thấp hơn. Mức sẵn nằm ở `PT[].ck` trong `sala-bang-tinh/tinh.js`.
+- **Link pháp lý**: ba bài Sala có nút mở trang tra cứu dự án của Bộ Xây dựng.
+- **Clip mở đầu** (`introClip`): `savila-sala`, `sala-dai-quang-minh`, nâng từ 720p lên 1080p.
+- **Sơ đồ vị trí tự vẽ** trên tổng mặt bằng của chủ đầu tư, tô nổi Sarene, Savila, metro; thay hai sơ đồ cũ. Không dùng ảnh có dấu bản quyền của đơn vị khác.
+
 ## 2.94.0 · 15/12/2026 — Tìm nhà: sa bàn 3D Sarene và Savila (đợt 2, phương án A)
 - **Tú chọn phương án A**: dựng sa bàn trước, giá để "Liên hệ", chưa thắp đèn căn vì chưa có bảng hàng.
 - `assets/tools/sarene-sa-ban/`: bốn tháp A, B, E1, E2, 420 căn tầng 5–24, mã dạng A-15-06, layout 10 loại căn, theo tờ giới thiệu 21/05/2026. Số căn mỗi sàn (8, 7, 3, 3) khác tài liệu bán hàng (9, 8, 3–4), **chờ Tú chọn**; phiếu tính giá mẫu của đại lý xác nhận căn A-05-06 là 1 phòng ngủ 76,16 m², trùng tờ giới thiệu.

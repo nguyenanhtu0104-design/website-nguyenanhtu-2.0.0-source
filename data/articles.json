@@ -4980,7 +4980,11 @@
         "n": "2027",
         "l": "bàn giao dự kiến"
       }
-    ]
+    ],
+    "introClip": {
+      "src": "assets/clips/du-an/sala-dai-quang-minh.mp4",
+      "poster": "assets/clips/du-an/sala-dai-quang-minh.webp"
+    }
   },
   {
     "id": "senturia",
@@ -8731,6 +8735,10 @@
         "n": "Q3/2027",
         "l": "bàn giao dự kiến"
       }
-    ]
+    ],
+    "introClip": {
+      "src": "assets/clips/du-an/savila-sala.mp4",
+      "poster": "assets/clips/du-an/savila-sala.webp"
+    }
   }
 ]
