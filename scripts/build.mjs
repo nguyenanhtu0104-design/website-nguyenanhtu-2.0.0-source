@@ -348,6 +348,30 @@ function crumbLd(a, canonical) {
 }
 
 function rmrf(p) { fs.rmSync(p, { recursive: true, force: true }); }
+/* ── SEO cho ấn phẩm — chỉ thêm thẻ trong <head> (JSON-LD, meta description còn thiếu), không đụng nội dung trang ── */
+// Mô tả ≤160 ký tự, chỉ lấy trọn câu (PROJECT_RULES: không cắt giữa câu, không "…"); không vừa → null
+function fitDesc(s) {
+  const t = String(s || '').replace(/\s+/g, ' ').trim(); if (!t) return null; if (t.length <= 160) return t;
+  let out = ''; for (const c of t.split(/(?<=[.!?])\s+/)) { const n = out ? out + ' ' + c : c; if (n.length > 160) break; out = n; }
+  return out || null;
+}
+// JSON-LD ấn phẩm: WebSite + Person + WebPage (+ Article cho từng kỳ) + BreadcrumbList; chỉ trỏ tới URL canonical có thật
+function pubLd({ canonical, name, description, image, date, crumbs, article, pageType }) {
+  const g = [websiteNode(), personNode(),
+    { '@type': pageType || 'WebPage', '@id': canonical, url: canonical, name, ...(description ? { description } : {}), inLanguage: 'vi', isPartOf: { '@id': ENT.website }, breadcrumb: { '@id': canonical + '#breadcrumb' } }];
+  if (article) g.push({ '@type': 'Article', '@id': canonical + '#article', headline: name.slice(0, 110), ...(description ? { description } : {}), ...(image ? { image: [image] } : {}),
+    ...(date ? { datePublished: date } : {}), inLanguage: 'vi', author: { '@id': ENT.person }, publisher: { '@id': ENT.person }, isPartOf: { '@id': ENT.website }, mainEntityOfPage: { '@id': canonical } });
+  g.push({ '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumb', itemListElement: crumbs.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: x.url })) });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c');
+}
+// Trang HTML tự soạn (bản đọc /doc/, mục direct): thiếu thì thêm meta description và JSON-LD ngay trước </head>; có sẵn thì giữ nguyên
+function headSeo(html, { description, ld }) {
+  if (/http-equiv=["']refresh/i.test(html)) return html; // trang chuyển hướng: không thêm gì
+  let add = '';
+  if (description && !/<meta\s+name=["']description["']/i.test(html)) add += `<meta name="description" content="${esc(description)}">\n`;
+  if (ld && !/application\/ld\+json/i.test(html)) add += `<script type="application/ld+json">${ld}</script>\n`;
+  return add ? html.replace(/<\/head>/i, add + '</head>') : html;
+}
 function write(rel, data) { const p = path.join(DIST, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); }
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
@@ -644,6 +668,9 @@ for (const sec of pubSections) {
     docHtml = docHtml.replace(/<\/head>/i, tags + '</head>');
     // 2.19.0: __BUILD_DATE__ → ngày dựng bản (giờ Việt Nam, YYYY-MM-DD); trang dùng để hiện "Trang được cập nhật lần cuối"
     docHtml = docHtml.replace(/__BUILD_DATE__/g, new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }));
+    { const d = fitDesc(is.desc) || fitDesc(sec.description), canon = (docHtml.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)/i) || [])[1] || SITE + secUrl;
+      docHtml = headSeo(docHtml, { description: d, ld: pubLd({ canonical: canon, name: is.title || sec.title, description: d, image: ogImg, date: is.date, article: true,
+        crumbs: [{ name: 'Trang chủ', url: abs('') }, { name: is.title || sec.title, url: canon }] }) }); }
     write(`${sec.path}/index.html`, docHtml);
     if (is.published) pubUrls.push({ loc: SITE + secUrl, lastmod: is.date });
     continue;
@@ -660,9 +687,13 @@ for (const sec of pubSections) {
       // 2.10.1: bản đọc thiếu thẻ chia sẻ thì thêm og:image (bia.jpg của kỳ, không có thì ảnh trang chủ) + og:title/description/url + canonical, để link /doc/ dán lên Facebook/Zalo có ảnh
       if (!/property=["']og:image["']/i.test(docHtml)) {
         const ogImg = is.cover ? SITE + url + encodeURI(is.cover) : abs('assets/images/og/trang-chu.jpg');
-        const tags = `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${esc(cfg.siteName)}">\n<meta property="og:title" content="${esc(is.title)}">\n<meta property="og:description" content="${esc(is.desc || sec.description)}">\n<meta property="og:url" content="${SITE + url}doc/">\n<meta property="og:image" content="${ogImg}">\n<meta name="twitter:card" content="summary_large_image">\n` + (/rel=["']canonical["']/i.test(docHtml) ? '' : `<link rel="canonical" href="${SITE + url}doc/">\n`);
+        const tags = `<meta property="og:type" content="website">\n<meta property="og:site_name" content="${esc(cfg.siteName)}">\n${/property=["']og:title["']/i.test(docHtml) ? '' : `<meta property="og:title" content="${esc(is.title)}">\n`}<meta property="og:description" content="${esc(is.desc || sec.description)}">\n<meta property="og:url" content="${SITE + url}doc/">\n<meta property="og:image" content="${ogImg}">\n<meta name="twitter:card" content="summary_large_image">\n` + (/rel=["']canonical["']/i.test(docHtml) ? '' : `<link rel="canonical" href="${SITE + url}doc/">\n`);
         docHtml = docHtml.replace(/<\/head>/i, tags + '</head>');
       }
+      { const d = fitDesc(is.desc) || fitDesc(sec.description), canon = (docHtml.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)/i) || [])[1] || SITE + url + 'doc/';
+        const img = is.cover ? SITE + url + encodeURI(is.cover) : abs('assets/images/og/trang-chu.jpg');
+        docHtml = headSeo(docHtml, { description: d, ld: pubLd({ canonical: canon, name: is.title, description: d, image: img, date: is.date, article: true,
+          crumbs: [{ name: 'Trang chủ', url: abs('') }, { name: sec.title, url: SITE + secUrl }, { name: is.title, url: canon }] }) }); }
       fs.writeFileSync(path.join(out, 'doc', 'index.html'), docHtml);
       actions += `<a class="pub-btn" href="${url}doc/">Đọc trực tuyến →</a>`;
     }
@@ -675,7 +706,8 @@ for (const sec of pubSections) {
       label: esc(sec.label), secTitle: esc(sec.title), secUrl, title: esc(is.title), meta: esc([is.number ? 'Số ' + is.number : '', fmtDate(is.date)].filter(Boolean).join(' · ')),
       desc: esc(is.teaser || is.desc), cover: is.cover && showCover ? `<img class="pub-cover" src="${url}${encodeURI(is.cover)}" alt="Bìa ${esc(is.title)}" decoding="async">` : '',
       draft: is.published ? '' : '<div class="pub-draft">BẢN NHÁP — chỉ bạn có đường dẫn này mới xem được. Đổi <b>trang-thai: cong-bo</b> trong info.txt để công bố.</div>',
-      actions, pages: pagesHtml, footer: pubFooter }));
+      actions, pages: pagesHtml, footer: pubFooter, jsonld: pubLd({ canonical: SITE + url, name: is.title, description: desc, image: og, date: is.date, article: true,
+        crumbs: [{ name: 'Trang chủ', url: abs('') }, { name: sec.title, url: SITE + secUrl }, { name: is.title, url: SITE + url }] }) }));
     if (is.published) { pubUrls.push({ loc: SITE + url, lastmod: is.date }); if (is.html) pubUrls.push({ loc: SITE + url + 'doc/', lastmod: is.date }); }
   }
   const metaOf = (is) => esc([is.number ? 'Số ' + is.number : '', fmtDate(is.date)].filter(Boolean).join(' · '));
@@ -688,7 +720,8 @@ for (const sec of pubSections) {
     ? `<section class="edition-list"><div class="pub-label">THƯ VIỆN ẤN PHẨM</div><div class="pub-grid${showCover ? '' : ' pub-list'}">${cards}</div></section>`
     : `<section class="edition-empty"><div class="pub-label">THƯ VIỆN ẤN PHẨM</div><h2>Chưa có ấn phẩm được công bố</h2><p>Các kỳ phát hành sẽ xuất hiện tại đây cùng ảnh bìa, ngày phát hành và đường dẫn đọc hoặc tải về.</p></section>`;
   write(`${sec.path}/index.html`, fill(tplPubIndex, { ...common, nav: navHtml(sec.navKey), pageTitle: esc(sec.pageTitle), description: esc(sec.description),
-    canonical: SITE + secUrl, ogImage: abs('assets/images/og/trang-chu.jpg'), label: esc(sec.label), title: esc(sec.title), intro: esc(sec.description), library, footer: pubFooter }));
+    canonical: SITE + secUrl, ogImage: abs('assets/images/og/trang-chu.jpg'), label: esc(sec.label), title: esc(sec.title), intro: esc(sec.description), library, footer: pubFooter,
+    jsonld: pubLd({ canonical: SITE + secUrl, name: sec.pageTitle, description: sec.description, pageType: 'CollectionPage', crumbs: [{ name: 'Trang chủ', url: abs('') }, { name: sec.title, url: SITE + secUrl }] }) }));
   pubUrls.push({ loc: SITE + secUrl });
 }
 
@@ -703,7 +736,8 @@ const ytCards = ytData.videos.map((v, i) => {
 write('youtube/index.html', fill(tplPubIndex, { ...common, nav: navHtml('nav_youtube'), pageTitle: esc(`YouTube | ${au.name}`), description: esc(`Video phân tích bất động sản trên kênh YouTube @nguyenanhtu.kienphat, mỗi video có link xem trực tiếp.`),
   canonical: abs('youtube/'), ogImage: abs('assets/images/og/trang-chu.jpg'), label: esc('VIDEO · KÊNH @NGUYENANHTU.KIENPHAT'), title: esc('YouTube'),
   intro: esc(`Các video trên kênh YouTube của ${au.name}. Bấm vào từng video để xem trực tiếp trên YouTube.`),
-  library: `<section class="edition-list"><div class="pub-label">DANH SÁCH VIDEO</div><div class="pub-grid">${ytCards}</div></section>`, footer: pubFooter }));
+  library: `<section class="edition-list"><div class="pub-label">DANH SÁCH VIDEO</div><div class="pub-grid">${ytCards}</div></section>`, footer: pubFooter,
+  jsonld: pubLd({ canonical: abs('youtube/'), name: `YouTube | ${au.name}`, description: `Video phân tích bất động sản trên kênh YouTube @nguyenanhtu.kienphat, mỗi video có link xem trực tiếp.`, pageType: 'CollectionPage', crumbs: [{ name: 'Trang chủ', url: abs('') }, { name: 'YouTube', url: abs('youtube/') }] }) }));
 pubUrls.push({ loc: abs('youtube/') });
 
 // ── SEO: sitemap, robots; hosting: _headers (Cloudflare Pages / Netlify)
