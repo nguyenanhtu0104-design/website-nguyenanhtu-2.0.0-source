@@ -2,6 +2,11 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.100.0 · 16/12/2026 — Imperia Sensa Park: giỏ hàng 27 căn và chính sách mới
+- **Tú chọn phương án A:** bảng tính chọn đúng mã căn đang mở bán, giá niêm yết từng căn.
+- Công thức theo CSBH từ 25/11/2026 (ưu đãi trừ nối tiếp, VAT trừ tiền sử dụng đất, 5 phương thức); lõi ở `tinh.js`, kiểm bằng `node tests/sensa-bang-tinh.mjs`.
+- Bài: thay giá rumor bằng giá giỏ hàng, bỏ Early Bird hết hạn, thêm ưu đãi tri ân 1,5% và 48 giờ 1%.
+
 ## 2.99.0 · 16/12/2026 — Norton Park: giá và ưu đãi dự kiến 13/12/2026
 - **Tú chọn phương án 1:** đưa chính sách và giá trung bình tòa B2 lên, ghi "dự kiến 13/12/2026".
 - Ưu đãi mới: sự kiện 2% (B1, B2, B3), thêm 4% (B2, B3, 200 giao dịch đầu), miễn phí quản lý 12 tháng; tổng tối đa 17%. Các ưu đãi trừ nối tiếp.
