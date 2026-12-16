@@ -8428,7 +8428,7 @@
     "slug": "solaria-rise",
     "status": "stub",
     "title": "Solaria Rise",
-    "subtitle": "Waterpoint · Căn hộ cao tầng · 698 căn · Giao dự kiến 2027",
+    "subtitle": "Waterpoint · Căn hộ cao tầng · 698 căn · Giao dự kiến từ 09/2027",
     "icon": "🌅",
     "category": "du-an-chon-loc",
     "parent": "water-point",
@@ -8439,11 +8439,11 @@
       "nam-long",
       "dang-cap-nhat"
     ],
-    "description": "Solaria Rise là phân khu căn hộ 4 tháp, 698 căn của Waterpoint (Nam Long), cạnh Central Park 25 ha, giá dự kiến từ khoảng 1,5 tỷ chưa VAT.",
+    "description": "Solaria Rise, 4 tháp 698 căn trong Waterpoint: giá và 5 phương thức thanh toán 12/2026, đóng 5% khi ký, tiện ích, xe buýt, bảng tính.",
     "thumbnail": "solaria-rise/01",
     "heroImage": "solaria-rise/01",
     "publishedDate": "2026-12-11",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-16",
     "author": "nguyen-anh-tu",
     "content": "content/articles/solaria-rise.html",
     "relatedArticles": [
@@ -8453,7 +8453,7 @@
       "park-village"
     ],
     "seoTitle": "Solaria Rise Waterpoint: Giá, Chính Sách, Bảng Tính",
-    "seoDescription": "Solaria Rise là phân khu căn hộ 4 tháp, 698 căn của Waterpoint (Nam Long), cạnh Central Park 25 ha, giá dự kiến từ khoảng 1,5 tỷ chưa VAT.",
+    "seoDescription": "Solaria Rise, 4 tháp 698 căn trong Waterpoint: giá và 5 phương thức thanh toán 12/2026, đóng 5% khi ký, tiện ích, xe buýt, bảng tính.",
     "ogImage": "assets/images/og/solaria-rise.jpg",
     "section": "🏛️ Waterpoint · Phân khu",
     "accent": "#b05040",
@@ -8469,12 +8469,12 @@
         "l": "phân khu · cạnh Central Park 25 ha"
       },
       {
-        "n": "1,5 tỷ",
-        "l": "giá dự kiến từ (studio, chưa VAT)"
+        "n": "~1,5 tỷ",
+        "l": "studio, gồm VAT, trả nhanh"
       },
       {
-        "n": "09/2027",
-        "l": "bàn giao dự kiến"
+        "n": "5%",
+        "l": "khi ký HĐMB · giao từ 09/2027"
       }
     ]
   },

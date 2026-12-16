@@ -2,6 +2,15 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 16/12/2026 — Solaria Rise: giá, chính sách 12/2026, bảng tính nhập đơn giá
+- **Tú gửi** tài liệu bán hàng 15/12/2026 (86 trang), chọn phương án A: cập nhật bài và bảng tính, gỡ giá cũ; phần vay BS02 làm theo bản tính mẫu; bảng tính có ô tự nhập đơn giá.
+- Bảng tính `solaria-rise-bang-tinh`: lõi riêng `tinh.js` (thôi dùng `ban-tinh.js` của Nam Mekong), 5 phương thức Nhanh, Chuẩn, Giãn, BS01, BS02, hai bảng giá; nhập đơn giá hoặc tổng giá, hai ô tự tính qua lại theo diện tích; dòng tiền vay từng năm (7% trong 24 tháng, ân hạn gốc, sau đó gốc chia đều). `tests/solaria-bang-tinh.mjs` khớp từng đồng với bản tính mẫu của hai căn SRB-003.07 và SRB-014.05.
+- 30 mã trong giỏ hàng 01/12/2026 bỏ giá cũ (phiếu 17/09/2026), ghi "Liên hệ giá", chờ bảng giá mới. Có bảng giá thì thêm `gia1`, `gia2` cho từng căn trong `sr.json > can`.
+- Giá 2 khi khách không nhập: Giá 1 × 1,1208 (tỷ lệ trùng nhau ở hai căn mẫu), ghi rõ là ước tính.
+- Bài `solaria-rise`: viết lại mục giá, phương thức, tiện ích; thêm đậu xe, xe buýt từ 15/12/2026, trường học, bệnh viện; 8 ảnh mới `/22`–`/29`. Bỏ dẫn giải nguồn (§8.1A).
+- **Còn chờ Tú:** quà studio, 1PN+1 lấy 15 triệu theo bản tính mẫu (một trang khác ghi 25 triệu); mốc kết thúc hỗ trợ lãi BS02 (bản tính mẫu tính đủ 24 tháng đến 08/2030, trang chính sách ghi tối đa 31/08/2029); mức quà căn 3PN.
+- Không đưa lên web: chân dung khách hàng, thống kê khách đã mua, lộ trình và chỉ tiêu bán hàng.
+
 ## Nội dung · 15/12/2026 (2) — Altus City và nhà phát triển Frasers Property
 - **Tú giao** thêm dự án Altus City (gắn sao) vào vùng Vệ tinh sân bay Long Thành, lấy thông tin từ altuscity.com.vn, và thêm Frasers Property vào chương Giá trị cốt lõi.
 - Bài mới `altus-city` (khung 01–02; góc nhìn và thang điểm 03–04 chờ Tú), 11 ảnh từ trang dự án (tông ấm §8.4, bản đồ 50%), clip mở đầu `assets/clips/du-an/altus-city.mp4` (bản Tú gửi, 480×480).
