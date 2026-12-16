@@ -1444,7 +1444,7 @@ const TEN_KHU_DU = { ...TEN_KHU };
 const chinhSach = (khu) => (CS && CS.khu && CS.khu[khu]) || null;
 function canQuyMa(ma) { return CAN && CAN.can.find(x => x.ma === ma); }
 function canTuQuy(k) {
-  return { ma: k.ma, khu: k.phanKhu, toa: k.toa, tang: tangNhan(k.tang), so: k.can, loai: k.loai, thongThuy: k.thongThuy, timTuong: k.timTuong, k, ptDuoc: k.pt, mbIdx: mbViTri(k.phanKhu, k.toa, k.can, k.tang) };
+  return { ma: k.ma, khu: k.phanKhu, cs: k.khuCs || k.phanKhu, toa: k.toa, tang: tangNhan(k.tang), so: k.can, loai: k.loai, thongThuy: k.thongThuy, timTuong: k.timTuong, k, ptDuoc: k.pt, mbIdx: mbViTri(k.phanKhu, k.toa, k.can, k.tang) };
 }
 function mbViTri(khu, toa, so, tang) { const d = mbCua(khu, tang); return d ? d.can.findIndex(c => c.toa === toa && c.so === so) : -1; }
 function canTuMB(khu, i, tang) {
@@ -1486,18 +1486,18 @@ function soDoViTri(o) {
 }
 const btOpt = () => ({ ngayKy: state.bt.ngayKy || BT.homNay(), tyLeVay: state.bt.tyLeVay, laiSau: state.bt.laiSau, namVay: state.bt.namVay });
 function phieuCan(o, p, opt = btOpt()) {
-  const pol = chinhSach(o.khu); if (!pol || !o.k || !o.k.gia || !p) return null;
+  const pol = chinhSach(o.cs || o.khu); if (!pol || !o.k || !o.k.gia || !p) return null;
   return BT.phieu(o.k.gia, o.loai, pol, p, o.khongVat ? { ...opt, khongVat: o.khongVat } : opt);
 }
 // Giá cuối mọi phương thức còn hiệu lực của một căn (dùng ở thẻ căn, rổ giá, phiếu tham vấn)
 function giaCuoi(o, opt = btOpt()) {
-  const pol = chinhSach(o.khu); if (!pol || !o.k || !o.k.gia) return [];
+  const pol = chinhSach(o.cs || o.khu); if (!pol || !o.k || !o.k.gia) return [];
   const op = o.khongVat ? { ...opt, khongVat: o.khongVat } : opt;   // nhà phố: tiền sử dụng đất không chịu VAT
   return BT.ptttHieuLuc(pol, opt.ngayKy).filter(p => !o.ptDuoc || o.ptDuoc.includes(p.id)).map(p => ({ p, ph: BT.phieu(o.k.gia, o.loai, pol, p, op) }));
 }
 function goiBanTinh(o, ph) {
   const v = ph.canDoi.vay; if (!v) return '';
-  const pol = chinhSach(o.khu);
+  const pol = chinhSach(o.cs || o.khu);
   const p = { v: 1, src: { project: PROJECT + ' · ' + (TEN_KHU_DU[o.khu] || o.khu), unit: o.ma, method: 'Vay hỗ trợ lãi suất · ' + pol.ma },
     f: { limit: v.L, start: v.ngayGiaiNgan, months: Math.round(v.namVay * 12), method: 'emi', promo: 7, promoMonths: 12, floating: v.laiNam, grace: v.htlsThang, basis: 'monthly', due: 'anniv', repay: 'recast', rateMode: 'period', price: ph.gia.T, htls: v.htlsThang, htlsPct: 100 },
     tranches: [{ date: v.ngayGiaiNgan, amount: v.L }] };
@@ -1508,7 +1508,7 @@ function ttBadge(o) {
   return t === 'trong' ? `<span class="tt trong">${DA && DA.nhanThe && DA.nhanThe.trong ? esc(DA.nhanThe.trong) : 'Còn trống'}</span>` : t === 'coc' ? `<span class="tt coc">${DA && DA.roHang ? 'Đang lock' : 'Đã cọc'}</span>` : t === 'daban' ? '<span class="tt ban">Đã bán</span>' : '';
 }
 function canCard(o) {
-  const lay = layoutCua(o), pol = chinhSach(o.khu), chon = inCart('can:' + o.ma);
+  const lay = layoutCua(o), pol = chinhSach(o.cs || o.khu), chon = inCart('can:' + o.ma);
   const NT = (DA && DA.nhanThe) || {};   // nhãn thẻ căn của dự án thấp tầng
   let h = `<div class="card cancard" id="theCan"><p class="mute small">${esc(TEN_KHU_DU[o.khu] || o.khu)} · ${NT.vitri ? esc(NT.vitri.replace('{so}', o.so)) : `tầng ${esc(o.tang)} · căn ${esc(o.so)}`}</p>
     <h3>${esc(o.ma)} · ${esc(tenLoai(o.loai))}</h3>${ttBadge(o) ? `<p>${ttBadge(o)}</p>` : ''}`;
@@ -2566,13 +2566,13 @@ const vtTenToa = (t) => VTB.tenToa && VTB.tenToa[t] ? `Tháp ${VTB.tenToa[t]}` :
 function vtCardHtml(o) {
   const nf2 = (v) => v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const k = 'vt:' + o.ma, mau = o.mau, gh = o.gio;
-  const giaTxt = gh ? `${vtTy2(gh.p)} tỷ (niêm yết)` : o.gia ? `${vtTy(o.gia[0])}–${vtTy(o.gia[1])} tỷ` : '';
+  const giaTxt = gh ? `${vtTy2(gh.p)} tỷ (niêm yết)` : o.gia ? `${vtTy(o.gia[0])}${o.gia[1] !== o.gia[0] ? `–${vtTy(o.gia[1])}` : ''} tỷ` : '';
   const sub = `${o.loai} · ${nf2(o.san)} m²${giaTxt ? ' · ' + giaTxt : ''}`;
   const giaRows = gh ? `
     <tr><td>Giá niêm yết (chưa VAT, KPBT)</td><td class="r"><b>${vtTy2(gh.p)} tỷ</b></td></tr>
     <tr><td>Đơn giá</td><td class="r">${(gh.dg / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr/m²</td></tr>
     <tr><td>Tổng gồm VAT và KPBT</td><td class="r">${vtTy2(gh.tong)} tỷ</td></tr>`
-    : `<tr><td>Giá tham khảo</td><td class="r"><b>${o.gia ? `${vtTy(o.gia[0])} – ${vtTy(o.gia[1])} tỷ` : 'tư vấn báo giá'}</b></td></tr>`;
+    : `<tr><td>Giá tham khảo</td><td class="r"><b>${o.gia ? `${vtTy(o.gia[0])}${o.gia[1] !== o.gia[0] ? ` – ${vtTy(o.gia[1])}` : ''} tỷ` : 'tư vấn báo giá'}</b></td></tr>`;
   return `<div class="card" id="theVT"><h3 style="margin-top:0">Căn ${esc(o.ma)}</h3>
   <p class="mute small">${esc(vtTenToa(o.toa))} · tầng ${esc(vtTenTang(o.tang))} · mẫu ${esc(o.mauMa)}</p>
   ${gh ? `<p class="small"><span class="chip" aria-pressed="true">Đang mở bán · rổ hàng ${esc(VTB.gioNgay)}</span></p>` : ''}
@@ -2685,7 +2685,7 @@ function tenDuAnCart() {
 }
 function canCuaMuc(c) { return c.k.startsWith('can:') ? timCan(c.ma || c.k.slice(4)) : null; }
 function ptttCuaMuc(c, o) {
-  const pol = o && chinhSach(o.khu); if (!pol || !o.k || !o.k.gia) return null;
+  const pol = o && chinhSach(o.cs || o.khu); if (!pol || !o.k || !o.k.gia) return null;
   const ds = BT.ptttHieuLuc(pol, btOpt().ngayKy);
   return ds.find(p => p.id === c.pttt) || ds[0] || null;
 }
@@ -2763,7 +2763,7 @@ function thamVanHtml() {
     const opt = btOpt();
     h += `<p class="mute small">${state.cart.length} căn đã chọn. Đổi phương thức thanh toán của từng căn nếu cần, rồi bấm chat.</p><div class="tvds">`;
     h += state.cart.map(c => {
-      const o = canCuaMuc(c), pol = o && chinhSach(o.khu), coGia = o && o.k && o.k.gia && pol;
+      const o = canCuaMuc(c), pol = o && chinhSach(o.cs || o.khu), coGia = o && o.k && o.k.gia && pol;
       const p = coGia ? ptttCuaMuc(c, o) : null, ph = p ? phieuCan(o, p, opt) : null;
       return `<div class="tv"><div class="tv-d"><b>${esc(c.label)}</b><span class="mute small">${esc(c.sub || '')}</span></div>
         ${coGia ? `<label class="small">Phương thức<select data-tvpttt="${esc(c.k)}">${BT.ptttHieuLuc(pol, opt.ngayKy).map(x => `<option value="${esc(x.id)}"${p && p.id === x.id ? ' selected' : ''}>${esc(x.ten)} · ${tien(phieuCan(o, x, opt).gia.T)}</option>`).join('')}</select></label>

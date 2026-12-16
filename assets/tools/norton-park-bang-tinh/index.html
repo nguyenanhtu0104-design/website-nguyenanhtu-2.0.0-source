@@ -466,6 +466,11 @@ table.sched tbody td:nth-child(2){color:rgba(255,255,255,.7);font-size:12px}
   <div class="ck-grid" id="ck-grid"></div>
   <div style="margin-top:16px"><span class="lbl">Chính sách booking sớm — chiết khấu 1% (áp dụng cho cả 5 PT, tính sau điều chỉnh PT)</span>
     <div class="radio-group horizontal" id="grp-bk"><button class="opt-btn active-ck" onclick="setBK(true)">Áp dụng CK 1%</button><button class="opt-btn" onclick="setBK(false)">Không áp dụng</button></div></div>
+  <div style="margin-top:16px"><span class="lbl">Chiết khấu sự kiện 2% — tòa B1, B2, B3 (khách booking sớm)</span>
+    <div class="radio-group horizontal" id="grp-ev"><button class="opt-btn active-ck" onclick="setEV(true)">Áp dụng CK 2%</button><button class="opt-btn" onclick="setEV(false)">Không áp dụng</button></div></div>
+  <div style="margin-top:16px"><span class="lbl">Chiết khấu sự kiện thêm 4% — tòa B2, B3, 200 giao dịch đầu tiên (không áp dụng B1)</span>
+    <div class="radio-group horizontal" id="grp-ex"><button class="opt-btn active-ck" onclick="setEX(true)">Áp dụng CK 4%</button><button class="opt-btn" onclick="setEX(false)">Không áp dụng</button></div></div>
+  <div class="inp-note" style="margin-top:12px;font-size:12px">Miễn phí quản lý 12 tháng cho khách ký HĐMB thuộc 1.000 booking đầu tiên.</div>
   <div style="margin-top:16px"><span class="lbl">Xem bảng tính theo phương thức</span>
     <div class="radio-group horizontal" id="grp-pt"></div></div>
   <div class="sum-box" id="sum-box"></div>
@@ -511,7 +516,8 @@ table.sched tbody td:nth-child(2){color:rgba(255,255,255,.7);font-size:12px}
   <b>(*) Điều kiện &amp; điều khoản:</b> giá bán và các phương thức thanh toán chỉ mang tính chất tham khảo, không phải cam kết chính thức; mọi thông tin có thể thay đổi theo quyết định cuối cùng của Chủ đầu tư. Tiến độ chính thức nêu cụ thể tại hợp đồng.<br>
   <b>(**)</b> VAT và phí bảo trì có thể điều chỉnh theo quy định pháp luật tại thời điểm ký hợp đồng.<br>
   <b>Mốc thời gian:</b> các tháng trong bảng được suy ra từ khoảng cách (3 / 6 / 9 / 17 / 23 tháng) ghi trên bảng chính sách, tính từ mốc ký HĐMB dự kiến T12/2026.<br>
-  <b>Giá min – max theo loại căn:</b> lấy từ bảng giá rumor (tin thị trường, <b>chưa phải báo giá chính thức</b> của Chủ đầu tư): giá sau chiết khấu 6% (CK thanh toán chuẩn 5% + booking sớm 1%), trước VAT &amp; phí bảo trì, chưa gồm chiết khấu mở bán, không gồm căn sân vườn, bàn giao hoàn thiện. Giá thực tế của từng căn do Chủ đầu tư công bố.<br>
+  <b>Tòa B2:</b> giá trung bình theo loại căn, dự kiến 13/12/2026, sau ưu đãi 12% của thanh toán chuẩn.<br>
+  <b>Giá min – max tòa B1, B3:</b> lấy từ bảng giá rumor (tin thị trường, <b>chưa phải báo giá chính thức</b> của Chủ đầu tư): giá sau chiết khấu 6% (CK thanh toán chuẩn 5% + booking sớm 1%), trước VAT &amp; phí bảo trì, chưa gồm chiết khấu mở bán, không gồm căn sân vườn, bàn giao hoàn thiện. Giá thực tế của từng căn do Chủ đầu tư công bố.<br>
   <b>Thanh toán vay (PT 05):</b> không chiết khấu giá; chủ đầu tư hỗ trợ lãi suất tối đa 10% trong vòng 24 tháng. Ngân hàng giải ngân 75% giá bán; khả năng được duyệt và hạn mức do ngân hàng quyết định theo chính sách tín dụng.
 </div>
 <div class="footer-note">Norton Park · Bảng tính phương thức thanh toán · Số liệu theo bảng chính sách 5 phương thức (ký HĐMB dự kiến T12/2026, bàn giao dự kiến T09/2029)</div>
@@ -629,7 +635,7 @@ function setMode(m){
 // Đơn vị: tỷ đồng · giá SAU CK 6% (CK PT 01 5% + booking sớm 1%), TRƯỚC VAT & KPBT · chưa gồm CK mở bán · không gồm căn sân vườn · bàn giao hoàn thiện
 // dt = khoảng diện tích tim tường (m²) · p = [giá min, giá max]
 const RUM={
- B2:{st:{dt:[42.1,42.3],p:[2.7,3.0]},pn1:{dt:[50.7,50.9],p:[3.2,3.6]},pn2:{dt:[66.4,79.4],p:[4.1,5.6]},pn3:{dt:[95.4,95.9],p:[6.0,6.5]}},
+ B2:{st:{dt:[42.1,42.3],p:[2.79,2.79],tb:1},pn1:{dt:[50.7,50.9],p:[3.31,3.31],tb:1},pn2:{dt:[66.4,79.4],p:[4.72,4.72],tb:1},pn3:{dt:[95.4,95.9],p:[6.03,6.03],tb:1}},
  B3:{pn1:{dt:[50.5,50.9],p:[3.3,3.7]},pn2:{dt:[72.5,77.1],p:[4.6,5.7]},pn3:{dt:[95.4,113.8],p:[6.3,8.1]},dx:{dt:[156.1,156.1],p:[10.9,10.9]}},
  B1:{pn1:{dt:[50.5,51.1],p:[3.4,3.7]},pn2:{dt:[72.2,87.2],p:[4.8,6.8]},pn3:{dt:[95.4,107.0],p:[6.5,8.0]}}};
 const RUM_CAT={st:'Studio',pn1:'1 phòng ngủ',pn2:'2 phòng ngủ',pn3:'3 phòng ngủ',dx:'Duplex'};
@@ -659,8 +665,9 @@ function rumTowers(base,cat){
 // đơn giá = giá ÷ diện tích cùng đầu khoảng (min÷min, max÷max); đơn giá niêm yết = nhập ÷ (1 − 5%), nhập = sau-CK ÷ (1 − 1%)
 // cách tính đơn giá: 'dai' = giá ÷ diện tích cùng đầu khoảng (mặc định) · 'bang' = giá trong bảng ÷ diện tích căn đang chọn (giá căn = đúng giá min/max của bảng)
 function rumCalc(tw,cat,area){
-  const row=RUM[tw][cat],pp=[0,1].map(i=>row.p[i]*1e9/(st.rumMode==='bang'?area:row.dt[i]));
-  const inp=pp.map(x=>r(x/(1-RUM_BK)/1000)*1000);
+  const row=RUM[tw][cat],pp=[0,1].map(i=>row.p[i]*1e9/(st.rumMode==='bang'||row.tb?area:row.dt[i]));
+  const hs=(1-RUM_BK)*(row.tb?.98*.96:1);
+  const inp=pp.map(x=>r(x/hs/1000)*1000);
   const lst=inp.map(x=>r(x/(1-RUM_PT1)));
   return {row,inp,lst,after:pp.map(x=>x*area),list:lst.map(x=>x*area)};
 }
@@ -687,20 +694,22 @@ function rumRender(){
   const b=$('rum-box'),R=st.rum,T='<div class="rum-t">💰 Cách tính giá</div>';
   if(!R){b.style.display='none';b.innerHTML='';return;}
   b.style.display='';
-  const md=`<div class="rum-tw"><button class="opt-btn${st.rumMode==='tay'?' active-ck':''}" onclick="rumMode('tay')">① Nhập giá tay (như cũ)</button><button class="opt-btn${st.rumMode==='dai'?' active-ck':''}" onclick="rumMode('dai')">② Rumor min–max · theo dải diện tích</button><button class="opt-btn${st.rumMode==='bang'?' active-ck':''}" onclick="rumMode('bang')">③ Rumor min–max · giá bảng ÷ diện tích căn</button></div>`;
-  if(st.rumMode==='tay'){b.innerHTML=T+md+'<div class="rum-n" style="margin-top:0">Nhập đơn giá/m² hoặc giá căn ở các ô bên dưới, như bản trước. Chọn ② hoặc ③ để lấy giá min – max theo loại căn từ bảng giá rumor (tin thị trường, chưa phải báo giá chính thức).</div>';return;}
+  const md=`<div class="rum-tw"><button class="opt-btn${st.rumMode==='tay'?' active-ck':''}" onclick="rumMode('tay')">① Nhập giá tay (như cũ)</button><button class="opt-btn${st.rumMode==='dai'?' active-ck':''}" onclick="rumMode('dai')">② Giá tham khảo · theo dải diện tích</button><button class="opt-btn${st.rumMode==='bang'?' active-ck':''}" onclick="rumMode('bang')">③ Giá tham khảo · giá bảng ÷ diện tích căn</button></div>`;
+  if(st.rumMode==='tay'){b.innerHTML=T+md+'<div class="rum-n" style="margin-top:0">Nhập đơn giá/m² hoặc giá căn ở các ô bên dưới, như bản trước. Chọn ② hoặc ③ để lấy giá min – max theo loại căn (tòa B2: giá trung bình dự kiến 13/12; B1, B3: giá rumor). Chưa phải báo giá chính thức.</div>';return;}
   if(!R.cat){b.innerHTML=T+md+'<div class="rum-n" style="margin-top:0">Loại căn này (sân vườn, duplex sân vườn, shop thương mại) <b>chưa có trong bảng giá rumor</b> — nhập đơn giá/m² ở ô bên dưới.</div>';return;}
   const c=rumCalc(R.tw,R.cat,R.area),row=c.row,single=row.p[0]===row.p[1]&&row.dt[0]===row.dt[1];
   const ty=x=>(x/1e9).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2})+' tỷ';
   const dt=x=>x.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
   const tw=R.tws.length>1?`Tòa: ${R.tws.map(t=>`<button class="opt-btn${t===R.tw?' active-ck':''}" onclick="rumTower('${t}')">${t}</button>`).join('')}`:`Tòa <b style="color:var(--wht)">${R.tw}</b>${R.fixed?' (theo mã căn)':''}`;
   const rows=(single?[0]:[0,1]).map(i=>`<div class="rum-row"><div class="k">${single?'Giá':(i?'Giá max':'Giá min')}</div>
-    <div class="v">${ty(c.after[i])}<span class="s">giá sau CK 6%, chưa VAT &amp; KPBT</span></div>
+    <div class="v">${ty(c.after[i])}<span class="s">${row.tb?'giá trung bình sau ưu đãi 12%':'giá sau CK 6%'}, chưa VAT &amp; KPBT</span></div>
     <div class="v">${fmtS(c.lst[i])} đ/m²<span class="s">đơn giá niêm yết · giá niêm yết căn ≈ ${ty(c.list[i])}</span></div>
     <button class="${st.rumPick===i?'on':''}" onclick="applyRum(${i})">${st.rumPick===i?'✓ Đang dùng':'Dùng '+(single?'giá này':(i?'giá max':'giá min'))}</button></div>`).join('');
   const how=st.rumMode==='bang'
     ?`Cách tính: đơn giá = giá min / max trong bảng ÷ diện tích căn đang chọn (${R.area.toLocaleString('vi-VN')} m²), nên giá căn đúng bằng giá trong bảng rumor dù diện tích căn khác dải.`
     :`Cách tính: đơn giá = giá ÷ diện tích cùng đầu khoảng (min ÷ min, max ÷ max), áp cho diện tích căn đang chọn (${R.area.toLocaleString('vi-VN')} m²).`;
+  if(row.tb){b.innerHTML=T+`<div class="rum-tw"><b style="color:var(--wht)">${RUM_CAT[R.cat]}</b> · ${tw}</div>${md}${rows}
+  <div class="rum-n">Tòa B2: giá trung bình theo loại căn, dự kiến 13/12/2026, sau ưu đãi 12% của thanh toán chuẩn (5% + 1% + 2% + 4%), chưa VAT &amp; KPBT, không gồm căn sân vườn. Người nước ngoài: giá cao hơn 6%. Giá căn cụ thể theo tầng, hướng, view.</div>`;return;}
   b.innerHTML=T+`<div class="rum-tw"><b style="color:var(--wht)">${RUM_CAT[R.cat]}</b> · ${tw}</div>${md}${rows}
   <div class="rum-n">Bảng rumor: tòa ${R.tw} · ${RUM_CAT[R.cat].toLowerCase()} · tim tường ${dt(row.dt[0])}${single?'':' – '+dt(row.dt[1])} m² · ${row.p[0].toLocaleString('vi-VN',{minimumFractionDigits:1})}${single?'':' – '+row.p[1].toLocaleString('vi-VN',{minimumFractionDigits:1})} tỷ (sau CK 6% = CK PT 01 5% + booking sớm 1%, trước VAT &amp; KPBT, chưa gồm CK mở bán, bàn giao hoàn thiện).<br>
   ${how} Đơn giá niêm yết = giá sau CK ÷ (1 − 1%) ÷ (1 − 5%), đúng công thức của bảng tính; căn cụ thể (tầng, hướng, view) có thể nằm ngoài khoảng này.</div>`;
@@ -721,7 +730,7 @@ function onMau(v){
 }
 // ── STATE ──
 const st={unit:'',type:'',area:0,ppm:0,price:3_000_000_000,priceManual:true,sample:true,
-  vat:.10,kpbt:.02,ckPT:[.05,.01,.02,.10,0],pt:0,bk:true,mau:null,loc:null,rum:null,rumPick:null,rumMode:'tay'};
+  vat:.10,kpbt:.02,ckPT:[.05,.01,.02,.10,0],pt:0,bk:true,ev:true,ex:true,mau:null,loc:null,rum:null,rumPick:null,rumMode:'tay'};
 
 // ── INPUTS ──
 function autoPriceValue(){return (st.area>0&&st.ppm>0)?r(st.ppm*st.area):0;}
@@ -757,6 +766,12 @@ function setBK(on){
   document.querySelectorAll('#grp-bk .opt-btn').forEach((b,j)=>b.classList.toggle('active-ck',(j===0)===on));
   recalc();
 }
+function mark(id,on){document.querySelectorAll('#'+id+' .opt-btn').forEach((b,j)=>b.classList.toggle('active-ck',(j===0)===on));}
+function setEV(on){st.ev=on;mark('grp-ev',on);rumRender();recalc();}
+function setEX(on){st.ex=on;mark('grp-ex',on);rumRender();recalc();}
+// tòa đang xem: theo giá tham khảo hoặc theo mã căn đã nhập; '' = chưa xác định
+function towerNow(){if(st.rum&&st.rum.tw)return st.rum.tw;const m=/^B[123]/.exec(st.unit||'');return m?m[0]:'';}
+const exOn=()=>st.ex&&towerNow()!=='B1';
 function onCKPT(el,i){st.ckPT[i]=Math.min(Math.max(parseDec(el.value),0),50)/100;recalc();}
 
 function setPT(i){
@@ -778,6 +793,8 @@ function compute(pt){
   if(pt===0){const amt=L-st.price;if(amt!==0||p1>0)steps.push({id:'pt',label:`CK PT 01 (${pc(p1)})`,pct:p1,amt,before:run,after:st.price});run=st.price;}
   else if(p!==0){const amt=r(run*p);steps.push({id:'pt',label:`CK PT ${SC[pt].no} (${pc(p)})`,pct:p,amt,before:run,after:run-amt});run-=amt;}
   if(st.bk){const amt=r(run*.01);steps.push({id:'bk',label:'CK booking sớm (1%)',pct:.01,amt,before:run,after:run-amt});run-=amt;}
+  if(st.ev){const amt=r(run*.02);steps.push({id:'ev',label:'CK sự kiện B1, B2, B3 (2%)',pct:.02,amt,before:run,after:run-amt});run-=amt;}
+  if(exOn()){const amt=r(run*.04);steps.push({id:'ex',label:'CK sự kiện B2, B3 · 200 giao dịch đầu (4%)',pct:.04,amt,before:run,after:run-amt});run-=amt;}
   const A=run,B=r(A*st.kpbt),C=r(A*st.vat),D=A+B+C;
   return {inp:st.price,list:L,unitList,steps,A,B,C,D,totalDisc:L-A};
 }
@@ -884,7 +901,7 @@ function renderPanel(i){
   // tab badge + nút CK
   $(`tab-b-${i}`).textContent=(bank?`Vay ${pc(S.pctBank)}`:`${nInst} đợt`)+(ckp!==0?` · ${adjText(i)}`:'');
   $(`grp-ck-${i}`).textContent=adjText(i);
-  {const Rr=compute(i);$(`ck-res-${i}`).innerHTML=`<div class="a">Giá cuối (chưa VAT &amp; KPBT)${st.bk?' · sau CK 1%':''}</div><div class="v">${fmtS(Rr.A)} đ</div><div class="t">Gồm VAT + KPBT: <b>${fmtS(Rr.D)} đ</b></div>`;}
+  {const Rr=compute(i);$(`ck-res-${i}`).innerHTML=`<div class="a">Giá cuối (chưa VAT &amp; KPBT)${st.bk||st.ev||exOn()?' · sau các CK ưu đãi':''}</div><div class="v">${fmtS(Rr.A)} đ</div><div class="t">Gồm VAT + KPBT: <b>${fmtS(Rr.D)} đ</b></div>`;}
 }
 
 function renderCompare(){

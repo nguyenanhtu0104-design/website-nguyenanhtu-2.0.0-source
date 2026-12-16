@@ -2,6 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.99.0 · 16/12/2026 — Norton Park: giá và ưu đãi dự kiến 13/12/2026
+- **Tú chọn phương án 1:** đưa chính sách và giá trung bình tòa B2 lên, ghi "dự kiến 13/12/2026".
+- Ưu đãi mới: sự kiện 2% (B1, B2, B3), thêm 4% (B2, B3, 200 giao dịch đầu), miễn phí quản lý 12 tháng; tổng tối đa 17%. Các ưu đãi trừ nối tiếp.
+- Bảng tính: thêm hai lựa chọn 2% và 4% (tự bỏ 4% với tòa B1); tòa B2 dùng giá trung bình.
+- Sa bàn dự án: 240 căn tiêu chuẩn B2 theo giá trung bình; B1 dùng chính sách không có 4% (`khuCs`). Sa bàn vùng: giá B2 mới.
+- Bài `norton-park`: bảng ưu đãi, bảng giá B2, giữ giá rumor cho B1, B3; gỡ ảnh chính sách cũ (ghi 14%).
+
 ## 2.98.0 · 16/12/2026 — Khôi phục phần bị đè, công bố 3 bài, menu phân khu
 - Khôi phục: tên Metronas và trang The Orbis, nhãn ↳ Sarene/Savila, sao Sala (bị gói 2315 đè); 17 logo chủ đầu tư; bài "Bắt Đáy Hay Nắm Giữ Giá Trị Lõi?".
 - **Tú chốt công bố** sau khi dò trùng CH.01–03: hai bài VIFC và bài "Bắt Đáy".
