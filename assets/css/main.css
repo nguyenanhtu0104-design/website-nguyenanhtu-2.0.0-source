@@ -189,6 +189,8 @@ body{
   color:#ddd8ce;flex:1;line-height:1.35;
 }
 .art-row:hover .art-title{color:#f0ebe0}
+.art-title.has-logo{display:flex;align-items:center;gap:10px}
+.dev-logo{flex:none;width:62px;height:36px;object-fit:contain;box-sizing:border-box;padding:4px 6px;background:#fff;border-radius:7px}
 .art-title.is-star{font-size:22px;font-weight:700;color:#e6c47a}
 .art-row:hover .art-title.is-star{color:#f0d9a0}
 .art-row-star{transition:border-color .18s,box-shadow .18s}

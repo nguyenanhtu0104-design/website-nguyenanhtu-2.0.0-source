@@ -585,8 +585,8 @@ ${groupsHtml}`;
 const S = { star: 'border:1px solid rgba(200,153,58,.55);color:#e6c47a;background:rgba(200,153,58,.08)', norm: 'border:1px solid var(--border-2);color:var(--text-2);background:rgba(255,255,255,.02)' };
 function chapterHtml(c) {
   const rows = c.items.map((it) => {
-    const a = bySlug.get(it.article); const t = `${a.icon ? a.icon + ' ' : ''}${esc(a.title)}`;
-    if (c.layout !== 'zones') return `<a class="art-row xl-b" href="${artUrl(a.slug)}"><div class="art-title">${t}</div><div class="art-sub">${esc(a.subtitle)}</div><div class="art-arrow">›</div></a>`;
+    const a = bySlug.get(it.article); const t = `${a.logo ? `<img class="dev-logo" src="${BASE}${a.logo}" alt="" loading="lazy" decoding="async"> ` : a.icon ? a.icon + ' ' : ''}${esc(a.title)}`;
+    if (c.layout !== 'zones') return `<a class="art-row xl-b" href="${artUrl(a.slug)}"><div class="art-title${a.logo ? ' has-logo' : ''}">${t}</div><div class="art-sub">${esc(a.subtitle)}</div><div class="art-arrow">›</div></a>`;
     const hl = it.highlight ? ' style="border-color:rgba(200,153,58,.25);background:rgba(200,153,58,.04)"' : '';
     const star = it.star ? ' <span style="color:#c8993a;font-size:13px">⭐</span>' : '';
     let row = `<a class="art-row xl-b" href="${artUrl(a.slug)}"${hl}><div style="font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--muted);width:22px;flex-shrink:0">${esc(it.num || '')}</div><div style="flex:1;min-width:0"><div class="art-title">${t}${star}</div><div class="art-sub">${esc(a.subtitle)}</div></div><div class="art-arrow">›</div></a>`;

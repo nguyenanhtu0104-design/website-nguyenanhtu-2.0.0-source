@@ -2,6 +2,11 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.97.0 · 16/12/2026 — Logo chủ đầu tư ở chương 05
+- **Tú giao:** thay icon emoji của các chủ đầu tư trong chương "Giá Trị Cốt Lõi Nhà Phát Triển BĐS" bằng logo thương hiệu (đủ 17/17).
+- Logo do Tú gửi, xử lý thành WebP cắt viền trắng, nằm ở `assets/images/logos/<slug>.webp`; khai trong `data/articles.json` bằng trường `logo`. Bài nào có `logo` thì trang chủ vẽ ảnh thay emoji (`scripts/build.mjs`), nền trắng bo góc (`.dev-logo` trong `main.css`). Ô tìm kiếm và đầu bài vẫn dùng emoji.
+- Keppel Land và Vinhomes dùng bản logo Tú gửi lại (nền sạch).
+
 ## Nội dung · 15/12/2026 (2) — Altus City và nhà phát triển Frasers Property
 - **Tú giao** thêm dự án Altus City (gắn sao) vào vùng Vệ tinh sân bay Long Thành, lấy thông tin từ altuscity.com.vn, và thêm Frasers Property vào chương Giá trị cốt lõi.
 - Bài mới `altus-city` (khung 01–02; góc nhìn và thang điểm 03–04 chờ Tú), 11 ảnh từ trang dự án (tông ấm §8.4, bản đồ 50%), clip mở đầu `assets/clips/du-an/altus-city.mp4` (bản Tú gửi, 480×480).

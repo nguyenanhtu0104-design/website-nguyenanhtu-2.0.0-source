@@ -2922,7 +2922,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_gamuda"
-    }
+    },
+    "logo": "assets/images/logos/gamuda-land.webp"
   },
   {
     "id": "dev_vinhomes",
@@ -2975,7 +2976,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_vinhomes"
-    }
+    },
+    "logo": "assets/images/logos/vinhomes.webp"
   },
   {
     "id": "dev_sungroup",
@@ -3027,7 +3029,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_sungroup"
-    }
+    },
+    "logo": "assets/images/logos/sun-group.webp"
   },
   {
     "id": "dev_capitaland",
@@ -3080,7 +3083,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_capitaland"
-    }
+    },
+    "logo": "assets/images/logos/capitaland.webp"
   },
   {
     "id": "frasers_property",
@@ -3128,7 +3132,8 @@
         "n": "113 ha",
         "l": "Altus City, Long Thành"
       }
-    ]
+    ],
+    "logo": "assets/images/logos/frasers-property.webp"
   },
   {
     "id": "dev_becamex",
@@ -3164,7 +3169,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_becamex"
-    }
+    },
+    "logo": "assets/images/logos/becamex-tokyu.webp"
   },
   {
     "id": "dev_refico",
@@ -3195,7 +3201,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_refico"
-    }
+    },
+    "logo": "assets/images/logos/refico.webp"
   },
   {
     "id": "dev_sonkim",
@@ -3228,7 +3235,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_sonkim"
-    }
+    },
+    "logo": "assets/images/logos/son-kim-land.webp"
   },
   {
     "id": "dev_masterise",
@@ -3281,7 +3289,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_masterise"
-    }
+    },
+    "logo": "assets/images/logos/masterise-homes.webp"
   },
   {
     "id": "dev_angia",
@@ -3314,7 +3323,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_angia"
-    }
+    },
+    "logo": "assets/images/logos/an-gia-group.webp"
   },
   {
     "id": "dev_fusion",
@@ -3345,7 +3355,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_fusion"
-    }
+    },
+    "logo": "assets/images/logos/fusion.webp"
   },
   {
     "id": "dev_gs",
@@ -3379,7 +3390,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_gs"
-    }
+    },
+    "logo": "assets/images/logos/gs-e-c.webp"
   },
   {
     "id": "dev_trungthu",
@@ -3410,7 +3422,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_trungthu"
-    }
+    },
+    "logo": "assets/images/logos/trung-thuy-group.webp"
   },
   {
     "id": "dev_keppel",
@@ -3443,7 +3456,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_keppel"
-    }
+    },
+    "logo": "assets/images/logos/keppel-land.webp"
   },
   {
     "id": "dev_dqm",
@@ -3478,7 +3492,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_dqm"
-    }
+    },
+    "logo": "assets/images/logos/dai-quang-minh.webp"
   },
   {
     "id": "dev_skyworld",
@@ -3509,7 +3524,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_skyworld"
-    }
+    },
+    "logo": "assets/images/logos/skyworld-development.webp"
   },
   {
     "id": "vifc",
@@ -6416,7 +6432,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "dev_huongviet"
-    }
+    },
+    "logo": "assets/images/logos/huong-viet.webp"
   },
   {
     "id": "celesta_gold",
