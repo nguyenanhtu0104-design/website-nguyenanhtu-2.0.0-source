@@ -2,10 +2,13 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
-## Nội dung · 15/12/2026 — Metronas, The Orbis, nhãn đang triển khai
-- Đổi tên The Metropolis thành **Metronas** ở bài Metronas, vùng Thủ Thiêm, Nghị định 249, bảng dự án vùng trung tâm và bản đồ dự án TP.HCM. Địa chỉ `/cam-nang/the-metropolis/` giữ nguyên, chuyển hướng cũ không đổi.
-- Thêm **The Orbis** (bài stub, phân khu con của Metronas, có sao). Bài chờ nội dung.
-- Vùng Thủ Thiêm: Sala Đại Quang Minh có sao; Sarene và Savila hiển thị "↳ … · đang triển khai" ngay dưới Sala. Chip chưa lồng nhau vì giao diện chưa đổi.
+## Nội dung · 15/12/2026 (2) — Altus City và nhà phát triển Frasers Property
+- **Tú giao** thêm dự án Altus City (gắn sao) vào vùng Vệ tinh sân bay Long Thành, lấy thông tin từ altuscity.com.vn, và thêm Frasers Property vào chương Giá trị cốt lõi.
+- Bài mới `altus-city` (khung 01–02; góc nhìn và thang điểm 03–04 chờ Tú), 11 ảnh từ trang dự án (tông ấm §8.4, bản đồ 50%), clip mở đầu `assets/clips/du-an/altus-city.mp4` (bản Tú gửi, 480×480).
+- Bài mới `frasers-property`: nguồn gốc, mốc lịch sử, bốn mảng tại Việt Nam, SWOT. Phần khuyến nghị của nhà tư vấn chờ Tú.
+- **Tú chọn số liệu:** chủ đầu tư ghi theo trang chính thức (Frasers Property, thành viên TCC Group), không ghi liên doanh hay pháp nhân của Altus City; đất chỉ ghi kết quả đấu giá 02/10/2025; có mặt tại Việt Nam từ 1995; mốc thành lập 1980, không dùng "hơn 100 năm". Không ghi số lượng 7.000 sản phẩm, kích thước lô và lịch nhận booking vì trang chính thức không có.
+- `vung-ve-tinh-san-bay-long-thanh`: thêm thẻ Altus City. Menu: CH.04 đếm lại còn 19 vùng, 88 dự án (nhãn cũ ghi 81 và 79, đếm thực tế trước đó là 87); CH.05 lên 17 chủ đầu tư.
+- Bản đồ dự án: ghim Altus City theo toạ độ trên trang dự án, để "vị trí ước lượng" cho tới khi Tú gửi ghim. Form nhận tài liệu: thêm Altus City.
 
 ## 2.96.0 · 15/12/2026 — Sarene: mặt bằng tầng, mã căn, layout theo tài liệu bán hàng 28/09/2026
 - **Tú gửi "DỰ ÁN SARENE - SALA.pdf"** (28/09/2026, mới hơn tờ giới thiệu 21/05/2026) để chốt số căn mỗi sàn. Lấy theo file này: tháp A 9 căn, B 8, C 3, D 4 (tầng 5); mã C là Edition E2, mã D là Edition E1; toàn dự án 493 căn hộ, 60 căn hộ khối đế.
