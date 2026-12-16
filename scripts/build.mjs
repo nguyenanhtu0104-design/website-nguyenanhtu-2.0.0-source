@@ -263,6 +263,27 @@ function renderContent(h) {
   if (BASE !== '/') h = h.replace(/(href|data-href)="\/cam-nang\//g, `$1="${BASE}cam-nang/`);
   return h;
 }
+/* Menu phân khu (Tú chốt 16/12/2026): trang dự án có phân khu và các trang phân khu cùng dùng một danh sách.
+   Nhóm lấy từ "nhom" (nếu có), không thì từ "stage" trong articles.json: da | dang | sap (trống = chưa rõ). */
+const PK_STAGES = [['dang', 'Đang triển khai'], ['sap', 'Sắp triển khai'], ['da', 'Đã bàn giao'], ['', 'Chưa rõ giai đoạn']];
+const isHubProject = (p) => p && p.category === 'du-an-chon-loc' && p.parent;
+const kidsOf = (slug) => articles.filter((x) => x.parent === slug && x.status !== 'archived');
+function phanKhu(a) {
+  let hub = isHubProject(a) && kidsOf(a.slug).length ? a : null;
+  if (!hub && isHubProject(bySlug.get(a.parent))) hub = bySlug.get(a.parent);
+  if (!hub) return '';
+  const kids = kidsOf(hub.slug);
+  const link = (x, cls, text) => `<a class="${cls}${x.slug === a.slug ? ' on' : ''}${x.status === 'stub' ? ' is-stub' : ''}" href="${artUrl(x.slug)}"${x.slug === a.slug ? ' aria-current="page"' : ''}><b>${esc(text)}</b>${x.status === 'stub' ? '<small>đang cập nhật</small>' : ''}</a>`;
+  /* Dự án có trường "nhom" (vd Blanca City chia theo loại sản phẩm) thì nhóm theo đó, giữ thứ tự xuất hiện. */
+  const byType = kids.some((x) => x.nhom);
+  const heads = byType ? [...new Set(kids.map((x) => x.nhom || 'Chưa phân loại'))].map((n) => [n, n]) : PK_STAGES;
+  const groups = heads.map(([key, label]) => {
+    const list = kids.filter((x) => (byType ? x.nhom || 'Chưa phân loại' : x.stage || '') === key);
+    return list.length ? `<div class="pk-group"><div class="pk-stage">${esc(label)}</div>${list.map((x) => link(x, 'pk-item', x.title)).join('')}</div>` : '';
+  }).join('');
+  const search = kids.length >= 5 ? '<input type="search" class="pk-search" placeholder="Tìm phân khu…" aria-label="Tìm phân khu">' : '';
+  return `\n    <nav id="pkNav" class="aside-card" aria-label="Phân khu ${esc(hub.title)}"><div class="aside-ttl">Phân khu · ${kids.length}</div>${link({ ...hub, status: 'published' }, 'pk-item pk-hub', `Tổng thể ${hub.title}`)}${search}<div class="pk-list">${groups}<p class="pk-none" hidden>Không tìm thấy phân khu.</p></div></nav>`;
+}
 /* Trang dự án: gắn id cho vạch chia mục, dựng thanh điều hướng nổi, chèn dải số liệu (facts) dưới tiêu đề. */
 function decorate(a, h, withCta) {
   const secs = [];
@@ -300,10 +321,11 @@ function decorate(a, h, withCta) {
     });
   }
   let aside = '';
-  if (toc || withCta) {
+  const pk = phanKhu(a);
+  if (toc || withCta || pk) {
     const tocCard = toc ? `\n    <nav id="asideNav" class="aside-card${tocCls}" aria-label="Mục lục"><div class="aside-ttl">Nội dung bài</div>${toc}</nav>` : '';
     const ctaCard = withCta ? `\n    <div class="aside-card aside-cta"><div class="aside-ttl">Tư vấn dự án</div><p>${esc(au.name)} · ERA Vietnam<br>Tư vấn trực tiếp, không áp lực.</p><a class="cta-call" href="tel:${au.phone.replace('+84', '0')}">Gọi ${esc(au.phoneDisplay)}</a><a class="cta-zalo" href="${esc(au.zalo)}" target="_blank" rel="noopener">Nhắn Zalo</a></div>` : '';
-    aside = `  <aside id="pAside" aria-label="Mục lục và liên hệ">${tocCard}${ctaCard}\n  </aside>\n`;
+    aside = `  <aside id="pAside" aria-label="Mục lục và liên hệ">${pk}${tocCard}${ctaCard}\n  </aside>\n`;
   }
   if (a.facts && a.facts.length) {
     const strip = `\n<div class="knums p-facts" role="list" aria-label="Số liệu chính">${a.facts.map((f) => `<div class="knum" role="listitem"><div class="knum-n">${esc(f.n)}</div><div class="knum-l">${esc(f.l)}</div></div>`).join('')}</div>\n`;

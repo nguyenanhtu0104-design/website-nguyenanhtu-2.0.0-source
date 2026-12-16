@@ -2922,7 +2922,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_gamuda"
-    }
+    },
+    "logo": "assets/images/logos/gamuda-land.webp"
   },
   {
     "id": "dev_vinhomes",
@@ -2975,7 +2976,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_vinhomes"
-    }
+    },
+    "logo": "assets/images/logos/vinhomes.webp"
   },
   {
     "id": "dev_sungroup",
@@ -3027,7 +3029,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_sungroup"
-    }
+    },
+    "logo": "assets/images/logos/sun-group.webp"
   },
   {
     "id": "dev_capitaland",
@@ -3080,7 +3083,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_capitaland"
-    }
+    },
+    "logo": "assets/images/logos/capitaland.webp"
   },
   {
     "id": "frasers_property",
@@ -3128,7 +3132,8 @@
         "n": "113 ha",
         "l": "Altus City, Long Thành"
       }
-    ]
+    ],
+    "logo": "assets/images/logos/frasers-property.webp"
   },
   {
     "id": "dev_becamex",
@@ -3164,7 +3169,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_becamex"
-    }
+    },
+    "logo": "assets/images/logos/becamex-tokyu.webp"
   },
   {
     "id": "dev_refico",
@@ -3195,7 +3201,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_refico"
-    }
+    },
+    "logo": "assets/images/logos/refico.webp"
   },
   {
     "id": "dev_sonkim",
@@ -3228,7 +3235,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_sonkim"
-    }
+    },
+    "logo": "assets/images/logos/son-kim-land.webp"
   },
   {
     "id": "dev_masterise",
@@ -3281,7 +3289,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_masterise"
-    }
+    },
+    "logo": "assets/images/logos/masterise-homes.webp"
   },
   {
     "id": "dev_angia",
@@ -3314,7 +3323,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_angia"
-    }
+    },
+    "logo": "assets/images/logos/an-gia-group.webp"
   },
   {
     "id": "dev_fusion",
@@ -3345,7 +3355,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_fusion"
-    }
+    },
+    "logo": "assets/images/logos/fusion.webp"
   },
   {
     "id": "dev_gs",
@@ -3379,7 +3390,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_gs"
-    }
+    },
+    "logo": "assets/images/logos/gs-e-c.webp"
   },
   {
     "id": "dev_trungthu",
@@ -3410,7 +3422,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_trungthu"
-    }
+    },
+    "logo": "assets/images/logos/trung-thuy-group.webp"
   },
   {
     "id": "dev_keppel",
@@ -3443,7 +3456,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_keppel"
-    }
+    },
+    "logo": "assets/images/logos/keppel-land.webp"
   },
   {
     "id": "dev_dqm",
@@ -3478,7 +3492,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_dqm"
-    }
+    },
+    "logo": "assets/images/logos/dai-quang-minh.webp"
   },
   {
     "id": "dev_skyworld",
@@ -3509,7 +3524,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "dev_skyworld"
-    }
+    },
+    "logo": "assets/images/logos/skyworld-development.webp"
   },
   {
     "id": "vifc",
@@ -5930,14 +5946,15 @@
     "legacy": {
       "source": "v64",
       "panelId": "sora_gardens_2"
-    }
+    },
+    "stage": "da"
   },
   {
     "id": "sora_gardens_3",
     "slug": "sora-gardens-3",
     "status": "stub",
     "title": "Sora Gardens 3",
-    "subtitle": "Phân khu Garden City · Đang cập nhật",
+    "subtitle": "Phân khu Garden City · Chưa triển khai",
     "icon": "🌸",
     "category": "du-an-chon-loc",
     "parent": "garden-city-tokyu",
@@ -5950,7 +5967,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-10-01",
-    "updatedDate": "2026-10-01",
+    "updatedDate": "2026-12-16",
     "author": "nguyen-anh-tu",
     "content": "content/articles/sora-gardens-3.html",
     "relatedArticles": [],
@@ -5963,7 +5980,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "sora_gardens_3"
-    }
+    },
+    "stage": "sap"
   },
   {
     "id": "midori_the_view",
@@ -5996,7 +6014,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "midori_the_view"
-    }
+    },
+    "stage": "da"
   },
   {
     "id": "midori_the_glory",
@@ -6029,7 +6048,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "midori_the_glory"
-    }
+    },
+    "stage": "da"
   },
   {
     "id": "midori_the_ten",
@@ -6062,14 +6082,15 @@
     "legacy": {
       "source": "v64",
       "panelId": "midori_the_ten"
-    }
+    },
+    "stage": "dang"
   },
   {
     "id": "midori_the_nest",
     "slug": "midori-the-nest",
     "status": "stub",
     "title": "Midori The Nest",
-    "subtitle": "Phân khu Midori Park · Đang cập nhật",
+    "subtitle": "Phân khu Midori Park · Đang triển khai",
     "icon": "🪺",
     "category": "du-an-chon-loc",
     "parent": "midori-park",
@@ -6082,7 +6103,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-10-01",
-    "updatedDate": "2026-10-01",
+    "updatedDate": "2026-12-16",
     "author": "nguyen-anh-tu",
     "content": "content/articles/midori-the-nest.html",
     "relatedArticles": [],
@@ -6095,7 +6116,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "midori_the_nest"
-    }
+    },
+    "stage": "dang"
   },
   {
     "id": "palm_height",
@@ -6128,7 +6150,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "palm_height"
-    }
+    },
+    "stage": "da"
   },
   {
     "id": "palm_residence",
@@ -6161,7 +6184,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "palm_residence"
-    }
+    },
+    "stage": "da"
   },
   {
     "id": "palm_river",
@@ -6217,7 +6241,8 @@
         "l": "bàn giao dự kiến"
       }
     ],
-    "lead": true
+    "lead": true,
+    "stage": "dang"
   },
   {
     "id": "blanca_casa_villa",
@@ -6250,73 +6275,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "blanca_casa_villa"
-    }
-  },
-  {
-    "id": "blanca_beacon",
-    "slug": "blanca-beacon-tower",
-    "status": "stub",
-    "title": "Beacon Tower",
-    "subtitle": "Phân khu Blanca City · Vũng Tàu",
-    "icon": "🏢",
-    "category": "du-an-chon-loc",
-    "parent": "blanca-city",
-    "tags": [
-      "du-an-chon-loc",
-      "vung-kinh-te-bien",
-      "dang-cap-nhat"
-    ],
-    "description": "Phân tích chi tiết về dự án Beacon Tower đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
-    "publishedDate": "2026-10-01",
-    "updatedDate": "2026-10-01",
-    "author": "nguyen-anh-tu",
-    "content": "content/articles/blanca-beacon-tower.html",
-    "relatedArticles": [],
-    "seoTitle": "Beacon Tower — Phân khu Blanca City · Vũng Tàu",
-    "seoDescription": "Phân tích chi tiết về dự án Beacon Tower đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "ogImage": "assets/images/og/blanca-beacon-tower.jpg",
-    "section": "🏛️ Vùng Kinh Tế Biển · Vũng Tàu",
-    "accent": "#c06050",
-    "searchKeywords": "Beacon Tower Phân khu Blanca City · Vũng Tàu",
-    "legacy": {
-      "source": "v64",
-      "panelId": "blanca_beacon"
-    }
-  },
-  {
-    "id": "blanca_beachtro",
-    "slug": "blanca-beachtro-tower",
-    "status": "stub",
-    "title": "Beachtro Tower",
-    "subtitle": "Phân khu Blanca City · Vũng Tàu",
-    "icon": "🏖️",
-    "category": "du-an-chon-loc",
-    "parent": "blanca-city",
-    "tags": [
-      "du-an-chon-loc",
-      "vung-kinh-te-bien",
-      "dang-cap-nhat"
-    ],
-    "description": "Phân tích chi tiết về dự án Beachtro Tower đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
-    "publishedDate": "2026-10-01",
-    "updatedDate": "2026-10-01",
-    "author": "nguyen-anh-tu",
-    "content": "content/articles/blanca-beachtro-tower.html",
-    "relatedArticles": [],
-    "seoTitle": "Beachtro Tower — Phân khu Blanca City · Vũng Tàu",
-    "seoDescription": "Phân tích chi tiết về dự án Beachtro Tower đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "ogImage": "assets/images/og/blanca-beachtro-tower.jpg",
-    "section": "🏛️ Vùng Kinh Tế Biển · Vũng Tàu",
-    "accent": "#c06050",
-    "searchKeywords": "Beachtro Tower Phân khu Blanca City · Vũng Tàu",
-    "legacy": {
-      "source": "v64",
-      "panelId": "blanca_beachtro"
-    }
+    },
+    "nhom": "Thấp tầng: nhà phố, biệt thự song lập, đơn lập, grand villa"
   },
   {
     "id": "blanca_b123",
@@ -6349,7 +6309,76 @@
     "legacy": {
       "source": "v64",
       "panelId": "blanca_b123"
-    }
+    },
+    "nhom": "Căn hộ dịch vụ"
+  },
+  {
+    "id": "blanca_beacon",
+    "slug": "blanca-beacon-tower",
+    "status": "stub",
+    "title": "Beacon Tower",
+    "subtitle": "Phân khu Blanca City · Vũng Tàu",
+    "icon": "🏢",
+    "category": "du-an-chon-loc",
+    "parent": "blanca-city",
+    "tags": [
+      "du-an-chon-loc",
+      "vung-kinh-te-bien",
+      "dang-cap-nhat"
+    ],
+    "description": "Phân tích chi tiết về dự án Beacon Tower đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
+    "publishedDate": "2026-10-01",
+    "updatedDate": "2026-10-01",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/blanca-beacon-tower.html",
+    "relatedArticles": [],
+    "seoTitle": "Beacon Tower — Phân khu Blanca City · Vũng Tàu",
+    "seoDescription": "Phân tích chi tiết về dự án Beacon Tower đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "ogImage": "assets/images/og/blanca-beacon-tower.jpg",
+    "section": "🏛️ Vùng Kinh Tế Biển · Vũng Tàu",
+    "accent": "#c06050",
+    "searchKeywords": "Beacon Tower Phân khu Blanca City · Vũng Tàu",
+    "legacy": {
+      "source": "v64",
+      "panelId": "blanca_beacon"
+    },
+    "nhom": "Căn hộ ở"
+  },
+  {
+    "id": "blanca_beachtro",
+    "slug": "blanca-beachtro-tower",
+    "status": "stub",
+    "title": "Beachtro Tower",
+    "subtitle": "Phân khu Blanca City · Vũng Tàu",
+    "icon": "🏖️",
+    "category": "du-an-chon-loc",
+    "parent": "blanca-city",
+    "tags": [
+      "du-an-chon-loc",
+      "vung-kinh-te-bien",
+      "dang-cap-nhat"
+    ],
+    "description": "Phân tích chi tiết về dự án Beachtro Tower đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
+    "publishedDate": "2026-10-01",
+    "updatedDate": "2026-10-01",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/blanca-beachtro-tower.html",
+    "relatedArticles": [],
+    "seoTitle": "Beachtro Tower — Phân khu Blanca City · Vũng Tàu",
+    "seoDescription": "Phân tích chi tiết về dự án Beachtro Tower đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "ogImage": "assets/images/og/blanca-beachtro-tower.jpg",
+    "section": "🏛️ Vùng Kinh Tế Biển · Vũng Tàu",
+    "accent": "#c06050",
+    "searchKeywords": "Beachtro Tower Phân khu Blanca City · Vũng Tàu",
+    "legacy": {
+      "source": "v64",
+      "panelId": "blanca_beachtro"
+    },
+    "nhom": "Căn hộ ở"
   },
   {
     "id": "blanca_b567",
@@ -6382,7 +6411,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "blanca_b567"
-    }
+    },
+    "nhom": "Chưa phân loại"
   },
   {
     "id": "dev_huongviet",
@@ -6416,7 +6446,8 @@
     "legacy": {
       "source": "v64",
       "panelId": "dev_huongviet"
-    }
+    },
+    "logo": "assets/images/logos/huong-viet.webp"
   },
   {
     "id": "celesta_gold",
@@ -6466,7 +6497,8 @@
         "n": "Q4/2027",
         "l": "bàn giao dự kiến"
       }
-    ]
+    ],
+    "stage": "dang"
   },
   {
     "id": "muc_tieu_metro_hcm_2030",
@@ -6634,7 +6666,8 @@
         "l": "bàn giao dự kiến Zone 1–4"
       }
     ],
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "the_aqua",
@@ -6684,7 +6717,8 @@
         "l": "dòng Grand Villa"
       }
     ],
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "park_village",
@@ -6738,7 +6772,8 @@
         "l": "đất tối thiểu mỗi căn"
       }
     ],
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "tod_la_gi_loi_giai_do_thi_viet_nam",
@@ -6784,6 +6819,41 @@
     "legacy": null
   },
   {
+    "id": "bat_day_hay_nam_giu_gia_tri_loi",
+    "slug": "bat-day-hay-nam-giu-gia-tri-loi",
+    "status": "published",
+    "title": "Bắt Đáy Hay Nắm Giữ Giá Trị Lõi?",
+    "subtitle": "Giá rẻ thuộc về giao dịch, giá trị tốt thuộc về tài sản",
+    "icon": "⚓",
+    "category": "tu-duy-dau-tu",
+    "parent": null,
+    "tags": [
+      "tu-duy-dau-tu",
+      "gia-tri-loi",
+      "chu-ky-thi-truong"
+    ],
+    "description": "Không cần mua đúng đáy, nhưng phải hiểu mình mua gì: phân biệt giá và giá trị, ba lớp giá trị, ba nguyên tắc và phép thử 5 năm.",
+    "thumbnail": null,
+    "heroImage": null,
+    "publishedDate": "2026-12-05",
+    "updatedDate": "2026-12-05",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/bat-day-hay-nam-giu-gia-tri-loi.html",
+    "relatedArticles": [
+      "22-nguyen-tac-tu-duy-dau-tu-bds",
+      "dinh-kien-ve-dong-tien-bat-dong-san",
+      "thi-truong-dan-trai-nhung-rat-tap-trung",
+      "tod-la-gi-loi-giai-do-thi-viet-nam"
+    ],
+    "seoTitle": "Bắt Đáy Bất Động Sản Hay Nắm Giữ Giá Trị Lõi?",
+    "seoDescription": "Không cần mua đúng đáy, nhưng phải hiểu mình mua gì: phân biệt giá và giá trị, ba lớp giá trị, ba nguyên tắc và phép thử 5 năm.",
+    "ogImage": "assets/images/og/bat-day-hay-nam-giu-gia-tri-loi.jpg",
+    "section": "💡 Tư Duy Chiến Lược",
+    "accent": "#c89540",
+    "searchKeywords": "Bắt Đáy Hay Nắm Giữ Giá Trị Lõi? — Không cần mua đúng đáy, nhưng phải hiểu mình đang mua gì Một trong những tư tưởng quan trọng trong triết lý đầu tư của Warren Buffett là tập trung vào năng lực tạo ra giá trị của tài sản , thay vì cố đoán những biến động ngắn hạn của thị trường. Tư tưởng ấy không chỉ đúng với chứng khoán mà còn đặc biệt có ý nghĩa với bất động sản. Mua đúng đáy là năng lực phán đoán thị trường. Hiểu rõ thứ mình sở hữu là năng lực nhận diện giá trị. 📌 Luận điểm cốt lõi Giá rẻ là một đặc điểm của giao dịch. Giá trị tốt là một đặc điểm của tài sản. ⏳ 01. Đáy Là Một Khái Niệm Của Quá Khứ Trong mỗi chu kỳ bất động sản, nhà đầu tư thường dành nhiều thời gian cho những c",
+    "legacy": null
+  },
+  {
     "id": "global_city_soho",
     "slug": "global-city-soho",
     "status": "stub",
@@ -6814,7 +6884,8 @@
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "SOHO The Global City Masterise Homes Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "global_city_sola",
@@ -6847,7 +6918,8 @@
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "SOLA – Đảo Ánh Dương The Global City Masterise Homes Giao Q1/2027",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "masteri_grand_view",
@@ -6880,7 +6952,8 @@
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Masteri Grand View The Global City Masterise Homes Giao Q4/2026",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "masteri_cosmo_central",
@@ -6913,7 +6986,8 @@
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Masteri Cosmo Central (CT4) The Global City Masterise Homes Giao Q3/2028",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "masteri_park_place",
@@ -6946,7 +7020,8 @@
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Masteri Park Place (CT5) The Global City Masterise Homes Giao Q1/2028",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "lumiere_midtown",
@@ -6979,7 +7054,8 @@
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "LUMIÈRE Midtown The Global City Masterise Homes Giao Q3/2027",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "global_city_villa_oasis",
@@ -7012,7 +7088,8 @@
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Dinh thự Oasis The Global City Masterise Homes Chưa triển khai",
-    "legacy": null
+    "legacy": null,
+    "stage": "sap"
   },
   {
     "id": "grand_marina_lake_tower",
@@ -7045,7 +7122,8 @@
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Lake Tower (Marriott Residences) Saigon Grand Marina Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "grand_marina_sea_tower",
@@ -7078,7 +7156,8 @@
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Sea Tower (JW Marriott Residences) Saigon Grand Marina Đã khai trương",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "marina_central_tower",
@@ -7111,7 +7190,8 @@
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Marina Central Tower Saigon Grand Marina Đã vận hành",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "grand_marina_cove_tower",
@@ -7144,7 +7224,8 @@
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Cove Tower Saigon Grand Marina Đang triển khai",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "grand_marina_lagoon_tower",
@@ -7177,7 +7258,8 @@
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Lagoon Tower Saigon Grand Marina Đang triển khai",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "golden_river_the_aqua",
@@ -7210,7 +7292,8 @@
     "section": "🏛️ Vinhomes Golden River · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "The Aqua Vinhomes Golden River Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "golden_river_the_luxury",
@@ -7243,7 +7326,8 @@
     "section": "🏛️ Vinhomes Golden River · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "The Luxury Vinhomes Golden River Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "golden_river_the_victoria",
@@ -7276,7 +7360,8 @@
     "section": "🏛️ Vinhomes Golden River · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "The Victoria Vinhomes Golden River Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "vinhomes_golden_river",
@@ -7343,7 +7428,8 @@
     "seoDescription": "Masteri Cosmo Central Nexus (CT3) là phân khu căn hộ cao tầng của The Global City, hiện đang triển khai.",
     "seoTitle": "Masteri Cosmo Central Nexus (CT3) — The Global City",
     "searchKeywords": "Masteri Cosmo Central Nexus (CT3) The Global City Masterise Homes Đang triển khai",
-    "updatedDate": "2026-12-11"
+    "updatedDate": "2026-12-11",
+    "stage": "dang"
   },
   {
     "id": "lumiere_plus",
@@ -7376,7 +7462,8 @@
     "seoDescription": "LUMIÈRE Plus (CT6) là phân khu căn hộ hạng sang của The Global City, chưa triển khai.",
     "seoTitle": "LUMIÈRE Plus (CT6) — The Global City",
     "searchKeywords": "LUMIÈRE Plus (CT6) The Global City Masterise Homes Chưa triển khai",
-    "updatedDate": "2026-11-03"
+    "updatedDate": "2026-11-03",
+    "stage": "sap"
   },
   {
     "id": "global_city_ct1",
@@ -7409,7 +7496,8 @@
     "section": "🏛️ The Global City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "CT1 The Global City Masterise Homes Chưa triển khai",
-    "legacy": null
+    "legacy": null,
+    "stage": "sap"
   },
   {
     "id": "global_city_ct2",
@@ -7459,7 +7547,8 @@
         "n": "Q3/2029",
         "l": "bàn giao dự kiến"
       }
-    ]
+    ],
+    "stage": "dang"
   },
   {
     "id": "celesta_rise",
@@ -7492,7 +7581,8 @@
     "section": "🏛️ Celesta City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Celesta Rise Celesta City Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "celesta_heights",
@@ -7525,7 +7615,8 @@
     "section": "🏛️ Celesta City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Celesta Heights Celesta City Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "celesta_avenue",
@@ -7558,7 +7649,8 @@
     "section": "🏛️ Celesta City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Celesta Avenue Celesta City Đang xây dựng",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "celesta_prime",
@@ -7591,7 +7683,8 @@
     "section": "🏛️ Celesta City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Celesta Prime Celesta City Chưa triển khai",
-    "legacy": null
+    "legacy": null,
+    "stage": "sap"
   },
   {
     "id": "celesta_city",
@@ -7660,7 +7753,8 @@
     "section": "🏛️ Dragon City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Dragon Hill 1 Dragon City Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "dragon_hill_2",
@@ -7693,7 +7787,8 @@
     "section": "🏛️ Dragon City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Dragon Hill 2 Dragon City Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "dragon_park_1",
@@ -7726,7 +7821,8 @@
     "section": "🏛️ Dragon City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Dragon Park 1 Dragon City Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "essensia_sky",
@@ -7759,7 +7855,8 @@
     "section": "🏛️ Dragon City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Essensia Sky Dragon City Đang triển khai",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "essensia_broadway",
@@ -7792,7 +7889,8 @@
     "section": "🏛️ Dragon City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Essensia Broadway Dragon City Đang triển khai",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "essensia_parkway",
@@ -7825,7 +7923,8 @@
     "section": "🏛️ Dragon City · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Essensia Parkway Dragon City Đang triển khai",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "dragon_city",
@@ -7895,7 +7994,8 @@
     "section": "🏛️ Mizuki Park · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Flora Mizuki Mizuki Park Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "mizuki_valora",
@@ -7928,7 +8028,8 @@
     "section": "🏛️ Mizuki Park · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Valora Mizuki Mizuki Park Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "mizuki_valora_island",
@@ -7961,7 +8062,8 @@
     "section": "🏛️ Mizuki Park · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Valora Island Mizuki Park Đã bàn giao",
-    "legacy": null
+    "legacy": null,
+    "stage": "da"
   },
   {
     "id": "mizuki_flora_panorama",
@@ -7994,7 +8096,8 @@
     "section": "🏛️ Mizuki Park · Phân khu",
     "accent": "#b05040",
     "searchKeywords": "Flora Panorama Mizuki Park Đang cập nhật",
-    "legacy": null
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "mizuki_park",
@@ -8162,7 +8265,7 @@
   {
     "id": "vifc_quy_che_van_hanh_tien_do_2026",
     "slug": "vifc-quy-che-van-hanh-tien-do-2026",
-    "status": "stub",
+    "status": "published",
     "title": "VIFC — Mục Tiêu & Cấu Trúc Bộ Quy Chế",
     "subtitle": "Bài tổng · trung tâm tài chính quốc tế gỡ nút thắt nào",
     "icon": "💹",
@@ -8179,7 +8282,7 @@
     "thumbnail": "vifc-quy-che-van-hanh-tien-do-2026/01",
     "heroImage": "vifc-quy-che-van-hanh-tien-do-2026/01",
     "publishedDate": "2026-11-04",
-    "updatedDate": "2026-11-04",
+    "updatedDate": "2026-12-16",
     "author": "nguyen-anh-tu",
     "content": "content/articles/vifc-quy-che-van-hanh-tien-do-2026.html",
     "relatedArticles": [
@@ -8218,7 +8321,7 @@
   {
     "id": "vifc_cap_nhat_ky_1_thang_11_2026",
     "slug": "vifc-cap-nhat-ky-1-thang-11-2026",
-    "status": "stub",
+    "status": "published",
     "title": "VIFC Kỳ 1 — Tháng 11/2026",
     "subtitle": "Quy chế đã thông qua · thành viên · tiến độ vật lý",
     "icon": "🗓️",
@@ -8236,7 +8339,7 @@
     "thumbnail": "vifc-cap-nhat-ky-1-thang-11-2026/01",
     "heroImage": "vifc-cap-nhat-ky-1-thang-11-2026/01",
     "publishedDate": "2026-11-04",
-    "updatedDate": "2026-11-04",
+    "updatedDate": "2026-12-16",
     "author": "nguyen-anh-tu",
     "content": "content/articles/vifc-cap-nhat-ky-1-thang-11-2026.html",
     "relatedArticles": [
@@ -8377,7 +8480,7 @@
     "author": "nguyen-anh-tu",
     "relatedArticles": [],
     "legacy": null,
-    "title": "The Metropolis",
+    "title": "Metronas",
     "subtitle": "Ốc đảo xanh giữa lòng đô thị, ngay cửa ngõ siêu nhà ga Thủ Thiêm",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
@@ -8387,12 +8490,44 @@
     ],
     "description": "Khu đô thị phức hợp 10 ha cạnh ga Thủ Thiêm do SonKim Land phát triển, giai đoạn 1 hai tòa 53–60 tầng, dự kiến mở bán quý 1/2027.",
     "content": "content/articles/the-metropolis.html",
-    "seoTitle": "The Metropolis: Khu Đô Thị Phức Hợp Cạnh Ga Thủ Thiêm",
+    "seoTitle": "Metronas: Khu Đô Thị Phức Hợp Cạnh Ga Thủ Thiêm",
     "seoDescription": "Khu đô thị phức hợp 10 ha cạnh ga Thủ Thiêm do SonKim Land phát triển, giai đoạn 1 hai tòa 53–60 tầng, dự kiến mở bán quý 1/2027.",
     "ogImage": "assets/images/og/the-metropolis.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#c8993a",
-    "searchKeywords": "The Metropolis SonKim Land ga Thủ Thiêm TOD 5.0 Mai Chí Thọ Saigon Broadway The East Valley 10 ha 53 tầng 60 tầng Thủ Thiêm Long Thành metro số 2"
+    "searchKeywords": "Metronas SonKim Land ga Thủ Thiêm TOD 5.0 Mai Chí Thọ Saigon Broadway The East Valley 10 ha 53 tầng 60 tầng Thủ Thiêm Long Thành metro số 2"
+  },
+  {
+    "id": "the_orbis",
+    "slug": "the-orbis",
+    "status": "stub",
+    "title": "The Orbis",
+    "subtitle": "Phân khu con của Metronas, đang triển khai",
+    "icon": "",
+    "category": "du-an-chon-loc",
+    "parent": "the-metropolis",
+    "tags": [
+      "du-an-chon-loc",
+      "the-metropolis"
+    ],
+    "description": "Phân khu con của khu đô thị Metronas (Thủ Thiêm), đang triển khai. Trang đang được cập nhật.",
+    "thumbnail": null,
+    "heroImage": null,
+    "publishedDate": "2026-12-15",
+    "updatedDate": "2026-12-15",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/the-orbis.html",
+    "relatedArticles": [
+      "the-metropolis"
+    ],
+    "seoTitle": "The Orbis",
+    "seoDescription": "Phân khu con của khu đô thị Metronas (Thủ Thiêm), đang triển khai. Trang đang được cập nhật.",
+    "ogImage": "assets/images/og/the-orbis.jpg",
+    "section": "🏛️ Dự Án Chọn Lọc",
+    "accent": "#b05040",
+    "searchKeywords": "",
+    "legacy": null,
+    "stage": "dang"
   },
   {
     "id": "the_upper_east_saigon",
@@ -8476,7 +8611,8 @@
         "n": "5%",
         "l": "khi ký HĐMB · giao từ 09/2027"
       }
-    ]
+    ],
+    "stage": "dang"
   },
   {
     "id": "aquaria",
@@ -8532,7 +8668,8 @@
         "n": "2027",
         "l": "hoàn thành cụm Aqua 2C"
       }
-    ]
+    ],
+    "stage": "da"
   },
   {
     "id": "rivera",
@@ -8588,7 +8725,8 @@
         "n": "2027",
         "l": "hoàn thành cụm Rivera 1C"
       }
-    ]
+    ],
+    "stage": "da"
   },
   {
     "id": "the_pearl",
@@ -8644,7 +8782,8 @@
         "n": "2027",
         "l": "dự kiến hoàn thành"
       }
-    ]
+    ],
+    "stage": "dang"
   },
   {
     "id": "ehome_southgate",
@@ -8700,7 +8839,8 @@
         "n": "2021",
         "l": "ra mắt"
       }
-    ]
+    ],
+    "stage": "da"
   },
   {
     "id": "de_an_khu_cong_nghe_so_tap_trung_tp_hcm",
@@ -8786,7 +8926,8 @@
         "n": "Q4/2027",
         "l": "bàn giao dự kiến"
       }
-    ]
+    ],
+    "stage": "dang"
   },
   {
     "id": "savila_sala",
@@ -8842,6 +8983,7 @@
     "introClip": {
       "src": "assets/clips/du-an/savila-sala.mp4",
       "poster": "assets/clips/du-an/savila-sala.webp"
-    }
+    },
+    "stage": "dang"
   }
 ]

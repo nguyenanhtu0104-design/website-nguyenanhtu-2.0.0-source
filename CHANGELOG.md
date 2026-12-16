@@ -2,6 +2,24 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.98.0 · 16/12/2026 — Khôi phục phần bị đè, công bố 3 bài, menu phân khu
+- Khôi phục: tên Metronas và trang The Orbis, nhãn ↳ Sarene/Savila, sao Sala (bị gói 2315 đè); 17 logo chủ đầu tư; bài "Bắt Đáy Hay Nắm Giữ Giá Trị Lõi?".
+- **Tú chốt công bố** sau khi dò trùng CH.01–03: hai bài VIFC và bài "Bắt Đáy".
+- Menu phân khu ở cột phải (máy tính) và nút trượt từ phải (điện thoại), nhóm theo giai đoạn, có ô tìm.
+- Sửa nhãn "Đang cập nhật" ở 4 liên kết đã có bài.
+- **Tú chốt:** Sora Gardens 3 chưa triển khai, Midori The Nest đang triển khai; menu Blanca City nhóm theo loại sản phẩm (thấp tầng, căn hộ dịch vụ B1–B3, căn hộ ở Beacon và Beachtro); cụm B5–B7 chờ phân loại.
+- **Lưu ý:** gói cũ hơn gói mới nhất thì bỏ, không thả lên kho.
+
+## Nội dung · 15/12/2026 — Metronas, The Orbis, nhãn đang triển khai
+- Đổi tên The Metropolis thành **Metronas** ở bài Metronas, vùng Thủ Thiêm, Nghị định 249, bảng dự án vùng trung tâm và bản đồ dự án TP.HCM. Địa chỉ `/cam-nang/the-metropolis/` giữ nguyên, chuyển hướng cũ không đổi.
+- Thêm **The Orbis** (bài stub, phân khu con của Metronas, có sao). Bài chờ nội dung.
+- Vùng Thủ Thiêm: Sala Đại Quang Minh có sao; Sarene và Savila hiển thị "↳ … · đang triển khai" ngay dưới Sala. Chip chưa lồng nhau vì giao diện chưa đổi.
+
+## 2.97.0 · 16/12/2026 — Logo chủ đầu tư ở chương 05
+- **Tú giao:** thay icon emoji của các chủ đầu tư trong chương "Giá Trị Cốt Lõi Nhà Phát Triển BĐS" bằng logo thương hiệu (đủ 17/17).
+- Logo do Tú gửi, xử lý thành WebP cắt viền trắng, nằm ở `assets/images/logos/<slug>.webp`; khai trong `data/articles.json` bằng trường `logo`. Bài nào có `logo` thì trang chủ vẽ ảnh thay emoji (`scripts/build.mjs`), nền trắng bo góc (`.dev-logo` trong `main.css`). Ô tìm kiếm và đầu bài vẫn dùng emoji.
+- Keppel Land và Vinhomes dùng bản logo Tú gửi lại (nền sạch).
+
 ## Nội dung · 16/12/2026 — Solaria Rise: giá, chính sách 12/2026, bảng tính nhập đơn giá
 - **Tú gửi** tài liệu bán hàng 15/12/2026 (86 trang), chọn phương án A: cập nhật bài và bảng tính, gỡ giá cũ; phần vay BS02 làm theo bản tính mẫu; bảng tính có ô tự nhập đơn giá.
 - Bảng tính `solaria-rise-bang-tinh`: lõi riêng `tinh.js` (thôi dùng `ban-tinh.js` của Nam Mekong), 5 phương thức Nhanh, Chuẩn, Giãn, BS01, BS02, hai bảng giá; nhập đơn giá hoặc tổng giá, hai ô tự tính qua lại theo diện tích; dòng tiền vay từng năm (7% trong 24 tháng, ân hạn gốc, sau đó gốc chia đều). `tests/solaria-bang-tinh.mjs` khớp từng đồng với bản tính mẫu của hai căn SRB-003.07 và SRB-014.05.

@@ -245,3 +245,33 @@ requestAnimationFrame(function(){
 })();
 
 })();
+
+/* Menu phân khu: lọc theo tên; dưới 1100px chuyển vào ngăn trượt bên phải. */
+(function(){
+  var nav=document.getElementById('pkNav'); if(!nav) return;
+  var fold=function(s){ return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d'); };
+  var search=nav.querySelector('.pk-search');
+  if(search) search.addEventListener('input',function(){
+    var q=fold(search.value.trim()), found=0;
+    nav.querySelectorAll('.pk-group').forEach(function(g){
+      var n=0;
+      g.querySelectorAll('.pk-item').forEach(function(a){ var ok=fold(a.querySelector('b').textContent).indexOf(q)>-1; a.hidden=!ok; if(ok) n++; });
+      g.hidden=!n; found+=n;
+    });
+    nav.querySelector('.pk-none').hidden=found>0;
+  });
+  var home=nav.parentNode, next=nav.nextSibling;
+  var btn=document.createElement('button'); btn.type='button'; btn.id='pkBtn'; btn.textContent='☰ Phân khu'; btn.setAttribute('aria-expanded','false');
+  var drawer=document.createElement('div'); drawer.id='pkDrawer';
+  drawer.innerHTML='<div class="pk-panel" role="dialog" aria-modal="true" aria-label="Chọn phân khu"><button type="button" id="pkClose" aria-label="Đóng">✕</button></div>';
+  document.body.appendChild(btn); document.body.appendChild(drawer);
+  var panel=drawer.firstChild, close=panel.firstChild;
+  function show(on){ drawer.classList.toggle('on',on); btn.setAttribute('aria-expanded',String(on)); document.documentElement.style.overflow=on?'hidden':''; (on?close:btn).focus(); }
+  btn.addEventListener('click',function(){ show(true); });
+  close.addEventListener('click',function(){ show(false); });
+  drawer.addEventListener('click',function(e){ if(e.target===drawer) show(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&drawer.classList.contains('on')) show(false); });
+  var wide=window.matchMedia('(min-width:1100px)');
+  function place(){ if(wide.matches){ if(drawer.classList.contains('on')) show(false); home.insertBefore(nav,next); } else panel.appendChild(nav); }
+  wide.addEventListener('change',place); place();
+})();
