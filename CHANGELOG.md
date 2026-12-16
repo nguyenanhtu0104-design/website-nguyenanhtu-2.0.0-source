@@ -2,6 +2,9 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## Nội dung · 16/12/2026 — Trang chủ chỉ hiện dự án chính
+- **Tú chốt:** hàng tên dự án dưới mỗi vùng chỉ hiện dự án chính; phân khu (The Orbis, Sarene, Savila) chỉ nằm trong trang dự án và menu phân khu.
+
 ## 2.100.0 · 16/12/2026 — Imperia Sensa Park: giỏ hàng 27 căn và chính sách mới
 - **Tú chọn phương án A:** bảng tính chọn đúng mã căn đang mở bán, giá niêm yết từng căn.
 - Công thức theo CSBH từ 25/11/2026 (ưu đãi trừ nối tiếp, VAT trừ tiền sử dụng đất, 5 phương thức); lõi ở `tinh.js`, kiểm bằng `node tests/sensa-bang-tinh.mjs`.

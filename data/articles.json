@@ -8478,7 +8478,9 @@
     "publishedDate": "2026-12-10",
     "updatedDate": "2026-12-10",
     "author": "nguyen-anh-tu",
-    "relatedArticles": [],
+    "relatedArticles": [
+      "the-orbis"
+    ],
     "legacy": null,
     "title": "Metronas",
     "subtitle": "Ốc đảo xanh giữa lòng đô thị, ngay cửa ngõ siêu nhà ga Thủ Thiêm",

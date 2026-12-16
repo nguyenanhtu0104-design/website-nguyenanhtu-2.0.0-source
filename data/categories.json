@@ -87,7 +87,7 @@
   "icon": "🏛️",
   "title": "Dự Án Đã Chọn Lọc",
   "tagline": "19 vùng chức năng · 88 dự án · ⭐ vùng & dự án tác giả đề xuất",
-  "badge": "19 vùng · 88 dự án",
+  "badge": "19 vùng · 86 dự án",
   "layout": "zones",
   "items": [
    {
@@ -156,21 +156,8 @@
       "star": true
      },
      {
-      "article": "the-orbis",
-      "star": true,
-      "label": "↳ The Orbis · đang triển khai"
-     },
-     {
       "article": "sala-dai-quang-minh",
       "star": true
-     },
-     {
-      "article": "sarene-sala",
-      "label": "↳ Sarene · đang triển khai"
-     },
-     {
-      "article": "savila-sala",
-      "label": "↳ Savila · đang triển khai"
      }
     ]
    },
