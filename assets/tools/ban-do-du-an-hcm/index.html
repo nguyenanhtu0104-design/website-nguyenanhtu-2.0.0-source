@@ -188,6 +188,7 @@ html,body{overflow:hidden}
 #dgquery{padding:10px;border:1px solid #766345;border-radius:8px;margin:7px 0}
 #dglist button{border:0;border-bottom:1px solid var(--line);text-align:left;font-size:13px}
 #dglist button:hover,#dglist button.active{background:#403522}
+.dgdat{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px;line-height:1.35}.dgdat caption{text-align:left;font-weight:700;padding-bottom:3px}.dgdat th{font-weight:400;text-align:left;padding:2px 10px 2px 0}.dgdat td{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.dgdat .con th{padding-left:10px}.leaflet-popup-content .dgluu{margin:7px 0 0;font-size:11.5px;line-height:1.4;opacity:.8}
 #dglist b,.dgmark b{background:var(--ward);color:white;font:bold 12px Arial;border-radius:5px;padding:4px 6px}
 #dgstatus,[data-pane=dg] a{color:var(--gold);font-size:12px}
 .dgmark{pointer-events:none!important;white-space:nowrap;display:flex;justify-content:center;align-items:center}
@@ -296,7 +297,7 @@ html,body{overflow:hidden}
 <p class="note">TP.HCM dùng ký hiệu 1–168 theo <a target="_blank" rel="noopener" href="https://nguyenanhtu.vn/assets/tools/ban-do-quy-hoach/#05-he-thong-do-thi-nong-thon">tờ 05</a>. ĐN-001…095 và TN-001…096 là số tạm. Mã hành chính gồm 5 chữ số.</p>
 <input id="dgquery" type="search" placeholder="Tìm tên, ký hiệu hoặc mã hành chính…" aria-label="Tìm phường, xã, đặc khu">
 <div id="dgstatus" role="status"></div>
-<p class="note">Dữ liệu sau sáp nhập 2025 · <a href="https://github.com/thanglequoc/vietnamese-provinces-database" target="_blank" rel="noopener">Thang Le Quoc</a>. Ranh tham khảo, không dùng xác định ranh thửa.</p>
+<p class="note">Dữ liệu sau sáp nhập 2025 · <a href="https://github.com/thanglequoc/vietnamese-provinces-database" target="_blank" rel="noopener">Thang Le Quoc</a>. Ranh tham khảo, không dùng xác định ranh thửa. Nhấn một xã, phường của TP Đồng Nai để xem chỉ tiêu đất đến 2030 (Phụ lục XXVI, Quyết định 4079/QĐ-UBND ngày 19/11/2026).</p>
 <div id="dglist"></div>
 </section>
 <section class="pane note" data-pane="info" hidden>
@@ -750,11 +751,24 @@ $('regions').innerHTML=names.map((n,i)=>'<label style="--region:'+base[i]+'"><in
 const checks=[...$('regions').querySelectorAll('input')],enabled=i=>checks[i].checked;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
 function paint(w){return {color:w===selected?'#ffeb65':base[w.i],weight:w===selected?4:1.35,fillColor:w.c,fillOpacity:w===selected?.53:Number($('opacity').value)/100}}
+// Chỉ tiêu sử dụng đất 2030 từng xã/phường Đồng Nai (Phụ lục XXVI, QĐ 4079)
+let dat=null;
+function taiDat(xong){fetch('chi-tieu-dat-75.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{dat=d;xong()}).catch(()=>{})}
+function info(w){
+ let h='<strong>'+w.no+' · '+w.n+'</strong><br>'+names[w.i]+(w.i?' · Số tạm':' · Tờ 05')+'<br>Mã '+w.id;
+ const v=w.i===1&&dat&&dat.xa[w.id];if(!v)return h;
+ const so=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:1}),
+ ten=['Diện tích tự nhiên','Đất nông nghiệp','Đất phi nông nghiệp',w.n.startsWith('Phường')?'Đất ở đô thị':'Đất ở nông thôn','Khu công nghiệp','Cụm công nghiệp','Thương mại, dịch vụ','Giao thông','Vui chơi, giải trí công cộng'];
+ h+='<table class="dgdat"><caption>Chỉ tiêu đất đến 2030 (ha)</caption>'+ten.map((t,j)=>v[j]||j<4?'<tr'+(j>2?' class="con"':'')+'><th scope="row">'+t+'</th><td>'+so(v[j])+'</td></tr>':'').join('')+'</table>';
+ if(dat.raSoat.includes(w.id))h+='<p class="dgluu">Ranh trên bản đồ đang rà soát: chênh khoảng 6% so với diện tích chính thức.</p>';
+ return h+'<p class="dgluu">QĐ 4079/QĐ-UBND, 19/11/2026. Chỉ tiêu cho cả xã/phường, không xác định loại đất của từng thửa.</p>'
+}
 function focus(w,zoom){
  if(measuring)return;
  let old=selected;selected=w;if(old)sty(old);sty(w);if(map.hasLayer(w.l))w.l.bringToFront();
  if(zoom){closeSide();document.querySelector('.wrap').scrollTop=0;document.body.scrollTop=0;window.scrollTo(0,0);map.fitBounds(w.l.getBounds(),{paddingTopLeft:[24,44],paddingBottomRight:[24,isMobile()?155:32],maxZoom:15,animate:false})}
- L.popup({autoPanPaddingBottomRight:[18,isMobile()?155:24]}).setLatLng(w.pt).setContent('<strong>'+w.no+' · '+w.n+'</strong><br>'+names[w.i]+(w.i?' · Số tạm':' · Tờ 05')+'<br>Mã '+w.id).openOn(map);
+ L.popup({autoPanPaddingBottomRight:[18,isMobile()?155:24]}).setLatLng(w.pt).setContent(info(w)).openOn(map);
+ if(w.i===1&&!dat)taiDat(()=>{if(selected===w)focus(w,false)});
  render();draw()
 }
 function draw(){

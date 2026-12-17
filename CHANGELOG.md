@@ -2,6 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.101.0 · 17/12/2026 — Bản đồ: chỉ tiêu đất 2030 của 95 xã/phường Đồng Nai
+- **Tú chọn phương án 1:** nhấn xã/phường TP Đồng Nai hiện diện tích chính thức và chỉ tiêu đất đến 2030, dùng chung giao diện bản đồ TP.HCM. Dữ liệu `assets/tools/ban-do-du-an-hcm/chi-tieu-dat-75.json` bóc từ Phụ lục XXVI, QĐ 4079/QĐ-UBND (thay QĐ 779); tổng 95 đơn vị khớp 1.273.718 ha.
+- Phường Đồng Phú: văn bản ghi 708,65 ha ở cả ONT và ODT, chỉ dùng ODT.
+- Đối chiếu ranh với diện tích chính thức: 93/95 lệch không quá 1,1%; **Dầu Giây (−587 ha), Gia Kiệm (+604 ha) ghi "đang rà soát"**, chờ nguồn ranh khác.
+- Hồ sơ QĐ 4079 công bố không kèm tờ bản đồ, chỉ có danh mục; mục "Bản đồ quy hoạch" phần Đồng Nai chờ bản gốc.
+
 ## Nội dung · 16/12/2026 — Trang chủ chỉ hiện dự án chính
 - **Tú chốt:** hàng tên dự án dưới mỗi vùng chỉ hiện dự án chính; phân khu (The Orbis, Sarene, Savila) chỉ nằm trong trang dự án và menu phân khu.
 
