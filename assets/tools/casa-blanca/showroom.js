@@ -382,7 +382,7 @@ uniform vec3 uSun; uniform float uNight; uniform vec2 uTang;
 out vec4 o;
 void main(){
   if(uPick==1){ int id=int(vId+.5); o=vec4(float(id&255)/255.,float((id>>8)&255)/255.,float((id>>16)&255)/255.,1.); return; }
-  if(uPass==2){ o=vec4(0.,0.,0.,.3); return; }
+  if(uPass==2){ o=vec4(.025,.022,.018,.22); return; }
   vec3 n=normalize(vN); vec3 L=uSun;
   int s0=int(vSt+.5);
   if(s0>=5){
@@ -400,7 +400,7 @@ void main(){
   float d=max(dot(n,L),0.);
   float hemi=.5+.5*n.z;
   // ban đêm: chỉ còn ánh sáng trời khuếch tán, không có nắng trực tiếp
-  vec3 c=base*mix(.34+.38*hemi+.6*d, .20+.16*hemi, uNight);
+  vec3 c=base*mix(.40+.36*hemi+.48*d, .20+.16*hemi, uNight);
   c=mix(c, c*vec3(.72,.80,1.05), uNight);
   if(uPass==0){ c*=.82+.18*vH; if(vId>uUnits&&n.z<.5){ float f=fract(max(vW.z-uTang.y,0.)/uTang.x); c*=.86+.14*step(.3,f); } }
   if(s==1||s==3) c+=vec3(.12,.1,.04);
@@ -588,7 +588,7 @@ function refreshStates() {
 }
 
 function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+  const dpr = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.5 : 2), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; dirty = pickDirty = true; }
 }
 function viewProj() {
@@ -1375,12 +1375,29 @@ function phongTai(cx, cy, he) {      // thu phóng giữ nguyên điểm dưới
   if (g0) keoTheoDiem(g0, cx, cy);
   dirty = true;
 }
+// NAT 2.102.0: explicit touch pan/orbit switch. One-finger map pan remains the default.
+let natOrbit = false;
+const natTop = document.querySelector('#stage .topbar');
+if (natTop) {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'tb'; b.id = 'natOrbit';
+  b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Bật xoay và nghiêng bằng một ngón');
+  b.textContent = '↻ Xoay';
+  b.addEventListener('click', () => {
+    natOrbit = !natOrbit;
+    b.setAttribute('aria-pressed', String(natOrbit));
+    b.setAttribute('aria-label', natOrbit ? 'Trở về chế độ kéo bản đồ bằng một ngón' : 'Bật xoay và nghiêng bằng một ngón');
+    b.textContent = natOrbit ? '✥ Kéo' : '↻ Xoay';
+  });
+  natTop.append(b);
+}
 canvas.addEventListener('pointerdown', e => {
-  canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size >= 2 || ptrs.has(e.pointerId)) return;
+  try { canvas.setPointerCapture(e.pointerId); } catch {} ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
   Object.assign(T, { tx: C.tx, ty: C.ty, dist: C.dist, yaw: C.yaw, pitch: C.pitch });   // dừng mọi chuyển động bay
   if (ptrs.size === 1) {
-    const xoay = e.pointerType !== 'touch' && (e.button === 2 || e.button === 1 || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
-    down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: false, touch: e.pointerType === 'touch', xoay, g0: xoay ? null : tiaMatDat(e.clientX, e.clientY) };
+    const xoay = e.pointerType === 'touch' ? natOrbit : (e.button === 2 || e.button === 1 || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
+    down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: e.pointerType !== 'touch' && e.button !== 0, touch: e.pointerType === 'touch', xoay, g0: xoay ? null : tiaMatDat(e.clientX, e.clientY) };
   } else if (ptrs.size === 2) {
     down && (down.moved = true);
     const [a, b] = [...ptrs.values()];
@@ -1401,7 +1418,7 @@ canvas.addEventListener('pointermove', e => {
     dirty = true; return;
   }
   if (!down) return;
-  if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > (down.touch ? 14 : 6)) { down.moved = true; canvas.classList.add('drag'); $('#tip').hidden = true; }
+  if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > (down.touch ? 9 : 6)) { down.moved = true; canvas.classList.add('drag'); $('#tip').hidden = true; if (!down.xoay) { down.g0 = tiaMatDat(e.clientX, e.clientY); return; } }
   if (!down.moved) return;
   // một ngón (hoặc chuột trái): điểm đất dưới ngón tay bám theo tay, nên bản đồ đi theo đúng chiều tay kéo
   if (down.xoay) { T.yaw = C.yaw = C.yaw + dx * .006; T.pitch = C.pitch = Math.max(.2, Math.min(1.5, C.pitch + dy * .005)); }
@@ -1414,12 +1431,14 @@ function pan(dx, dy) {
   datTam(C.tx - (dx * c + dy * sn * 1.2) * s, C.ty + (dx * sn - dy * c * 1.2) * s);
 }
 const endPtr = e => {
+  if (!ptrs.has(e.pointerId)) return;
+  if (e.type !== 'pointerup' && down) down.moved = true;
   ptrs.delete(e.pointerId); if (ptrs.size < 2) hai = null; canvas.classList.remove('drag');
   if (down && e.type === 'pointerup' && !down.moved && performance.now() - down.t < (down.touch ? 700 : 600) && ptrs.size === 0) clickAt(e.clientX, e.clientY);
   if (ptrs.size === 0) down = null;
-  else if (ptrs.size === 1 && down) { const [q] = [...ptrs.values()]; down.g0 = tiaMatDat(q.x, q.y); down.xoay = false; }
+  else if (ptrs.size === 1 && down) { const [q] = [...ptrs.values()]; down.g0 = tiaMatDat(q.x, q.y); down.xoay = down.touch && natOrbit; }
 };
-canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr);
+canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr); canvas.addEventListener('lostpointercapture', endPtr);
 canvas.addEventListener('pointerleave', () => { if (state.hover >= 0 && !ptrs.size) { state.hover = -1; refreshStates(); $('#tip').hidden = true; } });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => {

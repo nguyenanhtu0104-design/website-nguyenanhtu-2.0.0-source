@@ -100,7 +100,7 @@ Mảng 5 chương theo thứ tự hiển thị. Mỗi chương gồm `id, ch, nu
 - `list` (chương 1, 2, 3, 5): `items: [{article}]`
 - `zones` (chương 4): `items: [{article, num, star?, highlight?, projects:[{article, star?, label?}]}]`
 
-Tiêu đề và dòng phụ trong menu lấy từ `articles.json`, không nhập trùng ở đây. `badge` là văn bản tự do và phải cập nhật tay khi số bài thay đổi.
+Tiêu đề và dòng phụ trong menu lấy từ `articles.json`, không nhập trùng ở đây. `badge` là văn bản tự do và phải cập nhật tay khi số bài thay đổi; riêng chương 4 (`layout: zones`) build tự sinh badge và tagline từ số vùng và slug dự án chính duy nhất (2.102.0).
 
 ### 3.3 `data/images.json`
 `{"<slug>/NN": {"w": rộng, "h": cao, "v": [640, 1280, ...]}}`. **Chỉ `scripts/images.py` được sửa file này.**
@@ -269,6 +269,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-18 — **2.102.0** (Tú yêu cầu kiểm toán, nâng cấp UX/SEO/3D): thêm lối vào nhanh, nền đọc sáng thử nghiệm tùy chọn (giữ tối mặc định và giao diện riêng dự án/ấn phẩm), đếm dự án chính tự động; Tìm nhà chỉ vào sitemap khi đã công bố. Sa bàn giữ thao tác kéo bản đồ một ngón mặc định, thêm nút xoay; không đổi geometry, mã căn, nguồn giá, trạng thái, quy tắc định vị và hồ sơ pháp lý. Không thêm thư viện, không tự deploy. Xem docs/NAT-UPGRADE-2.102.0.md.
 - 2026-12-15 — **2.92.0** (Tú: "các hình khối của tìm nhà, nguyên tắc để build khối là lấy từ đường nét layout căn hộ trên mặt bằng tầng"; duyệt phương án, làm mẫu Masteri Grand View trước): **khối toà cao tầng dựng từ đường bao căn hộ, hành lang, lõi thang của từng nhóm tầng**, thay cho hộp ghép và đường bao trên tổng mặt bằng (§17.2 bước 3, bước 15). Không có mặt bằng tầng thật thì giữ khối minh hoạ và ghi rõ. Nhà thấp tầng giữ theo lô. Các dự án còn lại chuyển sang sau khi Tú duyệt mẫu.
 - 2026-12-12 — Không đổi version (nguyên tắc biên tập, Tú: "dẫn chứng nguồn báo quá nhiều… dữ kiện mâu thuẫn hãy báo lại cho tôi quyết chọn… mọi dữ kiện chỉ phục vụ những luận điểm của tôi… đừng cố dẫn giải nguồn"): thêm **§8.1A Giọng tác giả và dữ kiện**; §8.1 giữ phân tầng nguồn làm bước kiểm chứng trước khi viết, không dẫn giải trong bài. Áp dụng cho mọi bài mới và mỗi lần sửa bài cũ.
 - 2026-12-09 — **2.84.0** (Tú: "dò lại vị trí ga, hướng tuyến cho chính xác nhất ở thời điểm hiện tại, tránh việc đi lấn lên các phần đất ở (nếu không phải là ga ngầm) làm ở tất cả các tuyến"): thay nguyên tắc "không cần hướng tuyến chính xác tối đa" của 2.76.0. **Tuyến metro trên bản đồ đi trên cao hoặc chưa rõ nổi/ngầm phải nằm trên trục đường hoặc hành lang nêu trong hồ sơ, không cắt qua khu dân cư**: đoạn đi theo trục đường bám tim đường OpenStreetMap (giữa hai làn khi đường có dải phân cách); đoạn ngầm cắt khối nhà, đoạn vượt sông, đoạn không có đường đi kèm giữ theo hồ sơ, đồ án. Tuyến quy hoạch dài hạn giữ nguyên nét đồ án trong khoảng 5,5 km quanh Bến Thành (nhiều khả năng đi ngầm). Ga chiếu lên tim tuyến mới; ga dời trên 100 m phải ghi trong ghi chú tuyến. Mỗi tuyến ghi rõ đoạn nào bám đường, đoạn nào giữ theo nguồn.

@@ -2,11 +2,14 @@
 """Kiểm thử tự động Cẩm Nang BĐS 2.0 (Playwright + Chromium).
    Chạy:  node scripts/build.mjs && (cd dist && python3 -m http.server 8080 &) && python3 tests/smoke.py [http://localhost:8080]
 """
-import sys, json, re, os
+import sys, json, re, os, shutil
 from playwright.sync_api import sync_playwright
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8080').rstrip('/')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 arts = json.load(open(os.path.join(ROOT, 'data/articles.json'), encoding='utf-8'))
+cats = json.load(open(os.path.join(ROOT, 'data/categories.json'), encoding='utf-8'))
+zones = next(c for c in cats if c['layout'] == 'zones')['items']
+project_entries = sum(len(z.get('projects', [])) for z in zones)
 IGNORE = ('fonts.googleapis.com', 'fonts.gstatic.com')
 fails = []
 def check(cond, msg):
@@ -14,7 +17,8 @@ def check(cond, msg):
     if not cond: fails.append(msg)
 
 with sync_playwright() as p:
-    br = p.chromium.launch()
+    browser_path = os.environ.get("CHROMIUM_PATH") or (p.chromium.executable_path if os.path.isfile(p.chromium.executable_path) else shutil.which("chromium"))
+    br = p.chromium.launch(**({"executable_path": browser_path} if browser_path else {}))
     for label, vp in [('desktop', {'width': 1280, 'height': 900}), ('mobile', {'width': 390, 'height': 844})]:
         print(f'\n== {label} ==')
         ctx = br.new_context(viewport=vp, is_mobile=(label == 'mobile'), has_touch=(label == 'mobile'))
@@ -33,9 +37,21 @@ with sync_playwright() as p:
         check(not any('/assets/images/articles/' in u for u in reqs), 'ảnh bài KHÔNG tải khi vào trang chủ')
         home_bytes = sum(1 for u in reqs if BASE in u)
         check(home_bytes <= 6, f'trang chủ chỉ {home_bytes} request nội bộ')
+        check(pg.locator('.nat-quick a').count() >= 5, 'lối vào nhanh')
+        pg.locator('summary', has_text='Liên hệ').click()
+        pg.locator('#natTheme').select_option('light')
+        check(pg.locator('html').get_attribute('data-nat-theme') == 'light', 'nền sáng')
+        pg.reload(); check(pg.locator('#natTheme').input_value() == 'light', 'nhớ giao diện')
+        check(pg.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'trang chủ nền sáng không tràn ngang')
+        pg.goto(BASE + '/cam-nang/the-marq/'); check(pg.locator('html').get_attribute('data-nat-theme') == 'light', 'nhớ giao diện khi chuyển bài')
+        pg.goto(BASE + '/'); pg.locator('#natTheme').select_option('dark')
+        pg.locator('.chapter[data-ch="4"] .ch-header').focus(); pg.keyboard.press('Enter')
+        check(pg.locator('.chapter[data-ch="4"] .ch-header').get_attribute('aria-expanded') == 'true', 'accordion mở bằng bàn phím')
+        pg.keyboard.press('Space')
+        check(pg.locator('.chapter[data-ch="4"] .ch-header').get_attribute('aria-expanded') == 'false', 'accordion đóng bằng bàn phím')
         pg.locator('.chapter[data-ch="4"] .ch-header').click()
         check(pg.locator('.chapter[data-ch="4"]').evaluate('e=>e.classList.contains("open")'), 'mở chương 4 (accordion)')
-        check(pg.locator('.chapter[data-ch="4"] a.art-row').count() == 19 and pg.locator('.chapter[data-ch="4"] a.xl-i').count() == 80, 'chương 4: 19 vùng · 80 dự án')
+        check(pg.locator('.chapter[data-ch="4"] a.art-row').count() == len(zones) and pg.locator('.chapter[data-ch="4"] a.xl-i').count() == project_entries, f'chương 4: {len(zones)} vùng · {project_entries} dự án')
         pg.locator('.chapter[data-ch="4"] a.xl-i', has_text='The MarQ').first.click(); pg.wait_for_load_state()
         check(pg.url.endswith('/cam-nang/the-marq/'), 'bấm chip dự án → /cam-nang/the-marq/')
         pg.go_back(); pg.wait_for_load_state()
@@ -65,11 +81,17 @@ with sync_playwright() as p:
         pg.go_back(); pg.wait_for_load_state(); check(pg.url.endswith('/vung-loi-thu-thiem/'), 'Back giữa các bài')
         sw = pg.evaluate('document.documentElement.scrollWidth <= window.innerWidth + 1')
         check(sw, 'không tràn ngang')
-        pg.goto(BASE + '/atlas/'); check(pg.locator('h1', has_text='World Atlas').count() == 1 and pg.locator('.rei-global-nav__link.is-active', has_text='World Atlas').count() == 1, '/atlas/ hoạt động, menu đúng mục')
-        check(pg.locator('a.pub-card').count() == 1 and '2026-q3' in (pg.locator('a.pub-card').first.get_attribute('href') or '') and pg.locator('a[href*="v1-5-16"]').count() == 0, 'Atlas: chỉ hiện kỳ quý III/2026, bản nháp v1.5.16 không hiện trong thư viện')
+        pg.goto(BASE + '/atlas/'); check(pg.locator('h1', has_text='World Atlas').count() == 1 and pg.locator('.rei-menu__panel a.is-active', has_text='World Atlas').count() == 1, '/atlas/ hoạt động, menu đúng mục')
+        check(pg.locator('a.pub-card').count() == 5 and pg.locator('a[href*="v1-5-16"]').count() == 0, 'Atlas: 5 kỳ công bố, bản nháp v1.5.16 không hiện trong thư viện')
         # 2.10.0: menu → thẻ → bản đọc = 2 lần nhấp
         for lbl in ['World Atlas', 'Atlas VietNam', 'Nhật san', 'Chỉ số đô thị']:
-            pg.goto(BASE + '/'); pg.locator('.rei-global-nav__link', has_text=lbl).first.click(); pg.wait_for_load_state()
+            pg.goto(BASE + '/')
+            if lbl != 'Nhật san':
+                pg.locator('summary', has_text='Nghiên cứu').click()
+                pg.locator('.rei-menu__panel a', has_text=lbl).first.click()
+            else:
+                pg.locator('.rei-global-nav__link', has_text=lbl).first.click()
+            pg.wait_for_load_state()
             pg.locator('a.pub-card').first.click(); pg.wait_for_url('**/doc/'); pg.wait_for_load_state()
             check(pg.url.rstrip('/').endswith('/doc'), f'{lbl}: menu → thẻ mở thẳng bản đọc (2 lần nhấp)')
         pg.goto(BASE + '/nhat-san/so-00-demo/'); check('noindex' in (pg.locator('meta[name=robots]').get_attribute('content') or '') and pg.locator('.pub-draft').count() == 1, 'kỳ nháp Nhật san: xem được qua link, gắn noindex')
@@ -110,7 +132,7 @@ with sync_playwright() as p:
         try: urllib.request.urlopen(BASE + l).read(1)
         except Exception as e: dead.append(l)
     check(not dead, f'{len(links)} link nội bộ + ảnh OG đều tồn tại' + ('' if not dead else ': ' + ', '.join(dead[:8])))
-    print('\n== Trang dự án 2.1 (điện thoại thật: is_mobile) ==')
+    print('\n== Trang dự án 2.1 (mô phỏng điện thoại: is_mobile) ==')
     ctx = br.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     ctx.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort()); pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)))

@@ -2,6 +2,21 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.104.0 · 18/12/2026 — So sánh dự án, Atlas và kiểm thử bổ sung (bản ứng viên)
+- Tích lũy 2.102.0-review từ source 2.101.0; không giả định có mã 2.103.0.
+- Tìm nhà: so sánh tối đa ba dự án, phân biệt sơ cấp/quỹ đại lý, giá chào bình quân và ngày dữ liệu; không suy diễn VAT hoặc giá/m²; liên kết vùng và hồ sơ đã công bố; chia sẻ lựa chọn.
+- Atlas: chia sẻ khung nhìn, nền và lớp sử dụng đất đô thị; giữ nguyên các hash dự án/ga/tuyến, dữ liệu hình học và pháp lý.
+- Hub nghiên cứu phát triển đô thị từ 15 bài published hiện hữu, không viết bài mới hay thêm dữ kiện.
+- Kiểm thử Chromium dùng đường dẫn executable hệ thống nếu cần. Xem báo cáo nghiệm thu docs/NAT-UPGRADE-2.104.0.md; chưa công nhận FINAL khi còn cổng nghiệm thu bị chặn.
+
+## 2.102.0 · 18/12/2026 — UX, SEO và sa bàn (đợt 1)
+- Trang chủ: lối vào nhanh theo nhu cầu, đếm vùng và dự án chính từ dữ liệu; giữ 5 chương và URL.
+- Nền sáng thử nghiệm ở trang đọc chung, lưu lựa chọn trên máy; giữ nhận diện riêng của dự án và ấn phẩm.
+- Tìm nhà: canonical, mô tả, OG, danh sách hồ sơ tĩnh và sitemap theo cờ công bố.
+- WebGL2: nút xoay/kéo cảm ứng, xử lý mất pointer capture, ánh sáng dịu hơn; không đổi geometry, picking hay giỏ hàng.
+- Accordion hỗ trợ bàn phím, tìm kiếm có thể thử lại khi lỗi mạng, chuẩn hóa bootstrap giao diện dùng chung; menu mobile không bung sát mép màn hình.
+- Build/check-dist và kiểm thử Node đạt; smoke trình duyệt/GPU, Web Vitals và nghiệm thu trên thiết bị thật còn chờ. Xem docs/NAT-UPGRADE-2.102.0.md.
+
 ## 2.101.0 · 17/12/2026 — Bản đồ: chỉ tiêu đất 2030 của 95 xã/phường Đồng Nai
 - **Tú chọn phương án 1:** nhấn xã/phường TP Đồng Nai hiện diện tích chính thức và chỉ tiêu đất đến 2030, dùng chung giao diện bản đồ TP.HCM. Dữ liệu `assets/tools/ban-do-du-an-hcm/chi-tieu-dat-75.json` bóc từ Phụ lục XXVI, QĐ 4079/QĐ-UBND (thay QĐ 779); tổng 95 đơn vị khớp 1.273.718 ha.
 - Phường Đồng Phú: văn bản ghi 708,65 ha ở cả ONT và ODT, chỉ dùng ODT.

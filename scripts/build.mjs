@@ -197,7 +197,7 @@ if (CHECK_ONLY) process.exit(0);
 /* ───────────────────────── RENDER ───────────────────────── */
 // Giao diện riêng của từng bài (trường `theme` trong articles.json) → class theme-<tên> ở <html> và <body>
 const themeCls = a => (a.theme && /^[a-z0-9-]+$/.test(a.theme)) ? ` theme-${a.theme}` : '';
-const common = { embedHosts: esc((cfg.embedHosts || []).join(',')), authorRole: esc(cfg.author.role), base: BASE, version: cfg.version, themeColor: cfg.themeColor, siteName: esc(cfg.siteName), locale: cfg.locale, fonts: esc(cfg.fonts),
+const common = { themeHead: rd('templates/partials/theme-head.html'), embedHosts: esc((cfg.embedHosts || []).join(',')), authorRole: esc(cfg.author.role), base: BASE, version: cfg.version, themeColor: cfg.themeColor, siteName: esc(cfg.siteName), locale: cfg.locale, fonts: esc(cfg.fonts),
   /* Google Fonts không chặn hiển thị: tải CSS font ở mức ưu tiên cao nhưng áp dụng sau (display=swap trong URL); noscript giữ nguyên bản cũ */
   fontsLink: `<link rel="preload" as="style" href="${esc(cfg.fonts)}" onload="this.onload=null;this.rel='stylesheet'">\n<noscript><link rel="stylesheet" href="${esc(cfg.fonts)}"></noscript>` };
 const au = cfg.author;
@@ -437,7 +437,7 @@ for (const { slug, star, regionSlug } of entries) {
     const saBan = inv0.anhSaBan || (inv0.saBan && !String(inv0.saBanTrang || '').includes('#') ? inv0.saBan : null);
     const anh3d = saBan && fs.existsSync(path.join(ROOT, 'assets/tools', saBan, 'anh-dai-dien.webp'));
     directory[slug] = {
-      name: project.title, region: region.title,
+      name: project.title, region: region.title, regionSlug, profileStatus: project.status, regionStatus: region.status,
       thumbnail: anh3d ? BASE+'assets/tools/'+saBan+'/anh-dai-dien.webp'
         : photo ? BASE+'assets/images/articles/'+photo+'-'+images[photo].v[0]+'.webp' : BASE+project.ogImage,
       thumbnailNho: anh3d ? BASE+'assets/tools/'+saBan+'/anh-dai-dien-640.webp' : undefined,
@@ -449,7 +449,8 @@ for (const { slug, star, regionSlug } of entries) {
   }
 }
 write('tim-nha/projects.json', JSON.stringify(directory));
-write('tim-nha/index.html', fill(rd('templates/tim-nha.html'), { ...common, nav: navHtml('nav_timnha'),
+write('tim-nha/index.html', fill(rd('templates/tim-nha.html'), { ...common, nav: navHtml('nav_timnha'), canonical: abs('tim-nha/'), ogImage: abs('assets/images/og/trang-chu.jpg'),
+  directoryLinks: TIMNHA_CONGBO ? '<details><summary>Hồ sơ dự án có thể đọc không cần sa bàn</summary><ul>' + Object.keys(directory).filter(s => bySlug.get(s)?.status === 'published').map(s => `<li><a href="${artUrl(s)}">${esc(bySlug.get(s).title)}</a></li>`).join('') + '</ul></details>' : '',
   robots: TIMNHA_CONGBO ? '' : '<meta name="robots" content="noindex, nofollow">',
   banner: TIMNHA_CONGBO ? '' : '<p class="tn-nhap" role="status"><b>Trang đang hoàn thiện, chưa công bố.</b> Mục Tìm nhà không có trong menu và không được lập chỉ mục. Nội dung, số liệu và giỏ hàng còn đang dựng.</p>' }));
 
@@ -604,8 +605,12 @@ ${groupsHtml}`;
 }
 
 // ── Trang chủ: menu render sẵn (HTML tĩnh, không cần JS để hiển thị)
-const S = { star: 'border:1px solid rgba(200,153,58,.55);color:#e6c47a;background:rgba(200,153,58,.08)', norm: 'border:1px solid var(--border-2);color:var(--text-2);background:rgba(255,255,255,.02)' };
+const S = { star: 'border:1px solid rgba(200,153,58,.55);color:var(--nat-project-star,#e6c47a);background:rgba(200,153,58,.08)', norm: 'border:1px solid var(--border-2);color:var(--text-2);background:rgba(255,255,255,.02)' };
 function chapterHtml(c) {
+  const nZones = c.layout === 'zones' ? c.items.length : 0;
+  const nProjects = nZones ? new Set(c.items.flatMap(it => (it.projects || []).map(p => p.article))).size : 0;
+  const tagline = nZones ? `${nZones} vùng chức năng · ${nProjects} dự án · ⭐ vùng & dự án tác giả đề xuất` : c.tagline;
+  const badge = nZones ? `${nZones} vùng · ${nProjects} dự án` : c.badge;
   const rows = c.items.map((it) => {
     const a = bySlug.get(it.article); const t = `${a.logo ? `<img class="dev-logo" src="${BASE}${a.logo}" alt="" loading="lazy" decoding="async"> ` : a.icon ? a.icon + ' ' : ''}${esc(a.title)}`;
     if (c.layout !== 'zones') return `<a class="art-row xl-b" href="${artUrl(a.slug)}"><div class="art-title${a.logo ? ' has-logo' : ''}">${t}</div><div class="art-sub">${esc(a.subtitle)}</div><div class="art-arrow">›</div></a>`;
@@ -622,18 +627,18 @@ function chapterHtml(c) {
   }).join('\n');
   return `  <!-- CH ${String(c.ch).padStart(2, '0')} — ${esc(c.title)} -->
   <div class="chapter" data-ch="${c.ch}" id="${c.id}">
-    <div class="ch-header" onclick="toggleCh(${c.ch})" ontouchstart="">
+    <div class="ch-header" role="button" tabindex="0" aria-expanded="false" aria-controls="ch-body-${c.ch}" onclick="toggleCh(${c.ch})" ontouchstart="">
       <div class="ch-num">${esc(c.num)}</div><div class="ch-icon">${c.icon}</div>
       <div class="ch-info">
         <div class="ch-title">${esc(c.title)}</div>
-        <div class="ch-tagline">${esc(c.tagline)}</div>
+        <div class="ch-tagline">${esc(tagline)}</div>
       </div>
       <div class="ch-meta">
-        <div class="ch-badge">${esc(c.badge)}</div>
+        <div class="ch-badge">${esc(badge)}</div>
         <div class="ch-btn">+</div>
       </div>
     </div>
-    <div class="ch-body">
+    <div class="ch-body" id="ch-body-${c.ch}">
 ${rows}
     </div>
   </div>
@@ -642,7 +647,7 @@ ${rows}
 const homeLd = { '@context': 'https://schema.org', '@graph': [websiteNode(), personNode()] };
 write('index.html', fill(rd('templates/home.html'), {
   ...common, nav: navHtml('nav_camnang'), title: esc(cfg.siteTitle), description: esc(cfg.siteDescription), canonical: abs(''),
-  ogImage: abs('assets/images/og/trang-chu.jpg'), header, search, chapters: categories.map(chapterHtml).join('\n'),
+  ogImage: abs('assets/images/og/trang-chu.jpg'), header, search, quickTimNha: TIMNHA_CONGBO ? `<a href="${BASE}tim-nha/"><strong>Tìm nhà &amp; sa bàn 3D</strong><small>Chọn dự án, xem giỏ hàng, ký gửi</small></a>` : '', chapters: categories.map(chapterHtml).join('\n'),
   jsonld: JSON.stringify(homeLd).replace(/</g, '\\u003c'),
 }));
 write('404.html', fill(rd('templates/404.html'), { ...common, nav: navHtml('') }));
@@ -765,7 +770,7 @@ pubUrls.push({ loc: abs('youtube/') });
 // ── SEO: sitemap, robots; hosting: _headers (Cloudflare Pages / Netlify)
 const pub = articles.filter((a) => a.status === 'published');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  [`  <url><loc>${abs('')}</loc></url>`, ...pageUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`), ...pubUrls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`), ...(DANHGIA_CONGBO ? [`  <url><loc>${abs('danh-gia-du-an/')}</loc><lastmod>${dgKhung.ngay}</lastmod></url>`] : []), ...(TRASOAT_CONGBO ? [`  <url><loc>${abs('tra-soat-nha-dat/')}</loc><lastmod>${tsKhung.ngay}</lastmod></url>`] : []), ...pub.map((a) => `  <url><loc>${abs(`${SECTION}/${a.slug}/`)}</loc><lastmod>${a.updatedDate}</lastmod></url>`)].join('\n') + '\n</urlset>\n');
+  [`  <url><loc>${abs('')}</loc></url>`, ...pageUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`), ...pubUrls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`), ...(TIMNHA_CONGBO ? [`  <url><loc>${abs('tim-nha/')}</loc></url>`] : []), ...(DANHGIA_CONGBO ? [`  <url><loc>${abs('danh-gia-du-an/')}</loc><lastmod>${dgKhung.ngay}</lastmod></url>`] : []), ...(TRASOAT_CONGBO ? [`  <url><loc>${abs('tra-soat-nha-dat/')}</loc><lastmod>${tsKhung.ngay}</lastmod></url>`] : []), ...pub.map((a) => `  <url><loc>${abs(`${SECTION}/${a.slug}/`)}</loc><lastmod>${a.updatedDate}</lastmod></url>`)].join('\n') + '\n</urlset>\n');
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
 write('_headers', `/assets/css/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/js/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/images/*\n  Cache-Control: public, max-age=2592000\n/data/*\n  Cache-Control: public, max-age=300\n/assets/lead/*\n  Cache-Control: public, max-age=0, must-revalidate\n/assets/vendor/*\n  Cache-Control: public, max-age=2592000\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n/cam-nang/*\n  Cache-Control: public, max-age=0, must-revalidate\n`);
 

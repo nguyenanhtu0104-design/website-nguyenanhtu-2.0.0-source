@@ -9,8 +9,8 @@ function toggleCh(n){
   var el=document.querySelector('.chapter[data-ch="'+n+'"]');
   if(!el) return;
   var was=el.classList.contains('open');
-  document.querySelectorAll('.chapter').forEach(function(c){c.classList.remove('open');});
-  if(!was) el.classList.add('open');
+  document.querySelectorAll('.chapter').forEach(function(c){c.classList.remove('open');c.querySelector('.ch-header').setAttribute('aria-expanded','false');});
+  if(!was){el.classList.add('open');el.querySelector('.ch-header').setAttribute('aria-expanded','true');}
   try{history.replaceState(Object.assign({},history.state,{openCh:was?null:n}),'');}catch(e){}
 }
 window.toggleCh=toggleCh;
@@ -19,7 +19,7 @@ function restoreState(){
   var st=history.state||{};
   if(st.openCh){
     var el=document.querySelector('.chapter[data-ch="'+st.openCh+'"]');
-    if(el&&!el.classList.contains('open')) el.classList.add('open');
+    if(el&&!el.classList.contains('open')){el.classList.add('open');el.querySelector('.ch-header').setAttribute('aria-expanded','true');}
   }
   var inp=document.getElementById('searchInput');
   if(inp&&inp.value.trim()) doSearch(inp.value);
@@ -28,6 +28,7 @@ function restoreState(){
 /* Mobile touch fallback cho iOS Safari (từ v57) */
 var lastTouch=0;
 document.querySelectorAll('.ch-header').forEach(function(el){
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleCh(parseInt(el.closest('.chapter').dataset.ch,10));}});
   el.addEventListener('touchend',function(e){
     var now=Date.now(); if(now-lastTouch<350) return; lastTouch=now;
     var moved=Math.abs(e.changedTouches[0].clientX-(el._touchX||0))>8||Math.abs(e.changedTouches[0].clientY-(el._touchY||0))>8;
@@ -42,7 +43,7 @@ document.querySelectorAll('.ch-header').forEach(function(el){
 var IDX=null, idxPromise=null;
 function loadIndex(){
   if(IDX) return Promise.resolve(IDX);
-  if(!idxPromise) idxPromise=fetch(BASE+'data/search-index.json?v='+VER).then(function(r){return r.json();}).then(function(d){IDX=d;return d;});
+  if(!idxPromise) idxPromise=fetch(BASE+'data/search-index.json?v='+VER).then(function(r){if(!r.ok)throw Error('Search index HTTP '+r.status);return r.json();}).then(function(d){IDX=d;return d;}).catch(function(e){idxPromise=null;throw e;});
   return idxPromise;
 }
 function url(slug){return BASE+'cam-nang/'+slug+'/';}
@@ -63,13 +64,14 @@ function doSearch(q){
   var results=document.getElementById('searchResults'), count=document.getElementById('searchCount'),
       clear=document.getElementById('searchClear'), chapters=document.querySelector('.chapters');
   var qTrim=(q||'').trim();
+  var quick=document.querySelector('.nat-quick');if(quick)quick.hidden=!!qTrim;
   if(!qTrim){
     results.className='search-results'; count.className='search-count'; clear.className='search-clear';
     chapters.style.display=''; return;
   }
   clear.className='search-clear vis'; chapters.style.display='none';
   if(!IDX){ count.textContent='Đang tải chỉ mục…'; count.className='search-count vis';
-    loadIndex().then(function(){ if(document.getElementById('searchInput').value.trim()===qTrim) doSearch(qTrim); });
+    loadIndex().then(function(){ if(document.getElementById('searchInput').value.trim()===qTrim) doSearch(qTrim); }).catch(function(){if(document.getElementById('searchInput').value.trim()===qTrim){count.textContent='Không tải được chỉ mục. Hãy thử lại.';count.className='search-count vis';}});
     return; }
   var words=norm(qTrim).split(/\s+/).filter(function(w){return w.length>1;});
   var scored=IDX.items.map(function(it){
@@ -101,7 +103,7 @@ window.clearSearch=clearSearch;
 
 var inp=document.getElementById('searchInput'), timer;
 if(inp){
-  inp.addEventListener('focus',loadIndex,{once:true});
+  inp.addEventListener('focus',function(){loadIndex().catch(function(){});},{once:true});
   inp.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(function(){doSearch(inp.value);},180); });
 }
 
@@ -110,7 +112,7 @@ function legacyRedirect(){
   var q=new URLSearchParams(location.search);
   var id=q.get('bai')||q.get('p')||(location.hash||'').replace(/^#/,'');
   if(!id||!/^[a-z0-9_]+$/i.test(id)) return;
-  loadIndex().then(function(d){ var s=d.legacy[id]; if(s) location.replace(url(s)); });
+  loadIndex().then(function(d){ var s=d.legacy[id]; if(s) location.replace(url(s)); }).catch(function(){});
 }
 
 window.addEventListener('pageshow',restoreState);

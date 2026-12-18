@@ -1,28 +1,122 @@
 [
- {
-  "type": "profile",
-  "path": "nguyen-anh-tu",
-  "h1": "Nguyễn Anh Tú",
-  "seoTitle": "Nguyễn Anh Tú — Tư vấn bất động sản, ERA Vietnam",
-  "description": "Nguyễn Anh Tú, tư vấn bất động sản và Project Director tại ERA Vietnam, hơn 10 năm kinh nghiệm, chuyên thị trường Đông Nam Bộ.",
-  "updatedDate": "2026-10-02"
- },
- {
-  "type": "hub",
-  "path": "bat-dong-san/tphcm",
-  "h1": "Bất Động Sản TP.HCM",
-  "seoTitle": "Bất động sản TP.HCM: quy hoạch, metro, pháp lý",
-  "description": "Tổng hợp phân tích thị trường bất động sản TP.HCM: quy hoạch 100 năm, metro và TOD, Thủ Thiêm, các vùng phát triển, pháp lý và tư duy đầu tư.",
-  "updatedDate": "2026-10-02",
-  "lead": "Trang tổng hợp các phân tích về bất động sản TP.HCM trong Cẩm Nang, đi từ quy hoạch và hạ tầng đến pháp lý và tư duy đầu tư. Mỗi bài có địa chỉ riêng; trang này là điểm bắt đầu để đọc theo trình tự.",
-  "context": "Theo phân tích trong Cẩm Nang, sau sáp nhập có hiệu lực từ 1/7/2025, TP.HCM mới có diện tích 6.772 km² và khoảng 14 triệu dân. Quy hoạch, hạ tầng và pháp lý là ba lớp quyết định nơi nhu cầu bất động sản hình thành.",
-  "groups": [
-   { "title": "Quy hoạch và tầm nhìn", "items": ["quy-hoach-100-nam-tp-hcm", "phuong-an-bcg-cho-quy-hoach-100-nam", "bds-viet-nam-dang-o-giai-doan-nao", "ban-do-dau-tu-cong-2026-2030", "do-nen-do-thi-compact-city"] },
-   { "title": "Metro và TOD", "items": ["muc-tieu-metro-hcm-2030", "mo-hinh-tod-hanh-lang-metro", "tod-5-0-mat-do-hoat-dong", "truc-metro-so-1-hcm"] },
-   { "title": "Tài chính và Thủ Thiêm", "items": ["vifc-hcm-dac-khu-tai-chinh", "mice-hub-thu-thiem", "vung-loi-thu-thiem", "cang-dong-von-imfe-cuc-tang-truong-bien", "old-money"] },
-   { "title": "Các vùng phát triển", "items": ["vung-rach-chiec-truong-tho", "vung-thuong-luu-thao-dien", "ban-dao-thanh-da", "vung-kinh-te-bien", "tu-giac-kinh-te-bien-1-650km", "vung-ve-tinh-san-bay-long-thanh", "thanh-pho-moi-binh-duong", "vung-khcn-cao-tpm-binh-duong", "vung-tri-thuc-khcn-tay-bac"] },
-   { "title": "Pháp lý", "items": ["luat-dat-dai-2024-to-chuc-kinh-te", "nha-o-xa-hoi-toan-canh-phap-ly-2024-2026", "phap-luat-bds"] },
-   { "title": "Tư duy đầu tư", "items": ["22-nguyen-tac-tu-duy-dau-tu-bds", "thi-truong-dan-trai-nhung-rat-tap-trung", "dinh-kien-ve-dong-tien-bat-dong-san"] }
-  ]
- }
+  {
+    "type": "profile",
+    "path": "nguyen-anh-tu",
+    "h1": "Nguyễn Anh Tú",
+    "seoTitle": "Nguyễn Anh Tú — Tư vấn bất động sản, ERA Vietnam",
+    "description": "Nguyễn Anh Tú, tư vấn bất động sản và Project Director tại ERA Vietnam, hơn 10 năm kinh nghiệm, chuyên thị trường Đông Nam Bộ.",
+    "updatedDate": "2026-10-02"
+  },
+  {
+    "type": "hub",
+    "path": "bat-dong-san/tphcm",
+    "h1": "Bất Động Sản TP.HCM",
+    "seoTitle": "Bất động sản TP.HCM: quy hoạch, metro, pháp lý",
+    "description": "Tổng hợp phân tích thị trường bất động sản TP.HCM: quy hoạch 100 năm, metro và TOD, Thủ Thiêm, các vùng phát triển, pháp lý và tư duy đầu tư.",
+    "updatedDate": "2026-10-02",
+    "lead": "Trang tổng hợp các phân tích về bất động sản TP.HCM trong Cẩm Nang, đi từ quy hoạch và hạ tầng đến pháp lý và tư duy đầu tư. Mỗi bài có địa chỉ riêng; trang này là điểm bắt đầu để đọc theo trình tự.",
+    "context": "Theo phân tích trong Cẩm Nang, sau sáp nhập có hiệu lực từ 1/7/2025, TP.HCM mới có diện tích 6.772 km² và khoảng 14 triệu dân. Quy hoạch, hạ tầng và pháp lý là ba lớp quyết định nơi nhu cầu bất động sản hình thành.",
+    "groups": [
+      {
+        "title": "Quy hoạch và tầm nhìn",
+        "items": [
+          "quy-hoach-100-nam-tp-hcm",
+          "phuong-an-bcg-cho-quy-hoach-100-nam",
+          "bds-viet-nam-dang-o-giai-doan-nao",
+          "ban-do-dau-tu-cong-2026-2030",
+          "do-nen-do-thi-compact-city"
+        ]
+      },
+      {
+        "title": "Metro và TOD",
+        "items": [
+          "muc-tieu-metro-hcm-2030",
+          "mo-hinh-tod-hanh-lang-metro",
+          "tod-5-0-mat-do-hoat-dong",
+          "truc-metro-so-1-hcm"
+        ]
+      },
+      {
+        "title": "Tài chính và Thủ Thiêm",
+        "items": [
+          "vifc-hcm-dac-khu-tai-chinh",
+          "mice-hub-thu-thiem",
+          "vung-loi-thu-thiem",
+          "cang-dong-von-imfe-cuc-tang-truong-bien",
+          "old-money"
+        ]
+      },
+      {
+        "title": "Các vùng phát triển",
+        "items": [
+          "vung-rach-chiec-truong-tho",
+          "vung-thuong-luu-thao-dien",
+          "ban-dao-thanh-da",
+          "vung-kinh-te-bien",
+          "tu-giac-kinh-te-bien-1-650km",
+          "vung-ve-tinh-san-bay-long-thanh",
+          "thanh-pho-moi-binh-duong",
+          "vung-khcn-cao-tpm-binh-duong",
+          "vung-tri-thuc-khcn-tay-bac"
+        ]
+      },
+      {
+        "title": "Pháp lý",
+        "items": [
+          "luat-dat-dai-2024-to-chuc-kinh-te",
+          "nha-o-xa-hoi-toan-canh-phap-ly-2024-2026",
+          "phap-luat-bds"
+        ]
+      },
+      {
+        "title": "Tư duy đầu tư",
+        "items": [
+          "22-nguyen-tac-tu-duy-dau-tu-bds",
+          "thi-truong-dan-trai-nhung-rat-tap-trung",
+          "dinh-kien-ve-dong-tien-bat-dong-san"
+        ]
+      }
+    ]
+  },
+  {
+    "type": "hub",
+    "path": "nghien-cuu/phat-trien-do-thi",
+    "h1": "Nghiên cứu phát triển đô thị",
+    "seoTitle": "Nghiên cứu phát triển đô thị và kinh tế tri thức",
+    "description": "Tập hợp các bài phân tích đã công bố về thiết kế đô thị, kinh tế tri thức, chức năng vùng và chính sách phát triển.",
+    "updatedDate": "2026-12-18",
+    "lead": "Đọc các nguyên lý thiết kế, chức năng của vùng và chính sách phát triển đô thị theo từng nhóm nghiên cứu.",
+    "groups": [
+      {
+        "title": "Nguyên lý thiết kế đô thị",
+        "items": [
+          "jane-jacobs",
+          "christopher-alexander",
+          "jeff-speck",
+          "jeff-speck-101-quy-tac-thiet-ke",
+          "charles-montgomery",
+          "donald-shoup"
+        ]
+      },
+      {
+        "title": "Chức năng đô thị và kinh tế tri thức",
+        "items": [
+          "chuc-nang-vung-giao-duc",
+          "nghi-dinh-249-nhan-tai-cong-nghe",
+          "ban-do-hat-nhan-cong-nghe-tp-hcm",
+          "de-an-khu-cong-nghe-so-tap-trung-tp-hcm",
+          "tpm-binh-duong"
+        ]
+      },
+      {
+        "title": "Khung phát triển và chính sách",
+        "items": [
+          "chien-luoc-quy-hoach",
+          "luat-phat-trien-do-thi-2026",
+          "vifc-quy-che-van-hanh-tien-do-2026",
+          "vifc-cap-nhat-ky-1-thang-11-2026"
+        ]
+      }
+    ]
+  }
 ]
