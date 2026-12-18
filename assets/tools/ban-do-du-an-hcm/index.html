@@ -177,6 +177,10 @@ html,body{overflow:hidden}
 .ld details{margin-top:8px;font-size:12px;color:var(--muted)}.ld summary{cursor:pointer;font-weight:600;color:var(--text)}
 .stl.sn b{margin:0}
 .lg-dp{display:inline-block;width:20px;height:10px;border-radius:2px;background:#c93bd6;box-shadow:0 0 0 2px #fff}
+.nat-map-tools{background:#1b1915;color:#fff7e7;max-width:185px;border-radius:8px;box-shadow:0 2px 10px #0003;font:14px system-ui}
+.nat-map-tools summary,.nat-map-tools button{min-height:44px;padding:12px;cursor:pointer}
+.nat-map-tools button{display:block;background:none;color:inherit;border:0;border-top:1px solid #ffffff33;width:100%;text-align:left;font:inherit}
+.nat-map-tools button:hover{background:#ffffff14}.nat-map-tools span:not(:empty){display:block;color:#efcb81;padding:10px}
 </style><style>.tabs button{font-size:12px;padding-inline:1px}
 @media(max-width:365px){.tabs button{font-size:10.5px}}
 #dgregions{margin:12px 0}
@@ -194,9 +198,9 @@ html,body{overflow:hidden}
 .dgmark{pointer-events:none!important;white-space:nowrap;display:flex;justify-content:center;align-items:center}
 .dgmark span{background:#171611ed;border-radius:7px;padding:4px;color:white;font:600 12px Arial;box-shadow:0 1px 5px #0005;border:1px solid #ffffff9c}
 @media(max-width:760px){body{overflow:clip}#dgquery{font-size:16px}}
- .share-view{font:inherit;font-size:12px;color:var(--text);background:#15130e;border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;min-height:40px}.share-view:focus-visible{outline:2px solid var(--gold)}@media(max-width:760px){.share-view{font-size:11px;padding:6px 8px;min-height:40px}} </style></head>
+</style></head>
 <body>
-<div class="hdr"><a class="back" href="/" title="Về Cẩm Nang">←</a><div class="ttl"><h1>Bản đồ dự án &amp; metro</h1><p>Nguyễn Anh Tú · Cẩm Nang BĐS · cập nhật <span id="upd"></span></p></div><button type="button" id="shareView" class="share-view" title="Chia sẻ vị trí, độ zoom và lớp sử dụng đất đô thị">Chia sẻ bản đồ</button><button class="toggle" id="tg" type="button" aria-expanded="true" aria-controls="side">Ẩn bảng</button></div>
+<div class="hdr"><a class="back" href="/" title="Về Cẩm Nang">←</a><div class="ttl"><h1>Bản đồ dự án &amp; metro</h1><p>Nguyễn Anh Tú · Cẩm Nang BĐS · cập nhật <span id="upd"></span></p></div><button class="toggle" id="tg" type="button" aria-expanded="true" aria-controls="side">Ẩn bảng</button></div>
 <div class="wrap">
 <aside class="side" id="side" data-sheet="peek" aria-label="Bảng điều khiển bản đồ">
  <div class="shead" id="shead">
@@ -334,7 +338,13 @@ html,body{overflow:hidden}
    L.tileLayer(EB+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',xt(TO,{maxNativeZoom:18,pane:'lbl',opacity:.85})),
    L.tileLayer(EB+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',xt(TO,{maxNativeZoom:18,pane:'lbl'}))]),
   'Bản đồ đường':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',xt(TO,{attribution:'© OpenStreetMap'}))};
- var baseName='Vệ tinh';try{var bs=localStorage.getItem('bdda-base');if(BASES[bs])baseName=bs}catch(e){}
+ var viewParams=new URLSearchParams(location.search);
+ // Accept links from both versions. A project or station hash takes priority.
+ if(location.hash.length>2)viewParams.delete('view');
+ if(viewParams.has('op')&&!viewParams.has('opacity'))viewParams.set('opacity',viewParams.get('op'));
+ if(viewParams.get('base')==='street')viewParams.set('base','road');
+ var baseName='Vệ tinh';try{var bs=localStorage.getItem('bdda-base');if(Object.hasOwn(BASES,bs))baseName=bs}catch(e){}
+ if(viewParams.get('base')==='road')baseName='Bản đồ đường';else if(viewParams.get('base')==='sat')baseName='Vệ tinh';
  BASES[baseName].addTo(map);
  L.control.layers(BASES,null,{position:'topright',collapsed:window.innerWidth<=760}).addTo(map);
  map.on('baselayerchange',function(e){try{localStorage.setItem('bdda-base',e.name)}catch(x){}});
@@ -345,8 +355,11 @@ html,body{overflow:hidden}
   if(!cb)return;
   function sync(){if(cb.checked)QHSDD.addTo(map);else if(map.hasLayer(QHSDD))map.removeLayer(QHSDD);try{localStorage.setItem('bdda-qh',cb.checked?'1':'0')}catch(e){}}
   try{if(localStorage.getItem('bdda-qh')==='1')cb.checked=true}catch(e){}
+  if(['1','0'].includes(viewParams.get('qh')))cb.checked=viewParams.get('qh')==='1';
   cb.addEventListener('change',sync);sync();
-  op.addEventListener('input',function(){QHSDD.setOpacity(op.value/100);ov.textContent=op.value+'%'});})();
+  op.addEventListener('input',function(){QHSDD.setOpacity(op.value/100);ov.textContent=op.value+'%'});
+  if(+viewParams.get('opacity')>=10&&+viewParams.get('opacity')<=100){op.value=viewParams.get('opacity');op.dispatchEvent(new Event('input'))}
+ })();
  map.createPane('casing').style.zIndex=395;
  var casingR=L.canvas({pane:'casing',padding:.4});
  var isMobile=function(){return window.innerWidth<=760};
@@ -737,29 +750,41 @@ html,body{overflow:hidden}
  window.addEventListener('resize',function(){map.invalidateSize()});
  var home=L.latLngBounds(D.projects.filter(function(p){return p.zone!=='Cần Giờ'&&p.zone!=='Vũng Tàu (cũ)'}).map(function(p){return [p.lat,p.lng]}));
  home.extend([10.8795,106.8150]);home.extend([10.8040,106.6230]);home=home.pad(.08);map.fitBounds(home,{animate:false});
- // NAT: chia sẻ riêng khung nhìn và lớp sử dụng đất, không thay hash liên kết dự án/ga.
- var shareParams=new URLSearchParams(location.search);
- var shareView=shareParams.get('view');
- if(shareView&&!location.hash){
-  var v=shareView.split(',').map(Number);
-  if(v.length===3&&v.every(Number.isFinite)&&v[0]>=8&&v[0]<=13&&v[1]>=104&&v[1]<=109&&v[2]>=6&&v[2]<=19){
-   map.setView([v[0],v[1]],v[2],{animate:false});
-   var qh=document.getElementById('qh-on'),op=document.getElementById('qh-op');
-   if(qh&&['0','1'].includes(shareParams.get('qh'))){qh.checked=shareParams.get('qh')==='1';qh.dispatchEvent(new Event('change'))}
-   var opacity=shareParams.get('op');
-   if(op&&opacity!==null&&Number.isFinite(Number(opacity))&&Number(opacity)>=10&&Number(opacity)<=100){op.value=opacity;op.dispatchEvent(new Event('input'))}
-   var requestedBase=shareParams.get('base')==='street'?'Bản đồ đường':shareParams.get('base')==='sat'?'Vệ tinh':null;
-   if(requestedBase&&requestedBase!==baseName){map.removeLayer(BASES[baseName]);BASES[requestedBase].addTo(map);baseName=requestedBase}
-  }
+ // Chỉ lưu góc nhìn và lớp công khai, không lấy GPS, dữ liệu khách hay thông tin phiếu.
+ const natTools=L.control({position:'topright'});
+ natTools.onAdd=function(){
+  const box=L.DomUtil.create('details','nat-map-tools');
+  box.innerHTML='<summary>Góc nhìn</summary><button type="button" id="vmSave">Lưu trên máy</button><button type="button" id="vmLoad">Mở góc đã lưu</button><button type="button" id="vmCopy">Sao chép liên kết</button><span role="status" id="vmNote"></span>';
+  L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);return box;
+ };
+ natTools.addTo(map);
+ function natView(){
+  const center=map.getCenter(),u=new URL(location.pathname,location.origin);
+  u.searchParams.set('view',[center.lat.toFixed(6),center.lng.toFixed(6),map.getZoom()].join(','));
+  u.searchParams.set('base',map.hasLayer(BASES['Vệ tinh'])?'sat':'road');
+  u.searchParams.set('qh',map.hasLayer(QHSDD)?'1':'0');
+  u.searchParams.set('opacity',document.getElementById('qh-op').value);
+  u.searchParams.set('lines',Object.keys(lineLayers).filter(k=>lineLayers[k].on).join(','));
+  for(const id of ['cn-on','c-on','c-apx','tod'])u.searchParams.set(id,document.getElementById(id).checked?'1':'0');
+  return u;
  }
- map.on('baselayerchange',function(e){baseName=e.name});
- document.getElementById('shareView').addEventListener('click',async function(){
-  var center=map.getCenter(),url=new URL(location.href),qh=document.getElementById('qh-on'),op=document.getElementById('qh-op');
-  url.hash='';url.searchParams.set('view',[center.lat.toFixed(5),center.lng.toFixed(5),map.getZoom()].join(','));
-  url.searchParams.set('qh',qh&&qh.checked?'1':'0');if(op)url.searchParams.set('op',op.value);url.searchParams.set('base',baseName==='Bản đồ đường'?'street':'sat');
-  try{await navigator.clipboard.writeText(url.href);this.textContent='Đã sao chép';var btn=this;setTimeout(function(){btn.textContent='Chia sẻ bản đồ'},2000)}
-  catch(e){window.prompt('Sao chép liên kết khung nhìn bản đồ:',url.href)}
- });
+ const vmNote=document.getElementById('vmNote');
+ document.getElementById('vmSave').onclick=()=>{try{localStorage.setItem('nat.map.view',natView().search);vmNote.textContent='Đã lưu góc nhìn và lớp chính.'}catch{vmNote.textContent='Trình duyệt chặn lưu.'}};
+ document.getElementById('vmLoad').onclick=()=>{try{const q=localStorage.getItem('nat.map.view');if(q&&q.startsWith('?view='))location.assign(location.pathname+q);else vmNote.textContent='Chưa lưu góc nhìn.'}catch{vmNote.textContent='Không đọc được dữ liệu.'}};
+ document.getElementById('vmCopy').onclick=async()=>{const url=natView().href;try{await navigator.clipboard.writeText(url);vmNote.textContent='Đã sao chép góc nhìn và lớp chính.'}catch{prompt('Sao chép liên kết',url)}};
+ const view=(viewParams.get('view')||'').split(',').map(Number);
+ if(view.length===3&&viewParams.get('view').split(',').every(n=>n.trim())&&view.every(Number.isFinite)&&Math.abs(view[0])<=85&&Math.abs(view[1])<=180&&view[2]>=0&&view[2]<=19){
+  map.setView(view.slice(0,2),view[2],{animate:false});
+  if(viewParams.has('lines')){
+   const active=new Set(viewParams.get('lines').split(','));
+   for(const id of Object.keys(lineLayers))if(!!lineLayers[id].on!==active.has(id))setLine(id,active.has(id));
+  }
+  for(const id of ['cn-on','c-on','c-apx','tod']){
+   const cb=document.getElementById(id);
+   if(cb&&viewParams.has(id)){cb.checked=viewParams.get(id)==='1';cb.dispatchEvent(new Event('change'))}
+  }
+  closeSide();
+ }
  if(location.hash.length>2)setTimeout(function(){go(location.hash)},200);
 ;(function(){
 const $=id=>document.getElementById('dg'+id), names=['TP.HCM','TP Đồng Nai','Tây Ninh'],codes=['79','75','80'],counts=[168,95,96],base=['#32d9bc','#ffac45','#be94ff'],

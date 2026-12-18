@@ -321,9 +321,17 @@ function doCaoMet() {
 function homeView() { return { ...HOME, dist: HOME.dist * (innerWidth < 860 ? 1.1 : Math.min(1.3, Math.max(.9, 950 / Math.max(620, canvas.clientWidth)))) }; }
 const C = { ...HOME }, T = { ...HOME };
 const W = y => PLAN_H - y; // y ảnh → Y thế giới
+let gestures;
 function fly(o, instant) {
+  gestures?.stop();
+  if (instant) natMovingUntil = performance.now() + 220;
   Object.assign(T, o);
-  T.pitch = Math.max(.2, Math.min(1.5, T.pitch)); T.dist = Math.max(28, Math.min(XA_NHAT, T.dist)); if (T.tz == null) T.tz = 0;
+  // After several turns a preset should take the shorter arc, not unwind all turns.
+  if (!instant && Number.isFinite(o.yaw)) {
+    const delta = o.yaw-C.yaw;
+    T.yaw = C.yaw + Math.atan2(Math.sin(delta),Math.cos(delta));
+  }
+  T.pitch = Math.max(.07, Math.min(1.54, T.pitch)); T.dist = Math.max(28, Math.min(XA_NHAT, T.dist)); if (T.tz == null) T.tz = 0;
   if (instant || reduce) Object.assign(C, T);
   dirty = true;
 }
@@ -339,8 +347,8 @@ function zoneView(key, type = -1) {
   const t = TOWERS.filter(o => o.zone === key);
   if (!t.length) return homeView();
   const x = t.reduce((s, o) => s + o.x, 0) / t.length, y = t.reduce((s, o) => s + o.y, 0) / t.length;
-  const tall = key === 'beacon';
-  return { tx: x, ty: W(y), tz: tall ? 34 : 17, dist: tall ? 400 : 235, pitch: tall ? .62 : .66, yaw: T.yaw };
+  const tall = key === 'beacon' || key === 'beachtro';
+  return { tx: x, ty: W(y), tz: 32, dist: tall ? 262 : 235, pitch: tall ? .31 : .46, yaw: T.yaw };
 }
 
 /* ---------- WebGL ---------- */
@@ -348,7 +356,9 @@ const canvas = $('#gl');
 // ?chup=1: chế độ chụp ảnh đại diện giỏ hàng từ khối 3D (scripts/chup-anh-sa-ban.py). Ẩn toàn bộ giao diện.
 const CHUP = new URLSearchParams(location.search).get('chup') === '1';
 if (CHUP) document.documentElement.classList.add('chup');
-const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, preserveDrawingBuffer: CHUP });
+// Use the high-DPI backing buffer instead of extra MSAA samples on touch screens.
+const coarseScreen = matchMedia('(pointer:coarse)').matches;
+const gl = canvas.getContext('webgl2', { antialias: CHUP || !coarseScreen || devicePixelRatio < 1.5, alpha: false, preserveDrawingBuffer: CHUP });
 let dirty = true, pickDirty = true, nInst = 0, prog, gprog, lprog, ranhVAO = null, ranhN = 0, RANH = null, boxVAO, roofVAO, gVAO, stat, dyn, planTex, fbo, fboTex, fboDepth, fboW = 0, fboH = 0;
 const dynArr = [];
 const U_ = {};
@@ -358,7 +368,7 @@ precision highp float; precision highp int;
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm;
 layout(location=2) in vec4 iBox; layout(location=3) in vec4 iZ; layout(location=4) in vec4 iCol; layout(location=5) in vec2 iSt;
 uniform mat4 uVP; uniform int uPass; uniform vec2 uShadow; uniform float uUnits; uniform float uCut; uniform float uCutNhom;
-out vec3 vN; out vec3 vCol; out float vH; out float vSt; out float vId; out vec3 vW;
+uniform vec2 uTang; out vec2 vFront; flat out vec2 vBlock; out vec3 vN; out vec3 vCol; out float vH; out float vSt; out float vId; out vec3 vW;
 void main(){
   vec3 p; vec3 n=aNrm; vH=aPos.z;
   if(uPass==0){
@@ -371,12 +381,18 @@ void main(){
     bool ax=iZ.z>.5; vec2 q=ax?vec2(aPos.y,aPos.x):aPos.xy; n.xy=ax?aNrm.yx:aNrm.xy;
     p=vec3(iBox.xy+q*iBox.zw*1.07, iZ.y+aPos.z*iZ.w);
   } else { vec2 off=uShadow*iZ.y; vec2 sz=iBox.zw+abs(off); p=vec3(iBox.xy+off*.5+aPos.xy*sz,.1); }
-  vN=n; vCol=iCol.rgb; vSt=iSt.x; vId=iSt.y; vW=p;
+  bool villa=iSt.y<uUnits, podium=!villa&&iZ.x<.01;
+  float fh=villa?1.45:(podium?uTang.y*.5:uTang.x);
+  float along=abs(n.x)>.5?p.y:p.x;
+  vFront=vec2(along/(fh*(podium?.72:1.04))*.125,
+      -(p.z-(villa||podium?0.:uTang.y))/(fh*4.));
+  vBlock=iZ.xy; vN=n; vCol=iCol.rgb; vSt=iSt.x; vId=iSt.y; vW=p;
   gl_Position=uVP*vec4(p,1.);
 }`;
 const FS = `#version 300 es
 precision highp float; precision highp int;
-in vec3 vN; in vec3 vCol; in float vH; in float vSt; in float vId; in vec3 vW;
+uniform sampler2D uFacade; uniform int uArchitecture;
+in vec2 vFront; flat in vec2 vBlock; in vec3 vN; in vec3 vCol; in float vH; in float vSt; in float vId; in vec3 vW;
 uniform int uPass; uniform int uPick; uniform vec3 uEye; uniform vec3 uFog; uniform float uUnits;
 uniform vec3 uSun; uniform float uNight; uniform vec2 uTang;
 out vec4 o;
@@ -391,7 +407,15 @@ void main(){
     float g=.86+.14*max(dot(n,L),0.)+.25*uNight;
     float fg=smoothstep(900.,2600.,length(uEye-vW)); o=vec4(mix(d*g,uFog,fg),1.); return;
   }
-  vec3 base=uPass==1?vCol*.92:mix(vCol,vec3(.93,.90,.84),.76);
+  if(uArchitecture==1 && (s0==0 || s0==4) && uPass==0 && n.z<.5 && vId>uUnits){
+    vec3 g=texture(uFacade,vFront).rgb;
+    if(s0==4) g=mix(g,vec3(.45,.49,.49),.32);
+    if(vBlock.x<.01) g*=vec3(.97,.78,.62);
+    if(vBlock.y-vBlock.x<2.*uTang.x) g=mix(g,vec3(.93),.72);
+    o=vec4(g*mix(.81+.37*max(dot(n,L),0.),.37,uNight),1.);
+    return;
+  }
+  vec3 base=uPass==1?mix(vCol,vec3(.56,.51,.45),.49):mix(vCol,vec3(.93,.90,.84),.76);
   int s=int(vSt+.5);
   if(s==4) base=mix(base,vec3(.5,.52,.5),.74);
   if(s==2) base=mix(base,vec3(.98,.74,.22),.62);
@@ -402,7 +426,31 @@ void main(){
   // ban đêm: chỉ còn ánh sáng trời khuếch tán, không có nắng trực tiếp
   vec3 c=base*mix(.40+.36*hemi+.48*d, .20+.16*hemi, uNight);
   c=mix(c, c*vec3(.72,.80,1.05), uNight);
-  if(uPass==0){ c*=.82+.18*vH; if(vId>uUnits&&n.z<.5){ float f=fract(max(vW.z-uTang.y,0.)/uTang.x); c*=.86+.14*step(.3,f); } }
+  // Continuous world coordinates prevent seams between the slices of each tower.
+  if(uPass==0 && n.z<.5 && (uArchitecture==2 || (uArchitecture==1 && vId>uUnits))){
+    bool villa=vId<uUnits, podium=!villa&&vBlock.x<.01;
+    float phase=-vFront.y*4., bay=vFront.x*8.;
+    vec3 face=texture(uFacade,vFront).rgb;
+    if(podium) {
+      // Double-height glazed retail bays with warm fins.
+      float rib=abs(fract(bay)-.5);
+      face=mix(face*vec3(.67,.57,.48),vec3(.78,.62,.43),step(.42,rib));
+      face=mix(face,vec3(.90,.84,.72),step(.90,fract(phase)));
+    } else if(villa) {
+      face=mix(face,vec3(.94,.88,.79),.32);
+    } else if(vBlock.y-vBlock.x<2.*uTang.x) {
+      face=mix(face,vec3(.91,.94,.93),.76);
+    }
+    vec3 V=normalize(uEye-vW);
+    float rim=1.-clamp(abs(dot(n,V)),0.,1.);
+    float sky=smoothstep(-.45,.16,-V.z);
+    face+=vec3(.12,.19,.22)*(.24+rim*rim)*sky*(1.-uNight);
+    face*=mix(.74+.37*d+.07*vH,.31,uNight);
+    face+=vec3(.035,.052,.09)*uNight;
+    if(s==4) face=mix(face,vec3(.43,.49,.49),.30);
+    if(s==2||s==3||s==1) face=mix(face,base,.54);
+    c=face;
+  }
   if(s==1||s==3) c+=vec3(.12,.1,.04);
   float fog=smoothstep(900.,2600.,length(uEye-vW)); c=mix(c,uFog,fog);
   o=vec4(c,1.);
@@ -430,6 +478,7 @@ void main(){
     // Mặt bằng tầng dán trên mặt cắt: ảnh thật của chủ đầu tư, tô trạng thái từng căn theo bản đồ mã căn.
     vec4 t=texture(uTex,uv); if(t.a<.5) discard;
     vec3 c=t.rgb;
+    vec2 edge=max(fwidth(uv)*1.8,1./vec2(textureSize(uId,0)));
     float id=floor(texture(uId,uv).r*255.+.5);
     if(id>.5){
       vec4 s=texelFetch(uSt,ivec2(int(id)-1,0),0);
@@ -437,7 +486,14 @@ void main(){
       if(s.r>.75) c=mix(c,vec3(.2,.78,.42),.28);          // còn trống trong quỹ
       else if(s.r>.25) c=mix(c,vec3(.42,.42,.42),.45);     // đã cọc
       if(s.b>.5) c=mix(c,vec3(1.,.92,.6),.3);              // đang rê chuột
-      if(s.g>.5) c=mix(c,vec3(1.,.5,.18),.42);             // đang chọn
+      if(s.g>.5){
+        // Viền theo mã căn của mặt bằng. Giữ nét chữ và vách bên trong.
+        vec2 dx=vec2(edge.x,0.), dy=vec2(0.,edge.y);
+        vec4 nearIds=vec4(textureLod(uId,uv+dx,0.).r,textureLod(uId,uv-dx,0.).r,
+                          textureLod(uId,uv+dy,0.).r,textureLod(uId,uv-dy,0.).r);
+        bool border=any(greaterThan(abs(nearIds*255.-vec4(id)),vec4(.5)));
+        c=border ? vec3(1.,.32,.07) : mix(c,vec3(1.,.33,.12),.57*smoothstep(.05,.55,max(c.r,max(c.g,c.b))));
+      }
     }
     o=vec4(mix(c,c*vec3(.55,.62,.86),uNight*.5),1.); return;
   }
@@ -516,9 +572,63 @@ function roofMesh() {
   return new Float32Array(v);
 }
 
+// One repeating facade, generated locally. Its windows and railings are visual
+// references only. They never enter the ID buffer or determine availability.
+function facadeTexture() {
+  const tile = document.createElement('canvas');
+  tile.width = 512; tile.height = 256;
+  const ctx = tile.getContext('2d');
+  const rect = (color,x,y,w,h) => { ctx.fillStyle=color; ctx.fillRect(x,y,w,h); };
+  const glass = ['#274454','#456274','#364f60','#587789','#304b5a','#516878'];
+  for (let row=0;row<4;row++) {
+    const y=row*64;
+    rect('#21303c',0,y,512,64);
+    for (let i=0;i<8;i++) {
+      const x=i*64, balcony=i!==2 && i!==6;
+      const gradient = ctx.createLinearGradient(0,y,0,y+55);
+      gradient.addColorStop(0,'#112435');
+      gradient.addColorStop(.4,glass[(i*7+row*3+i*row)%6]);
+      gradient.addColorStop(1,'#233e49');
+      rect(gradient,x+2,y+3,61,56);
+      rect('#b0c7cd69',x+3,y+8,3,42);
+      if ((row*3+i)%5===0) rect('#e3d6c876',x+6,y+7,14,43);
+      rect('#20303c',x+31,y+3,3,53);
+      rect('#76949d',x+34,y+6,1,46);
+      if(balcony) {
+        rect('#10202a',x,y+49,64,9);
+        rect('#8eb7c574',x,y+33,64,21);
+        rect('#e4eeeb',x,y+31,64,2);
+        rect('#263e49',x,y+33,64,2);
+        rect('#c1d2d5',x+1,y+34,2,20);
+        rect('#ebebe4',x,y+54,64,8);
+        rect('#888d8d',x,y+62,64,2);
+      } else {
+        rect('#dce8e6',x+1,y,6,64);
+        rect('#667b84',x+7,y,3,64);
+        rect('#8da5af',x+10,y+53,54,7);
+      }
+      if (i%2===0) {
+        rect('#f9f5ed',x,y,8,64);
+        rect('#abb4b4',x+8,y,3,64);
+        rect('#172c3860',x+11,y,4,54);
+      }
+    }
+  }
+  const tex=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE3);
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tile);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.activeTexture(gl.TEXTURE0);
+  return tex;
+}
+
 function initGL(plan) {
+  facadeTexture();
   prog = mk(VS, FS); gprog = mk(GVS, GFS);
-  for (const k of ['uVP', 'uPass', 'uShadow', 'uPick', 'uEye', 'uFog', 'uUnits', 'uSun', 'uNight', 'uCut', 'uCutNhom', 'uTang']) U_[k] = gl.getUniformLocation(prog, k);
+  for (const k of ['uVP', 'uFacade', 'uArchitecture', 'uPass', 'uShadow', 'uPick', 'uEye', 'uFog', 'uUnits', 'uSun', 'uNight', 'uCut', 'uCutNhom', 'uTang']) U_[k] = gl.getUniformLocation(prog, k);
   for (const k of ['uVP', 'uFog', 'uTex', 'uOrigin', 'uSize', 'uPad', 'uRot', 'uMask', 'uDim', 'uAlpha', 'uNight', 'uFeather', 'uZ', 'uId', 'uSt']) U_['g_' + k] = gl.getUniformLocation(gprog, k);
   nInst = U.length + TOWERS.length;
   stat = gl.createBuffer(); dyn = gl.createBuffer();
@@ -587,8 +697,15 @@ function refreshStates() {
   dirty = true;
 }
 
+// Cap the colour, depth and picking buffers together. Recover full detail when motion ends.
+let natMovingUntil=0;
+let natQuality='auto',natBusy=false,natSlow=0,natLastDraw=0;
+let natDragging=false;
 function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, matchMedia('(pointer:coarse)').matches ? 1.5 : 2), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+  const normal=coarseScreen?1.5:2;
+  const cap=CHUP?2:natQuality==='low' ? .8:natQuality==='high'?2:natBusy ? .72:natDragging && coarseScreen ? .87:natDragging ? 1:normal;
+  const budget=CHUP?16000000:natQuality==='low'?1300000:natQuality==='high'?8000000:coarseScreen?2400000:5000000;
+  const dpr=Math.min(devicePixelRatio||1,cap,Math.sqrt(budget/Math.max(1,canvas.clientWidth*canvas.clientHeight))), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; dirty = pickDirty = true; }
 }
 function viewProj() {
@@ -598,16 +715,23 @@ function viewProj() {
 }
 let lastVP = null;
 const FOG = [.086, .106, .094];
+function setAtmosphere() {
+  const day=1-nightLevel();
+  const haze=day*(1-Math.min(1, Math.max(0,(C.pitch-.24)/.74)));
+  FOG[0]=.086+.64*haze; FOG[1]=.106+.74*haze; FOG[2]=.094+.78*haze;
+}
 function drawScene(pick) {
   const { vp, eye } = viewProj(); lastVP = vp;
   gl.viewport(0, 0, canvas.width, canvas.height);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
   if (pick) { gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); }
   else {
-    gl.clearColor(...FOG, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    setAtmosphere(); gl.clearColor(...FOG, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     drawGround(vp);
   }
   gl.useProgram(prog);
+  gl.uniform1i(U_.uFacade,3);
+  gl.uniform1i(U_.uArchitecture,pick || natQuality==='low' ? 0 : natDragging ? 1 : 2);
   gl.uniformMatrix4fv(U_.uVP, false, vp); gl.uniform3fv(U_.uEye, eye); gl.uniform3fv(U_.uFog, FOG);
   gl.uniform1f(U_.uUnits, U.length + .5); gl.uniform1f(U_.uCut, catHienTai()); gl.uniform1f(U_.uCutNhom, state.mb ? NHOM[state.mb.khu] : 0);
   gl.uniform2f(U_.uTang, donVi(CAO_TANG), donVi(SO_TANG_DE * CAO_DE)); gl.uniform1i(U_.uPick, pick ? 1 : 0);
@@ -617,13 +741,17 @@ function drawScene(pick) {
   gl.uniform3f(U_.uSun, hz[0] * Math.cos(rad(el)), hz[1] * Math.cos(rad(el)), Math.sin(rad(el)));
   gl.uniform1f(U_.uNight, nightLevel());
   gl.uniform2f(U_.uShadow, -hz[0] * len, -hz[1] * len);
-  if (!pick) {
+  // Preserve shadows for the sun tool. Restore the full render after release.
+  if (!pick && (!natDragging || state.tab==='env' || state.rail==='env')) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     if (state.blocks) { gl.uniform1i(U_.uPass, 2); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, nInst); }
     gl.depthMask(true); gl.disable(gl.BLEND);
   }
   if (state.blocks || pick) {
+    // Only the axis-aligned box mesh has a consistent outward winding.
+    if (natDragging && !pick) gl.enable(gl.CULL_FACE);
     gl.uniform1i(U_.uPass, 0); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, boxVAO.n, nInst);
+    if (natDragging && !pick) gl.disable(gl.CULL_FACE);
     gl.uniform1i(U_.uPass, 1); gl.bindVertexArray(roofVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, roofVAO.n, U.length);
   }
   if (!pick) { veMatBang(vp); drawRanh(vp); }
@@ -710,7 +838,7 @@ function drawRanh(vp) {
   if (!ranhVAO || !state.ranh) return;
   gl.useProgram(lprog); gl.uniformMatrix4fv(U_.l_uVP, false, vp);
   gl.uniform4f(U_.l_uCol, .93, .78, .36, .95);
-  gl.bindVertexArray(ranhVAO); gl.disable(gl.DEPTH_TEST);
+  gl.bindVertexArray(ranhVAO); if (C.pitch>.7) gl.disable(gl.DEPTH_TEST);
   gl.drawArrays(gl.LINE_LOOP, 0, ranhN); gl.enable(gl.DEPTH_TEST);
 }
 
@@ -963,7 +1091,9 @@ function moMatBang(tang, maMB, khu) {
   const d = mbDung();
   if (d) { if (mbTex.khu !== d.anh) { mbTex.anh = mbTex.img = null; } napAnhMB(d); veNhanMB(); if (maMB) { state.mb.sel = d.can.findIndex(c => c.toa + c.so === maMB); if (state.mb.sel >= 0) state.cuon = 'theCan'; } }
   const b = hopDeBeacon(), h = caoTang(tang);
-  if (b && (moi || maMB)) fly({ tx: b.x, ty: W(b.y) - 18, tz: h, dist: innerWidth < 860 ? 270 : 175, pitch: 1.12, yaw: T.yaw });
+  const pivot = maMB && state.mb.sel >= 0 && tamCanMB(state.mb.sel);
+  if (pivot) fly({tx:pivot[0],ty:W(pivot[1]),tz:h+.08,dist:105,pitch:1.05});
+  else if (b && (moi || maMB)) fly({ tx: b.x, ty: W(b.y) - 18, tz: h, dist: innerWidth < 860 ? 270 : 175, pitch: 1.12, yaw: T.yaw });
   else if (b) fly({ ...T, tz: h });
   refreshStates(); capNhatTrangThaiMB(); render();
 }
@@ -973,9 +1103,22 @@ function buocTang(d) {
   const i = TANG_BEACON.indexOf(state.mb.tang), j = Math.max(2, Math.min(dsTang().length + 1, i + d));
   if (j !== i) moMatBang(TANG_BEACON[j]);
 }
-function chonCanMB(k) {
+function tamCanMB(i) {
+  const d = mbDung(), b = hopDeBeacon(), unit = d?.can[i];
+  if (!unit || !b) return null;
+  const xs = unit.poly.map(p => p[0]), ys = unit.poly.map(p => p[1]);
+  return [b.x + b.w * ((Math.min(...xs)+Math.max(...xs))/(2*d.rong)-.5),
+    b.y + b.h * ((Math.min(...ys)+Math.max(...ys))/(2*d.cao)-.5)];
+}
+function chonCanMB(k, touch = false) {
   if (!state.mb) return;
   state.mb.sel = k; state.tab = 'can'; state.keepScroll = false; state.cuon = k >= 0 ? 'theCan' : null; capNhatTrangThaiMB(); render(); syncHash();
+  if (touch) {
+    const point = tamCanMB(k);
+    if (point) fly({tx:point[0], ty:W(point[1]), tz:caoTang(state.mb.tang)+.08,
+      dist:Math.min(C.dist, 80), pitch:Math.max(C.pitch,.65)});
+    return;
+  }
   if (innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
 }
 function veThanhMB() {
@@ -1275,11 +1418,12 @@ function placeLabels() {
     const key = b.dataset.zone, [x, y, z] = b.dataset.p.split(',').map(Number);
     const p = proj(x, y, z);
     // nhìn xa trên 4–5 km thì nhãn phân khu chồng lên nhau: ẩn đi, chỉ còn ranh dự án
-    const show = !!p && !state.hideLabels && C.dist < 2200 && (state.zone === 'all' || state.zone === key) && !(key === 'casa' && C.dist < 170);
+    const show = !!p && p[0]>-100 && p[0]<w+100 && p[1]>-20 && p[1]<h+60 && !state.hideLabels && C.dist < 2200 && (state.zone === 'all' || state.zone === key) && !(key === 'casa' && C.dist < 170);
+    if(b.hidden===show)b.hidden=!show;
     b.style.opacity = show ? 1 : 0; b.style.pointerEvents = show ? 'auto' : 'none';
     b.setAttribute('aria-pressed', String(state.zone === key));
     const l = lead && $(`line[data-zone="${key}"]`, lead);
-    if (p) { b.style.left = p[0] + 'px'; b.style.top = (p[1] - 26) + 'px'; }
+    if (show) { b.style.left = p[0] + 'px'; b.style.top = (p[1] - 26) + 'px'; }
     if (l) {
       const g = p ? proj(x, y, 0) : null;
       if (show && g) { l.setAttribute('x1', p[0]); l.setAttribute('y1', p[1] - 24); l.setAttribute('x2', g[0]); l.setAttribute('y2', g[1]); l.style.display = ''; }
@@ -1301,8 +1445,9 @@ function hienDoCao() {
 let last = 0, hoverReq = null;
 function frame(t) {
   requestAnimationFrame(frame);
+  if (document.hidden || gl.isContextLost()) { last=0;natLastDraw=0;return; }
   const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
-  const k = 1 - Math.exp(-dt * 7);
+  const k = 1 - Math.exp(-dt * (coarseScreen ? 10 : 7));
   let moving = false;
   const dich = viTriDich();
   if (VT.dich !== dich) { VT.dich = dich; VT.tu = VT.t; VT.batDau = t; }
@@ -1315,7 +1460,23 @@ function frame(t) {
     if (Math.abs(d) > (key === 'dist' ? C.dist * 5e-4 : 5e-4)) { C[key] += d * k; moving = true; } else C[key] = T[key];
   }
   if (hoverReq) { const r = hoverReq; hoverReq = null; doHover(r.x, r.y); }
-  if (moving || dirty) { resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); hienDoCao(); dirty = false; }
+  const now=performance.now();
+  gestures.step(now);
+  if (gestures.rotating) natMovingUntil = now + 130;
+  const dragging = !CHUP && natQuality!=='high' && (gestures.rotating || (coarseScreen && moving) || (natDragging && now<natMovingUntil));
+  if (dragging!==natDragging) {
+    natDragging=dragging;
+    canvas.parentElement.classList.toggle('nat-moving',dragging);
+    dirty=true;
+  }
+  const interacting=moving||natDragging||now<natMovingUntil;
+  if (natQuality==='auto'&&!CHUP&&interacting&&natLastDraw&&t-natLastDraw<500) {
+    const interval=t-natLastDraw;
+    natSlow=interval>34?Math.min(6,natSlow+1):Math.max(0,natSlow-1);
+    if(natSlow>=4&&!natBusy){natBusy=true;dirty=true}
+  }
+  if(!interacting){natSlow=0;natLastDraw=0;if(natBusy){natBusy=false;dirty=true}}
+  if (moving || dirty) { natLastDraw=interacting?t:0;resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); hienDoCao(); dirty = false; }
 }
 function doHover(x, y) {
   if (state.mb && mbDung()) {
@@ -1345,8 +1506,7 @@ function showTip(id, x, y) {
 // Điều khiển kiểu Google Maps:
 //   chuột: kéo trái = trượt bản đồ (điểm dưới con trỏ bám theo tay); kéo phải, kéo giữa hoặc Ctrl/Shift + kéo = xoay và nghiêng;
 //          lăn chuột = thu phóng về phía con trỏ; nhấp đúp vào nền = phóng to tại chỗ.
-//   cảm ứng: một ngón = di chuyển (điểm dưới ngón tay bám theo tay); hai ngón chụm/mở = chỉ thu phóng.
-const ptrs = new Map(); let down = null, hai = null;
+// Cảm ứng dùng chung nat-touch.js. Một ngón xoay, hai ngón kéo và thu phóng.
 const GIOI_HAN = { x0: -2600, x1: 3600, y0: -2600, y1: 3200 };
 function tiaMatDat(cx, cy, h = 0) {
   // Tia từ camera hiện tại qua điểm màn hình (cx, cy) cắt mặt đất z = 0. Trả về null nếu tia hướng lên trời.
@@ -1375,82 +1535,47 @@ function phongTai(cx, cy, he) {      // thu phóng giữ nguyên điểm dưới
   if (g0) keoTheoDiem(g0, cx, cy);
   dirty = true;
 }
-// NAT 2.102.0: explicit touch pan/orbit switch. One-finger map pan remains the default.
-let natOrbit = false;
-const natTop = document.querySelector('#stage .topbar');
-if (natTop) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'tb'; b.id = 'natOrbit';
-  b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Bật xoay và nghiêng bằng một ngón');
-  b.textContent = '↻ Xoay';
-  b.addEventListener('click', () => {
-    natOrbit = !natOrbit;
-    b.setAttribute('aria-pressed', String(natOrbit));
-    b.setAttribute('aria-label', natOrbit ? 'Trở về chế độ kéo bản đồ bằng một ngón' : 'Bật xoay và nghiêng bằng một ngón');
-    b.textContent = natOrbit ? '✥ Kéo' : '↻ Xoay';
-  });
-  natTop.append(b);
-}
-canvas.addEventListener('pointerdown', e => {
-  if (ptrs.size >= 2 || ptrs.has(e.pointerId)) return;
-  try { canvas.setPointerCapture(e.pointerId); } catch {} ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
-  Object.assign(T, { tx: C.tx, ty: C.ty, dist: C.dist, yaw: C.yaw, pitch: C.pitch });   // dừng mọi chuyển động bay
-  if (ptrs.size === 1) {
-    const xoay = e.pointerType === 'touch' ? natOrbit : (e.button === 2 || e.button === 1 || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
-    down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: e.pointerType !== 'touch' && e.button !== 0, touch: e.pointerType === 'touch', xoay, g0: xoay ? null : tiaMatDat(e.clientX, e.clientY) };
-  } else if (ptrs.size === 2) {
-    down && (down.moved = true);
-    const [a, b] = [...ptrs.values()];
-    hai = { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
-    hai.g0 = tiaMatDat(hai.cx, hai.cy);
-  }
-});
-canvas.addEventListener('pointermove', e => {
-  const p = ptrs.get(e.pointerId);
-  if (!p) { if (e.pointerType === 'mouse') hoverReq = { x: e.clientX, y: e.clientY }; return; }
-  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-  if (ptrs.size >= 2 && hai) {
-    // hai ngón: chỉ thu phóng. Điểm đất dưới giữa hai ngón giữ nguyên dưới ngón tay; không xoay, không nghiêng.
-    const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-    T.dist = C.dist = Math.max(28, Math.min(XA_NHAT, C.dist * hai.d / Math.max(10, d)));
-    keoTheoDiem(hai.g0, cx, cy);
-    Object.assign(hai, { d, cx, cy }); hai.g0 = tiaMatDat(cx, cy);
-    dirty = true; return;
-  }
-  if (!down) return;
-  if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > (down.touch ? 9 : 6)) { down.moved = true; canvas.classList.add('drag'); $('#tip').hidden = true; if (!down.xoay) { down.g0 = tiaMatDat(e.clientX, e.clientY); return; } }
-  if (!down.moved) return;
-  // một ngón (hoặc chuột trái): điểm đất dưới ngón tay bám theo tay, nên bản đồ đi theo đúng chiều tay kéo
-  if (down.xoay) { T.yaw = C.yaw = C.yaw + dx * .006; T.pitch = C.pitch = Math.max(.2, Math.min(1.5, C.pitch + dy * .005)); }
-  else if (down.g0) keoTheoDiem(down.g0, e.clientX, e.clientY);
-  else pan(dx, dy);
-  dirty = true;
-});
 function pan(dx, dy) {
   const s = C.dist * .0011, c = Math.cos(C.yaw), sn = Math.sin(C.yaw);
   datTam(C.tx - (dx * c + dy * sn * 1.2) * s, C.ty + (dx * sn - dy * c * 1.2) * s);
 }
-const endPtr = e => {
-  if (!ptrs.has(e.pointerId)) return;
-  if (e.type !== 'pointerup' && down) down.moved = true;
-  ptrs.delete(e.pointerId); if (ptrs.size < 2) hai = null; canvas.classList.remove('drag');
-  if (down && e.type === 'pointerup' && !down.moved && performance.now() - down.t < (down.touch ? 700 : 600) && ptrs.size === 0) clickAt(e.clientX, e.clientY);
-  if (ptrs.size === 0) down = null;
-  else if (ptrs.size === 1 && down) { const [q] = [...ptrs.values()]; down.g0 = tiaMatDat(q.x, q.y); down.xoay = down.touch && natOrbit; }
-};
-canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr); canvas.addEventListener('lostpointercapture', endPtr);
-canvas.addEventListener('pointerleave', () => { if (state.hover >= 0 && !ptrs.size) { state.hover = -1; refreshStates(); $('#tip').hidden = true; } });
+gestures = window.natTouch({
+  canvas, labels: $('#labels'), C, T, maxDist: XA_NHAT, reduce,
+  project: tiaMatDat, center: datTam, pan, pick: clickAt,
+  hover: point => { hoverReq=point; if (!point) $('#tip').hidden=true; },
+  redraw: () => { dirty=true; }
+});
+if(gl&&window.natCamera&&!CHUP)window.natCamera({
+  canvas,C,fly,homeView,region:false,
+  facadeView:()=>{
+    const zone=state.zone==='all'?'beacon':state.zone;
+    if (state.mb) dongMatBang();
+    selectZone(zone);
+    fly({...zoneView(zone),dist:zone==='casa'?370:205,pitch:.24,
+      yaw:zone==='b123'?-1.27:zone==='b567'?1.27:zone==='beachtro'?-.33:.33});
+  },
+  stop:()=>{gestures.cancel();Object.assign(T,C)},
+  onQuality:value=>{natQuality=value;natBusy=false;natSlow=0;dirty=pickDirty=true}
+});
+canvas.addEventListener('webglcontextlost',()=>{
+  gestures.cancel();
+  const box=$('#nogl');box.hidden=false;
+  const btn=document.createElement('button');btn.className='tb';btn.type='button';btn.textContent='Tải lại sa bàn';
+  btn.onclick=()=>location.reload();box.append(btn);
+});
+canvas.addEventListener('pointerleave', () => { if (state.hover >= 0 && !gestures.active) { state.hover = -1; refreshStates(); $('#tip').hidden = true; } });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => {
+  gestures.stop();
   e.preventDefault();
   const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
   phongTai(e.clientX, e.clientY, Math.exp(Math.max(-300, Math.min(300, dy)) * .0016));
 }, { passive: false });
 let lastTap = 0;
-function clickAt(x, y) {
-  const id = pickAt(x, y);
+function clickAt(x, y, touch) {
   const now = performance.now(), dbl = now - lastTap < 350; lastTap = now;
-  if (state.mb && mbDung()) { const k = mbHit(x, y); if (k >= 0) { chonCanMB(k); return; } }
+  if (state.mb && mbDung()) { const k = mbHit(x, y); if (k >= 0) { chonCanMB(k, touch); return; } }
+  const id = pickAt(x, y);
   if (id < 0) { if (dbl) phongTai(x, y, .5); return; }
   if (id < U.length) { selectUnit(id, { fly: true }); if (dbl) fly({ ...T, dist: 55, pitch: 1.05 }); }
   else if (TOWERS[id - U.length].can) {
@@ -1463,10 +1588,11 @@ function clickAt(x, y) {
   }
 }
 canvas.addEventListener('keydown', e => {
+  gestures.stop();
   const k = e.key;
   const buoc = 60;
   if (k.startsWith('Arrow') && !e.shiftKey) { pan(k === 'ArrowLeft' ? buoc : k === 'ArrowRight' ? -buoc : 0, k === 'ArrowUp' ? buoc : k === 'ArrowDown' ? -buoc : 0); e.preventDefault(); dirty = true; return; }
-  if (k === 'ArrowLeft') T.yaw -= .12; else if (k === 'ArrowRight') T.yaw += .12; else if (k === 'ArrowUp') T.pitch = Math.min(1.5, T.pitch + .08); else if (k === 'ArrowDown') T.pitch = Math.max(.2, T.pitch - .08);
+  if (k === 'ArrowLeft') T.yaw -= .12; else if (k === 'ArrowRight') T.yaw += .12; else if (k === 'ArrowUp') T.pitch = Math.min(1.54, T.pitch + .08); else if (k === 'ArrowDown') T.pitch = Math.max(.07, T.pitch - .08);
   else if (k === '+' || k === '=') T.dist = Math.max(28, T.dist * .85); else if (k === '-') T.dist = Math.min(XA_NHAT, T.dist / .85); else if (k === 'Escape') { selectUnit(-1); return; } else return;
   e.preventDefault(); dirty = true;
 });
@@ -1610,7 +1736,7 @@ function renderChrome() {
     veThanhMB();
   }
   const cap = $('#caption');
-  if (cap) cap.textContent = `Blanca City · 96,6 ha · Sun Group — sa bàn mô phỏng theo tổng mặt bằng, ${hasInv() ? 'bảng hàng ' + (inv.updatedAt ? fmtTime(inv.updatedAt) : 'đã nạp') : 'chưa có bảng hàng chính thức'}${state.base !== 'plan' && state.osm === 'xong' ? ' · nền bản đồ ' + NEN.ghiNhan : ''} · Kéo để di chuyển · Lăn chuột hoặc chụm hai ngón để thu phóng · Chuột phải hoặc Ctrl + kéo để xoay, nghiêng`;
+  if (cap) cap.textContent = `Blanca City · 96,6 ha · Sun Group — sa bàn mô phỏng theo tổng mặt bằng, ${hasInv() ? 'bảng hàng ' + (inv.updatedAt ? fmtTime(inv.updatedAt) : 'đã nạp') : 'chưa có bảng hàng chính thức'}${state.base !== 'plan' && state.osm === 'xong' ? ' · nền bản đồ ' + NEN.ghiNhan : ''} · Một ngón xoay và nghiêng · Hai ngón di chuyển và thu phóng · Chuột trái di chuyển, chuột phải xoay`;
   capNhatDongHo();
 }
 function capNhatDongHo() {
@@ -1639,6 +1765,8 @@ function render() {
   pane.scrollTop = state.keepScroll ? scroll : 0; state.keepScroll = false; formOpened = performance.now();
   // Trên điện thoại khung dưới thấp: chọn căn xong thì cuộn thẳng tới thẻ căn.
   if (state.cuon) { const el = $('#' + state.cuon); if (el && innerWidth < 860) pane.scrollTop = el.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - 8; state.cuon = null; }
+  const unit = mbDung()?.can[state.mb.sel];
+  window.natUnitBadge(unit && maDayDu(unit,state.mb.tang), $('#theCan'), reduce);
   renderFlow();
 }
 
@@ -2185,7 +2313,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   buildUnits(geoRaw);
   datThucDia(); VT.dich = viTriDich(); datViTri(VT.dich);
   if (gl) {
-    try { initGL(plan); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: h.dist * 1.6, pitch: 1.3 }); fly(h); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
+    try { initGL(plan); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: Math.min(XA_NHAT, h.dist * 1.6), pitch: 1.3 }); fly(h, coarseScreen); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
     catch (err) { console.error(err); $('#nogl').hidden = false; }
   } else $('#nogl').hidden = false;
   render(); openHash();
@@ -2196,10 +2324,10 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
 // Gợi ý thao tác cho màn hình cảm ứng: hiện một lần, chạm bất kỳ đâu hoặc sau 9 giây thì ẩn.
 (() => {
   const h = document.getElementById('touchHint'); if (!h || !matchMedia('(pointer:coarse)').matches) return;
-  let seen = false; try { seen = localStorage.getItem('sb.hint') === '1'; } catch {}
+  let seen = false; try { seen = localStorage.getItem('sb.hint.orbit1') === '1'; } catch {}
   if (seen) return;
   h.hidden = false;
-  const off = () => { h.hidden = true; try { localStorage.setItem('sb.hint', '1'); } catch {} };
+  const off = () => { h.hidden = true; try { localStorage.setItem('sb.hint.orbit1', '1'); } catch {} };
   document.getElementById('gl').addEventListener('pointerdown', off, { once: true });
   setTimeout(off, 9000);
 })();

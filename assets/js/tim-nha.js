@@ -2,49 +2,157 @@ const el=id=>document.getElementById(id);
 const format=t=>new Date(t).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'});
 const selector=el('projectPicker'),root=el('inventoryTools');
 let projects={},slug=root.dataset.project;
-let showPlatform=false;
+let showPlatform=false,allRegions=false;
+const savedKey='nat-projects-v1';
+let saved=new Set(),comparison=[];
+try{const ids=JSON.parse(localStorage.getItem(savedKey)||'[]');if(Array.isArray(ids))saved=new Set(ids.filter(v=>typeof v==='string'))}catch{}
+const node=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n};
+function action(label,fn,pressed){
+ const b=node('button',label);b.type='button';b.onclick=fn;
+ if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));return b;
+}
+function metroDistance(p){
+ const m=p.map?.metro1;
+ return m?'Ga '+m.name+' · '+(m.km<.1?'dưới 0,1':'khoảng '+m.km.toLocaleString('vi-VN'))+' km (bản đồ '+m.asOf+')':'';
+}
+function related(p,key){
+ const nav=el('tnLinks');if(!nav)return;
+ const anchor=(title,url)=>{const a=node('a',title);a.href=url;return a};
+ const links=[];
+ if(p.map)links.push(anchor(p.map.approx?'Vị trí ước lượng':'Vị trí và metro',p.map.href));
+ if(p.regionStatus==='published')links.push(anchor(p.region,'/cam-nang/'+p.regionSlug+'/'));
+ for(const d of p.developers||[])links.push(anchor(d.name,'/cam-nang/'+d.slug+'/'));
+ if(p.assess)links.push(anchor('Tự đánh giá','/danh-gia-du-an/?du-an='+key));
+ links.push(anchor('Bản tính tài chính','/ban-tinh-tai-chinh/'));
+ if(p.map?.metro1)links.push(node('small','Metro số 1, đường chim bay từ điểm tham chiếu đến ga gần nhất. '+metroDistance(p)));
+ nav.replaceChildren(...links);
+}
+const choices=[1,2,3].map(i=>el('compare'+i));
+function loadChoices(){
+ for(const select of choices){
+  select.replaceChildren(new Option('Chọn dự án',''));
+  for(const [key,p] of Object.entries(projects).sort((a,b)=>byStar(a[1],b[1])))select.add(new Option(p.name,key));
+  select.onchange=()=>{
+   comparison=[...new Set(choices.map(s=>s.value).filter(k=>Object.hasOwn(projects,k)))];
+   drawComparison();syncActions();
+  };
+ }
+}
+function drawComparison(message=''){
+ const box=el('tnCompare');if(!box)return;
+ const address=new URL(location.href);
+ if(comparison.length)address.searchParams.set('compare',comparison.join(','));else address.searchParams.delete('compare');
+ if(address.href!==location.href&&/^https?:$/.test(address.protocol))history.replaceState(null,'',address);
+ choices.forEach((s,i)=>{
+  s.value=comparison[i]||'';
+  for(const o of s.options)o.disabled=!!o.value&&o.value!==s.value&&comparison.includes(o.value);
+ });
+ el('compareShare').disabled=comparison.length<2;
+ el('tnClear').disabled=!comparison.length;
+ box.hidden=comparison.length<2;el('tnMessage').textContent=message||(comparison.length===1?'Chọn thêm một hoặc hai dự án để đối chiếu.':'Số liệu theo từng hồ sơ. Các kỳ cập nhật có thể khác nhau.');
+ if(comparison.length<2){el('tnTable').replaceChildren();return}
+ const table=node('table',''),head=table.createTHead().insertRow();
+ head.append(node('th','Dự án'));
+ for(const key of comparison){
+  const p=projects[key],h=node('th',''),a=node(p.published?'a':'span',p.name);if(p.published)a.href='/cam-nang/'+key+'/';h.scope='col';h.append(a,document.createElement('br'),action('Bỏ chọn',()=>compare(key)));head.append(h);
+ }
+ const body=table.createTBody();
+ const link=(href,label)=>{const a=node('a',label);a.href=href;return a};
+ const rows=[['Vùng',p=>p.regionStatus==='published'?link('/cam-nang/'+p.regionSlug+'/',p.region):p.region],
+  ['Hồ sơ',(p,k)=>p.published?link('/cam-nang/'+k+'/','Đọc hồ sơ'):'Đang cập nhật'],['Metro số 1 · đường chim bay đến ga gần nhất',metroDistance],['Nhà phát triển liên quan',p=>p.developers?.map(d=>d.name).join(', ')],
+  ['Quy mô và thông số',p=>p.facts?.map(f=>f.n+' '+f.l).join('\n')],
+  ['Sa bàn 3D',p=>p.saBan&&p.saBanTrang?link('/assets/tools/'+p.saBan+'/'+p.saBanTrang,p.saBan.startsWith('vung-')?'Sa bàn vùng':'Mở sa bàn'):'Chưa có'],
+  ['Quỹ đại lý',p=>p.quyDaiLy==null?'':p.quyDaiLy+' căn'],['Sơ cấp',p=>p.primaryCount==null?'':p.primaryCount+' căn'],
+  ['Thứ cấp',p=>p.secondaryCount==null?'':p.secondaryCount+' căn'],
+  ['Giá chào bình quân',p=>p.meanAskingVnd==null?'':p.meanAskingVnd.toLocaleString('vi-VN')+' đ/căn'],
+  ['Ngày dữ liệu',p=>p.snapshotDate|| (p.updatedAt?format(p.updatedAt):'')],['Phạm vi dữ liệu',p=>p.ghiChu]];
+ for(const [name,get] of rows){
+  const values=comparison.map(k=>get(projects[k],k));
+  const tr=body.insertRow(),h=node('th',name);h.scope='row';tr.append(h);
+  for(const value of values)tr.insertCell().append(value||'Chưa cập nhật');
+ }
+ el('tnTable').replaceChildren(table);
+}
+function compare(key){
+ if(comparison.includes(key))comparison=comparison.filter(k=>k!==key);
+ else if(comparison.length<3)comparison.push(key);
+ else {drawComparison('Đã chọn 3 dự án. Bỏ một dự án để thay thế.');el('projectCompare').scrollIntoView({block:'nearest'});return}
+ drawComparison();syncActions();
+ if(comparison.length>1)el('projectCompare').scrollIntoView({block:'nearest'});
+}
+function syncActions(){
+ for(const b of root.querySelectorAll('[data-compare]')){
+  const on=comparison.includes(b.dataset.compare);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Đã chọn':'So sánh';
+ }
+}
+
 function paint(){
- const p=projects[slug];if(!p)return;drawDirectory();
+ const p=projects[slug];if(!p)return;drawDirectory();related(p,slug);drawComparison();
  el('invStamp').textContent=p.updatedAt?'Nguồn cập nhật '+format(p.updatedAt)+' (giờ Việt Nam)':p.snapshotDate?'Bảng giá ngày '+p.snapshotDate.split('-').reverse().join('/')+' · chưa có giờ nguồn':'Chưa có thời điểm cập nhật từ nguồn';
  try{const t=localStorage.getItem('inventory.check.'+slug);el('checkedAt').textContent=t?'Lần kiểm tra: '+format(t):''}catch{}
  const a=el('invSource');a.hidden=!p.inventoryUrl;
  if(p.inventoryUrl)a.href=p.inventoryUrl;
  el('invMissing').textContent=p.inventoryUrl?'':'Đang chờ link giỏ hàng từ phụ trách dự án.';
- if(selector){const sb=p.saBan&&p.saBanTrang?'/assets/tools/'+p.saBan+'/'+p.saBanTrang:'';el('blancaZones').hidden=!sb;if(sb){if(el('blancaFrame').getAttribute('src')!==sb)el('blancaFrame').src=sb;el('saBanMo').href=sb;el('saBanMo').textContent='Mở sa bàn 3D '+p.name+' toàn màn hình ↗';el('blancaFrame').title=p.name+' · sa bàn 3D, giỏ hàng và tư vấn';}el('sandboxArtisan').hidden=slug!=='artisan-park';el('profile').href='/cam-nang/'+slug+'/';el('projectName').textContent=p.name;}
+ if(selector){const sb=p.saBan&&p.saBanTrang?'/assets/tools/'+p.saBan+'/'+p.saBanTrang:'';el('blancaZones').hidden=!sb;if(!sb)el('blancaFrame').removeAttribute('src');if(sb){if(el('blancaFrame').getAttribute('src')!==sb)el('blancaFrame').src=sb;el('saBanMo').href=sb;el('saBanMo').textContent='Mở sa bàn 3D '+p.name+' toàn màn hình ↗';el('blancaFrame').title=p.name+' · sa bàn 3D, giỏ hàng và tư vấn';}el('sandboxArtisan').hidden=slug!=='artisan-park';el('profile').hidden=!p.published;el('profile').href='/cam-nang/'+slug+'/';el('projectName').textContent=p.name;}
 }
 async function refresh(clicked){
  const btn=el('invRefresh');btn.disabled=true;
  try{
  const r=await fetch('/tim-nha/projects.json',{cache:'no-store'});if(!r.ok)throw Error();
- projects=await r.json();
- if(selector&&!selector.options.length){
+ const next=await r.json();
+ if(!next||!Object.keys(next).length)throw Error();
+ projects=next;
+ if(selector){
+ const previous=slug,regionBefore=el('tnRegion').value;
+ selector.replaceChildren();el('tnRegion').replaceChildren(new Option('Tất cả vùng',''));
+ loadChoices();
+ for(const region of [...new Set(Object.values(projects).map(p=>p.region))].sort((a,b)=>a.localeCompare(b,'vi')))el('tnRegion').add(new Option(region,region));
+ if(regionBefore&&Object.values(projects).some(p=>p.region===regionBefore))el('tnRegion').value=regionBefore;
+ const query=new URLSearchParams(location.search);
+ comparison=[...new Set((query.get('compare')||'').split(','))].filter(k=>Object.hasOwn(projects,k)).slice(0,3);
+
  for(const [key,p] of Object.entries(projects).sort((a,b)=>byStar(a[1],b[1])))selector.add(new Option(p.name,key));
- slug=Object.hasOwn(projects,location.hash.slice(1))?location.hash.slice(1):Object.hasOwn(projects,'artisan-park')?'artisan-park':selector.options[0]?.value;selector.value=slug||'';
+ slug=Object.hasOwn(projects,location.hash.slice(1))?location.hash.slice(1):Object.hasOwn(projects,previous)?previous:Object.hasOwn(projects,'artisan-park')?'artisan-park':Object.keys(projects)[0];selector.value=slug;
  }
  if(selector){el('missingList').replaceChildren(...Object.values(projects).filter(p=>!p.inventoryUrl).map(p=>{const li=document.createElement('li');li.textContent=p.name;return li}));}
  if(clicked)try{localStorage.setItem('inventory.check.'+slug,new Date().toISOString())}catch{}
- paint();setupCompare();
+ paint();
  if(clicked)el('checkedAt').textContent='Đã kiểm tra danh mục lúc '+format(Date.now())+'.';
  }catch{el('checkedAt').textContent='Chưa tải được danh mục. Vui lòng thử lại.'}
  finally{btn.disabled=false}
 }
 el('invRefresh').onclick=()=>refresh(true);
-if(selector)selector.onchange=()=>{slug=selector.value;history.replaceState(null,'','#'+slug);el('checkedAt').textContent='';el('sendBox').hidden=true;paint();};
+if(selector)selector.onchange=()=>{if(!allRegions)showPlatform=false;slug=selector.value;history.replaceState(null,'','#'+slug);el('checkedAt').textContent='';el('sendBox').hidden=true;paint();};
 refresh(false);
 const form=el('consign');
 if(form)form.onsubmit=async e=>{
- e.preventDefault();if(!projects[slug]){el('checkedAt').textContent='Chưa có danh mục dự án. Vui lòng tải lại.';return;}const f=new FormData(form);const msg=['Ký gửi '+projects[slug].name,'Nhu cầu: '+f.get('purpose'),'Căn: '+f.get('unit'),'Giá mong muốn: '+(f.get('price')||'Trao đổi'),'Liên hệ: '+f.get('contact')].join('\n');
+ e.preventDefault();if(!projects[slug]){el('checkedAt').textContent='Hãy tải lại danh mục trước khi tạo phiếu.';return}const f=new FormData(form);const msg=['Ký gửi '+projects[slug].name,'Nhu cầu: '+f.get('purpose'),'Căn: '+f.get('unit'),'Giá mong muốn: '+(f.get('price')||'Trao đổi'),'Liên hệ: '+f.get('contact')].join('\n');
  el('draft').value=msg;el('sendBox').hidden=false;
  try{await navigator.clipboard.writeText(msg);el('sendStatus').textContent='Đã sao chép. Mở Zalo, dán và gửi cho Nguyễn Anh Tú.'}catch{el('sendStatus').textContent='Sao chép nội dung bên dưới, mở Zalo và gửi cho Nguyễn Anh Tú.'}
 };
 
 // Dự án có dấu sao đứng trước; trong mỗi nhóm xếp theo tên (tiếng Việt).
 function byStar(a,b){return (!!b.star-!!a.star)||a.name.localeCompare(b.name,'vi')}
+function inventorySummary(items){
+ const stats=el('tnStats');if(!stats)return;
+ const known=items.filter(([,p])=>[p.quyDaiLy,p.primaryCount,p.secondaryCount,p.meanAskingVnd].some(Number.isFinite));
+ el('tnCoverage').textContent=known.length+' / '+items.length+' mục có số liệu về số căn hoặc giá chào.';
+ const table=node('table',''),head=table.createTHead().insertRow();
+ for(const h of ['Dự án','Quỹ đại lý','Sơ cấp','Thứ cấp','Giá chào TB (đ/căn)','Ngày dữ liệu'])head.append(node('th',h));
+ const body=table.createTBody();
+ for(const [k,p] of known){
+  const row=body.insertRow(),title=node('th','');title.scope='row';
+  title.append(action(p.name,()=>{selector.value=k;selector.onchange();el('selectedProject').scrollIntoView()}));row.append(title);
+  for(const v of [p.quyDaiLy,p.primaryCount,p.secondaryCount,p.meanAskingVnd])row.insertCell().textContent=Number.isFinite(v)?v.toLocaleString('vi-VN'):'—';
+  row.insertCell().textContent=p.snapshotDate||p.updatedAt?.slice(0,10)||'—';
+ }
+ stats.querySelector('.tn-scroll').replaceChildren(...(known.length?[table]:[]));
+}
 function drawDirectory(){
  const grid=el('grid');if(!grid)return;
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
  const q=norm(el('findProject').value.trim());
- const cards=[];
+ const cards=[],visible=[];
  const cur=projects[slug],plat=cur&&cur.nenTang||null;
  const bar=el('platBar');
  if(bar){
@@ -52,14 +160,19 @@ function drawDirectory(){
   if(plat){const n=Object.values(projects).filter(p=>p.nenTang===plat&&!(p.saBan&&cur.saBan)).length+(cur.saBan?1:0);el('platName').textContent=cur.nenTangTen;const t=el('platToggle');t.textContent=showPlatform?'Chỉ hiện '+cur.name:'Hiện các dự án khác ('+(n-1)+')';t.setAttribute('aria-pressed',String(showPlatform));}
  }
  // Dự án thuộc nền tảng: mặc định chỉ hiện dự án đang mở; khi đang tìm kiếm thì tìm trong tất cả.
- const scoped=plat&&!showPlatform&&!q;
+ const region=el('tnRegion').value,only3d=el('tn3d').checked,onlySaved=el('tnSaved').checked;
+ const filtering=!!(q||region||only3d||onlySaved||allRegions);
+ if(filtering&&bar)bar.hidden=true;
+ const scoped=plat&&!showPlatform&&!filtering;
  for(const [key,p] of Object.entries(projects).sort(([a],[b])=>a==='artisan-park'?-1:b==='artisan-park'?1:byStar(projects[a],projects[b]))){
-  if(plat&&!q&&(showPlatform?p.nenTang!==plat:false))continue;
+  if(!filtering&&plat&&showPlatform&&p.nenTang!==plat)continue;
+  if((region&&region!==p.region)||(only3d&&!(p.saBan&&p.saBanTrang))||(onlySaved&&!saved.has(key)))continue;
   // Dự án cùng nền tảng đã dựng trên cùng sa bàn (vd Nam Mekong và Artisan Park) luôn hiện cạnh nhau.
   if(scoped&&key!==slug&&!(p.nenTang===plat&&p.saBan&&cur.saBan))continue;
   if(!norm(p.name+' '+p.region).includes(q))continue;
+  visible.push([key,p]);
   const card=document.createElement('button');card.className='property';card.type='button';card.setAttribute('aria-pressed',String(key===slug));
-  const photo=new Image();photo.src=p.thumbnail;if(p.thumbnailNho){photo.srcset=p.thumbnailNho+' 640w, '+p.thumbnail+' 1200w';photo.sizes='(max-width:600px) 100vw, 300px';}photo.loading='lazy';photo.decoding='async';photo.alt=p.imageCaption+' · '+p.name;card.append(photo);
+  const photo=new Image();photo.loading='lazy';photo.decoding='async';if(p.thumbnailNho){photo.srcset=p.thumbnailNho+' 640w, '+p.thumbnail+' 1200w';photo.sizes='(max-width:600px) 100vw, 300px';}photo.src=p.thumbnail;photo.alt=p.imageCaption+' · '+p.name;card.append(photo);
   function line(tag,value,parent=card){const child=document.createElement(tag);child.textContent=value;parent.append(child);return child;}
   line('small',p.imageCaption+' · '+p.region);line('strong',p.name);
   const metrics=line('span','');metrics.className='metrics';
@@ -68,58 +181,32 @@ function drawDirectory(){
   line('span','Giá chào TB: '+(p.meanAskingVnd==null?'Chưa cập nhật':(p.meanAskingVnd/1e9).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ/căn'),metrics);
   if(p.snapshotDate)line('small','Bảng giá '+p.snapshotDate.split('-').reverse().join('/'));
   card.onclick=()=>{selector.value=key;selector.dispatchEvent(new Event('change'));el('selectedProject').scrollIntoView({block:'start'});};
-  cards.push(card);
+  const wrap=node('div',''),actions=node('div','');wrap.className='tn-card';actions.className='tn-actions';
+  const save=action(saved.has(key)?'Đã lưu':'Lưu',()=>{
+   if(saved.has(key))saved.delete(key);else saved.add(key);
+   save.textContent=saved.has(key)?'Đã lưu':'Lưu';save.setAttribute('aria-pressed',String(saved.has(key)));
+   if(onlySaved)drawDirectory();
+   try{localStorage.setItem(savedKey,JSON.stringify([...saved]))}catch{el('resultCount').textContent='Trình duyệt chỉ cho phép lưu trong lần xem này.'}
+  },saved.has(key));
+  save.setAttribute('aria-label','Lưu '+p.name);
+  const cmp=action(comparison.includes(key)?'Đã chọn':'So sánh',()=>compare(key),comparison.includes(key));cmp.dataset.compare=key;cmp.setAttribute('aria-label','So sánh '+p.name);
+  actions.append(save,cmp);wrap.append(card,actions);cards.push(wrap);
  }
- grid.replaceChildren(...cards);el('resultCount').textContent=cards.length+' dự án';
+ inventorySummary(visible);
+ grid.replaceChildren(...cards);el('resultCount').textContent=cards.length?cards.length+' dự án':onlySaved?'Chưa có dự án đã lưu phù hợp.':'Không tìm thấy dự án phù hợp.';
 }
 if(el('findProject'))el('findProject').oninput=drawDirectory;
 if(el('platToggle'))el('platToggle').onclick=()=>{showPlatform=!showPlatform;drawDirectory();};
 
-// So sánh chỉ dùng dữ liệu có sẵn. Không suy diễn đơn giá, VAT, quỹ hàng hay điểm đánh giá.
-const compareIds=['compare1','compare2','compare3'];
-let comparisonReady=false;
-function setupCompare(){
- if(!el(compareIds[0]))return;
- const previous=comparisonReady?compareIds.map(id=>el(id).value):new URLSearchParams(location.search).get('compare')?.split(',')||[];
- for(let i=0;i<compareIds.length;i++){
-  const select=el(compareIds[i]);select.replaceChildren(new Option('Chọn dự án',''));
-  for(const [key,p] of Object.entries(projects).sort((a,b)=>byStar(a[1],b[1])))select.add(new Option(p.name,key));
-  select.value=Object.hasOwn(projects,previous[i]||'')?previous[i]:'';
-  select.onchange=renderCompare;
- }
- comparisonReady=true;renderCompare();
+if(selector){
+ for(const id of ['tnRegion','tn3d','tnSaved'])el(id).onchange=drawDirectory;
+ el('tnAll').onclick=()=>{el('tnRegion').value=el('findProject').value='';el('tn3d').checked=el('tnSaved').checked=false;allRegions=true;showPlatform=false;drawDirectory()};
+ el('compareShare').onclick=async()=>{
+  if(comparison.length<2)return;
+  const url=new URL(location.pathname,location.origin);url.searchParams.set('compare',comparison.join(','));url.hash=comparison[0];
+  try{await navigator.clipboard.writeText(url.href);el('tnMessage').textContent='Đã sao chép liên kết so sánh.'}
+  catch{prompt('Sao chép liên kết so sánh',url.href)}
+ };
+ el('tnClear').onclick=()=>{comparison=[];drawComparison();syncActions()};
+ window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(Object.hasOwn(projects,k)){selector.value=k;selector.onchange()}});
 }
-function renderCompare(){
- const selects=compareIds.map(el),keys=[];
- for(const select of selects){
-  if(!select.value)continue;
-  if(keys.includes(select.value)){select.value='';continue;}
-  keys.push(select.value);
- }
- for(const select of selects)for(const opt of select.options)opt.disabled=!!opt.value&&opt.value!==select.value&&keys.includes(opt.value);
- const box=el('compareResult');box.replaceChildren();
- el('compareShare').disabled=keys.length<2;
- if(keys.length<2){box.textContent='Chọn ít nhất hai dự án để đối chiếu.';return;}
- const ps=keys.map(k=>projects[k]),table=document.createElement('table'),head=table.createTHead().insertRow(),body=table.createTBody();
- function cell(row,tag,value){const c=document.createElement(tag);if(typeof value==='string')c.textContent=value;else c.append(value);row.append(c);return c;}
- cell(head,'th','Chỉ số').scope='col';
- for(const p of ps)cell(head,'th',p.name).scope='col';
- function row(title,values){const r=body.insertRow();cell(r,'th',title).scope='row';for(const v of values)cell(r,'td',v);}
- const count=v=>v==null?'Chưa cập nhật':Number(v).toLocaleString('vi-VN')+' căn';
- function link(url,text){const a=document.createElement('a');a.href=url;a.textContent=text;return a;}
- row('Khu vực',ps.map(p=>p.regionStatus==='published'?link('/cam-nang/'+p.regionSlug+'/',p.region):p.region));
- row('Hồ sơ',ps.map((p,i)=>p.profileStatus==='published'?link('/cam-nang/'+keys[i]+'/','Đọc hồ sơ'):'Đang cập nhật'));
- row('Sa bàn',ps.map(p=>p.saBan&&p.saBanTrang?link('/assets/tools/'+p.saBan+'/'+p.saBanTrang,'Mở sa bàn'):'Chưa có'));
- row('Sơ cấp (theo nguồn)',ps.map(p=>count(p.primaryCount)));
- row('Quỹ đại lý',ps.map(p=>count(p.quyDaiLy)));
- row('Thứ cấp',ps.map(p=>count(p.secondaryCount)));
- row('Giá chào TB',ps.map(p=>p.meanAskingVnd==null?'Chưa cập nhật':(p.meanAskingVnd/1e9).toLocaleString('vi-VN',{maximumFractionDigits:2})+' tỷ/căn'));
- row('Ngày bảng giá',ps.map(p=>p.snapshotDate?p.snapshotDate.split('-').reverse().join('/'):'Chưa cập nhật'));
- row('Ghi chú phạm vi',ps.map(p=>p.ghiChu||'Chưa có ghi chú'));
- box.append(table);
-}
-if(el('compareShare'))el('compareShare').onclick=async()=>{
- const url=new URL(location.href);url.searchParams.set('compare',compareIds.map(id=>el(id).value).filter(Boolean).join(','));
- try{await navigator.clipboard.writeText(url.href);el('compareStatus').textContent='Đã sao chép liên kết.'}
- catch{el('compareStatus').textContent=url.href;}
-};

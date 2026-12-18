@@ -118,5 +118,16 @@
         ]
       }
     ]
+  },
+  {
+    "type": "hub",
+    "path": "bat-dong-san/du-an-theo-vung",
+    "h1": "Hồ sơ dự án theo vùng",
+    "seoTitle": "Dự án bất động sản Đông Nam Bộ theo vùng",
+    "description": "Tra cứu dự án theo vùng tại Đông Nam Bộ, đọc hồ sơ và đối chiếu vị trí với bản đồ quy hoạch, các tuyến metro và dữ liệu kinh tế.",
+    "updatedDate": "2026-12-18",
+    "lead": "Chọn vùng để đọc hồ sơ dự án, xem vị trí trên bản đồ và tìm hiểu hạ tầng kết nối.",
+    "context": "Tên vùng theo cách phân nhóm của Cẩm nang. Vị trí ước lượng chỉ dùng để định hướng, cần đối chiếu hồ sơ gốc khi tra cứu ranh đất.",
+    "source": "project-directory"
   }
 ]

@@ -5,6 +5,7 @@ const $ = (s, r = document) => r.querySelector(s);
 // Sa bàn vùng (PROJECT_RULES §19): trang vùng đặt window.SB_VUNG = { ten, phu, bai, neo: [lat, lon], duAn: 'du-an.json' } trước khi nạp file này.
 // Không có SB_VUNG là sa bàn Thành phố mới (Nam Mekong, Artisan và các dự án trong nền tảng).
 const VUNG = window.SB_VUNG || null;
+const sharedRegion = !!VUNG?.shared;
 // Sa bàn riêng một dự án theo khung Nam Mekong (PROJECT_RULES §17): trang dự án đặt window.SB_DA trước khi nạp file này,
 // dữ liệu cùng cấu trúc Nam Mekong (chan-thap, mat-bang, can-ho, layout, chinh-sach) nằm cạnh trang. Không có SB_DA: giá trị Nam Mekong.
 const DA = (!VUNG && window.SB_DA) || null;
@@ -46,7 +47,7 @@ const donVi = (met) => met / (GEO && GEO.tyLe ? GEO.tyLe.metTrenDonVi : 2.1958);
 let CHAN = null;
 let CAN = null;   // quỹ căn hộ chủ đầu tư chia cho đại lý, nạp từ can-ho.json
 let MB = null;
-const LO_MA = {};   // mã lô -> thông tin lô có mã (sa bàn dự án thấp tầng, DA.loMinhHoa)    // mặt bằng tầng đã số hoá (mat-bang.json, scripts/so-hoa-mat-bang.py)
+const LO_MA = new Map();   // mã lô -> thông tin lô có mã (sa bàn dự án thấp tầng, DA.loMinhHoa)    // mặt bằng tầng đã số hoá (mat-bang.json, scripts/so-hoa-mat-bang.py)
 let CS = null;    // chính sách bán hàng từng phân khu (chinh-sach.json), tính bằng ban-tinh.js
 let LAYOUT = null; // layout căn chính thức trong hồ sơ tư vấn (layout.json)
 let METRO = null;  // tuyến metro số 1 và các ga (metro.json)
@@ -114,8 +115,12 @@ function dungBao(t, k, bao, top) {
     if (b.den >= top) t.push(khoiBao(b.dinh, { ...o, z0: z, z: z + donVi(CAO_TANG * .8), col: MAU_MAI, name: `${k.ten} · mái` }));
   }
 }
+let distantRoofCount = 0;
 function dungThap() {
-  const t = [];
+  // Group the thin caps at the end of the instance buffer. Their lot codes,
+  // colours and pick targets remain attached to their original records.
+  const t = [], caps = [];
+  LO_MA.clear();
   for (const k of KHOI) {
     const f = khungToa(k.zone), mbk = MB && MB[k.zone];
     // hộp khối khai theo tầng: [x, y, rộng, sâu, góc độ, tầng từ, tầng đến] (toạ độ sa bàn); tháp trên khối đế khai tầng từ > 1
@@ -128,9 +133,12 @@ function dungThap() {
           const L = DA.loMinhHoa[loai] || {}, col = L.mau || k.col, name = ma ? `${ma} · ${L.ten || 'Lô thấp tầng'}` : `${k.ten} · ${L.ten || 'Lô thấp tầng'} · minh hoạ`;
           // lô có mã căn (từ 2.86.0): chạm vào là mở thẻ lô, mẫu thiết kế; chưa có bảng hàng
           const loMH = ma ? { ma, dt: ten, loai, lh, suy, khu: k.zone, x, y, w, h } : undefined;
-          if (loMH) LO_MA[ma] = loMH;
+          if (loMH) {
+            if (!LO_MA.has(ma)) LO_MA.set(ma, []);
+            LO_MA.get(ma).push(loMH);
+          }
           t.push({ x, y, w, h, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col, mau: 1, name, loMH });
-          t.push({ x, y, w: w * .9, h: h * .9, rot: rad(g), z0: zt, z: zt + donVi(1), khoi: k.zone, zone: k.zone, col: col.map(v => v * .8), mau: 1, name, loMH });
+          caps.push({ x, y, w: w * .9, h: h * .9, rot: rad(g), z0: zt, z: zt + donVi(1), khoi: k.zone, zone: k.zone, col: col.map(v => v * .8), mau: 1, name, loMH });
           continue;
         }
         if (ma) {   // lô thấp tầng: chạm vào là mở thẻ căn
@@ -163,7 +171,8 @@ function dungThap() {
   t.push(...dungArtisan());
   t.push(...dungCongTrinh());
   t.push(...dungDuAnNen());
-  return t;
+  distantRoofCount = caps.length;
+  return caps.length ? t.concat(caps) : t;
 }
 // Các dự án khác trong nền tảng Thành phố mới (du-an-nen.json): khối minh hoạ đặt tại toạ độ Tú gửi, số tầng theo nguồn công bố.
 // Chưa có giỏ hàng: chạm vào khối mở thẻ dự án (hồ sơ, hỏi tư vấn, ký gửi). Khối nhẹ để thao tác mượt.
@@ -499,9 +508,17 @@ function doCaoMet() {
 function homeView() { return { ...HOME, dist: HOME.dist * (innerWidth < 860 ? 1.1 : Math.min(1.3, Math.max(.9, 950 / Math.max(620, canvas.clientWidth)))) }; }
 const C = { ...HOME }, T = { ...HOME };
 const W = y => PLAN_H - y; // y ảnh → Y thế giới
+let gestures;
 function fly(o, instant) {
+  gestures?.stop();
+  if (instant) natMovingUntil = performance.now() + 220;
   Object.assign(T, o);
-  T.pitch = Math.max(.2, Math.min(1.5, T.pitch)); T.dist = Math.max(28, Math.min(XA_NHAT, T.dist)); if (T.tz == null) T.tz = 0;
+  // After several turns a preset should take the shorter arc, not unwind all turns.
+  if (!instant && Number.isFinite(o.yaw)) {
+    const delta = o.yaw-C.yaw;
+    T.yaw = C.yaw + Math.atan2(Math.sin(delta),Math.cos(delta));
+  }
+  T.pitch = Math.max(.07, Math.min(1.54, T.pitch)); T.dist = Math.max(28, Math.min(XA_NHAT, T.dist)); if (T.tz == null) T.tz = 0;
   if (instant || reduce) Object.assign(C, T);
   dirty = true;
 }
@@ -527,7 +544,9 @@ const canvas = $('#gl');
 // ?chup=1: chế độ chụp ảnh đại diện giỏ hàng từ khối 3D (scripts/chup-anh-sa-ban.py). Ẩn toàn bộ giao diện.
 const CHUP = new URLSearchParams(location.search).get('chup') === '1';
 if (CHUP) document.documentElement.classList.add('chup');
-const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, stencil: true, preserveDrawingBuffer: CHUP });
+// Use the high-DPI backing buffer instead of extra MSAA samples on touch screens.
+const coarseScreen = matchMedia('(pointer:coarse)').matches;
+const gl = canvas.getContext('webgl2', { antialias: CHUP || !coarseScreen || devicePixelRatio < 1.5, alpha: false, stencil: true, preserveDrawingBuffer: CHUP });
 let pcTex = null;   // nền tổng mặt bằng dán lên bản đồ (DA.phoiCanh)
 let dirty = true, pickDirty = true, nInst = 0, prog, gprog, lprog, ranhVAO = null, ranhN = 0, ranhN2 = 0, RANH = null, boxVAO, roofVAO, gVAO, stat, dyn, planTex, fbo, fboTex, fboDepth, fboW = 0, fboH = 0;
 const dynArr = [];
@@ -585,7 +604,29 @@ void main(){
   // ban đêm: chỉ còn ánh sáng trời khuếch tán, không có nắng trực tiếp
   vec3 c=base*mix(.40+.36*hemi+.48*d, .20+.16*hemi, uNight);
   c=mix(c, c*vec3(.72,.80,1.05), uNight);
-  if(uPass==0){ c*=.82+.18*vH; if(vId>uUnits&&n.z<.5&&vMau>.99){ float f=fract(max(vW.z-uTang.y,0.)/uTang.x); c*=.86+.14*step(.3,f); } }
+  if(uPass==0){
+    c*=.82+.18*vH;
+    // Keep the original floor spacing. Fade bands smaller than a few pixels.
+    float phase=max(vW.z-uTang.y,0.)/max(.01,uTang.x);
+    float px=max(.001,fwidth(phase));
+    ${sharedRegion ? `if(n.z<.5 && vW.z>0.){
+      float f=fract(phase);
+      float detail=1.-smoothstep(.30,.75,px);
+      float glass=smoothstep(.10,.24,f)-smoothstep(.78,.94,f);
+      c=mix(c,mix(c*.72+vec3(.19,.20,.20),c*vec3(.56,.74,.84),glass),detail);
+    }` : ''}
+    if(vId>uUnits&&n.z<.5&&vMau>.99){
+      float f=fract(phase),w=min(.12,px*.55);
+      float band=smoothstep(.30-w,.30+w,f)*(1.-smoothstep(1.-w,1.,f));
+      c*=mix(.95,.86+.14*band,1.-smoothstep(.12,.40,px));
+      // Soft sky reflection on neutral faces only, leaving stock and picking intact.
+      if(s==0){
+        vec3 V=normalize(uEye-vW);
+        float rim=pow(1.-clamp(abs(dot(n,V)),0.,1.),3.);
+        c=mix(c,vec3(.71,.80,.89),(.025+.11*rim)*(1.-uNight));
+      }
+    }
+  }
   if(s==1||s==3) c+=vec3(.12,.1,.04);
   float fog=smoothstep(2200.,7000.,length(uEye-vW)); c=mix(c,uFog,fog);
   o=vec4(c,1.);
@@ -613,6 +654,7 @@ void main(){
     // Mặt bằng tầng dán trên mặt cắt: ảnh thật của chủ đầu tư, tô trạng thái từng căn theo bản đồ mã căn.
     vec4 t=texture(uTex,uv); if(t.a<.5) discard;
     vec3 c=t.rgb;
+    vec2 edge=max(fwidth(uv)*1.8,1./vec2(textureSize(uId,0)));
     float id=floor(texture(uId,uv).r*255.+.5);
     if(id>.5){
       vec4 s=texelFetch(uSt,ivec2(int(id)-1,0),0);
@@ -620,7 +662,14 @@ void main(){
       if(s.r>.75) c=mix(c,vec3(.2,.78,.42),.28);          // còn trống trong quỹ
       else if(s.r>.25) c=mix(c,vec3(.42,.42,.42),.45);     // đã cọc
       if(s.b>.5) c=mix(c,vec3(1.,.92,.6),.3);              // đang rê chuột
-      if(s.g>.5) c=mix(c,vec3(1.,.5,.18),.42);             // đang chọn
+      if(s.g>.5){
+        // Viền theo mã căn của mặt bằng. Giữ nét chữ và vách bên trong.
+        vec2 dx=vec2(edge.x,0.), dy=vec2(0.,edge.y);
+        vec4 nearIds=vec4(textureLod(uId,uv+dx,0.).r,textureLod(uId,uv-dx,0.).r,
+                          textureLod(uId,uv+dy,0.).r,textureLod(uId,uv-dy,0.).r);
+        bool border=any(greaterThan(abs(nearIds*255.-vec4(id)),vec4(.5)));
+        c=border ? vec3(1.,.32,.07) : mix(c,vec3(1.,.33,.12),.57*smoothstep(.05,.55,max(c.r,max(c.g,c.b))));
+      }
     }
     o=vec4(mix(c,c*vec3(.55,.62,.86),uNight*.5),1.); return;
   }
@@ -829,7 +878,7 @@ function refreshStates() {
     const lm = i >= U.length && TOWERS[i - U.length].loMH;
     if (lm) {
       const hv = state.hover >= U.length && TOWERS[state.hover - U.length];
-      s = out ? 4 : state.loSel && state.loSel.ma === lm.ma ? 3 : (hv && hv.loMH && hv.loMH.ma === lm.ma) ? 1 : 0;
+      s = out ? 4 : state.loSel === lm ? 3 : (hv && hv.loMH === lm) ? 1 : 0;
       a[i * 2] = s; a[i * 2 + 1] = i + 1; continue;
     }
     const lo = i >= U.length && TOWERS[i - U.length].lo;   // lô thấp tầng: tô theo trạng thái như khối, không phải ô đèn
@@ -852,8 +901,15 @@ function refreshStates() {
   dirty = true;
 }
 
+// Cap the colour, depth and picking buffers together. Recover full detail when motion ends.
+let natMovingUntil=0;
+let natQuality='auto',natBusy=false,natSlow=0,natLastDraw=0;
+let natDragging=false;
 function resize() {
-  const dpr = Math.min(devicePixelRatio || 1, COARSE ? 1.5 : 2), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+  const normal=coarseScreen?1.5:2;
+  const cap=CHUP?2:natQuality==='low' ? .8:natQuality==='high'?2:natBusy ? .75:natDragging ? 1:normal;
+  const budget=CHUP?16000000:natQuality==='low'?1300000:natQuality==='high'?8000000:coarseScreen?2400000:5000000;
+  const dpr=Math.min(devicePixelRatio||1,cap,Math.sqrt(budget/Math.max(1,canvas.clientWidth*canvas.clientHeight))), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; dirty = pickDirty = true; }
 }
 function viewProj() {
@@ -882,7 +938,8 @@ function drawScene(pick) {
   gl.uniform3f(U_.uSun, hz[0] * Math.cos(rad(el)), hz[1] * Math.cos(rad(el)), Math.sin(rad(el)));
   gl.uniform1f(U_.uNight, nightLevel());
   gl.uniform2f(U_.uShadow, -hz[0] * len, -hz[1] * len);
-  if (!pick) {
+  // Preserve shadows for the sun tool. Restore the full render after release.
+  if (!pick && (!natDragging || state.tab==='env' || state.rail==='env')) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     if (state.blocks) {
       gl.uniform1i(U_.uPass, 2);
@@ -894,12 +951,38 @@ function drawScene(pick) {
     gl.depthMask(true); gl.disable(gl.BLEND);
   }
   if (state.blocks || pick) {
-    gl.uniform1i(U_.uPass, 0); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, boxVAO.n, nInst); veBao(false);
+    // Only the axis-aligned box mesh has a consistent outward winding.
+    if (natDragging && !pick) gl.enable(gl.CULL_FACE);
+    // Skip subpixel 1 m caps only in a moving overview. Keep full picking,
+    // sun studies, high quality, close-ups and the settled frame.
+    const distant = distantRoofCount && natDragging && !pick && C.dist > 3500 &&
+      state.tab !== 'env' && state.rail !== 'env';
+    const visible = distant ? nInst - distantRoofCount : nInst;
+    gl.uniform1i(U_.uPass, 0); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, boxVAO.n, visible);
+    if (natDragging && !pick) gl.disable(gl.CULL_FACE);
+    veBao(false);
     gl.uniform1i(U_.uPass, 1); gl.bindVertexArray(roofVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, roofVAO.n, U.length);
   }
   if (!pick) { veMatBang(vp); veDe(vp); veTangVung(vp); drawRanh(vp); }
 }
 function nightLevel() { if (state.night) return 1; const e = (SUN || { el: 45 }).el; return e > 2 ? 0 : e < -6 ? 1 : (2 - e) / 8; }
+// Local diagram stays usable when external map tiles are unavailable.
+function regionDiagram() {
+  const c=document.createElement('canvas');c.width=c.height=512;
+  const g=c.getContext('2d');g.fillStyle='#234040';g.fillRect(0,0,512,512);
+  for(let i=0;i<512;i+=10){
+    g.fillStyle=i%50?'#335250':'#416560';
+    g.fillRect(i,0,1,512);g.fillRect(0,i,512,1);
+  }
+  for(const d of DAN.duAn) {
+    const x=256+(d.tam[0]-480)/10,y=256+(d.tam[1]-270)/10;
+    const col=d.featured?rgb(d.toa[0].mau):'#799287';
+    g.beginPath();g.arc(x,y,d.featured?12:7,0,2*Math.PI);
+    g.globalAlpha=.20;g.fillStyle=col;g.fill();
+    g.globalAlpha=.92;g.strokeStyle=col;g.stroke();
+  }
+  return c;
+}
 function drawGround(vp) {
   const night = nightLevel();
   const osmOn = osm.tex && (state.base === 'osm' || state.base === 'blend');
@@ -908,7 +991,7 @@ function drawGround(vp) {
   gl.activeTexture(gl.TEXTURE0); gl.bindVertexArray(gVAO); gl.depthMask(false);
   // lớp 1: ảnh tổng mặt bằng (ở chế độ "bản đồ thật" chỉ còn là nền mờ bao quanh)
   gl.bindTexture(gl.TEXTURE_2D, planTex);
-  gl.uniform2f(U_.g_uOrigin, PLAN_W / 2, PLAN_H / 2); gl.uniform2f(U_.g_uSize, PLAN_W, PLAN_H);
+  gl.uniform2f(U_.g_uOrigin, PLAN_W / 2, PLAN_H / 2); gl.uniform2f(U_.g_uSize, sharedRegion?5120:PLAN_W, sharedRegion?5120:PLAN_H);
   gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, 0);
   gl.uniform1i(U_.g_uMask, 3); gl.uniform1f(U_.g_uDim, state.base === 'osm' ? (osm.tex ? 1 : .4) : 0); gl.uniform1f(U_.g_uAlpha, 1);
   gl.drawArrays(gl.TRIANGLES, 0, 6);
@@ -1136,6 +1219,7 @@ async function loadOsm() {
   if (!geo.ok) { state.osm = 'loi'; render(); return; }
   state.osm = 'dang'; render();
   try {
+    if (sharedRegion) await hoiNen();
     // Lớp gần: trong ranh dự án, nạp z17 trước cho nhanh.
     await ghepKham(osm, 1.15, DA && DA.nenToiDa || 48, 17, 13, true, true);
     state.osm = 'xong'; dirty = true; render();
@@ -1145,7 +1229,7 @@ async function loadOsm() {
     try { await ghepKham(osmXa, 40, 42, 14, 10, false); dirty = true; } catch (e) { /* bỏ qua */ }
     // Nâng lớp gần lên z18 (0,6 m mỗi điểm ảnh) để nhìn rõ từng căn ở độ cao 500–1000 m.
     // Chỉ làm trên máy có texture đủ lớn; điện thoại yếu giữ z17. Hỏng thì giữ bản z17.
-    if (CHUP || (gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
+    if (CHUP || (!sharedRegion && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
       const tam = { tex: null };
       try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, DA && DA.nen && DA.nen.oCao || 196, 19, 18, false, true));
         if (tam.soTile) { if (osm.tex) gl.deleteTexture(osm.tex); Object.assign(osm, tam); dirty = true; render(); } }
@@ -1374,9 +1458,15 @@ function buocTang(d) {
   const i = TANG_BEACON.indexOf(state.mb.tang), j = DA ? Math.max(DA.dsTang[0], Math.min(DA.dsTang[1] - 1, i + d)) : Math.max(2, Math.min(dsTang().length + 1, i + d));
   if (j !== i) moMatBang(TANG_BEACON[j]);
 }
-function chonCanMB(k) {
+function chonCanMB(k, touch = false) {
   if (!state.mb) return;
   state.mb.sel = k; state.tab = 'can'; state.keepScroll = false; state.cuon = k >= 0 ? 'theCan' : null; capNhatTrangThaiMB(); render(); syncHash();
+  if (touch) {
+    const point = tamCanMB(k);
+    if (point) fly({tx:point[0], ty:W(point[1]), tz:caoTang(state.mb.tang)+.08,
+      dist:Math.min(C.dist, 80), pitch:Math.max(C.pitch,.65)});
+    return;
+  }
   if (innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
 }
 function veThanhMB() {
@@ -1700,6 +1790,7 @@ function capNhatGiaNhan() {
   }
 }
 function placeLabels() {
+  const used=sharedRegion?[]:null;
   if (!lastVP) return;
   const w = canvas.clientWidth, h = canvas.clientHeight, m = lastVP;
   const proj = (x, y, z) => { const cw = m[3] * x + m[7] * y + m[11] * z + m[15]; return cw <= 0 ? null : [((m[0] * x + m[4] * y + m[8] * z + m[12]) / cw * .5 + .5) * w, (1 - ((m[1] * x + m[5] * y + m[9] * z + m[13]) / cw * .5 + .5)) * h]; };
@@ -1721,11 +1812,19 @@ function placeLabels() {
     const key = b.dataset.zone, [x, y, z] = b.dataset.p.split(',').map(Number);
     const p = proj(x, y, z);
     // nhìn xa trên 4–5 km thì nhãn phân khu chồng lên nhau: ẩn đi, chỉ còn ranh dự án
-    const ga = /^(ga|ct|da):/.test(key), show = !!p && !state.hideLabels && !state.de && (ga ? C.dist < (VUNG ? 16000 : 6000) && !state.mb && (key === 'ga:Ga S1' || key.startsWith('ct:') || key.startsWith('da:') || C.dist > 700) && !(key.startsWith('da:') && C.dist > 2500 && (daCua(key.slice(3)) || {}).nhanXa === false) : C.dist < (key === 'artisan' ? 3000 : 2200) && (state.zone === 'all' || state.zone === key || (key === 'artisan') !== (duAnCua(state.zone) === 'artisan')));
+    const ga = /^(ga|ct|da):/.test(key); let show = !!p && p[0]>-100 && p[0]<w+100 && p[1]>-20 && p[1]<h+60 && !state.hideLabels && !state.de && (ga ? C.dist < (VUNG ? 16000 : 6000) && !state.mb && (key === 'ga:Ga S1' || key.startsWith('ct:') || key.startsWith('da:') || C.dist > 700) && !(key.startsWith('da:') && C.dist > 2500 && (daCua(key.slice(3)) || {}).nhanXa === false) : C.dist < (key === 'artisan' ? 3000 : 2200) && (state.zone === 'all' || state.zone === key || (key === 'artisan') !== (duAnCua(state.zone) === 'artisan')));
+    if (sharedRegion && show && key.startsWith('da:')) {
+      const half=Math.min(125,14+b.textContent.length*3.6);
+      const x=p[0],y=p[1]-26;
+      show=x>half && x<w-half && y>104 && y<h-50 &&
+        !used.some(q=>Math.abs(y-q.y)<36 && Math.abs(x-q.x)<half+q.half);
+      if(show)used.push({x,y,half});
+    }
+    if(b.hidden===show)b.hidden=!show;
     b.style.opacity = show ? 1 : 0; b.style.pointerEvents = show ? 'auto' : 'none';
     b.setAttribute('aria-pressed', String(state.zone === key));
     const l = lead && $(`line[data-zone="${key}"]`, lead);
-    if (p) { b.style.left = p[0] + 'px'; b.style.top = (p[1] - 26) + 'px'; }
+    if (show) { b.style.left = p[0] + 'px'; b.style.top = (p[1] - 26) + 'px'; }
     if (l) {
       const g = p ? proj(x, y, 0) : null;
       if (show && g) { l.setAttribute('x1', p[0]); l.setAttribute('y1', p[1] - 24); l.setAttribute('x2', g[0]); l.setAttribute('y2', g[1]); l.style.display = ''; }
@@ -1744,14 +1843,12 @@ function hienDoCao() {
 }
 
 /* ---------- vòng lặp ---------- */
-const COARSE = matchMedia('(pointer:coarse)').matches;   // điện thoại, máy tính bảng: hạ độ phân giải vẽ cho mượt
 let last = 0, hoverReq = null;
-// Quán tính sau khi buông ngón (như Google Maps): vận tốc tâm bản đồ, đơn vị sa bàn mỗi giây, giảm dần.
-let quan = null; const vetKeo = [];
 function frame(t) {
   requestAnimationFrame(frame);
+  if (document.hidden || gl.isContextLost()) { last=0;natLastDraw=0;return; }
   const dt = Math.min(.05, (t - last) / 1000 || .016); last = t;
-  const k = 1 - Math.exp(-dt * 7);
+  const k = 1 - Math.exp(-dt * (coarseScreen ? 10 : 7));
   let moving = false;
   const dich = viTriDich();
   if (VT.dich !== dich) { VT.dich = dich; VT.tu = VT.t; VT.batDau = t; }
@@ -1763,13 +1860,24 @@ function frame(t) {
     const d = T[key] - C[key];
     if (Math.abs(d) > (key === 'dist' ? C.dist * 5e-4 : 5e-4)) { C[key] += d * k; moving = true; } else C[key] = T[key];
   }
-  if (quan && !ptrs.size) {
-    const f = Math.exp(-dt * 4.2);
-    datTam(C.tx + quan.vx * dt, C.ty + quan.vy * dt); quan.vx *= f; quan.vy *= f; moving = true;
-    if (Math.hypot(quan.vx, quan.vy) < C.dist * .02) quan = null;
-  }
   if (hoverReq) { const r = hoverReq; hoverReq = null; doHover(r.x, r.y); }
-  if (moving || dirty) { resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); hienDoCao(); dirty = false; }
+  const now=performance.now();
+  gestures.step(now);
+  if (gestures.rotating) natMovingUntil = now + 130;
+  const dragging = !CHUP && natQuality!=='high' && (gestures.rotating || (coarseScreen && moving) || (natDragging && now<natMovingUntil));
+  if (dragging!==natDragging) {
+    natDragging=dragging;
+    canvas.parentElement.classList.toggle('nat-moving',dragging);
+    dirty=true;
+  }
+  const interacting=moving||natDragging||now<natMovingUntil;
+  if (natQuality==='auto'&&!CHUP&&interacting&&natLastDraw&&t-natLastDraw<500) {
+    const interval=t-natLastDraw;
+    natSlow=interval>34?Math.min(6,natSlow+1):Math.max(0,natSlow-1);
+    if(natSlow>=4&&!natBusy){natBusy=true;dirty=true}
+  }
+  if(!interacting){natSlow=0;natLastDraw=0;if(natBusy){natBusy=false;dirty=true}}
+  if (moving || dirty) { natLastDraw=interacting?t:0;resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); hienDoCao(); dirty = false; }
 }
 function doHover(x, y) {
   if (vtBat()) {
@@ -1808,8 +1916,7 @@ function showTip(id, x, y) {
 // Điều khiển kiểu Google Maps:
 //   chuột: kéo trái = trượt bản đồ (điểm dưới con trỏ bám theo tay); kéo phải, kéo giữa hoặc Ctrl/Shift + kéo = xoay và nghiêng;
 //          lăn chuột = thu phóng về phía con trỏ; nhấp đúp vào nền = phóng to tại chỗ.
-//   cảm ứng: một ngón = di chuyển (điểm dưới ngón tay bám theo tay); hai ngón chụm/mở = chỉ thu phóng.
-const ptrs = new Map(); let down = null, hai = null;
+// Cảm ứng dùng chung nat-touch.js. Một ngón xoay, hai ngón kéo và thu phóng.
 const GIOI_HAN = { x0: -2600, x1: 3600, y0: -2600, y1: 3200 };
 // Giới hạn kéo mặc định là khung Blanca; sa bàn khác (nhất là dự án lớn như Green Paradise) mở rộng theo
 // khối, ranh, nền tổng mặt bằng thật của chính nó, để kéo tới phân khu xa không bị khựng hay giật ngược (2.86.1).
@@ -1851,100 +1958,47 @@ function phongTai(cx, cy, he) {      // thu phóng giữ nguyên điểm dưới
   if (g0) keoTheoDiem(g0, cx, cy);
   dirty = true;
 }
-// NAT 2.102.0: explicit touch pan/orbit switch. One-finger map pan remains the default.
-let natOrbit = false;
-const natTop = document.querySelector('#stage .topbar');
-if (natTop) {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'tb'; b.id = 'natOrbit';
-  b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', 'Bật xoay và nghiêng bằng một ngón');
-  b.textContent = '↻ Xoay';
-  b.addEventListener('click', () => {
-    natOrbit = !natOrbit;
-    b.setAttribute('aria-pressed', String(natOrbit));
-    b.setAttribute('aria-label', natOrbit ? 'Trở về chế độ kéo bản đồ bằng một ngón' : 'Bật xoay và nghiêng bằng một ngón');
-    b.textContent = natOrbit ? '✥ Kéo' : '↻ Xoay';
-  });
-  natTop.append(b);
-}
-canvas.addEventListener('pointerdown', e => {
-  if (ptrs.size >= 2 || ptrs.has(e.pointerId)) return;
-  try { canvas.setPointerCapture(e.pointerId); } catch {} ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); quan = null; vetKeo.length = 0;
-  Object.assign(T, { tx: C.tx, ty: C.ty, dist: C.dist, yaw: C.yaw, pitch: C.pitch });   // dừng mọi chuyển động bay
-  if (ptrs.size === 1) {
-    const xoay = e.pointerType === 'touch' ? natOrbit : (e.button === 2 || e.button === 1 || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey);
-    down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: e.pointerType !== 'touch' && e.button !== 0, touch: e.pointerType === 'touch', xoay, g0: xoay ? null : tiaMatDat(e.clientX, e.clientY) };
-  } else if (ptrs.size === 2) {
-    down && (down.moved = true);
-    const [a, b] = [...ptrs.values()];
-    hai = { d: Math.hypot(a.x - b.x, a.y - b.y), cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 };
-    hai.g0 = tiaMatDat(hai.cx, hai.cy);
-  }
-});
-canvas.addEventListener('pointermove', e => {
-  const p = ptrs.get(e.pointerId);
-  if (!p) { if (e.pointerType === 'mouse') hoverReq = { x: e.clientX, y: e.clientY }; return; }
-  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-  if (ptrs.size >= 2 && hai) {
-    // hai ngón: chỉ thu phóng. Điểm đất dưới giữa hai ngón giữ nguyên dưới ngón tay; không xoay, không nghiêng.
-    const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
-    T.dist = C.dist = Math.max(28, Math.min(XA_NHAT, C.dist * hai.d / Math.max(10, d)));
-    keoTheoDiem(hai.g0, cx, cy);
-    Object.assign(hai, { d, cx, cy }); hai.g0 = tiaMatDat(cx, cy);
-    dirty = true; return;
-  }
-  if (!down) return;
-  if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > (down.touch ? 9 : 5)) {
-    down.moved = true; canvas.classList.add('drag'); $('#tip').hidden = true;
-    // bắt đầu kéo từ đúng chỗ ngón tay đang đứng: không giật bản đồ một đoạn cho kịp ngưỡng
-    if (!down.xoay) { down.g0 = tiaMatDat(e.clientX, e.clientY); return; }
-  }
-  if (!down.moved) return;
-  // một ngón (hoặc chuột trái): điểm đất dưới ngón tay bám theo tay, nên bản đồ đi theo đúng chiều tay kéo
-  if (down.xoay) { T.yaw = C.yaw = C.yaw + dx * .006; T.pitch = C.pitch = Math.max(.2, Math.min(1.5, C.pitch + dy * .005)); }
-  else if (down.g0) keoTheoDiem(down.g0, e.clientX, e.clientY);
-  else pan(dx, dy);
-  if (!down.xoay) { const n = performance.now(); vetKeo.push([n, C.tx, C.ty]); while (vetKeo.length > 2 && n - vetKeo[0][0] > 90) vetKeo.shift(); }
-  dirty = true;
-});
 function pan(dx, dy) {
   const s = C.dist * .0011, c = Math.cos(C.yaw), sn = Math.sin(C.yaw);
   datTam(C.tx - (dx * c + dy * sn * 1.2) * s, C.ty + (dx * sn - dy * c * 1.2) * s);
 }
-const endPtr = e => {
-  if (!ptrs.has(e.pointerId)) return;
-  if (e.type !== 'pointerup' && down) down.moved = true;
-  ptrs.delete(e.pointerId); if (ptrs.size < 2) hai = null; canvas.classList.remove('drag');
-  if (down && e.type === 'pointerup' && !down.moved && performance.now() - down.t < (down.touch ? 700 : 600) && ptrs.size === 0) clickAt(e.clientX, e.clientY, down.touch);
-  // buông tay khi đang lướt một ngón: bản đồ trôi tiếp rồi dừng dần
-  if (down && down.moved && !down.xoay && e.type === 'pointerup' && ptrs.size === 0 && !reduce && vetKeo.length >= 2) {
-    const a = vetKeo[0], b = vetKeo[vetKeo.length - 1], dtk = (b[0] - a[0]) / 1000, cu = performance.now() - b[0];
-    if (dtk > .012 && cu < 100) { const vx = (b[1] - a[1]) / dtk, vy = (b[2] - a[2]) / dtk; if (Math.hypot(vx, vy) > C.dist * .25) quan = { vx, vy }; }
-  }
-  vetKeo.length = 0;
-  if (ptrs.size === 0) down = null;
-  else if (ptrs.size === 1 && down) { const [q] = [...ptrs.values()]; down.g0 = tiaMatDat(q.x, q.y); down.xoay = down.touch && natOrbit; }
-};
-canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointercancel', endPtr); canvas.addEventListener('lostpointercapture', endPtr);
-canvas.addEventListener('pointerleave', () => { if (state.hover >= 0 && !ptrs.size) { state.hover = -1; refreshStates(); $('#tip').hidden = true; } });
+gestures = window.natTouch({
+  canvas, labels: $('#labels'), C, T, maxDist: XA_NHAT, reduce,
+  project: tiaMatDat, center: datTam, pan, pick: clickAt,
+  hover: point => { hoverReq=point; if (!point) $('#tip').hidden=true; },
+  redraw: () => { dirty=true; }
+});
+if(gl&&window.natCamera&&!CHUP)window.natCamera({
+  canvas,C,fly,homeView,region:!!VUNG,
+  stop:()=>{gestures.cancel();Object.assign(T,C)},
+  onQuality:value=>{natQuality=value;natBusy=false;natSlow=0;dirty=pickDirty=true}
+});
+canvas.addEventListener('webglcontextlost',()=>{
+  gestures.cancel();
+  const box=$('#nogl');box.hidden=false;
+  const btn=document.createElement('button');btn.className='tb';btn.type='button';btn.textContent='Tải lại sa bàn';
+  btn.onclick=()=>location.reload();box.append(btn);
+});
+canvas.addEventListener('pointerleave', () => { if (state.hover >= 0 && !gestures.active) { state.hover = -1; refreshStates(); $('#tip').hidden = true; } });
 canvas.addEventListener('contextmenu', e => e.preventDefault());
 canvas.addEventListener('wheel', e => {
+  gestures.stop();
   e.preventDefault();
   const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
   phongTai(e.clientX, e.clientY, Math.exp(Math.max(-300, Math.min(300, dy)) * .0016));
 }, { passive: false });
 let lastTap = 0;
 function clickAt(x, y, touch) {
-  const id = pickAt(x, y, touch ? 12 : 0);
   const now = performance.now(), dbl = now - lastTap < 350; lastTap = now;
-  if (state.mb && mbDung()) { const k = mbHit(x, y); if (k >= 0) { chonCanMB(k); return; } }
-  if (vtBat()) { const m = vtHit(x, y); if (m && m.ma) { chonCanVung(m.ma); return; } if (m) return; }
+  if (state.mb && mbDung()) { const k = mbHit(x, y); if (k >= 0) { chonCanMB(k, touch); return; } }
+  if (vtBat()) { const m = vtHit(x, y); if (m && m.ma) { chonCanVung(m.ma, touch); return; } if (m) return; }
+  const id = pickAt(x, y, touch ? 12 : 0);
   if (id < 0) { if (dbl) phongTai(x, y, .5); else if (state.loSel) { state.loSel = null; refreshStates(); loNho(); state.keepScroll = true; render(); } return; }
   if (id < U.length) { selectUnit(id, { fly: true }); if (dbl) fly({ ...T, dist: 55, pitch: 1.05 }); }
   else if (TOWERS[id - U.length].da) moDuAn(TOWERS[id - U.length].da, TOWERS[id - U.length].toa);
   else if (TOWERS[id - U.length].ct) moCongTrinh(TOWERS[id - U.length].ct);
   else if (TOWERS[id - U.length].ap) moArtisan(TOWERS[id - U.length].ap, { fly: dbl });
-  else if (TOWERS[id - U.length].loMH) moLoMH(TOWERS[id - U.length].loMH.ma, { fly: dbl });
+  else if (TOWERS[id - U.length].loMH) moLoMH(TOWERS[id - U.length].loMH.ma, { lot:TOWERS[id - U.length].loMH, fly:dbl });
   else if (TOWERS[id - U.length].can) {
     const c = CAN.can.find(x => x.ma === TOWERS[id - U.length].can); if (c) moMatBang(tangNhan(c.tang), c.toa + c.can, c.phanKhu);
   } else {
@@ -1956,16 +2010,24 @@ function clickAt(x, y, touch) {
   }
 }
 canvas.addEventListener('keydown', e => {
+  gestures.stop();
   const k = e.key;
   const buoc = 60;
   if (k.startsWith('Arrow') && !e.shiftKey) { pan(k === 'ArrowLeft' ? buoc : k === 'ArrowRight' ? -buoc : 0, k === 'ArrowUp' ? buoc : k === 'ArrowDown' ? -buoc : 0); e.preventDefault(); dirty = true; return; }
-  if (k === 'ArrowLeft') T.yaw -= .12; else if (k === 'ArrowRight') T.yaw += .12; else if (k === 'ArrowUp') T.pitch = Math.min(1.5, T.pitch + .08); else if (k === 'ArrowDown') T.pitch = Math.max(.2, T.pitch - .08);
+  if (k === 'ArrowLeft') T.yaw -= .12; else if (k === 'ArrowRight') T.yaw += .12; else if (k === 'ArrowUp') T.pitch = Math.min(1.54, T.pitch + .08); else if (k === 'ArrowDown') T.pitch = Math.max(.07, T.pitch - .08);
   else if (k === '+' || k === '=') T.dist = Math.max(28, T.dist * .85); else if (k === '-') T.dist = Math.min(XA_NHAT, T.dist / .85); else if (k === 'Escape') { selectUnit(-1); return; } else return;
   e.preventDefault(); dirty = true;
 });
 
 /* ---------- chọn / lọc ---------- */
 function tatCaView() {
+  if (sharedRegion && DAN) {
+    const xs=DAN.duAn.map(d=>d.tam[0]), ys=DAN.duAn.map(d=>d.tam[1]);
+    const spanX=Math.max(...xs)-Math.min(...xs), spanY=Math.max(...ys)-Math.min(...ys);
+    const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+    return {tx:(Math.max(...xs)+Math.min(...xs))/2,ty:W((Math.max(...ys)+Math.min(...ys))/2),
+      tz:35,yaw:0,pitch:1.16,dist:Math.min(XA_NHAT,Math.max((spanX+340)/aspect,spanY+450)*1.98)};
+  }
   const P = [...(VUNG ? [] : [[480, 270], apTam()]), ...(DAN ? DAN.duAn.map(d => d.tam) : [])];
   if (!P.length) return homeView();
   const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
@@ -2076,12 +2138,18 @@ function envHtml() {
 }
 
 /* ---------- panel ---------- */
-const tabsDef = [['chon', 'Chọn căn'], ['can', 'Căn'], ['thamvan', 'Tham vấn']];
+const tabsDef = sharedRegion ? [['chon','Các dự án'], ['thamvan','Tham vấn']] : [['chon', 'Chọn căn'], ['can', 'Căn'], ['thamvan', 'Tham vấn']];
 function renderTabs() {
-  const ds = state.tab === 'env' ? [...tabsDef, ['env', 'Nắng']] : state.tab === 'metro' ? [...tabsDef, ['metro', VUNG || DA ? 'Quanh dự án' : 'Metro']] : state.tab === 'duan' ? [...tabsDef, ['duan', 'Dự án']] : tabsDef;
+  const ds = state.tab === 'env' ? [...tabsDef, ['env', 'Nắng']] : state.tab === 'metro' ? [...tabsDef, ['metro', VUNG || DA ? 'Quanh dự án' : 'Metro']] : state.tab === 'duan' ? [...tabsDef, ['duan', sharedRegion?'Chi tiết':'Dự án']] : tabsDef;
   $('#tabs').innerHTML = ds.map(([k, n]) => `<button class="tab" role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${state.tab === k}">${n}${k === 'thamvan' && state.cart.length ? `<span class="n">${state.cart.length}</span>` : ''}</button>`).join('');
 }
 function chipsHtml() {
+  if (sharedRegion && DAN) {
+    const chip=(id,name,on)=>`<button class="chip" type="button" ${id?'data-da="'+esc(id)+'"':'data-zone="tatca"'} aria-pressed="${on}">${esc(name)}</button>`;
+    return chip('', 'Toàn vùng', !state.daSel && state.tatCa) +
+      DAN.duAn.filter(d=>d.featured).map(d=>chip(d.id,d.ten,state.daSel===d.id)).join('') +
+      `<button class="chip" type="button" data-regional-base aria-pressed="${state.base==='osm'}">${state.osm==='dang'?'Đang tải…':state.base==='osm'?'Sơ đồ':'Bản đồ'}</button>`;
+  }
   const tc = DAN && !VUNG ? `<button class="chip" type="button" data-zone="tatca" aria-pressed="${!!state.tatCa}"><i class="dot" style="background:#9fc4a8"></i>Tất cả dự án<span class="n">${DAN.duAn.length + 2}</span></button>` : '';
   return tc + ZONES.map(z => {
     const n = z.key === 'all' ? null : ZCOUNT[z.key];
@@ -2098,6 +2166,7 @@ function renderChrome() {
   const br = $('#bRanh'); if (br) { br.disabled = !RANH; br.title = RANH ? `Ranh ${RANH.ten} · ${RANH.dienTichHa} ha · ${RANH.nguon}` : 'Chưa có ranh'; }
   const bn = $('#baseName'); if (bn) bn.textContent = { osm: 'Bản đồ', plan: 'Mặt bằng', blend: 'Chồng lớp' }[state.base];
   const bb = $('#bBase'); if (bb) { bb.disabled = state.osm === 'dang'; bb.title = state.osm === 'loi' ? 'Chưa tải được ô bản đồ' : 'Đổi nền: bản đồ thật · tổng mặt bằng · chồng lớp'; }
+  if (sharedRegion && bb) bb.hidden=true;
   const rc = $('#railCart'); if (rc) { rc.textContent = ''; rc.className = ''; }
   for (const b of document.querySelectorAll('.rb')) b.setAttribute('aria-pressed', String(b.dataset.rail === 'blocks' ? !state.blocks : state.rail === b.dataset.rail));
   const fr = $('#floorRail');
@@ -2120,6 +2189,7 @@ function renderChrome() {
   if (tb && tb.dataset.da !== da.ten) { tb.dataset.da = da.ten; tb.innerHTML = `<b>${esc(da.ten)}</b><span>${esc(da.dc)}</span>`; const bk = $('.topbar .back'); if (bk) { bk.href = da.bai; bk.setAttribute('aria-label', 'Về hồ sơ ' + da.ten); } }
   const cap = $('#caption');
   if (cap) cap.textContent = state.base !== 'plan' && state.osm === 'xong' ? 'Ảnh nền: ' + NEN.ghiNhan : '';
+  if(sharedRegion && cap && state.base==='plan') cap.textContent=state.osm==='loi'?'Chưa tải được bản đồ · đang dùng sơ đồ':'Sơ đồ vị trí ước tính';
   capNhatDongHo();
 }
 function capNhatDongHo() {
@@ -2143,6 +2213,9 @@ function render() {
   pane.scrollTop = state.keepScroll ? scroll : 0; state.keepScroll = false; formOpened = performance.now();
   // Trên điện thoại khung dưới thấp: chọn căn xong thì cuộn thẳng tới thẻ căn.
   if (state.cuon) { const el = $('#' + state.cuon); if (el && innerWidth < 860) pane.scrollTop = el.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - 8; state.cuon = null; }
+  const unit = mbDung()?.can[state.mb.sel];
+  if (vtBat() && state.vt.sel) window.natUnitBadge(state.vt.sel, $('#theVT'), reduce);
+  else window.natUnitBadge(unit && maDayDu(unit,state.mb.tang), $('#theCan'), reduce);
   renderFlow();
 }
 
@@ -2150,7 +2223,8 @@ function render() {
 function renderFlow() {
   const el = $('#flow'); if (!el) return;
   const n = state.cart.length;
-  el.innerHTML = `<div class="flow-in"><span class="flow-n"><span>${n ? `<b>${n}</b> căn đã chọn` : 'Chưa chọn căn'}</span><small>${n ? (state.tab === 'thamvan' ? 'Bấm chat để gửi bản tóm tắt cho tư vấn' : '<button class="lk" data-tab="thamvan">Xem danh sách</button>') : 'Chọn căn trên sa bàn hoặc rổ giá'}</small></span>
+  const item = sharedRegion ? 'dự án' : 'căn';
+  el.innerHTML = `<div class="flow-in"><span class="flow-n"><span>${n ? `<b>${n}</b> ${item} đã chọn` : 'Chưa chọn '+item}</span><small>${n ? (state.tab === 'thamvan' ? 'Bấm chat để gửi bản tóm tắt cho tư vấn' : '<button class="lk" data-tab="thamvan">Xem danh sách</button>') : sharedRegion?'Chạm khối nhà để xem dự án':'Chọn căn trên sa bàn hoặc rổ giá'}</small></span>
     <button type="button" class="btn primary zalo" data-chat="1" aria-disabled="${!n}">Chat Zalo với tư vấn</button></div><p id="flowMsg" class="flow-msg" role="status" hidden></p>`;
 }
 
@@ -2158,6 +2232,7 @@ function timNhanh() {
   return `<form class="timcan" data-timcan="1" role="search"><label class="sr" for="maTim">Nhập mã căn</label><input id="maTim" name="ma" placeholder="Mã căn, ví dụ ${esc(DA ? DA.viDu : 'G1.12.CH05')}" autocomplete="off" inputmode="latin" maxlength="14"><button class="btn" type="submit">Mở căn</button></form>`;
 }
 function chonHtml() {
+  if (sharedRegion) return `<h2>Thủ Thiêm</h2><p class="small mute">Chạm tên dự án để đổi góc nhìn. Vị trí và khối nhà chỉ mang tính minh họa.</p>${dsDuAnHtml()}`;
   if (VUNG) return `<h2>${esc(VUNG.ten)}</h2><p class="mute small">Chạm vào khối hoặc tên dự án để mở hồ sơ, giỏ hàng.</p>${dsDuAnHtml()}`;
   if (state.tatCa) return `<h2>Thành phố mới Bình Dương</h2><p class="mute small">Chạm vào khối hoặc tên dự án để mở hồ sơ, giỏ hàng.</p>${dsDuAnHtml()}`;
   if (KHOI.some(k => k.zone === state.zone)) return toaHtml(state.zone);
@@ -2204,7 +2279,16 @@ function loaiHinhLo(o) {
 const dtLo = o => o.dt > 0 ? `${nf.format(o.dt)} m²` : `≈ ${nf.format(Math.abs(o.dt))} m²`;
 function moLoMH(ma, op = {}) {
   const k = String(ma || '').toUpperCase().replace(/\s+/g, '');
-  const o = LO_MA[k]; if (!o) return false;
+  const matches = LO_MA.get(k);
+  if (!matches) return false;
+  // A code can occur in more than one subdivision. Never jump to a
+  // different lot when tapping its roof or searching within its zone.
+  const o = op.lot || (matches.length === 1 ? matches[0] : matches.find(lot => lot.khu === state.zone));
+  if (!o) {
+    const names = matches.map(lot => ZONES.find(z => z.key === lot.khu)?.name || lot.khu);
+    thongBao('Mã ' + k + ' có ở nhiều phân khu. Chọn ' + names.join(' hoặc ') + ' rồi tìm lại.');
+    return true;
+  }
   if (state.mb) { state.mb = null; dirty = true; }
   state.loSel = o; state.zone = o.khu; state.tab = 'chon'; state.tatCa = false; state.ctSel = null; state.keepScroll = false; state.cuon = 'loThe';
   fly({ tx: o.x, ty: W(o.y), tz: 4, dist: op.fly ? 120 : Math.min(T.dist, 450), pitch: Math.min(T.pitch, .95), yaw: T.yaw });
@@ -2252,7 +2336,7 @@ function loChuGiaiHtml(z) {
   <div class="small">${ds.map(([k, n]) => { const L = DA.loMinhHoa[k] || {}; return `<div style="display:flex;align-items:center;gap:8px;padding:3px 0"><span style="width:12px;height:12px;border-radius:3px;flex:none;background:rgb(${(L.mau || [.8, .8, .8]).map(v => Math.round(v * 255)).join(',')})"></span><span style="flex:1">${esc(L.ten || k)}</span><span class="mute">${nf.format(n)}</span></div>`; }).join('')}</div>`;
 }
 function hoiLoZalo(ma) {
-  const o = LO_MA[ma]; if (!o) return;
+  const o = state.loSel; if (!o || o.ma !== ma) return;
   const txt = loTomTat(o); const daChep = saoChep(txt);
   const w = window.open('https://zalo.me/' + ZALO, '_blank'); if (w) try { w.opener = null; } catch {}
   thongBao(daChep ? 'Đã chép thông tin lô ' + ma + '. Dán vào Zalo để gửi tư vấn.' : 'Mở Zalo ' + ZALO_TXT + ' và gửi mã lô ' + ma + ' cho tư vấn.');
@@ -2420,10 +2504,14 @@ function moDuAn(id, toa) {
   const cao = d.loai === 'thap' ? daCao(Math.max(...d.tang)) : 12;
   fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: cao * .3, dist: Math.max(300, cao * 4 + 160), pitch: .62, yaw: T.yaw });
   syncHash(); refreshStates(); render();
-  if (innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  if (!sharedRegion && innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
   return true;
 }
 function dsDuAnHtml() {
+  if (sharedRegion && DAN) {
+    const rows = flag=>DAN.duAn.filter(d=>!!d.featured===flag).map(d=>`<button class="zone" type="button" data-da="${esc(d.id)}" aria-pressed="${state.daSel===d.id}"><span class="dot" style="background:${rgb(d.toa?.[0]?.mau || [.65,.71,.72])}"></span><b>${esc(d.ten)}</b><span>${d.saBan?'Xem tháp và mặt bằng':esc(d.cdt||'Vị trí tham khảo')}</span></button>`).join('');
+    return `<div class="zones">${rows(true)}</div><details><summary>Dự án và phân khu lân cận</summary><div class="zones">${rows(false)}</div></details>`;
+  }
   if (DA) return `<div class="zones">${ZONES.filter(z => z.key !== 'all').map(z => `<button class="zone" type="button" data-zone="${z.key}"><span class="dot" style="background:${z.col}"></span><b>${esc(z.name)}</b><span>${esc(z.sub)}</span></button>`).join('')}</div>`;
   if (VUNG) return `<div class="zones">${(DAN ? DAN.duAn : []).map(d => `<button class="zone" type="button" data-da="${esc(d.id)}" aria-pressed="${state.daSel === d.id}"><span class="dot" style="background:${rgb(DA_MAU[d.cdt] || [.8, .8, .8])}"></span><b>${esc(d.ten)}</b><span>${esc([d.cdt, d.tt].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`;
   return `<div class="zones"><button class="zone" type="button" data-zone="g1"><span class="dot" style="background:#d39a5b"></span><b>Nam Mekong Grand Plaza</b><span>Có giỏ hàng · chọn căn, giá, bản tính</span></button>
@@ -2574,11 +2662,19 @@ function moTangVung(tang, sel) {
 }
 function buocTangVung(d) { const ds = VTB.dsTang, i = ds.indexOf(state.vt.tang) + d; if (i >= 0 && i < ds.length) moTangVung(ds[i], null); }
 function dongTangVung() { state.vt = null; fly({ ...T, tz: 0 }); dirty = true; syncHash(); render(); }
-function chonCanVung(ma) {
+function chonCanVung(ma, touch = false) {
   const m = vtTach(ma); if (!m) return;
   if (!vtBat() || state.vt.tang !== m.tang) { moTangVung(m.tang, m.ma); return; }
   state.vt.sel = m.ma; state.tab = 'duan'; state.keepScroll = false; state.cuon = 'theVT';
   syncHash(); render(); dirty = true;
+  if (touch) {
+    // Inverse of vtHit, including the rotation of the floor image.
+    const g = vtNhom(), b = vtKhung(g), [u,v] = vtXY(g.can[m.toa][m.so]);
+    const x = b.w*(u/100-.5), y = b.h*(.5-v/100), c = Math.cos(b.rot), sn = Math.sin(b.rot);
+    fly({tx:b.x+c*x-sn*y,ty:b.y+sn*x+c*y,tz:vtCao(m.tang)+.08,
+      dist:Math.min(C.dist,80),pitch:Math.max(C.pitch,.65)});
+    return;
+  }
   if (innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
 }
 const vtTenToa = (t) => VTB.tenToa && VTB.tenToa[t] ? `Tháp ${VTB.tenToa[t]}` : `Tháp ${t}`;
@@ -2638,10 +2734,11 @@ function duAnHtml() {
   const k = 'da:' + d.id;
   return `<p><button class="chip" data-zone="tatca">← Tất cả dự án</button></p><h2>${esc(d.ten)}</h2>
   <p class="mute small">${esc([d.cdt, d.tt].filter(Boolean).join(' · '))}</p>${d.quyMo ? `<p>${esc(d.quyMo)}.</p>` : ''}
-  ${daPhanKhuHtml(d)}${vtDung(d.id) ? vtHtml() : ''}${VUNG && CT ? `<h3>Quanh dự án</h3>${ctDsHtml()}` : ''}${(d.lienKet || []).map(l => `<p><a class="btn block" href="${esc(l.href)}" target="_top">${esc(l.ten)} →</a></p>`).join('')}
-  ${d.saBan ? `<p><a class="btn primary block" href="${esc(d.saBan)}" target="_top">Mở sa bàn và giỏ hàng ${esc(d.ten)} →</a></p>` : `<div class="note small">Dự án chưa có giỏ hàng trên sa bàn. Anh/chị chọn để tư vấn gửi giỏ hàng, bảng giá và chính sách đang áp dụng.</div>`}
+  ${daPhanKhuHtml(d)}${vtDung(d.id) ? vtHtml() : ''}${VUNG && CT ? `<h3>Quanh dự án</h3>${ctDsHtml()}` : ''}
+  ${d.saBan ? `<p><a class="btn primary block" href="${esc(d.saBan)}" target="_top">${sharedRegion?"Xem tầng và căn":"Mở sa bàn và giỏ hàng"} ${esc(d.ten)} →</a></p>` : `<div class="note small">Dự án chưa có giỏ hàng trên sa bàn. Anh/chị chọn để tư vấn gửi giỏ hàng, bảng giá và chính sách đang áp dụng.</div>`}
+  ${(d.lienKet || []).map(l => `<p><a class="btn block" href="${esc(l.href)}" target="_top">${esc(l.ten)} →</a></p>`).join('')}
   <div class="row"><button class="btn ${inCart(k) ? '' : 'primary'}" data-dachon="${esc(d.id)}">${inCart(k) ? '✓ Đã chọn để tham vấn · bỏ chọn' : 'Hỏi giỏ hàng dự án này'}</button></div>
-  <p><a class="btn block" href="/cam-nang/${esc(d.bai)}/" target="_top">Hồ sơ dự án →</a></p>
+  ${!sharedRegion || d.profile ? `<p><a class="btn block" href="/cam-nang/${esc(d.bai)}/" target="_top">Hồ sơ dự án →</a></p>` : ''}
   <p class="mute small">Chủ nhà muốn bán hoặc cho thuê căn tại đây? <button class="lk" data-mbky="${esc(d.ten)}">Ký gửi căn</button></p>
   <p class="mute small">${d.ghiKhoi ? esc(d.ghiKhoi) : `Khối 3D minh hoạ vị trí${d.uocLuong ? '' : ' và số tầng công bố'}, chưa theo mặt bằng dự án.${d.uocLuong ? ' ' + esc(d.uocLuong) : ''}`}</p>
   <h3>Các dự án khác trong ${esc(VUNG ? VUNG.ten : 'Thành phố mới')}</h3>${dsDuAnHtml()}`;
@@ -2749,7 +2846,7 @@ function saoChep(txt) {
 // Bấm chat: mở Zalo của tư vấn ngay trong cú chạm (không bị chặn cửa sổ), sao chép bản tóm tắt để khách dán vào khung chat,
 // đồng thời gửi bản tóm tắt về hộp thư và Google Sheet của tư vấn qua /api/tim-nha (kind thamvan).
 function chatZalo() {
-  if (!state.cart.length) { thongBao('Chưa chọn căn. Mở một căn trên sa bàn hoặc rổ giá, bấm "Chọn căn này để tham vấn", rồi chat.'); return; }
+  if (!state.cart.length) { thongBao(sharedRegion?'Chọn dự án rồi bấm “Hỏi giỏ hàng dự án này”.':'Chưa chọn căn. Mở một căn trên sa bàn hoặc rổ giá, bấm "Chọn căn này để tham vấn", rồi chat.'); return; }
   const ma = 'TV' + Date.now().toString(36).toUpperCase().slice(-6), link = linkPhieu(ma), txt = tomTatTxt(ma, link);
   const daChep = saoChep(txt);
   const w = window.open('https://zalo.me/' + ZALO, '_blank'); if (w) try { w.opener = null; } catch {}
@@ -2776,11 +2873,12 @@ function thamVanHtml() {
   if (state.phieu) h += phieuVaoHtml();
   h += daChatHtml();
   if (!state.cart.length) {
+    if (sharedRegion) return h + `<p>Chọn một hoặc nhiều dự án, bấm “Hỏi giỏ hàng dự án này” rồi mở Zalo để gửi yêu cầu.</p>${dsDuAnHtml()}`;
     h += `<p class="mute">Chưa có căn nào được chọn. Chọn căn trước rồi mới chat với tư vấn, để tư vấn trả lời đúng căn, đúng phương thức anh/chị quan tâm.</p>
     <ol class="buoc"><li>Chạm căn trên sa bàn, mặt bằng tầng hoặc một dòng trong <button class="lk" data-tab="chon">rổ giá</button></li><li>Xem layout chính thức, giá cuối theo phương thức thanh toán, mở phiếu tính giá</li><li>Bấm <b>Chọn căn này để tham vấn</b></li><li>Bấm <b>Chat Zalo với tư vấn</b>: trang mở Zalo và sao chép sẵn bản tóm tắt</li></ol>`;
   } else {
     const opt = btOpt();
-    h += `<p class="mute small">${state.cart.length} căn đã chọn. Đổi phương thức thanh toán của từng căn nếu cần, rồi bấm chat.</p><div class="tvds">`;
+    h += `<p class="mute small">${state.cart.length} ${sharedRegion?'dự án đã chọn. Kiểm tra danh sách rồi bấm chat.':'căn đã chọn. Đổi phương thức thanh toán của từng căn nếu cần, rồi bấm chat.'}</p><div class="tvds">`;
     h += state.cart.map(c => {
       const o = canCuaMuc(c), pol = o && chinhSach(o.cs || o.khu), coGia = o && o.k && o.k.gia && pol;
       const p = coGia ? ptttCuaMuc(c, o) : null, ph = p ? phieuCan(o, p, opt) : null;
@@ -3040,7 +3138,16 @@ $('#bHome').onclick = () => { selectUnit(-1); selectZone('all'); fly({ ...homeVi
 $('#bRanh').onclick = () => { state.ranh = !state.ranh; dirty = true; render(); };
 $('#bNight').onclick = () => { state.night = !state.night; dirty = true; render(); };
 $('#bLabels').onclick = () => { state.hideLabels = !state.hideLabels; dirty = true; render(); };
+if (sharedRegion) $('#zoneChips').addEventListener('click',e=>{
+  if(e.target.closest('[data-regional-base]')) $('#bBase').click();
+});
 $('#bBase').onclick = () => {
+  if (sharedRegion) {
+    if (state.osm==='dang') return;
+    state.base=state.base==='osm'?'plan':'osm';
+    if(state.base==='osm'&&state.osm!=='xong') loadOsm();
+    dirty=true;render();return;
+  }
   const thu = ['osm', 'plan', 'blend'];
   state.base = thu[(thu.indexOf(state.base) + 1) % 3];
   if (state.base !== 'plan' && state.osm === 'chua') loadOsm();
@@ -3122,6 +3229,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
 (async () => {
   render(); buildLabels();
   const lay = (u, o) => VUNG ? Promise.resolve(null) : fetch(u, o).then(r => r.ok ? r.json() : null).catch(() => null);
+  const layChiTiet = DA?.minhHoaToanKhu ? ()=>Promise.resolve(null) : lay;
   const layNM = (u, o) => DA ? Promise.resolve(null) : lay(u, o);   // tệp riêng của sa bàn Thành phố mới
   const anhNen = () => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => { const c = document.createElement('canvas'); c.width = c.height = 2; res(c); }; im.src = VUNG || DA ? '' : 'plan.webp'; });
   const [geoRaw, invData, plan, gref, chan, canHo, ranh, matBang, chinhSachDL, layoutDL, metroDL, artDL, ctDL, danDL] = await Promise.all([
@@ -3129,12 +3237,12 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     layNM('inventory.json', { cache: 'no-cache' }),
     anhNen(),
     VUNG || DA ? Promise.resolve({ duAn: (VUNG || DA).ten, neo: { planX: 480, planY: 270, lat: (VUNG || DA).neo[0], lon: (VUNG || DA).neo[1] }, tyLe: { metTrenDonVi: 1 }, huong: { bacSoVoiTrucDocAnh: 0 } }) : lay('georef.json'),
-    lay('chan-thap.json'),
-    lay('can-ho.json', { cache: 'no-cache' }),
+    layChiTiet('chan-thap.json'),
+    layChiTiet('can-ho.json', { cache: 'no-cache' }),
     layNM('ranh-du-an.json'),
     lay(DA && DA.matBang || 'mat-bang.json'),
-    lay('chinh-sach.json', { cache: 'no-cache' }),
-    lay('layout.json'),
+    layChiTiet('chinh-sach.json', { cache: 'no-cache' }),
+    layChiTiet('layout.json'),
     layNM('metro.json'),
     layNM('artisan.json?v=2.56.0'),
     VUNG || DA ? ((VUNG || DA).congTrinh ? fetch((VUNG || DA).congTrinh).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)) : lay('cong-trinh.json?v=2.56.0'),
@@ -3157,8 +3265,19 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     ds.forEach((d, i) => { const v = kq[i]; if (!v) return; v.d = d; VTBS[d.id] = v; NHOM['vtb:' + d.id] = 4 + i; vtChuanBi(v); });
   }
   if (VUNG) { Object.assign(HOME, tatCaView()); state.tatCa = true; }
+  if (sharedRegion) {
+    state.hideLabels=false;
+    state.base='plan';
+    const focus=DAN.duAn.filter(d=>d.featured);
+    if(focus.length){
+      const avg=i=>focus.reduce((sum,d)=>sum+d.tam[i],0)/focus.length;
+      const radius=Math.max(...focus.map(d=>Math.hypot(d.tam[0]-avg(0),d.tam[1]-avg(1))));
+      Object.assign(HOME,{tx:avg(0),ty:W(avg(1)),tz:34,yaw:.06,pitch:.85,dist:Math.max(830,radius*5.6)});
+      state.tatCa=false;
+    }
+  }
   if (MB) for (const k of Object.keys(MB)) { MB[k].tangDung = MB[k].mb.flatMap(p => p.tang); MB[k].toa = [{ ten: k.toUpperCase(), tangCuoi: DA ? TANG_BEACON.length : 30 }]; }
-  await hoiNen();
+  if (!sharedRegion) await hoiNen();
   if (DA && DA.roHang) await napRoHang(false);
   TOWERS = dungThap(); buildLabels();
   if (CHUP) {
@@ -3171,7 +3290,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   buildUnits(geoRaw);
   datThucDia(); VT.dich = viTriDich(); datViTri(VT.dich);
   if (gl) {
-    try { initGL(plan); napPhoiCanh(); thanhPhoiCanh(); capNhatGioiHan(); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: h.dist * 1.6, pitch: 1.3 }); fly(h); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
+    try { initGL(sharedRegion ? regionDiagram() : plan); napPhoiCanh(); thanhPhoiCanh(); capNhatGioiHan(); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: Math.min(XA_NHAT, h.dist * 1.6), pitch: 1.3 }); fly(h, coarseScreen); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
     catch (err) { console.error(err); $('#nogl').hidden = false; }
   } else $('#nogl').hidden = false;
   render(); openHash();
@@ -3182,10 +3301,10 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
 // Gợi ý thao tác cho màn hình cảm ứng: hiện một lần, chạm bất kỳ đâu hoặc sau 9 giây thì ẩn.
 (() => {
   const h = document.getElementById('touchHint'); if (!h || !matchMedia('(pointer:coarse)').matches) return;
-  let seen = false; try { seen = localStorage.getItem('sb.hint') === '1'; } catch {}
+  let seen = false; try { seen = localStorage.getItem('sb.hint.orbit1') === '1'; } catch {}
   if (seen) return;
   h.hidden = false;
-  const off = () => { h.hidden = true; try { localStorage.setItem('sb.hint', '1'); } catch {} };
+  const off = () => { h.hidden = true; try { localStorage.setItem('sb.hint.orbit1', '1'); } catch {} };
   document.getElementById('gl').addEventListener('pointerdown', off, { once: true });
   setTimeout(off, 9000);
 })();

@@ -31,9 +31,7 @@
 <body>
 {{nav}}
 
-{{header}}
-
-{{search}}
+<div class="nat-intro">{{header}}</div>
 
 <nav class="nat-quick" aria-label="Lối vào nhanh">
   <h2>Bắt đầu theo nhu cầu</h2>
@@ -43,14 +41,16 @@
     <a href="{{base}}assets/tools/ban-do-quy-hoach/"><strong>Bản đồ quy hoạch</strong><small>Đọc không gian phát triển đô thị</small></a>
     <a href="{{base}}bat-dong-san/tphcm/"><strong>Nghiên cứu TP.HCM</strong><small>Quy hoạch, kinh tế và thị trường</small></a>
     <a href="{{base}}ban-tinh-tai-chinh/"><strong>Bản tính tài chính</strong><small>Vay, tích góp và dòng tiền</small></a>
-    <a href="{{base}}nghien-cuu/phat-trien-do-thi/"><strong>Phát triển đô thị</strong><small>Thiết kế, chức năng vùng và kinh tế tri thức</small></a>
     <a href="{{base}}nhat-san/"><strong>Nhật san thị trường</strong><small>Ghi chép và góc nhìn tác giả</small></a>
+    <a href="{{base}}nghien-cuu/phat-trien-do-thi/"><strong>Phát triển đô thị</strong><small>Thiết kế, chức năng vùng và kinh tế tri thức</small></a>
+    <a href="{{base}}bat-dong-san/du-an-theo-vung/"><strong>Hồ sơ theo vùng</strong><small>Tra cứu các dự án đã có bài phân tích</small></a>
   </div>
 </nav>
 
 <div class="chapters">
 {{chapters}}
 </div><!-- end chapters -->
+<section class="nat-author" aria-label="Tác giả">{{authorPanel}}</section>
 
 <div style="text-align:center;padding:20px 0 40px;opacity:.35;font-size:11px;color:var(--muted);letter-spacing:1px">
   CẨM NANG BĐS v{{version}} · ERA REAL ESTATE · 2026

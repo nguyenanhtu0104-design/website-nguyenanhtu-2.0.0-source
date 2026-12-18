@@ -2,6 +2,28 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.106.0 · 18/12/2026 — Kiến trúc Blanca City và sa bàn chung Thủ Thiêm
+
+- Thêm góc Mặt đứng cho Blanca City. Vẽ kính, lan can, nhịp tầng và khối đế bằng một ảnh vật liệu sinh tại trình duyệt. Đơn giản hóa khi xoay ở chế độ Tự động. Chế độ Tiết kiệm giữ hình khối cơ bản.
+- Từ Tìm nhà mở Thủ Thiêm 3D. Sarene và Savila dùng chung nền với các dự án lân cận. Bản đồ chỉ tải khi khách yêu cầu. Mở riêng tầng và căn, bảng tính, giữ đường quay lại vùng.
+- Thêm kiểm thử dữ liệu vùng và liên kết hai chiều. Các khối và vị trí trên sa bàn dùng để minh họa.
+
+## 2.105.1 · 18/12/2026 — Sửa thao tác cảm ứng sa bàn 3D
+
+- Một ngón xoay 360° và nghiêng từ gần ngang đến gần thẳng đứng, hai ngón kéo và thu phóng theo điểm giữa. Quán tính ngắn, dừng khi chạm lại. Tôn trọng tuỳ chọn giảm chuyển động.
+- Chạm căn trên mặt bằng để lấy căn làm tâm xoay, xem nhanh mã và mở chi tiết. Xử lý ngắt thao tác và nhấc từng ngón. Bố trí bảng thông tin cạnh sa bàn trên điện thoại ngang đủ rộng.
+- Giảm hiệu ứng mờ, bóng và độ phân giải trong lúc chuyển động ở chế độ tự động. Khi đang xoay từ xa, tạm ẩn phần chóp mái 1 m của các lô minh họa Green Paradise. Khôi phục chi tiết khi dừng. Chặn nhảy khoảng cách nếu chạm ngay khi mở.
+- Phân biệt mã lô trùng nhau giữa các phân khu khi chạm khối hoặc tra cứu. Giữ nguyên mã trong dữ liệu gốc.
+- Bổ sung kiểm thử cử chỉ bằng Node và trên WebGL2. Chưa đo được FPS trên điện thoại vật lý.
+
+## 2.105.0 · 18/12/2026 — Tìm nhà, hồ sơ theo vùng, bản đồ và sa bàn
+
+- Tích hợp lại chức năng từ bản 2.103.0 trên nền 2.104.0. Trang chủ đưa tìm kiếm và lối vào nhanh lên trước 5 chương. Thu gọn menu trên màn hình nhỏ và cải thiện màu chữ trong chế độ đọc sáng.
+- Tìm nhà dùng chung danh mục với trang hồ sơ theo vùng. Thêm bộ lọc, lưu dự án trên máy, đồng bộ so sánh 2–3 dự án và chia sẻ mã qua URL. Giữ riêng các nguồn giá và ngày cập nhật.
+- Liên kết hồ sơ với bản đồ theo mã dự án. Chỉ hiển thị khoảng cách thẳng đến ga Metro 1 với điểm đủ điều kiện. Giữ liên kết cũ, thêm lưu góc nhìn và chia sẻ các lớp chính. Cho phép mở song song hai tờ quy hoạch.
+- Thêm điều khiển góc nhìn cho 14 sa bàn, tự giảm độ phân giải khi xoay chậm và khôi phục khi dừng. Bỏ yêu cầu tải dữ liệu căn không tồn tại trên sa bàn minh họa Green Paradise.
+- Thêm kiểm thử danh mục, dữ liệu bản đồ, tờ quy hoạch và URL. Kiểm tra bằng build, check-dist và các tệp tests/*.mjs. Chưa nghiệm thu trên thiết bị vật lý và Search Console.
+
 ## 2.104.0 · 18/12/2026 — So sánh dự án, Atlas và kiểm thử bổ sung (bản ứng viên)
 - Tích lũy 2.102.0-review từ source 2.101.0; không giả định có mã 2.103.0.
 - Tìm nhà: so sánh tối đa ba dự án, phân biệt sơ cấp/quỹ đại lý, giá chào bình quân và ngày dữ liệu; không suy diễn VAT hoặc giá/m²; liên kết vùng và hồ sơ đã công bố; chia sẻ lựa chọn.

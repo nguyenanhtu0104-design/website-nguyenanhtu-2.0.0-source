@@ -3,6 +3,7 @@
    node scripts/build.mjs            → kiểm tra + build ra dist/
    node scripts/build.mjs --check    → chỉ kiểm tra dữ liệu, không ghi file */
 import fs from 'node:fs';
+import { buildThuThiem } from './build-thu-thiem.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
@@ -112,6 +113,39 @@ for (const a of articles) {
 }
 for (const a of articles) if (a.status !== 'archived' && !navSlugs.has(a.slug) && !articles.some((b) => (b.relatedArticles || []).includes(a.slug)))
   warns.push(`[${a.slug}] không có đường vào (không nằm trong menu, không bài nào liên kết tới)`);
+
+// Danh mục Tìm nhà: các dự án trong CH04 cộng dự án khai báo nenTang trong project-inventory.json (kể cả ngoài CH04).
+const handbookArticles = new Map(articles.map(a => [a.slug, a]));
+const inventory = json('data/project-inventory.json');
+const nenTang = json('data/nen-tang.json');
+const entries = [];
+for (const zone of categories.find(c => c.id === 'du-an-chon-loc').items) {
+  for (const {article: slug, star} of zone.projects || []) {
+    const found = entries.find(e => e.slug === slug);
+    if (found) { if (star) found.star = true; continue; }
+    entries.push({ slug, star: !!star, regionSlug: zone.article });
+  }
+}
+for (const [slug, inv] of Object.entries(inventory)) {
+  if (inv.nenTang && !entries.some(e => e.slug === slug)) {
+    if (!nenTang[inv.nenTang]) throw new Error('data/project-inventory: nenTang lạ ' + inv.nenTang + ' ở ' + slug);
+    entries.push({ slug, star: false, regionSlug: nenTang[inv.nenTang].bai });
+  }
+}
+
+// Một nguồn cho bộ lọc Tìm nhà, bài đã công bố và liên kết ngược từ hồ sơ.
+for (const pg of sitePages.filter(p => p.source === 'project-directory')) {
+  const groups = new Map();
+  for (const {slug, regionSlug} of entries) {
+    if (bySlug.get(slug)?.status !== 'published') continue;
+    const region = bySlug.get(regionSlug);
+    if (!region) throw Error('Thiếu vùng của dự án ' + slug);
+    if (!groups.has(regionSlug)) groups.set(regionSlug, {title: region.title, items: []});
+    groups.get(regionSlug).items.push(slug);
+  }
+  pg.groups = [...groups.values()];
+  if (!pg.groups.length) errors.push('Trang theo vùng chưa có hồ sơ đã công bố');
+}
 
 /* Trang riêng (data/pages.json): hồ sơ tác giả (profile) và trang chủ đề/pillar (hub). Địa chỉ cố định, không trùng /cam-nang/, /atlas/, /nhat-san/. */
 const hubOf = new Map();   // slug bài → hub chứa nó (để bài trỏ ngược về pillar)
@@ -243,9 +277,9 @@ const navHtml = (active) => fill(navTplDung, { base: BASE, youtube: esc(au.youtu
   href_atlas: pubOpenHref('nav_atlas'), href_atlasvn: pubOpenHref('nav_atlasvn'),
   ...Object.fromEntries(NAV_KEYS.map((k) => [k, k === active ? ' is-active' : ''])), nav_researchgroup: ['nav_atlas', 'nav_atlasvn', 'nav_chisodothi'].includes(active) ? ' is-active' : '',
   nav_toolgroup: ['nav_timnha', 'nav_danhgia', 'nav_trasoat', 'nav_bantinh'].includes(active) ? ' is-active' : '' });
-const header = fill(rd('templates/partials/home-header.html'), { ...common, fanpage_home: fanHome });
+const header = fill(rd('templates/partials/home-header.html'), { ...common, search: rd('templates/partials/search.html') });
+const authorPanel = fill(rd('templates/partials/author.html'), { ...common, fanpage_home: fanHome });
 const footer = fill(rd('templates/partials/article-footer.html'), { ...common, fanpage_footer: fanFoot });
-const search = rd('templates/partials/search.html');
 
 function imgTag(attrs, key, eager) {
   const m = images[key]; const [slug, n] = key.split('/');
@@ -405,22 +439,27 @@ function copyDir(src, dst) {
 rmrf(DIST); fs.mkdirSync(DIST, { recursive: true });
 copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
 
-// Danh mục Tìm nhà: các dự án trong CH04 cộng dự án khai báo nenTang trong project-inventory.json (kể cả ngoài CH04).
-const handbookArticles = new Map(articles.map(a => [a.slug, a]));
-const inventory = json('data/project-inventory.json');
-const nenTang = json('data/nen-tang.json');
-const entries = [];
-for (const zone of categories.find(c => c.id === 'du-an-chon-loc').items) {
-  for (const {article: slug, star} of zone.projects || []) {
-    const found = entries.find(e => e.slug === slug);
-    if (found) { if (star) found.star = true; continue; }
-    entries.push({ slug, star: !!star, regionSlug: zone.article });
+const mapData = JSON.parse(rd('assets/tools/ban-do-du-an-hcm/index.html').match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+// Reference distance only. Do not infer travel time or measure from estimated project positions.
+const metro1=mapData.lines.find(l=>l.id==='m1'&&l.status==='van-hanh');
+function closestMetro1(pt) {
+  if(!metro1||!pt.verified||pt.posApprox||pt.approx)return;
+  const rad=Math.PI/180;
+  let nearest;
+  for(const [name,lat,lng] of metro1.stations||[]){
+    if(!Number.isFinite(lat)||!Number.isFinite(lng))continue;
+    const h=Math.sin((lat-pt.lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(pt.lat*rad)*Math.sin((lng-pt.lng)*rad/2)**2;
+    const km=12742*Math.asin(Math.sqrt(Math.min(1,h)));
+    if(!nearest||km<nearest.km)nearest={name,km};
   }
+  if(nearest)return {name:nearest.name,km:Math.round(nearest.km*10)/10,asOf:mapData.updated};
 }
-for (const [slug, inv] of Object.entries(inventory)) {
-  if (inv.nenTang && !entries.some(e => e.slug === slug)) {
-    if (!nenTang[inv.nenTang]) throw new Error('data/project-inventory: nenTang lạ ' + inv.nenTang + ' ở ' + slug);
-    entries.push({ slug, star: false, regionSlug: nenTang[inv.nenTang].bai });
+const geo = new Map();
+for (const [group,list] of [['p',mapData.projects],['c',json('assets/tools/ban-do-du-an-hcm/du-an-cam-nang.json').projects]]) {
+  for (const pt of list) {
+    if (geo.has(pt.id)) throw Error('Trùng mã bản đồ: '+pt.id);
+    if(!Number.isFinite(pt.lat)||!Number.isFinite(pt.lng)) throw Error('Thiếu tọa độ: '+pt.id);
+    geo.set(pt.id,{href:BASE+'assets/tools/ban-do-du-an-hcm/#'+group+'='+pt.id,approx:!!(pt.approx||pt.posApprox),metro1:closestMetro1(pt)});
   }
 }
 const directory = {};
@@ -437,7 +476,11 @@ for (const { slug, star, regionSlug } of entries) {
     const saBan = inv0.anhSaBan || (inv0.saBan && !String(inv0.saBanTrang || '').includes('#') ? inv0.saBan : null);
     const anh3d = saBan && fs.existsSync(path.join(ROOT, 'assets/tools', saBan, 'anh-dai-dien.webp'));
     directory[slug] = {
-      name: project.title, region: region.title, regionSlug, profileStatus: project.status, regionStatus: region.status,
+      name: project.title, region: region.title,
+      regionSlug, profileStatus: project.status, regionStatus: region.status,
+      published: project.status==='published', map: geo.get(slug),
+      facts: project.status==='published'?project.facts:undefined,
+      developers: (project.relatedArticles||[]).map(id=>bySlug.get(id)).filter(x=>x?.category==='nha-phat-trien'&&x.status==='published').map(x=>({slug:x.slug,name:x.title})),
       thumbnail: anh3d ? BASE+'assets/tools/'+saBan+'/anh-dai-dien.webp'
         : photo ? BASE+'assets/images/articles/'+photo+'-'+images[photo].v[0]+'.webp' : BASE+project.ogImage,
       thumbnailNho: anh3d ? BASE+'assets/tools/'+saBan+'/anh-dai-dien-640.webp' : undefined,
@@ -448,8 +491,22 @@ for (const { slug, star, regionSlug } of entries) {
     };
   }
 }
-write('tim-nha/projects.json', JSON.stringify(directory));
-write('tim-nha/index.html', fill(rd('templates/tim-nha.html'), { ...common, nav: navHtml('nav_timnha'), canonical: abs('tim-nha/'), ogImage: abs('assets/images/og/trang-chu.jpg'),
+// Public project metadata. Refuse duplicate, incomplete or non-local showroom references.
+for (const [id, p] of Object.entries(directory)) {
+  if (p.saBan || p.saBanTrang) {
+    const entry = p.saBanTrang?.split(/[?#]/)[0];
+    if (!/^[a-z0-9-]+$/.test(p.saBan || '') || !/^[a-z0-9-]+[.]html$/.test(entry || '') ||
+        !fs.existsSync(path.join(ROOT,'assets/tools',p.saBan,entry))) throw Error('Sa bàn không hợp lệ: '+id);
+  }
+  for (const field of ['quyDaiLy','primaryCount','secondaryCount','meanAskingVnd']) {
+    const value=p[field];
+    if(value!=null && (!Number.isSafeInteger(value)||value<0)) throw Error('Kiểm tra '+field+' của '+id);
+  }
+}
+const publicProfiles=Object.keys(directory).filter(s=>directory[s].published);
+const directoryLd={'@context':'https://schema.org','@type':'CollectionPage',name:'Tìm nhà và sa bàn 3D',url:abs('tim-nha/'),inLanguage:'vi',mainEntity:{'@type':'ItemList',itemListElement:publicProfiles.map((s,i)=>({'@type':'ListItem',position:i+1,url:abs(SECTION+'/'+s+'/'),name:directory[s].name}))}};
+
+write('tim-nha/index.html', fill(rd('templates/tim-nha.html'), { ...common, directorySeo: TIMNHA_CONGBO?'<script type="application/ld+json">'+JSON.stringify(directoryLd).replaceAll('<','\\u003c')+'</script>':'', nav: navHtml('nav_timnha'), canonical: abs('tim-nha/'), ogImage: abs('assets/images/og/trang-chu.jpg'),
   directoryLinks: TIMNHA_CONGBO ? '<details><summary>Hồ sơ dự án có thể đọc không cần sa bàn</summary><ul>' + Object.keys(directory).filter(s => bySlug.get(s)?.status === 'published').map(s => `<li><a href="${artUrl(s)}">${esc(bySlug.get(s).title)}</a></li>`).join('') + '</ul></details>' : '',
   robots: TIMNHA_CONGBO ? '' : '<meta name="robots" content="noindex, nofollow">',
   banner: TIMNHA_CONGBO ? '' : '<p class="tn-nhap" role="status"><b>Trang đang hoàn thiện, chưa công bố.</b> Mục Tìm nhà không có trong menu và không được lập chỉ mục. Nội dung, số liệu và giỏ hàng còn đang dựng.</p>' }));
@@ -493,6 +550,19 @@ for (const art of articles) {
   if (dgDuAnBan[art.slug] || art.status !== 'published' || !/Thang Điểm Đánh Giá 1–5/.test(contents.get(art.slug) || '')) continue;
   dgDuAnBan[art.slug] = { ten: art.title.replace(/\s*[—–:|].*$/, ''), khuVuc: '', url: `/cam-nang/${art.slug}/` };
 }
+for(const [slug,project] of Object.entries(directory)) project.assess=!!(DANHGIA_CONGBO&&(dgDuAn[slug]||dgDuAnBan[slug]));
+buildThuThiem({read:rd,json,write,inventory,leads:dgLead.projects,directory,articles:handbookArticles,version:cfg.version});
+write('tim-nha/projects.json', JSON.stringify(directory));
+function projectNav(slug) {
+  const p=directory[slug];
+  if(!p) return '';
+  const list=[];
+  if(TIMNHA_CONGBO) list.push([BASE+'tim-nha/#'+slug,'Giỏ hàng và ký gửi']);
+  if(p.map) list.push([p.map.href,p.map.approx?'Vị trí ước lượng':'Vị trí và metro']);
+  if(p.regionStatus==="published") list.push([artUrl(p.regionSlug),p.region]);
+  for(const d of p.developers) list.push([artUrl(d.slug),d.name]);
+  return list.length?'<nav class="nat-related" aria-label="Tra cứu dự án">'+list.map(([url,title])=>'<a href="'+esc(url)+'">'+esc(title)+'</a>').join('')+'</nav>':'';
+}
 const dgData = { congBo: DANHGIA_CONGBO, khung: dgKhung, duAn: dgDuAn, duAnBan: dgDuAnBan };
 write('danh-gia-du-an/khung.json', JSON.stringify(dgData));
 write('danh-gia-du-an/index.html', fill(rd('templates/danh-gia.html'), { ...common, nav: navHtml('nav_danhgia'), canonical: abs('danh-gia-du-an/'), ogImage: abs('assets/images/og/trang-chu.jpg'),
@@ -522,7 +592,7 @@ write('tra-soat-nha-dat/index.html', fill(rd('templates/tra-soat.html'), { ...co
   data: JSON.stringify(tsData).replace(/</g, '\\u003c'),
   robots: TRASOAT_CONGBO ? '' : '<meta name="robots" content="noindex, nofollow">\n',
   banner: TRASOAT_CONGBO ? '' : '<p class="ts-nhap no-print" role="status"><b>Bản xem thử, chưa công bố.</b> Trang không có trong menu và không được lập chỉ mục. Đơn giá dịch vụ đang là số tham khảo chờ Tú duyệt.</p>' }));
-const danhGiaCta = () => '';
+
 // Nút sang bộ tiêu chí chi tiết, đặt ngay sau "Thang Điểm Đánh Giá 1–5" (thang điểm tổng quan của Tú giữ nguyên, không liên quan đến bộ chi tiết)
 const chenNutDanhGia = (slug, html) => {
   if (!DANHGIA_CONGBO || !(dgDuAn[slug] || dgDuAnBan[slug])) return html;
@@ -556,7 +626,7 @@ for (const a of articles) {
     ...common, introHead, introBody, slug: a.slug, secNav: dec.secNav, aside: dec.aside, htmlClass: (dec.aside ? ' has-aside' : '') + themeCls(a), ctaBar: withCta ? ctaHtml : '', leadBlock: a.lead ? leadSnippet(a.slug) : '', bodyClass: (withCta ? ' has-cta' : '') + themeCls(a), pageTitle: esc(withSuffix(title)), nav: navHtml('nav_camnang'), ogTitle: esc(title), titleAttr: esc(a.title),
     description: esc(desc), canonical, ogImage: ogUrl(a), publishedDate: a.publishedDate, updatedDate: a.updatedDate,
     robots: a.status === 'published' ? '' : '<meta name="robots" content="noindex, follow">\n',
-    accent: esc(a.accent), section: esc(a.section), breadcrumb: crumbHtml(a), content: chenNutDanhGia(a.slug, goLinkSaBan(renderContent(dec.html))), directoryLink: ((TIMNHA_CONGBO && directory[a.slug]) ? `<p><a class="p-cta" href="${BASE}tim-nha/#${a.slug}">Xem giỏ hàng · Ký gửi căn</a></p>` : '') + danhGiaCta(a.slug), hubline: hubOf.has(a.slug) ? `\n<p class="p-hubline">Thuộc chủ đề: <a href="${BASE}${hubOf.get(a.slug).path}/">${esc(hubOf.get(a.slug).h1)}</a> — xem tất cả phân tích liên quan.</p>\n` : '', footer,
+    accent: esc(a.accent), section: esc(a.section), breadcrumb: crumbHtml(a), content: chenNutDanhGia(a.slug, goLinkSaBan(renderContent(dec.html))), directoryLink: projectNav(a.slug), hubline: hubOf.has(a.slug) ? `\n<p class="p-hubline">Thuộc chủ đề: <a href="${BASE}${hubOf.get(a.slug).path}/">${esc(hubOf.get(a.slug).h1)}</a> — xem tất cả phân tích liên quan.</p>\n` : '', footer,
     jsonld: JSON.stringify(ld).replace(/</g, '\\u003c'),
   }));
 }
@@ -574,7 +644,7 @@ for (const pg of sitePages) {
 <p class="p-p">Tôi làm trong lĩnh vực bất động sản hơn 10 năm, tập trung vào thị trường Đông Nam Bộ: Bình Dương, Đồng Nai, Long An và Bà Rịa – Vũng Tàu. Tôi phân tích quy hoạch và phát triển đô thị để người đọc hiểu đúng thị trường và nhìn rõ giá trị thật của từng khu vực, từng dự án.</p>
 <h2 class="p-h2">Đọc gì ở đây</h2>
 <ul class="p-linklist">
-${(sitePages.filter((x) => x.type === 'hub').map((h) => `<li><a href="${BASE}${h.path}/">${esc(h.h1)}</a> — tổng hợp phân tích quy hoạch, metro, pháp lý và các vùng phát triển.</li>`)).join('\n')}
+${(sitePages.filter((x) => x.type === 'hub').map((h) => `<li><a href="${BASE}${h.path}/">${esc(h.h1)}</a> — ${esc(h.description)}</li>`)).join('\n')}
 <li><a href="${BASE}">Cẩm Nang Bất Động Sản Đông Nam Bộ</a> — toàn bộ chương và dự án chọn lọc.</li>
 </ul>
 <h2 class="p-h2">Kênh chính thức</h2>
@@ -585,11 +655,22 @@ ${links.map((x) => `<li><a href="${esc(x[0])}" target="_blank" rel="me noopener"
 <p class="p-p">Hotline và Zalo: <a href="tel:${au.phone.replace('+84', '0')}" style="color:var(--pc)">${esc(au.phoneDisplay)}</a> · <a href="${esc(au.zalo)}" target="_blank" rel="noopener" style="color:var(--pc)">Nhắn Zalo</a></p>`;
     typeLd = { '@type': ['WebPage', 'ProfilePage'], mainEntity: { '@id': ENT.person } };
   } else {
-    const flat = []; 
-    const groupsHtml = pg.groups.map((g) => `<h2 class="p-h2">${esc(g.title)}</h2>\n${g.items.map((sl) => { const a = bySlug.get(sl); flat.push(a); return `<div class="p-card"><p><a href="${artUrl(sl)}">${esc(a.title)}</a><br>${esc(a.description)}</p></div>`; }).join('\n')}`).join('\n');
+    const flat = [];
+    const regional = pg.source === 'project-directory';
+    const resources=regional?[
+      ['assets/tools/ban-do-du-an-hcm/','Dự án và metro'],['assets/tools/ban-do-quy-hoach/','Tờ quy hoạch'],
+      ['atlas-viet-nam/','Atlas Việt Nam'],['atlas/','World Atlas'],['chi-so-do-thi/','Chỉ số đô thị'],
+      ...(TIMNHA_CONGBO?[['tim-nha/','So sánh dự án']]:[]),
+      ...(DANHGIA_CONGBO?[['danh-gia-du-an/','Đánh giá']]:[]),
+      ...(TRASOAT_CONGBO?[['tra-soat-nha-dat/','Tra soát']]:[]),['ban-tinh-tai-chinh/','Bản tính tài chính']
+    ]:[];
+    const topics=regional?'<nav class="nat-related" aria-label="Chọn vùng">'+pg.groups.map((g,i)=>`<a href="#vung-${i+1}">${esc(g.title)} (${g.items.length})</a>`).join('')+'</nav>':'';
+    const groupsHtml = pg.groups.map((g,i) => `<h2 class="p-h2"${regional?` id="vung-${i+1}" style="scroll-margin-top:90px"`:''}>${esc(g.title)}</h2>\n${g.items.map((sl) => { const a = bySlug.get(sl); flat.push(a); return `<div class="p-card"><p><a href="${artUrl(sl)}">${esc(a.title)}</a><br>${esc(a.description)}</p></div>`; }).join('\n')}`).join('\n');
     body = `<h1 class="p-h1">${esc(pg.h1)}</h1>
 <p class="p-lead">${esc(pg.lead)}</p>
 ${pg.context ? `<p class="p-p">${esc(pg.context)}</p>` : ''}
+${resources.length?'<nav class="nat-related" aria-label="Công cụ tra cứu">'+resources.map(([url,label])=>`<a href="${BASE}${url}">${label}</a>`).join('')+'</nav>':''}
+${topics}
 ${groupsHtml}`;
     typeLd = { '@type': ['WebPage', 'CollectionPage'] };
     extra = { mainEntity: { '@type': 'ItemList', itemListElement: flat.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`${SECTION}/${a.slug}/`), name: a.title })) } };
@@ -647,7 +728,7 @@ ${rows}
 const homeLd = { '@context': 'https://schema.org', '@graph': [websiteNode(), personNode()] };
 write('index.html', fill(rd('templates/home.html'), {
   ...common, nav: navHtml('nav_camnang'), title: esc(cfg.siteTitle), description: esc(cfg.siteDescription), canonical: abs(''),
-  ogImage: abs('assets/images/og/trang-chu.jpg'), header, search, quickTimNha: TIMNHA_CONGBO ? `<a href="${BASE}tim-nha/"><strong>Tìm nhà &amp; sa bàn 3D</strong><small>Chọn dự án, xem giỏ hàng, ký gửi</small></a>` : '', chapters: categories.map(chapterHtml).join('\n'),
+  ogImage: abs('assets/images/og/trang-chu.jpg'), header, authorPanel, quickTimNha: TIMNHA_CONGBO ? `<a href="${BASE}tim-nha/"><strong>Tìm nhà &amp; sa bàn 3D</strong><small>Chọn dự án, xem giỏ hàng, ký gửi</small></a>` : '', chapters: categories.map(chapterHtml).join('\n'),
   jsonld: JSON.stringify(homeLd).replace(/</g, '\\u003c'),
 }));
 write('404.html', fill(rd('templates/404.html'), { ...common, nav: navHtml('') }));

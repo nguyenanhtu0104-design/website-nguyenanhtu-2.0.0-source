@@ -31,6 +31,11 @@ with sync_playwright() as p:
         pg.goto(BASE + '/'); pg.wait_for_load_state('networkidle')
         check(pg.locator('.chapter').count() == 5, 'trang chủ có 5 chương')
         check(pg.locator('.rei-global-nav__link.is-active', has_text='Cẩm nang').count() == 1, 'thanh menu NAT: mục Cẩm nang đang chọn')
+        def open_navigation():
+            menu = pg.locator('.nat-menu-btn')
+            if menu.is_visible() and not pg.locator('#natLinks').is_visible():
+                menu.click()
+        open_navigation()
         pg.locator('summary', has_text='Liên hệ').click()
         check(pg.locator('.rei-contact__panel a[href^="tel:"]').is_visible(), 'nút Liên hệ mở ra Gọi ngay / Zalo')
         check(not any('search-index' in u for u in reqs), 'search index KHÔNG tải khi vào trang chủ')
@@ -39,6 +44,7 @@ with sync_playwright() as p:
         check(home_bytes <= 6, f'trang chủ chỉ {home_bytes} request nội bộ')
         check(pg.locator('.nat-quick a').count() >= 5, 'lối vào nhanh')
         pg.locator('summary', has_text='Liên hệ').click()
+        pg.keyboard.press('Escape')
         pg.locator('#natTheme').select_option('light')
         check(pg.locator('html').get_attribute('data-nat-theme') == 'light', 'nền sáng')
         pg.reload(); check(pg.locator('#natTheme').input_value() == 'light', 'nhớ giao diện')
@@ -83,17 +89,20 @@ with sync_playwright() as p:
         check(sw, 'không tràn ngang')
         pg.goto(BASE + '/atlas/'); check(pg.locator('h1', has_text='World Atlas').count() == 1 and pg.locator('.rei-menu__panel a.is-active', has_text='World Atlas').count() == 1, '/atlas/ hoạt động, menu đúng mục')
         check(pg.locator('a.pub-card').count() == 5 and pg.locator('a[href*="v1-5-16"]').count() == 0, 'Atlas: 5 kỳ công bố, bản nháp v1.5.16 không hiện trong thư viện')
-        # 2.10.0: menu → thẻ → bản đọc = 2 lần nhấp
+        # Atlas mở kỳ mới nhất. Các thư viện khác đi qua thẻ.
         for lbl in ['World Atlas', 'Atlas VietNam', 'Nhật san', 'Chỉ số đô thị']:
             pg.goto(BASE + '/')
+            open_navigation()
             if lbl != 'Nhật san':
                 pg.locator('summary', has_text='Nghiên cứu').click()
                 pg.locator('.rei-menu__panel a', has_text=lbl).first.click()
             else:
                 pg.locator('.rei-global-nav__link', has_text=lbl).first.click()
             pg.wait_for_load_state()
-            pg.locator('a.pub-card').first.click(); pg.wait_for_url('**/doc/'); pg.wait_for_load_state()
-            check(pg.url.rstrip('/').endswith('/doc'), f'{lbl}: menu → thẻ mở thẳng bản đọc (2 lần nhấp)')
+            if lbl not in ['World Atlas', 'Atlas VietNam']:
+                pg.locator('a.pub-card').first.click()
+            pg.wait_for_url('**/doc/'); pg.wait_for_load_state()
+            check(pg.url.rstrip('/').endswith('/doc'), f'{lbl}: truy cập bản đọc từ menu')
         pg.goto(BASE + '/nhat-san/so-00-demo/'); check('noindex' in (pg.locator('meta[name=robots]').get_attribute('content') or '') and pg.locator('.pub-draft').count() == 1, 'kỳ nháp Nhật san: xem được qua link, gắn noindex')
         pg.locator('a.pub-btn', has_text='Đọc trực tuyến').click(); pg.wait_for_load_state()
         check('/nhat-san/so-00-demo/doc/' in pg.url and pg.evaluate("Promise.all([...document.images].map(i=>{i.loading='eager';return i.complete?0:new Promise(r=>{i.onload=i.onerror=r})})).then(()=>[...document.images].every(i=>i.naturalWidth>0))"), 'Đọc trực tuyến: mở bản HTML, ảnh đã tách khỏi Base64 hiển thị đủ')

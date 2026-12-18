@@ -1,0 +1,50 @@
+#natCamera{position:absolute;z-index:20;top:56px;right:10px;width:min(320px,calc(100% - 20px));max-height:calc(100% - 68px);overflow:auto;overscroll-behavior:contain;padding:12px;border:1px solid #776443;border-radius:12px;background:#191814f7;color:#fff6df;box-shadow:0 8px 36px #0006;font:14px system-ui;touch-action:pan-y}
+#natCamera[hidden],html.chup #natCamera{display:none!important}
+#natCamera div,#natCamera label{display:flex;gap:6px;align-items:center;margin:5px 0}
+#natCamera input,#natCamera select,#natCamera button{flex:1;min-width:0;min-height:44px;accent-color:#dab572}
+#natCamera select{color-scheme:dark}
+#natCamera select,#natCamera button{font:inherit;color:inherit;background:#302c24;border:1px solid #726045;border-radius:8px;padding:5px}
+#natCamera button:hover,#natCamera button:focus-visible,.nat-cam[aria-expanded=true]{border-color:#e9c273;color:#f6ce84}
+#natCamera small{color:#efd196}
+@media(max-width:1000px),(pointer:coarse){
+ #stage .topbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain;touch-action:pan-x;pointer-events:auto;gap:5px;padding:4px 8px}
+ #stage .topbar>*{flex-shrink:0}
+ #stage .topbar .title{flex:1 1 130px;min-width:54px;overflow:hidden}
+ #stage .topbar .title b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+ #stage .topbar .tb{min-height:42px;padding-inline:9px}
+ #stage .topbar .nat-cam{order:-1}
+ #stage .topbar .back{order:-2}
+ #stage .zonebar{top:54px}
+}
+/* Skip the repeated blur of the scene underneath floating controls during motion. */
+#stage.nat-moving :is(.tb,.chip,.rb,.bb,.brand,.lbl,.floors,.tools button,.mbbar){-webkit-backdrop-filter:none;backdrop-filter:none}
+
+#natUnit{display:none}
+@media (max-width:859px){
+ html:not(.chup) #natUnit{display:block;position:absolute;z-index:6;bottom:calc(54px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100% - 136px);padding:0 12px;min-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#211806;background:#f3ce82;border:1px solid #ffdf9f;border-radius:12px;box-shadow:0 3px 12px #0005;font:600 13px system-ui}
+}
+
+@media (max-width:860px){
+ #stage .rail,#stage .floors{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none}
+ #stage .rail{max-height:calc(100% - 206px)}
+ #stage .rail button{flex-shrink:0}
+ #stage .zonebar{touch-action:pan-x}
+ #stage .caption,#stage #pin{pointer-events:none}
+ #stage .caption{bottom:0;font-size:8px}
+ #stage:has(#natUnit) #pin,#app.them-mo #natUnit{display:none}
+ #stage:has(.mbbar:not([hidden])) .floors{top:145px;max-height:calc(100% - 204px)}
+ #stage:has(.mbbar:not([hidden])) .tools{display:none}
+ #stage .mbbar{top:92px;max-width:calc(100% - 82px);left:calc(50% + 22px);gap:4px;padding:4px 6px}
+ #stage .mbbar button.dong{padding-inline:8px}
+}
+@media (min-width:620px) and (max-width:860px) and (max-height:520px){
+ html:not(.chup) #app{grid-template-columns:minmax(0,1fr) minmax(280px,36%);grid-template-rows:minmax(0,1fr)}
+ #app #panel{min-width:0}
+ #app #stage .rail{max-height:calc(100% - 151px)}
+ #app #stage #compass{display:none}
+ #app #stage .caption{display:none}
+ #app #stage .mbbar{top:52px;left:50%;transform:translateX(-50%);max-width:calc(100% - 20px)}
+ #stage:has(.mbbar:not([hidden])) .zonebar{display:none}
+ #app #stage:has(.mbbar:not([hidden])) .floors{top:106px;max-height:calc(100% - 162px)}
+}
+#pane :is(#mbTangSel,#vtTangSel){color-scheme:dark;background:#29251e;color:#fff2d7;border:1px solid #73644e;min-height:42px}

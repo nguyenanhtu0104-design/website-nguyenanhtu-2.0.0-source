@@ -275,3 +275,61 @@ requestAnimationFrame(function(){
   function place(){ if(wide.matches){ if(drawer.classList.contains('on')) show(false); home.insertBefore(nav,next); } else panel.appendChild(nav); }
   wide.addEventListener('change',place); place();
 })();
+
+// Legacy article text can use fixed colours. Measure solids only, never recolour diagrams.
+(()=>{
+  const root=document.documentElement,article=document.getElementById('pBody');
+  if(!article||!root.hasAttribute('data-nat-theme'))return;
+  const rgb=s=>s.match(/[\d.]+/g)?.map(Number);
+  function lum(c){
+    return c.slice(0,3).reduce((v,x,i)=>{
+      const f=x/255;
+      return v+[.2126,.7152,.0722][i]*(f<=.04045?f/12.92:((f+.055)/1.055)**2.4);
+    },0);
+  }
+  function readable(fg,bg){
+    const l=lum(bg);
+    if(l<.5)return null;
+    for(let i=0;i<=20;i++){
+      const tone=fg.slice(0,3).map(c=>Math.round(c*(20-i)/20));
+      if((l+.05)/(lum(tone)+.05)>=4.5)return i?tone:null;
+    }
+    return null;
+  }
+  function improve(){
+    if(root.dataset.natTheme!=='light')return;
+    const cache=new Map(),edits=[];
+    function background(el){
+      if(!el)return null;
+      if(cache.has(el))return cache.get(el);
+      const css=getComputedStyle(el),c=rgb(css.backgroundColor);
+      let bg=null;
+      if(css.backgroundImage==='none'&&(css.opacity==='1'||el.classList.contains('rv'))&&c){
+        const a=c[3]??1;
+        if(a===1)bg=c;
+        else{
+          const behind=background(el.parentElement);
+          if(behind)bg=c.slice(0,3).map((v,i)=>v*a+behind[i]*(1-a));
+        }
+      }
+      cache.set(el,bg);return bg;
+    }
+    for(const el of article.querySelectorAll('[style]')){
+      if(!el.style.color||el.closest('svg,figure,canvas,[role="img"]')||el.closest('a')?.querySelector('img')||!el.textContent.trim())continue;
+      const bg=background(el),fg=rgb(getComputedStyle(el).color);
+      if(!bg||!fg||fg.length<3||(fg[3]??1)!==1)continue;
+      const value=readable(fg,bg);
+      if(value)edits.push([el,value]);
+    }
+    for(const [el,c] of edits){
+      el.style.setProperty('--nat-readable','rgb('+c.join(',')+')');
+      el.classList.add('nat-readable');
+    }
+  }
+  // The first pass can run during the panel's opening transition.
+  improve();
+  if(root.dataset.natTheme==='light'){
+    requestAnimationFrame(()=>requestAnimationFrame(improve));
+  }
+  new MutationObserver(improve).observe(root,{attributes:true,attributeFilter:['data-nat-theme']});
+})();

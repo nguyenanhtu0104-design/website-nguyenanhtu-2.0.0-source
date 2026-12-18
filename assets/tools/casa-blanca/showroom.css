@@ -384,8 +384,7 @@ ol.pv li{margin:6px 0}
 }
 @media (max-width:860px){ .tb.sel{display:none} }
 
-/* NAT 2.102.0 — preserve stage/data; touch controls are visible only on touch devices. */
+/* Keep gestures inside the viewer. */
 #gl{touch-action:none;-webkit-user-select:none;user-select:none;overscroll-behavior:contain;-webkit-touch-callout:none}
 #gl:focus-visible{outline:2px solid #d9b467;outline-offset:-3px}
-#natOrbit{display:none}
-@media(pointer:coarse),(any-pointer:coarse){#natOrbit{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:6px 10px;white-space:nowrap}#natOrbit[aria-pressed="true"]{border-color:#d9b467;color:#ffe3a4;background:#3a3020}}
+#labels button{touch-action:none;-webkit-touch-callout:none}
