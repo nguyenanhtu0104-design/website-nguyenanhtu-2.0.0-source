@@ -42,6 +42,7 @@ with sync_playwright() as p:
     page.evaluate("data=>{window.fetch=async()=>({ok:true,json:async()=>data});document.getElementById('blancaFrame').setAttribute('sandbox','');}", DATA)
     page.evaluate(JS)
     page.wait_for_function("document.getElementById('compare1').options.length>10")
+    page.click("#tnOpen")
     for i, slug in enumerate(["artisan-park", "water-point", "salasia-phu-my"], 1):
         page.select_option("#compare"+str(i), slug)
     assert page.locator("#compareResult thead th").count() == 4

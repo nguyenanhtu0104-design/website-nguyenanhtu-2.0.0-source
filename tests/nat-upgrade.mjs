@@ -14,11 +14,11 @@ const zone=JSON.parse(read('data/categories.json')).find(x=>x.layout==='zones');
 const count=new Set(zone.items.flatMap(x=>(x.projects||[]).map(y=>y.article))).size;
 assert.equal((home.match(/class="chapter"/g)||[]).length,5);
 assert(home.includes(`${zone.items.length} vùng · ${count} dự án`));
-const quick=home.match(/<nav class="nat-quick"[\s\S]*?<\/nav>/)[0];
-const links=[...quick.matchAll(/href="([^"]+)"/g)].map(m=>m[1]);
-assert.equal(links.length,published?8:7);
-for(const link of links) assert(fs.existsSync(path.join(root,'dist',link,'index.html')),link);
-assert.equal(links.includes('/tim-nha/'),published);
+// The minimal home keeps Tìm nhà in the main navigation.
+assert(!home.includes('class="nat-quick"'));
+assert.equal(home.includes('href="/tim-nha/"'),published);
+assert(dir.includes('id="tnScene"') && dir.includes('assets/tools/vung-thu-thiem/'));
+assert(dir.includes('id="browse"') && dir.includes('id="selectedProject" hidden'));
 assert.equal((dir.match(/rel="canonical"/g)||[]).length,1);
 assert(dir.includes('rel="canonical" href="https://nguyenanhtu.vn/tim-nha/"'));
 assert.equal(/<meta name="robots" content="[^"]*noindex/.test(dir),!published);

@@ -262,6 +262,7 @@
     "ghiChu": "Sa bàn toàn khu The Global City: Masteri Cosmo Central (CT4), Masteri Park Place (CT5), LUMIÈRE Midtown (CT7), Masteri Grand View (CT8, CT9) dựng khối theo ảnh vệ tinh và phối cảnh tổng thể; SOHO, SOLA, TTTM, CT1–CT3, CT6 khối minh hoạ. 163/165 căn giỏ hàng chung MY ERA (04/12/2026) thắp sáng, phiếu tính giá 3 phương thức mỗi phân khu. Sơ đồ vị trí căn minh hoạ, chưa có layout chính thức."
   },
   "sarene-sala": {
+    "nenTang": "thu-thiem",
     "saBan": "sarene-sa-ban",
     "saBanTrang": "index.html",
     "primaryCount": null,
@@ -273,6 +274,7 @@
     "ghiChu": "Sa bàn riêng theo khung Nam Mekong, khối tháp theo đường bao căn trên mặt bằng tầng. Mã căn theo mặt bằng tầng 5 (tài liệu bán hàng 28/09/2026): A 9, B 8, C 3, D 4 căn mỗi sàn. Giá, tình trạng căn chờ bảng hàng; vị trí khối chờ ghim từng tháp."
   },
   "savila-sala": {
+    "nenTang": "thu-thiem",
     "saBan": "savila-sa-ban",
     "saBanTrang": "index.html",
     "primaryCount": null,

@@ -1,0 +1,117 @@
+#inventoryTools{--accent:#e9c789;--line:#38342c;--soft:#bfb6a5;--panel:#1d1a15;--ink:#f5eee1;font:16px/1.5 system-ui,sans-serif;max-width:1140px;margin:auto;padding:32px 28px 72px;color:var(--ink)}
+html[data-nat-theme=light] #inventoryTools{--accent:#805018;--line:#d6cebf;--soft:#655e52;--panel:#fffdf8;--ink:#231f18}
+#inventoryTools [hidden]{display:none!important}
+#inventoryTools *{min-width:0}
+#inventoryTools :is(button,input,select,textarea){font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:44px;padding:9px 14px}
+#inventoryTools :is(button,a,summary,select,label){cursor:pointer}
+#inventoryTools :is(button,a){font-size:14px;font-weight:500;text-decoration:none}
+#inventoryTools :is(a,summary){color:var(--accent)}
+#inventoryTools :is(button:hover,button[aria-pressed=true],button[aria-expanded=true]){color:var(--accent);border-color:var(--accent)}
+#inventoryTools :disabled{opacity:.55;cursor:default}
+#inventoryTools :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#inventoryTools :is(h1,h2){font-family:Georgia,'DejaVu Serif',serif;line-height:1.18;color:var(--ink);margin:0;font-weight:600;letter-spacing:-.025em}
+#inventoryTools h1{font-size:clamp(32px,4vw,43px)}
+#inventoryTools h2{font-size:25px}
+.tn-row,.links,.tn-actions,#filters,#filterOpen,#tnOpen,#filters label,.results label{display:flex;align-items:center;gap:10px}
+.tn-row{justify-content:space-between}
+.tn-head{margin-bottom:20px}
+#inventoryTools #tnOpen,#inventoryTools #tnBack{border:0;background:transparent;padding:7px 0;color:var(--accent)}
+#tnN:empty,#filterCount:empty{display:none}
+.query{flex:1;position:relative}
+.query svg{position:absolute;top:14px;left:16px;color:var(--soft)}
+#inventoryTools #findProject{padding-left:47px;width:100%;height:48px}
+#findProject::placeholder{color:var(--soft);opacity:1}
+#filterOpen{height:48px}
+#filters{flex-wrap:wrap;gap:12px 24px;padding:16px 0 0;font-size:14px}
+#filters select{max-width:100%}
+#filters label,.results label{min-height:44px;font-size:14px;color:var(--soft)}
+#inventoryTools input[type=checkbox]{accent-color:#bf8d38;width:17px;height:17px;min-height:17px}
+#inventoryTools #tnScene{isolation:isolate;display:flex;align-items:center;position:relative;overflow:hidden;margin-top:20px;border-radius:18px;background:#162e2b;min-height:clamp(260px,29vw,336px);color:#fffaeb;border:1px solid #34433c}
+#tnScene img{position:absolute;z-index:-2;inset:0 0 0 auto;width:70%;height:100%;object-fit:cover;object-position:50% 50%}
+#tnScene::before{position:absolute;inset:0;z-index:-1;content:'';background:linear-gradient(90deg,#102623 5%,#162e2b 30%,#162e2b00 54%)}
+.hero-text{display:grid;gap:25px;padding:32px 5%}
+.hero-text div>span{font-size:12px;font-weight:600;letter-spacing:.19em;color:#e8cc98}
+#inventoryTools .hero-text h2{color:#fff9ed;font-size:clamp(36px,4.6vw,58px);margin:6px 0}
+.hero-text p{color:#e1e7db;font-size:16px;font-weight:400}
+.hero-text b,#inventoryTools #saBanMo{display:inline-flex;align-items:center;justify-content:center;width:fit-content;padding:10px 18px;border-radius:9px;color:#221b10;background:#efd297;font-size:15px;font-weight:600;min-height:44px}
+#tnScene:hover b{background:#ffe1a4}
+.results{margin:21px 0 10px}
+#inventoryTools #resultCount{font:600 20px/1.4 system-ui;letter-spacing:-.02em}
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tn-card{display:flex;flex-direction:column;border-radius:13px;border:1px solid var(--line);background:var(--panel);overflow:hidden}
+#inventoryTools .property{display:flex;flex:1;flex-direction:column;text-align:left;align-items:stretch;border:0;background:none;padding:0;width:100%;border-radius:0}
+#inventoryTools .property:focus-visible{outline-offset:-3px}
+.property img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.tn-copy{padding:14px 16px 8px;display:flex;flex-direction:column;align-items:start;gap:4px}
+.tn-copy small,.note,#projectCompare p,#selectedProject p,#tnStats p{font-size:14px;color:var(--soft);font-weight:400}
+.tn-copy strong{font-weight:600;font-size:18px;line-height:1.3}
+.tn-copy span{font-size:13px;color:var(--soft)}
+.tn-actions{margin:6px 14px 0;border-top:1px solid var(--line);justify-content:flex-end;gap:16px}
+#inventoryTools .tn-actions :is(button,a){display:flex;align-items:center;min-height:44px;padding:4px 1px;background:none;border:0;font-size:14px}
+.tn-actions a{margin-right:auto;order:-1}
+#inventoryTools .tn-actions button{color:var(--soft)}
+#inventoryTools .tn-actions button:is([aria-pressed=true],:hover),#inventoryTools .property:hover strong{color:var(--accent)}
+#inventoryTools #tnMore{display:block;margin:22px auto;color:var(--accent);padding:8px 26px}
+.note{margin:24px 0 18px}
+#inventoryTools details{border-top:1px solid var(--line);padding-block:3px}
+#inventoryTools summary{padding:13px 0;font-size:15px}
+#inventoryTools details ul{padding-left:22px;columns:2}
+#inventoryTools details li{break-inside:avoid;margin-bottom:9px}
+.links{flex-wrap:wrap;gap:8px 24px;padding:6px 0 15px}
+.links a{padding:8px 0}
+#tnTable,.tn-scroll{max-width:100%;overflow:auto;margin:12px 0}
+#inventoryTools table{border-collapse:separate;border-spacing:0;text-align:left;font-size:14px;width:100%}
+#inventoryTools :is(td,th){vertical-align:top;padding:10px;border-bottom:1px solid var(--line);white-space:pre-line;min-width:140px}
+#inventoryTools th:first-child{position:sticky;left:0;background:var(--panel);min-width:105px;width:21%}
+#inventoryTools th button{margin-top:6px;padding:5px 8px;color:var(--accent)}
+#projectCompare{border-block:1px solid var(--line);padding-block:16px;margin-bottom:20px;scroll-margin-top:90px}
+#projectCompare p,#tnStats p,#selectedProject p{margin:12px 0}
+.tn-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.tn-selects label,#consign label{font-size:14px;color:var(--soft)}
+#inventoryTools :is(.tn-selects,#consign) :is(input,select,textarea){width:100%;display:block;color:var(--ink);font-size:16px;margin-top:4px}
+#tnError{padding-block:10px}
+#inventoryTools #projectPicker{max-width:60%;font-size:15px}
+#inventoryTools #projectName{margin:18px 0;font-size:32px}
+#inventoryTools #saBanMo{margin:0 0 14px}
+#blancaFrame{display:block;width:100%;height:80svh;min-height:560px;border:1px solid var(--line);border-radius:14px}
+#consign{display:grid;gap:14px;padding-bottom:16px;max-width:540px}
+#draft{min-height:180px}
+@media(max-width:900px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}#tnScene img{width:82%;object-position:46% 50%}}
+@media(max-width:650px){
+ #inventoryTools{padding:17px 16px 56px}
+ .tn-head{margin-bottom:13px}
+ #inventoryTools #filterOpen{gap:6px;padding:7px 11px}
+ #inventoryTools #findProject{font-size:16px;padding-left:33px;padding-right:5px}
+ .query svg{left:9px;width:17px}
+ #filters{gap:6px 15px}
+ #filters select{width:100%}
+ #inventoryTools #tnScene{margin-top:15px;min-height:0;aspect-ratio:1.64;align-items:flex-end;border-radius:14px}
+ #tnScene img{width:100%;height:87%;object-fit:cover;object-position:50% 45%}
+ #tnScene::before{background:linear-gradient(0deg,#0a201ff5 12%,#0f2725c4 27%,transparent 56%)}
+ .hero-text{width:100%;display:flex;justify-content:space-between;align-items:end;gap:8px;padding:15px}
+ .hero-text div>span{font-size:10px;letter-spacing:.15em}
+ #inventoryTools .hero-text h2{font-size:clamp(24px,7vw,34px);margin:2px 0}
+ .hero-text p{font-size:13px}
+ .hero-text b{font-size:14px;padding:9px 13px}
+ #grid{grid-template-columns:100%;gap:0}
+ #inventoryTools .tn-card{border-radius:0;background:transparent;border:0;border-top:1px solid var(--line);padding-top:13px}
+ #inventoryTools .property{flex-direction:row;align-items:center;gap:14px}
+ .property img{width:31%;aspect-ratio:1.42;border-radius:8px;flex-shrink:0}
+ .tn-copy{padding:0;gap:3px}
+ .tn-copy strong{font-size:17px}
+ .tn-copy small,.tn-copy span{font-size:12px}
+ .tn-actions{margin:2px 0 0;gap:20px;border:0}
+ #inventoryTools .tn-actions :is(button,a){font-size:13px}
+ .results{margin:12px 0 5px}
+ #inventoryTools details ul{columns:1}
+ .tn-selects{grid-template-columns:1fr;gap:7px}
+ #inventoryTools th:first-child{min-width:88px}
+ #inventoryTools #projectName{font-size:25px}
+ #inventoryTools #compareTitle{font-size:20px}
+}
+@media(max-width:365px){
+ #inventoryTools{padding-inline:12px}
+ #filterOpen svg{display:none}
+ .hero-text{padding:12px}
+ .hero-text b{font-size:13px;padding-inline:9px}
+}

@@ -192,6 +192,21 @@ function dungDuAnNen() {
         const zMax = Math.max(...o.hop.map(b => b.length > 6 ? b[6] : z));
         for (const [e, n, w, h, g, z0 = 0, z1 = z] of o.hop) {
           const p = { x: d.tam[0] + e, y: d.tam[1] - n, rot: rad(g), khoi, zone: 'duan', da: d.id, toa: o.ten, name: ten };
+          if(sharedRegion && o.outline) {
+            const footprint=o.outline.map(([x,y])=>[d.tam[0]+x,d.tam[1]+y]);
+            const base=d.cao.de*d.cao.soTangDe;
+            const info={...p,mau:1,dinhCao:z1,step:d.cao.tang,base};
+            const body=(bottom,top,col,scale=1)=>{
+              const points=footprint.map(([x,y])=>[p.x+scale*(x-p.x),p.y+scale*(y-p.y)]);
+              t.push(khoiBao(points,{...info,z0:bottom,z:top,col}));
+            };
+            body(0,1.3,[.62,.64,.56],1.07);
+            body(1.3,base,[.62,.60,.51]);
+            body(base,z1,c);
+            body(z1,z1+1.05,[.78,.76,.67]);
+            body(z1+1.05,z1+1.32,[.43,.50,.46],.93);
+            continue;
+          }
           t.push({ ...p, w, h, z0, z: z1, col: c, mau: 1 });
           if (z1 >= zMax - .01) t.push({ ...p, w: Math.max(.5, w - 1.2), h: Math.max(.5, h - 1.2), z0: z1, z: z1 + 1.2, col: [.93, .93, .9], mau: 1 });
         }
@@ -558,8 +573,11 @@ precision highp float; precision highp int;
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm;
 layout(location=2) in vec4 iBox; layout(location=3) in vec4 iZ; layout(location=4) in vec4 iCol; layout(location=5) in vec2 iSt;
 uniform mat4 uVP; uniform int uPass; uniform vec2 uShadow; uniform float uUnits; uniform float uCut; uniform float uCutNhom; uniform int uBao;
-out vec3 vN; out vec3 vCol; out float vH; out float vSt; out float vId; out vec3 vW; out float vMau;
+out vec2 vStorey; out vec3 vN; out vec3 vCol; out float vH; out float vSt; out float vId; out vec3 vW; out float vMau;
 void main(){
+  vStorey=iBox.zw;
+  // Negative width marks custom footprints. Only draw them in the polygon pass.
+  if(iBox.z<0. && uBao!=1){gl_Position=vec4(2.,2.,2.,1.);return;}
   vec3 p; vec3 n=aNrm; vH=aPos.z; vMau=iCol.a;
   if(uPass==0){
     float top=iZ.y;
@@ -579,7 +597,7 @@ void main(){
 }`;
 const FS = `#version 300 es
 precision highp float; precision highp int;
-in vec3 vN; in vec3 vCol; in float vH; in float vSt; in float vId; in vec3 vW; in float vMau;
+in vec2 vStorey; in vec3 vN; in vec3 vCol; in float vH; in float vSt; in float vId; in vec3 vW; in float vMau;
 uniform int uPass; uniform int uPick; uniform vec3 uEye; uniform vec3 uFog; uniform float uUnits;
 uniform vec3 uSun; uniform float uNight; uniform vec2 uTang;
 out vec4 o;
@@ -599,7 +617,7 @@ void main(){
   if(s==4) base=mix(base,vec3(.5,.52,.5),.74);
   if(s==2) base=mix(base,vec3(.98,.74,.22),.62);
   if(s==1) base=mix(base,vec3(1.,.9,.55),.55);
-  if(s==3) base=mix(base,vec3(1.,.97,.85),.78);
+  if(s==3) base=mix(base,vec3(1.,.97,.85),${sharedRegion?'.12':'.78'});
   float d=max(dot(n,L),0.);
   float hemi=.5+.5*n.z;
   // ban đêm: chỉ còn ánh sáng trời khuếch tán, không có nắng trực tiếp
@@ -611,10 +629,27 @@ void main(){
     float phase=max(vW.z-uTang.y,0.)/max(.01,uTang.x);
     float px=max(.001,fwidth(phase));
     ${sharedRegion ? `if(n.z<.5 && vW.z>0.){
-      float f=fract(phase);
-      float detail=1.-smoothstep(.30,.75,px);
-      float glass=smoothstep(.10,.24,f)-smoothstep(.78,.94,f);
-      c=mix(c,mix(c*.72+vec3(.19,.20,.20),c*vec3(.56,.74,.84),glass),detail);
+      bool traced=vStorey.x<0.;
+      float podium=traced?vStorey.y:0.;
+      float bay=dot(vW.xy,vec2(-n.y,n.x))*.31;
+      float level=traced?(vW.z<podium?vW.z/(podium/3.):(vW.z-podium)/(-vStorey.x)):vW.z/3.3;
+      float fy=fract(level),fx=abs(fract(bay)-.5);
+      float detail=1.-smoothstep(.35,.92,fwidth(level));
+      float frame=smoothstep(.38,.47,fx)*(1.-smoothstep(.22,.65,fwidth(bay)));
+      float glass=smoothstep(.09,.18,fy)*(1.-smoothstep(.76,.87,fy))*(1.-frame);
+      vec3 view=normalize(uEye-vW);
+      float shine=pow(1.-abs(dot(view,n)),2.);
+      vec3 stone=(.39+.63*d+.12*vH)*mix(vec3(.94,.92,.83),base,.25);
+      vec3 pane=mix(vec3(.09,.18,.23),base,.31)*(.51+.33*d+.40*vH);
+      pane*=.88+.14*step(.5,fract(sin(floor(bay)*8.4+floor(level))*93.2));
+      pane+=vec3(.12,.19,.23)*shine;
+      float lit=step(.79,fract(sin(floor(bay)*11.+floor(level)*17.)*154.36));
+      pane=mix(pane,mix(vec3(.09,.15,.20),vec3(1.,.78,.45),lit),uNight*.85);
+      stone*=1.-uNight*.56;
+      vec3 face=mix(stone,pane,glass);
+      c=mix(mix(c,stone,.21),face,detail*.90);
+      if(traced && vW.z<podium) c*=.68;
+      if(s==3)c=mix(c,vec3(1.,.74,.37),.07);
     }` : ''}
     if(vId>uUnits&&n.z<.5&&vMau>.99){
       float f=fract(phase),w=min(.12,px*.55);
@@ -859,7 +894,7 @@ function uploadStatic() {
     const ty = TYPES[u.t], c = colorOf(u), o = i * 12;
     a.set([u.x, W(u.y), u.bw, u.bh, 0, ty.floors * FLOOR_H, u.bw < u.bh ? 1 : 0, ty.roof, c[0], c[1], c[2], 1], o);
   });
-  TOWERS.forEach((t, j) => { const o = (U.length + j) * 12; a.set([t.x, W(t.y), t.w, t.h, t.z0 || 0, t.z, NHOM[t.khoi] || 0, t.rot || 0, ...t.col, t.mau ? .5 : 1], o); });
+  TOWERS.forEach((t, j) => { const o = (U.length + j) * 12; a.set([t.x, W(t.y), t.step ? -t.step : t.w, t.base || t.h, t.z0 || 0, t.z, NHOM[t.khoi] || 0, t.rot || 0, ...t.col, t.mau ? .5 : 1], o); });
   gl.bindBuffer(gl.ARRAY_BUFFER, stat); gl.bufferData(gl.ARRAY_BUFFER, a, gl.DYNAMIC_DRAW);
   pickDirty = true; dirty = true;
 }
@@ -971,18 +1006,23 @@ function drawScene(pick) {
 function nightLevel() { if (state.night) return 1; const e = (SUN || { el: 45 }).el; return e > 2 ? 0 : e < -6 ? 1 : (2 - e) / 8; }
 // Local diagram stays usable when external map tiles are unavailable.
 function regionDiagram() {
-  const c=document.createElement('canvas');c.width=c.height=512;
-  const g=c.getContext('2d');g.fillStyle='#234040';g.fillRect(0,0,512,512);
-  for(let i=0;i<512;i+=10){
-    g.fillStyle=i%50?'#335250':'#416560';
-    g.fillRect(i,0,1,512);g.fillRect(0,i,512,1);
+  const c=document.createElement('canvas'); c.width=c.height=1024;
+  const g=c.getContext('2d');
+  const bg=g.createRadialGradient(547,500,0,512,512,615);
+  bg.addColorStop(0,'#294540');bg.addColorStop(1,'#122321');
+  g.fillStyle=bg;g.fillRect(0,0,1024,1024);
+  g.save();g.translate(512,512);g.rotate(-rad(27.9));
+  for(let i=-750;i<=750;i+=20) {
+    g.fillStyle=i%100?'#b2dbce0b':'#b2dbce1a';
+    g.fillRect(i,-750,1,1500);g.fillRect(-750,i,1500,1);
   }
+  g.restore();
   for(const d of DAN?.duAn || []) {
-    const x=256+(d.tam[0]-480)/10,y=256+(d.tam[1]-270)/10;
-    const col=d.featured?rgb(d.toa[0].mau):'#799287';
-    g.beginPath();g.arc(x,y,d.featured?12:7,0,2*Math.PI);
-    g.globalAlpha=.20;g.fillStyle=col;g.fill();
-    g.globalAlpha=.92;g.strokeStyle=col;g.stroke();
+    const x=512+(d.tam[0]-480)/5,y=512+(d.tam[1]-270)/5;
+    const glow=g.createRadialGradient(x,y,0,x,y,d.featured?43:27);
+    glow.addColorStop(0,d.featured?rgb(d.toa[0].mau)+'7a':'#cdd6b636');
+    glow.addColorStop(1,'#aac9ad00');
+    g.fillStyle=glow;g.fillRect(x-44,y-44,88,88);
   }
   return c;
 }
@@ -2521,7 +2561,7 @@ function moDuAn(id, toa, code, floor) {
   if (state.mb) { state.mb = null; dirty = true; }
   state.de = null; state.apMa = null; state.canMa = null; state.sel = -1; state.ctSel = null; state.zone = 'all'; state.daSel = id; state.tab = 'duan'; state.keepScroll = false;
   const cao = d.loai === 'thap' ? daCao(Math.max(...d.tang)) : 12;
-  fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: cao * .3, dist: Math.max(300, cao * 4 + 160), pitch: .62, yaw: T.yaw });
+  fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: cao * .3, dist: d.detail ? Math.max(265,340/Math.max(.45,canvas.clientWidth/canvas.clientHeight)) : Math.max(300, cao * 4 + 160), pitch: d.detail ? .47 : .62, yaw: d.detail ? .12 : T.yaw });
   syncHash(); refreshStates(); render();
   if (d.detail && (toa || code)) region?.load(d,toa,code,floor);
   if (!sharedRegion && innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
@@ -3309,7 +3349,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     if(focus.length){
       const avg=i=>focus.reduce((sum,d)=>sum+d.tam[i],0)/focus.length;
       const radius=Math.max(...focus.map(d=>Math.hypot(d.tam[0]-avg(0),d.tam[1]-avg(1))));
-      Object.assign(HOME,{tx:avg(0),ty:W(avg(1)),tz:34,yaw:.06,pitch:.85,dist:Math.max(830,radius*5.6)});
+      Object.assign(HOME,{tx:avg(0),ty:W(avg(1)),tz:41,yaw:.15,pitch:.49,dist:Math.max(710,radius*4.7)});
       state.tatCa=false;
     }
   }

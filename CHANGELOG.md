@@ -2,6 +2,11 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.109.0 · 19/12/2026 — Tìm nhà và sa bàn Thủ Thiêm
+
+- Đưa lối mở sa bàn lên đầu trang, thêm Sarene và Savila vào danh mục. Tải cảnh khi người xem mở sa bàn. Thu gọn bộ lọc và so sánh, chia danh sách thành từng nhóm 9 kết quả.
+- Dựng 4 tháp Sarene và 2 tháp Savila theo đường bao mặt bằng, bổ sung mặt đứng và mái minh họa. Giữ tham vấn theo mã dự án và mã căn.
+
 ## 2.108.0 · 19/12/2026 — Xem tầng và căn trên sa bàn chung Thủ Thiêm
 
 - Chạm tháp Sarene hoặc Savila để mở mặt bằng ngay trên bản đồ. Chọn căn trên mặt bằng hoặc từ danh sách. Xem layout, chính sách tham khảo và bảng tính của đúng dự án. Đóng bảng tính sẽ xóa giá nhập thử.

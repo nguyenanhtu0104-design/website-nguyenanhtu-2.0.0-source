@@ -63,16 +63,22 @@ export function buildThuThiem({read,json,write,inventory,leads,directory,article
     if(!survey || survey.xoayDo!==0 || survey.metTrenPx!==1 || String(survey.neo)!==String(model.neo)) throw Error('Cần kiểm tra lại hệ tọa độ '+slug);
     const floors=Math.max(...model.tang.map(Number));
     const z=model.cao.de*model.cao.soTangDe+(floors-model.cao.soTangDe)*model.cao.tang;
+    const plans=json(src+'mat-bang.json');
     const toa=model.khu.map(t=>{
       const f=footprints[t.key], e=f.tam[0]-survey.neoAnh[0], n=survey.neoAnh[1]-f.tam[1];
       if(![e,n,f.rong,f.cao,f.xoay,z].every(Number.isFinite)) throw Error('Khung tháp không hợp lệ '+slug);
-      return {ten:t.key,nhan:t.ten,tang:floors,mau:colour,hop:[[e,n,f.rong,f.cao,f.xoay,0,z]]};
+      const shapes=plans[t.key].bao;
+      if(shapes.length!==1 || shapes[0].den!==floors || shapes[0].dinh.length<3) throw Error('Kiểm tra đường bao '+slug+t.key);
+      const outline=shapes[0].dinh.map(([x,y])=>[+(x-survey.neoAnh[0]).toFixed(2),+(y-survey.neoAnh[1]).toFixed(2)]);
+      return {ten:t.key,nhan:t.ten,tang:floors,mau:colour,outline,hop:[[e,n,f.rong,f.cao,f.xoay,0,z]]};
     });
+    if(!directory[slug])throw Error('Thiếu dự án trong Tìm nhà '+slug);
+    Object.assign(directory[slug],{saBan:'vung-thu-thiem',saBanTrang:'index.html#da='+slug});
     add({id:slug,bai:slug,ten:model.ten,ll:model.neo,loai:'thap',thap:toa.length,tang:toa.map(t=>t.tang),
       ...floorDirectory({json,write,folder,src,slug,model,footprints}),
-      toa,quyMo:model.dc,featured:true,saBan:'/'+src+inv.saBanTrang,
+      toa,cao:model.cao,quyMo:model.dc,featured:true,saBan:'/'+src+inv.saBanTrang,
       lienKet:inv.inventoryUrl?[{ten:'Bảng tính '+model.ten,href:inv.inventoryUrl}]:[],
-      ghiKhoi:'Khối minh họa theo khung tháp. Vị trí ước tính từ hai mốc, có thể lệch vài chục mét. Chưa xác nhận giỏ hàng hiện tại.'});
+      ghiKhoi:'Khối minh họa theo đường bao tầng điển hình. Vị trí ước tính từ hai mốc, có thể lệch vài chục mét. Chưa xác nhận giỏ hàng hiện tại.'});
   }
   for(const d of central){
     if(!config.context.includes(d.bai)||seen.has(d.id))continue;

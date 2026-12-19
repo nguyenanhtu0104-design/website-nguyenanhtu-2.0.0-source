@@ -1,38 +1,51 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="{{base}}assets/css/main.css?v={{version}}"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tìm nhà, giỏ hàng và sa bàn 3D | Nguyễn Anh Tú</title><meta name="description" content="Tìm dự án bất động sản, xem sa bàn 3D, tra cứu giỏ hàng và gửi yêu cầu ký gửi cùng Nguyễn Anh Tú."><link rel="canonical" href="{{canonical}}"><meta property="og:type" content="website"><meta property="og:title" content="Tìm nhà, giỏ hàng và sa bàn 3D | Nguyễn Anh Tú"><meta property="og:description" content="Tra cứu dự án, xem sa bàn và giỏ hàng, gửi yêu cầu ký gửi."><meta property="og:url" content="{{canonical}}"><meta property="og:image" content="{{ogImage}}"><meta name="twitter:card" content="summary_large_image">{{robots}}{{directorySeo}}<style>
-*{box-sizing:border-box}#inventoryTools{background:#151514;color:#eeeae2;font:17px/1.55 system-ui;margin:auto;max-width:1230px;padding:24px}a{color:#e9c683}section,form{background:#22221f;border:1px solid #47443b;border-radius:12px;padding:22px;margin:18px 0}input,select,textarea,button{font:inherit;color:inherit;background:#30302c;padding:9px 12px;border:1px solid #686358;border-radius:6px}input,select,textarea{width:100%}label{display:block;margin:.7em 0}button{cursor:pointer}h1,h2{font-family:Georgia,serif}h1{font-size:42px;margin-bottom:0}textarea{height:8em}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,238px),1fr));gap:16px}.directory{border:0;background:none;padding:0}.property{border:1px solid #49443b;border-radius:10px;overflow:hidden;background:#252521;text-align:left;padding:0;color:#f8f2e6}.property:hover,.property:focus-visible{border-color:#cfb47e}.property img{width:100%;aspect-ratio:2;object-fit:cover;display:block}.property small,.property strong,.property .metrics{display:block;margin:8px 13px}.property small{color:#c8bcaa}.property strong{font:600 22px Georgia,serif}.metrics{font-size:14px;line-height:1.7}.property span{display:block}.property[aria-pressed=true]{border-color:#cca65c}#grid{max-height:70vh;overflow:auto;padding:3px}.tn-nhap{background:#2a2417;border:1px solid #5b4a22;border-radius:10px;padding:12px 14px;color:#e8d8b0;font-size:15px}#platBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 12px;font-size:15px;color:#c8bcaa}#platBar[hidden]{display:none}#platBar b{color:#f8f2e6}#platToggle{min-height:40px;padding:0 14px;border-radius:999px;border-color:#686358}#platToggle[aria-pressed=true]{border-color:#cca65c;color:#e9c683}.sbframe{width:100%;height:min(82vh,860px);min-height:540px;border:1px solid #47443b;border-radius:12px;background:#12100d;display:block}@media (max-width:720px){#inventoryTools{padding:14px 12px}h1{font-size:34px}section,form{padding:16px;margin:14px 0}.sbframe{height:min(86svh,780px);min-height:560px;border-radius:10px}}@media (max-width:640px){#grid{display:flex;max-height:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:2px 2px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}.property{flex:0 0 76%;scroll-snap-align:start}.property strong{font-size:20px}}@media (pointer:coarse){button{min-height:44px}#invRefresh{min-height:44px;padding:0 16px}input,select,textarea{min-height:44px}}
-.tn-filter,.tn-row,.tn-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-.tn-filter label{display:flex;align-items:center;gap:8px;font-size:15px;min-width:0}
-.tn-filter input{width:18px;min-height:18px;height:18px;accent-color:#c8993a}
-.tn-filter select{max-width:min(62vw,300px)}
-.tn-row{justify-content:space-between}.tn-actions{padding:10px;gap:6px;margin-top:auto}
-.tn-actions button,.tn-row button,.tn-filter button{font-size:14px;min-height:44px;padding:7px 12px}
-.tn-card{display:flex;flex-direction:column;min-width:0;background:#252521;border:1px solid #49443b;border-radius:12px;overflow:hidden}
-.tn-card .property{flex:1;width:100%;border-radius:0}
-.tn-actions button[aria-pressed=true]{color:#17130b;background:#e2bf77}
-#tnStats summary{cursor:pointer;min-height:44px;padding:12px 0;color:#e9c683}
-.tn-scroll{overflow:auto}.tn-scroll table{width:100%;min-width:610px;border-collapse:collapse}
-.tn-scroll :is(td,th){padding:9px;border-bottom:1px solid #514734;text-align:left;font-size:14px}
-.tn-hint{display:none}@media(max-width:760px){.tn-hint{display:block}}
-#tnCompare{margin:24px 0;padding:16px 0;border-block:1px solid #49443b}
-#tnTable{overflow:auto}#tnTable table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
-#tnTable :is(td,th){min-width:174px;vertical-align:top;border-bottom:1px solid #49443b;padding:12px;text-align:left;white-space:pre-line}
-#tnTable th:first-child{position:sticky;left:0;background:#22221f;min-width:100px;width:130px;color:#e9c683}
-#tnMessage,#resultCount{color:#d0c8ba;font-size:14px;margin:8px 0}
-#inventoryTools summary{cursor:pointer;padding:12px 0;color:#e9c683}
-#inventoryTools details ul{padding-left:20px}#inventoryTools details a{display:inline-block;padding:6px 0}
-#inventoryTools .nat-related a{color:#e9c683}
-#inventoryTools :is(input,select,textarea){min-width:0}
-@media(max-width:640px){.tn-card{flex:0 0 min(90%,320px);scroll-snap-align:start}.tn-card .property{scroll-snap-align:none;flex:1 0 auto}.tn-filter label{margin:4px 0}.tn-filter{margin:12px 0}.sbframe{min-height:0;height:82dvh}#selectedProject{padding:12px}#tnTable :is(td,th){font-size:14px;padding:8px}}
-.tn-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.tn-selects select{min-width:0;max-width:100%;text-overflow:ellipsis}
-#projectCompare p{font-size:15px;color:#d4c9b5}#compareShare{margin-top:14px}#projectCompare button:disabled{opacity:.55;cursor:default}#tnTable td{overflow-wrap:anywhere}#tnTable td a{display:inline-block;min-height:36px}#tnTable tbody th{max-width:128px}
-@media(max-width:720px){.tn-selects{grid-template-columns:1fr;gap:0}.tn-selects label{margin:.25em 0}#projectCompare{padding:14px 10px}#projectCompare h2{font-size:23px}#tnTable th:first-child{font-size:13px;min-width:84px;max-width:94px;overflow-wrap:anywhere}.sbframe{height:82dvh;min-height:340px}}
-</style></head><body>{{nav}}<main id="inventoryTools"><h1>Tìm nhà</h1>{{banner}}<p>Tra cứu dự án, xem sa bàn 3D và giỏ hàng khi đã có dữ liệu. Giá và tình trạng căn cần được xác nhận tại thời điểm giao dịch.</p><nav class="nat-related"><a href="{{base}}assets/tools/vung-thu-thiem/">Thủ Thiêm 3D</a><a href="{{base}}bat-dong-san/du-an-theo-vung/">Hồ sơ theo vùng</a><a href="{{base}}assets/tools/ban-do-du-an-hcm/">Dự án và metro</a><a href="{{base}}assets/tools/ban-do-quy-hoach/">Quy hoạch</a></nav>{{directoryLinks}}<section class="directory"><label>Tìm dự án<input id="findProject" type="search" placeholder="Nhập tên dự án…" autocomplete="off"></label><p id="resultCount" role="status"></p><div id="platBar" hidden><span>Nền tảng <b id="platName"></b></span><button type="button" id="platToggle" aria-pressed="false"></button></div><div class="tn-filter"><label>Vùng<select id="tnRegion"><option value="">Tất cả vùng</option></select></label>
-<label><input type="checkbox" id="tn3d"> Có sa bàn 3D</label><label><input type="checkbox" id="tnSaved"> Đã lưu</label>
-<button type="button" id="tnAll">Tất cả dự án</button></div>
-<details id="tnStats"><summary>Tình hình giỏ hàng theo bộ lọc</summary><p id="tnCoverage"></p><div class="tn-scroll"></div><p>Danh mục có thể gồm cả phân khu. Số căn và giá chào theo từng ngày cập nhật, chưa phản ánh giao dịch hay toàn bộ nguồn cung thị trường.</p></details>
-<div id="grid"></div>
-<section id="projectCompare" aria-labelledby="compareTitle">
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><link rel="stylesheet" href="{{base}}assets/css/main.css?v={{version}}"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tìm nhà, giỏ hàng và sa bàn 3D | Nguyễn Anh Tú</title><meta name="description" content="Tìm dự án bất động sản, xem sa bàn 3D, tra cứu giỏ hàng và gửi yêu cầu ký gửi cùng Nguyễn Anh Tú."><link rel="canonical" href="{{canonical}}"><meta property="og:type" content="website"><meta property="og:title" content="Tìm nhà, giỏ hàng và sa bàn 3D | Nguyễn Anh Tú"><meta property="og:description" content="Tra cứu dự án, xem sa bàn và giỏ hàng, gửi yêu cầu ký gửi."><meta property="og:url" content="{{canonical}}"><meta property="og:image" content="{{ogImage}}"><meta name="twitter:card" content="summary_large_image">{{themeHead}}{{robots}}{{directorySeo}}<link rel="stylesheet" href="{{base}}assets/css/tim-nha.css?v={{version}}"></head>
+<body>{{nav}}
+<main id="inventoryTools">
+<div class="tn-row tn-head">
+  <h1>Tìm nhà</h1>
+  <button type="button" id="tnOpen" aria-controls="projectCompare" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><path d="M3 6h7v14H3zM14 3h7v17h-7z"/></svg> So sánh<span id="tnN"></span>
+  </button>
+</div>
+{{banner}}
+<div id="tnError" hidden role="alert">Chưa tải được danh mục. <button id="tnRetry" type="button">Thử lại</button></div>
+<section hidden id="projectCompare" aria-labelledby="compareTitle">
 <div class="tn-row"><h2 id="compareTitle">So sánh dự án</h2><button type="button" id="tnClear">Bỏ chọn</button></div>
-<p>Chọn 2–3 dự án. Giá chào bình quân tính theo căn. Số căn sơ cấp có thể chỉ thuộc rổ phân phối. Kiểm tra ngày và phạm vi từng nguồn trước khi so sánh.</p>
+<p>Chọn 2–3 dự án. Đối chiếu ngày và phạm vi từng nguồn.</p>
 <div class="tn-selects"><label>Dự án 1<select id="compare1"><option value="">Chọn dự án</option></select></label><label>Dự án 2<select id="compare2"><option value="">Chọn dự án</option></select></label><label>Dự án 3<select id="compare3"><option value="">Chọn dự án</option></select></label></div>
-<p role="status" id="tnMessage"></p><div id="tnCompare" hidden><p class="tn-hint">Vuốt ngang bảng để xem các dự án bên cạnh.</p><div id="compareResult"><div id="tnTable" tabindex="0" role="region" aria-label="Bảng so sánh dự án"></div></div></div><button type="button" id="compareShare" disabled>Sao chép liên kết so sánh</button></section></section><label>Dự án đang chọn<select id="projectPicker"></select></label><section id="selectedProject"><h2 id="projectName">Giỏ hàng dự án</h2><nav id="tnLinks" class="nat-related" aria-label="Liên kết dự án"></nav><div hidden id="blancaZones"><p style="margin:0 0 10px"><a class="p-cta" id="saBanMo" href="/assets/tools/casa-blanca/blanca.html" target="_blank" rel="noopener">Mở sa bàn 3D toàn màn hình ↗</a></p><iframe class="sbframe" title="Sa bàn 3D, giỏ hàng và tư vấn" allow="fullscreen" loading="lazy" id="blancaFrame"></iframe></div><p id="invStamp"></p><p id="invMissing"></p><button type="button" id="invRefresh">Cập nhật ngay</button> <a id="invSource" hidden target="_blank" rel="noopener">Mở giỏ hàng gốc ↗</a><p role="status" id="checkedAt"></p><a id="sandboxArtisan" hidden href="https://artisan-park-camnang-3d.nguyenanhtu0104.chatgpt.site">Sa bàn Artisan 360° ↗</a> <a id="profile">Xem hồ sơ dự án →</a></section><details><summary>Dự án đang thiếu link giỏ hàng</summary><ul id="missingList"></ul></details><form id="consign"><h2>Nhận ký gửi căn</h2><p>Điền thông tin căn thuộc dự án đang chọn, sau đó gửi phiếu qua Zalo.</p><label>Nhu cầu<select name="purpose"><option>Bán</option><option>Cho thuê</option></select></label><label>Mã căn hoặc vị trí<input required name="unit" maxlength="160"></label><label>Giá mong muốn<input name="price" maxlength="100"></label><label>Tên và số liên hệ<input name="contact" required maxlength="150"></label><button>Tạo phiếu ký gửi</button><div id="sendBox" hidden><p id="sendStatus" role="status"></p><textarea readonly id="draft" aria-label="Nội dung gửi Zalo"></textarea><a href="https://zalo.me/0978618149" target="_blank" rel="noopener">Mở Zalo gửi phiếu ↗</a></div></form></main><script type="module" src="{{base}}assets/js/tim-nha.js?v={{version}}"></script></body></html>
+<p role="status" id="tnMessage"></p><div id="tnCompare" hidden><p class="tn-hint">Vuốt ngang bảng để xem các dự án bên cạnh.</p><div id="compareResult"><div id="tnTable" tabindex="0" role="region" aria-label="Bảng so sánh dự án"></div></div></div><button type="button" id="compareShare" disabled>Sao chép liên kết so sánh</button><button id="tnClose" type="button">Đóng</button></section>
+<div id="browse">
+  <div class="tn-row tn-search">
+    <label class="query">
+      <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" id="findProject" aria-label="Tên dự án hoặc khu vực" placeholder="Tên dự án hoặc khu vực" autocomplete="off">
+    </label>
+    <button type="button" id="filterOpen" aria-expanded="false" aria-controls="filters">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+      Bộ lọc<span id="filterCount"></span>
+    </button>
+  </div>
+  <div id="filters" hidden>
+    <select id="tnRegion" aria-label="Khu vực"><option value="">Tất cả khu vực</option></select>
+    <label><input type="checkbox" id="tn3d"> Có sa bàn 3D</label>
+    <button type="button" id="tnAll">Xóa bộ lọc</button>
+  </div>
+  <a id="tnScene" href="{{base}}assets/tools/vung-thu-thiem/" aria-label="Mở sa bàn 3D Thủ Thiêm, Sarene và Savila">
+    <img src="{{base}}assets/tools/sarene-sa-ban/anh-dai-dien.webp" srcset="{{base}}assets/tools/sarene-sa-ban/anh-dai-dien-640.webp 640w, {{base}}assets/tools/sarene-sa-ban/anh-dai-dien.webp 1200w" sizes="(max-width:600px) 95vw, 780px" width="1200" height="600" fetchpriority="high" alt="Khối 3D bốn tháp Sarene">
+    <div class="hero-text"><div><span>SA BÀN 3D</span><h2>Thủ Thiêm</h2><p>Sarene · Savila</p></div><b>Mở sa bàn ↗</b></div>
+  </a>
+  <div class="tn-row results"><h2 id="resultCount" role="status">Dự án</h2><label><input type="checkbox" id="tnSaved"> Đã lưu</label></div>
+  <div id="grid"></div>
+  <button type="button" id="tnMore" hidden>Xem thêm dự án</button>
+  <p class="note">Giá và tình trạng căn cần xác nhận tại thời điểm giao dịch.</p>
+  <details id="tnStats"><summary>Thống kê giỏ hàng</summary><p id="tnCoverage"></p><div class="tn-scroll"></div><p>Danh mục có thể gồm cả phân khu. Số căn và giá chào theo từng ngày cập nhật, chưa phản ánh giao dịch hay toàn bộ nguồn cung thị trường.</p></details>
+
+  <details><summary>Bản đồ và hồ sơ khu vực</summary>
+    <nav class="links"><a href="{{base}}bat-dong-san/du-an-theo-vung/">Hồ sơ theo vùng</a><a href="{{base}}assets/tools/ban-do-du-an-hcm/">Dự án và metro</a><a href="{{base}}assets/tools/ban-do-quy-hoach/">Quy hoạch</a></nav>
+    {{directoryLinks}}
+  </details>
+</div>
+<section id="selectedProject" hidden><div class="tn-row"><button id="tnBack" type="button">← Danh sách</button><select aria-label="Đổi dự án" id="projectPicker"></select></div><h2 id="projectName">Giỏ hàng dự án</h2><div hidden id="blancaZones"><p style="margin:0 0 10px"><a class="p-cta" id="saBanMo" href="/assets/tools/casa-blanca/blanca.html" target="_blank" rel="noopener">Mở sa bàn 3D toàn màn hình ↗</a></p><iframe hidden class="sbframe" title="Sa bàn 3D, giỏ hàng và tư vấn" allow="fullscreen" loading="lazy" id="blancaFrame"></iframe></div><details><summary>Giỏ hàng và cập nhật</summary><p id="invStamp"></p><p id="invMissing"></p><button type="button" id="invRefresh">Cập nhật ngay</button> <a id="invSource" hidden target="_blank" rel="noopener">Mở giỏ hàng gốc ↗</a><p role="status" id="checkedAt"></p><details><summary>Dự án đang chờ giỏ hàng</summary><ul id="missingList"></ul></details></details><a id="sandboxArtisan" hidden href="https://artisan-park-camnang-3d.nguyenanhtu0104.chatgpt.site">Sa bàn Artisan 360° ↗</a> <a id="profile">Xem hồ sơ dự án →</a>
+<details><summary>Vị trí và công cụ tài chính</summary><nav id="tnLinks" class="links" aria-label="Liên kết dự án"></nav></details>
+<details id="tnConsign"><summary>Ký gửi căn</summary>
+<form id="consign"><p>Điền thông tin căn thuộc dự án đang chọn, sau đó gửi phiếu qua Zalo.</p><label>Nhu cầu<select name="purpose"><option>Bán</option><option>Cho thuê</option></select></label><label>Mã căn hoặc vị trí<input required name="unit" maxlength="160"></label><label>Giá mong muốn<input name="price" maxlength="100"></label><label>Tên và số liên hệ<input name="contact" required maxlength="150"></label><button>Tạo phiếu ký gửi</button><div id="sendBox" hidden><p id="sendStatus" role="status"></p><textarea readonly id="draft" aria-label="Nội dung gửi Zalo"></textarea><a href="https://zalo.me/0978618149" target="_blank" rel="noopener">Mở Zalo gửi phiếu ↗</a></div></form></details></section></main><script type="module" src="{{base}}assets/js/tim-nha.js?v={{version}}"></script></body></html>
