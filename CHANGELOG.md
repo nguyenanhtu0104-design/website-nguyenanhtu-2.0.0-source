@@ -2,6 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.107.0 · 19/12/2026 — Mặt đứng và mái theo phối cảnh Blanca City
+
+- Beacon và Beachtro có lam đứng, khung đỉnh tháp, mép ban công và khối đế. Cụm B có dải ban công uốn cong. Nhà Casa có mái ngói bốn dốc, cửa vòm, hiên, giàn che và bồn hoa. Các chi tiết là minh họa, không thay hồ sơ, mã căn hoặc số tầng.
+- Giảm độ chi tiết khi nhìn xa hoặc xoay. Tách hình trang trí khỏi bộ đệm chọn căn, mặt cắt và chế độ xem tình trạng. Dùng đúng vị trí theo tổng mặt bằng trong lúc chờ bản đồ, giữ tâm công trình khi đổi nền.
+- Góc nhìn → Mặt đứng mở cận cảnh căn Casa đã chọn hoặc một biệt thự mẫu. Kiểm tra hình học và mức chi tiết trong tests/nat-architecture.mjs.
+
 ## 2.106.0 · 18/12/2026 — Kiến trúc Blanca City và sa bàn chung Thủ Thiêm
 
 - Thêm góc Mặt đứng cho Blanca City. Vẽ kính, lan can, nhịp tầng và khối đế bằng một ảnh vật liệu sinh tại trình duyệt. Đơn giản hóa khi xoay ở chế độ Tự động. Chế độ Tiết kiệm giữ hình khối cơ bản.

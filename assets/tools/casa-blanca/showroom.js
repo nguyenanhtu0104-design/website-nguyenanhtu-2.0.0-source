@@ -141,7 +141,7 @@ function datViTri(t) {
   for (const o of TOWERS) { o.x = o.px + (o.rx - o.px) * t; o.y = o.py + (o.ry - o.py) * t; o.w = o.pw + (o.rw - o.pw) * t; o.h = o.ph + (o.rh - o.ph) * t; }
   capNhatNhanViTri();
 }
-const viTriDich = () => (state.base === 'plan' || !VT.co ? 0 : 1);
+const viTriDich = () => (state.base === 'plan' || !VT.co || !osm.tex ? 0 : 1);
 const BEACON_MIX = [['Garden house', 'Chưa ghi', 47], ['Studio', '30,8–38,8', 477], ['1PN+', '50,1–59,4', 782], ['2PN', '65,7–79,9', 721], ['3PN', '94,3–109,7', 172], ['Duplex', '104,8–286,5', 12]];
 const BEACON_SHEETS = ['Tầng 4–19, 21–35', 'Tầng 20', 'Tầng 36', 'Tầng 37', 'Tầng 38', 'Tầng 39', 'Studio', '1PN+', '2PN', '2PN+', '3PN', '3PN view kép'];
 const STATUS = { available: ['Còn hàng', [.3, .78, .5], 'ok'], reserved: ['Giữ chỗ', [.95, .72, .25], 'warn'], sold: ['Đã bán', [.55, .56, .58], ''] };
@@ -360,7 +360,34 @@ if (CHUP) document.documentElement.classList.add('chup');
 const coarseScreen = matchMedia('(pointer:coarse)').matches;
 const gl = canvas.getContext('webgl2', { antialias: CHUP || !coarseScreen || devicePixelRatio < 1.5, alpha: false, preserveDrawingBuffer: CHUP });
 let dirty = true, pickDirty = true, nInst = 0, prog, gprog, lprog, ranhVAO = null, ranhN = 0, RANH = null, boxVAO, roofVAO, gVAO, stat, dyn, planTex, fbo, fboTex, fboDepth, fboW = 0, fboH = 0;
-const dynArr = [];
+// The temporary visible subset is used for the motion pass only.
+let staticData,stateData,motionStat,motionDyn,motionBox,motionRoof,visibleData,visibleState;
+function visibleSubset(m){
+  let count=0,villas=0;
+  // Axis-aligned boxes against the four side planes. Expand for the roof overhang.
+  const planes=[];
+  for(const axis of [0,1])for(const sign of [-1,1]){
+    const a=m[3]+sign*m[axis],b=m[7]+sign*m[axis+4],c=m[11]+sign*m[axis+8];
+    planes.push([a,b,c,m[15]+sign*m[12+axis],.55*Math.abs(a),.55*Math.abs(b)]);
+  }
+  outer:for(let i=0;i<nInst;i++){
+    const j=i*12,x=staticData[j],y=staticData[j+1],w=staticData[j+2],h=staticData[j+3];
+    const base=staticData[j+4],top=staticData[j+5]+staticData[j+7];
+    for(let k=0;k<4;k++){
+      const p=planes[k];
+      if(p[0]*x+p[1]*y+p[2]*(p[2]>0?top:base)+p[3]+p[4]*w+p[5]*h<0)continue outer;
+    }
+    for(let k=0;k<12;k++)visibleData[count*12+k]=staticData[j+k];
+    visibleState[count*2]=stateData[i*2];visibleState[count*2+1]=stateData[i*2+1];
+    if(i<U.length)villas++;
+    count++;
+  }
+  gl.bindBuffer(gl.ARRAY_BUFFER,motionStat);
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,visibleData,0,count*12);
+  gl.bindBuffer(gl.ARRAY_BUFFER,motionDyn);
+  gl.bufferSubData(gl.ARRAY_BUFFER,0,visibleState,0,count*2);
+  return {count,villas};
+}
 const U_ = {};
 
 const VS = `#version 300 es
@@ -386,12 +413,16 @@ void main(){
   float along=abs(n.x)>.5?p.y:p.x;
   vFront=vec2(along/(fh*(podium?.72:1.04))*.125,
       -(p.z-(villa||podium?0.:uTang.y))/(fh*4.));
+  if(villa){
+    float alongWall=abs(n.x)>.5?aPos.y:aPos.x;
+    vFront=vec2(alongWall+.5,-p.z/1.45);
+  }
   vBlock=iZ.xy; vN=n; vCol=iCol.rgb; vSt=iSt.x; vId=iSt.y; vW=p;
   gl_Position=uVP*vec4(p,1.);
 }`;
 const FS = `#version 300 es
 precision highp float; precision highp int;
-uniform sampler2D uFacade; uniform int uArchitecture;
+uniform sampler2D uFacade, uCasa; uniform int uArchitecture;
 in vec2 vFront; flat in vec2 vBlock; in vec3 vN; in vec3 vCol; in float vH; in float vSt; in float vId; in vec3 vW;
 uniform int uPass; uniform int uPick; uniform vec3 uEye; uniform vec3 uFog; uniform float uUnits;
 uniform vec3 uSun; uniform float uNight; uniform vec2 uTang;
@@ -410,10 +441,22 @@ void main(){
   if(uArchitecture==1 && (s0==0 || s0==4) && uPass==0 && n.z<.5 && vId>uUnits){
     vec3 g=texture(uFacade,vFront).rgb;
     if(s0==4) g=mix(g,vec3(.45,.49,.49),.32);
+    g*=vCol.b>.59?vec3(.91,1.02,1.08):vec3(1.06,1.,.94);
     if(vBlock.x<.01) g*=vec3(.97,.78,.62);
     if(vBlock.y-vBlock.x<2.*uTang.x) g=mix(g,vec3(.93),.72);
     o=vec4(g*mix(.81+.37*max(dot(n,L),0.),.37,uNight),1.);
     return;
+  }
+  if(uArchitecture>0 && vId<uUnits && (s0==0 || s0==4)){
+    float shade=mix(.70+.15*n.z+.39*max(dot(n,L),0.),.31,uNight);
+    vec3 casa;
+    if(uPass==1){
+      float tile=uArchitecture==2?.055*sin((vW.x+vW.y)*32.)*(1.-smoothstep(.02,.13,fwidth(vW.x+vW.y))):0.;
+      casa=mix(vec3(.73,.335,.235),vCol,.105)+tile;
+    }else if(n.z>.5)casa=vec3(.89,.83,.73);
+    else casa=texture(uCasa,vFront).rgb;
+    if(s0==4)casa=mix(casa,vec3(.51),.37);
+    o=vec4(casa*shade,1.);return;
   }
   vec3 base=uPass==1?mix(vCol,vec3(.56,.51,.45),.49):mix(vCol,vec3(.93,.90,.84),.76);
   int s=int(vSt+.5);
@@ -437,9 +480,11 @@ void main(){
       face=mix(face*vec3(.67,.57,.48),vec3(.78,.62,.43),step(.42,rib));
       face=mix(face,vec3(.90,.84,.72),step(.90,fract(phase)));
     } else if(villa) {
-      face=mix(face,vec3(.94,.88,.79),.32);
+      face=mix(texture(uCasa,vFront).rgb,base,.45);
     } else if(vBlock.y-vBlock.x<2.*uTang.x) {
       face=mix(face,vec3(.91,.94,.93),.76);
+    } else {
+      face*=vCol.b>.59?vec3(.91,1.02,1.08):vec3(1.06,1.,.94);
     }
     vec3 V=normalize(uEye-vW);
     float rim=1.-clamp(abs(dot(n,V)),0.,1.);
@@ -454,6 +499,39 @@ void main(){
   if(s==1||s==3) c+=vec3(.12,.1,.04);
   float fog=smoothstep(900.,2600.,length(uEye-vW)); c=mix(c,uFog,fog);
   o=vec4(c,1.);
+}`;
+// The motion pass has no per-fragment reflection, trigonometry or derivatives.
+// Preserve unit signals and the same roof, wall and silhouette coordinates.
+let motionProgram;
+const motionUniforms={};
+const motionFS=`#version 300 es
+precision highp float;
+in vec3 vN;in vec3 vCol;in float vSt;in float vId;in vec2 vFront;flat in vec2 vBlock;
+uniform sampler2D uFacade,uCasa;
+uniform highp int uPass,uArchitecture;
+uniform vec3 uSun;uniform float uNight,uUnits;
+out vec4 o;
+void main(){
+  bool villa=vId<uUnits;
+  float light=mix(.72+.15*vN.z+.38*max(0.,dot(vN,uSun)),.34,uNight);
+  vec3 base=mix(vec3(.93,.89,.83),vCol,.22);
+  if(uPass==2){o=vec4(.025,.022,.018,.22);return;}
+  if(vSt>4.5){
+    o=vec4(vSt<5.5?vec3(1.,.76,.28):vSt<6.5?vec3(1.,.55,.18):vec3(1.,.93,.6),1.);
+    return;
+  }
+  if(uPass==1)base=mix(vec3(.73,.335,.235),vCol,.105);
+  else if(vN.z<.5){
+    if(villa){
+      if(uArchitecture>1)base=texture(uCasa,vFront).rgb;
+    }else if(vBlock.y-vBlock.x>3.5){
+      base=texture(uFacade,vFront).rgb;
+      if(vBlock.x<.01)base*=vec3(.96,.78,.62);
+    }
+  }
+  if(vSt>3.5)base=mix(base,vec3(.51),.37);
+  else if(vSt>.5)base=mix(base,vec3(1.,.85,.43),.7);
+  o=vec4(base*light,1.);
 }`;
 const GVS = `#version 300 es
 precision highp float; precision highp int;
@@ -473,6 +551,8 @@ in vec2 vUV; uniform sampler2D uTex; uniform vec3 uFog; uniform int uMask; unifo
 uniform sampler2D uId; uniform sampler2D uSt;
 out vec4 o;
 void main(){
+  // Avoid sampling the plan far beyond its edges at shallow camera angles.
+  if(uMask==1 && any(greaterThan(abs(vUV-.5),vec2(.555)))){o=vec4(uFog,1.);return;}
   vec2 uv=clamp(vUV,0.,1.);
   if(uMask==5){
     // Mặt bằng tầng dán trên mặt cắt: ảnh thật của chủ đầu tư, tô trạng thái từng căn theo bản đồ mã căn.
@@ -507,7 +587,7 @@ void main(){
     float cay=smoothstep(.02,.10, c.g-max(c.r,c.b));
     float duongNho=smoothstep(.950,.995,g);                       // đường nhỏ, màu trắng
     float duongLon=smoothstep(.10,.22,c.r-c.b)*smoothstep(.45,.70,g); // đường lớn, màu ấm
-    float khoiNha=(1.-duongNho)*smoothstep(.92,.86,g)*(1.-step(.09,sat));
+    float khoiNha=(1.-duongNho)*(1.-smoothstep(.86,.92,g))*(1.-step(.09,sat));
     vec3 col=vec3(.141,.122,.098);
     col=mix(col,vec3(.208,.184,.149),khoiNha);
     col=mix(col,vec3(.153,.196,.122),cay*.9);
@@ -563,12 +643,14 @@ function boxMesh() {
   q([-1, 0, 0], [[-.5, .5, 0], [-.5, -.5, 0], [-.5, -.5, 1], [-.5, .5, 1]]);
   return new Float32Array(v);
 }
+// Four slopes meet along a shorter ridge. Same picking mesh as the visible roof.
 function roofMesh() {
-  const v = []; const q = (n, pts) => { for (const i of [0, 1, 2, 0, 2, 3]) v.push(...pts[i], ...n); };
-  q([0, -.8, .6], [[-.5, -.5, 0], [.5, -.5, 0], [.5, 0, 1], [-.5, 0, 1]]);
-  q([0, .8, .6], [[.5, .5, 0], [-.5, .5, 0], [-.5, 0, 1], [.5, 0, 1]]);
-  v.push(.5, -.5, 0, 1, 0, 0, .5, .5, 0, 1, 0, 0, .5, 0, 1, 1, 0, 0);
-  v.push(-.5, .5, 0, -1, 0, 0, -.5, -.5, 0, -1, 0, 0, -.5, 0, 1, -1, 0, 0);
+  const v=[];
+  const a=[-.5,-.5,0],b=[.5,-.5,0],c=[.5,.5,0],d=[-.5,.5,0],l=[-.21,0,1],r=[.21,0,1];
+  function tri(n,...points){for(const p of points)v.push(...p,...n)}
+  tri([0,-.62,.78],a,b,r);tri([0,-.62,.78],a,r,l);
+  tri([0,.62,.78],d,l,r);tri([0,.62,.78],d,r,c);
+  tri([.72,0,.69],b,c,r);tri([-.72,0,.69],a,l,d);
   return new Float32Array(v);
 }
 
@@ -625,27 +707,264 @@ function facadeTexture() {
   return tex;
 }
 
+// The Casa elevation is mapped once across each facade and repeats by floor.
+// Three window bays, pale render, timber frames and recessed arch heads.
+function casaTexture(){
+  const c=document.createElement('canvas');c.width=256;c.height=128;
+  const g=c.getContext('2d');
+  function rect(col,x,y,w,h){g.fillStyle=col;g.fillRect(x,y,w,h)}
+  rect('#f8e9d6',0,0,256,128);
+  const shade=g.createLinearGradient(0,0,0,48);
+  shade.addColorStop(0,'#81604d88');shade.addColorStop(1,'#94745b00');
+  rect(shade,0,0,256,48);
+  for(const x of [48,128,208]){
+    const wide=x===128;
+    const w=wide?56:42,y=wide?22:29,foot=wide?119:94;
+    g.beginPath();g.arc(x,y+15,w/2,Math.PI,2*Math.PI);
+    g.lineTo(x+w/2,foot);g.lineTo(x-w/2,foot);g.closePath();
+    g.fillStyle='#614639';g.fill();
+    const glass=g.createLinearGradient(0,y,0,foot);
+    glass.addColorStop(0,'#304754');glass.addColorStop(.43,'#72919c');glass.addColorStop(1,'#403833');
+    rect(glass,x-w/2+4,y+9,w-8,foot-y-13);
+    rect('#efe3cbad',x-w/2+5,y+10,7,foot-y-16);
+    rect('#48352e',x-1.5,y+4,3,foot-y-7);
+    rect('#48352e',x-w/2,y+28,w,3);
+    rect('#ad9075',x-w/2-3,foot,w+6,4);
+    rect('#fff8ec',x-w/2-3,foot,w+6,2);
+  }
+  rect('#dfc9ad',0,121,256,7);rect('#fff7ee',0,121,256,3);
+  const tex=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  gl.activeTexture(gl.TEXTURE0);
+}
+// Geometry generated from the viewer's current coordinates. All dimensions
+// added here are illustrative. Keep them out of picking and floor sections.
+const IVORY=[.98,.965,.91], PEARL=[.91,.95,.98], BRONZE=[.58,.39,.25], SLATE=[.25,.37,.45];
+function towerDetails(zone, beam, fine) {
+  const parts=TOWERS.filter(t=>t.zone===zone && !t.can);
+  const fh=donVi(CAO_TANG), high=zone==='beacon', wing=zone==='b123'||zone==='b567';
+  for(const base of parts.filter(t=>!t.z0)){
+    const {x,w,h,z}=base,y=W(base.y);
+    for(const side of [-1,1]){
+      const yy=y+side*h/2;
+      beam(x,yy,z-.28,w+.5,.92,.28,IVORY);
+      fine(x,yy,z*.48,w+.2,.7,.17,BRONZE);
+      const bays=Math.max(3,Math.round(w/3));
+      for(let i=0;i<=bays;i++)fine(x-w/2+i*w/bays,yy,0,.24,.59,z-.28,IVORY);
+    }
+  }
+  // The B groups flank the promenade. Project only the outer edges of the
+  // curved ledges, leaving the measured building core in place.
+  if(wing){
+    for(const t of parts.filter(t=>t.z0)){
+      for(const side of [-1,1]){
+        // Recessed supports below the outer ends of the wings.
+        for(const end of [-1,1]){
+          beam(t.x+side*t.w*.36,W(t.y)+end*t.h*.43,0,.55,.84,t.z0,IVORY);
+          fine(t.x+side*t.w*.36,W(t.y)+end*t.h*.33,0,.4,.52,t.z0,BRONZE);
+        }
+        const point=i=>[t.x+side*(t.w/2+.15+.73*Math.sin(i*Math.PI/8)),W(t.y)+t.h*(i/8-.5)];
+        for(let i=0;i<8;i++){
+          const [x,y]=point(i),[xx,yy]=point(i+1);
+          const edge=(put,z,h,col)=>put((x+xx)/2,(y+yy)/2,z,Math.hypot(xx-x,yy-y)+.04,1.92,h,col,Math.atan2(yy-y,xx-x));
+          edge(beam,t.z-.14,.78,PEARL);
+          for(let z=t.z0;z<t.z-.1;z+=fh)edge(fine,z,.11,[.74,.79,.8]);
+          if(i%2===0)beam(x,y,t.z0,1.9,.27,t.z-t.z0,IVORY);
+        }
+      }
+    }
+    return;
+  }
+  const paint=high?IVORY:PEARL, stone=high?[.76,.72,.67]:[.71,.78,.81];
+  const profiles=parts.filter(t=>t.toa && t.z-t.z0>2*fh);
+  for(const name of new Set(profiles.map(t=>t.toa))){
+    const slices=profiles.filter(t=>t.toa===name);
+    const {z,z0}=slices[0];
+    const left=Math.min(...slices.map(t=>t.x-t.w/2)),right=Math.max(...slices.map(t=>t.x+t.w/2));
+    const width=right-left, mid=(left+right)*.5;
+    const top=Math.max(...parts.filter(t=>t.toa===name).map(t=>t.z));
+    // Follow each tower's own outline, including the two wings around the courtyard.
+    for(const side of [-1,1]){
+      const bays=high?8:10, step=width/bays;
+      const edge=[];
+      for(let i=0;i<bays;i++){
+        const x=left+step*(i+.5);
+        const row=slices.filter(t=>Math.abs(t.x-x)<step*.49+t.w*.5);
+        if(!row.length)continue;
+        const y=side*Math.max(...row.map(t=>side*W(t.y)+t.h*.5));
+        edge.push({x,y});
+        if(side===-1){
+          // Slightly bowed balconies. Skip breaks and leave lit unit faces open.
+          const depth=(high?.46:.58)+.28*Math.sin((i+.5)*Math.PI/bays);
+          for(let zz=z0;zz<z-.2;zz+=fh){
+            fine(x,y-.06,zz-.05,step+.025,depth*1.85,.105,stone);
+            if((i+(high?0:1))%3!==0)fine(x,y-depth*.94,zz+.38,step-.08,.064,.055,SLATE);
+          }
+        }
+        const rib=i===0||i===bays-1||i%(high?2:3)===1;
+        const rx=x+(i===bays-1?1:-1)*(step*.5-.19);
+        if(rib){
+          const ww=high?.53:.38;
+          // Break a projecting fin where the inventory renderer lights a unit.
+          let bottom=z0;
+          const lamps=TOWERS.filter(t=>t.can&&t.zone===zone&&Math.abs(t.x-rx)<t.w/2+ww&&Math.abs(W(t.y)-y)<t.h/2+1.2).sort((a,b)=>a.z0-b.z0);
+          for(const lamp of lamps){
+            if(lamp.z0>bottom)beam(rx,y,bottom,ww,1.64,lamp.z0-bottom,paint);
+            bottom=Math.max(bottom,lamp.z);
+          }
+          if(top>bottom)beam(rx,y,bottom,ww,1.64,top-bottom,paint);
+        }
+        if(side===1)fine(x,y+.05,z0,.18,.65,z-z0,paint);
+        beam(x,y,z-.15,step+.02,.95,.28,paint);
+      }
+      if(side===1||edge.length<2)continue;
+      // Open crown frames mounted above the original opaque roof parapet.
+      const y=Math.min(...edge.map(e=>e.y))+1.3;
+      const span=width*(high?.84:.75), rise=high?1.62:1.34;
+      for(const dy of [0,3.65]){
+        beam(mid,y+dy,top+rise,span+.64,.61,.31,paint);
+        for(let j=0;j<=4;j++)beam(mid+span*(j/4-.5),y+dy,top-.24,.34,.46,rise+.24,paint);
+      }
+      for(const k of [-1,1])beam(mid+k*span/2,y+1.825,top+rise,.42,3.65,.31,paint);
+      fine(mid,y+2,top,span*.68,1.26,rise*.62,SLATE);
+      for(let i=-4;i<=4;i++)fine(mid+i*span/10,y+1.825,top+rise,.12,3.65,.18,paint);
+    }
+  }
+}
+
+function villaDetails(beam,tx,ty) {
+  for(const u of U){
+    if(Math.hypot(u.x-tx,W(u.y)-ty)>56)continue;
+    const w=u.vertical?u.bh:u.bw, d=u.vertical?u.bw:u.bh;
+    const top=FLOOR_H*TYPES[u.t].floors;
+    const put=(a,b,z,width,depth,height,col)=>beam(u.x+(u.vertical?b:a),W(u.y)+(u.vertical?a:b),z,width,depth,height,col,u.vertical?Math.PI/2:0);
+    put(0,0,top-.14,w+.24,d+.24,.14,IVORY);
+    for(const side of [-1,1]){
+      const v=side*d/2, span=w*(u.t===0?.72:.86);
+      put(0,v,FLOOR_H-.12,span,1.05,.14,IVORY);
+      put(0,v+side*.47,FLOOR_H,span,.09,.36,IVORY);
+      if(u.t!==0){
+        // Small planted ledge with pink accents as in the Casa street perspective.
+        const ledge=span*.35;
+        put(-span*.22,v+side*.57,FLOOR_H+.12,ledge,.19,.16,BRONZE);
+        put(-span*.22,v+side*.57,FLOOR_H+.28,ledge,.23,.17,[.29,.44,.21]);
+        for(let k=-1;k<=1;k++)put(-span*.22+ledge*.3*k,v+side*.66,FLOOR_H+.39,.25,.14,.10,[.79,.24,.38]);
+      }
+      put(0,v+side*.47,FLOOR_H+.36,span,.10,.055,BRONZE);
+      for(const s of [-1,1])put(s*(span/2-.12),v+side*.32,0,.21,.24,FLOOR_H,IVORY);
+      if(u.t!==0){
+        put(0,v+side*.52,FLOOR_H*2-.08,span,.12,.12,BRONZE);
+        for(let j=-3;j<=3;j++)put(j*span/7,v+side*.29,FLOOR_H*2,.085,.75,.09,BRONZE);
+      }
+    }
+  }
+}
+
+// One instanced batch per nearby group. Cached until the map alignment changes.
+function createDetailLayer(){
+  const program=mk(`#version 300 es
+precision highp float;
+layout(location=0) in vec3 pos;layout(location=1) in vec3 normal;
+layout(location=2) in vec3 origin;layout(location=3) in vec3 size;
+layout(location=4) in vec2 axis;layout(location=5) in vec3 color;
+uniform mat4 vp;uniform vec3 light;uniform float night;out vec3 lit;
+void main(){
+  mat2 rot=mat2(axis,vec2(-axis.y,axis.x));
+  vec3 n=vec3(rot*normal.xy,normal.z);
+  lit=color*mix(.69+.18*n.z+.32*max(0.,dot(n,light)),.26+.12*n.z,night);
+  gl_Position=vp*vec4(origin+vec3(rot*(pos.xy*size.xy),pos.z*size.z),1.);
+}`,`#version 300 es
+precision mediump float;in vec3 lit;out vec4 outColor;
+void main(){outColor=vec4(lit,1.);}`);
+  const uniforms=['vp','light','night'].map(k=>gl.getUniformLocation(program,k));
+  const cube=gl.createBuffer();
+  const bottom=[[-.5,-.5],[-.5,.5],[.5,.5],[-.5,-.5],[.5,.5],[.5,-.5]];
+  const data=new Float32Array([...boxMesh(),...bottom.flatMap(([x,y])=>[x,y,0,0,0,-1])]);
+  gl.bindBuffer(gl.ARRAY_BUFFER,cube);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
+  const cache=new Map();
+  function batch(zone,key,tx,ty){
+    let b=cache.get(zone);
+    if(b && b.key===key)return b;
+    if(!b){
+      b={vao:gl.createVertexArray(),buffer:gl.createBuffer()}; cache.set(zone,b);
+      gl.bindVertexArray(b.vao);
+      const attr=(i,n,stride,off,divisor)=>{
+        gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,stride,off);gl.vertexAttribDivisor(i,divisor);
+      };
+      gl.bindBuffer(gl.ARRAY_BUFFER,cube);attr(0,3,24,0,0);attr(1,3,24,12,0);
+      gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);
+      attr(2,3,44,0,1);attr(3,3,44,12,1);attr(4,2,44,24,1);attr(5,3,44,32,1);
+    }
+    const main=[],trim=[];
+    const put=dst=>(x,y,z,w,d,h,col,a=0)=>dst.push(x,y,z,w,d,h,Math.cos(a),Math.sin(a),...col);
+    if(zone==='casa')villaDetails(put(trim),tx,ty);
+    else towerDetails(zone,put(main),put(trim));
+    b.key=key;b.simple=main.length/11;b.total=b.simple+trim.length/11;
+    gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(main.concat(trim)),gl.STATIC_DRAW);
+    return b;
+  }
+  return (vp,sun,level)=>{
+    if(!level||VT.t!==VT.dich||state.mb||state.cut>0||state.mode==='status')return;
+    gl.useProgram(program);
+    gl.uniformMatrix4fv(uniforms[0],false,vp);gl.uniform3fv(uniforms[1],sun);gl.uniform1f(uniforms[2],nightLevel());
+    function draw(b,n){
+      if(!n)return;
+      gl.bindVertexArray(b.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,data.length/6,n);
+    }
+    for(const zone of ['beacon','beachtro','b123','b567']){
+      const t=TOWERS.find(o=>o.zone===zone);
+      if(!t)continue;
+      const range=Math.hypot(t.x-C.tx,W(t.y)-C.ty);
+      if(range>Math.max(130,C.dist*.86))continue;
+      if(natDragging&&cache.get(zone)?.key!==VT.t)continue;
+      const b=batch(zone,VT.t);
+      draw(b,level===2&&range<130?b.total:b.simple);
+    }
+    if(level===2&&C.dist<135&&!natDragging){
+      const tx=Math.round(C.tx/16)*16,ty=Math.round(C.ty/16)*16;
+      const b=batch('casa',[VT.t,tx,ty].join('/'),tx,ty);
+      draw(b,b.total);
+    }
+    gl.bindVertexArray(null);
+  };
+}
+let drawDetails;
+
 function initGL(plan) {
-  facadeTexture();
+  facadeTexture(); casaTexture();
+  drawDetails=createDetailLayer();
+  motionProgram=mk(VS,motionFS);
   prog = mk(VS, FS); gprog = mk(GVS, GFS);
-  for (const k of ['uVP', 'uFacade', 'uArchitecture', 'uPass', 'uShadow', 'uPick', 'uEye', 'uFog', 'uUnits', 'uSun', 'uNight', 'uCut', 'uCutNhom', 'uTang']) U_[k] = gl.getUniformLocation(prog, k);
+  for (const k of ['uVP', 'uFacade', 'uCasa', 'uArchitecture', 'uPass', 'uShadow', 'uPick', 'uEye', 'uFog', 'uUnits', 'uSun', 'uNight', 'uCut', 'uCutNhom', 'uTang']){
+    U_[k]=gl.getUniformLocation(prog,k);
+    motionUniforms[k]=gl.getUniformLocation(motionProgram,k);
+  }
   for (const k of ['uVP', 'uFog', 'uTex', 'uOrigin', 'uSize', 'uPad', 'uRot', 'uMask', 'uDim', 'uAlpha', 'uNight', 'uFeather', 'uZ', 'uId', 'uSt']) U_['g_' + k] = gl.getUniformLocation(gprog, k);
   nInst = U.length + TOWERS.length;
   stat = gl.createBuffer(); dyn = gl.createBuffer();
-  const mkVAO = mesh => {
+  const mkVAO = (mesh,points=stat,states=dyn) => {
     const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
     const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, mesh, gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
     gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
-    gl.bindBuffer(gl.ARRAY_BUFFER, stat);
+    gl.bindBuffer(gl.ARRAY_BUFFER, points);
     [[2, 4, 0], [3, 4, 16], [4, 4, 32]].forEach(([loc, n, off]) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 48, off); gl.vertexAttribDivisor(loc, 1); });
-    gl.bindBuffer(gl.ARRAY_BUFFER, dyn);
+    gl.bindBuffer(gl.ARRAY_BUFFER, states);
     gl.enableVertexAttribArray(5); gl.vertexAttribPointer(5, 2, gl.FLOAT, false, 8, 0); gl.vertexAttribDivisor(5, 1);
     return vao;
   };
   lprog = mk(LVS, LFS); U_.l_uVP = gl.getUniformLocation(lprog, 'uVP'); U_.l_uCol = gl.getUniformLocation(lprog, 'uCol');
   const bm = boxMesh(), rm = roofMesh();
   boxVAO = mkVAO(bm); roofVAO = mkVAO(rm); boxVAO.n = bm.length / 6; roofVAO.n = rm.length / 6;
+  motionStat=gl.createBuffer();motionDyn=gl.createBuffer();
+  visibleData=new Float32Array(nInst*12);visibleState=new Float32Array(nInst*2);
+  gl.bindBuffer(gl.ARRAY_BUFFER,motionStat);gl.bufferData(gl.ARRAY_BUFFER,visibleData.byteLength,gl.DYNAMIC_DRAW);
+  gl.bindBuffer(gl.ARRAY_BUFFER,motionDyn);gl.bufferData(gl.ARRAY_BUFFER,visibleState.byteLength,gl.DYNAMIC_DRAW);
+  motionBox=mkVAO(bm,motionStat,motionDyn);motionRoof=mkVAO(rm,motionStat,motionDyn);
   gVAO = gl.createVertexArray(); gl.bindVertexArray(gVAO);
   const gb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -663,7 +982,7 @@ function colorOf(u) {
   return TYPES[u.t].col;
 }
 function uploadStatic() {
-  const a = new Float32Array(nInst * 12);
+  const a = staticData = new Float32Array(nInst * 12);
   U.forEach((u, i) => {
     const ty = TYPES[u.t], c = colorOf(u), o = i * 12;
     a.set([u.x, W(u.y), u.bw, u.bh, 0, ty.floors * FLOOR_H, u.bw < u.bh ? 1 : 0, ty.roof, c[0], c[1], c[2], 1], o);
@@ -674,7 +993,7 @@ function uploadStatic() {
 }
 function inCart(k) { return state.cart.some(c => c.k === k); }
 function refreshStates() {
-  const a = new Float32Array(nInst * 2);
+  const a = stateData = new Float32Array(nInst * 2);
   const zoneOf = i => i < U.length ? 'casa' : TOWERS[i - U.length].zone;
   for (let i = 0; i < nInst; i++) {
     let s = 0; const z = zoneOf(i);
@@ -720,6 +1039,10 @@ function setAtmosphere() {
   const haze=day*(1-Math.min(1, Math.max(0,(C.pitch-.24)/.74)));
   FOG[0]=.086+.64*haze; FOG[1]=.106+.74*haze; FOG[2]=.094+.78*haze;
 }
+function architectureLevel(dist,moving,quality){
+  if(quality==='low'||dist>=760)return 0;
+  return moving||dist>350?1:2;
+}
 function drawScene(pick) {
   const { vp, eye } = viewProj(); lastVP = vp;
   gl.viewport(0, 0, canvas.width, canvas.height);
@@ -729,30 +1052,36 @@ function drawScene(pick) {
     setAtmosphere(); gl.clearColor(...FOG, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     drawGround(vp);
   }
-  gl.useProgram(prog);
-  gl.uniform1i(U_.uFacade,3);
-  gl.uniform1i(U_.uArchitecture,pick || natQuality==='low' ? 0 : natDragging ? 1 : 2);
-  gl.uniformMatrix4fv(U_.uVP, false, vp); gl.uniform3fv(U_.uEye, eye); gl.uniform3fv(U_.uFog, FOG);
-  gl.uniform1f(U_.uUnits, U.length + .5); gl.uniform1f(U_.uCut, catHienTai()); gl.uniform1f(U_.uCutNhom, state.mb ? NHOM[state.mb.khu] : 0);
-  gl.uniform2f(U_.uTang, donVi(CAO_TANG), donVi(SO_TANG_DE * CAO_DE)); gl.uniform1i(U_.uPick, pick ? 1 : 0);
+  const fast=natDragging&&!pick&&natQuality==='auto'&&state.mode!=='status'&&!state.mb;
+  const loc=fast?motionUniforms:U_;
+  gl.useProgram(fast?motionProgram:prog);
+  gl.uniform1i(loc.uFacade,3);gl.uniform1i(loc.uCasa,4);
+  const level=architectureLevel(C.dist,natDragging,natQuality);
+  gl.uniform1i(loc.uArchitecture,fast?(C.dist<145?2:1):pick||state.mode==='status'?0:level);
+  gl.uniformMatrix4fv(loc.uVP, false, vp); gl.uniform3fv(loc.uEye, eye); gl.uniform3fv(loc.uFog, FOG);
+  gl.uniform1f(loc.uUnits, U.length + .5); gl.uniform1f(loc.uCut, catHienTai()); gl.uniform1f(loc.uCutNhom, state.mb ? NHOM[state.mb.khu] : 0);
+  gl.uniform2f(loc.uTang, donVi(CAO_TANG), donVi(SO_TANG_DE * CAO_DE)); gl.uniform1i(loc.uPick, pick ? 1 : 0);
   const sun = SUN || { az: 135, el: 50 };
   const hz = geo.dir(sun.az), el = Math.max(sun.el, 4), tan = Math.tan(rad(el));
   const len = Math.min(2.6, 1 / tan);
-  gl.uniform3f(U_.uSun, hz[0] * Math.cos(rad(el)), hz[1] * Math.cos(rad(el)), Math.sin(rad(el)));
-  gl.uniform1f(U_.uNight, nightLevel());
-  gl.uniform2f(U_.uShadow, -hz[0] * len, -hz[1] * len);
+  const lighting=[hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))];
+  gl.uniform3fv(loc.uSun,lighting);
+  gl.uniform1f(loc.uNight, nightLevel());
+  gl.uniform2f(loc.uShadow, -hz[0] * len, -hz[1] * len);
   // Preserve shadows for the sun tool. Restore the full render after release.
   if (!pick && (!natDragging || state.tab==='env' || state.rail==='env')) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    if (state.blocks) { gl.uniform1i(U_.uPass, 2); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, nInst); }
+    if (state.blocks) { gl.uniform1i(loc.uPass, 2); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, nInst); }
     gl.depthMask(true); gl.disable(gl.BLEND);
   }
   if (state.blocks || pick) {
+    const subset=fast&&C.dist<380?visibleSubset(vp):null;
     // Only the axis-aligned box mesh has a consistent outward winding.
     if (natDragging && !pick) gl.enable(gl.CULL_FACE);
-    gl.uniform1i(U_.uPass, 0); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, boxVAO.n, nInst);
+    gl.uniform1i(loc.uPass, 0); gl.bindVertexArray(subset?motionBox:boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, boxVAO.n, subset?subset.count:nInst);
     if (natDragging && !pick) gl.disable(gl.CULL_FACE);
-    gl.uniform1i(U_.uPass, 1); gl.bindVertexArray(roofVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, roofVAO.n, U.length);
+    gl.uniform1i(loc.uPass, 1); gl.bindVertexArray(subset?motionRoof:roofVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, roofVAO.n, subset?subset.villas:U.length);
+    if(!pick&&!fast)drawDetails(vp,lighting,level);
   }
   if (!pick) { veMatBang(vp); drawRanh(vp); }
 }
@@ -767,7 +1096,7 @@ function drawGround(vp) {
   gl.bindTexture(gl.TEXTURE_2D, planTex);
   gl.uniform2f(U_.g_uOrigin, PLAN_W / 2, PLAN_H / 2); gl.uniform2f(U_.g_uSize, PLAN_W, PLAN_H);
   gl.uniform2f(U_.g_uPad, 2.708, 3.148); gl.uniform1f(U_.g_uRot, 0);
-  gl.uniform1i(U_.g_uMask, 1); gl.uniform1f(U_.g_uDim, state.base === 'osm' ? (osm.tex ? 1 : .4) : 0); gl.uniform1f(U_.g_uAlpha, 1);
+  gl.uniform1i(U_.g_uMask, 1); gl.uniform1f(U_.g_uDim, state.base === 'osm' && osm.tex ? 1 : 0); gl.uniform1f(U_.g_uAlpha, 1);
   gl.drawArrays(gl.TRIANGLES, 0, 6);
   // lớp 2: khảm xa, rộng gấp bốn khu đất, cho thấy biển và phố xung quanh
   if (osmOn && osmXa.tex) {
@@ -1404,6 +1733,10 @@ function capNhatGiaNhan() {
 }
 function placeLabels() {
   if (!lastVP) return;
+  if(state.hideLabels && $('#labels').hidden)return;
+  $('#labels').hidden=!!state.hideLabels;
+  $('#leaders').style.display=state.hideLabels?'none':'';
+  if(state.hideLabels)return;
   const w = canvas.clientWidth, h = canvas.clientHeight, m = lastVP;
   const proj = (x, y, z) => { const cw = m[3] * x + m[7] * y + m[11] * z + m[15]; return cw <= 0 ? null : [((m[0] * x + m[4] * y + m[8] * z + m[12]) / cw * .5 + .5) * w, (1 - ((m[1] * x + m[5] * y + m[9] * z + m[13]) / cw * .5 + .5)) * h]; };
   const pin = $('#pin');
@@ -1443,6 +1776,18 @@ function hienDoCao() {
 
 /* ---------- vòng lặp ---------- */
 let last = 0, hoverReq = null;
+function alignmentAnchor(){
+  if(state.zone==='all')return null;
+  if(state.zone!=='casa')return TOWERS.find(t=>t.zone===state.zone&&!t.z0);
+  if(state.sel>=0)return U[state.sel];
+  if(T.dist>145)return null;
+  let best=null,min=Infinity;
+  for(const u of U){
+    const d=(u.x-T.tx)**2+(W(u.y)-T.ty)**2;
+    if(d<min){best=u;min=d}
+  }
+  return best;
+}
 function frame(t) {
   requestAnimationFrame(frame);
   if (document.hidden || gl.isContextLost()) { last=0;natLastDraw=0;return; }
@@ -1452,8 +1797,16 @@ function frame(t) {
   const dich = viTriDich();
   if (VT.dich !== dich) { VT.dich = dich; VT.tu = VT.t; VT.batDau = t; }
   if (VT.t !== dich) {
+    // Follow the building as map tiles arrive or the background changes.
+    const anchor=alignmentAnchor();
+    const oldX=anchor?.x,oldY=anchor?.y;
     const k2 = reduce ? 1 : Math.min(1, (t - VT.batDau) / 700), e = k2 * k2 * (3 - 2 * k2);
-    datViTri(k2 >= 1 ? dich : VT.tu + (dich - VT.tu) * e); uploadStatic(); moving = true;
+    datViTri(k2 >= 1 ? dich : VT.tu + (dich - VT.tu) * e);
+    if(anchor){
+      const dx=anchor.x-oldX,dy=oldY-anchor.y;
+      for(const target of [C,T]){target.tx+=dx;target.ty+=dy}
+    }
+    uploadStatic(); moving = true;
   }
   for (const key of ['tx', 'ty', 'tz', 'dist', 'yaw', 'pitch']) {
     const d = T[key] - C[key];
@@ -1550,8 +1903,15 @@ if(gl&&window.natCamera&&!CHUP)window.natCamera({
   facadeView:()=>{
     const zone=state.zone==='all'?'beacon':state.zone;
     if (state.mb) dongMatBang();
-    selectZone(zone);
-    fly({...zoneView(zone),dist:zone==='casa'?370:205,pitch:.24,
+    // Use a detached Casa villa beside the open promenade when no lot is selected.
+    const focus=zone==='casa'&&(U[state.sel]||U.find(u=>u.t===2&&u.px>450&&u.py>178));
+    if(state.cut){state.cut=0;dirty=pickDirty=true}
+    if(!focus || state.sel<0)selectZone(zone);
+    if(focus){
+      fly({tx:focus.x,ty:W(focus.y),tz:2.9,dist:32,pitch:.245,yaw:focus.vertical?1.36:-.24});
+      return;
+    }
+    fly({...zoneView(zone),dist:219,pitch:.24,
       yaw:zone==='b123'?-1.27:zone==='b567'?1.27:zone==='beachtro'?-.33:.33});
   },
   stop:()=>{gestures.cancel();Object.assign(T,C)},
@@ -1791,7 +2151,7 @@ function chonHtml() {
   <div class="zones">${ZONES.filter(z => z.key !== 'all').map(z => `<button class="zone" type="button" data-zone="${z.key}" aria-pressed="${state.zone === z.key}"><span class="dot" style="background:${z.col}"></span><b>${esc(z.name)}</b><span>${esc(z.sub)}${canPK(z.key).length ? ` · <small class="co">${canPK(z.key).filter(c => c.tinhTrang === 'trong').length} căn trống trong quỹ</small>` : ''}</span><em>›</em></button>`).join('')}</div>
   ${canHoHtml(null)}
   ${state.rail === 'infra' ? infraHtml() : ''}
-  <details class="small"><summary>Về dữ liệu sa bàn</summary><p class="mute small">Hình khối từng căn Casa Villa là <b>mô phỏng</b> theo tổng mặt bằng; ranh lô, khoảng lùi, mái và chiều cao là ước tính. Trên nền bản đồ, mỗi khối nhà được tách riêng và đặt theo ghim thực địa đo trên ảnh vệ tinh 19/11/2026; trên nền Tổng mặt bằng, khối nằm đúng theo bản vẽ. Khối tháp dựng theo số tầng công bố trong hồ sơ tư vấn 7/8/2026 (2 tầng khối đế cao 5 m, tầng căn hộ cao 3,6 m). Giá và tình trạng chỉ có ở căn trong quỹ đại lý.</p></details>`;
+  <details class="small"><summary>Về dữ liệu sa bàn</summary><p class="mute small">Hình khối từng căn Casa Villa là <b>mô phỏng</b> theo tổng mặt bằng; ranh lô, khoảng lùi, mái và chiều cao là ước tính. Trên nền bản đồ, mỗi khối nhà được tách riêng và đặt theo ghim thực địa đo trên ảnh vệ tinh 19/11/2026; trên nền Tổng mặt bằng, khối nằm đúng theo bản vẽ. Khối tháp dựng theo số tầng công bố trong hồ sơ tư vấn 7/8/2026 (2 tầng khối đế cao 5 m, tầng căn hộ cao 3,6 m). Mặt đứng, mái, ban công và lam là chi tiết minh họa theo phối cảnh. Giá và tình trạng chỉ có ở căn trong quỹ đại lý.</p></details>`;
 }
 function infraHtml() {
   return `<h3 id="infra">Hạ tầng quanh dự án</h3>

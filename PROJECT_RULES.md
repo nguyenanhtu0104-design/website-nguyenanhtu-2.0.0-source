@@ -269,6 +269,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-19 — **2.107.0** Chi tiết mặt đứng Blanca là minh họa, tạo trong trình duyệt từ các khối hiện có. Tách khỏi dữ liệu căn, chế độ xem tình trạng và mặt cắt. Giữ nguyên quy tắc giỏ hàng §16.
 - 2026-12-18 — **2.106.0** Blanca dùng vật liệu minh họa tạo tại chỗ. Sa bàn chung Thủ Thiêm sinh từ region.json, danh mục tư vấn và khung tháp khi build. Giữ dữ liệu căn và giá tại trang chi tiết. Kiểm tra bằng tests/nat-architecture.mjs.
 - 2026-12-18 — **2.105.1** thay quy ước nút chuyển xoay/kéo từ 2.102.0 trên 14 sa bàn dùng showroom.js. Một ngón xoay và nghiêng, hai ngón dời tâm và thu phóng, chạm căn trên mặt bằng để đặt tâm xoay. Chuột trái kéo, chuột phải xoay. Giữ nguyên dữ liệu. Kiểm tra bằng tests/nat-upgrade.mjs và tests/nat-touch-browser.js.
 - 2026-12-18 — **2.105.0** tích hợp các thay đổi từ 2.103.0 vào nền 2.104.0. Trang theo vùng dùng `source: "project-directory"` trong `data/pages.json`, tự lấy hồ sơ đã công bố từ cùng danh mục với Tìm nhà. Khoảng cách đến ga Metro 1 là đường chim bay, chỉ tính với tọa độ đã xác minh. Sa bàn lưu góc nhìn trên máy, giữ nguyên hình học, giá và công thức. Hai tờ quy hoạch dùng để đối chiếu nội dung cùng bộ. Xem CHANGELOG.md.
