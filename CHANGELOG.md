@@ -2,6 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.108.0 · 19/12/2026 — Xem tầng và căn trên sa bàn chung Thủ Thiêm
+
+- Chạm tháp Sarene hoặc Savila để mở mặt bằng ngay trên bản đồ. Chọn căn trên mặt bằng hoặc từ danh sách. Xem layout, chính sách tham khảo và bảng tính của đúng dự án. Đóng bảng tính sẽ xóa giá nhập thử.
+- Tách nơi lưu tham vấn theo vùng. Phiếu Thủ Thiêm phân biệt các căn trùng mã bằng mã dự án và mã căn. Không chuyển dữ liệu cũ từ khóa Nam Mekong dùng chung, giữ nguyên dữ liệu tại khóa cũ.
+- Tải danh mục theo dự án và giữ một mặt bằng tại một thời điểm. Nền bản đồ theo yêu cầu dùng một lớp, tối đa 24 ô mỗi lượt của nhà cung cấp. Nguồn hiện tại chưa có giỏ hàng xác nhận.
+
 ## 2.107.0 · 19/12/2026 — Mặt đứng và mái theo phối cảnh Blanca City
 
 - Beacon và Beachtro có lam đứng, khung đỉnh tháp, mép ban công và khối đế. Cụm B có dải ban công uốn cong. Nhà Casa có mái ngói bốn dốc, cửa vòm, hiên, giàn che và bồn hoa. Các chi tiết là minh họa, không thay hồ sơ, mã căn hoặc số tầng.

@@ -8,7 +8,16 @@
 <meta name="description" content="Bảng tính Sarene và Savila (Khu đô thị Sala): nhập giá căn, xem tổng phải trả, lịch thanh toán chuẩn và thanh toán nhanh 70%, phí quản lý và phương án vay.">
 <meta name="lead-project" id="leadProject" content="sarene-sala">
 <script>(function(){if(/[?&]da=savila/.test(location.search))document.getElementById('leadProject').content='savila-sala';})();</script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script>
+if (window.self === window.top || !new URLSearchParams(location.search).has('vung')) {
+  const fontLink = document.createElement('link');
+  fontLink.rel = 'stylesheet';
+  fontLink.href = "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap";
+  document.head.appendChild(fontLink);
+} else {
+  document.documentElement.classList.add('sala-embed');
+}
+</script>
 <style>
 :root{--gold:#C9A84C;--gold-l:#E8C96A;--navy:#0B1F3A;--navy-m:#152D50;--navy-l:#1E3F6E;--mut:#8A9BB5;--wht:#fff;--grn:#5DD4A0;--org:#F5956A}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -57,11 +66,16 @@ a{color:var(--gold-l)}
 td small{color:var(--mut)}
 @media print{body{background:#fff}body::before{display:none}}
 @media(max-width:640px){.hs{display:none} th,td{padding:7px 4px} .wrap{padding:26px 14px 90px}}
+.sala-embed .wrap {padding:16px 14px 60px}
+.sala-embed .hdr {margin-bottom:14px}
+.sala-embed .hdr h1 {font-size:22px}
+.sala-embed .sala-nav,.sala-embed .hdr-badge,.sala-embed #da,.sala-embed #svW {display:none}
+.sala-embed select:disabled {appearance:none;-webkit-appearance:none;background:#162c49;opacity:1;color:#fff;-webkit-text-fill-color:#fff}
 </style>
 </head>
 <body>
 <div class="wrap">
-<a class="back" id="back" href="/cam-nang/sarene-sala/">← Hồ sơ dự án</a> · <a class="back" href="/cam-nang/sala-dai-quang-minh/">Khu đô thị Sala</a>
+<div class="sala-nav"><a class="back" id="back" href="/cam-nang/sarene-sala/">← Hồ sơ dự án</a> · <a class="back" href="/cam-nang/sala-dai-quang-minh/">Khu đô thị Sala</a></div>
 <div class="hdr"><div class="hdr-badge">Đại Quang Minh · Khu đô thị Sala</div><h1>Bảng tính phương thức thanh toán</h1><div class="hdr-sub" id="sub"></div></div>
 
 <div class="card"><h2>1 · Dự án và căn</h2>

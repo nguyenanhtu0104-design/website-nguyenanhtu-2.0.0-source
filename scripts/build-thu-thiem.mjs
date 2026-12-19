@@ -1,4 +1,47 @@
-// A lightweight projection of existing project data. No floor layouts or stock in this scene.
+import {createHash} from 'node:crypto';
+
+// Only the small list of valid tower/floor/number combinations travels with the map.
+// This also lets a saved request be checked without loading a second project's data.
+function floorDirectory({json,write,folder,src,slug,model,footprints}) {
+  const book=json(src+'can-ho.json'), plans=json(src+'mat-bang.json');
+  const layouts=json(src+'layout.json').khu, policy=json(src+'chinh-sach.json');
+  const calculator=model.tinhTay;
+  if(calculator!=='/assets/tools/sala-bang-tinh/?da='+slug.replace(/-sala$/,'') ||
+     !['sarene-sala','savila-sala'].includes(slug)) throw Error('Kiểm tra bảng tính '+slug);
+  // These two sources currently contain a directory only. Require an explicit
+  // stock/policy adapter before publishing any future price or live status.
+  if(Object.keys(policy.khu).length || book.can.some(u=>u.gia!=null || u.tinhTrang!=null))
+    throw Error('Cần đối chiếu nguồn giỏ hàng và chính sách mới của '+slug);
+  const keys=new Set(), index=[], groups=[], types={};
+  for(const {key} of model.khu) for(const plan of plans[key].mb) {
+    const frame=footprints[key], p=plan.khung;
+    if(['rong','cao','xoay','tam'].some(k=>String(p[k])!==String(frame[k]))) throw Error('Sai khung '+slug+key);
+    const toa=key.toUpperCase(), numbers=plan.can.map(c=>c.so);
+    index.push([toa,plan.tang,numbers]);
+    groups.push({toa,tang:plan.tang,anh:'/'+src+plan.anh,rong:plan.rong,cao:plan.cao,
+      shapes:plan.can.map(({so,poly})=>({so,poly}))});
+    for(const t of plan.tang) for(const c of plan.can) {
+      const ma=toa+'-'+t.padStart(2,'0')+'-'+c.so;
+      if(keys.has(ma)||c.toa!==toa||c.poly.length<3) throw Error('Sai hình căn '+slug+ma);
+      keys.add(ma);
+    }
+  }
+  const units=book.can.map(({ma,phanKhu,toa,tang,can,mau,thongThuy})=>{
+    const calc=model.tinhLoai[mau], layout=layouts[phanKhu].find(x=>x.mau.includes(mau));
+    if(!keys.delete(ma)||phanKhu!==toa.toLowerCase()||ma!==toa+'-'+tang.padStart(2,'0')+'-'+can ||
+       !layout||!calc||!Number.isFinite(thongThuy)) throw Error('Kiểm tra mã, mẫu và diện tích '+slug+ma);
+    const type=phanKhu+'-'+mau;
+    types[type]={ten:layout.ten,anh:'/'+src+layout.anh,calc};
+    return {ma,toa,tang,can,type,thongThuy};
+  });
+  if(keys.size || !units.length)throw Error('Thiếu căn '+slug);
+  const payload=JSON.stringify({id:slug,calculator,cao:model.cao,groups,types,units,
+    date:book.capNhat,scope:book.phamVi,policyDate:policy.capNhat});
+  const detail=slug+'.'+createHash('sha256').update(payload).digest('hex').slice(0,16)+'.json';
+  write(folder+detail,payload);
+  return {detail,index};
+}
+
 export function buildThuThiem({read,json,write,inventory,leads,directory,articles,version}) {
   const root='assets/tools/', folder=root+'vung-thu-thiem/';
   const config=json(folder+'region.json');
@@ -26,6 +69,7 @@ export function buildThuThiem({read,json,write,inventory,leads,directory,article
       return {ten:t.key,nhan:t.ten,tang:floors,mau:colour,hop:[[e,n,f.rong,f.cao,f.xoay,0,z]]};
     });
     add({id:slug,bai:slug,ten:model.ten,ll:model.neo,loai:'thap',thap:toa.length,tang:toa.map(t=>t.tang),
+      ...floorDirectory({json,write,folder,src,slug,model,footprints}),
       toa,quyMo:model.dc,featured:true,saBan:'/'+src+inv.saBanTrang,
       lienKet:inv.inventoryUrl?[{ten:'Bảng tính '+model.ten,href:inv.inventoryUrl}]:[],
       ghiKhoi:'Khối minh họa theo khung tháp. Vị trí ước tính từ hai mốc, có thể lệch vài chục mét. Chưa xác nhận giỏ hàng hiện tại.'});
@@ -40,6 +84,8 @@ export function buildThuThiem({read,json,write,inventory,leads,directory,article
   for (const id of ready) if(!projects.some(p=>p.bai===id))throw Error('Cần khai báo khối dự án Thủ Thiêm '+id);
   write(folder+'du-an.json',JSON.stringify({vung:config.ten,neo:config.neo,duAn:projects}));
   const shell=read(root+'vung-trung-tam/index.html')
+    .replace('</head>',`<link rel="stylesheet" href="region.css?v=${version}">\n</head>`)
+    .replace('<script defer src="../nam-mekong/showroom.js',`<script defer src="region.js?v=${version}"></script>\n<script defer src="../nam-mekong/showroom.js`)
     .replace(/<title>.*?<\/title>/,'<title>Thủ Thiêm · Sa bàn 3D liên dự án | Nguyễn Anh Tú</title>')
     .replace(/<meta name="description".*?>/,'<meta name="description" content="Khám phá các dự án cùng khu vực Thủ Thiêm trên một sa bàn 3D. Vị trí minh họa.">')
     .replace('Chọn căn, bản tính và tham vấn','Dự án và tham vấn')

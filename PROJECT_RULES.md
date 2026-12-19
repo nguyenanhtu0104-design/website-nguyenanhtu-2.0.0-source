@@ -269,6 +269,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-19 — **2.108.0** Thí điểm xem tầng và căn trực tiếp trên nền chung Thủ Thiêm theo yêu cầu của Tú. Tách dữ liệu theo dự án, giữ sa bàn chi tiết hiện có.
 - 2026-12-19 — **2.107.0** Chi tiết mặt đứng Blanca là minh họa, tạo trong trình duyệt từ các khối hiện có. Tách khỏi dữ liệu căn, chế độ xem tình trạng và mặt cắt. Giữ nguyên quy tắc giỏ hàng §16.
 - 2026-12-18 — **2.106.0** Blanca dùng vật liệu minh họa tạo tại chỗ. Sa bàn chung Thủ Thiêm sinh từ region.json, danh mục tư vấn và khung tháp khi build. Giữ dữ liệu căn và giá tại trang chi tiết. Kiểm tra bằng tests/nat-architecture.mjs.
 - 2026-12-18 — **2.105.1** thay quy ước nút chuyển xoay/kéo từ 2.102.0 trên 14 sa bàn dùng showroom.js. Một ngón xoay và nghiêng, hai ngón dời tâm và thu phóng, chạm căn trên mặt bằng để đặt tâm xoay. Chuột trái kéo, chuột phải xoay. Giữ nguyên dữ liệu. Kiểm tra bằng tests/nat-upgrade.mjs và tests/nat-touch-browser.js.
@@ -507,6 +508,8 @@ Blanca City là bản mẫu. Dự án sau sao chép khung `assets/tools/casa-bla
 - Ô trống: Claude bổ sung từ hồ sơ/bài web, liệt kê để Tú duyệt; không tự chấm điểm thay Tú.
 
 ## 19. Sa bàn vùng (từ 2.55.0)
+
+- **Thủ Thiêm từ 2.108.0** dùng một cảnh 3D. Build tạo danh mục riêng có mã băm từ nguồn sa bàn gốc. Chỉ khi chọn tháp mới tải danh mục và ảnh tầng. Mỗi mục tham vấn theo khóa `unit:<slug>:<mã căn>`. Không dùng mã căn độc lập để truy vấn xuyên dự án. Nguồn hiện có ở Sarene và Savila chỉ là danh mục mặt bằng. Khi có nguồn tồn kho hoặc chính sách mới, cập nhật bộ chuyển đổi trong `scripts/build-thu-thiem.mjs` và kiểm tra lại `tests/nat-thu-thiem.mjs`. Chỉ nhận dữ liệu có định danh dự án khớp, ngày cập nhật và phạm vi áp dụng rõ ràng.
 
 - Mỗi vùng một thư mục `assets/tools/vung-<ten>/` gồm `index.html` (sao từ `vung-trung-tam/index.html`, sửa `SB_VUNG` và tiêu đề) và `du-an.json`.
 - `SB_VUNG = { ten, phu, bai, neo: [lat, lon], duAn: 'du-an.json?v=…' }`; `neo` là tâm vùng, ảnh vệ tinh nạp quanh mốc này.
