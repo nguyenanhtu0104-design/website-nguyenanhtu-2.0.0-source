@@ -269,6 +269,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-19 — **2.109.1** Khôi phục mặc định bản đồ thật theo mục 15 cho Thủ Thiêm. Sơ đồ dự phòng chỉ để định hướng. Nếu đổi hai mốc trong georef.json của Sala, đồng bộ region-map.js và kiểm tra lại cả 3D và 2D.
 - 2026-12-19 — **2.109.0** Tìm nhà ưu tiên tìm kiếm và lối vào sa bàn. Dùng ảnh xem trước để tránh khởi tạo WebGL khi duyệt danh sách. Khối tháp Thủ Thiêm theo đường bao mặt bằng phải phân biệt với phối cảnh chính thức.
 - 2026-12-19 — **2.108.0** Thí điểm xem tầng và căn trực tiếp trên nền chung Thủ Thiêm theo yêu cầu của Tú. Tách dữ liệu theo dự án, giữ sa bàn chi tiết hiện có.
 - 2026-12-19 — **2.107.0** Chi tiết mặt đứng Blanca là minh họa, tạo trong trình duyệt từ các khối hiện có. Tách khỏi dữ liệu căn, chế độ xem tình trạng và mặt cắt. Giữ nguyên quy tắc giỏ hàng §16.

@@ -57,3 +57,23 @@ await region.load(b,'b','B-11-01');
 assert.equal(region.plane,null);
 assert.equal(region.suffix(),'');
 console.log('PASS Thủ Thiêm · 536 căn, 56 mã trùng giữa dự án, kiểm tra URL, ảnh, mẫu, bảng tính và phản hồi đến trễ.');
+
+// Khung dùng chung ở cả WebGL và chế độ 2D. Kiểm tra đúng thứ tự nạp và dữ liệu nền dự phòng.
+const shell=read(root+'index.html'), viewer=read(root+'../nam-mekong/showroom.js');
+assert(shell.includes('src="region-map.js?v=') && shell.indexOf('src="region-map.js')<shell.indexOf('showroom.js'));
+const maps={window:{}};
+vm.runInNewContext(read(root+'region-map.js'),maps);
+assert.equal(typeof maps.window.mountRegionMap,'function');
+const anchors=[], roads=[];
+maps.Path2D=class {constructor(s){roads.push(s)}};
+const pen=new Proxy({}, {get:(o,k)=>o[k]||noop});
+maps.window.drawThuThiemPlan({width:2048,height:2048,getContext:()=>pen},{
+  wx0:480,wy0:270,world:(lat,lon)=>{anchors.push([lat,lon]);return [480+(lon-106.721)*109000,270+(lat-10.775)*111000];}
+},4096);
+for(const slug of ['sarene','savila']){
+  assert.deepEqual(anchors.slice(-2),json(root+'../'+slug+'-sa-ban/georef.json').moc.map(m=>m.ll));
+}
+assert(roads.length>6);
+assert.match(viewer,/state\.hideLabels=false;\s*state\.base='osm';/);
+assert.match(viewer,/drawRegionMap=window\.mountRegionMap\([\s\S]+?loadOsm\(\);/);
+console.log('PASS Thủ Thiêm · sơ đồ dự phòng, hai mốc Sala và nạp bản đồ mặc định cho 3D và 2D.');

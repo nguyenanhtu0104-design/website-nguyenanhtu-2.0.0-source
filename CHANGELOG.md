@@ -2,6 +2,12 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.109.1 · 19/12/2026 — Khôi phục nền bản đồ Thủ Thiêm
+
+- Tự tải nền qua API của website khi mở sa bàn. Hiện sơ đồ Sala và trục Mai Chí Thọ trong lúc chờ hoặc khi thiếu ảnh. Cho phép tải lại mà vẫn giữ căn đã chọn.
+- Khi không có WebGL2, hiển thị bản đồ 2D với điểm chọn dự án và chuyển sang mặt bằng khi chọn tháp.
+- Ảnh đầu trang Tìm nhà minh họa cả hai dự án trên cùng nền. Chỉ tải ô bản đồ khi mở sa bàn.
+
 ## 2.109.0 · 19/12/2026 — Tìm nhà và sa bàn Thủ Thiêm
 
 - Đưa lối mở sa bàn lên đầu trang, thêm Sarene và Savila vào danh mục. Tải cảnh khi người xem mở sa bàn. Thu gọn bộ lọc và so sánh, chia danh sách thành từng nhóm 9 kết quả.

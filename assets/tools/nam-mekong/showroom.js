@@ -720,7 +720,9 @@ void main(){
     vec3 c=t.rgb*.94; c=mix(c,c*vec3(.55,.62,.86),uNight*.6);
     o=vec4(c,uAlpha*t.a); return;
   }
-  vec3 c=texture(uTex,uv).rgb;
+  vec4 ground=texture(uTex,uv);
+  ${sharedRegion ? 'if((uMask==2||uMask==4) && ground.a<.5) discard;' : ''}
+  vec3 c=ground.rgb;
   if(uMask==2){
     // Tô lại ô bản đồ OpenStreetMap theo tông của thương hiệu:
     // nền nâu ấm, đường kem, cây xanh ô liu, nước xanh lam sẫm.
@@ -1005,24 +1007,15 @@ function drawScene(pick) {
 }
 function nightLevel() { if (state.night) return 1; const e = (SUN || { el: 45 }).el; return e > 2 ? 0 : e < -6 ? 1 : (2 - e) / 8; }
 // Local diagram stays usable when external map tiles are unavailable.
+const regionSpan = 4096;
+let drawRegionMap=null;
 function regionDiagram() {
-  const c=document.createElement('canvas'); c.width=c.height=1024;
-  const g=c.getContext('2d');
-  const bg=g.createRadialGradient(547,500,0,512,512,615);
-  bg.addColorStop(0,'#294540');bg.addColorStop(1,'#122321');
-  g.fillStyle=bg;g.fillRect(0,0,1024,1024);
-  g.save();g.translate(512,512);g.rotate(-rad(27.9));
-  for(let i=-750;i<=750;i+=20) {
-    g.fillStyle=i%100?'#b2dbce0b':'#b2dbce1a';
-    g.fillRect(i,-750,1,1500);g.fillRect(-750,i,1500,1);
-  }
-  g.restore();
-  for(const d of DAN?.duAn || []) {
-    const x=512+(d.tam[0]-480)/5,y=512+(d.tam[1]-270)/5;
-    const glow=g.createRadialGradient(x,y,0,x,y,d.featured?43:27);
-    glow.addColorStop(0,d.featured?rgb(d.toa[0].mau)+'7a':'#cdd6b636');
-    glow.addColorStop(1,'#aac9ad00');
-    g.fillStyle=glow;g.fillRect(x-44,y-44,88,88);
+  const c=document.createElement('canvas');
+  c.width=c.height=gl?Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE)):1536;
+  if (window.drawThuThiemPlan) window.drawThuThiemPlan(c,geo,regionSpan);
+  else {
+    const g=c.getContext('2d');
+    g.fillStyle='#324b48';g.fillRect(0,0,c.width,c.height);
   }
   return c;
 }
@@ -1034,9 +1027,9 @@ function drawGround(vp) {
   gl.activeTexture(gl.TEXTURE0); gl.bindVertexArray(gVAO); gl.depthMask(false);
   // lớp 1: ảnh tổng mặt bằng (ở chế độ "bản đồ thật" chỉ còn là nền mờ bao quanh)
   gl.bindTexture(gl.TEXTURE_2D, planTex);
-  gl.uniform2f(U_.g_uOrigin, PLAN_W / 2, PLAN_H / 2); gl.uniform2f(U_.g_uSize, sharedRegion?5120:PLAN_W, sharedRegion?5120:PLAN_H);
+  gl.uniform2f(U_.g_uOrigin, PLAN_W / 2, PLAN_H / 2); gl.uniform2f(U_.g_uSize, sharedRegion?regionSpan:PLAN_W, sharedRegion?regionSpan:PLAN_H);
   gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, 0);
-  gl.uniform1i(U_.g_uMask, 3); gl.uniform1f(U_.g_uDim, state.base === 'osm' ? (osm.tex ? 1 : .4) : 0); gl.uniform1f(U_.g_uAlpha, 1);
+  gl.uniform1i(U_.g_uMask, 3); gl.uniform1f(U_.g_uDim, !sharedRegion && state.base === 'osm' ? (osm.tex ? 1 : .4) : 0); gl.uniform1f(U_.g_uAlpha, 1);
   gl.drawArrays(gl.TRIANGLES, 0, 6);
   // lớp 2: khảm xa, rộng gấp bốn khu đất, cho thấy biển và phố xung quanh
   if (osmOn && osmXa.tex) {
@@ -1061,7 +1054,7 @@ function drawGround(vp) {
     gl.bindTexture(gl.TEXTURE_2D, osm.tex);
     gl.uniform2f(U_.g_uOrigin, osm.cx, osm.cy); gl.uniform2f(U_.g_uSize, osm.w, osm.h);
     gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, -rad(geo.north));
-    gl.uniform1f(U_.g_uFeather, osmGiua.tex || osmXa.tex ? .07 : 0);
+    gl.uniform1f(U_.g_uFeather, sharedRegion ? .025 : osmGiua.tex || osmXa.tex ? .07 : 0);
     gl.uniform1i(U_.g_uMask, NEN.kieu === 've-tinh' ? 4 : 2); gl.uniform1f(U_.g_uDim, 0); gl.uniform1f(U_.g_uAlpha, state.base === 'blend' ? .55 : 1);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.uniform1f(U_.g_uFeather, 0); gl.disable(gl.BLEND);
@@ -1171,10 +1164,13 @@ async function hoiNen() {
     const d = await r.json();
     if (d && d.ghiNhan) { NEN.kieu = d.kieu || NEN.kieu; NEN.ghiNhan = d.ghiNhan; }
     // Chưa cấu hình nhà cung cấp riêng thì lấy thẳng OpenStreetMap, khỏi gọi vòng qua API.
-    if (!d || !d.rieng) NEN.qua = 'osm';
+    if (sharedRegion) {
+      if (!d?.ghiNhan) throw Error('Thiếu nguồn nền');
+      NEN.qua='api';
+    } else if (!d || !d.rieng) NEN.qua = 'osm';
     // Dự án chọn ảnh Google (DA.nen.google) và máy chủ đã có khoá Map Tiles API: dùng Google, còn lại dùng Wayback
     if (d && d.google && DA && DA.nen && DA.nen.google) NEN.g = true;
-  } catch { NEN.qua = 'osm'; }
+  } catch (e) { if(sharedRegion) throw e; NEN.qua = 'osm'; }
   if (NEN.g) { NEN.qua = 'api'; NEN.kieu = 've-tinh'; NEN.ghiNhan = 'Hình ảnh vệ tinh © Google'; NEN.zMax = DA.nen.zMaxGoogle || 19; return; }
   // Dự án chọn một bản chụp Esri Wayback ít mây (DA.nen.wayback): ảnh công khai, không cần khoá.
   if (WB) { NEN.kieu = 've-tinh'; NEN.ghiNhan = DA.nen.ghiNhan || 'Esri World Imagery Wayback'; NEN.zMax = DA.nen.zMax || 18; }
@@ -1238,7 +1234,7 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
     return Promise.all(js);
   };
   let duoc = (await keo()).filter(Boolean).length;
-  if (!duoc && choPhepLui && NEN.qua === 'api') {
+  if (!sharedRegion && !duoc && choPhepLui && NEN.qua === 'api') {
     // Nhà cung cấp riêng hỏng: quay về OpenStreetMap và sửa lại dòng ghi nguồn cho đúng.
     NEN.qua = 'osm'; if (NEN.g) { NEN.g = false; NEN.ghiNhan = (DA.nen && DA.nen.ghiNhan) || 'Esri World Imagery Wayback'; NEN.zMax = (DA.nen && DA.nen.zMax) || 18; } if (!WB) { NEN.kieu = 'duong-pho'; NEN.ghiNhan = '© những người đóng góp OpenStreetMap'; }
     duoc = (await keo()).filter(Boolean).length;
@@ -1249,7 +1245,8 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   dich.cx = wx; dich.cy = wy;
   dich.w = (lonE - lonW) * geo.mLon / geo.mpu;
   dich.h = (latN - latS) * geo.mLat / geo.mpu;
-  dich.zoom = z; dich.soTile = duoc;
+  dich.zoom = z; dich.soTile = duoc; dich.partial=duoc<(tx1-tx0+1)*(ty1-ty0+1);
+  if (!gl && sharedRegion) { dich.image=cv; return; }
   if (!dich.tex) dich.tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, dich.tex);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -1261,15 +1258,29 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   const anis = gl.getExtension('EXT_texture_filter_anisotropic');
   if (anis) gl.texParameterf(gl.TEXTURE_2D, anis.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(anis.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
 }
+// Đổi nền không được tạo lại biểu mẫu, đặt lại cuộn hoặc làm mất lựa chọn căn.
+function updateMapUI(){
+  if(!sharedRegion) return render();
+  renderChrome();
+}
+function updateRegionButton(chip){
+  const pending=state.osm==='dang', retry=state.osm==='loi', map=state.base==='osm' && state.osm==='xong';
+  chip.disabled=pending;
+  chip.textContent=pending?'Đang tải…':retry?'Tải lại':map?'Sơ đồ':'Bản đồ';
+  chip.setAttribute('aria-label',pending?'Đang tải bản đồ':retry?'Tải lại bản đồ':map?'Xem sơ đồ minh họa':'Xem bản đồ');
+}
+if(sharedRegion) window.addEventListener('online',()=>{
+  if((gl || drawRegionMap) && state.osm==='loi'){state.base='osm';loadOsm();}
+});
 async function loadOsm() {
   if (state.osm === 'dang' || state.osm === 'xong') return;
-  if (!geo.ok) { state.osm = 'loi'; render(); return; }
-  state.osm = 'dang'; render();
+  if (!geo.ok) { if(sharedRegion)state.base='plan'; state.osm = 'loi'; updateMapUI(); return; }
+  state.osm = 'dang'; updateMapUI();
   try {
     if (sharedRegion) await hoiNen();
     // Lớp gần: trong ranh dự án, nạp z17 trước cho nhanh.
     await ghepKham(osm, 1.15, sharedRegion ? 24 : DA && DA.nenToiDa || 48, 17, 13, true, true);
-    state.osm = 'xong'; dirty = true; render();
+    state.osm = 'xong'; dirty = true; updateMapUI();
     if (sharedRegion && !CHUP) return;
     // Lớp xa: rộng gấp bốn, để thấy biển, Bãi Sau và phố xung quanh. Hỏng cũng không sao.
     // Hai vành ngoài: vành giữa rộng gấp 4,5 khu đất ở z15, vành xa rộng khoảng 28 km ở z13. Hỏng cũng không sao.
@@ -1280,7 +1291,7 @@ async function loadOsm() {
     if (CHUP || (!sharedRegion && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
       const tam = { tex: null };
       try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, DA && DA.nen && DA.nen.oCao || 196, 19, 18, false, true));
-        if (tam.soTile) { if (osm.tex) gl.deleteTexture(osm.tex); Object.assign(osm, tam); dirty = true; render(); } }
+        if (tam.soTile) { if (osm.tex) gl.deleteTexture(osm.tex); Object.assign(osm, tam); dirty = true; updateMapUI(); } }
       catch (e) { if (tam.tex) gl.deleteTexture(tam.tex); }
     }
     if (CHUP) {
@@ -1294,9 +1305,9 @@ async function loadOsm() {
     }
   } catch (e) {
     console.warn('Không tải được ô bản đồ:', e.message || e);
-    state.osm = 'loi'; if (state.base !== 'plan') state.base = 'plan';
+    state.osm = 'loi'; if (state.base !== 'plan') state.base = 'plan'; dirty=true;
   }
-  render();
+  updateMapUI();
 }
 
 
@@ -2205,7 +2216,7 @@ function chipsHtml() {
     const chip=(id,name,on)=>`<button class="chip" type="button" ${id?'data-da="'+esc(id)+'"':'data-zone="tatca"'} aria-pressed="${on}">${esc(name)}</button>`;
     return chip('', 'Toàn vùng', !state.daSel && state.tatCa) +
       DAN.duAn.filter(d=>d.featured).map(d=>chip(d.id,d.ten,state.daSel===d.id)).join('') +
-      `<button class="chip" type="button" data-regional-base aria-pressed="${state.base==='osm'}">${state.osm==='dang'?'Đang tải…':state.base==='osm'?'Sơ đồ':'Bản đồ'}</button>`;
+      `<button class="chip" type="button" data-regional-base>Bản đồ</button>`;
   }
   const tc = DAN && !VUNG ? `<button class="chip" type="button" data-zone="tatca" aria-pressed="${!!state.tatCa}"><i class="dot" style="background:#9fc4a8"></i>Tất cả dự án<span class="n">${DAN.duAn.length + 2}</span></button>` : '';
   return tc + ZONES.map(z => {
@@ -2223,7 +2234,11 @@ function renderChrome() {
   const br = $('#bRanh'); if (br) { br.disabled = !RANH; br.title = RANH ? `Ranh ${RANH.ten} · ${RANH.dienTichHa} ha · ${RANH.nguon}` : 'Chưa có ranh'; }
   const bn = $('#baseName'); if (bn) bn.textContent = { osm: 'Bản đồ', plan: 'Mặt bằng', blend: 'Chồng lớp' }[state.base];
   const bb = $('#bBase'); if (bb) { bb.disabled = state.osm === 'dang'; bb.title = state.osm === 'loi' ? 'Chưa tải được ô bản đồ' : 'Đổi nền: bản đồ thật · tổng mặt bằng · chồng lớp'; }
-  if (sharedRegion && bb) bb.hidden=true;
+  if (sharedRegion && bb) {
+    bb.hidden=true;
+    const chip=$('[data-regional-base]');
+    if(chip) updateRegionButton(chip);
+  }
   const rc = $('#railCart'); if (rc) { rc.textContent = ''; rc.className = ''; }
   for (const b of document.querySelectorAll('.rb')) b.setAttribute('aria-pressed', String(b.dataset.rail === 'blocks' ? !state.blocks : state.rail === b.dataset.rail));
   const fr = $('#floorRail');
@@ -2246,7 +2261,14 @@ function renderChrome() {
   if (tb && tb.dataset.da !== da.ten) { tb.dataset.da = da.ten; tb.innerHTML = `<b>${esc(da.ten)}</b><span>${esc(da.dc)}</span>`; const bk = $('.topbar .back'); if (bk) { bk.href = da.bai; bk.setAttribute('aria-label', 'Về hồ sơ ' + da.ten); } }
   const cap = $('#caption');
   if (cap) cap.textContent = state.base !== 'plan' && state.osm === 'xong' ? 'Ảnh nền: ' + NEN.ghiNhan : '';
-  if(sharedRegion && cap && state.base==='plan') cap.textContent=state.osm==='loi'?'Chưa tải được bản đồ · đang dùng sơ đồ':'Sơ đồ vị trí ước tính';
+  if(sharedRegion && cap) {
+    if(state.osm==='dang') cap.textContent='Sơ đồ minh họa · Đang tải bản đồ';
+    else if(state.osm==='loi') cap.textContent='Sơ đồ minh họa · Chưa tải được bản đồ';
+    else if(state.base==='plan') cap.textContent='Sơ đồ minh họa · Vị trí ước tính';
+    else if(osm.partial) cap.textContent=NEN.ghiNhan+' · Vùng thiếu ảnh dùng sơ đồ';
+    else cap.textContent=NEN.ghiNhan;
+  }
+  if(drawRegionMap){drawRegionMap();if(cap)cap.textContent='2D · '+cap.textContent;}
   capNhatDongHo();
 }
 function capNhatDongHo() {
@@ -3216,7 +3238,7 @@ $('#bBase').onclick = () => {
     if (state.osm==='dang') return;
     state.base=state.base==='osm'?'plan':'osm';
     if(state.base==='osm'&&state.osm!=='xong') loadOsm();
-    dirty=true;render();return;
+    dirty=true;updateMapUI();return;
   }
   const thu = ['osm', 'plan', 'blend'];
   state.base = thu[(thu.indexOf(state.base) + 1) % 3];
@@ -3344,7 +3366,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
       state.cart=state.cart.map(c=>region.entry(c.k)).filter(Boolean);
     } else state.cart=[];
     state.hideLabels=false;
-    state.base='plan';
+    state.base='osm';
     const focus=(DAN?.duAn || []).filter(d=>d.featured);
     if(focus.length){
       const avg=i=>focus.reduce((sum,d)=>sum+d.tam[i],0)/focus.length;
@@ -3369,6 +3391,10 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   if (gl) {
     try { initGL(sharedRegion ? regionDiagram() : plan); napPhoiCanh(); thanhPhoiCanh(); capNhatGioiHan(); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: Math.min(XA_NHAT, h.dist * 1.6), pitch: 1.3 }); fly(h, coarseScreen); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
     catch (err) { console.error(err); $('#nogl').hidden = false; }
+  } else if(sharedRegion && DAN && window.mountRegionMap){
+    drawRegionMap=window.mountRegionMap({stage:canvas.parentElement,plan:regionDiagram(),span:regionSpan,
+      state,projects:DAN.duAn,geo,osm});
+    loadOsm();
   } else $('#nogl').hidden = false;
   render(); openHash();
   window.__blanca = { region, VT, moMetro, METRO: () => METRO, fly, CAN: () => CAN, MB: () => MB, CS: () => CS, LAYOUT: () => LAYOUT, moMatBang, dongMatBang, mbHit, moCan, timCan, layoutCua, chatZalo, linkPhieu, tomTatTxt, dongTomTat, gocDoCao, doCaoMet, state, U, C, T, osmXa, osmGiua, tiaMatDat, phongTai, selectUnit, selectZone, geo, osm, sunNow, SUN: () => SUN, capNhatNang, RANH: () => RANH, NEN, TOWERS: () => TOWERS, VT };
