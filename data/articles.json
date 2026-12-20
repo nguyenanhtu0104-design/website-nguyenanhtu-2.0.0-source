@@ -8502,34 +8502,52 @@
   {
     "id": "the_orbis",
     "slug": "the-orbis",
-    "status": "stub",
+    "status": "published",
     "title": "The Orbis",
-    "subtitle": "Phân khu con của Metronas, đang triển khai",
-    "icon": "",
+    "subtitle": "Phân khu đầu tiên của Metronas Thủ Thiêm",
+    "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "the-metropolis",
     "tags": [
       "du-an-chon-loc",
       "the-metropolis"
     ],
-    "description": "Phân khu con của khu đô thị Metronas (Thủ Thiêm), đang triển khai. Trang đang được cập nhật.",
+    "description": "Phân khu đầu tiên của Metronas Thủ Thiêm: hai tháp 53–60 tầng, khối đế thương mại, khách sạn 128 phòng và diện tích căn theo hồ sơ layout.",
     "thumbnail": null,
     "heroImage": null,
-    "publishedDate": "2026-12-15",
-    "updatedDate": "2026-12-15",
+    "publishedDate": "2026-12-20",
+    "updatedDate": "2026-12-20",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-orbis.html",
     "relatedArticles": [
       "the-metropolis"
     ],
-    "seoTitle": "The Orbis",
-    "seoDescription": "Phân khu con của khu đô thị Metronas (Thủ Thiêm), đang triển khai. Trang đang được cập nhật.",
+    "seoTitle": "The Orbis: Phân Khu Đầu Tiên Của Metronas Thủ Thiêm",
+    "seoDescription": "The Orbis: hai tháp 53–60 tầng, khách sạn 128 phòng, tiện ích tầng 7 và diện tích căn theo layout. Chưa có bảng giá, rổ căn hoặc chính sách bán hàng xác nhận.",
     "ogImage": "assets/images/og/the-orbis.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "",
+    "searchKeywords": "The Orbis Metronas Thủ Thiêm SonKim Land TOD 5.0 hai tháp 53 60 tầng tầng 7 hồ bơi khách sạn 128 phòng cầu Metro tầng 2 layout 1BR 2BR 3BR 4BR GFA NSA bảng diện tích căn hộ sa bàn 3D Tìm nhà bảng tính tài chính",
     "legacy": null,
-    "stage": "dang"
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "02",
+        "l": "tháp căn hộ"
+      },
+      {
+        "n": "53 / 60",
+        "l": "tầng"
+      },
+      {
+        "n": "128",
+        "l": "phòng khách sạn"
+      },
+      {
+        "n": "1–4 PN",
+        "l": "cùng Duplex"
+      }
+    ]
   },
   {
     "id": "the_upper_east_saigon",

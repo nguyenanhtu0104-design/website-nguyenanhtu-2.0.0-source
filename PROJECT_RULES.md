@@ -269,6 +269,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-20 — **2.111.0** Theo yêu cầu đưa The Orbis vào Tìm nhà: thêm cờ `timNha` và `timNhaRegion` cho project-inventory, giữ dự án con khỏi hàng dự án trên trang chủ. Sa bàn vùng chỉ dùng footprint/vị trí minh họa nếu chưa có tổng mặt bằng được khớp; không tạo giá, tình trạng căn hoặc dữ liệu giao dịch khi chưa có nguồn.
 - 2026-12-20 — **2.110.0** Bát trạch mặc định tắt. Dùng cùng chuẩn Bắc địa lý với sa bàn. Tách hướng camera, hướng đo theo hai điểm và hướng nhập tay. Không tự gán hướng cửa theo khối tháp. Đổi căn phải bỏ phép đo cũ. Không đưa năm sinh và giới tính vào URL, lưu trữ trình duyệt hay dữ liệu tư vấn.
 - 2026-12-20 — **2.109.4** Dùng kinh tuyến trên nền bản đồ làm chuẩn Bắc địa lý. Góc đặt tháp chỉ xoay hình học và mặt bằng. Giữ hướng nhìn khi chuyển dự án và tầng trên nền chung.
 - 2026-12-19 — **2.109.2** Thủ Thiêm tải chi tiết và vùng xa qua API bản đồ theo phần nhìn thấy. Giữ sơ đồ minh họa khi ảnh mất kết nối và kiểm tra mức phủ 2D lẫn 3D sau thay đổi camera.
@@ -392,6 +393,7 @@ Lớp gần lấy z18 trong ranh dự án (§17.4). Có khoá rồi thì vào Cl
 ### 16.1 Công khai và không công khai
 - **Công khai:** xem giỏ hàng; check căn; làm bản tính; bản cân đối tài chính. Hai lối vào: khách tự thao tác hết rồi yêu cầu xuất tài liệu, hoặc chọn căn qua thanh lọc/tìm căn trống rồi yêu cầu gửi tài liệu.
 - **Không công khai:** dữ liệu người ký gửi thứ cấp. Không bao giờ đưa ra trang công khai, không đưa vào kho nguồn.
+- **Dự án con chỉ hiện trong Tìm nhà khi được khai báo rõ:** `data/project-inventory.json` có thể dùng `timNha: true` và `timNhaRegion: "<slug bài vùng đã công bố>"` để thêm dự án con vào danh mục Tìm nhà mà không thêm dự án đó vào hàng dự án trên trang chủ/CH04. Chỉ dùng khi Tú yêu cầu; dữ liệu công khai vẫn phải ghi rõ phần nào chưa có giá, bảng hàng hoặc tình trạng.
 
 ### 16.2 Giỏ hàng trên khối 3D
 - Phân biệt sơ cấp và thứ cấp; thứ cấp tách tiếp bán và cho thuê. Loại căn phải đánh dấu nhận biết được ngay trên khối 3D.

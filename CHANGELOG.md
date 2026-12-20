@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.111.0 · 20/12/2026 — The Orbis: khôi phục hồ sơ và mở từ Tìm nhà
+
+- Bổ sung bài The Orbis với cấu trúc tháp, khối đế, tầng tiện ích và bảng diện tích căn theo hồ sơ đã nhận; công bố bài và giữ bài con khỏi hàng dự án trên trang chủ.
+- Thêm mục The Orbis trong Tìm nhà qua cờ riêng `timNha`, nối tới sa bàn vùng Thủ Thiêm và Bản tính tài chính nhập giá thủ công.
+- Gắn mô hình hiện có của Metronas với The Orbis, ghi rõ vị trí/footprint còn minh họa; chưa có giá, bảng hàng hoặc dữ liệu chọn căn để công bố.
+- Sửa vùng Thủ Thiêm để không hiển thị nút sa bàn riêng khi dự án chưa có sa bàn riêng, hỗ trợ liên kết bảng tính.
+- Ghi rõ hồ sơ layout có tên tệp R1_V3 nhưng metadata trong PDF ghi R1_V2.
+
 ## 2.110.1 · 20/12/2026 — Chỉnh bố cục trang chủ
 
 - Đưa khối tác giả có ảnh lên trước 5 giá trị nội dung.

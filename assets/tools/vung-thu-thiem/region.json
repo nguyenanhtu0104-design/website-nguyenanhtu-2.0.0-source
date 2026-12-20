@@ -1,10 +1,21 @@
 {
   "ten": "Thủ Thiêm",
   "region": "thu-thiem",
-  "neo": [10.775, 106.721],
+  "neo": [
+    10.775,
+    106.721
+  ],
   "models": {
-    "sarene-sala": [0.42, 0.77, 0.68],
-    "savila-sala": [0.94, 0.69, 0.39]
+    "sarene-sala": [
+      0.42,
+      0.77,
+      0.68
+    ],
+    "savila-sala": [
+      0.94,
+      0.69,
+      0.39
+    ]
   },
   "context": [
     "metropole-thu-thiem",
@@ -13,6 +24,7 @@
     "the-empire-city",
     "the-river-thu-thiem",
     "eco-smart-city",
-    "sala-dai-quang-minh"
+    "sala-dai-quang-minh",
+    "the-orbis"
   ]
 }

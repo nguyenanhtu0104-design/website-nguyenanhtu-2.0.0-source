@@ -127,6 +127,14 @@ for (const zone of categories.find(c => c.id === 'du-an-chon-loc').items) {
   }
 }
 for (const [slug, inv] of Object.entries(inventory)) {
+  // Explicit project-specific entries can be added to Tìm nhà without adding
+  // the subproject to the homepage's CH04 project row.
+  if (inv.timNha === true && !entries.some(e => e.slug === slug)) {
+    const regionSlug = inv.timNhaRegion;
+    if (!handbookArticles.has(slug) || !regionSlug || !handbookArticles.has(regionSlug))
+      throw Error('Tìm nhà: cần bài dự án và timNhaRegion hợp lệ cho ' + slug);
+    entries.push({slug, star: !!inv.timNhaStar, regionSlug});
+  }
   if (inv.nenTang && !entries.some(e => e.slug === slug)) {
     if (!nenTang[inv.nenTang]) throw new Error('data/project-inventory: nenTang lạ ' + inv.nenTang + ' ở ' + slug);
     entries.push({ slug, star: false, regionSlug: nenTang[inv.nenTang].bai });

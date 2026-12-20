@@ -284,5 +284,18 @@
     "updatedAt": null,
     "snapshotDate": null,
     "ghiChu": "Sa bàn riêng theo khung Nam Mekong, khối tháp theo đường bao căn trên mặt bằng tầng. 56 Sky Villa tầng 5–11 của hai tháp A, B. Giá, tình trạng căn chờ bảng hàng; vị trí khối chờ ghim từng tháp."
+  },
+  "the-orbis": {
+    "timNha": true,
+    "timNhaRegion": "vung-loi-thu-thiem",
+    "saBan": "vung-trung-tam",
+    "saBanTrang": "index.html#da=the-orbis",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null,
+    "ghiChu": "Chưa có bảng giá, bảng hàng và chính sách đủ điều kiện để dựng dữ liệu căn. Khối 3D dùng vị trí tham khảo của Metronas; không dùng để đo ranh hoặc khoảng cách."
   }
 }

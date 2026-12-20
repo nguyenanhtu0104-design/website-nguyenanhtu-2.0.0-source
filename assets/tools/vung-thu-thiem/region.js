@@ -220,9 +220,9 @@ window.createRegionUnits = function({getYaw=()=>0,state,gl,canvas,esc,daCua,moDu
   function html(d) {
     const inBook=plane && book?.id===d.id, unit=inBook && selected;
     const warning=error?`<p class="small" role="alert">${esc(error)}</p>`:'';
-    const links=`<div class="r-links"><a href="${esc(d.saBan)}" target="_top">Sa bàn riêng ↗</a>${d.profile?`<a href="/cam-nang/${esc(d.bai)}/" target="_top">Hồ sơ dự án ↗</a>`:''}</div>`;
+    const links=`<div class="r-links">${d.saBan?`<a href="${esc(d.saBan)}" target="_top">Sa bàn riêng ↗</a>`:''}${d.profile?`<a href="/cam-nang/${esc(d.bai)}/" target="_top">Hồ sơ dự án ↗</a>`:''}${(d.lienKet||[]).map(l=>`<a href="${esc(l.href)}" target="_top">${esc(l.ten)} ↗</a>`).join('')}</div>`;
     if(!inBook) return `<div class="r-panel"><h2>${esc(d.ten)}</h2><p class="mute small">${request?'Đang tải mặt bằng…':'Chọn tháp để xem tầng và căn ngay trên bản đồ.'}</p>${warning}
-      <div class="r-row">${d.toa.map(t=>`<button class="chip" data-r-tower="${esc(t.ten)}">Tháp ${esc(t.ten.toUpperCase())}</button>`).join('')}</div>
+      ${Array.isArray(d.toa)&&d.toa.length?`<div class="r-row">${d.toa.map(t=>`<button class="chip" data-r-tower="${esc(t.ten)}">Tháp ${esc(t.ten.toUpperCase())}</button>`).join('')}</div>`:''}
       <button class="btn block" data-dachon="${esc(d.id)}">${has('da:'+d.id)?'Bỏ yêu cầu giỏ hàng':'Hỏi giỏ hàng '+esc(d.ten)}</button>
       <p class="mute small">${esc(d.ghiKhoi)}</p>${links}</div>`;
     const {g,floor}=plane, type=unit && book.types[unit.type];
