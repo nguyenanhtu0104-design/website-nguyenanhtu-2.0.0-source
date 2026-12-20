@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.110.1 · 20/12/2026 — Chỉnh bố cục trang chủ
+
+- Đưa khối tác giả có ảnh lên trước 5 giá trị nội dung.
+- Bỏ mục “Hồ sơ dự án theo vùng” khỏi menu Nghiên cứu.
+
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
 ## 2.110.0 · 20/12/2026 — La bàn Bát trạch
