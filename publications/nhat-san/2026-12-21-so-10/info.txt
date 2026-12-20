@@ -3,4 +3,4 @@ so: 10
 ngay: 2026-12-21
 mo-ta: Từ bàn đàm phán đến công trường: thuế Việt–Mỹ, 7 công trình TP.HCM, hồ sơ Long Thành và 4 dự án nhà ở đáng theo dõi.
 trich-doan: Hai nước đã ký Tuyên bố chung, nhưng mức thuế nào đang áp dụng? Kỳ này đọc tiếp danh mục 7 công trình TP.HCM, tiến độ hồ sơ Long Thành và bốn dự án đáng theo dõi cuối năm.
-trang-thai: nhap
+trang-thai: cong-bo
