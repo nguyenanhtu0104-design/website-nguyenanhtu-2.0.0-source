@@ -269,6 +269,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-20 — Lấy Norton Park làm mẫu bắt buộc khi lập và rà hồ sơ dự án. Đọc [quy tắc Norton Park](docs/RULE-Norton-Park.md). Giữ bốn mục và toàn bộ công cụ chuyên biệt, trả về đúng đoạn đọc. Điểm tác giả tính theo 19 chỉ số.
 - 2026-12-20 — **2.111.0** Theo yêu cầu đưa The Orbis vào Tìm nhà: thêm cờ `timNha` và `timNhaRegion` cho project-inventory, giữ dự án con khỏi hàng dự án trên trang chủ. Sa bàn vùng chỉ dùng footprint/vị trí minh họa nếu chưa có tổng mặt bằng được khớp; không tạo giá, tình trạng căn hoặc dữ liệu giao dịch khi chưa có nguồn.
 - 2026-12-20 — **2.110.0** Bát trạch mặc định tắt. Dùng cùng chuẩn Bắc địa lý với sa bàn. Tách hướng camera, hướng đo theo hai điểm và hướng nhập tay. Không tự gán hướng cửa theo khối tháp. Đổi căn phải bỏ phép đo cũ. Không đưa năm sinh và giới tính vào URL, lưu trữ trình duyệt hay dữ liệu tư vấn.
 - 2026-12-20 — **2.109.4** Dùng kinh tuyến trên nền bản đồ làm chuẩn Bắc địa lý. Góc đặt tháp chỉ xoay hình học và mặt bằng. Giữ hướng nhìn khi chuyển dự án và tầng trên nền chung.
@@ -510,7 +511,7 @@ Blanca City là bản mẫu. Dự án sau sao chép khung `assets/tools/casa-bla
 
 ### 18.x Mẫu nhập đánh giá (Tú gửi kèm khi hoàn thiện dự án)
 - Mẫu trắng: `docs/mau-nhap-lieu/Mau-nhap-danh-gia-du-an.docx` (tạo lại bằng `node docs/mau-nhap-lieu/gen.js` từ `data.json`).
-- Phần 1 (SWOT + Thang điểm 1–5, 19 chỉ số) → đưa vào bài dự án trong `content/articles/<slug>.html` (khối `swot-grid` và danh sách thang điểm; tự tính TB nhóm và tổng = TB 6 tiêu chí).
+- Phần 1 (SWOT + Thang điểm 1–5, 19 chỉ số) → đưa vào bài dự án trong `content/articles/<slug>.html` (khối `swot-grid` và danh sách thang điểm; tính trung bình từng nhóm và tổng bằng trung bình cộng 19 chỉ số như Norton Park).
 - Phần 2 (29 thẻ) → `data/danh-gia/du-an.json`: cột Dữ kiện → `the.<id>.duKien` (qua lint trung lập); Điểm/Nhận xét → `chuyenGia.the.<id>.{s,nx}`; ô "Có, công bố" → `duyet:true`, ngược lại `duyet:false`.
 - Ô trống: Claude bổ sung từ hồ sơ/bài web, liệt kê để Tú duyệt; không tự chấm điểm thay Tú.
 
