@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.112.1 · 21/12/2026 — Norton Park, mục Chi tiết
+
+- Bổ sung biểu đồ diện tích, giá B2, bảng tham khảo riêng cho B1 và B3 cùng 5 tiến độ thanh toán.
+- Liên kết mặt bằng, bảng tính, Tìm nhà và sa bàn theo mã căn. Lưu vị trí đọc và mục đang mở khi đi từ bài Norton Park.
+- Đồng bộ mã tầng 12A, 12B, diện tích và cách làm tròn với sa bàn. Cho phép nhập tay khi thiếu giá.
+- Kiểm tra bằng `node tests/norton-park.mjs`. Việc mô phỏng đường dẫn chưa kiểm tra thao tác trực tiếp trên giao diện 3D và in PDF.
+
 ## 2.111.0 · 20/12/2026 — The Orbis: khôi phục hồ sơ và mở từ Tìm nhà
 
 - Bổ sung bài The Orbis với cấu trúc tháp, khối đế, tầng tiện ích và bảng diện tích căn theo hồ sơ đã nhận; công bố bài và giữ bài con khỏi hàng dự án trên trang chủ.

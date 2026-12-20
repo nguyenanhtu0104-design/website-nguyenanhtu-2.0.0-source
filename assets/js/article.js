@@ -75,6 +75,7 @@ window.exportPanelToPdf=function(){
   if(!w){alert('Lỗi: Bật popup blocker');return;}
   var cssHref=(document.querySelector('link[rel=stylesheet][href*="main.css"]')||{}).href;
   var clone=pBody.cloneNode(true), urls=[];
+  clone.querySelectorAll('.np-detail details').forEach(function(d){ d.open=true; });
   clone.querySelectorAll('img').forEach(function(i){i.removeAttribute('loading');i.removeAttribute('srcset');i.removeAttribute('sizes');i.src=i.src;urls.push(i.src);});
   /* Tải trước ảnh ở cửa sổ chính (kể cả ảnh lazy chưa hiện) để bản in có đủ ảnh */
   var preload=Promise.all(urls.map(function(u){return new Promise(function(res){var im=new Image();im.onload=im.onerror=res;im.src=u;});}));

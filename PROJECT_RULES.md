@@ -269,6 +269,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-21 — **2.112.1** Khi sửa Norton Park, chạy `node tests/norton-park.mjs` để kiểm tra mã căn, diện tích, giá theo phương thức và điều hướng. Số căn theo thiết kế không thể hiện tình trạng còn bán.
 - 2026-12-20 — Lấy Norton Park làm mẫu bắt buộc khi lập và rà hồ sơ dự án. Đọc [quy tắc Norton Park](docs/RULE-Norton-Park.md). Giữ bốn mục và toàn bộ công cụ chuyên biệt, trả về đúng đoạn đọc. Điểm tác giả tính theo 19 chỉ số.
 - 2026-12-20 — **2.111.0** Theo yêu cầu đưa The Orbis vào Tìm nhà: thêm cờ `timNha` và `timNhaRegion` cho project-inventory, giữ dự án con khỏi hàng dự án trên trang chủ. Sa bàn vùng chỉ dùng footprint/vị trí minh họa nếu chưa có tổng mặt bằng được khớp; không tạo giá, tình trạng căn hoặc dữ liệu giao dịch khi chưa có nguồn.
 - 2026-12-20 — **2.110.0** Bát trạch mặc định tắt. Dùng cùng chuẩn Bắc địa lý với sa bàn. Tách hướng camera, hướng đo theo hai điểm và hướng nhập tay. Không tự gán hướng cửa theo khối tháp. Đổi căn phải bỏ phép đo cũ. Không đưa năm sinh và giới tính vào URL, lưu trữ trình duyệt hay dữ liệu tư vấn.

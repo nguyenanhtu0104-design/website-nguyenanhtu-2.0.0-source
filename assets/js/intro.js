@@ -3,6 +3,9 @@
 'use strict';
 var box=document.getElementById('introClip'); if(!box) return;
 var root=document.documentElement,v=box.querySelector('video'),bar=box.querySelector('.intro-bar'),skip=box.querySelector('.intro-skip'),done=false;
+if(root.classList.contains('theme-norton-park') && (/^#sec-0[1-4]$/.test(location.hash) || new URLSearchParams(location.search).has('np'))){
+  root.classList.remove('intro-on'); box.remove(); return;
+}
 function finish(){
   if(done) return; done=true;
   box.classList.add('is-out'); root.classList.remove('intro-on');

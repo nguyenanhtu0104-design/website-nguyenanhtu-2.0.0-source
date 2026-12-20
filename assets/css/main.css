@@ -1135,3 +1135,54 @@ html[data-nat-theme=light] .nat-author .author-panel{color:#ece6da}
  html[data-nat-theme=dark] #pBody p[style*="var(--muted)"]>strong[style]{color:#e79b86!important}
  html[data-nat-theme=dark] #pBody :is(.p-hubline a,.p-tl-dot,.p-tl-yr){color:#e5bf75}
 }
+
+/* Hồ sơ Norton Park · mục 02 */
+.np-detail{--np-ink:var(--text,#f9ead6);--np-edge:var(--border-2,#636553);--np-accent:var(--pc,#e6c58f);color:var(--np-ink);font-variant-numeric:tabular-nums;line-height:1.55;min-width:0}
+.np-detail p,.np-detail small{font-size:14px;line-height:1.6;color:var(--text-2,#e3dac9);margin:7px 0}
+.np-detail h4{font:700 22px/1.25 'Cormorant Garamond',Georgia,serif;color:var(--np-ink);margin:4px 0}
+.np-label{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--np-accent)}
+.np-facts,.np-steps,.np-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.np-facts{border-block:1px solid var(--np-edge);padding-block:14px;text-align:center;font-size:13px}
+.np-facts b{display:block;font:700 clamp(21px,5.5vw,30px)/1.25 'Cormorant Garamond',Georgia,serif;color:var(--np-accent)}
+.np-facts span+span{border-left:1px solid var(--np-edge)}
+.np-chart,.np-method{margin:16px 0;padding:clamp(12px,3vw,22px);border:1px solid var(--np-edge);border-radius:12px;background:rgba(233,216,178,.045)}
+.np-bar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin:15px 0;font-size:14px}
+.np-bar b,.np-bar small{text-align:right;white-space:nowrap;margin:0}
+.np-bar b{color:var(--np-accent)}
+.np-bar>i,.np-track{overflow:hidden;border-radius:5px;background:rgba(135,135,110,.24);display:flex;height:7px}
+.np-bar i i{border-radius:inherit;background:#b4c49a}
+.np-b2 .np-bar i i{background:#dfbb80}
+.np-detail details{overflow-x:auto;border-top:1px solid var(--np-edge);padding:0 2px;overflow-wrap:break-word}
+.np-detail summary{cursor:pointer;padding:14px 0;color:var(--np-accent);font-size:14px;font-weight:600}
+.np-detail summary:hover,.np-links a:hover{text-decoration:underline}
+.np-table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+.np-table td,.np-table th{padding:10px 3px;border-top:1px solid var(--np-edge)}
+.np-table th{font-weight:500}
+.np-table th:first-child{text-align:left}
+.np-table thead th{color:var(--np-accent);font-size:12px}
+.np-method strong{font-size:15px}
+.np-track{height:12px;margin-top:12px;gap:0}
+.np-track i:nth-child(1){background:#e5bf82}
+.np-track i:nth-child(2){background:#a9bb93}
+.np-track i:nth-child(3){background:#93b6c3}
+.np-track i:nth-child(4){background:#d89982}
+.np-steps{grid-template-columns:repeat(4,1fr);font-size:12px}
+.np-steps b{display:block;font-size:18px}
+.np-steps b:before{content:"";display:inline-block;border-radius:50%;width:8px;height:8px;background:#e5bf82;margin-right:5px}
+.np-steps span:nth-child(2) b:before{background:#a9bb93}
+.np-steps span:nth-child(3) b:before{background:#93b6c3}
+.np-steps span:nth-child(4) b:before{background:#d89982}
+.np-links{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+#pBody .np-links a{display:flex;align-items:center;justify-content:space-between;padding:14px;gap:5px;font-size:14px;font-weight:700;background:#e6c58f;color:#292e22;border-radius:9px;text-decoration:none}
+#pBody .np-links a+a{background:transparent;color:var(--np-accent);border:1px solid currentColor}
+.np-links a span{font-size:20px}
+.np-detail :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:520px){
+ .np-links{grid-template-columns:1fr}
+ .np-steps{grid-template-columns:1fr 1fr}
+ .np-table{font-size:12px}
+ .np-bar,.np-bar small,.np-facts{font-size:12px}
+ .np-bar{column-gap:4px}
+ .np-table th,.np-table td{padding:8px 2px}
+}
+@media print{.np-method,.np-bar,.np-chart{break-inside:avoid}.np-links{display:none}.np-detail{print-color-adjust:exact}}

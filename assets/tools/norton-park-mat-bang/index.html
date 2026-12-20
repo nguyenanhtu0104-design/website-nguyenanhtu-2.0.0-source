@@ -86,12 +86,25 @@ td{padding:8px 10px;border-top:1px solid var(--bd)}
 .floorfn div{background:var(--pn2);border:1px solid var(--bd);border-radius:9px;padding:10px 13px;font-size:13px}
 .floorfn b{display:block;color:var(--gd);font-size:11px;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:3px}
 @media print{.chips,.top,.zbtn{display:none}}
+
+.np-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0 0 14px;border-bottom:1px solid #92846866}
+.np-nav a{display:inline-flex;align-items:center;min-height:44px;color:#f3d7a5;font-size:14px;text-decoration:none;font-weight:600}
+.np-nav a[hidden]{display:none}
+.np-nav a:hover{text-decoration:underline}
+@media print{.np-nav{display:none}}
+#np-picker{margin:16px 0}
+.np-pick{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px}
+.np-pick label{min-width:0;font-size:13px}
+.np-pick select{width:100%;padding:8px 4px;min-height:44px;background:#313529;border:1px solid #9a9777;color:#fff;font:inherit;border-radius:6px;display:block}
+#np-info{margin:14px 0 4px;font-size:14px}
+#np-picker nav{margin:0;border:0}
 </style>
+<script defer src="/assets/js/norton-park.js?v=2.112.1"></script>
 </head>
 <body>
 <div class="strip" aria-hidden="true"></div>
 <div class="wrap">
-  <div class="top"><a href="/cam-nang/norton-park/">← Quay lại bài Norton Park</a><a href="/assets/tools/norton-park-bang-tinh/" target="_blank" rel="noopener">Bảng tính thanh toán →</a></div>
+<nav class="np-nav" aria-label="Công cụ Norton Park"><a href="/cam-nang/norton-park/#sec-02">← Về bài Norton Park</a><a href="/assets/tools/norton-park-bang-tinh/">Bản tính mẫu</a><a href="/tim-nha/#norton-park">Giỏ hàng</a><a href="/assets/tools/norton-park-sa-ban/index.html">Sa bàn 3D</a></nav>
   <h1>Norton Park<em>Mặt bằng tầng &amp; mẫu căn · Phân khu B (Pulse Forest)</em></h1>
   <p class="lead">Chọn loại căn để thấy các căn đó nằm ở đâu trên mặt bằng từng tầng, kèm layout nội thất, diện tích, hướng cảnh quan và các mã căn tương đương. Cuối trang là toàn bộ tiện ích cộng đồng của Phân khu B.</p>
   <div class="facts" aria-label="Số liệu Phân khu B">
@@ -108,7 +121,16 @@ td{padding:8px 10px;border-top:1px solid var(--bd)}
   <div class="lbl">Chuẩn sống đặc tuyển (số lượng giới hạn)</div>
   <div class="chips" id="gS" role="group" aria-label="Loại căn đặc tuyển"></div>
 
-  <div class="grid">
+  <div id="np-picker" class="card" hidden>
+  <div class="np-pick">
+    <label>Tháp<select id="np-tower"></select></label>
+    <label>Tầng<select id="np-floor"></select></label>
+    <label>Căn<select id="np-unit"></select></label>
+  </div>
+  <p id="np-info" role="status"></p>
+  <nav class="np-nav" aria-label="Xem căn đã chọn"><a href="/assets/tools/norton-park-bang-tinh/">Tính giá căn →</a><a href="/assets/tools/norton-park-sa-ban/index.html">Xem căn trên 3D →</a></nav>
+</div>
+<div class="grid">
     <section class="card" aria-label="Mặt bằng tầng">
       <div class="lbl" style="margin-top:0">Mặt bằng tầng</div>
       <div class="chips" id="floors" role="group" aria-label="Chọn tầng"></div>
@@ -364,6 +386,51 @@ AMF.forEach(function(f){var b=mk('button','chip sm',f[1]);b.type='button';b.data
 $('amF').firstChild.click();
 
 selectG(G[2],false);
+// Dùng đúng mẫu và mã tầng của sa bàn, kể cả 12A và 12B.
+document.addEventListener('DOMContentLoaded',async()=>{
+  const picker=$('np-picker'), tower=$('np-tower'), floor=$('np-floor'), unit=$('np-unit');
+  const read=async name=>{const r=await fetch('../norton-park-sa-ban/'+name+'.json');if(!r.ok)throw Error(name);return r.json()};
+  try{
+    const [stock,plans]=await Promise.all([read('can-ho'),read('layout')]);
+    const keys=new Map();
+    for(const layout of plans.khu.b){
+      const k=Object.keys(F).find(k=>F[k].img==='mau-'+layout.id);
+      for(const type of layout.mau)keys.set(type,k);
+    }
+    const group=t=>FL[t==='12A'||t==='12B'?4:+t<=3?+t-1:+t<10?3:+t<=15?4:+t%2?6:5][0];
+    const all=stock.can.filter(c=>keys.get(c.mau));
+    function options(el,values,desired){
+      el.replaceChildren(...[...new Set(values)].map(x=>new Option(x,x)));
+      if(values.includes(desired))el.value=desired;
+    }
+    function pick(preferred){
+      const rows=all.filter(c=>keys.get(c.mau)===st.f && group(c.tang)===st.fl);
+      options(tower,rows.map(c=>c.toa),preferred?.toa||tower.value);
+      const inTower=rows.filter(c=>c.toa===tower.value);
+      options(floor,inTower.map(c=>c.tang),preferred?.tang||floor.value);
+      const onFloor=inTower.filter(c=>c.tang===floor.value);
+      options(unit,onFloor.map(c=>c.ma),preferred?.ma||unit.value);
+      const selected=onFloor.find(c=>c.ma===unit.value);
+      for(const el of [tower,floor,unit])el.disabled=!selected;
+      $('np-info').textContent=selected?selected.mau+' · Tim tường '+fmt(selected.timTuong)+' m² · Thông thủy '+fmt(selected.thongThuy)+' m²'+(selected.gia?'':' · Chưa có giá, nhập tay trong bảng tính.'):'Mẫu này không có trong nhóm tầng đã chọn. Hãy chọn mẫu hoặc nhóm tầng khác.';
+      picker.querySelectorAll('nav a').forEach(a=>a.hidden=!selected);
+      window.NortonRoute?.update(selected?.ma);
+    }
+    const initial=all.find(c=>c.ma===new URLSearchParams(location.search).get('can'));
+    if(initial){
+      const key=keys.get(initial.mau);
+      st.fl=group(initial.tang);selectG(G.find(g=>g.fam.includes(key)),false);st.f=key;showFam();
+    }
+    picker.hidden=false;pick(initial);
+    for(const el of [tower,floor,unit])el.onchange=()=>pick();
+    document.addEventListener('click',e=>{
+      if(e.target.closest('[data-g],[data-k],[data-f]'))pick();
+    });
+  }catch{
+    picker.hidden=false;picker.querySelector('.np-pick').hidden=true;
+    $('np-info').textContent='Chưa tải được danh sách căn. Bạn vẫn có thể xem các mẫu và nhập mã trong bảng tính.';
+  }
+});
 })();
 </script>
 <script src="/assets/js/zoom.js"></script>

@@ -33,6 +33,7 @@ function related(p,key){
  const nav=el('tnLinks');if(!nav)return;
  const anchor=(title,url)=>{const a=node('a',title);a.href=url;return a};
  const links=[];
+ if(key==='norton-park')links.push(anchor('Bản tính mẫu','/assets/tools/norton-park-bang-tinh/'),anchor('Mặt bằng','/assets/tools/norton-park-mat-bang/'));
  if(p.map)links.push(anchor(p.map.approx?'Vị trí ước lượng':'Vị trí và metro',p.map.href));
  if(p.regionStatus==='published')links.push(anchor(p.region,'/cam-nang/'+p.regionSlug+'/'));
  for(const d of p.developers||[])links.push(anchor(d.name,'/cam-nang/'+d.slug+'/'));
@@ -118,7 +119,24 @@ function paint(){
  if(p.inventoryUrl)a.href=p.inventoryUrl;else a.removeAttribute('href');
  a.textContent=isCalculator(p)?'Bảng tính dự án ↗':'Mở giỏ hàng gốc ↗';
  el('invMissing').textContent=p.inventoryUrl&&!isCalculator(p)?'':'Chưa có giỏ hàng được xác nhận.';
- const sb=showroom(p),frame=el('blancaFrame');
+ let sb=showroom(p);
+ const frame=el('blancaFrame');
+ let back=el('np-back');
+ if(back)back.hidden=slug!=='norton-park';
+ if(slug==='norton-park' && sb){
+  if(!window.NortonRoute) import('./norton-park.js?v=2.112.1');
+  const scene=new URL(sb,location.origin), q=new URLSearchParams(location.search);
+  const code=q.get('can');
+  if(/^B[123][.](?:[1-9]|1[0-9]|12[AB])[.][1-9]\d?$/.test(code)) scene.hash='can='+code;
+  for(const k of ['pt','np'])if(q.has(k))scene.searchParams.set(k,q.get(k));
+  sb=scene.pathname+scene.search+scene.hash;
+  if(!back){
+   back=node('a','← Về bài Norton Park');back.id='np-back';back.href='/cam-nang/norton-park/#sec-02';
+   el('selectedProject').prepend(back);
+  }
+  back.textContent='← Về bài Norton Park'+(scene.hash?' · '+code:'');
+  el('invMissing').textContent='645 căn theo thiết kế. Chưa có xác nhận tình trạng từng căn.';
+ }
  el('blancaZones').hidden=!sb;
  frame.hidden=!sb||p.saBan==='vung-thu-thiem';
  if(frame.hidden)frame.removeAttribute('src');

@@ -387,11 +387,18 @@ table.sched tbody td:nth-child(2){color:rgba(255,255,255,.7);font-size:12px}
 .rum-row button.on{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:var(--navy);border-color:transparent}
 .rum-n{font-size:11px;color:var(--mut);line-height:1.6;margin-top:8px}
 @media(max-width:640px){.rum-row{grid-template-columns:1fr 1fr}.rum-row .k{grid-column:1/-1}.rum-row button{grid-column:1/-1}}
+
+.np-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0 0 14px;border-bottom:1px solid #92846866}
+.np-nav a{display:inline-flex;align-items:center;min-height:44px;color:#f3d7a5;font-size:14px;text-decoration:none;font-weight:600}
+.np-nav a:hover{text-decoration:underline}
+@media print{.np-nav{display:none}}
 </style>
+<script defer src="/assets/js/norton-park.js?v=2.112.1"></script>
 </head>
 <body>
 <div class="wrap">
 
+<nav class="np-nav" aria-label="Công cụ Norton Park"><a href="/cam-nang/norton-park/#sec-02">← Về bài Norton Park</a><a href="/assets/tools/norton-park-mat-bang/">Mặt bằng</a><a href="/tim-nha/#norton-park">Giỏ hàng</a><a href="/assets/tools/norton-park-sa-ban/index.html">Sa bàn 3D</a></nav>
 <!-- HEADER -->
 <div class="hdr">
   <div class="hdr-badge">Norton Park · Bảng Tính Thanh Toán</div>
@@ -582,8 +589,9 @@ const PU={"3":{"B3":{"1":["B1.3a",72.46,66.8,65.41,13.42],"5":["C1.1a",95.36,88.
 const GM={"1": {"img": "T1", "name": "Tầng 1", "floors": [1], "rep": 1}, "2": {"img": "T2", "name": "Tầng 2", "floors": [2], "rep": 2}, "3": {"img": "T3", "name": "Tầng 3", "floors": [3], "rep": 3}, "49": {"img": "P49", "name": "Tầng 4–9", "floors": [4, 5, 6, 7, 8, 9], "rep": 5}, "1015": {"img": "P1015", "name": "Tầng 10–15", "floors": [10, 11, 12, 13, 14, 15], "rep": 12}, "1618": {"img": "P1618", "name": "Tầng 16 & 18", "floors": [16, 18], "rep": 16}, "1719": {"img": "P1719", "name": "Tầng 17 & 19", "floors": [17, 19], "rep": 17}};
 function bedOf(ty){const k=ty.split('.')[0];let b='';if(k==='ST1')b='Studio';else if(k[0]==='A')b='1PN+';else if(k==='B2')b='2PN+';else if(k[0]==='B')b='2PN';else if(k[0]==='C')b='3PN';else if(k[0]==='D')b='Duplex';return b+(/\.PES/.test(ty)?' sân vườn':'');}
 function grpOf(f){return f===1?'1':f===2?'2':f===3?'3':f<=9?'49':f<=15?'1015':(f===16||f===18)?'1618':'1719';}
+const floorLabel=f=>f===13?'12A':f===14?'12B':String(f);
 function parseCode(v){
-  const raw=String(v).toUpperCase().replace(/\s+/g,'');
+  const raw=String(v).toUpperCase().replace(/\s+/g,'').replace(/^(B[123][.\-_/])12([AB])(?=[.\-_/])/,(_,t,s)=>t+(s==='A'?13:14));
   const m=raw.match(/^(B[123])[.\-_/]?(\d{1,2})[.\-_/]?(\d{1,2})$/);
   if(!m)return null;let a=m[2],b=m[3];
   const rest=raw.slice(2);
@@ -600,8 +608,33 @@ function planHTML(g,sel){
 }
 function showPlan(g){CURG=g;const v=$('codeInp').value.trim();const pc_=parseCode(v);
   const sel=(pc_&&grpOf(pc_.fl)===g)?pc_:null;$('map-box').innerHTML=planHTML(g,sel);}
-function pickMap(g,t,n){const fl=GM[g].floors.includes(LASTFL)?LASTFL:GM[g].rep;$('codeInp').value=`${t}.${fl}.${n}`;onCode($('codeInp').value);}
+function pickMap(g,t,n){const fl=GM[g].floors.includes(LASTFL)?LASTFL:GM[g].rep;$('codeInp').value=`${t}.${floorLabel(fl)}.${n}`;onCode($('codeInp').value);}
+// Dùng giá cùng kỳ của sa bàn. Giá minh họa hoặc giá của căn trước không đi theo mã mới.
+let stock;
+function clearReference(){
+  st.stock=null;st.sample=false;st.rumPick=null;st.price=0;st.ppm=0;st.priceManual=true;
+  $('ppmInp').value='';syncPrice();
+}
+async function quote(code){
+  const seq=++st.seq;
+  try{
+    stock ||= fetch('../norton-park-sa-ban/can-ho.json').then(r=>{if(!r.ok)throw Error();return r.json()});
+    const data=await stock;
+    if(seq!==st.seq || st.unit!==code || !st.loc || st.price || st.ppm)return;
+    const unit=data.can.find(c=>c.ma===code);
+    if(!unit?.gia || unit.timTuong!==st.area){
+      $('price-note').textContent='Chưa có giá tham chiếu cho căn này. Vui lòng nhập đơn giá hoặc giá căn.';
+      return;
+    }
+    st.stock=unit.gia/1.12;
+    st.price=r(st.stock-r(st.stock*st.ckPT[0]));
+    syncPrice();recalc();
+  }catch{stock=null;if(seq===st.seq && !st.price)$('price-note').textContent='Chưa tải được bảng giá. Bạn có thể nhập giá tay.'}
+}
 function onCode(v){
+  st.seq++;st.mau=null;st.unit='';st.area=0;st.type='';
+  for(const id of ['unitInp','areaInp','typeInp'])$(id).value='';
+  clearReference();window.NortonRoute?.update('');recalc();
   const info=$('code-info'),pc_=parseCode(v);st.loc=null;rumClear();
   const hint='Nhập mã căn dạng <b>Tháp.Tầng.Căn</b>, ví dụ <b>B2.5.3</b> hoặc <b>B1.12.4</b> (tháp B1/B2/B3, tầng 1–19). Hoặc bấm vào chấm trên mặt bằng.';
   if(!v.trim()){info.innerHTML=hint;$('map-box').innerHTML=planHTML(CURG,null);return;}
@@ -611,7 +644,7 @@ function onCode(v){
   const r=(PU[g][pc_.t]||{})[pc_.n];
   if(!r){info.innerHTML=`<span style="color:#ff9f8a">Không có căn ${pc_.t}.${pc_.fl}.${pc_.n} trên mặt bằng ${GM[g].name} (tầng này không có căn hộ số ${pc_.n} ở tháp ${pc_.t}).</span>`;$('map-box').innerHTML=planHTML(g,null);return;}
   LASTFL=pc_.fl;
-  const code=`${pc_.t}.${pc_.fl}.${pc_.n}`;
+  const code=`${pc_.t}.${floorLabel(pc_.fl)}.${pc_.n}`;
   const dup=r.length>5,A=dup?+(r[1]+r[5]).toFixed(2):r[1],Us=dup?+(r[2]+r[6]).toFixed(2):r[2];
   const bed=bedOf(r[0]);
   st.unit=code;$('unitInp').value=code;
@@ -619,17 +652,17 @@ function onCode(v){
   st.area=A;$('areaInp').value=String(A).replace('.',',');
   st.loc={x:r[3],y:r[4],img:PLANIMG[GM[g].img],plan:GM[g].name,use:Us,levels:dup?`Tầng dưới ${r[1].toLocaleString('vi-VN')} m² · Tầng trên ${r[5].toLocaleString('vi-VN')} m²`:''};
   const nf=x=>x.toLocaleString('vi-VN',{minimumFractionDigits:2});
-  info.innerHTML=`Căn <b>${code}</b> · Tháp <b>${pc_.t}</b> · Tầng <b>${pc_.fl}</b><br>Loại: <b>${bed}</b> (${r[0]})<br>Diện tích sàn (tim tường): <b>${nf(A)} m²</b><br>Diện tích sử dụng: <b>${nf(Us)} m²</b>`
+  info.innerHTML=`Căn <b>${code}</b> · Tháp <b>${pc_.t}</b> · Tầng <b>${floorLabel(pc_.fl)}</b><br>Loại: <b>${bed}</b> (${r[0]})<br>Diện tích sàn (tim tường): <b>${nf(A)} m²</b><br>Diện tích sử dụng: <b>${nf(Us)} m²</b>`
    +(dup?`<br><span style="font-size:12px">Duplex: tầng dưới ${nf(r[1])} m² + tầng trên ${nf(r[5])} m²</span>`:'')
    +`<br><span style="font-size:11px;color:var(--mut)">Theo mặt bằng ${GM[g].name} (leaflet CĐT). Diện tích sàn được dùng nhân với đơn giá.</span>`;
   $('map-box').innerHTML=planHTML(g,pc_);
-  rumSet(r[0],pc_.t,A);
+  rumSet(r[0],pc_.t,A);quote(code);
   autoPrice();recalc();
 }
 function setMode(m){
   document.querySelectorAll('#mode-sw .opt-btn').forEach((b,j)=>b.classList.toggle('active-ck',(j===0)===(m==='mau')));
   $('mode-mau').style.display=m==='mau'?'':'none';$('mode-code').style.display=m==='code'?'':'none';rumClear();
-  if(m==='code'&&!$('codeInp').value)onCode('');
+  if(m==='code')onCode($('codeInp').value);else onMau($('mauSel').value);
 }
 // ── GIÁ MIN – MAX THEO LOẠI CĂN (bảng giá rumor, chưa phải báo giá chính thức của CĐT) ──
 // Đơn vị: tỷ đồng · giá SAU CK 6% (CK PT 01 5% + booking sớm 1%), TRƯỚC VAT & KPBT · chưa gồm CK mở bán · không gồm căn sân vườn · bàn giao hoàn thiện
@@ -684,7 +717,7 @@ function rumSet(code,tower,area){
 }
 function rumMode(m){st.rumMode=m;if(m==='tay')st.rumPick=null;rumRender();if(st.rumPick!=null)applyRum(st.rumPick);}
 function rumTower(t){if(st.rum&&st.rum.tws.includes(t)){st.rum.tw=t;rumRender();if(st.rumPick!=null)applyRum(st.rumPick);}}
-function applyRum(i){
+function applyRum(i){st.seq++;st.stock=null;
   const R=st.rum;if(!R||!R.cat||st.rumMode==='tay')return;
   const c=rumCalc(R.tw,R.cat,R.area);
   st.rumPick=i;st.ppm=c.inp[i];$('ppmInp').value=fmtS(c.inp[i]);
@@ -716,9 +749,10 @@ function rumRender(){
 }
 // ── MẪU CĂN ──
 function onMau(v){
+  st.seq++;clearReference();st.unit='';$('unitInp').value='';window.NortonRoute?.update('');
   const u=UNITS.find(x=>x.code===v);st.mau=u||null;st.loc=null;rumClear();
   const im=$('lay-img'),inf=$('lay-info');
-  if(!u){im.innerHTML='<div class="ph">Chọn mẫu căn để xem layout</div>';inf.textContent='Chọn mẫu để tự điền loại căn & diện tích tim tường. Sau đó nhập đơn giá/m² như cũ, hoặc chọn cách tính giá rumor min – max.';recalc();return;}
+  if(!u){st.area=0;st.type='';$('areaInp').value=$('typeInp').value='';im.innerHTML='<div class="ph">Chọn mẫu căn để xem layout</div>';inf.textContent='Chọn mẫu để tự điền loại căn & diện tích tim tường. Sau đó nhập đơn giá/m² như cũ, hoặc chọn cách tính giá rumor min – max.';recalc();return;}
   im.innerHTML=`<img src="${u.img}" alt="Layout ${u.code}">`;
   const n=x=>x.toLocaleString('vi-VN',{minimumFractionDigits:2});
   inf.innerHTML=`Mẫu <b>${u.code}</b> · ${u.name}<br>Phòng: <b>${u.rooms}</b><br>Diện tích sàn (tim tường): <b>${n(u.floor)} m²</b><br>Diện tích sử dụng: <b>${n(u.use)} m²</b>`
@@ -729,7 +763,7 @@ function onMau(v){
   autoPrice();recalc();
 }
 // ── STATE ──
-const st={unit:'',type:'',area:0,ppm:0,price:3_000_000_000,priceManual:true,sample:true,
+const st={stock:null,seq:0,unit:'',type:'',area:0,ppm:0,price:3_000_000_000,priceManual:true,sample:true,
   vat:.10,kpbt:.02,ckPT:[.05,.01,.02,.10,0],pt:0,bk:true,ev:true,ex:true,mau:null,loc:null,rum:null,rumPick:null,rumMode:'tay'};
 
 // ── INPUTS ──
@@ -737,7 +771,8 @@ function autoPriceValue(){return (st.area>0&&st.ppm>0)?r(st.ppm*st.area):0;}
 function syncPrice(){
   $('priceInp').value=st.price?st.price.toLocaleString('vi-VN'):'';
     let note;
-  if(st.sample) note='Giá minh họa — thay bằng giá thực tế của căn';
+  if(st.stock)note=(towerNow()==='B2'?'B2 · Giá trung bình dự kiến':'B1/B3 · Giá thị trường thấp nhất, chưa xác nhận')+' · 13/12/2026. Giá nhập đã trừ chiết khấu PT 01, chưa trừ ưu đãi mở bán và chưa gồm VAT, phí bảo trì.';
+  else if(st.sample) note='Giá minh họa — thay bằng giá thực tế của căn';
   else if(!st.priceManual&&st.area>0&&st.ppm>0) note=`= ${fmtS(st.ppm)} × ${st.area.toLocaleString('vi-VN')} m² · sửa tay để ghi đè`;
   else if(st.priceManual&&st.area>0&&st.price>0) note=`Giá nhập tay · tương đương ${fmtS(st.price/st.area)} đ/m²`;
   else note='Nhập trực tiếp, hoặc nhập diện tích + giá/m² để tự tính';
@@ -748,11 +783,11 @@ function autoPrice(){
   syncPrice();
 }
 document.addEventListener('DOMContentLoaded',()=>{$('mauSel').innerHTML+=UNITS.map(u=>`<option value="${u.code}">${u.name} — ${u.code} · ${u.floor.toLocaleString('vi-VN')} m²</option>`).join('');});
-function onUnit(el){st.unit=el.value.trim().toUpperCase();recalc();}
+function onUnit(el){st.seq++;st.stock=null;st.unit=el.value.trim().toUpperCase();recalc();}
 function onType(el){st.type=el.value.trim();recalc();}
-function onArea(el){st.area=parseDec(el.value);if(st.rum&&st.rum.cat)st.rum.area=st.area;autoPrice();rumRender();recalc();}
-function onPPM(el){st.rumPick=null;rumRender();const v=parseNum(el.value);st.ppm=v;el.value=v?v.toLocaleString('vi-VN'):'';autoPrice();recalc();}
-function onPrice(el){
+function onArea(el){st.seq++;st.stock=null;st.area=parseDec(el.value);if(st.rum&&st.rum.cat)st.rum.area=st.area;autoPrice();rumRender();recalc();}
+function onPPM(el){st.seq++;st.stock=null;st.rumPick=null;rumRender();const v=parseNum(el.value);st.ppm=v;el.value=v?v.toLocaleString('vi-VN'):'';autoPrice();recalc();}
+function onPrice(el){st.seq++;st.stock=null;
   const v=parseNum(el.value); st.sample=false;st.rumPick=null;rumRender();
   if(v){st.price=v;st.priceManual=true;el.value=v.toLocaleString('vi-VN');}
   else{st.priceManual=false;st.price=autoPriceValue();}
@@ -772,7 +807,7 @@ function setEX(on){st.ex=on;mark('grp-ex',on);rumRender();recalc();}
 // tòa đang xem: theo giá tham khảo hoặc theo mã căn đã nhập; '' = chưa xác định
 function towerNow(){if(st.rum&&st.rum.tw)return st.rum.tw;const m=/^B[123]/.exec(st.unit||'');return m?m[0]:'';}
 const exOn=()=>st.ex&&towerNow()!=='B1';
-function onCKPT(el,i){st.ckPT[i]=Math.min(Math.max(parseDec(el.value),0),50)/100;recalc();}
+function onCKPT(el,i){st.ckPT[i]=Math.min(Math.max(parseDec(el.value),0),50)/100;if(i===0&&st.stock){st.price=r(st.stock-r(st.stock*st.ckPT[0]));syncPrice()}recalc();}
 
 function setPT(i){
   st.pt=i;var lp=document.getElementById("leadPt");if(lp)lp.value=i+1;
@@ -788,14 +823,14 @@ function compute(pt){
   // Giá nhập = giá PT 01 sau CK PT 01 (chưa VAT/KPBT, chưa booking) → suy ngược giá niêm yết
   const p1=Math.min(st.ckPT[0],.99),byUnit=(!st.priceManual&&st.ppm>0&&st.area>0&&p1>0);
   const unitList=byUnit?r(st.ppm/(1-p1)):0;   // đơn giá niêm yết/m² = đơn giá nhập ÷ (1 − CK PT01)
-  const L=byUnit?r(unitList*st.area):(p1>0?r(st.price/(1-p1)):st.price),steps=[];let run=L;
+  const L=st.stock|| (byUnit?r(unitList*st.area):(p1>0?r(st.price/(1-p1)):st.price)),steps=[];let run=L;
   const p=st.ckPT[pt];
-  if(pt===0){const amt=L-st.price;if(amt!==0||p1>0)steps.push({id:'pt',label:`CK PT 01 (${pc(p1)})`,pct:p1,amt,before:run,after:st.price});run=st.price;}
+  if(pt===0){const amt=st.stock?r(L*p1):L-st.price;if(amt!==0||p1>0)steps.push({id:'pt',label:`CK PT 01 (${pc(p1)})`,pct:p1,amt,before:run,after:st.price});run=st.stock?L-amt:st.price;}
   else if(p!==0){const amt=r(run*p);steps.push({id:'pt',label:`CK PT ${SC[pt].no} (${pc(p)})`,pct:p,amt,before:run,after:run-amt});run-=amt;}
   if(st.bk){const amt=r(run*.01);steps.push({id:'bk',label:'CK booking sớm (1%)',pct:.01,amt,before:run,after:run-amt});run-=amt;}
   if(st.ev){const amt=r(run*.02);steps.push({id:'ev',label:'CK sự kiện B1, B2, B3 (2%)',pct:.02,amt,before:run,after:run-amt});run-=amt;}
   if(exOn()){const amt=r(run*.04);steps.push({id:'ex',label:'CK sự kiện B2, B3 · 200 giao dịch đầu (4%)',pct:.04,amt,before:run,after:run-amt});run-=amt;}
-  const A=run,B=r(A*st.kpbt),C=r(A*st.vat),D=A+B+C;
+  const A=r(run),B=r(A*st.kpbt),C=r(A*st.vat),D=A+B+C;
   return {inp:st.price,list:L,unitList,steps,A,B,C,D,totalDisc:L-A};
 }
 
@@ -931,10 +966,11 @@ function summaryHTML(R){
 }
 
 function recalc(){
+  window.NortonRoute?.update(st.loc?st.unit:'','pt'+SC[st.pt].no);
   const R=compute(st.pt);
   $('sum-box').innerHTML=summaryHTML(R);
-  $('tb-pre').textContent=fmt(R.A);$('tb-total').textContent=fmt(R.D);
-  $('tb-note').textContent=`Giá PT ${SC[st.pt].no} ${SC[st.pt].short} · ${adjText(st.pt)}`;
+  $('tb-pre').textContent=st.price?fmt(R.A):'—';$('tb-total').textContent=st.price?fmt(R.D):'—';
+  $('tb-note').textContent=!st.price?'Chưa có giá · Nhập giá để tính':`Giá PT ${SC[st.pt].no} ${SC[st.pt].short} · ${adjText(st.pt)}`;
   SC.forEach((_,i)=>renderPanel(i));
   renderCompare();
   if(window.NATLoan)NATLoan.refresh();
@@ -942,6 +978,7 @@ function recalc(){
 
 // ── EXPORT PDF ──
 function exportPDF(){
+  if(!st.price){alert('Vui lòng nhập giá trước khi xuất bảng tính.');return;}
   const sc=SC[st.pt],R=LAST[st.pt].R,S=LAST[st.pt].S,today=new Date().toLocaleDateString('vi-VN');
   const cust=esc($('custInp').value.trim()),agent=esc($('agentInp').value.trim());
   const bank=!!sc.bank;
@@ -1009,7 +1046,11 @@ window.addEventListener('DOMContentLoaded',()=>{
 });
 
 // Mở thẳng một căn: ?can=B2.5.3 (sa bàn Tìm nhà gửi sang)
-addEventListener('load',function(){var c=new URLSearchParams(location.search).get('can');if(!c)return;setMode('code');$('codeInp').value=c.toUpperCase();onCode(c);var el=$('mode-code');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'});});
+addEventListener('DOMContentLoaded',()=>{
+  const q=new URLSearchParams(location.search), c=q.get('can'), pt=q.get('pt')||'';
+  if(c){$('codeInp').value=c.toUpperCase();setMode('code')}
+  if(/^(?:pt)?0?[1-5]$/i.test(pt))setPT(Number(pt.slice(-1))-1);
+});
 </script>
 <meta name="lead-project" content="norton-park"><link rel="stylesheet" href="/assets/lead/lead.css?v=2.17.3"><script src="/assets/lead/lead.js?v=2.17.3" defer></script>
 <input type="hidden" id="leadPt" value="1" data-lead-input="pt" data-lead-label="Phương thức thanh toán số"><script>document.getElementById("leadPt").addEventListener("input",function(){var n=parseInt(this.value,10)-1;if(n>=0&&typeof setPT==="function")setPT(n)})</script><button type="button" data-lead-open style="position:fixed;right:14px;bottom:14px;z-index:90;padding:11px 16px;border:0;border-radius:24px;background:#b8894a;color:#fff;font-weight:600;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.3)">Nhận phương án này</button>
