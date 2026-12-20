@@ -261,6 +261,7 @@ function sunTimes(ms, lat, lon) {
   return { rise: d0 + (noon - h) * 60000, noon: d0 + noon * 60000, set: d0 + (noon + h) * 60000 };
 }
 // Phép chiếu: hệ tọa độ thế giới của sa bàn (X = plan x, Y = PLAN_H - plan y) <-> WGS84
+let mapFrame, batTrach;
 const geo = {
   ok: false, mpu: 1.911, north: 44, lat0: 10.3801303, lon0: 107.1345989, wx0: 488, wy0: PLAN_H - 268,
   init(g) {
@@ -306,7 +307,7 @@ const HOME = { tx: 476, ty: PLAN_H - 232, tz: 0, dist: 940, yaw: .3, pitch: .92 
 const PHUONG_BIEN = 150;
 function gocDoCao(met) {
   const mpu = (GEO && GEO.tyLe && GEO.tyLe.metTrenDonVi) || 2.1536;
-  const bac = (GEO && GEO.huong && GEO.huong.bacSoVoiTrucDocAnh) || geo.north || 35.5;
+  const bac = geo.north;
   const a = rad(bac + PHUONG_BIEN);                 // góc so với trục dọc ảnh, thuận kim đồng hồ
   const nhin = [Math.sin(a), Math.cos(a)];          // hướng nhìn trong toạ độ thế giới (y lên)
   const pitch = met >= 900 ? .62 : .5;
@@ -318,7 +319,7 @@ function doCaoMet() {
   const mpu = (GEO && GEO.tyLe && GEO.tyLe.metTrenDonVi) || 2.1536;
   return Math.max(0, (C.tz + C.dist * Math.sin(C.pitch)) * mpu);
 }
-function homeView() { return { ...HOME, dist: HOME.dist * (innerWidth < 860 ? 1.1 : Math.min(1.3, Math.max(.9, 950 / Math.max(620, canvas.clientWidth)))) }; }
+function homeView() { return { ...HOME, yaw:mapFrame?.yawN ?? HOME.yaw, dist: HOME.dist * (innerWidth < 860 ? 1.1 : Math.min(1.3, Math.max(.9, 950 / Math.max(620, canvas.clientWidth)))) }; }
 const C = { ...HOME }, T = { ...HOME };
 const W = y => PLAN_H - y; // y ảnh → Y thế giới
 let gestures;
@@ -1669,21 +1670,22 @@ function mbHtml() {
 }
 
 /* ---------- la bàn và kim chỉ hướng trên sa bàn ---------- */
-function gocManHinh(dx, dy) {           // hướng thế giới -> góc trên màn hình (độ, 0 = lên, thuận kim đồng hồ)
+function gocManHinh(dx, dy, rect) {           // hướng thế giới -> góc trên màn hình (độ, 0 = lên, thuận kim đồng hồ)
   if (!lastVP) return 0;
-  const m = lastVP, P = (x, y) => {
-    const w = m[3] * x + m[7] * y + m[15];
-    return [(m[0] * x + m[4] * y + m[12]) / w, (m[1] * x + m[5] * y + m[13]) / w];
-  };
-  const a = P(C.tx, C.ty), b = P(C.tx + dx * C.dist * .12, C.ty + dy * C.dist * .12);
-  return deg(Math.atan2(b[0] - a[0], b[1] - a[1]));
+  // Chiếu vectơ hướng tại tâm màn hình (w = 0), bỏ tịnh tiến của camera.
+  // Quy về pixel, kể cả khi camera đang ngắm một tầng cao hơn mặt đất.
+  const m = lastVP;
+  const x = (m[0] * dx + m[4] * dy) * rect.width;
+  const y = (m[1] * dx + m[5] * dy) * rect.height;
+  return deg(Math.atan2(x, y));
 }
 function veLaBan() {
-  const el = $('#compass'); if (!el || !geo.ok) return;
-  const gN = gocManHinh(geo.n[0], geo.n[1]);
+  const el = $('#compass'); if (!el || !mapFrame) return;
+  const rect = canvas.getBoundingClientRect();
+  const gN = gocManHinh(...mapFrame.north, rect);
   $('#cRose', el).style.transform = `rotate(${gN}deg)`;
   const s = SUN, kimNang = $('#cSun', el);
-  if (s && s.el > -0.833) { kimNang.style.display = ''; kimNang.style.transform = `rotate(${gocManHinh(...geo.dir(s.az))}deg)`; }
+  if (s && s.el > -0.833) { kimNang.style.display = ''; kimNang.style.transform = `rotate(${gocManHinh(...geo.dir(s.az), rect)}deg)`; }
   else kimNang.style.display = 'none';
 }
 
@@ -1829,7 +1831,7 @@ function frame(t) {
     if(natSlow>=4&&!natBusy){natBusy=true;dirty=true}
   }
   if(!interacting){natSlow=0;natLastDraw=0;if(natBusy){natBusy=false;dirty=true}}
-  if (moving || dirty) { natLastDraw=interacting?t:0;resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); hienDoCao(); dirty = false; }
+  if (moving || dirty) { natLastDraw=interacting?t:0;resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); batTrach?.update(); hienDoCao(); dirty = false; }
 }
 function doHover(x, y) {
   if (state.mb && mbDung()) {
@@ -1899,7 +1901,7 @@ gestures = window.natTouch({
   redraw: () => { dirty=true; }
 });
 if(gl&&window.natCamera&&!CHUP)window.natCamera({
-  canvas,C,fly,homeView,region:false,
+  canvas,C,fly,homeView,frame:()=>mapFrame,region:false,
   facadeView:()=>{
     const zone=state.zone==='all'?'beacon':state.zone;
     if (state.mb) dongMatBang();
@@ -2118,6 +2120,7 @@ function legendHtml() {  // dùng trong tab Nắng
   return seg + items + info + (state.base !== 'plan' && state.osm === 'xong' ? `<small>Nền bản đồ ${esc(NEN.ghiNhan)}.</small>` : '');
 }
 function render() {
+  batTrach?.refresh();
   renderTabs(); $('#zoneChips').innerHTML = chipsHtml(); renderChrome();
   const pane = $('#pane'); pane.setAttribute('aria-labelledby', 'tab-' + state.tab);
   const scroll = pane.scrollTop;
@@ -2581,9 +2584,9 @@ $('#lightbox').onclick = e => { if (e.target.id === 'lightbox') $('#lightbox').h
 addEventListener('keydown', e => { if (e.key === 'Escape') $('#lightbox').hidden = true; });
 $('#bIn').onclick = () => { T.dist = Math.max(28, T.dist * .72); dirty = true; };
 $('#bOut').onclick = () => { T.dist = Math.min(XA_NHAT, T.dist / .72); dirty = true; };
-$('#bNorth').onclick = () => { fly({ ...T, yaw: -rad(geo.north) }); };
+$('#bNorth').onclick = () => { if(mapFrame) fly({ yaw:mapFrame.yawN }); };
 for (const b of document.querySelectorAll('[data-docao]')) b.onclick = () => { selectUnit(-1); fly(gocDoCao(+b.dataset.docao)); };
-$('#bHome').onclick = () => { selectUnit(-1); selectZone('all'); fly({ ...homeView(), yaw: T.yaw }); };
+$('#bHome').onclick = () => { selectUnit(-1); selectZone('all'); fly(homeView()); };
 $('#bRanh').onclick = () => { state.ranh = !state.ranh; dirty = true; render(); };
 $('#bNight').onclick = () => { state.night = !state.night; dirty = true; render(); };
 $('#bLabels').onclick = () => { state.hideLabels = !state.hideLabels; dirty = true; render(); };
@@ -2660,6 +2663,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   if (invData && invData.units) inv = invData;
   if (gref) { GEO = gref; geo.init(gref); }
   else geo.init({ tyLe: { metTrenDonVi: geo.mpu }, huong: { bacSoVoiTrucDocAnh: geo.north }, neo: { lat: geo.lat0, lon: geo.lon0, planX: 488, planY: 268 } });
+  mapFrame = geo.ok && window.natMapFrame(geo);
   RANH = ranh; CHAN = chan; CAN = canHo; MB = matBang; CS = chinhSachDL; LAYOUT = layoutDL;
   await hoiNen();
   TOWERS = dungThap();
@@ -2676,6 +2680,19 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     try { initGL(plan); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: Math.min(XA_NHAT, h.dist * 1.6), pitch: 1.3 }); fly(h, coarseScreen); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
     catch (err) { console.error(err); $('#nogl').hidden = false; }
   } else $('#nogl').hidden = false;
+  if (!CHUP && mapFrame && window.natBatTrach && (gl)) {
+    batTrach=window.natBatTrach.mount({
+      stage:canvas.parentElement,flat:!gl,frame:mapFrame,heading:()=>C.yaw,
+      freeze:()=>{ if(gl)fly({...C},true); },
+      ground:(x,y)=>gl ? tiaMatDat(x,y,Math.max(0,catHienTai())) : [x,-y],
+      context:()=>{
+        const slug='',part='',code='',project='';
+        const unit=code || canDangXem()?.ma || U[state.sel]?.code || '';
+        const key=[slug,part,state.zone,state.mb?.tang,state.mb?.sel,state.sel,unit,catHienTai()].join('|');
+        return {key,label:[project,unit].filter(Boolean).join(' · ')};
+      }
+    });
+  }
   render(); openHash();
   window.__blanca = { fly, CAN: () => CAN, MB: () => MB, CS: () => CS, LAYOUT: () => LAYOUT, moMatBang, dongMatBang, mbHit, moCan, timCan, layoutCua, chatZalo, linkPhieu, tomTatTxt, dongTomTat, gocDoCao, doCaoMet, state, U, C, T, osmXa, osmGiua, tiaMatDat, phongTai, selectUnit, selectZone, geo, osm, sunNow, SUN: () => SUN, capNhatNang, RANH: () => RANH, NEN, TOWERS: () => TOWERS, VT };
 })().catch(err => { console.error(err); $('#pane').innerHTML = '<h2>Chưa tải được dữ liệu sa bàn</h2><p class="mute">Vui lòng tải lại trang hoặc nhắn Zalo ' + ZALO_TXT + '.</p>'; });

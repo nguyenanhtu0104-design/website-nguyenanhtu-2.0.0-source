@@ -462,6 +462,7 @@ function sunTimes(ms, lat, lon) {
   return { rise: d0 + (noon - h) * 60000, noon: d0 + noon * 60000, set: d0 + (noon + h) * 60000 };
 }
 // Phép chiếu: hệ tọa độ thế giới của sa bàn (X = plan x, Y = PLAN_H - plan y) <-> WGS84
+let mapFrame, batTrach;
 const geo = {
   ok: false, mpu: 1.911, north: 44, lat0: 10.3801303, lon0: 107.1345989, wx0: 488, wy0: PLAN_H - 268,
   init(g) {
@@ -508,7 +509,11 @@ if (DA && DA.home) Object.assign(HOME, DA.home);
 const PHUONG_BIEN = DA && DA.phuong != null ? DA.phuong : 25;    // hướng nhìn chính: từ phía vòng xoay A1 nhìn lên hai toà (Bắc – Đông Bắc), mặt toà đón nắng chiều
 function gocDoCao(met) {
   const mpu = (GEO && GEO.tyLe && GEO.tyLe.metTrenDonVi) || 2.1536;
-  const bac = (GEO && GEO.huong && GEO.huong.bacSoVoiTrucDocAnh) || geo.north || 35.5;
+  if (sharedRegion) {
+    const pitch = met >= 900 ? .62 : .5;
+    return {tx:T.tx,ty:T.ty,tz:0,dist:met/mpu/Math.sin(pitch),pitch,yaw:T.yaw};
+  }
+  const bac = geo.north;
   const a = rad(bac + PHUONG_BIEN);                 // góc so với trục dọc ảnh, thuận kim đồng hồ
   const nhin = [Math.sin(a), Math.cos(a)];          // hướng nhìn trong toạ độ thế giới (y lên)
   const pitch = met >= 900 ? .62 : .5;
@@ -521,7 +526,7 @@ function doCaoMet() {
   const mpu = (GEO && GEO.tyLe && GEO.tyLe.metTrenDonVi) || 2.1536;
   return Math.max(0, (C.tz + C.dist * Math.sin(C.pitch)) * mpu);
 }
-function homeView() { return { ...HOME, dist: HOME.dist * (innerWidth < 860 ? 1.1 : Math.min(1.3, Math.max(.9, 950 / Math.max(620, canvas.clientWidth)))) }; }
+function homeView() { return { ...HOME, yaw:mapFrame?.yawN ?? HOME.yaw, dist: HOME.dist * (innerWidth < 860 ? 1.1 : Math.min(1.3, Math.max(.9, 950 / Math.max(620, canvas.clientWidth)))) }; }
 const C = { ...HOME }, T = { ...HOME };
 const W = y => PLAN_H - y; // y ảnh → Y thế giới
 let gestures;
@@ -739,7 +744,7 @@ void main(){
     col=mix(col,vec3(.086,.204,.227),nuoc*.95);
     col=mix(col,vec3(.776,.725,.639),duongNho);
     col=mix(col,vec3(.659,.537,.337),duongLon*.9);
-    c=col;
+    c=${sharedRegion?'mix(col,ground.rgb,.23)':'col'};
   } else if(uMask==4){
     // Ảnh vệ tinh: giữ nguyên màu thật, chỉ hạ sáng và tăng tương phản nhẹ cho hợp nền tối.
     // Mặt biển: Esri ghép ảnh nhiều ngày nên nước có từng mảng tông khác nhau. Lấy tông vùng rộng
@@ -747,8 +752,8 @@ void main(){
     vec3 lo=textureLod(uTex,uv,5.5).rgb;
     float nuoc=smoothstep(.015,.06,lo.g-lo.r)*smoothstep(.015,.05,lo.b-lo.r)
               *(1.-smoothstep(.30,.42,dot(lo,vec3(.3,.59,.11))));
-    c=mix(c,vec3(.075,.215,.205)+(c-lo)*.35,nuoc);
-    c=clamp((c-.5)*1.12+.5,0.,1.)*.82;
+    ${sharedRegion ? '' : 'c=mix(c,vec3(.075,.215,.205)+(c-lo)*.35,nuoc);'}
+    c=clamp((c-.5)*1.12+.5,0.,1.)*${sharedRegion?'.96':'.82'};
     c=mix(c,c*vec3(1.02,1.0,.95),.5);
   } else {
     float g=dot(c,vec3(.3,.59,.11)); c=mix(vec3(g),c,.8)*.86;
@@ -946,8 +951,8 @@ let natMovingUntil=0;
 let natQuality='auto',natBusy=false,natSlow=0,natLastDraw=0;
 let natDragging=false;
 function resize() {
-  const normal=coarseScreen?1.5:2;
-  const cap=CHUP?2:natQuality==='low' ? .8:natQuality==='high'?2:natBusy ? .75:natDragging ? 1:normal;
+  const normal=sharedRegion?2:coarseScreen?1.5:2;
+  const cap=CHUP?2:natQuality==='low' ? .8:natQuality==='high'?(sharedRegion?2.5:2):natBusy ? (sharedRegion?1:.75):natDragging ? (sharedRegion?1.25:1):normal;
   const budget=CHUP?16000000:natQuality==='low'?1300000:natQuality==='high'?8000000:coarseScreen?2400000:5000000;
   const dpr=Math.min(devicePixelRatio||1,cap,Math.sqrt(budget/Math.max(1,canvas.clientWidth*canvas.clientHeight))), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; dirty = pickDirty = true; }
@@ -1019,17 +1024,108 @@ function regionDiagram() {
   }
   return c;
 }
+// Mỗi ô một texture, tránh ghép lại toàn bộ nền khi đổi góc.
+function regionLayer(image){
+  // Một số nguồn trả ô 512 px. Giới hạn bộ nhớ cho các ô bổ sung trên điện thoại.
+  if(image.naturalWidth>256 && !image.src.endsWith('vung-rong.webp')){
+    const cv=document.createElement('canvas');cv.width=cv.height=256;
+    cv.getContext('2d').drawImage(image,0,0,256,256);image=cv;
+  }
+  if(!gl)return {image};
+  const tex=gl.createTexture();
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+  for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
+  const ext=gl.getExtension('EXT_texture_filter_anisotropic');
+  if(ext)gl.texParameterf(gl.TEXTURE_2D,ext.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(ext.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  return {tex};
+}
+function prepareRegion(){
+  const invalidate=()=>{dirty=true;if(drawRegionMap)drawRegionMap();};
+  if(window.createRegionTiles)osm.tiles=window.createRegionTiles({
+    geo,osm,invalidate,enabled:()=>state.base==='osm'&&state.osm==='xong'&&!document.hidden,
+    fetchImage:tile=>tai1Tile(urlTile(tile.z,tile.x,tile.y)),upload:regionLayer,
+    release:tile=>{if(gl)gl.deleteTexture(tile.tex);}
+  });
+  // Sơ đồ nền rộng từ 9 ô SDĐ đô thị 12/3261–3263/1923–1925 (QĐ 7308).
+  tai1Tile('vung-rong.webp').then(image=>{
+    if(!image)return;
+    const [l,t]=geo.world(latOf(1923,4096),lonOf(3261,4096));
+    const [r,b]=geo.world(latOf(1926,4096),lonOf(3264,4096));
+    osm.outer={cx:(l+r)/2,cy:(t+b)/2,w:r-l,h:t-b,...regionLayer(image)};
+    invalidate();
+  });
+  const focus=(DAN?.duAn||[]).filter(d=>d.featured);
+  if(focus.length && window.drawThuThiemPlan){
+    const avg=i=>focus.reduce((sum,d)=>sum+d.tam[i],0)/focus.length;
+    const cx=avg(0),cy=W(avg(1)),span=1024;
+    const detail=document.createElement('canvas');
+    detail.width=detail.height=gl?Math.min(2048,gl.getParameter(gl.MAX_TEXTURE_SIZE)):1536;
+    window.drawThuThiemPlan(detail,geo,span,{wx0:cx,wy0:cy});
+    osm.local={cx,cy,w:span,h:span,...regionLayer(detail)};
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)osm.tiles?.pause();
+    else osm.tiles?.reconnect();
+  });
+}
+function drawRegionLayer(t,mask,edge=0){
+  if(!t?.tex)return;
+  gl.bindTexture(gl.TEXTURE_2D,t.tex);
+  gl.uniform2f(U_.g_uOrigin,t.cx,t.cy);gl.uniform2f(U_.g_uSize,t.w,t.h);
+  gl.uniform1i(U_.g_uMask,mask);
+  gl.uniform1f(U_.g_uFeather,edge);
+  gl.drawArrays(gl.TRIANGLES,0,6);
+}
+function drawRegionGround(vp,online){
+  gl.uniform2f(U_.g_uPad,1,1);gl.uniform1f(U_.g_uRot,0);
+  gl.uniform1f(U_.g_uDim,0);gl.uniform1f(U_.g_uAlpha,1);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+  drawRegionLayer(osm.outer,3,.06);
+  drawRegionLayer({tex:planTex,cx:geo.wx0,cy:geo.wy0,w:regionSpan,h:regionSpan},3,.09);
+  drawRegionLayer(osm.local,3,.06);
+  if(online){
+    const mask=NEN.kieu==='ve-tinh'?4:2;
+    const low=natQuality==='low'||navigator.connection?.saveData;
+    if(region?.plane)osm.tiles?.pause();
+    if(osm.tiles && !region?.plane){
+      const key=[...vp,canvas.width,canvas.height,natQuality].join('/');
+      osm.tiles.update({key,width:canvas.width,height:canvas.height,
+        limit:low?12:natQuality==='high'?52:coarseScreen?32:42,maxZoom:low?17:19,
+        project:(x,y)=>[vp[0]*x+vp[4]*y+vp[12],vp[1]*x+vp[5]*y+vp[13],vp[3]*x+vp[7]*y+vp[15]]});
+    }
+    const tiles=(osm.tiles?.list()||[]).filter(t=>{
+      // Thải nhanh các ô nằm ngoài khung nhìn, giữ trong bộ nhớ cho lần kéo về.
+      for(const i of [0,1]){
+        for(const sign of [-1,1]){
+          const a=vp[3]+sign*vp[i],b=vp[7]+sign*vp[4+i];
+          if(a*t.cx+b*t.cy+vp[15]+sign*vp[12]+(Math.abs(a)*t.w+Math.abs(b)*t.h)/2<0)return false;
+        }
+      }
+      return true;
+    });
+    for(const t of tiles)if(t.z<osm.zoom)drawRegionLayer(t,mask);
+    drawRegionLayer(osm,mask,.007);
+    for(const t of tiles)if(t.z>=osm.zoom)drawRegionLayer(t,mask);
+  }
+  gl.uniform1f(U_.g_uFeather,0);gl.disable(gl.BLEND);
+}
+
 function drawGround(vp) {
   const night = nightLevel();
   const osmOn = osm.tex && (state.base === 'osm' || state.base === 'blend');
   gl.useProgram(gprog); gl.uniformMatrix4fv(U_.g_uVP, false, vp); gl.uniform3fv(U_.g_uFog, FOG);
   gl.uniform1i(U_.g_uTex, 0); gl.uniform1f(U_.g_uNight, night); gl.uniform1f(U_.g_uFeather, 0); gl.uniform1f(U_.g_uZ, 0);
   gl.activeTexture(gl.TEXTURE0); gl.bindVertexArray(gVAO); gl.depthMask(false);
+  if(sharedRegion){drawRegionGround(vp,osmOn);gl.depthMask(true);return;}
   // lớp 1: ảnh tổng mặt bằng (ở chế độ "bản đồ thật" chỉ còn là nền mờ bao quanh)
   gl.bindTexture(gl.TEXTURE_2D, planTex);
-  gl.uniform2f(U_.g_uOrigin, PLAN_W / 2, PLAN_H / 2); gl.uniform2f(U_.g_uSize, sharedRegion?regionSpan:PLAN_W, sharedRegion?regionSpan:PLAN_H);
+  gl.uniform2f(U_.g_uOrigin, PLAN_W / 2, PLAN_H / 2); gl.uniform2f(U_.g_uSize, PLAN_W, PLAN_H);
   gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, 0);
-  gl.uniform1i(U_.g_uMask, 3); gl.uniform1f(U_.g_uDim, !sharedRegion && state.base === 'osm' ? (osm.tex ? 1 : .4) : 0); gl.uniform1f(U_.g_uAlpha, 1);
+  gl.uniform1i(U_.g_uMask, 3); gl.uniform1f(U_.g_uDim, state.base === 'osm' ? (osm.tex ? 1 : .4) : 0); gl.uniform1f(U_.g_uAlpha, 1);
   gl.drawArrays(gl.TRIANGLES, 0, 6);
   // lớp 2: khảm xa, rộng gấp bốn khu đất, cho thấy biển và phố xung quanh
   if (osmOn && osmXa.tex) {
@@ -1054,7 +1150,7 @@ function drawGround(vp) {
     gl.bindTexture(gl.TEXTURE_2D, osm.tex);
     gl.uniform2f(U_.g_uOrigin, osm.cx, osm.cy); gl.uniform2f(U_.g_uSize, osm.w, osm.h);
     gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, -rad(geo.north));
-    gl.uniform1f(U_.g_uFeather, sharedRegion ? .025 : osmGiua.tex || osmXa.tex ? .07 : 0);
+    gl.uniform1f(U_.g_uFeather, osmGiua.tex || osmXa.tex ? .07 : 0);
     gl.uniform1i(U_.g_uMask, NEN.kieu === 've-tinh' ? 4 : 2); gl.uniform1f(U_.g_uDim, 0); gl.uniform1f(U_.g_uAlpha, state.base === 'blend' ? .55 : 1);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.uniform1f(U_.g_uFeather, 0); gl.disable(gl.BLEND);
@@ -1270,6 +1366,7 @@ function updateRegionButton(chip){
   chip.setAttribute('aria-label',pending?'Đang tải bản đồ':retry?'Tải lại bản đồ':map?'Xem sơ đồ minh họa':'Xem bản đồ');
 }
 if(sharedRegion) window.addEventListener('online',()=>{
+  osm.tiles?.reconnect();
   if((gl || drawRegionMap) && state.osm==='loi'){state.base='osm';loadOsm();}
 });
 async function loadOsm() {
@@ -1281,7 +1378,10 @@ async function loadOsm() {
     // Lớp gần: trong ranh dự án, nạp z17 trước cho nhanh.
     await ghepKham(osm, 1.15, sharedRegion ? 24 : DA && DA.nenToiDa || 48, 17, 13, true, true);
     state.osm = 'xong'; dirty = true; updateMapUI();
-    if (sharedRegion && !CHUP) return;
+    if (sharedRegion) {
+      if(CHUP) requestAnimationFrame(()=>requestAnimationFrame(()=>{window.__sanSangChup=true;}));
+      return;
+    }
     // Lớp xa: rộng gấp bốn, để thấy biển, Bãi Sau và phố xung quanh. Hỏng cũng không sao.
     // Hai vành ngoài: vành giữa rộng gấp 4,5 khu đất ở z15, vành xa rộng khoảng 28 km ở z13. Hỏng cũng không sao.
     try { await ghepKham(osmGiua, 9, 48, 16, 12, false); dirty = true; } catch (e) { /* bỏ qua */ }
@@ -1782,21 +1882,22 @@ function mbHtml() {
 }
 
 /* ---------- la bàn và kim chỉ hướng trên sa bàn ---------- */
-function gocManHinh(dx, dy) {           // hướng thế giới -> góc trên màn hình (độ, 0 = lên, thuận kim đồng hồ)
+function gocManHinh(dx, dy, rect) {           // hướng thế giới -> góc trên màn hình (độ, 0 = lên, thuận kim đồng hồ)
   if (!lastVP) return 0;
-  const m = lastVP, P = (x, y) => {
-    const w = m[3] * x + m[7] * y + m[15];
-    return [(m[0] * x + m[4] * y + m[12]) / w, (m[1] * x + m[5] * y + m[13]) / w];
-  };
-  const a = P(C.tx, C.ty), b = P(C.tx + dx * C.dist * .12, C.ty + dy * C.dist * .12);
-  return deg(Math.atan2(b[0] - a[0], b[1] - a[1]));
+  // Chiếu vectơ hướng tại tâm màn hình (w = 0), bỏ tịnh tiến của camera.
+  // Quy về pixel, kể cả khi camera đang ngắm một tầng cao hơn mặt đất.
+  const m = lastVP;
+  const x = (m[0] * dx + m[4] * dy) * rect.width;
+  const y = (m[1] * dx + m[5] * dy) * rect.height;
+  return deg(Math.atan2(x, y));
 }
 function veLaBan() {
-  const el = $('#compass'); if (!el || !geo.ok) return;
-  const gN = gocManHinh(geo.n[0], geo.n[1]);
+  const el = $('#compass'); if (!el || !mapFrame) return;
+  const rect = canvas.getBoundingClientRect();
+  const gN = gocManHinh(...mapFrame.north, rect);
   $('#cRose', el).style.transform = `rotate(${gN}deg)`;
   const s = SUN, kimNang = $('#cSun', el);
-  if (s && s.el > -0.833) { kimNang.style.display = ''; kimNang.style.transform = `rotate(${gocManHinh(...geo.dir(s.az))}deg)`; }
+  if (s && s.el > -0.833) { kimNang.style.display = ''; kimNang.style.transform = `rotate(${gocManHinh(...geo.dir(s.az), rect)}deg)`; }
   else kimNang.style.display = 'none';
 }
 
@@ -1936,7 +2037,7 @@ function frame(t) {
     if(natSlow>=4&&!natBusy){natBusy=true;dirty=true}
   }
   if(!interacting){natSlow=0;natLastDraw=0;if(natBusy){natBusy=false;dirty=true}}
-  if (moving || dirty) { natLastDraw=interacting?t:0;resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); hienDoCao(); dirty = false; }
+  if (moving || dirty) { natLastDraw=interacting?t:0;resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); batTrach?.update(); hienDoCao(); dirty = false; }
 }
 function doHover(x, y) {
   if (vtBat()) {
@@ -2028,7 +2129,7 @@ gestures = window.natTouch({
   redraw: () => { dirty=true; }
 });
 if(gl&&window.natCamera&&!CHUP)window.natCamera({
-  canvas,C,fly,homeView,region:!!VUNG,
+  canvas,C,fly,homeView,frame:()=>mapFrame,region:!!VUNG,
   stop:()=>{gestures.cancel();Object.assign(T,C)},
   onQuality:value=>{natQuality=value;natBusy=false;natSlow=0;dirty=pickDirty=true}
 });
@@ -2086,7 +2187,7 @@ function tatCaView() {
     const spanX=Math.max(...xs)-Math.min(...xs), spanY=Math.max(...ys)-Math.min(...ys);
     const aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
     return {tx:(Math.max(...xs)+Math.min(...xs))/2,ty:W((Math.max(...ys)+Math.min(...ys))/2),
-      tz:35,yaw:0,pitch:1.16,dist:Math.min(XA_NHAT,Math.max((spanX+340)/aspect,spanY+450)*1.98)};
+      tz:35,yaw:mapFrame.yawN,pitch:1.16,dist:Math.min(XA_NHAT,Math.max((spanX+340)/aspect,spanY+450)*1.98)};
   }
   const P = [...(VUNG ? [] : [[480, 270], apTam()]), ...(DAN ? DAN.duAn.map(d => d.tam) : [])];
   if (!P.length) return homeView();
@@ -2285,6 +2386,7 @@ function legendHtml() {
   return KHOI.map(k => `<span><i style="background:${rgb(k.col)}"></i>${k.ten}</span>`).join('');
 }
 function render() {
+  batTrach?.refresh();
   renderTabs(); $('#zoneChips').innerHTML = chipsHtml(); renderChrome();
   const pane = $('#pane'); pane.setAttribute('aria-labelledby', 'tab-' + state.tab);
   const scroll = pane.scrollTop;
@@ -2344,7 +2446,7 @@ function moCongTrinh(id) {
   if (VUNG || DA) { fly({ tx: c.tam[0], ty: W(c.tam[1]), tz: c.cao * .4, dist: Math.max(520, c.cao * 9), pitch: .8, yaw: T.yaw }); refreshStates(); render(); return; }
   // nhìn từ phía ga S1 (vòng xoay A1) về công trình
   const s1 = METRO && METRO.ga.find(g => g.loai === 'trung-tam'), nx = c.tam[0] - (s1 ? s1.tam[0] : 480), ny = -(c.tam[1] - (s1 ? s1.tam[1] : 270)), L = Math.hypot(nx, ny) || 1;
-  fly({ tx: c.tam[0], ty: W(c.tam[1]), tz: c.cao * .4, dist: Math.max(420, c.cao * 4.2), pitch: .32, yaw: Math.atan2(-nx / L, ny / L) });
+  fly({ tx: c.tam[0], ty: W(c.tam[1]), tz: c.cao * .4, dist: Math.max(420, c.cao * 4.2), pitch: .32, yaw: sharedRegion ? T.yaw : Math.atan2(-nx / L, ny / L) });
   refreshStates(); render();
   if (innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
 }
@@ -2583,7 +2685,7 @@ function moDuAn(id, toa, code, floor) {
   if (state.mb) { state.mb = null; dirty = true; }
   state.de = null; state.apMa = null; state.canMa = null; state.sel = -1; state.ctSel = null; state.zone = 'all'; state.daSel = id; state.tab = 'duan'; state.keepScroll = false;
   const cao = d.loai === 'thap' ? daCao(Math.max(...d.tang)) : 12;
-  fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: cao * .3, dist: d.detail ? Math.max(265,340/Math.max(.45,canvas.clientWidth/canvas.clientHeight)) : Math.max(300, cao * 4 + 160), pitch: d.detail ? .47 : .62, yaw: d.detail ? .12 : T.yaw });
+  fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: cao * .3, dist: d.detail ? Math.max(265,340/Math.max(.45,canvas.clientWidth/canvas.clientHeight)) : Math.max(300, cao * 4 + 160), pitch: d.detail ? .47 : .62, yaw: T.yaw });
   syncHash(); refreshStates(); render();
   if (d.detail && (toa || code)) region?.load(d,toa,code,floor);
   if (!sharedRegion && innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
@@ -3217,9 +3319,13 @@ $('#lightbox').onclick = e => { if (e.target.id === 'lightbox') $('#lightbox').h
 addEventListener('keydown', e => { if (e.key === 'Escape') $('#lightbox').hidden = true; });
 $('#bIn').onclick = () => { T.dist = Math.max(28, T.dist * .72); dirty = true; };
 $('#bOut').onclick = () => { T.dist = Math.min(XA_NHAT, T.dist / .72); dirty = true; };
-$('#bNorth').onclick = () => { fly({ ...T, yaw: -rad(geo.north) }); };
+$('#bNorth').onclick = () => {
+  if (!mapFrame) return;
+  if (region?.plane) region.refit(mapFrame.yawN);
+  else fly({yaw:mapFrame.yawN});
+};
 for (const b of document.querySelectorAll('[data-docao]')) b.onclick = () => { selectUnit(-1); fly(gocDoCao(+b.dataset.docao)); };
-$('#bHome').onclick = () => { selectUnit(-1); selectZone('all'); fly({ ...homeView(), yaw: T.yaw }); };
+$('#bHome').onclick = () => { selectUnit(-1); selectZone('all'); fly(homeView()); };
 // Điện thoại: nút "Thêm" gom các công cụ ít dùng (Nắng, Khối 3D, giờ nắng, độ cao, thu phóng…) để sa bàn rộng hơn
 (() => {
   const bh = $('#bHome'); if (!bh || $('#bThem')) return;
@@ -3237,6 +3343,7 @@ $('#bBase').onclick = () => {
   if (sharedRegion) {
     if (state.osm==='dang') return;
     state.base=state.base==='osm'?'plan':'osm';
+    if(state.base==='plan')osm.tiles?.pause();
     if(state.base==='osm'&&state.osm!=='xong') loadOsm();
     dirty=true;updateMapUI();return;
   }
@@ -3343,6 +3450,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   if (invData && invData.units) inv = invData;
   if (gref) { GEO = gref; geo.init(gref); }
   else geo.init({ tyLe: { metTrenDonVi: geo.mpu }, huong: { bacSoVoiTrucDocAnh: geo.north }, neo: { lat: geo.lat0, lon: geo.lon0, planX: 488, planY: 268 } });
+  mapFrame = geo.ok && window.natMapFrame(geo);
   RANH = ranh || (DA && DA.ranh ? { ten: DA.ten, diem: DA.ranh.diem, dienTichHa: DA.ranh.dienTichHa, nguon: DA.ranh.nguon } : null); CHAN = chan; CAN = canHo; MB = matBang; CS = chinhSachDL; LAYOUT = layoutDL; METRO = metroDL; ART = artDL; CT = ctDL; DAN = danDL;
   if (DAN) for (const d of DAN.duAn) { if (!d.tam && d.ll && geo.ok) { const [wx, wy] = geo.world(d.ll[0], d.ll[1]); d.tam = [wx, PLAN_H - wy]; } d.xoay = d.xoay || 0; }
   // công trình mốc khai theo toạ độ (sa bàn vùng): khối tính bằng mét Đông/Bắc so với ll
@@ -3358,10 +3466,11 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   }
   if (VUNG) { Object.assign(HOME, tatCaView()); state.tatCa = true; }
   if (sharedRegion) {
+    prepareRegion();
     if (DAN && window.createRegionUnits) {
       let group=50;
       for(const d of DAN.duAn) if(d.detail) for(const t of d.toa) NHOM['region:'+d.id+':'+t.ten]=group++;
-      region=window.createRegionUnits({state,gl,canvas,esc,daCua,moDuAn,render,syncHash,fly,toggleCart,
+      region=window.createRegionUnits({getYaw:()=>T.yaw,state,gl,canvas,esc,daCua,moDuAn,render,syncHash,fly,toggleCart,
         W,rad,NHOM,drawFloorTexture,tiaMatDat,trongDaGiac,invalidate:()=>{dirty=true;}});
       state.cart=state.cart.map(c=>region.entry(c.k)).filter(Boolean);
     } else state.cart=[];
@@ -3371,7 +3480,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     if(focus.length){
       const avg=i=>focus.reduce((sum,d)=>sum+d.tam[i],0)/focus.length;
       const radius=Math.max(...focus.map(d=>Math.hypot(d.tam[0]-avg(0),d.tam[1]-avg(1))));
-      Object.assign(HOME,{tx:avg(0),ty:W(avg(1)),tz:41,yaw:.15,pitch:.49,dist:Math.max(710,radius*4.7)});
+      Object.assign(HOME,{tx:avg(0),ty:W(avg(1)),tz:41,yaw:mapFrame.yawN,pitch:.49,dist:Math.max(710,radius*4.7)});
       state.tatCa=false;
     }
   }
@@ -3396,6 +3505,21 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
       state,projects:DAN.duAn,geo,osm});
     loadOsm();
   } else $('#nogl').hidden = false;
+  if (!CHUP && mapFrame && window.natBatTrach && (gl || drawRegionMap)) {
+    batTrach=window.natBatTrach.mount({
+      stage:canvas.parentElement,flat:!gl,frame:mapFrame,heading:()=>C.yaw,
+      freeze:()=>{ if(gl)fly({...C},true); },
+      ground:(x,y)=>gl ? tiaMatDat(x,y,Math.max(0,catHienTai())) : [x,-y],
+      context:()=>{
+        const slug=state.daSel || '', part=region?.suffix() || '';
+        const code=new URLSearchParams(part).get('can') || state.vt?.sel || state.apMa;
+        const project=slug && daCua(slug)?.ten;
+        const unit=code || canDangXem()?.ma || U[state.sel]?.code || '';
+        const key=[slug,part,state.zone,state.mb?.tang,state.mb?.sel,state.sel,unit,catHienTai()].join('|');
+        return {key,label:[project,unit].filter(Boolean).join(' · ')};
+      }
+    });
+  }
   render(); openHash();
   window.__blanca = { region, VT, moMetro, METRO: () => METRO, fly, CAN: () => CAN, MB: () => MB, CS: () => CS, LAYOUT: () => LAYOUT, moMatBang, dongMatBang, mbHit, moCan, timCan, layoutCua, chatZalo, linkPhieu, tomTatTxt, dongTomTat, gocDoCao, doCaoMet, state, U, C, T, osmXa, osmGiua, tiaMatDat, phongTai, selectUnit, selectZone, geo, osm, sunNow, SUN: () => SUN, capNhatNang, RANH: () => RANH, NEN, TOWERS: () => TOWERS, VT };
 })().catch(err => { console.error(err); $('#pane').innerHTML = '<h2>Chưa tải được dữ liệu sa bàn</h2><p class="mute">Vui lòng tải lại trang hoặc nhắn Zalo ' + ZALO_TXT + '.</p>'; });

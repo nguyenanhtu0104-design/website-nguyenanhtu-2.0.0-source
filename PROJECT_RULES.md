@@ -269,6 +269,9 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-20 — **2.110.0** Bát trạch mặc định tắt. Dùng cùng chuẩn Bắc địa lý với sa bàn. Tách hướng camera, hướng đo theo hai điểm và hướng nhập tay. Không tự gán hướng cửa theo khối tháp. Đổi căn phải bỏ phép đo cũ. Không đưa năm sinh và giới tính vào URL, lưu trữ trình duyệt hay dữ liệu tư vấn.
+- 2026-12-20 — **2.109.4** Dùng kinh tuyến trên nền bản đồ làm chuẩn Bắc địa lý. Góc đặt tháp chỉ xoay hình học và mặt bằng. Giữ hướng nhìn khi chuyển dự án và tầng trên nền chung.
+- 2026-12-19 — **2.109.2** Thủ Thiêm tải chi tiết và vùng xa qua API bản đồ theo phần nhìn thấy. Giữ sơ đồ minh họa khi ảnh mất kết nối và kiểm tra mức phủ 2D lẫn 3D sau thay đổi camera.
 - 2026-12-19 — **2.109.1** Khôi phục mặc định bản đồ thật theo mục 15 cho Thủ Thiêm. Sơ đồ dự phòng chỉ để định hướng. Nếu đổi hai mốc trong georef.json của Sala, đồng bộ region-map.js và kiểm tra lại cả 3D và 2D.
 - 2026-12-19 — **2.109.0** Tìm nhà ưu tiên tìm kiếm và lối vào sa bàn. Dùng ảnh xem trước để tránh khởi tạo WebGL khi duyệt danh sách. Khối tháp Thủ Thiêm theo đường bao mặt bằng phải phân biệt với phối cảnh chính thức.
 - 2026-12-19 — **2.108.0** Thí điểm xem tầng và căn trực tiếp trên nền chung Thủ Thiêm theo yêu cầu của Tú. Tách dữ liệu theo dự án, giữ sa bàn chi tiết hiện có.

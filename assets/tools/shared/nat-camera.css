@@ -41,10 +41,80 @@
  html:not(.chup) #app{grid-template-columns:minmax(0,1fr) minmax(280px,36%);grid-template-rows:minmax(0,1fr)}
  #app #panel{min-width:0}
  #app #stage .rail{max-height:calc(100% - 151px)}
- #app #stage #compass{display:none}
+ #app #stage #compass{width:44px;left:62px}
+ #app #stage #compass svg{width:44px;height:44px}
  #app #stage .caption{display:none}
  #app #stage .mbbar{top:52px;left:50%;transform:translateX(-50%);max-width:calc(100% - 20px)}
  #stage:has(.mbbar:not([hidden])) .zonebar{display:none}
  #app #stage:has(.mbbar:not([hidden])) .floors{top:106px;max-height:calc(100% - 162px)}
 }
 #pane :is(#mbTangSel,#vtTangSel){color-scheme:dark;background:#29251e;color:#fff2d7;border:1px solid #73644e;min-height:42px}
+
+#natCamera output{min-width:62px;text-align:right;font-variant-numeric:tabular-nums;color:#efd196}
+#stage #cRose,#stage #cSun{transition:none}
+#stage button#compass{padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+#stage button#compass:focus-visible{outline:2px solid #ffdd91}
+
+/* Bát trạch chỉ mở theo yêu cầu. Dùng riêng lớp chạm trong lúc đo. */
+#stage #btToggle{flex:none;color:#ffdb93;border-color:#997f50;font-variant-numeric:tabular-nums}
+#stage #btToggle[aria-pressed=true]{color:#211903;background:#f0cb89}
+#stage.r-flat #btToggle{position:absolute;right:10px;top:100px;z-index:6}
+#stage:has(#btToggle) .bottombar{overflow-x:auto;scrollbar-width:none}
+#stage #btBox,#stage #btMeasure{position:absolute;z-index:24;box-sizing:border-box;color:#fff8eb;font:14px/1.35 system-ui,sans-serif;letter-spacing:0;color-scheme:dark}
+#stage #btBox[hidden],#stage #btBox [hidden],#stage #btMeasure[hidden],#stage #btMeasure [hidden]{display:none!important}
+#stage #btBox{right:12px;bottom:74px;width:min(304px,calc(100% - 24px));max-height:calc(100% - 86px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#10191bf7;border:1px solid #96805b;border-radius:19px;box-shadow:0 10px 40px #0007;padding:0 11px 10px;touch-action:pan-y}
+#stage.r-flat #btBox{bottom:12px;max-height:calc(100% - 24px)}
+#btBox header,#btBox .bt-row,#btBox .bt-profile,#btBox [data-angle],#btMeasure>div{display:flex;align-items:center;gap:6px}
+#btBox header{position:sticky;top:0;z-index:1;background:#10191b;padding:4px 0}
+#btBox header b{flex:1;font-size:16px;letter-spacing:.02em;color:#f1d29b}
+#btBox :is(button,input,select),#btMeasure button{box-sizing:border-box;min-width:0;padding:6px 8px;font:500 13px/1.2 system-ui,sans-serif;min-height:39px;color:#f9f5ed;border:1px solid #546061;border-radius:9px;background:#1d292a;white-space:nowrap;cursor:pointer}
+#btBox header button{border:none;width:40px;font-size:22px;background:transparent}
+#btBox header button:hover,#btBox button[aria-pressed=true],#btBox button[aria-expanded=true]{color:#ffe1a5;border-color:#c19958;background:#423723}
+#btBox :is(button,input,select):focus-visible,#btMeasure button:focus-visible{outline:2px solid #ffd58c;outline-offset:1px}
+#btBox select,#btBox input{flex:1;width:0}
+#btBox .bt-birth,#btBox [data-angle]{margin-top:6px}
+#btBox .bt-dial{display:block;width:100%;max-height:278px;margin:8px auto 0;pointer-events:none}
+#btBox .bt-slice path{stroke:#a38c623d;fill:#243234}
+#btBox .bt-slice text{fill:#fff6e0;font-size:15px;font-weight:700}
+#btBox .bt-slice text:last-child{font-size:11.3px;font-weight:600;fill:#d3dad8}
+#btBox [data-tone=good] path{fill:#113e34}
+#btBox [data-tone=bad] path{fill:#48282a}
+#btBox [data-tone=good] text:last-child,#btBox strong[data-tone=good]{fill:#93f2cb;color:#93f2cb}
+#btBox [data-tone=bad] text:last-child,#btBox strong[data-tone=bad]{fill:#ffb7a6;color:#ffb7a6}
+#btBox .bt-slice.bt-current path{stroke:#ffda8d;stroke-width:2}
+#btBox .bt-deg{font-size:21px;font-weight:700;fill:#ffda8d;font-variant-numeric:tabular-nums}
+#btBox .bt-name{font-size:12px;fill:#fff}
+#btBox .bt-read{text-align:center;margin:4px 0 9px;overflow-wrap:anywhere}
+#btBox [data-mode],#btBox small{display:block;font-size:12px;color:#c5d0ce}
+#btBox [data-value]{display:block;font-size:15px;font-variant-numeric:tabular-nums;color:#ffda8d}
+#btBox .bt-row button{flex:1;padding:6px 2px}
+#btBox small{margin:7px 1px 0}
+#btBox small+small{color:#dabb83;font-size:11px}
+#btBox.bt-mini .bt-body{display:none}
+#btBox.bt-mini .bt-read{margin:0}
+#stage #btMeasure{inset:0;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none;background:#0d1d1914}
+#btMeasure>div{margin:8px auto;background:#10191b;border-radius:12px;padding:5px 8px 5px 12px;border:1px solid #aa915f;width:fit-content;max-width:calc(100% - 18px);pointer-events:none}
+#btMeasure button{pointer-events:auto}
+#btMeasure i{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:#ffd47e;box-shadow:0 0 0 2px #181108,0 0 0 4px #ffe3ac;pointer-events:none}
+@media(max-width:1000px),(pointer:coarse){
+ #stage #btBox{bottom:64px;max-height:calc(100% - 72px);right:8px}
+ #btBox input,#btBox select{font-size:16px}
+ #btBox .bt-profile select{font-size:14px}
+ #btBox header{padding:1px 0}
+ #btBox .bt-dial{max-height:230px;margin:4px auto}
+ #stage #btToggle{min-height:36px}
+}
+@media (max-width:860px) and (min-height:521px){
+ #btBox .bt-dial{max-height:clamp(185px,calc(56dvh - 264px),244px)}
+}
+@media (max-height:520px){
+ #stage #btBox:not(.bt-mini){width:min(478px,calc(100% - 16px));display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:9px;align-items:center}
+ #btBox:not(.bt-mini) header{grid-column:1/-1}
+ #btBox:not(.bt-mini) .bt-body:first-of-type{display:contents}
+ #btBox .bt-dial{grid-area:2/1/6/2;margin:0}
+ #btBox .bt-profile,#btBox .bt-birth,#btBox .bt-read,#btBox .bt-body:last-child{grid-column:2}
+ #btBox .bt-profile select{font-size:13px}
+ #btBox .bt-read{margin:4px 0}
+ #btBox small{font-size:11px}
+ #btBox .bt-row button{font-size:12px}
+}

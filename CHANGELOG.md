@@ -2,6 +2,30 @@
 
 Quy ước: `2.x.0` = chức năng mới · `2.x.y` = sửa lỗi · Thêm/sửa bài ghi ở mục **Nội dung**, không tăng version.
 
+## 2.110.0 · 20/12/2026 — La bàn Bát trạch
+
+- Bật bằng nút Bát trạch trên sa bàn. Có thể thu gọn hoặc đóng, mặc định tắt. Hỗ trợ cả nền 2D Thủ Thiêm.
+- Chọn cung phi hoặc tra bằng năm âm lịch và giới tính. Hiển thị tám hướng và tám sao theo cung đã chọn. Thông tin chỉ dùng để tham khảo.
+- Hướng nhìn cập nhật theo camera. Đo hai điểm theo mặt phẳng đang xem hoặc nhập số độ. Khi chuyển căn, trở về hướng nhìn. Không thay đổi tọa độ và dữ liệu bán hàng.
+- Kiểm tra bằng tests/nat-bat-trach.mjs sau khi build.
+
+## 2.109.4 · 20/12/2026 — Bắc địa lý trên nền chung
+
+- Lấy hướng nhìn theo kinh tuyến của nền. Mở sa bàn và đặt lại góc nhìn với Bắc ở trên. Thanh hướng nhìn tính theo độ thuận chiều kim đồng hồ từ Bắc.
+- Giữ phương vị khi chọn dự án, tháp, tầng và độ cao trên nền chung Thủ Thiêm. Xoay mặt bằng 2D theo cùng trục với 3D và quy đổi ngược vị trí chạm.
+- Giữ nguyên các điểm neo và góc đặt khối hiện có. Hướng từng căn còn phụ thuộc vào việc khớp mặt bằng.
+
+## 2.109.3 · 19/12/2026 — Hướng Bắc trên sa bàn
+
+- Chiếu kim Bắc và kim nắng theo chiều rộng và chiều cao thực hiển thị. Tắt nội suy kim tại Thủ Thiêm để tránh quay ngược khi qua ±180°.
+- Giữ góc Bắc 0° khi chọn cao độ camera. Giữ nguyên tọa độ dự án, đường bao và hướng tháp. Các mốc đặt khối của Sala còn là ước tính.
+
+## 2.109.2 · 19/12/2026 — Nền bản đồ Thủ Thiêm theo góc nhìn
+
+- Tải ô ảnh theo vùng đang thấy khi dừng kéo, xoay hoặc thu phóng. Tối đa mức 19, bốn yêu cầu chi tiết đồng thời và 64 ô trong bộ nhớ. Thiếu ô chi tiết thì lùi cấp.
+- Sơ đồ dự phòng gồm vùng rộng khoảng 29 km, vùng Thủ Thiêm 4 km và khu Sala 1 km. Sơ đồ rộng lược màu từ các ô 12/3261–3263/1923–1925 trên sơ đồ SDĐ đô thị QĐ 7308 của website, chỉ để định hướng.
+- Bổ sung kéo, chụm, phóng và đặt lại góc nhìn cho bản đồ 2D. Ảnh đầu trang Tìm nhà chọn giữa 640, 1.280 và 2.400 px theo màn hình.
+
 ## 2.109.1 · 19/12/2026 — Khôi phục nền bản đồ Thủ Thiêm
 
 - Tự tải nền qua API của website khi mở sa bàn. Hiện sơ đồ Sala và trục Mai Chí Thọ trong lúc chờ hoặc khi thiếu ảnh. Cho phép tải lại mà vẫn giữ căn đã chọn.

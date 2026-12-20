@@ -1,5 +1,22 @@
+// Kinh tuyến của nền bản đồ. Với ảnh quy hoạch đã khớp bản đồ, phép chiếu
+// đổi hệ trục ảnh sang hệ Đông/Bắc. Không đọc góc tháp hoặc hướng mặt tiền.
+window.natMapFrame = function(geo) {
+  const [x,y]=geo.world(geo.lat0,geo.lon0);
+  const [nx,ny]=geo.world(geo.lat0+.001,geo.lon0);
+  const length=Math.hypot(nx-x,ny-y);
+  if(!(length>0 && Number.isFinite(length))) return null;
+  const north=[(nx-x)/length,(ny-y)/length];
+  const yawN=-Math.atan2(...north);
+  const rad=Math.PI/180;
+  return {north,yawN,
+    yawFor:bearing=>yawN-bearing*rad,
+    bearingFor:yaw=>(((yawN-yaw)/rad)%360+360)%360
+  };
+};
+
 // Camera controls shared by both renderers. Only camera coordinates are saved.
-window.natCamera = function ({canvas,C,fly,homeView,onQuality,stop,region,facadeView}) {
+window.natCamera = function ({canvas,C,fly,homeView,onQuality,stop,region,frame,facadeView}) {
+  document.getElementById('compass').onclick=()=>document.getElementById('bNorth').click();
   const top=canvas.parentElement.querySelector('.topbar');
   const button=document.createElement('button');
   button.type='button';button.className='tb nat-cam';button.textContent='Góc nhìn';
@@ -9,7 +26,7 @@ window.natCamera = function ({canvas,C,fly,homeView,onQuality,stop,region,facade
   panel.id='natCamera';panel.hidden=true;panel.setAttribute('aria-label','Điều khiển góc nhìn');
   panel.innerHTML=`<div><button data-mode="building">Kiến trúc</button><button data-mode="env">Nắng</button></div>
   <div><button data-view="plan">Từ trên cao</button><button data-view="perspective">Góc nghiêng</button></div>
-  <label>Xoay <input type="range" min="-180" max="180" step="1" data-axis="yaw"></label>
+  <label>Hướng nhìn <input type="range" min="0" max="359" step="1" data-axis="yaw"><output></output></label>
   <label>Nghiêng <input type="range" min="4" max="88" step="1" data-axis="pitch"></label>
   <label>Đồ họa <select><option value="auto">Tự động</option><option value="low">Tiết kiệm</option><option value="high">Chi tiết</option></select></label>
   <div><button data-view="save">Lưu góc</button><button data-view="restore">Mở lại</button></div>
@@ -32,11 +49,27 @@ window.natCamera = function ({canvas,C,fly,homeView,onQuality,stop,region,facade
   const inputs=[...panel.querySelectorAll('[data-axis]')];
   const deg=180/Math.PI;
   function sync(){
-    for(const el of inputs)el.value=String(Math.round(Math.atan2(Math.sin(C[el.dataset.axis]),Math.cos(C[el.dataset.axis]))*deg));
+    const map=frame();
+    for(const el of inputs){
+      if(el.dataset.axis==='yaw'){
+        el.disabled=!map;
+        const angle=map ? Math.round(map.bearingFor(C.yaw))%360 : 0;
+        el.value=String(angle);
+        const label=map ? angle+'° '+['B','ĐB','Đ','ĐN','N','TN','T','TB'][Math.round(angle/45)%8] : '—';
+        panel.querySelector('output').value=label;
+        el.setAttribute('aria-valuetext',label);
+      }else el.value=String(Math.round(C.pitch*deg));
+    }
   }
   function close(){panel.hidden=true;button.setAttribute('aria-expanded','false')}
   button.onclick=()=>{if(!panel.hidden)return close();sync();panel.hidden=false;status.textContent='';button.setAttribute('aria-expanded','true')};
-  for(const input of inputs)input.oninput=()=>{stop();fly({[input.dataset.axis]:Number(input.value)/deg},true)};
+  for(const input of inputs)input.oninput=()=>{
+    stop();
+    const val=Number(input.value);
+    if(input.dataset.axis==='pitch')fly({pitch:val/deg},true);
+    else if(frame()) fly({yaw:frame().yawFor(val)},true);
+    sync();
+  };
   const quality=panel.querySelector('select');
   quality.onchange=()=>onQuality(quality.value);
   if(!region&&!window.SB_DA?.minhHoaToanKhu&&document.querySelector('[data-rail=cart]')){
@@ -58,7 +91,7 @@ window.natCamera = function ({canvas,C,fly,homeView,onQuality,stop,region,facade
         fly(Object.fromEntries(fields.map((k,i)=>[k,point[i]])));
       }catch{status.textContent='Chưa có góc nhìn đã lưu cho sa bàn này.';return}
     }
-    if(view==='plan')fly({pitch:1.54,yaw:0});
+    if(view==='plan' && frame()){document.getElementById('bNorth').click();fly({pitch:1.54})}
     if(view==='perspective')fly({pitch:.62});
     if(view==='home')fly(homeView());
     if(mode){
@@ -71,6 +104,7 @@ window.natCamera = function ({canvas,C,fly,homeView,onQuality,stop,region,facade
   };
   document.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){close();button.focus()}},true);
   canvas.addEventListener('pointerdown',close);
+  canvas.parentElement.addEventListener('click',e=>{if(!panel.contains(e.target)&&!button.contains(e.target))close()});
   panel.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))e.stopPropagation()});
 };
 

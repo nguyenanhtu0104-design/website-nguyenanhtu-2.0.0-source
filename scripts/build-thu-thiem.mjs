@@ -91,7 +91,7 @@ export function buildThuThiem({read,json,write,inventory,leads,directory,article
   write(folder+'du-an.json',JSON.stringify({vung:config.ten,neo:config.neo,duAn:projects}));
   const shell=read(root+'vung-trung-tam/index.html')
     .replace('</head>',`<link rel="stylesheet" href="region.css?v=${version}">\n</head>`)
-    .replace('<script defer src="../nam-mekong/showroom.js',`<script defer src="region-map.js?v=${version}"></script>\n<script defer src="region.js?v=${version}"></script>\n<script defer src="../nam-mekong/showroom.js`)
+    .replace('<script defer src="../nam-mekong/showroom.js',`<script defer src="region-tiles.js?v=${version}"></script>\n<script defer src="region-map.js?v=${version}"></script>\n<script defer src="region.js?v=${version}"></script>\n<script defer src="../nam-mekong/showroom.js`)
     .replace(/<title>.*?<\/title>/,'<title>Thủ Thiêm · Sa bàn 3D liên dự án | Nguyễn Anh Tú</title>')
     .replace(/<meta name="description".*?>/,'<meta name="description" content="Khám phá các dự án cùng khu vực Thủ Thiêm trên một sa bàn 3D. Vị trí minh họa.">')
     .replace('Chọn căn, bản tính và tham vấn','Dự án và tham vấn')

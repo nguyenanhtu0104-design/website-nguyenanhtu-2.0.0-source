@@ -1,12 +1,13 @@
 'use strict';
 // One active directory, one floor texture. Both are scoped to the selected project.
-window.createRegionUnits = function({state,gl,canvas,esc,daCua,moDuAn,render,syncHash,fly,toggleCart,
+window.createRegionUnits = function({getYaw=()=>0,state,gl,canvas,esc,daCua,moDuAn,render,syncHash,fly,toggleCart,
   W,rad,NHOM,drawFloorTexture,tiaMatDat,trongDaGiac,invalidate}) {
   let request, book, plane, selected, image, texture, modal, error='';
   const active=()=>daCua(state.daSel);
   const unitKey=ma=>'unit:'+state.daSel+':'+ma;
   const has=k=>state.cart.some(c=>c.k===k);
   // The same polygon coordinates drive the 2D fallback on devices without WebGL.
+  let flatUV;
   const flat=gl ? null : document.createElement('div');
   if(flat) {
     canvas.parentElement.classList.add('r-flat');
@@ -15,7 +16,7 @@ window.createRegionUnits = function({state,gl,canvas,esc,daCua,moDuAn,render,syn
     flat.onclick=e=>{
       if(!plane || e.target.tagName!=='CANVAS') return;
       const r=e.target.getBoundingClientRect();
-      pickUnit((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height);
+      if(flatUV) pickUnit(...flatUV((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height));
     };
   }
   function entry(k) {
@@ -38,7 +39,7 @@ window.createRegionUnits = function({state,gl,canvas,esc,daCua,moDuAn,render,syn
   function release() {
     if(image) { image.onload=image.onerror=null; image.removeAttribute('src'); image=null; }
     if(texture) { gl.deleteTexture(texture); texture=null; }
-    flat?.replaceChildren();
+    flatUV=null; flat?.replaceChildren();
     plane=selected=null;
     invalidate();
   }
@@ -99,11 +100,13 @@ window.createRegionUnits = function({state,gl,canvas,esc,daCua,moDuAn,render,syn
     }
     syncHash();
   }
-  function refit() {
+  function refit(yaw=getYaw()) {
     if(!plane) return;
     const ratio=canvas.clientWidth/(canvas.clientHeight || 1);
     const {x,y,z,rot,w,h}=plane;
-    fly({tx:x,ty:y,tz:z,pitch:1.49,yaw:rot,dist:1.93*Math.max(w/(ratio||1),h)});
+    // Căn khung theo hình chiếu của sàn, giữ phương vị khi chuyển tháp.
+    const c=Math.abs(Math.cos(rot-yaw)), s=Math.abs(Math.sin(rot-yaw));
+    fly({tx:x,ty:y,tz:z,pitch:1.49,yaw,dist:1.95*Math.max((w*c+h*s)/(ratio||1),w*s+h*c)});
   }
   function paint() {
     if(!image?.naturalWidth || !plane) return;
@@ -127,8 +130,22 @@ window.createRegionUnits = function({state,gl,canvas,esc,daCua,moDuAn,render,syn
       ctx.font='bold '+r+'px sans-serif';ctx.fillText(so,x,y);
     }
     if(flat) {
-      cv.setAttribute('aria-label','Mặt bằng '+active().ten+' · Tháp '+g.toa+' · Tầng '+plane.floor);
-      flat.replaceChildren(cv);return;
+      // Tọa độ canvas hướng xuống. Xoay ảnh theo tháp trên nền Bắc ở trên.
+      const {rot}=plane, c=Math.cos(rot),s=Math.sin(rot);
+      const k=Math.max(cv.width/plane.w,cv.height/plane.h);
+      const w=plane.w*k,h=plane.h*k,out=document.createElement('canvas');
+      out.width=Math.ceil(w*Math.abs(c)+h*Math.abs(s));
+      out.height=Math.ceil(w*Math.abs(s)+h*Math.abs(c));
+      const g2=out.getContext('2d');
+      g2.translate(out.width/2,out.height/2);
+      g2.rotate(-rot);
+      g2.drawImage(cv,-w/2,-h/2,w,h);
+      flatUV=(u,v)=>{
+        const dx=(u-.5)*out.width,dy=(v-.5)*out.height;
+        return [.5+(dx*c-dy*s)/w,.5+(dx*s+dy*c)/h];
+      };
+      out.setAttribute('aria-label','Mặt bằng '+active().ten+' · Tháp '+g.toa+' · Tầng '+plane.floor);
+      flat.replaceChildren(out);return;
     }
     texture ||= gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D,texture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
