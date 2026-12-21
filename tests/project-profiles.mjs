@@ -44,7 +44,7 @@ for(const [k,p] of Object.entries(profiles)){
   if(p.jump)assert(d.includes('id="'+p.jump+'"')&&d.includes('href="#'+p.jump+'"'),k);
   for(const row of p.payments||[]){assert.equal(row.slice(1).reduce((a,b)=>a+b),100,k);plans++}
   assert.equal((d.match(/class="np-method"/g)||[]).length,p.payments?.length||0,k);
-  const hrefs=Array.from(d.match(/<nav class="np-links"[\s\S]+?<\/nav>/)[0].matchAll(/href="([^"]+)"/g),m=>m[1]);
+  const hrefs=Array.from(d.match(/<nav class="np-links"[\s\S]+?<\/nav>\s*<nav class="np-links hs-extra"[\s\S]+?<\/nav>/)[0].matchAll(/href="([^"]+)"/g),m=>m[1]);
   const origin=path+'?nguon=kiemthu#sec-02';
   for(const href of hrefs.filter(x=>x.startsWith('/')).concat('/tim-nha/#'+k)){
     assert(read(targetFile(href)).includes('project-route.js'),href);

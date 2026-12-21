@@ -114,10 +114,11 @@ for(const bg of [[243,241,235],[255,253,248],[234,231,223]]){
 assert.equal(readable([237,232,220],[26,24,20]),null);
 const viewSource=mapHTML.slice(mapHTML.indexOf(' function natView()'),mapHTML.indexOf(' const vmNote='));
 const sat={},qh={},view=vm.runInNewContext(viewSource+';natView()',{
- URL,location,document:{getElementById:id=>({value:'65',checked:id==='tod'})},
+ URL,location,layerUI:{save:u=>u.searchParams.set('layers','qa')},document:{getElementById:id=>({value:'65',checked:id==='tod'})},
  map:{getCenter:()=>({lat:10.792,lng:106.722}),getZoom:()=>12.5,hasLayer:x=>x===sat},
  BASES:{'Vệ tinh':sat},QHSDD:qh,lineLayers:{m1:{on:true},m2:{on:false}}
 });
+assert.equal(view.searchParams.get('layers'),'qa');
 assert.equal(view.searchParams.get('base'),'sat');
 assert.equal(view.searchParams.get('view'),'10.792000,106.722000,12.5');
 assert.equal(view.searchParams.get('lines'),'m1');

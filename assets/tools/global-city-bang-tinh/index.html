@@ -40,7 +40,7 @@ tr.nh td{color:#9fd3ff} tr.tot td{font-weight:700;color:var(--gold-l);border-top
 .pt.on{border-color:var(--gold);background:rgba(201,168,76,.1)} .pt b{display:block;font-size:13px} .pt em{display:block;font-style:normal;font-size:16px;color:var(--gold-l);margin-top:4px} .pt small{color:var(--mut);font-size:11px}
 a{color:var(--gold-l)}
 .back{display:inline-block;margin-bottom:14px;font-size:13px}
-</style>
+@media(max-width:640px){.grid2{grid-template-columns:minmax(0,1fr)}.grid2>*{min-width:0}select{max-width:100%}.card{overflow-wrap:anywhere}}</style>
 </head>
 <body>
 <div class="wrap">
@@ -102,7 +102,7 @@ $('sub').textContent='Giỏ hàng chung MY ERA ngày '+dmy(CS.capNhat)+' · '+CH
 function khuBtn(){$('khu').innerHTML=KHU.map((k,i)=>`<button class="opt${i===st.k?' on':''}" data-k="${i}">${k[1]} · ${k[0]==='ct2'?CT.can.length+' mã căn':CH.can.filter(c=>k[3].includes(c.phanKhu)).length+' căn'}</button>`).join('');}
 function canSel(){$('ct2x').style.display=isCt2()?'':'none';$('gia').parentElement.style.display=$('loai').parentElement.style.display=isCt2()?'none':'';
  if(isCt2()){const og=(n,t)=>`<optgroup label="${t}">`+CT.can.filter(c=>c.nhom===n).map(c=>`<option value="${c.id}"${c.id===st.ma?' selected':''}>${c.ch} · ${TL[c.loai]} · ${String(c.thongThuy).replace('.',',')} m² TT · ${esc(CT.view[c.view].replace('View ',''))}</option>`).join('')+'</optgroup>';
-  $('can').innerHTML='<option value="">— Chọn mã căn (tòa B) —</option>'+og('dh','Tầng điển hình 7 – 24')+og('t25','Tầng 25');
+  $('can').innerHTML='<option value="">— Chọn mã căn (tòa B) —</option>'+og('t6','Tầng 6')+og('dh','Tầng điển hình 7 – 24')+og('t25','Tầng 25');
   const c=ctCan();$('tang').innerHTML=c?c.tang.map(t=>`<option${t===st.tang?' selected':''}>${t}</option>`).join(''):'';return;}
  const k=KHU[st.k];const ds=CH.can.filter(c=>k[3].includes(c.phanKhu)).sort((a,b)=>a.gia-b.gia);
  $('can').innerHTML='<option value="">— Chọn căn ('+ds.length+') —</option>'+ds.map(c=>`<option value="${c.ma}"${c.ma===st.ma?' selected':''}>${c.ma} · ${TL[c.loai]} · ${String(c.thongThuy).replace('.',',')} m² TT · ${ty(c.giaChuaVat)} chưa VAT</option>`).join('');}
@@ -155,8 +155,8 @@ $('can').onchange=e=>{st.ma=e.target.value;st.gia=0;st.tang=0;if(st.ma)$('gia').
 $('tang').onchange=e=>{st.tang=+e.target.value;render();};
 $('giaCt2').addEventListener('change',e=>{const v=parseFloat(e.target.value.replace(',','.'));if(v>0)st.gia=Math.round(v*1e9);render();});
 ['gia','loai','ky','lai','nam'].forEach(i=>$(i).addEventListener('change',()=>{if(i==='gia'&&$('gia').value){st.ma='';}render();}));
-if(q.get('khu')==='ct2'&&CT)st.k=KHU.length-1;
-const m0=q.get('can');if(m0){const c=CH.can.find(x=>x.ma===m0);if(c){st.ma=c.ma;st.k=KHU.findIndex(k=>k[3].includes(c.phanKhu));}}
+const requested=KHU.findIndex(k=>k[0]===q.get('khu'));if(requested>=0)st.k=requested;
+const m0=q.get('can');if(isCt2()&&CT.can.some(c=>c.id===m0)){st.ma=m0;st.tang=Number(q.get('tang'));}else if(m0){const c=CH.can.find(x=>x.ma===m0);if(c){st.ma=c.ma;st.k=KHU.findIndex(k=>k[3].includes(c.phanKhu));}}
 render();
 })();
 </script>

@@ -1,0 +1,51 @@
+{
+  "habitat": {
+    "plan": true,
+    "stock": "habitat-sa-ban",
+    "scene": "habitat-sa-ban/",
+    "calculator": "habitat",
+    "period": "2026-11-24",
+    "mode": "manual"
+  },
+  "solaria-rise": {
+    "plan": true,
+    "calculator": "solaria-rise",
+    "period": "2026-12-01"
+  },
+  "masteri-cosmo-central": {
+    "plan": true,
+    "stock": "global-city-sa-ban",
+    "group": "mcca,mccb",
+    "scene": "global-city-sa-ban/index.html",
+    "calculator": "global-city?khu=mcc",
+    "period": "2026-12-04",
+    "projectIndex": "global-city"
+  },
+  "masteri-park-place": {
+    "plan": true,
+    "stock": "global-city-sa-ban",
+    "group": "mppa,mppb",
+    "scene": "global-city-sa-ban/index.html",
+    "calculator": "global-city?khu=mpp",
+    "period": "2026-12-04",
+    "projectIndex": "global-city"
+  },
+  "lumiere-midtown": {
+    "plan": true,
+    "stock": "global-city-sa-ban",
+    "group": "lmt",
+    "scene": "global-city-sa-ban/index.html",
+    "calculator": "global-city?khu=lmt",
+    "period": "2026-12-04",
+    "projectIndex": "global-city"
+  },
+  "masteri-grand-view": {
+    "plan": true,
+    "stock": "global-city-sa-ban",
+    "group": "mgv",
+    "scene": "global-city-sa-ban/index.html",
+    "calculator": "global-city?khu=mgv",
+    "period": "2026-12-04",
+    "projectIndex": "global-city"
+  }
+}

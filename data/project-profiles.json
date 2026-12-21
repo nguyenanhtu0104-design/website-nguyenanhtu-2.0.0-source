@@ -87,7 +87,8 @@
     "mark": "Tỷ lệ trên giá gồm VAT. Hai lịch vay tính cả tiền ngân hàng giải ngân. Xem điều kiện từng phương thức bên dưới.",
     "calculator": "imperia-sensa-park",
     "jump": "ho-so-san-pham",
-    "jumpLabel": "Mẫu căn và layout"
+    "jumpLabel": "Mẫu căn và layout",
+    "plan": true
   },
   "skysolis": {
     "title": "Diện tích tim tường",
@@ -172,7 +173,8 @@
         45,
         5
       ]
-    ]
+    ],
+    "plan": true
   },
   "salasia-phu-my": {
     "title": "Cơ cấu 333 biệt thự",
@@ -217,7 +219,10 @@
       "GV": "Garden Villa"
     },
     "groupBy": "loai",
-    "note": "Sa bàn có 323 lô thuộc ba dòng đầu, trong đó 18 lô có giá. Mười căn Grand Villa còn thiếu mặt bằng."
+    "note": "Sa bàn có 323 lô thuộc ba dòng đầu, trong đó 18 lô có giá. Mười căn Grand Villa còn thiếu mặt bằng.",
+    "mode": "policy",
+    "calculator": "salasia-phu-my",
+    "plan": true
   },
   "altus-city": {
     "title": "Ba hạng mục trong khu đô thị 113 ha",
@@ -325,7 +330,8 @@
     "stock": "global-city-sa-ban",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Xem các cụm tháp",
-    "stockDate": "2026-12-04"
+    "stockDate": "2026-12-04",
+    "plan": true
   },
   "vinhome-green-paradise": {
     "title": "Diện tích bốn phân khu",
@@ -353,7 +359,10 @@
     "period": "2026-12-09",
     "scene": "green-paradise-sa-ban/index.html",
     "jump": "ho-so-san-pham",
-    "jumpLabel": "Xem bốn phân khu"
+    "jumpLabel": "Xem bốn phân khu",
+    "mode": "manual",
+    "calculator": "vinhome-green-paradise",
+    "plan": true
   },
   "blanca-city": {
     "title": "Căn hộ có mã trên sa bàn",
@@ -380,7 +389,10 @@
       "beacon": "Beacon",
       "b123": "Tòa B2"
     },
-    "groupBy": "phanKhu"
+    "groupBy": "phanKhu",
+    "mode": "policy",
+    "calculator": "blanca-city",
+    "plan": true
   },
   "eaton-park": {
     "title": "Nhu cầu ở và thuê tại Rạch Chiếc",
@@ -413,7 +425,8 @@
     "mark": "Phần còn lại được giãn trong 36 tháng. Cần kiểm tra thời hạn ưu đãi của từng căn.",
     "calculator": "artisan-park",
     "scene": "nam-mekong/nam-mekong.html#artisan",
-    "jump": "ho-so-san-pham"
+    "jump": "ho-so-san-pham",
+    "plan": true
   },
   "nam-mekong-grand-plaza": {
     "title": "Cơ cấu 1.622 mã căn trên sa bàn",
@@ -466,7 +479,8 @@
     "stock": "nam-mekong",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Mặt bằng tầng",
-    "stockDate": "2026-12-12"
+    "stockDate": "2026-12-12",
+    "plan": true
   },
   "sala-dai-quang-minh": {
     "title": "Diện tích thông thủy căn hộ khối tháp",
@@ -503,7 +517,8 @@
     ],
     "mark": "Lịch chuẩn chia 40% thành bốn đợt trong 7 tháng. Lịch nhanh thu 40% trong 2 ngày từ khi ký. Phí bảo trì 2% tính riêng khi bàn giao.",
     "calculator": "sala",
-    "jump": "ho-so-san-pham"
+    "jump": "ho-so-san-pham",
+    "plan": true
   },
   "sun-thu-thiem-2c": {
     "title": "Bốn nhóm công năng tại khu 2C",
@@ -588,7 +603,8 @@
     "stock": "the-gio-sa-ban",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Xem giỏ theo đợt",
-    "stockDate": "2026-12-04"
+    "stockDate": "2026-12-04",
+    "plan": true
   },
   "water-point": {
     "title": "Diện tích đất theo giỏ ERA",
@@ -644,7 +660,10 @@
     "stock": "waterpoint-sa-ban",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Xem các phân khu",
-    "stockDate": "2026-12-04"
+    "stockDate": "2026-12-04",
+    "mode": "policy",
+    "calculator": "water-point",
+    "plan": true
   },
   "palm-river": {
     "title": "Diện tích tim tường của căn mẫu",
@@ -703,7 +722,8 @@
     "mark": "Mốc ký tính cả 5% đã nộp trước. Lịch vay có cơ chế giải ngân riêng.",
     "calculator": "palm-river",
     "jump": "ho-so-san-pham",
-    "jumpLabel": "Mẫu căn và layout"
+    "jumpLabel": "Mẫu căn và layout",
+    "plan": true
   },
   "celesta-gold": {
     "title": "Diện tích thông thủy",
@@ -734,7 +754,8 @@
     "period": "2026-12-08",
     "mark": "Theo phương án tham khảo, đóng 5% khi ký. Phương án nhanh 50% có hoàn tiền 7%. Phương án vay hỗ trợ lãi trong 36 tháng.",
     "calculator": "celesta-gold",
-    "jump": "ho-so-san-pham"
+    "jump": "ho-so-san-pham",
+    "plan": true
   },
   "rivera-nagomi": {
     "title": "Diện tích đất theo mẫu",
@@ -787,7 +808,10 @@
     "stock": "waterpoint-sa-ban",
     "jump": "ho-so-san-pham",
     "group": "rn",
-    "stockDate": "2026-12-04"
+    "stockDate": "2026-12-04",
+    "mode": "policy",
+    "calculator": "rivera-nagomi",
+    "plan": true
   },
   "the-aqua": {
     "title": "Sàn sử dụng của mẫu biệt thự",
@@ -834,7 +858,10 @@
     "stock": "waterpoint-sa-ban",
     "jump": "ho-so-san-pham",
     "group": "aqua1,aqua2",
-    "stockDate": "2026-12-04"
+    "stockDate": "2026-12-04",
+    "mode": "policy",
+    "calculator": "the-aqua",
+    "plan": true
   },
   "park-village": {
     "title": "Sàn sử dụng của mẫu Grand Villa",
@@ -868,7 +895,10 @@
     "stock": "waterpoint-sa-ban",
     "jump": "ho-so-san-pham",
     "group": "pv",
-    "stockDate": "2026-12-04"
+    "stockDate": "2026-12-04",
+    "mode": "policy",
+    "calculator": "park-village",
+    "plan": true
   },
   "global-city-ct2": {
     "title": "Hai tháp trên khối đế 5 tầng",
@@ -920,7 +950,8 @@
     "mark": "Lịch sớm dự kiến thu 30% đến khi ký hợp đồng mua bán và 70% vào tháng 11/2027.",
     "calculator": "global-city?khu=ct2",
     "jump": "ho-so-san-pham",
-    "jumpLabel": "Mặt bằng tòa B"
+    "jumpLabel": "Mặt bằng tòa B",
+    "plan": true
   },
   "the-orbis": {
     "title": "Diện tích sử dụng NSA theo hồ sơ layout",
@@ -951,7 +982,10 @@
     "price": "Chưa có bảng giá và chính sách theo căn. Có thể nhập tay giá đã xác nhận vào bảng tính tài chính.",
     "period": "2026-12-20",
     "jump": "ho-so-san-pham",
-    "jumpLabel": "Mã mẫu và diện tích"
+    "jumpLabel": "Mã mẫu và diện tích",
+    "mode": "manual",
+    "calculator": "the-orbis",
+    "plan": true
   },
   "sarene-sala": {
     "title": "Diện tích thông thủy",
@@ -1008,7 +1042,8 @@
     "jump": "ho-so-san-pham",
     "jumpLabel": "Mặt bằng từng loại căn",
     "stock": "sarene-sa-ban",
-    "stockDate": "2026-12-15"
+    "stockDate": "2026-12-15",
+    "plan": true
   },
   "savila-sala": {
     "title": "Diện tích thông thủy",
@@ -1055,6 +1090,7 @@
     "jump": "ho-so-san-pham",
     "jumpLabel": "Mặt bằng tầng 5–11",
     "stock": "savila-sa-ban",
-    "stockDate": "2026-12-15"
+    "stockDate": "2026-12-15",
+    "plan": true
   }
 }

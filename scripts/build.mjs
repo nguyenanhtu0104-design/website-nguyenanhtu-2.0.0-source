@@ -3,6 +3,7 @@
    node scripts/build.mjs            → kiểm tra + build ra dist/
    node scripts/build.mjs --check    → chỉ kiểm tra dữ liệu, không ghi file */
 import fs from 'node:fs';
+import {buildTools} from './project-tools.mjs';
 import { projectSummary, profileCalculator } from './project-profiles.mjs';
 import { buildThuThiem } from './build-thu-thiem.mjs';
 import path from 'node:path';
@@ -90,6 +91,9 @@ for (const [k, v] of Object.entries(images)) for (const w of v.v) {
 const SEC_RE = /<div style="(display:flex;align-items:center;gap:10px;margin:\d+px 0 6px)"><span style="[^"]*">(0\d)<\/span><span style="[^"]*">([^<]*)<\/span><\/div>/g;
 const SEC_SHORT = { '01': 'Tổng quan', '02': 'Chi tiết', '03': 'Góc nhìn', '04': 'SWOT' };
 const profiles = json('data/project-profiles.json');
+// Hai bài đang cập nhật giữ nguyên trạng thái và thẻ noindex.
+const partialTools=json('data/project-tools-extra.json');
+const toolProfiles={...profiles,...partialTools};
 const marker = '<!-- project-summary -->';
 for(const [slug,p] of Object.entries(profiles)){
   const a=bySlug.get(slug);
@@ -681,9 +685,18 @@ for (const a of articles) {
   let body = contents.get(a.slug);
   if(profile) body=body.replace(marker,()=>projectSummary(a.slug,profile,esc,TIMNHA_CONGBO,
     DANHGIA_CONGBO && (dgDuAn[a.slug] || dgDuAnBan[a.slug]) && !body.includes('Thang Điểm Đánh Giá 1–5')));
+  const partial=partialTools[a.slug];
+  if(partial){
+    const block='<div class="np-detail hs-tools" data-hs="'+a.slug+'"><nav class="np-links" aria-label="Công cụ dự án">'+
+      '<a data-hs-calc href="'+profileCalculator(partial)+'">Bản tính mẫu →</a>'+
+      '<a data-hs-plan href="/assets/tools/'+a.slug+'-mat-bang/">Xem mặt bằng &amp; layout →</a></nav></div>';
+    if(a.slug==='solaria-rise')body=body.replace(/<a class="p-cta" href="\/assets\/tools\/solaria-rise-bang-tinh\/"[^>]*>.*?<\/a>/,block);
+    else body=body.replace(/<\/h1>/i,'</h1>'+block);
+    if(!body.includes('data-hs-plan'))throw Error('Thiếu liên kết '+a.slug);
+  }
   const dec = decorate(a, body, withCta);
   write(`${SECTION}/${a.slug}/index.html`, fill(tplArticle, {
-    ...common, introHead, introBody: introBody + (profile ? profileScript : '') + (a.slug === 'norton-park' ? `<script defer src="${BASE}assets/js/norton-park.js?v=${cfg.version}"></script>` : ''), slug: a.slug, secNav: dec.secNav, aside: dec.aside, htmlClass: (dec.aside ? ' has-aside' : '') + themeCls(a), ctaBar: withCta ? ctaHtml : '', leadBlock: a.lead ? leadSnippet(a.slug) : '', bodyClass: (withCta ? ' has-cta' : '') + themeCls(a), pageTitle: esc(withSuffix(title)), nav: navHtml('nav_camnang'), ogTitle: esc(title), titleAttr: esc(a.title),
+    ...common, introHead, introBody: introBody + (profile || partial ? profileScript : '') + (a.slug === 'norton-park' ? `<script defer src="${BASE}assets/js/norton-park.js?v=${cfg.version}"></script>` : ''), slug: a.slug, secNav: dec.secNav, aside: dec.aside, htmlClass: (dec.aside ? ' has-aside' : '') + themeCls(a), ctaBar: withCta ? ctaHtml : '', leadBlock: a.lead ? leadSnippet(a.slug) : '', bodyClass: (withCta ? ' has-cta' : '') + themeCls(a), pageTitle: esc(withSuffix(title)), nav: navHtml('nav_camnang'), ogTitle: esc(title), titleAttr: esc(a.title),
     description: esc(desc), canonical, ogImage: ogUrl(a), publishedDate: a.publishedDate, updatedDate: a.updatedDate,
     robots: a.status === 'published' ? '' : '<meta name="robots" content="noindex, follow">\n',
     accent: esc(a.accent), section: esc(a.section), breadcrumb: crumbHtml(a), content: chenNutDanhGia(a.slug, goLinkSaBan(renderContent(dec.html))), directoryLink: projectNav(a.slug), hubline: hubOf.has(a.slug) ? `\n<p class="p-hubline">Thuộc chủ đề: <a href="${BASE}${hubOf.get(a.slug).path}/">${esc(hubOf.get(a.slug).h1)}</a> — xem tất cả phân tích liên quan.</p>\n` : '', footer,
@@ -925,8 +938,10 @@ for (const r of redirectList) {
 }
 if (redirectList.length) write('_redirects', redirectList.flatMap((r) => [`${r.from.replace(/\/$/, '')} ${r.to} 301`, `${r.from} ${r.to} 301`]).join('\n') + '\n');
 // Gắn nút quay về cho các công cụ được hồ sơ sử dụng.
-const linkedTools=new Set(['assets/tools/vung-thu-thiem/index.html','assets/tools/vung-trung-tam/index.html','tim-nha/index.html','ban-tinh-tai-chinh/index.html','danh-gia-du-an/index.html']);
-for(const slug of Object.keys(profiles)){
+buildTools({profiles:toolProfiles,bySlug,rd,json,write,esc,version:cfg.version,dist:DIST});
+const calcTools=new Map(Object.entries(toolProfiles).filter(([,p])=>p.plan&&!p.mode).map(([k,p])=>[profileCalculator(p).split('?')[0].slice(1)+'index.html',k]));
+const linkedTools=new Set(['assets/tools/habitat-sa-ban/index.html','assets/tools/vung-thu-thiem/index.html','assets/tools/vung-trung-tam/index.html','tim-nha/index.html','ban-tinh-tai-chinh/index.html','danh-gia-du-an/index.html']);
+for(const slug of Object.keys(toolProfiles)){
   const html=fs.readFileSync(path.join(DIST,SECTION,slug,'index.html'),'utf8');
   for(const [,url] of html.matchAll(/href="(\/assets\/tools\/[^"?#]+)/g)){
     const dest=url.slice(1)+(url.endsWith('/')?'index.html':'');
@@ -938,7 +953,8 @@ for(const file of linkedTools){
   const page=fs.readFileSync(output,'utf8');
   const pos=page.toLowerCase().lastIndexOf('</body>');
   if(pos<0)throw Error('Thiếu thẻ body ở '+file);
-  write(file,page.slice(0,pos)+profileScript+page.slice(pos));
+  const bridge=calcTools.has(file)?'<script defer data-slug="'+calcTools.get(file)+'" src="/assets/js/project-calculator.js?v='+cfg.version+'"></script>':'';
+  write(file,page.slice(0,pos)+bridge+profileScript+page.slice(pos));
 }
 const sizeOf = (p) => (fs.statSync(path.join(DIST, p)).size / 1024).toFixed(1) + ' KB';
 console.log(`✓ Build xong → dist/  (trang chủ ${sizeOf('index.html')}, search index ${sizeOf('data/search-index.json')}, ${articles.length} trang bài)`);

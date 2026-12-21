@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.115.0 · 21/12/2026 — Mặt bằng và bản tính riêng theo dự án
+
+- Thêm 19 trang chọn căn hoặc mẫu và trang chọn phân khu Sala. Giữ hai công cụ gốc của Norton Park. Sáu hồ sơ thiếu dữ liệu được ghi rõ phạm vi.
+- Kết nối 11 bản tính sẵn có, tạo 6 trang dùng chính sách trong nguồn và 2 trang tự nhập theo mẫu. Giữ mã, nhóm tầng và vị trí đọc khi chuyển công cụ. Phân biệt bản vẽ khớp mã với mẫu tham khảo.
+- Thêm công cụ trên sáu bài đang cập nhật. Habitat dùng bản tính nhập tay, Solaria Rise dùng bản tính gốc và bốn phân khu The Global City mở đúng nhóm căn. Giữ noindex.
+- Kiểm tra bằng node scripts/build.mjs, node scripts/check-dist.mjs, node tests/project-profiles.mjs và node tests/project-tools.mjs.
+
 ## 2.114.0 · 21/12/2026 — Lớp dự án và vùng quy hoạch
 - Maps tạo thẻ từ danh mục Tìm nhà khi build. 27 hồ sơ công bố, 63 trang cập nhật có mốc, 12 trang chưa có tọa độ. Phân biệt ảnh hồ sơ với hình khu vực. Kiểm tra lại vị trí ước lượng trước khi tư vấn.
 - Tờ 06, sơ đồ phụ phân vùng kiến trúc cảnh quan. Quy đổi thủ công theo 168 địa giới tham khảo, ghép đường bao bằng topojson.merge từ dia-gioi-79.js và dia-gioi-75.js (xem dia-gioi-LICENSE.txt). Không phải ranh GIS công bố. Tách 3A/3B, 5A/5B. Không dùng để tính diện tích hay tra cứu thửa đất.
