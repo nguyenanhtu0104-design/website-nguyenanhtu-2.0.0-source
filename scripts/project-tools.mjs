@@ -155,7 +155,7 @@ export function buildTools({profiles,bySlug,rd,json,write,esc,version,dist}){
    const data={slug,title:esc(bySlug.get(slug).title),type,label:type==='plan'?'Mặt bằng &amp; layout':'Bản tính mẫu',other:esc(other),otherTitle:type==='plan'?'Bản tính mẫu':'Mặt bằng &amp; layout',
      version,period:book.date.split('-').reverse().join('/'),note:esc(book.scope||p.title),
      engine:type==='calc'&&p.mode==='policy'?'<script defer src="'+prefix+(p.stock==='casa-blanca'?'casa-blanca':'nam-mekong')+'/ban-tinh.js?v='+version+'"></script>':''};
-   return (slug==='habitat'||p.projectIndex?shell.replaceAll('#sec-02','#pBody'):shell).replace(/\{\{(\w+)\}\}/g,(_,key)=>data[key]);
+   return shell.replace(/\{\{(\w+)\}\}/g,(_,key)=>data[key]);
   }
   write(plan.slice(1)+'index.html',page('plan',calc));
   if(p.mode)write(calc.slice(1)+'index.html',page('calc',plan));

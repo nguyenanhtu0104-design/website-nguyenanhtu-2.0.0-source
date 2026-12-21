@@ -1260,3 +1260,20 @@ html.is-article:has(.np-detail){scroll-behavior:auto}
   }
 }
 @media screen and (max-width:450px){#ctaBar:has([data-lead-open]) .cta-call svg{display:none}}
+
+/* Hình minh họa và bản vẽ trong hồ sơ dự án. */
+#pBody .nat-plate{margin:18px 0 26px;min-width:0}
+.nat-plate img{display:block;width:100%;height:auto;border-radius:10px}
+.nat-plate figcaption{font-size:13px;line-height:1.65;margin-top:9px;color:var(--text-2);overflow-wrap:anywhere}
+.nat-plate figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.nat-plate figcaption b{display:block;font-size:15px;color:var(--text)}
+.nat-examples{margin:26px 0 32px;min-width:0}
+.nat-examples h3{font:600 24px/1.25 'Cormorant Garamond',Georgia,serif}
+.nat-samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+#pBody .nat-samples .nat-plate{margin:0;display:flex;flex-direction:column}
+.nat-samples .nat-plate figcaption{margin-top:auto;padding-top:10px}
+.nat-drawing img{object-fit:contain;background:#f9f7f2}
+.nat-steps{display:flex;flex-wrap:wrap;gap:0 14px}
+.nat-steps a{font-size:14px;display:inline-flex;min-height:44px;align-items:center;font-weight:600}
+@media(max-width:620px){.nat-samples{grid-template-columns:minmax(0,1fr);gap:16px}}
+@media print{.nat-plate{break-inside:avoid}.nat-steps{display:none}}

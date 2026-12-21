@@ -3,6 +3,7 @@
    node scripts/build.mjs            → kiểm tra + build ra dist/
    node scripts/build.mjs --check    → chỉ kiểm tra dữ liệu, không ghi file */
 import fs from 'node:fs';
+import {plates} from './project-plates.mjs';
 import {buildTools} from './project-tools.mjs';
 import { projectSummary, profileCalculator } from './project-profiles.mjs';
 import { buildThuThiem } from './build-thu-thiem.mjs';
@@ -690,9 +691,17 @@ for (const a of articles) {
     const block='<div class="np-detail hs-tools" data-hs="'+a.slug+'"><nav class="np-links" aria-label="Công cụ dự án">'+
       '<a data-hs-calc href="'+profileCalculator(partial)+'">Bản tính mẫu →</a>'+
       '<a data-hs-plan href="/assets/tools/'+a.slug+'-mat-bang/">Xem mặt bằng &amp; layout →</a></nav></div>';
-    if(a.slug==='solaria-rise')body=body.replace(/<a class="p-cta" href="\/assets\/tools\/solaria-rise-bang-tinh\/"[^>]*>.*?<\/a>/,block);
-    else body=body.replace(/<\/h1>/i,'</h1>'+block);
+    body=body.replace('<!-- project-links -->',()=>block);
     if(!body.includes('data-hs-plan'))throw Error('Thiếu liên kết '+a.slug);
+  }
+  if(profile||partial){
+    const pictures=plates(a.slug,profile||partial,json,rd,esc);
+    if(pictures){
+      const anchor=body.includes('<!-- project-plates -->')?'<!-- project-plates -->':partial?'</nav></div>':'</nav>\n</div>';
+      const pos=body.indexOf(anchor,body.indexOf('data-hs="'+a.slug+'"'));
+      if(pos<0)throw Error('Thiếu vị trí bản vẽ '+a.slug);
+      body=body.slice(0,pos)+(anchor.startsWith('<!--')?'':anchor)+pictures+body.slice(pos+anchor.length);
+    }
   }
   const dec = decorate(a, body, withCta);
   write(`${SECTION}/${a.slug}/index.html`, fill(tplArticle, {

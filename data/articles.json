@@ -1837,9 +1837,9 @@
       "truc-quoc-lo-13",
       "dang-cap-nhat"
     ],
-    "description": "Phân tích chi tiết về dự án Habitat đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Tra mặt bằng ba tháp C1, C2, C3 của The Habitat Bình Dương giai đoạn 3, đối chiếu diện tích và ước tính khoản vay theo giá tự nhập.",
+    "thumbnail": "habitat/01",
+    "heroImage": "habitat/01",
     "publishedDate": "2026-09-28",
     "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
@@ -1854,7 +1854,21 @@
     "legacy": {
       "source": "v57",
       "panelId": "habitat_ql13"
-    }
+    },
+    "facts": [
+      {
+        "n": "390",
+        "l": "mã trong hồ sơ"
+      },
+      {
+        "n": "3",
+        "l": "tháp hoặc khối có mã"
+      },
+      {
+        "n": "4",
+        "l": "nhóm sản phẩm trong bộ mã"
+      }
+    ]
   },
   {
     "id": "one_era",
@@ -2603,8 +2617,8 @@
       "old-money"
     ],
     "description": "The MarQ là dự án căn hộ hàng hiệu tọa lạc tại số 29 Nguyễn Đình Chiểu, Q1 — vị trí đắc địa nhất TP.HCM.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "the-marq/01",
+    "heroImage": "the-marq/01",
     "publishedDate": "2026-09-28",
     "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
@@ -2620,7 +2634,16 @@
       "source": "v57",
       "panelId": "marq"
     },
-    "facts": [{"n": "29", "l": "tầng"}, {"n": "Q1", "l": "Nguyễn Đình Chiểu"}]
+    "facts": [
+      {
+        "n": "29",
+        "l": "tầng"
+      },
+      {
+        "n": "Q1",
+        "l": "Nguyễn Đình Chiểu"
+      }
+    ]
   },
   {
     "id": "grand_marina",
@@ -2636,8 +2659,8 @@
       "old-money"
     ],
     "description": "Grand Marina Saigon là tổ hợp BĐS hàng hiệu quy mô lớn nhất Q1 — 4 tháp cao tầng ngay bến Bạch Đằng.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "grand-marina-saigon/01",
+    "heroImage": "grand-marina-saigon/01",
     "publishedDate": "2026-09-28",
     "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
@@ -2659,7 +2682,16 @@
       "source": "v57",
       "panelId": "grand_marina"
     },
-    "facts": [{"n": "4", "l": "tháp căn hộ theo hồ sơ"}, {"n": "Q1", "l": "Bến Bạch Đằng"}]
+    "facts": [
+      {
+        "n": "4",
+        "l": "tháp căn hộ theo hồ sơ"
+      },
+      {
+        "n": "Q1",
+        "l": "Bến Bạch Đằng"
+      }
+    ]
   },
   {
     "id": "one_central",
@@ -2692,7 +2724,20 @@
       "source": "v57",
       "panelId": "one_central"
     },
-    "facts": [{"n": "235 m", "l": "chiều cao"}, {"n": "8.537 m²", "l": "khu đất"}, {"n": "214", "l": "căn tháp East"}]
+    "facts": [
+      {
+        "n": "235 m",
+        "l": "chiều cao"
+      },
+      {
+        "n": "8.537 m²",
+        "l": "khu đất"
+      },
+      {
+        "n": "214",
+        "l": "căn tháp East"
+      }
+    ]
   },
   {
     "id": "global_city",
@@ -2816,8 +2861,8 @@
       "vung-kinh-te-bien"
     ],
     "description": "Nằm trong vành đai tứ giác kinh tế biển — hưởng lợi trực tiếp từ sóng đầu tư hạ tầng và du lịch 2026–2030.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "blanca-city/02",
+    "heroImage": "blanca-city/02",
     "publishedDate": "2026-09-28",
     "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
@@ -2839,7 +2884,16 @@
       "source": "v57",
       "panelId": "blanca"
     },
-    "facts": [{"n": "5", "l": "phân khu"}, {"n": "43 km", "l": "đến sân bay Long Thành theo hồ sơ"}]
+    "facts": [
+      {
+        "n": "5",
+        "l": "phân khu"
+      },
+      {
+        "n": "43 km",
+        "l": "đến sân bay Long Thành theo hồ sơ"
+      }
+    ]
   },
   {
     "id": "eaton",
@@ -2872,7 +2926,16 @@
       "source": "v57",
       "panelId": "eaton"
     },
-    "facts": [{"n": "~500 m", "l": "đến ga theo hồ sơ"}, {"n": "5–6%", "l": "lợi suất gộp ước tính"}]
+    "facts": [
+      {
+        "n": "~500 m",
+        "l": "đến ga theo hồ sơ"
+      },
+      {
+        "n": "5–6%",
+        "l": "lợi suất gộp ước tính"
+      }
+    ]
   },
   {
     "id": "dev_gamuda",
@@ -5239,7 +5302,20 @@
       "source": "v57",
       "panelId": "sun_tt"
     },
-    "facts": [{"n": "32 ha", "l": "khu 2C"}, {"n": "69", "l": "tầng tháp biểu tượng"}, {"n": "~3.000", "l": "căn hộ dự kiến"}]
+    "facts": [
+      {
+        "n": "32 ha",
+        "l": "khu 2C"
+      },
+      {
+        "n": "69",
+        "l": "tầng tháp biểu tượng"
+      },
+      {
+        "n": "~3.000",
+        "l": "căn hộ dự kiến"
+      }
+    ]
   },
   {
     "id": "sunwah",
@@ -6742,8 +6818,8 @@
       "nam-long"
     ],
     "description": "Park Village là compound 96 biệt thự Grand Villa tân cổ điển châu Âu, 6,6 ha, ba mặt giáp kênh đào ở trung tâm đô thị Waterpoint của Nam Long.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "park-village/03",
+    "heroImage": "park-village/03",
     "publishedDate": "2026-10-18",
     "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
@@ -6959,7 +7035,21 @@
     "accent": "#b05040",
     "searchKeywords": "Masteri Grand View The Global City Masterise Homes Giao Q4/2026",
     "legacy": null,
-    "stage": "dang"
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "32",
+        "l": "mã trong hồ sơ"
+      },
+      {
+        "n": "4",
+        "l": "tháp hoặc khối có mã"
+      },
+      {
+        "n": "4",
+        "l": "nhóm sản phẩm trong bộ mã"
+      }
+    ]
   },
   {
     "id": "masteri_cosmo_central",
@@ -6993,7 +7083,21 @@
     "accent": "#b05040",
     "searchKeywords": "Masteri Cosmo Central (CT4) The Global City Masterise Homes Giao Q3/2028",
     "legacy": null,
-    "stage": "dang"
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "47",
+        "l": "mã trong hồ sơ"
+      },
+      {
+        "n": "3",
+        "l": "tháp hoặc khối có mã"
+      },
+      {
+        "n": "4",
+        "l": "nhóm sản phẩm trong bộ mã"
+      }
+    ]
   },
   {
     "id": "masteri_park_place",
@@ -7027,7 +7131,21 @@
     "accent": "#b05040",
     "searchKeywords": "Masteri Park Place (CT5) The Global City Masterise Homes Giao Q1/2028",
     "legacy": null,
-    "stage": "dang"
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "68",
+        "l": "mã trong hồ sơ"
+      },
+      {
+        "n": "4",
+        "l": "tháp hoặc khối có mã"
+      },
+      {
+        "n": "3",
+        "l": "nhóm sản phẩm trong bộ mã"
+      }
+    ]
   },
   {
     "id": "lumiere_midtown",
@@ -7061,7 +7179,21 @@
     "accent": "#b05040",
     "searchKeywords": "LUMIÈRE Midtown The Global City Masterise Homes Giao Q3/2027",
     "legacy": null,
-    "stage": "dang"
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "16",
+        "l": "mã trong hồ sơ"
+      },
+      {
+        "n": "2",
+        "l": "tháp hoặc khối có mã"
+      },
+      {
+        "n": "3",
+        "l": "nhóm sản phẩm trong bộ mã"
+      }
+    ]
   },
   {
     "id": "global_city_villa_oasis",
@@ -8519,8 +8651,8 @@
       "the-metropolis"
     ],
     "description": "Phân khu đầu tiên của Metronas Thủ Thiêm: hai tháp 53–60 tầng, khối đế thương mại, khách sạn 128 phòng và diện tích căn theo hồ sơ layout.",
-    "thumbnail": null,
-    "heroImage": null,
+    "thumbnail": "the-orbis/01",
+    "heroImage": "the-orbis/01",
     "publishedDate": "2026-12-20",
     "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",

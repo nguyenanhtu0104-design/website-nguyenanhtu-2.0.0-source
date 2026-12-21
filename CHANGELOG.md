@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.116.0 · 21/12/2026 — Hình ảnh và nội dung hồ sơ dự án
+
+- Park Village có năm phối cảnh của Nam Long, hai hình bối cảnh Waterpoint, sơ đồ phân lô và bốn mẫu biệt thự. Thêm so sánh hai lô VB1.1. Các ví dụ mở bản vẽ và bản tính theo mã.
+- Dùng chung dữ liệu với trang công cụ để đưa bản vẽ vào 11 bài. Bổ sung hình ảnh cho The Orbis, The MarQ, Grand Marina Saigon, The Habitat và Blanca City. Phân biệt ảnh khu vực của Eaton Park, One Central Saigon và ô 2C Thủ Thiêm.
+- Bổ sung nội dung cho sáu bài đang biên soạn, giữ trạng thái xuất bản. Dùng mục 02 làm điểm quay về khi mở trực tiếp công cụ. Thêm kiểm tra cấu trúc bài và ảnh khi dựng trang.
+
 ## 2.115.0 · 21/12/2026 — Mặt bằng và bản tính riêng theo dự án
 
 - Thêm 19 trang chọn căn hoặc mẫu và trang chọn phân khu Sala. Giữ hai công cụ gốc của Norton Park. Sáu hồ sơ thiếu dữ liệu được ghi rõ phạm vi.

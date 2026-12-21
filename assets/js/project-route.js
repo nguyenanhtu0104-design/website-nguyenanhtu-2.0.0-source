@@ -30,7 +30,7 @@
   }
   function write(d){try{sessionStorage.setItem(key,JSON.stringify(d))}catch{}}
   const prior=params.get('hs')===slug?read():null;
-  const state=prior||{url:path+(/^(habitat$|masteri-|lumiere-)/.test(slug)?'#pBody':'#sec-02'),time:Date.now()};
+  const state=prior||{url:path+'#sec-02',time:Date.now()};
   const links=()=>[...document.querySelectorAll('#pBody a')];
   const panels=()=>[...document.querySelectorAll('#pBody details')];
   let back;

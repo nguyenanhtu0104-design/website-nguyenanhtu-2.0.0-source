@@ -23,7 +23,7 @@
   const t=dir==='celesta-gold-bang-tinh'&&typeof CURT!=='undefined'?(CURT==='4'?'4':'5–24'):$('#tang')?.value;
   if(t)u.searchParams.set('tang',t);
   plan.href=u.href;
-  if(!back.hasAttribute('href'))back.href='/cam-nang/'+target+'/'+(/^(masteri-|lumiere-)/.test(target)?'#pBody':'#sec-02');
+  if(!back.hasAttribute('href'))back.href='/cam-nang/'+target+'/#sec-02';
  }
  sync();nav.append(back,plan);document.body.prepend(nav);
  plan.addEventListener('click',sync);
