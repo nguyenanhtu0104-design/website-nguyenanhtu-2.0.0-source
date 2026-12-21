@@ -108,6 +108,10 @@ Tiêu đề và dòng phụ trong menu lấy từ `articles.json`, không nhập
 ### 3.4 `site.config.json`
 Gồm version, tên miền (`siteUrl`), `basePath`, thông tin tác giả (điện thoại, Zalo, Facebook, **fanpage**, YouTube) và link font. Điền `author.fanpage` thì nút Fanpage tự hiện ở trang chủ và footer bài.
 
+### 3.5 Hồ sơ dự án theo mẫu Norton Park
+
+Dữ liệu trong `data/project-profiles.json` theo slug bài đã công bố. Vị trí `<!-- project-summary -->` nằm ngay sau vạch 02. Trường `rows` dùng một đơn vị chung cho mỗi biểu đồ, mỗi dòng gồm nhãn và một số hoặc hai đầu khoảng. Trường `prices` tính bằng tỷ đồng. Nếu dùng `priceGroups`, mức thấp nhất và cao nhất được dựng từ các mã có giá trong `can-ho.json` theo `groupBy`. Khi đổi kỳ cần kiểm tra phạm vi, thuế, phí và cập nhật `stockDate`. Lịch `payments` cộng đủ 100% theo từng phương thức. Để trống phần còn thiếu. Không sao chép dữ liệu sang dự án khác. Thử `node tests/project-profiles.mjs` sau build.
+
 ## 4. Quy tắc nội dung bài (`content/articles/*.html`)
 
 1. Chỉ chứa **thân bài**: không có `<html>`, `<head>`, `<body>`, `<script>`, `<style>`.
@@ -269,6 +273,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-21 — **2.113.0** Chuẩn hóa các hồ sơ dự án và phân khu khác theo Norton Park. Giữ nguyên trạng thái công bố, đường dẫn, điểm tác giả, nội dung vùng và các công cụ chuyên biệt.
 - 2026-12-21 — **2.112.1** Khi sửa Norton Park, chạy `node tests/norton-park.mjs` để kiểm tra mã căn, diện tích, giá theo phương thức và điều hướng. Số căn theo thiết kế không thể hiện tình trạng còn bán.
 - 2026-12-20 — Lấy Norton Park làm mẫu bắt buộc khi lập và rà hồ sơ dự án. Đọc [quy tắc Norton Park](docs/RULE-Norton-Park.md). Giữ bốn mục và toàn bộ công cụ chuyên biệt, trả về đúng đoạn đọc. Điểm tác giả tính theo 19 chỉ số.
 - 2026-12-20 — **2.111.0** Theo yêu cầu đưa The Orbis vào Tìm nhà: thêm cờ `timNha` và `timNhaRegion` cho project-inventory, giữ dự án con khỏi hàng dự án trên trang chủ. Sa bàn vùng chỉ dùng footprint/vị trí minh họa nếu chưa có tổng mặt bằng được khớp; không tạo giá, tình trạng căn hoặc dữ liệu giao dịch khi chưa có nguồn.

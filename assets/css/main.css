@@ -1186,3 +1186,77 @@ html[data-nat-theme=light] .nat-author .author-panel{color:#ece6da}
  .np-table th,.np-table td{padding:8px 2px}
 }
 @media print{.np-method,.np-bar,.np-chart{break-inside:avoid}.np-links{display:none}.np-detail{print-color-adjust:exact}}
+
+/* Các hồ sơ dùng cùng bố cục mục 02 của Norton Park. */
+.hs-summary{--np-accent:#ebc98e;--np-ink:var(--text,#f1eee6)}
+.hs-summary .np-bar{grid-template-columns:minmax(0,1fr) auto}
+.hs-summary .np-bar>i{grid-column:1/-1}
+.hs-summary .np-bar>i>i{min-width:3px}
+.hs-summary .np-bar span{overflow-wrap:anywhere}
+.hs-summary .np-chart h4{font-size:21px}
+.hs-summary .np-chart p{margin:10px 0}
+.hs-summary .np-links a:only-child{grid-column:1/-1}
+.hs-summary .hs-options{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.hs-summary label{min-width:0;font-size:13px}
+.hs-summary select{display:block;min-height:44px;margin-top:5px;width:100%;font:inherit;color:#f8eee0;background:#20251f;border:1px solid #82775e;border-radius:6px;padding:6px}
+.hs-anchor{scroll-margin-top:calc(var(--head-h,100px) + 16px)}
+@media(max-width:400px){.hs-summary .np-bar{grid-template-columns:1fr}.hs-summary .np-bar b{text-align:left}}
+@media print{.hs-select{display:none}.hs-summary{--np-ink:#111;--np-accent:#564220}}
+
+.hs-faq{--np-accent:#ebc98e;margin:20px 0}
+.hs-faq details{border-bottom:1px solid var(--np-edge)}
+.hs-faq summary{min-height:44px}
+html[data-nat-theme=light] :is(.hs-summary,.hs-faq){--np-accent:#785013;--np-ink:#241e16;--np-edge:#c9bcab}
+html[data-nat-theme=light] .hs-summary .np-bar i i{background:#667444}
+html[data-nat-theme=light] .hs-summary .np-b2 .np-bar i i{background:#966a27}
+.hs-summary .hs-options[hidden]{display:none}
+
+/* Hồ sơ bốn mục: giữ hàng công cụ và tất cả các mục trong khung đọc. */
+@media screen and (max-width:600px){
+  #panel.page:has(.np-detail) #pHead{
+    display:grid;grid-template-columns:minmax(0,1fr) auto 44px 44px;
+    gap:6px;padding:8px 10px 6px
+  }
+  #panel.page:has(.np-detail) #pTag{
+    min-width:0;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;
+    -webkit-line-clamp:2;line-height:1.5;letter-spacing:.7px;overflow-wrap:anywhere
+  }
+  #panel.page:has(.np-detail) #copyArticleLink{padding:6px 8px;font-size:13px}
+  #panel.page:has(.np-detail) #secNav{
+    grid-column:1/-1;display:grid;grid-template-columns:1.3fr 1fr 1.15fr .9fr;
+    gap:2px;margin:0;padding-top:4px
+  }
+  #panel.page:has(.np-detail) #secNav a{
+    padding:0 2px;min-width:0;justify-content:center;letter-spacing:0;font-size:12px
+  }
+}
+html:not([data-nat-theme=light]) #panel[data-accent="#b05040"]:has(.hs-summary) :is(.p-h2,#secNav a.on,#asideNav a.on){--pc:#e78873}
+html[data-nat-theme=light] .np-detail{--np-accent:#704821;--np-ink:var(--text)}
+/* Liên kết sâu đi thẳng đến mục cần đọc. Bấm mục lục vẫn cuộn mượt. */
+html.is-article:has(.np-detail){scroll-behavior:auto}
+@media screen and (max-width:520px){
+  body.theme-norton-park #pBody table[style*="min-width:420px"]{min-width:0!important;table-layout:fixed}
+  body.theme-norton-park .np-detail details table:not(.np-table) :is(th,td){
+    padding:8px 4px!important;letter-spacing:0!important;overflow-wrap:anywhere
+  }
+  body.theme-norton-park .np-b2 .np-table th:first-child{width:33%}
+  body.theme-norton-park .np-b2 .np-table td{white-space:nowrap}
+}
+/* Đặt ba thao tác cùng hàng để nút nổi không che số liệu trên điện thoại. */
+@media screen and (max-width:720px){
+  body.has-cta:has(.np-detail) #ctaBar:has([data-lead-open]){
+    display:grid;grid-template-columns:1.45fr 1fr 1.12fr;gap:6px;padding-inline:8px
+  }
+  #ctaBar:has([data-lead-open]) a,#ctaBar [data-lead-open]{
+    font:600 clamp(12px,3.4vw,14px)/1.25 'IBM Plex Sans',sans-serif;
+    text-align:center;min-height:46px;gap:4px
+  }
+  #ctaBar [data-lead-open]{
+    position:static!important;padding:3px!important;border-radius:6px!important;
+    background:#3d3426!important;color:#f5d493!important;border:1px solid #897047!important;box-shadow:none!important
+  }
+  body.has-cta:has(.np-detail)>a[data-cookie-settings]{
+    position:static!important;display:block;width:fit-content;margin:0 auto;padding:14px;font-size:13px!important
+  }
+}
+@media screen and (max-width:450px){#ctaBar:has([data-lead-open]) .cta-call svg{display:none}}

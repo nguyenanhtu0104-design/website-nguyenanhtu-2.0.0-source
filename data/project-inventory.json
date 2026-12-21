@@ -297,5 +297,74 @@
     "updatedAt": null,
     "snapshotDate": null,
     "ghiChu": "Chưa có bảng giá, bảng hàng và chính sách đủ điều kiện để dựng dữ liệu căn. Khối 3D dùng vị trí tham khảo của Metronas; không dùng để đo ranh hoặc khoảng cách."
+  },
+  "palm-river": {
+    "timNha": true,
+    "timNhaRegion": "vung-rach-chiec-truong-tho",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null
+  },
+  "celesta-gold": {
+    "timNha": true,
+    "timNhaRegion": "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null
+  },
+  "global-city-ct2": {
+    "timNha": true,
+    "timNhaRegion": "vung-rach-chiec-truong-tho",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null
+  },
+  "rivera-nagomi": {
+    "timNha": true,
+    "timNhaRegion": "truc-giao-thuong-mien-tay",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": "2026-12-04",
+    "saBan": "waterpoint-sa-ban",
+    "saBanTrang": "index.html",
+    "ghiChu": "Sa bàn chung Waterpoint. Số căn đã được tính trong dự án mẹ."
+  },
+  "park-village": {
+    "timNha": true,
+    "timNhaRegion": "truc-giao-thuong-mien-tay",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": "2026-12-04",
+    "saBan": "waterpoint-sa-ban",
+    "saBanTrang": "index.html",
+    "ghiChu": "Sa bàn chung Waterpoint. Số căn đã được tính trong dự án mẹ."
+  },
+  "the-aqua": {
+    "timNha": true,
+    "timNhaRegion": "truc-giao-thuong-mien-tay",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": "2026-12-04",
+    "saBan": "waterpoint-sa-ban",
+    "saBanTrang": "index.html",
+    "ghiChu": "Sa bàn chung Waterpoint. Số căn đã được tính trong dự án mẹ."
   }
 }

@@ -2404,8 +2404,9 @@ function render() {
 function renderFlow() {
   const el = $('#flow'); if (!el) return;
   const n = state.cart.length;
+  const viewing = !n && !sharedRegion && canDangXem();
   const item = sharedRegion ? (n ? 'mục' : 'dự án') : 'căn';
-  el.innerHTML = `<div class="flow-in"><span class="flow-n"><span>${n ? `<b>${n}</b> ${item} đã chọn` : 'Chưa chọn '+item}</span><small>${n ? (state.tab === 'thamvan' ? 'Bấm chat để gửi bản tóm tắt cho tư vấn' : '<button class="lk" data-tab="thamvan">Xem danh sách</button>') : sharedRegion?'Chạm khối nhà để xem dự án':'Chọn căn trên sa bàn hoặc rổ giá'}</small></span>
+  el.innerHTML = `<div class="flow-in"><span class="flow-n"><span>${n ? `<b>${n}</b> ${item} đã chọn` : viewing ? 'Đang xem '+esc(viewing.ma) : 'Chưa chọn '+item}</span><small>${n ? (state.tab === 'thamvan' ? 'Bấm chat để gửi bản tóm tắt cho tư vấn' : '<button class="lk" data-tab="thamvan">Xem danh sách</button>') : sharedRegion?'Chạm khối nhà để xem dự án':viewing?'Chưa thêm vào tham vấn':'Chọn căn trên sa bàn hoặc rổ giá'}</small></span>
     <button type="button" class="btn primary zalo" data-chat="1" aria-disabled="${!n}">Chat Zalo với tư vấn</button></div><p id="flowMsg" class="flow-msg" role="status" hidden></p>`;
 }
 

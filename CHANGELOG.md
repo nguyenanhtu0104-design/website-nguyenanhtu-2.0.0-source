@@ -1,5 +1,19 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.113.1 · 21/12/2026 — Đọc hồ sơ trên điện thoại và máy tính
+
+- Thu gọn thanh điều hướng, giữ đủ bốn mục và nút đóng. Đưa nút Nhận tài liệu vào thanh liên hệ trên điện thoại và co bảng bàn giao của Norton Park theo chiều rộng màn hình.
+- Khi mở liên kết đến từng mục, căn lại tiêu đề dưới thanh điều hướng sau khi tải phông chữ. Giữ vị trí khi quay về từ công cụ và bỏ qua các bản sao của bài khi bấm đóng. Liên kết sao chép giữ mã mục trong URL.
+- Trên sa bàn, phân biệt căn đang xem với căn đã thêm vào danh sách tham vấn.
+- Kiểm tra bằng WebKit trên bản dựng cục bộ ở 320, 360, 390 và 1440 px. Phần di động dùng mô phỏng kích thước màn hình.
+
+## 2.113.0 · 21/12/2026 — Hồ sơ dự án theo cấu trúc Norton Park
+
+- Đưa 26 dự án và phân khu đã công bố về 4 mục, giữ liên kết cũ, phần tư vấn, hình ảnh và điểm đã có. Bổ sung góc nhìn sử dụng và đầu tư ở 15 bài, SWOT ở 7 bài và hỏi đáp ở 14 bài.
+- Dựng biểu đồ từ hồ sơ riêng, tách bảng hàng theo ngày khỏi quy mô thiết kế. Liên kết 12 bộ chọn mã với 9 nguồn sa bàn. Chỉ gửi mã thẳng sang các bảng tính có hỗ trợ tương ứng.
+- Bổ sung Palm River, Celesta Gold, Masteri CT2, The Aqua, Park Village và Rivera Nagomi vào Tìm nhà. Các phân khu Waterpoint dùng sa bàn chung, giữ trống số lượng riêng để tránh cộng trùng.
+- Cập nhật tham số phiên bản cảm ứng, camera, Bát Trạch và giao diện 3D cho các sa bàn khi build. Kiểm tra bằng node scripts/check-dist.mjs và node tests/project-profiles.mjs sau build.
+
 ## 2.112.1 · 21/12/2026 — Norton Park, mục Chi tiết
 
 - Bổ sung biểu đồ diện tích, giá B2, bảng tham khảo riêng cho B1 và B3 cùng 5 tiến độ thanh toán.

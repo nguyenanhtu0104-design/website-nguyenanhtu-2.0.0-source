@@ -1,0 +1,1060 @@
+{
+  "imperia-sensa-park": {
+    "title": "Diện tích tim tường",
+    "unit": "m²",
+    "rows": [
+      [
+        "Studio",
+        35.2
+      ],
+      [
+        "1 PN+",
+        52.2,
+        52.6
+      ],
+      [
+        "2 PN",
+        70.0,
+        94.9
+      ],
+      [
+        "3 PN",
+        92.0,
+        140.2
+      ],
+      [
+        "Duplex",
+        167.7,
+        193.8
+      ]
+    ],
+    "price": "Giỏ 27 căn ngày 16/12/2026. Giá niêm yết trước ưu đãi, chưa gồm VAT và phí bảo trì. Bảng giá dùng diện tích thông thủy.",
+    "period": "2026-12-16",
+    "prices": [
+      [
+        "2 PN",
+        6.3,
+        7.7
+      ],
+      [
+        "2 PN lớn",
+        7.39,
+        9.12
+      ],
+      [
+        "3 PN",
+        9.71,
+        9.82
+      ]
+    ],
+    "payments": [
+      [
+        "Chuẩn",
+        20,
+        25,
+        50,
+        5
+      ],
+      [
+        "Sớm 95%",
+        20,
+        75,
+        0,
+        5
+      ],
+      [
+        "Sớm 70%",
+        20,
+        50,
+        25,
+        5
+      ],
+      [
+        "Vay",
+        20,
+        70,
+        5,
+        5
+      ],
+      [
+        "Vay đặc biệt từ 2 PN",
+        10,
+        55,
+        30,
+        5
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Hai lịch vay tính cả tiền ngân hàng giải ngân. Xem điều kiện từng phương thức bên dưới.",
+    "calculator": "imperia-sensa-park",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout"
+  },
+  "skysolis": {
+    "title": "Diện tích tim tường",
+    "unit": "m²",
+    "rows": [
+      [
+        "Studio",
+        34.0,
+        35.0
+      ],
+      [
+        "2 PN · 1 WC",
+        67.0,
+        79.0
+      ],
+      [
+        "2 PN · 2 WC",
+        69.0,
+        91.0
+      ],
+      [
+        "3 PN",
+        102.0,
+        125.0
+      ],
+      [
+        "Sky Villa",
+        132.0
+      ],
+      [
+        "Mixed-use",
+        59.0,
+        95.0
+      ],
+      [
+        "Dual Key",
+        78.0,
+        202.0
+      ],
+      [
+        "Shophouse",
+        113.0,
+        320.0
+      ]
+    ],
+    "price": "30 căn có giá trong rổ chung ngày 11/11/2026. Mức dưới đây đã gồm VAT 10% và phí bảo trì 2%, trước chiết khấu.",
+    "period": "2026-11-11",
+    "mark": "Mốc ký tính cả 5% ký quỹ. Lịch vay gồm 30% ngân hàng giải ngân khi ký và 45% khi bàn giao. Chiết khấu lịch chuẩn 3% và lịch nhanh 8%.",
+    "calculator": "skysolis",
+    "scene": "skysolis-sa-ban/index.html",
+    "stock": "skysolis-sa-ban",
+    "jump": "ho-so-san-pham",
+    "stockDate": "2026-11-11",
+    "groupBy": "loai",
+    "priceGroups": {
+      "STU": "Studio",
+      "MU": "Mixed-use",
+      "2BR1": "2 PN · 1 WC",
+      "2BR": "2 PN · 2 WC",
+      "3BR": "3 PN",
+      "DK": "Dual Key"
+    },
+    "payments": [
+      [
+        "Chuẩn",
+        20,
+        30,
+        45,
+        5
+      ],
+      [
+        "Nhanh",
+        50,
+        0,
+        45,
+        5
+      ],
+      [
+        "Vay ngân hàng",
+        50,
+        0,
+        45,
+        5
+      ]
+    ]
+  },
+  "salasia-phu-my": {
+    "title": "Cơ cấu 333 biệt thự",
+    "unit": "căn",
+    "rows": [
+      [
+        "Town Villa",
+        192.0
+      ],
+      [
+        "Deluxe Villa",
+        48.0
+      ],
+      [
+        "Garden Villa",
+        83.0
+      ],
+      [
+        "Grand Villa",
+        10.0
+      ]
+    ],
+    "price": "Căn D3-23 có 85 m² đất. Giá công bố ngày 20/10/2026 là 4,852 tỷ đồng, gồm VAT, chưa có phí bảo trì.",
+    "period": "2026-12-01",
+    "payments": [
+      [
+        "D3-23 · Không vay",
+        10,
+        15,
+        70,
+        5
+      ]
+    ],
+    "mark": "Ba đợt 5% vào tháng 6/2027, 12/2027 và 6/2028. Dự kiến bàn giao tháng 12/2028. Các dòng khác có lịch riêng.",
+    "scene": "salacia-villas-sa-ban/index.html",
+    "stock": "salacia-villas-sa-ban",
+    "jump": "ho-so-san-pham",
+    "stockDate": "2026-10-20",
+    "priceGroups": {
+      "TV": "Town Villa",
+      "DV": "Deluxe Villa",
+      "GV": "Garden Villa"
+    },
+    "groupBy": "loai",
+    "note": "Sa bàn có 323 lô thuộc ba dòng đầu, trong đó 18 lô có giá. Mười căn Grand Villa còn thiếu mặt bằng."
+  },
+  "altus-city": {
+    "title": "Ba hạng mục trong khu đô thị 113 ha",
+    "unit": "ha",
+    "rows": [
+      [
+        "Mảng xanh",
+        25.0
+      ],
+      [
+        "Trung tâm thương mại",
+        5.0
+      ],
+      [
+        "Dịch vụ khu ở",
+        2.0
+      ]
+    ],
+    "note": "Ba hạng mục này chỉ chiếm một phần quỹ đất của dự án.",
+    "price": "Hồ sơ giữa tháng 12/2026 chưa có giá bán hay lịch thu tiền. Cần làm rõ đơn vị ký hợp đồng và thời điểm bàn giao từng dãy.",
+    "period": "2026-12-15",
+    "jump": "ho-so-san-pham"
+  },
+  "the-marq": {
+    "title": "Căn hộ tại 29 Nguyễn Đình Chiểu",
+    "note": "So sánh các căn cùng số phòng ngủ, hướng nhìn và tình trạng nội thất. Tách chi phí vận hành khi tính thu nhập cho thuê.",
+    "price": "Bài viết ước tính giá thứ cấp 150–200 triệu đồng/m². Chưa có giao dịch đối chứng theo căn, cơ sở tính diện tích hoặc thông tin thuế và phí.",
+    "period": "2026-09-28"
+  },
+  "grand-marina-saigon": {
+    "title": "Căn hộ và văn phòng bên bến Bạch Đằng",
+    "note": "Tách các tháp căn hộ Marriott và tòa văn phòng Marina Central khi so sánh công năng, dịch vụ và chi phí vận hành.",
+    "price": "Khoảng giá sơ cấp trong hồ sơ là 120–200 triệu đồng/m². Cần xác nhận lại thời điểm báo giá, diện tích tính tiền, thuế và phí từng tháp.",
+    "period": "2026-11-03",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Xem các phân khu"
+  },
+  "one-central-saigon": {
+    "title": "Chiều cao theo số tầng",
+    "unit": "tầng",
+    "rows": [
+      [
+        "West",
+        56.0
+      ],
+      [
+        "East",
+        47.0
+      ]
+    ],
+    "note": "Tháp West tập trung khách sạn và văn phòng. Tháp East có 214 căn hộ theo hồ sơ dự án.",
+    "price": "Mức dự kiến 23.000–40.000 USD/m² trong hồ sơ chưa xác định căn cụ thể, diện tích tính giá, thuế hoặc phí.",
+    "period": "2026-09-28",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Xem hai tháp"
+  },
+  "global-city": {
+    "title": "Giỏ ERA ngày 04/12/2026 theo phân khu",
+    "unit": "căn",
+    "rows": [
+      [
+        "Cosmo Central",
+        47.0
+      ],
+      [
+        "Park Place",
+        68.0
+      ],
+      [
+        "Midtown",
+        16.0
+      ],
+      [
+        "Grand View",
+        32.0
+      ]
+    ],
+    "note": "163 căn có thông tin trong tổng số 165 mã. Hai mã Grand View còn thiếu dữ liệu. Số lượng thay đổi theo thời điểm.",
+    "price": "Giá chưa VAT theo giỏ ERA ngày 04/12/2026. Xem từng dòng bên dưới để đối chiếu mức chiết khấu, phương án vay và thời gian hỗ trợ.",
+    "period": "2026-12-11",
+    "prices": [
+      [
+        "Cosmo Central",
+        6.7,
+        19.82
+      ],
+      [
+        "Park Place",
+        6.72,
+        14.35
+      ],
+      [
+        "Midtown",
+        7.71,
+        15.65
+      ],
+      [
+        "Grand View",
+        6.62,
+        25.36
+      ]
+    ],
+    "calculator": "global-city",
+    "scene": "global-city-sa-ban/index.html",
+    "stock": "global-city-sa-ban",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Xem các cụm tháp",
+    "stockDate": "2026-12-04"
+  },
+  "vinhome-green-paradise": {
+    "title": "Diện tích bốn phân khu",
+    "unit": "ha",
+    "rows": [
+      [
+        "Vịnh Tiên",
+        771.0
+      ],
+      [
+        "Vịnh Ngọc",
+        587.0
+      ],
+      [
+        "Đảo Mặt Trời",
+        450.0
+      ],
+      [
+        "Mũi Danh Vọng",
+        303.5
+      ]
+    ],
+    "note": "Diện tích từng phân khu theo tài liệu tổng mặt bằng, chưa bao gồm toàn bộ diện tích đô thị.",
+    "price": "Mỗi phân khu có công năng và tiến độ riêng. Hồ sơ chưa có bảng giá và lịch thanh toán theo mã căn để so sánh.",
+    "period": "2026-12-09",
+    "scene": "green-paradise-sa-ban/index.html",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Xem bốn phân khu"
+  },
+  "blanca-city": {
+    "title": "Căn hộ có mã trên sa bàn",
+    "unit": "căn",
+    "rows": [
+      [
+        "Beacon",
+        30.0
+      ],
+      [
+        "Cụm B1, B2, B3",
+        50.0
+      ]
+    ],
+    "note": "80 mã căn hộ trong hai nhóm dữ liệu. Casa Villa được quản lý theo lô riêng. Số mã chưa cho biết tình trạng còn bán.",
+    "price": "Quỹ đại lý ngày 19/11/2026, đã gồm VAT và kinh phí bảo trì. 50 mã của cụm B1–B3 đều thuộc tòa B2.",
+    "period": "2026-11-19",
+    "scene": "casa-blanca/blanca.html",
+    "stock": "casa-blanca",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Xem các phân khu",
+    "stockDate": "2026-11-19",
+    "priceGroups": {
+      "beacon": "Beacon",
+      "b123": "Tòa B2"
+    },
+    "groupBy": "phanKhu"
+  },
+  "eaton-park": {
+    "title": "Nhu cầu ở và thuê tại Rạch Chiếc",
+    "note": "Thử hành trình từ sảnh đến ga vào đúng giờ đi làm. Kiểm tra lối sang đường, thời gian chờ và phương tiện cho chặng cuối.",
+    "price": "Hồ sơ chưa có bảng giá, chiết khấu và lịch thanh toán theo căn. Khi khảo sát cho thuê, cần ghi riêng giá thuê thực nhận, phí quản lý và thời gian trống.",
+    "period": "2026-09-28"
+  },
+  "artisan-park": {
+    "title": "Cơ cấu 349 căn nhà phố",
+    "unit": "căn",
+    "rows": [
+      [
+        "Townhouse · 3 tầng",
+        174.0
+      ],
+      [
+        "Shophouse · 4 tầng",
+        175.0
+      ]
+    ],
+    "price": "Hai căn mẫu A và B có giá gốc trước VAT lần lượt khoảng 9,98 và 12,22 tỷ đồng. Bảng chi tiết bên dưới tách riêng từng khoản ưu đãi.",
+    "period": "2026-10-01",
+    "payments": [
+      [
+        "Theo tài liệu minh họa",
+        30,
+        70
+      ]
+    ],
+    "mark": "Phần còn lại được giãn trong 36 tháng. Cần kiểm tra thời hạn ưu đãi của từng căn.",
+    "calculator": "artisan-park",
+    "scene": "nam-mekong/nam-mekong.html#artisan",
+    "jump": "ho-so-san-pham"
+  },
+  "nam-mekong-grand-plaza": {
+    "title": "Cơ cấu 1.622 mã căn trên sa bàn",
+    "unit": "căn",
+    "rows": [
+      [
+        "Studio",
+        98.0
+      ],
+      [
+        "1 PN",
+        174.0
+      ],
+      [
+        "1 PN+",
+        853.0
+      ],
+      [
+        "2 PN",
+        216.0
+      ],
+      [
+        "2 PN+",
+        100.0
+      ],
+      [
+        "3 PN",
+        167.0
+      ],
+      [
+        "Penthouse",
+        14.0
+      ]
+    ],
+    "note": "Dữ liệu mã căn ghi 853 căn 1 PN+ và 167 căn 3 PN. Bảng thiết kế bên dưới ghi 852 và 168. Cần đối chiếu mã cụ thể khi chọn căn.",
+    "price": "Từ 50,5 triệu đồng/m² thông thủy theo trục căn, chưa VAT. Chính sách ngày 20/11/2026. Sa bàn ngày 12/12/2026 tạm tính giá theo mức thấp nhất của từng nhóm diện tích, đã cộng VAT và bảo trì. Kiểm tra lại giá của mã căn trước khi tính.",
+    "period": "2026-11-20",
+    "payments": [
+      [
+        "Tiến độ chuẩn",
+        10,
+        60,
+        25,
+        5
+      ]
+    ],
+    "mark": "Đợt bàn giao thu thêm 2% phí bảo trì. Thanh toán sớm 70% hoặc 95% có mức chiết khấu tương ứng 4% hoặc 8%.",
+    "calculator": "nam-mekong",
+    "scene": "nam-mekong/nam-mekong.html",
+    "stock": "nam-mekong",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mặt bằng tầng",
+    "stockDate": "2026-12-12"
+  },
+  "sala-dai-quang-minh": {
+    "title": "Diện tích thông thủy căn hộ khối tháp",
+    "unit": "m²",
+    "rows": [
+      [
+        "Sarene",
+        68.0,
+        180.0
+      ],
+      [
+        "Savila",
+        274.0,
+        290.0
+      ]
+    ],
+    "price": "Sarene và Savila khác nhau về diện tích, mức hoàn thiện và phí quản lý. Đối chiếu tổng chi phí theo căn trên cùng cơ sở VAT và bảo trì.",
+    "period": "2026-12-15",
+    "payments": [
+      [
+        "Chuẩn",
+        30,
+        40,
+        25,
+        5
+      ],
+      [
+        "Nhanh 70%",
+        30,
+        40,
+        25,
+        5
+      ]
+    ],
+    "mark": "Lịch chuẩn chia 40% thành bốn đợt trong 7 tháng. Lịch nhanh thu 40% trong 2 ngày từ khi ký. Phí bảo trì 2% tính riêng khi bàn giao.",
+    "calculator": "sala",
+    "jump": "ho-so-san-pham"
+  },
+  "sun-thu-thiem-2c": {
+    "title": "Bốn nhóm công năng tại khu 2C",
+    "note": "Quy mô dự kiến khoảng 3.000 căn hộ trong khu phức hợp 32 ha. Kiểm tra ranh và giai đoạn triển khai từng hạng mục trên hồ sơ đã duyệt.",
+    "price": "Mức từ 400 triệu đồng/m² trong phân tích là dự kiến. Chưa có đủ thông tin về căn, diện tích tính giá, thuế, phí và lịch thanh toán.",
+    "period": "2026-09-28",
+    "jump": "ho-so-san-pham"
+  },
+  "the-gio-riverside": {
+    "title": "Diện tích tim tường trong giỏ 04/12/2026",
+    "unit": "m²",
+    "rows": [
+      [
+        "1 PN · Gió Đông 1",
+        41.3
+      ],
+      [
+        "2 PN · ba khối",
+        65.1
+      ],
+      [
+        "2 PN · Gió Đông 2",
+        75.5
+      ]
+    ],
+    "price": "Giỏ Mega Flash Day gồm 43 căn hộ và 7 sản phẩm tầng thấp thiếu diện tích. Giá niêm yết dưới đây chưa gồm VAT, chưa trừ chiết khấu.",
+    "period": "2026-12-04",
+    "prices": [
+      [
+        "1 PN · 41,3 m²",
+        2.25,
+        2.756
+      ],
+      [
+        "2 PN · 65,1 m²",
+        3.449,
+        4.036
+      ],
+      [
+        "2 PN · 75,5 m²",
+        5.092
+      ],
+      [
+        "Tầng thấp",
+        4.399,
+        8.755
+      ]
+    ],
+    "payments": [
+      [
+        "Chuẩn",
+        10,
+        20,
+        65,
+        5
+      ],
+      [
+        "Nhanh 01",
+        50,
+        20,
+        25,
+        5
+      ],
+      [
+        "Nhanh 02",
+        70,
+        0,
+        25,
+        5
+      ],
+      [
+        "Nhanh 03",
+        95,
+        0,
+        0,
+        5
+      ]
+    ],
+    "mark": "Lịch chuẩn chia 20% thành bốn đợt, mỗi đợt 5%. Các phương án vay trình bày riêng bên dưới.",
+    "calculator": "the-gio",
+    "scene": "the-gio-sa-ban/index.html",
+    "stock": "the-gio-sa-ban",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Xem giỏ theo đợt",
+    "stockDate": "2026-12-04"
+  },
+  "water-point": {
+    "title": "Diện tích đất theo giỏ ERA",
+    "unit": "m²",
+    "rows": [
+      [
+        "The Aqua",
+        225.0,
+        764.0
+      ],
+      [
+        "Park Village",
+        306.0,
+        805.0
+      ],
+      [
+        "Rivera Nagomi",
+        90.0,
+        225.0
+      ],
+      [
+        "Rivera 2",
+        398.0,
+        576.0
+      ]
+    ],
+    "note": "Sa bàn có 72 mã của ba nhóm đầu. Ba căn Rivera 2 chỉ có trong bảng tổng hợp.",
+    "price": "Giỏ ERA ngày 04/12/2026, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Chính sách thay đổi theo phân khu và tiến độ xây dựng.",
+    "period": "2026-12-04",
+    "prices": [
+      [
+        "The Aqua",
+        13.01,
+        33.1
+      ],
+      [
+        "Park Village",
+        17.56,
+        40.89
+      ],
+      [
+        "Rivera Nagomi",
+        5.53,
+        12.77
+      ],
+      [
+        "Rivera 2",
+        16.62,
+        24.23
+      ]
+    ],
+    "scene": "waterpoint-sa-ban/index.html",
+    "stock": "waterpoint-sa-ban",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Xem các phân khu",
+    "stockDate": "2026-12-04"
+  },
+  "palm-river": {
+    "title": "Diện tích tim tường của căn mẫu",
+    "unit": "m²",
+    "rows": [
+      [
+        "Studio",
+        41.3
+      ],
+      [
+        "1 PN",
+        65.9
+      ],
+      [
+        "2 PN góc",
+        84.9
+      ],
+      [
+        "2 PN đặc biệt",
+        120.2
+      ],
+      [
+        "3 PN",
+        126.1
+      ],
+      [
+        "3 PN đặc biệt",
+        157.0
+      ]
+    ],
+    "price": "Chưa có đơn giá xác nhận trong bài. Nhập giá của căn đang xem để tính từng phương án.",
+    "period": "2026-10-12",
+    "payments": [
+      [
+        "Chuẩn",
+        10,
+        60,
+        25,
+        5
+      ],
+      [
+        "Đặc biệt",
+        10,
+        20,
+        65,
+        5
+      ],
+      [
+        "Nhanh",
+        70,
+        0,
+        25,
+        5
+      ]
+    ],
+    "mark": "Mốc ký tính cả 5% đã nộp trước. Lịch vay có cơ chế giải ngân riêng.",
+    "calculator": "palm-river",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout"
+  },
+  "celesta-gold": {
+    "title": "Diện tích thông thủy",
+    "unit": "m²",
+    "rows": [
+      [
+        "1 PN",
+        48.4,
+        60.6
+      ],
+      [
+        "2 PN",
+        72.8,
+        80.1
+      ],
+      [
+        "3 PN",
+        103.4,
+        109.0
+      ],
+      [
+        "4 PN",
+        137.4,
+        138.5
+      ]
+    ],
+    "price": "Khoảng 98 triệu đồng/m² theo giá dự kiến. Cần xác nhận diện tích dùng tính giá, VAT và phí bảo trì trước khi so sánh.",
+    "period": "2026-12-08",
+    "mark": "Theo phương án tham khảo, đóng 5% khi ký. Phương án nhanh 50% có hoàn tiền 7%. Phương án vay hỗ trợ lãi trong 36 tháng.",
+    "calculator": "celesta-gold",
+    "jump": "ho-so-san-pham"
+  },
+  "rivera-nagomi": {
+    "title": "Diện tích đất theo mẫu",
+    "unit": "m²",
+    "rows": [
+      [
+        "Nhà phố vườn",
+        90.0
+      ],
+      [
+        "Shophouse",
+        136.0
+      ],
+      [
+        "Song lập",
+        202.0
+      ],
+      [
+        "Đơn lập",
+        277.0
+      ]
+    ],
+    "price": "Giỏ ERA ngày 04/12/2026, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Bảng tháng 9 bên dưới là ví dụ cũ để so sánh phương thức.",
+    "period": "2026-12-04",
+    "prices": [
+      [
+        "13 căn trong giỏ",
+        5.53,
+        12.77
+      ]
+    ],
+    "payments": [
+      [
+        "Chuẩn · PM01",
+        10,
+        40,
+        45,
+        5
+      ],
+      [
+        "Nhanh · PM02",
+        10,
+        40,
+        45,
+        5
+      ]
+    ],
+    "mark": "PM01 thu dần 40% đến tháng 9/2028. PM02 thu hai đợt 20% sau một tháng và vào tháng 3/2028.",
+    "scene": "waterpoint-sa-ban/index.html",
+    "stock": "waterpoint-sa-ban",
+    "jump": "ho-so-san-pham",
+    "group": "rn",
+    "stockDate": "2026-12-04"
+  },
+  "the-aqua": {
+    "title": "Sàn sử dụng của mẫu biệt thự",
+    "unit": "m²",
+    "rows": [
+      [
+        "Harborfront",
+        568.0
+      ],
+      [
+        "Riverfront",
+        427.0
+      ],
+      [
+        "Canal",
+        425.0
+      ],
+      [
+        "Garden",
+        299.0
+      ]
+    ],
+    "note": "Số gần đúng theo mẫu. Diện tích đất của 38 căn trong giỏ từ 225 đến 764 m².",
+    "price": "Giỏ ERA ngày 04/12/2026 cho sản phẩm đã xây, gồm VAT và chưa gồm phí bảo trì 1,5%. Mỗi mức giá gắn với một lô cụ thể.",
+    "period": "2026-12-04",
+    "prices": [
+      [
+        "38 căn · The Aqua",
+        13.01,
+        33.1
+      ]
+    ],
+    "scene": "waterpoint-sa-ban/index.html",
+    "payments": [
+      [
+        "Chuẩn · tháng 11/2027",
+        10,
+        40,
+        45,
+        5
+      ]
+    ],
+    "mark": "Theo thông báo 479/2026/CV-SG ngày 02/11/2026 cho sản phẩm đã xây, lịch nhanh thu 10% khi ký và 85% sau 3 ngày. Còn 5% khi có sổ.",
+    "stock": "waterpoint-sa-ban",
+    "jump": "ho-so-san-pham",
+    "group": "aqua1,aqua2",
+    "stockDate": "2026-12-04"
+  },
+  "park-village": {
+    "title": "Sàn sử dụng của mẫu Grand Villa",
+    "unit": "m²",
+    "rows": [
+      [
+        "Garden",
+        268.0
+      ],
+      [
+        "Park",
+        296.0
+      ],
+      [
+        "Canal",
+        458.0
+      ]
+    ],
+    "note": "Số gần đúng theo mẫu. Diện tích đất trong giỏ từ 306 đến 805 m².",
+    "price": "Giỏ ERA ngày 04/12/2026, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Giá cụ thể phụ thuộc vị trí lô và diện tích đất.",
+    "period": "2026-12-04",
+    "prices": [
+      [
+        "21 căn · Park Village",
+        17.56,
+        40.89
+      ]
+    ],
+    "scene": "waterpoint-sa-ban/index.html",
+    "mark": "Chính sách 02/12/2026 ghi chiết khấu 10,9% cho lịch 95% trong một tháng và 5,5% cho lịch bàn giao tháng 11/2027. Kiểm tra điều kiện trên phiếu tính từng lô.",
+    "stock": "waterpoint-sa-ban",
+    "jump": "ho-so-san-pham",
+    "group": "pv",
+    "stockDate": "2026-12-04"
+  },
+  "global-city-ct2": {
+    "title": "Hai tháp trên khối đế 5 tầng",
+    "note": "Hai tháp cao 25–26 tầng. Bộ mặt bằng dưới đây tập trung vào tòa B.",
+    "price": "Khảo sát dự kiến ngày 11/12/2026. Giá gồm VAT và phí bảo trì, chưa trừ ưu đãi. Khoảng giá gộp các hướng nhìn có dữ liệu.",
+    "period": "2026-12-12",
+    "prices": [
+      [
+        "Studio",
+        2.83,
+        3.21
+      ],
+      [
+        "1 PN",
+        4.18,
+        4.54
+      ],
+      [
+        "1 PN lớn",
+        4.59,
+        5.1
+      ],
+      [
+        "2 PN",
+        6.29,
+        7.5
+      ],
+      [
+        "2 PN+",
+        7.08,
+        7.67
+      ],
+      [
+        "3 PN",
+        8.23,
+        9.9
+      ],
+      [
+        "3 PN lớn",
+        8.78,
+        9.24
+      ],
+      [
+        "4 PN",
+        9.8,
+        12.21
+      ]
+    ],
+    "mark": "Lịch sớm dự kiến thu 30% đến khi ký hợp đồng mua bán và 70% vào tháng 11/2027.",
+    "calculator": "global-city?khu=ct2",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mặt bằng tòa B"
+  },
+  "the-orbis": {
+    "title": "Diện tích sử dụng NSA theo hồ sơ layout",
+    "unit": "m²",
+    "rows": [
+      [
+        "1 PN",
+        44.8,
+        56.09
+      ],
+      [
+        "2 PN",
+        63.59,
+        95.51
+      ],
+      [
+        "3 PN",
+        150.99,
+        175.02
+      ],
+      [
+        "4 PN",
+        214.22,
+        227.5
+      ]
+    ],
+    "note": "Gồm các mẫu đọc từ mặt bằng tầng. Xem dấu * trong bảng mã và lưu ý về phiên bản bản vẽ ở mục 04.",
+    "price": "Chưa có bảng giá và chính sách theo căn. Có thể nhập tay giá đã xác nhận vào bảng tính tài chính.",
+    "period": "2026-12-20",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mã mẫu và diện tích"
+  },
+  "sarene-sala": {
+    "title": "Diện tích thông thủy",
+    "unit": "m²",
+    "rows": [
+      [
+        "Residence · 1 PN+",
+        68.0
+      ],
+      [
+        "Residence · 2 PN",
+        79.0,
+        101.0
+      ],
+      [
+        "Residence · 3 PN",
+        144.0,
+        151.0
+      ],
+      [
+        "Edition · 2 PN",
+        89.0
+      ],
+      [
+        "Edition · 3 PN",
+        107.0
+      ],
+      [
+        "Edition · 4 PN",
+        180.0
+      ]
+    ],
+    "price": "Đơn giá hợp đồng theo m² thông thủy, chưa VAT và kinh phí bảo trì. Bảng hàng đại lý có thể đã cộng cả hai khoản.",
+    "period": "2026-12-15",
+    "payments": [
+      [
+        "Chuẩn",
+        30,
+        40,
+        25,
+        5
+      ],
+      [
+        "Nhanh 70%",
+        30,
+        40,
+        25,
+        5
+      ]
+    ],
+    "mark": "Lịch chuẩn chia 40% thành bốn đợt trong 7 tháng. Lịch nhanh thu 40% trong 2 ngày từ khi ký. Phí bảo trì 2% tính riêng khi bàn giao.",
+    "calculator": "sala?da=sarene",
+    "scene": "sarene-sa-ban/index.html",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mặt bằng từng loại căn",
+    "stock": "sarene-sa-ban",
+    "stockDate": "2026-12-15"
+  },
+  "savila-sala": {
+    "title": "Diện tích thông thủy",
+    "unit": "m²",
+    "rows": [
+      [
+        "Panorama 1A",
+        290.13
+      ],
+      [
+        "Panorama 1B",
+        290.02
+      ],
+      [
+        "Panorama 2",
+        289.61
+      ],
+      [
+        "Garden Villa",
+        274.28
+      ]
+    ],
+    "price": "Giá mở bán từ 184 triệu đồng/m². Hỏi rõ diện tích làm căn cứ, VAT và phí bảo trì của từng mã. Phí quản lý 90.000 đồng/m²/tháng chưa VAT.",
+    "period": "2026-12-15",
+    "payments": [
+      [
+        "Chuẩn",
+        30,
+        40,
+        25,
+        5
+      ],
+      [
+        "Nhanh 70%",
+        30,
+        40,
+        25,
+        5
+      ]
+    ],
+    "mark": "Lịch chuẩn chia 40% thành bốn đợt trong 7 tháng. Lịch nhanh thu 40% trong 2 ngày từ khi ký. Phí bảo trì 2% tính riêng khi bàn giao.",
+    "calculator": "sala?da=savila",
+    "scene": "savila-sa-ban/index.html",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mặt bằng tầng 5–11",
+    "stock": "savila-sa-ban",
+    "stockDate": "2026-12-15"
+  }
+}

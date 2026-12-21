@@ -34,7 +34,7 @@
     const data=read();
     if(data){
       can=data.can;method=data.pt;
-      history.replaceState(history.state,'',data.url);
+      history.replaceState({...history.state,natReader:data.entry},'',data.url);
       const restore=()=>{
         for(const i of data.open||[]) {const d=document.querySelectorAll('#pBody details')[i];if(d)d.open=true}
         const anchor=document.querySelectorAll('#pBody a')[data.link];
@@ -42,7 +42,9 @@
         window.scrollTo({top:y,behavior:'instant'});
       };
       restore();
-      addEventListener('load',()=>document.fonts.ready.then(restore),{once:true});
+      addEventListener('pageshow',async e=>{
+        if(!e.persisted){await document.fonts?.ready;requestAnimationFrame(restore)}
+      },{once:true});
       try{sessionStorage.removeItem(key+id)}catch{}
     }
     addEventListener('pageshow',e=>{if(e.persisted){const d=read();if(d){can=d.can;method=d.pt}}});
@@ -54,13 +56,14 @@
     if(!article && u.pathname===home){
       const data=read(); update(can);
       const back=new URL(data?.url||home+'#sec-02',location.origin);
-      if(data)back.searchParams.set('np',id);
+      if(data){back.searchParams.set('np',id);back.hash=''}
       return back;
     }
     if(![calc,plan,scene].includes(u.pathname) && !(u.pathname===list && u.hash==='#norton-park'))return;
     if(article){
       id=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
-      save({url:location.pathname+location.search+location.hash,time:Date.now(),y:scrollY,
+      save({entry:history.state?.natReader||{depth:history.length,internal:document.referrer?.startsWith(location.origin+'/')},
+        url:location.pathname+location.search+location.hash,time:Date.now(),y:scrollY,
         link:[...document.querySelectorAll('#pBody a')].indexOf(a),offset:a.getBoundingClientRect().top,
         open:[...document.querySelectorAll('#pBody details')].flatMap((d,i)=>d.open?[i]:[]),...current()});
     }

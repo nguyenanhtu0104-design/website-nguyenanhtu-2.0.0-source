@@ -1578,7 +1578,7 @@
     "thumbnail": "imperia-sensa-park/01",
     "heroImage": "imperia-sensa-park/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-16",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/imperia-sensa-park.html",
     "relatedArticles": [],
@@ -1754,7 +1754,7 @@
     "thumbnail": "skysolis/28",
     "heroImage": "skysolis/28",
     "publishedDate": "2026-10-02",
-    "updatedDate": "2026-10-02",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/skysolis.html",
     "relatedArticles": [
@@ -2038,7 +2038,7 @@
     "thumbnail": "salasia-phu-my/01",
     "heroImage": "salasia-phu-my/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-01",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/salasia-phu-my.html",
     "relatedArticles": [
@@ -2090,7 +2090,7 @@
     "thumbnail": "altus-city/01",
     "heroImage": "altus-city/01",
     "publishedDate": "2026-12-15",
-    "updatedDate": "2026-12-15",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/altus-city.html",
     "relatedArticles": [
@@ -2606,7 +2606,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-marq.html",
     "relatedArticles": [],
@@ -2619,7 +2619,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "marq"
-    }
+    },
+    "facts": [{"n": "29", "l": "tầng"}, {"n": "Q1", "l": "Nguyễn Đình Chiểu"}]
   },
   {
     "id": "grand_marina",
@@ -2638,7 +2639,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/grand-marina-saigon.html",
     "relatedArticles": [
@@ -2657,7 +2658,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "grand_marina"
-    }
+    },
+    "facts": [{"n": "4", "l": "tháp căn hộ theo hồ sơ"}, {"n": "Q1", "l": "Bến Bạch Đằng"}]
   },
   {
     "id": "one_central",
@@ -2676,7 +2678,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/one-central-saigon.html",
     "relatedArticles": [],
@@ -2689,7 +2691,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "one_central"
-    }
+    },
+    "facts": [{"n": "235 m", "l": "chiều cao"}, {"n": "8.537 m²", "l": "khu đất"}, {"n": "214", "l": "căn tháp East"}]
   },
   {
     "id": "global_city",
@@ -2709,7 +2712,7 @@
     "thumbnail": "global-city/01",
     "heroImage": "global-city/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/global-city.html",
     "relatedArticles": [
@@ -2767,7 +2770,7 @@
     "thumbnail": "vinhome-green-paradise/09",
     "heroImage": "vinhome-green-paradise/09",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-09",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/vinhome-green-paradise.html",
     "relatedArticles": [
@@ -2816,7 +2819,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-10-01",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/blanca-city.html",
     "relatedArticles": [
@@ -2835,7 +2838,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "blanca"
-    }
+    },
+    "facts": [{"n": "5", "l": "phân khu"}, {"n": "43 km", "l": "đến sân bay Long Thành theo hồ sơ"}]
   },
   {
     "id": "eaton",
@@ -2854,7 +2858,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/eaton-park.html",
     "relatedArticles": [],
@@ -2867,7 +2871,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "eaton"
-    }
+    },
+    "facts": [{"n": "~500 m", "l": "đến ga theo hồ sơ"}, {"n": "5–6%", "l": "lợi suất gộp ước tính"}]
   },
   {
     "id": "dev_gamuda",
@@ -4161,7 +4166,7 @@
     "thumbnail": "artisan-park/01",
     "heroImage": "artisan-park/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-10-01",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/artisan-park.html",
     "relatedArticles": [
@@ -4938,7 +4943,7 @@
     "thumbnail": "nam-mekong-grand-plaza/01",
     "heroImage": "nam-mekong-grand-plaza/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-11-20",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/nam-mekong-grand-plaza.html",
     "relatedArticles": [
@@ -5063,7 +5068,7 @@
     "thumbnail": "sala-dai-quang-minh/01",
     "heroImage": "sala-dai-quang-minh/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-15",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/sala-dai-quang-minh.html",
     "relatedArticles": [
@@ -5220,7 +5225,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/sun-thu-thiem-2c.html",
     "relatedArticles": [],
@@ -5233,7 +5238,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "sun_tt"
-    }
+    },
+    "facts": [{"n": "32 ha", "l": "khu 2C"}, {"n": "69", "l": "tầng tháp biểu tượng"}, {"n": "~3.000", "l": "căn hộ dự kiến"}]
   },
   {
     "id": "sunwah",
@@ -5387,7 +5393,7 @@
     "thumbnail": "the-gio-riverside/01",
     "heroImage": "the-gio-riverside/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-04",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-gio-riverside.html",
     "relatedArticles": [
@@ -5638,7 +5644,7 @@
     "thumbnail": "water-point/01",
     "heroImage": "water-point/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/water-point.html",
     "relatedArticles": [
@@ -6205,7 +6211,7 @@
     "thumbnail": "palm-river/01",
     "heroImage": "palm-river/01",
     "publishedDate": "2026-10-01",
-    "updatedDate": "2026-10-12",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/palm-river.html",
     "relatedArticles": [
@@ -6467,7 +6473,7 @@
     "thumbnail": "celesta-gold/07",
     "heroImage": "celesta-gold/07",
     "publishedDate": "2026-10-04",
-    "updatedDate": "2026-12-08",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/celesta-gold.html",
     "relatedArticles": [
@@ -6633,7 +6639,7 @@
     "thumbnail": "rivera-nagomi/01",
     "heroImage": "rivera-nagomi/01",
     "publishedDate": "2026-10-18",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/rivera-nagomi.html",
     "relatedArticles": [
@@ -6688,7 +6694,7 @@
     "thumbnail": "the-aqua/01",
     "heroImage": "the-aqua/01",
     "publishedDate": "2026-10-18",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-aqua.html",
     "relatedArticles": [
@@ -6739,7 +6745,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-10-18",
-    "updatedDate": "2026-10-18",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/park-village.html",
     "relatedArticles": [
@@ -7517,7 +7523,7 @@
     "thumbnail": "global-city-ct2/18",
     "heroImage": "global-city-ct2/18",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-12-12",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/global-city-ct2.html",
     "relatedArticles": [
@@ -8516,7 +8522,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-12-20",
-    "updatedDate": "2026-12-20",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-orbis.html",
     "relatedArticles": [
@@ -8914,7 +8920,7 @@
     "thumbnail": "sarene-sala/01",
     "heroImage": "sarene-sala/01",
     "publishedDate": "2026-12-15",
-    "updatedDate": "2026-12-15",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/sarene-sala.html",
     "relatedArticles": [
@@ -8967,7 +8973,7 @@
     "thumbnail": "savila-sala/01",
     "heroImage": "savila-sala/01",
     "publishedDate": "2026-12-15",
-    "updatedDate": "2026-12-15",
+    "updatedDate": "2026-12-21",
     "author": "nguyen-anh-tu",
     "content": "content/articles/savila-sala.html",
     "relatedArticles": [

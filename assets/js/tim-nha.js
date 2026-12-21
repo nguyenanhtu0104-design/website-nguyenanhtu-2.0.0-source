@@ -34,6 +34,7 @@ function related(p,key){
  const anchor=(title,url)=>{const a=node('a',title);a.href=url;return a};
  const links=[];
  if(key==='norton-park')links.push(anchor('Bản tính mẫu','/assets/tools/norton-park-bang-tinh/'),anchor('Mặt bằng','/assets/tools/norton-park-mat-bang/'));
+ if(p.profileCalculator)links.push(anchor('Bản tính mẫu',p.profileCalculator));
  if(p.map)links.push(anchor(p.map.approx?'Vị trí ước lượng':'Vị trí và metro',p.map.href));
  if(p.regionStatus==='published')links.push(anchor(p.region,'/cam-nang/'+p.regionSlug+'/'));
  for(const d of p.developers||[])links.push(anchor(d.name,'/cam-nang/'+d.slug+'/'));
@@ -120,6 +121,15 @@ function paint(){
  a.textContent=isCalculator(p)?'Bảng tính dự án ↗':'Mở giỏ hàng gốc ↗';
  el('invMissing').textContent=p.inventoryUrl&&!isCalculator(p)?'':'Chưa có giỏ hàng được xác nhận.';
  let sb=showroom(p);
+ const isWpChild=p.saBan==='waterpoint-sa-ban'&&slug!=='water-point';
+ if(sb && slug!=='norton-park' && p.saBan!=='vung-thu-thiem'){
+  const q=new URLSearchParams(location.search),code=q.get('can');
+  if(q.get('hs')===slug && code && /^[A-Z0-9.-]{2,35}$/.test(code)){
+   const scene=new URL(sb,location.origin);scene.hash='can='+code;
+   sb=scene.pathname+scene.search+scene.hash;
+  }
+ }
+ if(isWpChild)el('invMissing').textContent='Sa bàn chung Waterpoint. Mở mục Chi tiết trong hồ sơ để chọn mã thuộc riêng phân khu này.';
  const frame=el('blancaFrame');
  let back=el('np-back');
  if(back)back.hidden=slug!=='norton-park';
@@ -143,7 +153,7 @@ function paint(){
  else if(frame.getAttribute('src')!==sb)frame.src=sb;
  frame.title=p.name+' · sa bàn 3D, giỏ hàng và tư vấn';
  el('saBanMo').href=sb;
- el('saBanMo').textContent=p.saBan==='vung-thu-thiem'?'Xem trên sa bàn 3D Thủ Thiêm ↗':'Mở sa bàn 3D toàn màn hình ↗';
+ el('saBanMo').textContent=isWpChild?'Mở sa bàn chung Waterpoint ↗':p.saBan==='vung-thu-thiem'?'Xem trên sa bàn 3D Thủ Thiêm ↗':'Mở sa bàn 3D toàn màn hình ↗';
  el('sandboxArtisan').hidden=slug!=='artisan-park';
  el('profile').hidden=!p.published;
  el('profile').href='/cam-nang/'+slug+'/';

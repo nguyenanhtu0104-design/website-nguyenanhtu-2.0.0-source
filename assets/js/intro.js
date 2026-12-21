@@ -3,7 +3,10 @@
 'use strict';
 var box=document.getElementById('introClip'); if(!box) return;
 var root=document.documentElement,v=box.querySelector('video'),bar=box.querySelector('.intro-bar'),skip=box.querySelector('.intro-skip'),done=false;
-if(root.classList.contains('theme-norton-park') && (/^#sec-0[1-4]$/.test(location.hash) || new URLSearchParams(location.search).has('np'))){
+var query=new URLSearchParams(location.search);
+if ((query.has('hs') && location.pathname.includes('/cam-nang/')) ||
+    /^#(?:sec-0[1-4]|ho-so-san-pham|h-\d+)$/.test(location.hash) ||
+    (root.classList.contains('theme-norton-park') && query.has('np'))){
   root.classList.remove('intro-on'); box.remove(); return;
 }
 function finish(){

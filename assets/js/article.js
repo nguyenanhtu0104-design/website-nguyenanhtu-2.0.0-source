@@ -48,6 +48,14 @@ document.addEventListener('keydown',function(e){
 
 /* ─── Đóng (✕): quay lại trang trước nếu đến từ Cẩm nang, ngược lại về trang chủ ─── */
 function closePage(){
+  var entry=history.state?.natReader;
+  if(entry){
+    // Mỗi lần trở về bằng nút của công cụ có thể thêm một bản sao của bài.
+    var steps=history.length-entry.depth+1;
+    if(entry.internal && steps>0 && steps<history.length) history.go(-steps);
+    else location.href=BASE;
+    return;
+  }
   var ref=document.referrer;
   if(ref&&ref.indexOf(location.origin)===0&&history.length>1) history.back();
   else location.href=BASE;
@@ -55,10 +63,21 @@ function closePage(){
 var closeBtn=document.getElementById('pClose');
 if(closeBtn) closeBtn.addEventListener('click',function(e){ e.preventDefault(); closePage(); });
 
+// Trên điện thoại, giữ nút tài liệu trong thanh liên hệ và dùng lại trình xử lý gốc.
+var lead=document.querySelector('body > button[data-lead-open]'),bar=document.getElementById('ctaBar');
+if(lead && bar && document.querySelector('.np-detail')){
+  var phone=matchMedia('(max-width:720px)'),slot=document.createComment('Tài liệu');
+  lead.before(slot);
+  function placeLead(){if(phone.matches)bar.append(lead);else slot.after(lead)}
+  placeLead();
+  phone.addEventListener('change',placeLead);
+}
+
 /* ─── Chia sẻ ─── */
 var copyBtn=document.getElementById('copyArticleLink'), linkStatus=document.getElementById('articleLinkStatus');
 if(copyBtn) copyBtn.addEventListener('click',function(){
   var link=document.querySelector('link[rel=canonical]'), u=link?link.href:location.href;
+  if(document.querySelector('.np-detail') && /^#sec-0[1-4]$/.test(location.hash)) u+=location.hash;
   function ok(){ linkStatus.textContent='Đã sao chép liên kết'; setTimeout(function(){linkStatus.textContent='';},2500); }
   function fail(){ linkStatus.textContent='Không sao chép tự động được — liên kết: '+u; }
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok,fail); else fail();
@@ -75,6 +94,7 @@ window.exportPanelToPdf=function(){
   if(!w){alert('Lỗi: Bật popup blocker');return;}
   var cssHref=(document.querySelector('link[rel=stylesheet][href*="main.css"]')||{}).href;
   var clone=pBody.cloneNode(true), urls=[];
+  clone.querySelectorAll('.hs-select').forEach(function(box){box.remove();});
   clone.querySelectorAll('.np-detail details').forEach(function(d){ d.open=true; });
   clone.querySelectorAll('img').forEach(function(i){i.removeAttribute('loading');i.removeAttribute('srcset');i.removeAttribute('sizes');i.src=i.src;urls.push(i.src);});
   /* Tải trước ảnh ở cửa sổ chính (kể cả ảnh lazy chưa hiện) để bản in có đủ ảnh */
@@ -132,6 +152,26 @@ window.exportPanelToPdf=function(){
   setHeadH(); window.addEventListener('resize',setHeadH);
   if(window.ResizeObserver&&head) new ResizeObserver(setHeadH).observe(head);
 
+  // Chỉ căn lại khi mở liên kết mới. Giữ nguyên chỗ đọc khi trở về từ công cụ.
+  if(document.querySelector('.np-detail') && /^#sec-0[1-4]$/.test(location.hash)
+      && !history.state?.natReader && performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+    var target=document.getElementById(location.hash.slice(1)), moved=false;
+    function cancelAlign(){moved=true}
+    ['pointerdown','keydown','wheel','touchstart'].forEach(function(name){
+      window.addEventListener(name,cancelAlign,{once:true,passive:true});
+    });
+    function align(){
+      if(target && !moved && location.hash==='#'+target.id){
+        setHeadH();
+        target.scrollIntoView({block:'start',behavior:'instant'});
+      }
+    }
+    align();
+    window.addEventListener('load',function(){
+      document.fonts.ready.then(function(){requestAnimationFrame(align)});
+    },{once:true});
+  }
+
   var navs=[].slice.call(document.querySelectorAll('#secNav,#asideNav'));
   if(navs.length){
     var links=[].slice.call(document.querySelectorAll('#secNav a,#asideNav a')), ids=[];
@@ -164,7 +204,7 @@ window.exportPanelToPdf=function(){
       var a=e.target.closest('a'); if(!a) return;
       var el=document.getElementById(a.getAttribute('href').slice(1)); if(!el) return;
       e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'});
-      if(history.replaceState) history.replaceState(null,'',a.getAttribute('href'));
+      if(history.replaceState) history.replaceState(history.state,'',a.getAttribute('href'));
     }); });
   }
 
