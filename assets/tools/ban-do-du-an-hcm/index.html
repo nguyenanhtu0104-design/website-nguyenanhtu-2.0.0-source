@@ -181,6 +181,13 @@ html,body{overflow:hidden}
 .nat-map-tools summary,.nat-map-tools button{min-height:44px;padding:12px;cursor:pointer}
 .nat-map-tools button{display:block;background:none;color:inherit;border:0;border-top:1px solid #ffffff33;width:100%;text-align:left;font:inherit}
 .nat-map-tools button:hover{background:#ffffff14}.nat-map-tools span:not(:empty){display:block;color:#efcb81;padding:10px}
+#nat-area{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+#nat-list{max-height:245px;overflow:auto}
+#nat-list img{width:54px;height:40px;object-fit:cover;border-radius:5px;flex:none}
+#nat-pending a,.pane .note a{color:#e5c381}
+#nat-pending a{display:block;padding:5px}
+.nat-cluster{display:grid;place-items:center;border:2px solid #fff5dc;background:#155758;color:white;border-radius:50%;font:bold 14px system-ui;box-shadow:0 2px 8px #0005}
+.nat-cover{display:block;width:100%;height:116px;object-fit:cover;border-radius:7px;margin-bottom:5px}
 </style><style>.tabs button{font-size:12px;padding-inline:1px}
 @media(max-width:365px){.tabs button{font-size:10.5px}}
 #dgregions{margin:12px 0}
@@ -212,7 +219,20 @@ html,body{overflow:hidden}
  </div>
  <div class="panes">
  <section class="pane" data-pane="du-an">
-  <h2>Dự án trong Cẩm Nang</h2>
+  <h2>Hồ sơ dự án</h2>
+  <div id="nat-layers">
+   <label class="flt"><input id="nat-show" type="checkbox" checked>Ghim dự án có hồ sơ</label>
+   <label class="flt"><input id="nat-stub" type="checkbox">Gồm trang đang cập nhật</label>
+   <select id="nat-area" aria-label="Chọn vùng chức năng"><option value="">Tất cả khu vực</option></select>
+   <label class="flt"><input id="nat-line" type="checkbox">Hiện các vùng TP.HCM</label>
+   <p id="nat-desc" class="note"></p>
+   <label class="flt">Độ đậm vùng <input id="nat-alpha" type="range" min="5" max="65" value="23" style="width:110px"></label>
+   <div class="zones"><button type="button" id="nat-fit">Xem toàn vùng</button><button type="button" id="nat-clear">Bỏ chọn</button></div>
+   <p class="note" style="margin:8px 0">Viền đứt là vị trí tham khảo. Vùng TP.HCM quy đổi theo địa giới gần đúng từ <a href="../ban-do-quy-hoach/#06-phat-trien-khong-gian" target="_blank" rel="noopener">tờ 06</a>. Không dùng để xác định quy hoạch thửa đất.</p>
+   <details open class="grp"><summary id="nat-total">Đang tải hồ sơ…</summary><div id="nat-list" class="list"></div></details>
+   <details class="grp" id="nat-missing" hidden><summary>Chưa có tọa độ</summary><div id="nat-pending"></div></details>
+  </div>
+  <details class="grp"><summary>Lớp bổ sung · tình trạng mở bán</summary>
   <label class="flt"><input type="checkbox" id="cn-on">Hiện trên bản đồ</label>
   <div class="stats">
    <div class="stat"><b id="n-chua" style="color:var(--s-chua)">0</b><span>Chưa mở bán</span></div>
@@ -227,7 +247,7 @@ html,body{overflow:hidden}
   </div>
   <h3 class="sub">Khu vực</h3><div class="zones" id="zones"></div>
   <details class="grp" open><summary>Danh sách dự án</summary><div class="list" id="list"></div></details>
-  <details class="grp" id="c-sec" open><summary>Toàn bộ dự án có bài trong Cẩm Nang</summary>
+  </details><details class="grp" id="c-sec"><summary>Lớp bổ sung · điểm Cẩm nang</summary>
   <label class="flt"><input type="checkbox" id="c-on">Hiện trên bản đồ<em id="c-n"></em></label>
   <label class="flt"><input type="checkbox" id="c-apx" checked>Gồm dự án vị trí ước lượng theo khu vực</label>
   <p class="note"><span class="qk" style="background:#c8993a"></span>vị trí có nguồn · <span class="qk" style="background:#fff;border:2px dashed #c8993a;box-sizing:border-box"></span>vị trí ước lượng, chưa xác minh. Bấm dấu để mở bài phân tích. Dự án đã có ở các lớp khác chỉ hiện một lần.</p>
@@ -272,6 +292,9 @@ html,body{overflow:hidden}
   <details class="grp"><summary>Cụm tuyến dài hạn (sau 2030) <small>(mặc định ẩn)</small></summary><div id="ln-plan"></div></details>
  </section>
  <section class="pane" data-pane="quy-hoach" hidden>
+<h2>Quy hoạch liên vùng</h2><p class="note">Đối chiếu 21/12/2026 · Chọn ranh trong thẻ Dự án.</p>
+<div class="zones"><button type="button" id="nat-hcm">TP.HCM · Tờ 06</button><button type="button" id="nat-lt">Đề án Long Thành</button></div>
+<p class="note"><a href="../ban-do-quy-hoach/#dong-nai">Đồng Nai · QĐ 4079</a> và <a href="../ban-do-quy-hoach/#tay-ninh">Tây Ninh · QĐ 2968</a> · Tầm nhìn 2050</p>
   <h2>Sơ đồ sử dụng đất khu vực đô thị</h2>
   <label class="flt"><input type="checkbox" id="qh-on">Hiện trên bản đồ</label>
   <div class="qhop"><label for="qh-op">Độ hiện rõ <b id="qh-opv">85%</b></label><input id="qh-op" type="range" min="10" max="100" value="85"></div>
@@ -314,7 +337,7 @@ html,body{overflow:hidden}
 <div id="map" role="application" aria-label="Bản đồ dự án và metro TP.HCM"></div>
 <div class="mhint" id="mhint" hidden>Bấm lên bản đồ để đặt các điểm đo (đường chim bay). <button type="button" id="mend">Xong</button></div>
 </div>
-<script src="vendor/leaflet.js"></script><script>
+<script src="lop-ban-do.js?v=2.114.0"></script><script src="vendor/leaflet.js"></script><script>
 // https://github.com/topojson/topojson-client v3.1.0 Copyright 2019 Mike Bostock
 !function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e=e||self).topojson=e.topojson||{})}(this,function(e){"use strict";function t(e){return e}function r(e){if(null==e)return t;var r,n,o=e.scale[0],a=e.scale[1],i=e.translate[0],c=e.translate[1];return function(e,t){t||(r=n=0);var u=2,f=e.length,s=new Array(f);for(s[0]=(r+=e[0])*o+i,s[1]=(n+=e[1])*a+c;u<f;)s[u]=e[u],++u;return s}}function n(e){var t,n=r(e.transform),o=1/0,a=o,i=-o,c=-o;function u(e){(e=n(e))[0]<o&&(o=e[0]),e[0]>i&&(i=e[0]),e[1]<a&&(a=e[1]),e[1]>c&&(c=e[1])}function f(e){switch(e.type){case"GeometryCollection":e.geometries.forEach(f);break;case"Point":u(e.coordinates);break;case"MultiPoint":e.coordinates.forEach(u)}}for(t in e.arcs.forEach(function(e){for(var t,r=-1,u=e.length;++r<u;)(t=n(e[r],r))[0]<o&&(o=t[0]),t[0]>i&&(i=t[0]),t[1]<a&&(a=t[1]),t[1]>c&&(c=t[1])}),e.objects)f(e.objects[t]);return[o,a,i,c]}function o(e,t){var r=t.id,n=t.bbox,o=null==t.properties?{}:t.properties,i=a(e,t);return null==r&&null==n?{type:"Feature",properties:o,geometry:i}:null==n?{type:"Feature",id:r,properties:o,geometry:i}:{type:"Feature",id:r,bbox:n,properties:o,geometry:i}}function a(e,t){var n=r(e.transform),o=e.arcs;function a(e,t){t.length&&t.pop();for(var r=o[e<0?~e:e],a=0,i=r.length;a<i;++a)t.push(n(r[a],a));e<0&&function(e,t){for(var r,n=e.length,o=n-t;o<--n;)r=e[o],e[o++]=e[n],e[n]=r}(t,i)}function i(e){return n(e)}function c(e){for(var t=[],r=0,n=e.length;r<n;++r)a(e[r],t);return t.length<2&&t.push(t[0]),t}function u(e){for(var t=c(e);t.length<4;)t.push(t[0]);return t}function f(e){return e.map(u)}return function e(t){var r,n=t.type;switch(n){case"GeometryCollection":return{type:n,geometries:t.geometries.map(e)};case"Point":r=i(t.coordinates);break;case"MultiPoint":r=t.coordinates.map(i);break;case"LineString":r=c(t.arcs);break;case"MultiLineString":r=t.arcs.map(c);break;case"Polygon":r=f(t.arcs);break;case"MultiPolygon":r=t.arcs.map(f);break;default:return null}return{type:n,coordinates:r}}(t)}function i(e,t){var r={},n={},o={},a=[],i=-1;function c(e,t){for(var n in e){var o=e[n];delete t[o.start],delete o.start,delete o.end,o.forEach(function(e){r[e<0?~e:e]=1}),a.push(o)}}return t.forEach(function(r,n){var o,a=e.arcs[r<0?~r:r];a.length<3&&!a[1][0]&&!a[1][1]&&(o=t[++i],t[i]=r,t[n]=o)}),t.forEach(function(t){var r,a,i=function(t){var r,n=e.arcs[t<0?~t:t],o=n[0];e.transform?(r=[0,0],n.forEach(function(e){r[0]+=e[0],r[1]+=e[1]})):r=n[n.length-1];return t<0?[r,o]:[o,r]}(t),c=i[0],u=i[1];if(r=o[c])if(delete o[r.end],r.push(t),r.end=u,a=n[u]){delete n[a.start];var f=a===r?r:r.concat(a);n[f.start=r.start]=o[f.end=a.end]=f}else n[r.start]=o[r.end]=r;else if(r=n[u])if(delete n[r.start],r.unshift(t),r.start=c,a=o[c]){delete o[a.end];var s=a===r?r:a.concat(r);n[s.start=a.start]=o[s.end=r.end]=s}else n[r.start]=o[r.end]=r;else n[(r=[t]).start=c]=o[r.end=u]=r}),c(o,n),c(n,o),t.forEach(function(e){r[e<0?~e:e]||a.push([e])}),a}function c(e,t,r){var n,o,a;if(arguments.length>1)n=function(e,t,r){var n,o=[],a=[];function i(e){var t=e<0?~e:e;(a[t]||(a[t]=[])).push({i:e,g:n})}function c(e){e.forEach(i)}function u(e){e.forEach(c)}return function e(t){switch(n=t,t.type){case"GeometryCollection":t.geometries.forEach(e);break;case"LineString":c(t.arcs);break;case"MultiLineString":case"Polygon":u(t.arcs);break;case"MultiPolygon":!function(e){e.forEach(u)}(t.arcs)}}(t),a.forEach(null==r?function(e){o.push(e[0].i)}:function(e){r(e[0].g,e[e.length-1].g)&&o.push(e[0].i)}),o}(0,t,r);else for(o=0,n=new Array(a=e.arcs.length);o<a;++o)n[o]=o;return{type:"MultiLineString",arcs:i(e,n)}}function u(e,t){var r={},n=[],o=[];function c(e){e.forEach(function(t){t.forEach(function(t){(r[t=t<0?~t:t]||(r[t]=[])).push(e)})}),n.push(e)}function u(t){return function(e){for(var t,r=-1,n=e.length,o=e[n-1],a=0;++r<n;)t=o,o=e[r],a+=t[0]*o[1]-t[1]*o[0];return Math.abs(a)}(a(e,{type:"Polygon",arcs:[t]}).coordinates[0])}return t.forEach(function e(t){switch(t.type){case"GeometryCollection":t.geometries.forEach(e);break;case"Polygon":c(t.arcs);break;case"MultiPolygon":t.arcs.forEach(c)}}),n.forEach(function(e){if(!e._){var t=[],n=[e];for(e._=1,o.push(t);e=n.pop();)t.push(e),e.forEach(function(e){e.forEach(function(e){r[e<0?~e:e].forEach(function(e){e._||(e._=1,n.push(e))})})})}}),n.forEach(function(e){delete e._}),{type:"MultiPolygon",arcs:o.map(function(t){var n,o=[];if(t.forEach(function(e){e.forEach(function(e){e.forEach(function(e){r[e<0?~e:e].length<2&&o.push(e)})})}),(n=(o=i(e,o)).length)>1)for(var a,c,f=1,s=u(o[0]);f<n;++f)(a=u(o[f]))>s&&(c=o[0],o[0]=o[f],o[f]=c,s=a);return o}).filter(function(e){return e.length>0})}}function f(e,t){for(var r=0,n=e.length;r<n;){var o=r+n>>>1;e[o]<t?r=o+1:n=o}return r}function s(e){if(null==e)return t;var r,n,o=e.scale[0],a=e.scale[1],i=e.translate[0],c=e.translate[1];return function(e,t){t||(r=n=0);var u=2,f=e.length,s=new Array(f),l=Math.round((e[0]-i)/o),h=Math.round((e[1]-c)/a);for(s[0]=l-r,r=l,s[1]=h-n,n=h;u<f;)s[u]=e[u],++u;return s}}e.bbox=n,e.feature=function(e,t){return"string"==typeof t&&(t=e.objects[t]),"GeometryCollection"===t.type?{type:"FeatureCollection",features:t.geometries.map(function(t){return o(e,t)})}:o(e,t)},e.merge=function(e){return a(e,u.apply(this,arguments))},e.mergeArcs=u,e.mesh=function(e){return a(e,c.apply(this,arguments))},e.meshArcs=c,e.neighbors=function(e){var t={},r=e.map(function(){return[]});function n(e,r){e.forEach(function(e){e<0&&(e=~e);var n=t[e];n?n.push(r):t[e]=[r]})}function o(e,t){e.forEach(function(e){n(e,t)})}var a={LineString:n,MultiLineString:o,Polygon:o,MultiPolygon:function(e,t){e.forEach(function(e){o(e,t)})}};for(var i in e.forEach(function e(t,r){"GeometryCollection"===t.type?t.geometries.forEach(function(t){e(t,r)}):t.type in a&&a[t.type](t.arcs,r)}),t)for(var c=t[i],u=c.length,s=0;s<u;++s)for(var l=s+1;l<u;++l){var h,p=c[s],g=c[l];(h=r[p])[i=f(h,g)]!==g&&h.splice(i,0,g),(h=r[g])[i=f(h,p)]!==p&&h.splice(i,0,p)}return r},e.quantize=function(e,t){if(e.transform)throw new Error("already quantized");if(t&&t.scale)u=e.bbox;else{if(!((r=Math.floor(t))>=2))throw new Error("n must be ≥2");var r,o=(u=e.bbox||n(e))[0],a=u[1],i=u[2],c=u[3];t={scale:[i-o?(i-o)/(r-1):1,c-a?(c-a)/(r-1):1],translate:[o,a]}}var u,f,l=s(t),h=e.objects,p={};function g(e){return l(e)}function y(e){var t;switch(e.type){case"GeometryCollection":t={type:"GeometryCollection",geometries:e.geometries.map(y)};break;case"Point":t={type:"Point",coordinates:g(e.coordinates)};break;case"MultiPoint":t={type:"MultiPoint",coordinates:e.coordinates.map(g)};break;default:return e}return null!=e.id&&(t.id=e.id),null!=e.bbox&&(t.bbox=e.bbox),null!=e.properties&&(t.properties=e.properties),t}for(f in h)p[f]=y(h[f]);return{type:"Topology",bbox:u,transform:t,objects:p,arcs:e.arcs.map(function(e){var t,r=0,n=1,o=e.length,a=new Array(o);for(a[0]=l(e[0],0);++r<o;)((t=l(e[r],r))[0]||t[1])&&(a[n++]=t);return 1===n&&(a[n++]=[0,0]),a.length=n,a})}},e.transform=r,e.untransform=s,Object.defineProperty(e,"__esModule",{value:!0})});
 
@@ -327,7 +350,7 @@ html,body{overflow:hidden}
  var SS={'van-hanh':{t:'Đang vận hành',d:null,w:5,o:.95},'dang-xay':{t:'Đang xây dựng',d:'9 8',w:5,o:.9},'chuan-bi':{t:'Dự kiến triển khai đến 2030',d:'14 6 2 6',w:5,o:.9},'nghien-cuu':{t:'Dài hạn (quy hoạch)',d:'1 9',w:5,o:.85}};
  var TY={n:'Ga ngầm',c:'Ga trên cao'};
  var PO={maxWidth:Math.min(330,window.innerWidth-90),maxHeight:Math.max(240,Math.min(420,Math.round(window.innerHeight*.55))),autoPanPaddingTopLeft:[56,window.innerWidth<=760?60:12],autoPanPaddingBottomRight:[window.innerWidth<=760?64:12,window.innerWidth<=760?150:12]};
- document.getElementById('upd').textContent=D.updated;
+ document.getElementById('upd').textContent=D.updated+' · Hồ sơ dự án 21/12/2026';
  var map=L.map('map',{zoomControl:true,preferCanvas:true,renderer:L.canvas({padding:.4,tolerance:7}),zoomSnap:.5,wheelPxPerZoomLevel:90}).setView([10.82,106.72],11);
  map.createPane('lbl').style.zIndex=250;map.getPane('lbl').style.pointerEvents='none';
  var TO={maxZoom:19,updateWhenZooming:false,keepBuffer:2},EB='https://server.arcgisonline.com/ArcGIS/rest/services/';
@@ -503,6 +526,7 @@ html,body{overflow:hidden}
   Array.prototype.forEach.call(ld.querySelectorAll('[data-sid]'),function(b){b.addEventListener('click',function(){focusStation(b.dataset.sid)})})}
 
  // ---------- dự án ----------
+ const layerUI=window.natLayers({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuring:()=>measuring});
  var cnOn=false;document.getElementById('cn-on').addEventListener('change',function(){cnOn=this.checked;refresh()});
  var markers={},activeSt={},activeZone=null,zones=[];
  Object.keys(ST).forEach(function(k){activeSt[k]=true});
@@ -519,7 +543,7 @@ html,body{overflow:hidden}
   var s=ST[p.status];
   var m=L.circleMarker([p.lat,p.lng],{radius:p.posApprox?8:11,weight:3,color:p.verified&&!p.posApprox?'#fff':s.c,fillColor:s.c,fillOpacity:p.posApprox?.15:(p.verified?1:.25),dashArray:p.verified&&!p.posApprox?null:'3 3'});
   m.bindTooltip(esc(p.name),{direction:'top',offset:[0,-8]});
-  m.bindPopup(function(){return '<div class="pp-t">'+esc(p.name)+'</div><span class="pp-b" style="background:'+s.c+'">'+s.t+(p.verified?'':' (chưa xác minh)')+'</span><div class="pp-m">'+esc(p.zone)+'<br>'+esc(p.note)+nearHtml([p.lat,p.lng])+'<br><i>'+esc(p.pos||'Vị trí tham chiếu khu vực')+'</i>'+(QX[p.id]?qExtra(QX[p.id]):'')+'</div><a class="pp-a" href="/cam-nang/'+esc(p.id)+'/" target="_blank" rel="noopener">Đọc phân tích →</a><div class="pp-row"><button type="button" class="pp-c2" data-rad="p='+p.id+'">Vẽ vòng 500 m / 1 km</button>'+linkBtn('p='+p.id)+'</div>'},PO);
+  m.bindPopup(function(){return layerUI.cover(p.id)+'<div class="pp-t">'+esc(p.name)+'</div><span class="pp-b" style="background:'+s.c+'">'+s.t+(p.verified?'':' (chưa xác minh)')+'</span><div class="pp-m">'+esc(p.zone)+'<br>'+esc(p.note)+nearHtml([p.lat,p.lng])+'<br><i>'+esc(p.pos||'Vị trí tham chiếu khu vực')+'</i>'+(QX[p.id]?qExtra(QX[p.id]):'')+'</div><a class="pp-a" href="/cam-nang/'+esc(p.id)+'/" target="_blank" rel="noopener">Đọc phân tích →</a><div class="pp-row"><button type="button" class="pp-c2" data-rad="p='+p.id+'">Vẽ vòng 500 m / 1 km</button>'+linkBtn('p='+p.id)+'</div>'},PO);
   markers[p.id]=m;
  });
  var zEl=document.getElementById('zones');
@@ -552,7 +576,7 @@ html,body{overflow:hidden}
   Array.prototype.forEach.call(zEl.children,function(b){b.setAttribute('aria-pressed',String((b.dataset.z===''&&activeZone===null)||b.dataset.z===activeZone))});
  }
  Array.prototype.forEach.call(document.querySelectorAll('[data-st]'),function(c){c.addEventListener('change',function(){activeSt[c.dataset.st]=c.checked;refresh()})});
- function focusProject(id){var p=D.projects.filter(function(x){return x.id===id})[0];if(!p)return;if(!cnOn){cnOn=true;document.getElementById('cn-on').checked=true;refresh()}if(!vis(p)){activeZone=null;activeSt[p.status]=true;document.querySelector('[data-st="'+p.status+'"]').checked=true;refresh()}closeSide();map.setView([p.lat,p.lng],Math.max(map.getZoom(),14));setTimeout(function(){labels();markers[p.id].openPopup()},350)}
+ function focusProject(id){var p=D.projects.filter(function(x){return x.id===id})[0];if(!p)return;if(!cnOn){cnOn=true;document.getElementById('cn-on').checked=true;document.getElementById('cn-on').dispatchEvent(new Event('change'))}if(!vis(p)){activeZone=null;activeSt[p.status]=true;document.querySelector('[data-st="'+p.status+'"]').checked=true;refresh()}closeSide();map.setView([p.lat,p.lng],Math.max(map.getZoom(),14));setTimeout(function(){labels();markers[p.id].openPopup()},350)}
 
  // ---------- dự án mở bán từ 2017 ----------
  var QDUP={'the-marq':'the-marq','grand-marina-saigon':'grand-marina-saigon','eaton-park':'eaton-park','palm-river':'palm-river','the-global-city':'global-city'},QX={};
@@ -621,14 +645,14 @@ html,body{overflow:hidden}
  function cRefresh(){cLayer.clearLayers();var n=0;if(cOn)C.forEach(function(p){if(cVis(p)){cLayer.addLayer(p.m);n++}});document.getElementById('c-n').textContent=cOn?n+'/'+C.length:''}
  document.getElementById('c-on').addEventListener('change',function(){cOn=this.checked;cRefresh()});
  document.getElementById('c-apx').addEventListener('change',cRefresh);
- function focusC(id){var p=C.filter(function(x){return x.id===id})[0];if(!p)return;if(p.approx)document.getElementById('c-apx').checked=true;if(!cOn){cOn=true;document.getElementById('c-on').checked=true}cRefresh();closeSide();map.setView([p.lat,p.lng],Math.max(map.getZoom(),15));setTimeout(function(){p.m.openPopup()},250)}
- var cReady=fetch('du-an-cam-nang.json').then(function(r){return r.json()}).then(function(J){
+ function focusC(id){var p=C.filter(function(x){return x.id===id})[0];if(!p)return;if(p.approx)document.getElementById('c-apx').checked=true;if(!cOn){cOn=true;document.getElementById('c-on').checked=true;document.getElementById('c-on').dispatchEvent(new Event('change'))}cRefresh();closeSide();map.setView([p.lat,p.lng],Math.max(map.getZoom(),15));setTimeout(function(){p.m.openPopup()},250)}
+ var cReady=fetch('du-an-cam-nang.json?v=2.114.0').then(function(r){return r.json()}).then(function(J){
   C=J.projects;C.forEach(function(p){
    p.m=L.circleMarker([p.lat,p.lng],{radius:8,weight:p.approx?2:3,color:p.approx?'#c8993a':'#fff',dashArray:p.approx?'3 3':null,fillColor:'#c8993a',fillOpacity:p.approx?.25:1});
    p.m.bindTooltip(esc(p.name)+(p.approx?' (vị trí ước lượng)':''),{direction:'top',offset:[0,-8]});
-   p.m.bindPopup(function(){return '<div class="pp-t">'+esc(p.name)+'</div><div class="pp-m">'+esc(p.zone)+(p.sub?'<br>'+esc(p.sub):'')+nearHtml([p.lat,p.lng])+'<br><i>'+(p.approx?'Vị trí ước lượng theo khu vực, chưa xác minh.':'Tọa độ từ dữ liệu có sẵn của công cụ.')+'</i></div><a class="pp-a" href="/cam-nang/'+esc(p.id)+'/" target="_blank" rel="noopener">Đọc bài →</a><div class="pp-row"><button type="button" class="pp-c2" data-rad="c='+p.id+'">Vẽ vòng 500 m / 1 km</button>'+linkBtn('c='+p.id)+'</div>'},PO);
+   p.m.bindPopup(function(){return layerUI.cover(p.id)+'<div class="pp-t">'+esc(p.name)+'</div><div class="pp-m">'+esc(p.zone)+(p.sub?'<br>'+esc(p.sub):'')+nearHtml([p.lat,p.lng])+'<br><i>'+(p.approx?'Vị trí ước lượng theo khu vực, chưa xác minh.':'Tọa độ từ dữ liệu có sẵn của công cụ.')+'</i></div><a class="pp-a" href="/cam-nang/'+esc(p.id)+'/" target="_blank" rel="noopener">Đọc bài →</a><div class="pp-row"><button type="button" class="pp-c2" data-rad="c='+p.id+'">Vẽ vòng 500 m / 1 km</button>'+linkBtn('c='+p.id)+'</div>'},PO);
    idx.push({k:'c='+p.id,t:p.name,s:'Dự án Cẩm Nang · '+p.zone,n:norm(p.name+' '+p.zone)})});
-  cRefresh()}).catch(function(){document.getElementById('c-n').textContent='không tải được dữ liệu'});
+  layerUI.load(D.projects,C);cRefresh()}).catch(function(){document.getElementById('c-n').textContent='không tải được dữ liệu'});
  // ---------- cống ngăn triều ----------
  var T=[],tLayer=L.layerGroup().addTo(map),tOn=false;
  function tRefresh(){tLayer.clearLayers();if(tOn)T.forEach(function(p){tLayer.addLayer(p.g)});document.getElementById('t-n').textContent=tOn?T.length+' cống':''}
@@ -766,7 +790,7 @@ html,body{overflow:hidden}
   u.searchParams.set('opacity',document.getElementById('qh-op').value);
   u.searchParams.set('lines',Object.keys(lineLayers).filter(k=>lineLayers[k].on).join(','));
   for(const id of ['cn-on','c-on','c-apx','tod'])u.searchParams.set(id,document.getElementById(id).checked?'1':'0');
-  return u;
+  layerUI.save(u);return u;
  }
  const vmNote=document.getElementById('vmNote');
  document.getElementById('vmSave').onclick=()=>{try{localStorage.setItem('nat.map.view',natView().search);vmNote.textContent='Đã lưu góc nhìn và lớp chính.'}catch{vmNote.textContent='Trình duyệt chặn lưu.'}};

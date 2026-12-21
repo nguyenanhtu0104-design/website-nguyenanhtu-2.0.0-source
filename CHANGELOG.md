@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.114.0 · 21/12/2026 — Lớp dự án và vùng quy hoạch
+- Maps tạo thẻ từ danh mục Tìm nhà khi build. 27 hồ sơ công bố, 63 trang cập nhật có mốc, 12 trang chưa có tọa độ. Phân biệt ảnh hồ sơ với hình khu vực. Kiểm tra lại vị trí ước lượng trước khi tư vấn.
+- Tờ 06, sơ đồ phụ phân vùng kiến trúc cảnh quan. Quy đổi thủ công theo 168 địa giới tham khảo, ghép đường bao bằng topojson.merge từ dia-gioi-79.js và dia-gioi-75.js (xem dia-gioi-LICENSE.txt). Không phải ranh GIS công bố. Tách 3A/3B, 5A/5B. Không dùng để tính diện tích hay tra cứu thửa đất.
+- Đề án Long Thành chỉ lọc trong 5 xã toàn phần. 10 địa bàn còn lại thể hiện phạm vi liên quan. Chưa có đường cắt và lớp bản vẽ 100 năm của Đồng Nai, Tây Ninh. Cập nhật liên kết hồ sơ 2050.
+
 ## 2.113.1 · 21/12/2026 — Đọc hồ sơ trên điện thoại và máy tính
 
 - Thu gọn thanh điều hướng, giữ đủ bốn mục và nút đóng. Đưa nút Nhận tài liệu vào thanh liên hệ trên điện thoại và co bảng bàn giao của Norton Park theo chiều rộng màn hình.

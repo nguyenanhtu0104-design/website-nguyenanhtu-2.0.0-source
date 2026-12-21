@@ -54,16 +54,16 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function fromHash(){
    const [first,second]=location.hash.slice(1).split('~');
-   if(by(first))open(first,second);else if(cur)close();
+   if(by(first))open(first,second);else {if(cur)close();if(D.khu.some(k=>k.id===first))get(first)?.scrollIntoView()}
  }
- fetch('to.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{D=d;render();fromHash();window.addEventListener('hashchange',fromHash)})
+ fetch('to.json?v=2.114.0').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{D=d;render();fromHash();window.addEventListener('hashchange',fromHash)})
  .catch(()=>{get('wrap').textContent='Chưa tải được danh mục bản đồ. Vui lòng tải lại trang.'});
  function by(slug){for(var i=0;i<D.to.length;i++)if(D.to[i].slug===slug)return D.to[i];return null}
  function render(){
   var h='';
   D.khu.forEach(function(k){
-   h+='<section class="khu"><h2>'+esc(k.ten)+'</h2>'+(k.mo?'<div class="mo">'+esc(k.mo)+'</div>':'');
-   if(!k.to.length){h+='<div class="empty">Chưa có tài liệu — sẽ cập nhật khi có hồ sơ công bố.</div></section>';return}
+   h+='<section class="khu" id="'+esc(k.id)+'"><h2>'+esc(k.ten)+'</h2>'+(k.mo?'<div class="mo">'+esc(k.mo)+'</div>':'');
+   if(!k.to.length){h+='<div class="empty">Rà soát 21/12/2026 · Chưa xác minh được bộ bản vẽ tầm nhìn 100 năm. Chưa có lớp bản đồ để chồng ghép.<br><a style="color:#e1bf7b" href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.label)+' ↗</a></div></section>';return}
    h+='<div class="grid">';
    k.to.forEach(function(s){var t=by(s);if(!t)return;
     h+='<button type="button" class="card" data-s="'+esc(s)+'">'+

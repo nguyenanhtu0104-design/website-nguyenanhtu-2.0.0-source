@@ -594,6 +594,19 @@ for (const art of articles) {
 }
 for(const [slug,project] of Object.entries(directory)) project.assess=!!(DANHGIA_CONGBO&&(dgDuAn[slug]||dgDuAnBan[slug]));
 buildThuThiem({read:file=>versionScene(rd(file)),json,write,inventory,leads:dgLead.projects,directory,articles:handbookArticles,version:cfg.version});
+// Generate only public map fields. Keep unlocated catalogue entries searchable.
+const mapCards = {};
+for (const [slug,entry] of Object.entries(directory)) {
+  const a = bySlug.get(slug);
+  if (!a || a.status==='archived') continue;
+  const key = a.heroImage || a.thumbnail || rd(a.content).match(/data-img="([^"]+)"/)?.[1];
+  const photo = images[key] ? BASE+'assets/images/articles/'+key+'-'+images[key].v[0]+'.webp' : null;
+  mapCards[slug] = {name:a.title, sub:a.subtitle, region:entry.region, published:entry.published,
+    image:photo || entry.thumbnailNho || entry.thumbnail, caption:photo?'Ảnh hồ sơ':entry.imageCaption,
+    facts:(a.facts||[]).slice(0,2).map(x=>x.n+' '+x.l).join(' · ')};
+  if(entry.published && !geo.has(slug)) console.warn('Maps: chưa định vị '+slug);
+}
+write('assets/tools/ban-do-du-an-hcm/ho-so.json',JSON.stringify(mapCards));
 write('tim-nha/projects.json', JSON.stringify(directory));
 function projectNav(slug) {
   const p=directory[slug];
