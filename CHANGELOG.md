@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.117.0 · 22/12/2026 — Năm cực phát triển TP.HCM
+- Menu Bản đồ, thư viện quy hoạch và nút 5 cực trên Maps. Sơ đồ gốc trích từ tờ 06 (ô ảnh z4). Lọc dự án theo các vùng tham chiếu 1, 2, 3A + 3B, 4, 8. Cực 5 hướng Nam gắn với cảng biển, không gán 5A và 5B cho cực này. Phạm vi là quy ước của website, không phải ranh giới pháp lý.
+- Giữ độc lập vùng cảnh quan, địa giới, đề án Long Thành. Tham số poles=all hoặc 1 đến 5. Bỏ toán tử gán không tương thích trên trình duyệt cũ.
+
 ## 2.116.0 · 21/12/2026 — Hình ảnh và nội dung hồ sơ dự án
 
 - Park Village có năm phối cảnh của Nam Long, hai hình bối cảnh Waterpoint, sơ đồ phân lô và bốn mẫu biệt thự. Thêm so sánh hai lô VB1.1. Các ví dụ mở bản vẽ và bản tính theo mã.
