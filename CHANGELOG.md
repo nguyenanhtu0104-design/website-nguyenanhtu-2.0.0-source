@@ -1,5 +1,8 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## Nội dung · 23/12/2026 · Altus City
+- Thêm mặt bằng tĩnh The Alto, 12 ảnh và lịch tính 11 đợt theo giá nhập tay. Hồ sơ có staticPlan dùng trang riêng khi chưa có danh sách mã căn.
+
 ## 2.120.0 · 23/12/2026 — Maps và kho PDF
 - Hai mục Bản đồ quy hoạch và Maps. Kho PDF theo ba khu vực, 23 bản tra cứu TP.HCM ghép từ ô ảnh.
 - Maps chỉ bật lớp theo yêu cầu. Chuyển tờ 06 vào TP.HCM, nhóm Long Thành trong Đồng Nai và tách hồ sơ Tây Ninh. Giữ liên kết chọn sẵn lớp.

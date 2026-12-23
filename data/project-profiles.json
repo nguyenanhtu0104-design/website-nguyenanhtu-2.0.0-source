@@ -225,6 +225,8 @@
     "plan": true
   },
   "altus-city": {
+    "staticPlan": true,
+    "calculator": "altus-city",
     "title": "Ba hạng mục trong khu đô thị 113 ha",
     "unit": "ha",
     "rows": [
@@ -242,8 +244,8 @@
       ]
     ],
     "note": "Ba hạng mục này chỉ chiếm một phần quỹ đất của dự án.",
-    "price": "Hồ sơ giữa tháng 12/2026 chưa có giá bán hay lịch thu tiền. Cần làm rõ đơn vị ký hợp đồng và thời điểm bàn giao từng dãy.",
-    "period": "2026-12-15",
+    "price": "The Alto có lịch thanh toán tham khảo gồm 11 đợt. Trước bàn giao đóng 30%, tại bàn giao thêm 30%, sau đó còn 40% gồm cả 5% khi nhận sổ. Chưa có bảng giá theo căn trong hồ sơ.",
+    "period": "2026-12-23",
     "jump": "ho-so-san-pham"
   },
   "the-marq": {
