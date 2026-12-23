@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.120.0 · 23/12/2026 — Maps và kho PDF
+- Hai mục Bản đồ quy hoạch và Maps. Kho PDF theo ba khu vực, 23 bản tra cứu TP.HCM ghép từ ô ảnh.
+- Maps chỉ bật lớp theo yêu cầu. Chuyển tờ 06 vào TP.HCM, nhóm Long Thành trong Đồng Nai và tách hồ sơ Tây Ninh. Giữ liên kết chọn sẵn lớp.
+- Tắt lớp khi đổi vùng quy hoạch, giữ các lớp dự án, giao thông và địa giới độc lập.
+
 ## 2.119.0 · 23/12/2026 — Tra cứu quy hoạch Tây Ninh trên Maps
 - 17 quy hoạch chung và 2 phân khu. Địa giới dùng để tra cứu theo hồ sơ, không thể hiện ranh sử dụng đất. Đường đứt chỉ địa bàn liên quan tới phân khu.
 - Tách nguồn quyết định và tin công bố. Có thể chọn theo hồ sơ hoặc địa bàn, xem sơ đồ trong báo cáo, chia sẻ lựa chọn và lọc ghim.

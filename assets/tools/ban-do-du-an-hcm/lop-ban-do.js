@@ -7,10 +7,24 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  for(const id of '1 2 3A 3B 4 5A 5B 6 7 8 9 10'.split(' '))area.add(new Option('Vùng '+id+' · '+options[id],id));
  area.add(new Option('Long Thành · đề án','LT'));area.add(new Option('Đồng Nai · phân vùng','DN'));
  area.add(new Option('Tây Ninh · Quy hoạch đã duyệt','TN'));
+ for(const option of area.options)if(['LT','DN','TN'].includes(option.value))option.hidden=true;
+ const books=[...document.querySelectorAll('[data-book]')],places=[...document.querySelectorAll('[data-place]')];
+ function book(key){
+  for(const b of books)b.hidden=b.dataset.book!==key;
+  for(const b of places)b.setAttribute('aria-pressed',String(b.dataset.place===key));
+ }
+ book('HCM');
+ for(const b of places)b.onclick=()=>{
+  if(b.getAttribute('aria-pressed')==='true')return;
+  for(const id of ['qh-on','t-on','h-on']){
+   const box=document.getElementById(id);if(box.checked)box.click();
+  }
+  line.checked=false;area.value='';chosen=tnChoice='';book(b.dataset.place);update(false);
+ };
  const pane=map.createPane('natRegions');pane.style.zIndex=355;
  const pen=L.svg({pane:'natRegions'});
  let cards={},points=[],active=[],regions,loading;
- const read=async file=>{const r=await fetch(file+'.json?v=2.119.0');if(!r.ok)throw Error(file);return r.json()};
+ const read=async file=>{const r=await fetch(file+'.json?v=2.120.0');if(!r.ok)throw Error(file);return r.json()};
  function cover(id){
   const c=cards[id];return c?'<a href="/cam-nang/'+esc(id)+'/"><img class="nat-cover" src="'+esc(c.image)+'" alt="'+esc(c.caption+' · '+c.name)+'"></a><small>'+esc(c.caption)+'</small>':'';
  }
@@ -91,22 +105,19 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  };
  function hideDN(){
   here.clearLayers();names.clearLayers();badge.hidden=$('dn').hidden=true;
-  $('openLT').setAttribute('aria-pressed','false');$('openDN').setAttribute('aria-pressed','false');
+  $('lt').setAttribute('aria-pressed','false');$('allDN').setAttribute('aria-pressed','false');
  }
- function switchDN(id){
-  showTab('du-an');line.checked=false;area.value=id;tnChoice='';chosen='';$('related').checked=false;
-  for(const key of ['cn-on','c-on']){
-   const cb=document.getElementById(key);if(cb.checked){cb.checked=false;cb.dispatchEvent(new Event('change'))}
-  }
-  show.checked=true;update(true);
+ function switchDN(id,mode=''){
+  showTab('quy-hoach');line.checked=false;area.value=id;tnChoice=mode;chosen='';$('related').checked=false;
+  update(true);
  }
- $('openLT').onclick=()=>switchDN('LT');
- $('openDN').onclick=$('allDN').onclick=()=>switchDN('DN');
+ $('lt').onclick=()=>switchDN('LT');
+ $('allDN').onclick=()=>switchDN('DN');
  $('exit').onclick=()=>{chosen='';area.value='';update(false)};
  $('reset').onclick=()=>{chosen='';update(true)};
  $('related').onchange=()=>update(false);
  badge.onclick=()=>{
-  showTab('du-an');const side=document.getElementById('side');
+  showTab('quy-hoach');const side=document.getElementById('side');
   if(innerWidth<=760)side.dataset.sheet=side.dataset.sheet==='peek'?'half':'peek';
   else if(side.classList.contains('closed'))document.getElementById('tg').click();
   document.querySelector('.panes').scrollTop=0;
@@ -156,7 +167,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  function drawDN(zoom){
   const lt=isLT();
   $('dn').hidden=badge.hidden=false;
-  $('openLT').setAttribute('aria-pressed',String(lt));$('openDN').setAttribute('aria-pressed',String(!lt));
+  $('lt').setAttribute('aria-pressed',String(lt));$('allDN').setAttribute('aria-pressed',String(!lt));
   $('title').textContent=lt?'Khu kinh tế đặc biệt Long Thành':'Đồng Nai · Quy hoạch đến 2030';
   $('desc').textContent='';$('relrow').hidden=!lt;
   if(!all.length){
@@ -213,7 +224,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  }
  function tnFocus(w,pt){
   if(measuring())return;
-  const content='<div class="pp-t">'+esc(w.name)+'</div><div class="tnDetails">'+w.plans.map(r=>tnDetail(r,w)).join('')+'<small>Địa giới tham khảo. Cần đối chiếu bản vẽ gốc khi tra cứu thửa đất.</small></div>';
+  const content='<div class="pp-t">'+esc(w.name)+'</div><div class="tnDetails">'+(w.plans.map(r=>tnDetail(r,w)).join('')||'Chưa có hồ sơ trong kho. ')+'<small>Địa giới tham khảo. Cần đối chiếu bản vẽ gốc khi tra cứu thửa đất.</small></div>';
   L.popup({...PO,className:'tnPopup',autoPanPaddingTopLeft:[innerWidth<=760?12:55,innerWidth<=760?26:60],maxWidth:Math.min(315,innerWidth-76),maxHeight:Math.max(120,Math.min(330,innerHeight-310)),autoPanPaddingBottomRight:[24,innerWidth<=760?155:32]}).on('add',()=>map.getContainer().classList.add('tnReading')).on('remove',()=>map.getContainer().classList.remove('tnReading')).setLatLng(pt||w.pt).setContent(content).openOn(map);
  }
  function tnCreate(data){
@@ -221,17 +232,17 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
   data.wards=topojson.feature(data.top,data.top.objects.wards).features.map(f=>{
    const [code,name,pt]=f.properties;
    const plans=data.plans.filter(r=>r.wards.includes(code));
-   if(!plans.length)return null;
+   
    const w={code,name,pt,plans,shape:f.geometry.type==='Polygon'?{coordinates:[f.geometry.coordinates]}:f.geometry};
    w.layer=L.geoJSON(f,{renderer:tnRenderer,pane:'natTayNinh',smoothFactor:.25,bubblingMouseEvents:false})
      .bindTooltip(esc(name),{sticky:true}).on('click',e=>tnFocus(w,e.latlng));
    return w;
   }).filter(Boolean).sort((a,b)=>fmtName(a).localeCompare(fmtName(b),'vi'));
   const common=data.plans.filter(r=>r.kind==='common').length;
-  for(const [key,label] of [['','Tất cả hồ sơ'],['common','Quy hoạch chung · '+common],['part','Phân khu · '+(data.plans.length-common)]])tnPlan.add(new Option(label,key));
+  for(const [key,label] of [['','Tất cả hồ sơ'],['province','Toàn tỉnh · 96 xã, phường'],['common','Quy hoạch chung · '+common],['part','Phân khu · '+(data.plans.length-common)]])tnPlan.add(new Option(label,key));
   for(const r of data.plans)tnPlan.add(new Option(r.name+' · '+(r.kind==='part'?'phân khu':r.wards.length+' xã, phường'),tnId(r)));
   tnWard.add(new Option('Chọn xã, phường · '+data.wards.length,''));
-  for(const w of data.wards)tnWard.add(new Option(w.name,w.code));
+  for(const w of data.wards)tnWard.add(new Option(w.name+(w.plans.length?'':' · chưa có hồ sơ'),w.code));
   $('tnMaps').innerHTML=data.pics.map(([n,t])=>tnLink('tay-ninh/'+n+'.webp',t+' · tr. '+n)).join('')+tnLink('tay-ninh/trich-2968.pdf','Xem các trang báo cáo (PDF)');
   return data;
  }
@@ -254,11 +265,11 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  function tnHide(){
   if(tnBox.hidden)return;
   tnGroup.clearLayers();tnLabels.clearLayers();tnBox.hidden=badge.hidden=true;
-  $('openTN').setAttribute('aria-pressed','false');tnShown=[];
+  $('overTN').setAttribute('aria-pressed','false');$('allTN').setAttribute('aria-pressed','false');tnShown=[];
  }
  function drawTN(zoom){
   hideDN();outlines.clearLayers();tnBox.hidden=badge.hidden=false;
-  $('openTN').setAttribute('aria-pressed','true');$('desc').textContent='';
+  $('allTN').setAttribute('aria-pressed','true');$('desc').textContent='';
   if(!tnData){
    tnInfo.textContent=badge.textContent='Đang tải Tây Ninh…';active=[];showList(false);
    if(!tnLoad)tnLoad=read('tay-ninh').then(tnCreate);
@@ -271,20 +282,28 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
   }
   const {plans,wards}=tnData;
   const plan=plans.find(r=>tnId(r)===tnChoice),unit=wards.find(w=>w.code===tnChoice);
-  if(!unit&&!plan&&!['common','part'].includes(tnChoice))tnChoice='';
+  if(!unit&&!plan&&!['common','part','province'].includes(tnChoice))tnChoice='';
   tnPlan.value=unit?'':tnChoice;tnWard.value=unit?unit.code:'';
-  const accepts=r=>!tnChoice||unit||r===plan||r.kind===tnChoice;
-  tnShown=wards.filter(w=>unit?w===unit:w.plans.some(accepts));
+  const province=tnChoice==='province';
+  const accepts=r=>province||!tnChoice||unit||r===plan||r.kind===tnChoice;
+  tnShown=province?wards:wards.filter(w=>unit?w===unit:w.plans.some(accepts));
+  $('overTN').setAttribute('aria-pressed',String(province));
+  $('allTN').setAttribute('aria-pressed',String(!province));
   tnGroup.clearLayers();
   for(const w of tnShown){
    const selected=w.plans.filter(accepts),common=selected.find(r=>r.kind==='common');
+   if(!selected.length){
+    w.tint='#788796';
+    w.layer.setStyle({color:w.tint,weight:1,fillOpacity:.035,fillColor:w.tint}).addTo(tnGroup);
+    continue;
+   }
    w.tint=common?(common.url.startsWith('https:')&&!common.url.includes('vnpt.vn')?'#457de0':'#139b80'):'#da751a';
    w.layer.setStyle({color:w.tint,fillColor:w.tint,weight:common?1.8:2.5,fillOpacity:common?+$('alpha').value/100:0,dashArray:common?null:'7 5'}).addTo(tnGroup);
    if(common&&selected.length>1)L.geoJSON(w.layer.toGeoJSON(),{renderer:tnRenderer,pane:'natTayNinh',interactive:false,style:{weight:2.6,dashArray:'6 7',color:'#da751a',fill:false}}).addTo(tnGroup);
   }
   const count=new Set(tnShown.flatMap(w=>w.plans.filter(accepts))).size;
   badge.textContent='Tây Ninh · '+tnShown.length+' địa bàn ▴';
-  tnInfo.innerHTML=unit?'<b>'+esc(unit.name)+'</b>'+unit.plans.map(r=>tnDetail(r,unit)).join(''):plan?tnDetail(plan)+'<p>'+tnShown.map(w=>esc(w.name)).join(' · ')+'</p>':'<b>'+count+' hồ sơ · '+tnShown.length+' xã, phường</b><p>Chọn địa bàn để xem quyết định, diện tích và nguồn. Ghim dự án lọc theo địa giới.</p>';
+  tnInfo.innerHTML=unit?'<b>'+esc(unit.name)+'</b>'+(unit.plans.map(r=>tnDetail(r,unit)).join('')||'<p>Chưa có hồ sơ trong kho.</p>'):plan?tnDetail(plan)+'<p>'+tnShown.map(w=>esc(w.name)).join(' · ')+'</p>':'<b>'+count+' hồ sơ · '+tnShown.length+' xã, phường</b><p>Chọn địa bàn để xem quyết định, diện tích và nguồn. Ghim dự án lọc theo địa giới.</p>';
   for(const point of points)if(point.tn===undefined){
    const hits=wards.filter(w=>w.layer.getBounds().contains(point.ll)&&inside(point,w));
    point.tn=hits.length===1?hits[0].code:'';
@@ -297,7 +316,8 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  tnWard.onchange=()=>{tnChoice=tnWard.value;update(true);if(tnChoice&&tnShown.length===1)tnFocus(tnShown[0])};
  $('tnReset').onclick=()=>{tnChoice='';update(true)};
  $('tnExit').onclick=()=>{tnChoice='';area.value='';update(false)};
- $('allTN').onclick=$('openTN').onclick=()=>switchDN('TN');
+ $('allTN').onclick=()=>switchDN('TN');
+ $('overTN').onclick=()=>switchDN('TN','province');
 
  function fit(){
   if(isTN()){tnFit();return}
@@ -348,13 +368,12 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
   markers();if(zoom)fit();
  }
  function update(zoom){map.closePopup();refresh(zoom)}
- area.onchange=()=>{if(isDN()||isTN()){switchDN(area.value);return}update(true)};
+ area.onchange=()=>{if(isDN()||isTN()){switchDN(area.value);return}update(!!area.value||line.checked)};
  line.onchange=()=>{if(isDN()||isTN()||!line.checked)area.value='';update(line.checked)};
  show.onchange=()=>update(false);stub.onchange=()=>update(false);
- $('alpha').oninput=()=>refresh();$('fit').onclick=fit;
- $('clear').onclick=()=>{area.value='';line.checked=false;update(true)};
- $('hcm').onclick=()=>{showTab('du-an');area.value='';line.checked=true;update(true)};
- $('lt').onclick=()=>switchDN('LT');
+ $('alpha').oninput=()=>refresh();$('fit').onclick=()=>{area.value='';line.checked=true;update(true)};
+ $('clear').onclick=()=>{area.value='';line.checked=false;update(false)};
+
  async function load(P,C){
   try{
    cards=await read('ho-so').catch(e=>{console.error(e);return {}});
@@ -372,8 +391,11 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
    if(params.has('drafts'))stub.checked=params.get('drafts')==='1';
    if(params.has('regions'))line.checked=params.get('regions')==='1';
    if(isDN()||isTN()){line.checked=false;$('related').checked=params.get('partial')==='1'}
+   if(area.value||line.checked||params.get('qh')==='1'){
+    book(isTN()?'TN':isDN()?'DN':'HCM');showTab('quy-hoach');
+   }
    if(params.has('shade'))$('alpha').value=params.get('shade');
-   refresh(!params.has('view')&&!!area.value);
+   refresh(!params.has('view')&&(!!area.value||line.checked));
   }catch(e){$('total').textContent='Chưa tải được hồ sơ. Vui lòng tải lại.';console.error(e)}
  }
  function save(u){if(isTN()&&tnChoice)u.searchParams.set('sector',tnChoice);if(isDN()){if($('related').checked)u.searchParams.set('partial','1');if(chosen)u.searchParams.set('sector',chosen)}for(const [k,v] of Object.entries({region:area.value,pins:+show.checked,drafts:+stub.checked,regions:+line.checked,shade:$('alpha').value}))u.searchParams.set(k,v)}

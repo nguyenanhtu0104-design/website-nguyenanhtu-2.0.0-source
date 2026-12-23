@@ -34,14 +34,20 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 .maps{display:flex;flex:1;min-height:0;gap:2px}.maps>div{min-width:0;flex:1;position:relative}.maptitle{background:#16130f;color:#fff8eb;font:600 12px system-ui;position:absolute;bottom:0;left:0;right:0;padding:6px 12px;z-index:450;pointer-events:none}.vb{flex-wrap:wrap;gap:6px}.vb b{flex-basis:200px}.vb select,.vb button,.vb a{min-height:42px;max-width:100%;font:14px system-ui}.vb select{color-scheme:dark;background:#27221b;color:var(--text);border:1px solid #776743;border-radius:7px;padding:5px;max-width:min(320px,100%)}.vb a:not([hidden]){display:flex;align-items:center}.vb [hidden],.maps [hidden]{display:none!important}.maps .leaflet-control-zoom a{width:36px;height:36px;line-height:36px}#sheetNotice{color:#cfc3ad;padding:5px 12px;font-size:12px} @media(max-width:700px){.maps{flex-direction:column}.vb{padding:6px 10px}.vb b{flex:1 0 100%}.vb select{flex:1;min-width:120px}.vb button,.vb a{padding:4px 8px;font-size:13px}}#vmap,#vmap2{flex:1;min-height:0;background:#15130e}
 .note{font-size:11.5px;color:var(--muted);margin-top:18px;line-height:1.6;max-width:820px}
 @media(max-width:700px){.vb b{font-size:12px}}
+.switch{display:flex;gap:5px;margin-bottom:22px}.switch a,.paper{color:#f0cc88;text-decoration:none;border:1px solid #67573d;border-radius:9px;font-size:14px;padding:12px 15px;display:block}
+.switch a[aria-current=true]{background:#e2bc73;color:#16140d;font-weight:bold}
+.paper{background:#201d16;margin-bottom:8px}.paper:hover,.switch a:hover{border-color:#f5cf7a}
+.khu[hidden]{display:none}.khu h2{font-size:21px;margin-bottom:8px}.khu h3{margin:20px 0 10px;font-size:15px}
+.item{display:flex;flex-direction:column;background:var(--panel);border-radius:12px}.item button{flex:1;width:100%}.item a{color:#eec57e;text-decoration:none;padding:10px 12px;font-size:13px}
+@media(max-width:550px){.switch a{flex:1;padding:12px 3px;text-align:center;font-size:13px}.wrap{padding:12px}.hdr p{font-size:11px}}
 </style></head><body>
 <div class="hdr">
-  <a class="bk" href="../ban-do-du-an-hcm/" aria-label="Về Bản đồ dự án &amp; metro">←</a>
-  <div><h1>Bản đồ quy hoạch</h1><p>Các tờ bản đồ trong hồ sơ công bố quy hoạch · Nguyễn Anh Tú · Cẩm Nang BĐS</p></div>
+  <a class="bk" href="../ban-do-du-an-hcm/" aria-label="Mở Maps">←</a>
+  <div><h1>Bản đồ quy hoạch</h1><p>Kho PDF theo khu vực · Nguyễn Anh Tú</p></div>
 </div>
 <div class="wrap" id="wrap"></div>
 <div class="vw" id="vw" role="dialog" aria-modal="true" aria-label="Xem tờ bản đồ">
-  <div class="vb"><b id="vt"></b><select id="compare" aria-label="Đối chiếu với tờ khác"></select><button type="button" id="copySheet">Sao chép</button><a id="vl" hidden href="../ban-do-du-an-hcm/">Xem chồng trên bản đồ</a><button type="button" id="vc">Đóng</button></div>
+  <div class="vb"><b id="vt"></b><select id="compare" aria-label="Đối chiếu với tờ khác"></select><a id="directPDF" target="_blank" rel="noopener">PDF ↗</a><button type="button" id="copySheet">Sao chép</button><a id="vl" hidden href="../ban-do-du-an-hcm/">Xem chồng trên bản đồ</a><button type="button" id="vc">Đóng</button></div>
   <div class="maps"><div id="vmap"></div><div id="vmap2" hidden></div></div>
   <p id="sheetNotice" role="status" hidden></p>
 </div>
@@ -49,34 +55,54 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
 <script>
 (function(){
  var D=null,cur=null,previous=null;
+ if(window.parent!==window){
+  document.querySelector('.bk').style.display='none';
+  document.addEventListener('click',e=>{
+   const a=e.target.closest('a');if(!a)return;
+   const url=new URL(a.href);
+   if(url.origin===location.origin&&url.pathname.endsWith('/ban-do-du-an-hcm/')){
+    e.preventDefault();window.parent.postMessage({type:'open-map',layer:url.searchParams.get('region')||(url.searchParams.has('qh')?'16':'06')},location.origin)
+   }
+  });
+ }
  const get=id=>document.getElementById(id),compare=get('compare'),viewer=get('vw'),notice=get('sheetNotice');
  const views=[],layers=[];
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function fromHash(){
    const [first,second]=location.hash.slice(1).split('~');
-   if(by(first))open(first,second);else {if(cur)close();if(D.khu.some(k=>k.id===first))get(first)?.scrollIntoView()}
+   const key=D.khu.some(k=>k.id===first)?first:'tphcm';
+   get("hcmNote").hidden=key!=="tphcm";for(const k of D.khu)get(k.id).hidden=k.id!==key;
+   document.querySelectorAll('.switch a').forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+key)));
+   if(by(first))open(first,second);else if(cur)close(key)
  }
  fetch('to.json?v=2.114.0').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{D=d;render();fromHash();window.addEventListener('hashchange',fromHash)})
  .catch(()=>{get('wrap').textContent='Chưa tải được danh mục bản đồ. Vui lòng tải lại trang.'});
  function by(slug){for(var i=0;i<D.to.length;i++)if(D.to[i].slug===slug)return D.to[i];return null}
  function render(){
-  var h='';
+  var h='<nav class="switch" aria-label="Khu vực"><a href="#tphcm">TP.HCM</a><a href="#dong-nai">Đồng Nai</a><a href="#tay-ninh">Tây Ninh</a></nav>';
+  const file=(url,title)=>'<a class="paper" target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(title)+' ↗</a>';
   D.khu.forEach(function(k){
    h+='<section class="khu" id="'+esc(k.id)+'"><h2>'+esc(k.ten)+'</h2>'+(k.mo?'<div class="mo">'+esc(k.mo)+'</div>':'');
    if(k.id==='tay-ninh'){
-    h+='<p style="margin:16px 0"><a style="display:inline-block;background:#134e48;color:white;padding:12px;border-radius:8px" href="../ban-do-du-an-hcm/?region=TN">Mở Maps · Tây Ninh</a></p><div class="mo">Tra cứu địa bàn có quy hoạch chung và phân khu đã duyệt. Đường ranh theo đơn vị hành chính, chỉ dùng tham khảo. <a style="color:#efcc82" href="../ban-do-du-an-hcm/tay-ninh/trich-2968.pdf" target="_blank" rel="noopener">Sơ đồ trong báo cáo tỉnh ↗</a></div></section>';return
+    h+=file('../ban-do-du-an-hcm/tay-ninh/trich-2968.pdf','7 sơ đồ toàn tỉnh · Trích báo cáo QĐ 2968 · PDF');
+    h+='<h3>Quyết định theo địa bàn</h3>';
+    for(const [url,label] of [["../ban-do-du-an-hcm/tay-ninh/24180.pdf", "Bến Lức · QĐ 24180 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/24114.pdf", "Cần Giuộc · QĐ 24114 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/23913.pdf", "Tân An · QĐ 23913 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/22872.pdf", "Thủ Thừa · QĐ 22872 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/22722.pdf", "Tân Thạnh · QĐ 22722 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/22721.pdf", "Tân Tây · QĐ 22721 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/21728.pdf", "Bình Hòa · QĐ 21728 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/21722.pdf", "Truông Mít · QĐ 21722 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/21721.pdf", "Hưng Điền · QĐ 21721 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/23689.pdf", "Tân Lập · QĐ 23689 · PDF"], ["https://storage-vnportal.vnpt.vn/gov-lan/1/FileQuanTriTinTuc/21724_Q%C4%90-UBND_16-11-2026_QD-PD%20QHC%20TAN%20HOA.signed.pdf", "Tân Hòa · QĐ 21724 · PDF"], ["https://cdn.thuviennhadat.vn/upload/hinh-anh-bai-viet/2026/nhom2/NTTH/thang-04/17-04-2026/11830-QD-UBND.pdf", "Long Hựu · QĐ 11830 · PDF"]])h+=file(url,label);
+    h+=file('../ban-do-du-an-hcm/?region=TN','Maps · 19 hồ sơ và nguồn công bố')+'</section>';return
    }
    if(k.id==='dong-nai'){
-    h+='<div style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0"><a style="background:#134e48;color:white;padding:12px;border-radius:8px" href="../ban-do-du-an-hcm/?region=DN">Xem phân vùng kinh tế – xã hội · 95 xã, phường</a><a style="padding:12px;border:1px solid #b49d67;color:#eed7a1;border-radius:8px" href="../ban-do-du-an-hcm/?region=LT">Đề án Long Thành · 15 địa bàn</a></div><p class="mo">Lớp tổng quan dựng theo danh sách trong QĐ 4079 và địa giới tham khảo. Chưa có tờ số 05 gốc để chồng ghép. <a style="color:#efcc82" href="'+esc(k.url)+'" target="_blank" rel="noopener">Danh mục bản vẽ ↗</a></p></section>';return
+    h+=file('pdf/4079.pdf','QĐ 4079 · Phụ lục XXXIII · Danh mục bản đồ · PDF');
+    h+=file('https://binhan.dongnai.gov.vn/vi/news/hoat-dong-chinh-quyen-nha-nuoc/xa-binh-an-to-chuc-lay-y-kien-nhan-dan-ve-de-an-thanh-lap-don-vi-hanh-chinh-gan-voi-hinh-thanh-khu-kinh-te-dac-biet-long-thanh-1748.html?download=1&id=0#page=1','Long Thành · Sơ đồ đề án lấy ý kiến · PDF nguồn');
+    h+='<p class="mo">Phụ lục liệt kê các tờ bản đồ. Chưa có bản vẽ tổng thể gốc trong kho.</p>';
+    h+=file('../ban-do-du-an-hcm/?region=DN','Maps · Phân vùng kinh tế – xã hội')+file('../ban-do-du-an-hcm/?region=LT','Maps · Đề án Long Thành')+'</section>';return
    }
-   if(!k.to.length){h+='<div class="empty">Rà soát 21/12/2026 · Chưa xác minh được bộ bản vẽ tầm nhìn 100 năm. Chưa có lớp bản đồ để chồng ghép.<br><a style="color:#e1bf7b" href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.label)+' ↗</a></div></section>';return}
+   h+='<p class="mo">Chọn ảnh để phóng to và so sánh. PDF tra cứu được ghép từ ảnh bản đồ trên website.</p>';
    h+='<div class="grid">';
    k.to.forEach(function(s){var t=by(s);if(!t)return;
-    h+='<button type="button" class="card" data-s="'+esc(s)+'">'+
+    h+='<div class="item"><button type="button" class="card" data-s="'+esc(s)+'">'+
        '<img src="anh/'+esc(s)+'.webp" alt="Thu nhỏ tờ '+esc(t.code)+' — '+esc(t.ten)+'" loading="lazy" width="520" height="368">'+
-       '<span class="cb"><span class="cc">TỜ '+esc(t.code)+'</span><span class="ct">'+esc(t.ten)+'</span></span></button>'});
+       '<span class="cb"><span class="cc">TỜ '+esc(t.code)+'</span><span class="ct">'+esc(t.ten)+'</span></span></button><a target="_blank" rel="noopener" href="pdf/'+esc(t.code)+'.pdf">PDF · Tờ '+esc(t.code)+' ↗</a></div>'});
    h+='</div></section>'});
-  h+='<p class="note">Các tờ bản đồ thuộc hồ sơ công bố Quy hoạch tổng thể TP.HCM thời kỳ 2025–2050, tầm nhìn 100 năm (Quyết định 7308). Nguồn: UBND TP.HCM · đơn vị lập quy hoạch VIUP – BCG – Nikken. Ảnh hiển thị ở độ phân giải một nửa bản in để tải nhanh; hồ sơ gốc là nguồn chính thức.</p>';
+  h+='<p class="note" id="hcmNote">Các tờ bản đồ thuộc hồ sơ công bố Quy hoạch tổng thể TP.HCM thời kỳ 2025–2050, tầm nhìn 100 năm (Quyết định 7308). Nguồn: UBND TP.HCM · đơn vị lập quy hoạch VIUP – BCG – Nikken. Ảnh hiển thị ở độ phân giải một nửa bản in để tải nhanh; hồ sơ gốc là nguồn chính thức.</p>';
   document.getElementById('wrap').innerHTML=h;
   Array.prototype.forEach.call(document.querySelectorAll('.card'),function(b){
     b.addEventListener('click',function(){open(b.dataset.s)})});
@@ -95,10 +121,10 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
  function open(slug,second){
   const a=by(slug);if(!a)return;
   if(!cur)previous=document.activeElement;
-  cur=slug;get('vt').textContent='Tờ '+a.code+' — '+a.ten;
-  const lk=get('vl');lk.hidden=slug!=='16-su-dung-dat-khu-vuc-do-thi';lk.href='../ban-do-du-an-hcm/?qh=1';
+  get('directPDF').href='pdf/'+a.code+'.pdf';cur=slug;get('vt').textContent='Tờ '+a.code+' — '+a.ten;
+  const lk=get('vl');lk.hidden=!['06','16'].includes(a.code);lk.href='../ban-do-du-an-hcm/?'+(a.code==='06'?'regions=1':'qh=1');lk.textContent=a.code==='06'?'Maps · 10 vùng tham khảo':'Maps · Chồng tờ 16';
   viewer.classList.add('on');get('wrap').inert=true;document.querySelector('.hdr').inert=true;
-  compare.replaceChildren(new Option('So sánh với tờ khác',''));
+  compare.options.length=0;compare.add(new Option('So sánh với tờ khác',''));
   for(const k of D.khu)for(const code of k.to){const t=by(code);if(t&&code!==cur)compare.add(new Option(t.code+' · '+t.ten,code))}
   compare.value=second&&second!==cur&&by(second)?second:'';
   const b=by(compare.value);notice.hidden=!b;notice.textContent=b?'Hai tờ có thể khác tỷ lệ và phạm vi. Kéo và phóng từng tờ riêng.':'';
@@ -108,9 +134,9 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
  }
  compare.onchange=()=>open(cur,compare.value);
  get('copySheet').onclick=async function(){try{await navigator.clipboard.writeText(location.href);this.textContent='Đã sao chép'}catch{prompt('Sao chép liên kết này',location.href)}};
- function close(){
+ function close(key){
   viewer.classList.remove('on');cur=null;get('wrap').inert=false;document.querySelector('.hdr').inert=false;
-  sheet(1,null);sheet(0,null);history.replaceState(null,'',location.pathname+location.search);
+  sheet(1,null);sheet(0,null);history.replaceState(null,'',location.pathname+location.search+"#"+(typeof key==="string"?key:"tphcm"));
   if(previous)previous.focus();
  }
  get('vc').onclick=close;

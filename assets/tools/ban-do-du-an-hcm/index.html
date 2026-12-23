@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Bản đồ dự án và quy hoạch · TP.HCM, Đồng Nai, Tây Ninh</title>
+<title>Maps · TP.HCM, Đồng Nai, Tây Ninh</title>
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 :root{--bg:#12100d;--panel:#1b1812;--line:#3a3326;--text:#f1ece0;--muted:#a89f8a;--gold:#c8993a;--s-chua:#3b82f6;--s-dang:#22a06b;--s-da:#d9534f;--s-kxm:#9a9a9a;--font:'Segoe UI',system-ui,-apple-system,sans-serif}
@@ -223,12 +223,28 @@ html,body{overflow:hidden}
 .tnLegend span:before{content:"";width:19px;border-top:4px solid #139b80;display:inline-block;vertical-align:middle;margin-right:7px}
 .tnLegend span:nth-child(2):before{border-color:#457de0}.tnLegend span:last-child:before{border-top:3px dashed #da751a}
 .tnDetails{font:13px/1.48 system-ui;overflow-wrap:anywhere}.tnDetails p{margin:5px 0}.tnDetails article{padding:7px 0}.tnDetails article+article{border-top:1px solid #8888}.tnDetails a{font-weight:650}
-@media(max-width:760px){#nat-tn select{font-size:16px}.hdr .ttl h1{font-size:0}.hdr .ttl h1:before{content:"Bản đồ";font-size:14px}}
+@media(max-width:760px){#nat-tn select{font-size:16px}.hdr .ttl h1{font-size:0}.hdr .ttl h1:before{content:"Maps";font-size:14px}}
 @media(max-width:760px){.tnReading .leaflet-top{visibility:hidden}.tnPopup .leaflet-popup-close-button{padding:5px!important;width:28px!important;height:28px!important}}
 @media(max-width:350px){.hdr .ttl{display:none}.hdr{justify-content:space-between}}
+</style><style>
+.province,.pick{display:flex;gap:5px;margin:6px 0 14px}.province button,.pick button{background:#211e17;border:1px solid #5b523d;color:var(--text);font:600 13px system-ui;min-height:42px;padding:7px;flex:1;cursor:pointer;border-radius:8px}
+.province button[aria-pressed=true],.pick button[aria-pressed=true]{background:#e4bd70;color:#17140c;border-color:#e4bd70}
+.pick{flex-direction:column}.pick button{text-align:left;padding:10px}
+.pdfGo{display:block;color:#f2cb7c;padding:8px 0 12px;font-size:13px}
+[data-book][hidden]{display:none!important}.hdr .dnBtn{text-decoration:none}
+[data-book] h2{font-size:16px;margin:12px 0 4px}
+#nat-desc:empty{display:none}.hdr .dnBtn{min-height:34px;display:grid;align-items:center}
 </style></head>
 <body>
-<div class="hdr"><a class="back" href="/" title="Về Cẩm Nang">←</a><div class="ttl"><h1>Bản đồ dự án và quy hoạch</h1><p>Nguyễn Anh Tú · Cẩm Nang BĐS · cập nhật <span id="upd"></span></p></div><button class="dnBtn" id="nat-openLT">Long Thành</button><button class="dnBtn" id="nat-openDN">Đồng Nai</button><button class="dnBtn" id="nat-openTN">Tây Ninh</button><button class="toggle" id="tg" type="button" aria-expanded="true" aria-controls="side">Ẩn bảng</button></div>
+<div id="papers" hidden role="dialog" aria-modal="true" aria-label="Bản đồ quy hoạch">
+<div><a id="outside" target="_blank" rel="noopener">Mở riêng ↗</a><button id="returnMap" class="dnBtn">Trở về Maps ×</button></div>
+<iframe title="Kho PDF quy hoạch" id="archive"></iframe></div>
+<style>
+#papers:not([hidden]){display:flex;flex-direction:column;position:fixed;inset:0;background:#16140f;z-index:6000}
+#papers>div{display:flex;justify-content:space-between;align-items:center;padding:8px 14px}#papers a{color:#e7c987}
+#archive{flex:1;width:100%;border:0}
+</style>
+<div class="hdr"><a class="back" href="/" title="Về Cẩm Nang">←</a><div class="ttl"><h1>Maps</h1><p>Nguyễn Anh Tú · Cẩm Nang BĐS · cập nhật <span id="upd"></span></p></div><a class="dnBtn" href="../ban-do-quy-hoach/" target="_blank" rel="noopener">Kho PDF ↗</a><button class="dnBtn" id="blank">Tắt các lớp</button><button class="toggle" id="tg" type="button" aria-expanded="true" aria-controls="side">Ẩn bảng</button></div>
 <div class="wrap">
 <aside class="side" id="side" data-sheet="peek" aria-label="Bảng điều khiển bản đồ">
  <div class="shead" id="shead">
@@ -240,35 +256,11 @@ html,body{overflow:hidden}
  </div>
  <div class="panes">
  <section class="pane" data-pane="du-an">
-<section id="nat-tn" hidden>
-<h2>Tây Ninh · Quy hoạch đã duyệt</h2>
-<div class="tnDetails" id="nat-tnInfo" aria-live="polite"></div>
-<select id="nat-tnPlan" aria-label="Lọc theo đồ án Tây Ninh"></select>
-<select id="nat-tnWard" aria-label="Chọn địa bàn Tây Ninh"></select>
-<div class="tnLegend"><span>Quy hoạch chung · Có quyết định PDF</span><span>Quy hoạch chung · Theo tin công bố</span><span>Địa bàn có phân khu · Chưa rõ ranh cắt</span></div>
-<p class="note">Màu theo địa giới tham khảo, không xác định loại đất. Nơi chưa tô chưa đủ dữ liệu. Rà soát 23/12/2026.</p>
-<details><summary>7 sơ đồ toàn tỉnh · QĐ 2968</summary><p class="note">Hình trích báo cáo tổng hợp. Số trang theo tệp PDF.</p><div id="nat-tnMaps"></div></details>
-<div class="zones"><button type="button" id="nat-tnReset">Toàn cảnh</button><button type="button" id="nat-tnExit">Tắt lớp</button></div>
-</section>
-  <section id="nat-dn" hidden>
-<h2 id="nat-title"></h2>
-<div id="nat-summary"></div>
-<div id="nat-key"></div>
-<select id="nat-ward" aria-label="Chọn xã hoặc phường"></select>
-<label id="nat-relrow" class="flt"><input type="checkbox" id="nat-related">Xem cả ghim chưa rõ thuộc đề án</label>
-<p class="note" id="nat-source"></p>
-<div class="zones"><button id="nat-reset">Toàn cảnh</button><button id="nat-exit">Tắt lớp</button></div>
-</section><h2>Hồ sơ dự án</h2>
+<h2>Hồ sơ dự án</h2>
   <div id="nat-layers">
-   <label class="flt"><input id="nat-show" type="checkbox" checked>Ghim dự án có hồ sơ</label>
+   <label class="flt"><input id="nat-show" type="checkbox">Ghim dự án có hồ sơ</label>
    <label class="flt"><input id="nat-stub" type="checkbox">Gồm trang đang cập nhật</label>
-   <select id="nat-area" aria-label="Chọn vùng chức năng"><option value="">Tất cả khu vực</option></select>
-   <label class="flt"><input id="nat-line" type="checkbox">Hiện các vùng TP.HCM</label>
-   <p id="nat-desc" class="note"></p>
-   <label class="flt">Độ đậm vùng <input id="nat-alpha" type="range" min="5" max="65" value="23" style="width:110px"></label>
-   <div class="zones"><button type="button" id="nat-fit">Xem toàn vùng</button><button type="button" id="nat-clear">Bỏ chọn</button></div>
-   <p class="note" style="margin:8px 0">Viền đứt là vị trí tham khảo. Vùng TP.HCM quy đổi theo địa giới gần đúng từ <a href="../ban-do-quy-hoach/#06-phat-trien-khong-gian" target="_blank" rel="noopener">tờ 06</a>. Không dùng để xác định quy hoạch thửa đất.</p>
-   <details open class="grp"><summary id="nat-total">Đang tải hồ sơ…</summary><div id="nat-list" class="list"></div></details>
+<p class="note">Viền đứt là vị trí tham khảo. Chọn vùng trong thẻ Quy hoạch để lọc hồ sơ.</p>   <details class="grp"><summary id="nat-total">Đang tải hồ sơ…</summary><div id="nat-list" class="list"></div></details>
    <details class="grp" id="nat-missing" hidden><summary>Chưa có tọa độ</summary><div id="nat-pending"></div></details>
   </div>
   <details class="grp"><summary>Lớp bổ sung · tình trạng mở bán</summary>
@@ -291,7 +283,7 @@ html,body{overflow:hidden}
   <label class="flt"><input type="checkbox" id="c-apx" checked>Gồm dự án vị trí ước lượng theo khu vực</label>
   <p class="note"><span class="qk" style="background:#c8993a"></span>vị trí có nguồn · <span class="qk" style="background:#fff;border:2px dashed #c8993a;box-sizing:border-box"></span>vị trí ước lượng, chưa xác minh. Bấm dấu để mở bài phân tích. Dự án đã có ở các lớp khác chỉ hiện một lần.</p>
  </details>
-  <details class="grp" id="g-sec" open><summary>Dự án quanh ga metro</summary>
+  <details class="grp" id="g-sec"><summary>Dự án quanh ga metro</summary>
   <label class="flt"><input type="checkbox" id="g-on">Hiện trên bản đồ<em id="g-n"></em></label>
   <div id="g-st"></div>
   <p class="note">Chấm tròn nhỏ viền trắng. Đã có dữ liệu: <b id="g-lines">…</b>. Vị trí dự án tham khảo bando.manhvu.com (10/2026), chưa xác minh với chủ đầu tư. Dự án đã có ở hai lớp trên chỉ hiện một lần.</p>
@@ -331,28 +323,65 @@ html,body{overflow:hidden}
   <details class="grp"><summary>Cụm tuyến dài hạn (sau 2030) <small>(mặc định ẩn)</small></summary><div id="ln-plan"></div></details>
  </section>
  <section class="pane" data-pane="quy-hoach" hidden>
-<h2>Quy hoạch liên vùng</h2><p class="note">Đối chiếu 22/12/2026 · Chọn ranh trong thẻ Dự án.</p>
-<div class="zones"><button type="button" id="nat-hcm">TP.HCM · Tờ 06</button><button type="button" id="nat-lt">Đề án Long Thành</button><button id="nat-allDN">Đồng Nai · QĐ 4079</button><button id="nat-allTN">Tây Ninh · Quy hoạch</button></div>
-<p class="note"><a href="../ban-do-quy-hoach/#dong-nai">Đồng Nai · QĐ 4079</a> và <a href="../ban-do-quy-hoach/#tay-ninh">Tây Ninh · QĐ 2968</a> · Tầm nhìn 2050</p>
-  <h2>Sơ đồ sử dụng đất khu vực đô thị</h2>
-  <label class="flt"><input type="checkbox" id="qh-on">Hiện trên bản đồ</label>
+<div class="province" aria-label="Khu vực quy hoạch"><button data-place="HCM">TP.HCM</button><button data-place="DN">Đồng Nai</button><button data-place="TN">Tây Ninh</button></div>
+<div data-book="HCM">
+<h2>Quy hoạch tổng thể TP.HCM</h2>
+<a class="pdfGo" href="../ban-do-quy-hoach/#tphcm" target="_blank" rel="noopener">23 tờ bản đồ · Xem và tải PDF ↗</a>
+<h3 class="sub">10 vùng chức năng · Tờ 06</h3>
+   <label class="flt"><input id="nat-line" type="checkbox">Hiện cả 10 vùng</label>
+   <select id="nat-area" aria-label="Chọn vùng chức năng"><option value="">Chọn một vùng để xem</option></select>
+   <div class="zones"><button type="button" id="nat-fit">Xem toàn vùng</button><button type="button" id="nat-clear">Tắt vùng</button></div>
+   <p class="note" style="margin:8px 0">Vùng TP.HCM quy đổi theo địa giới gần đúng từ <a href="../ban-do-quy-hoach/#06-phat-trien-khong-gian" target="_blank" rel="noopener">tờ 06</a>. Không dùng để xác định quy hoạch thửa đất.</p>
+  <h2>Sử dụng đất đô thị · Tờ 16</h2>
+  <label class="flt"><input type="checkbox" id="qh-on">Chồng tờ 16 lên bản đồ</label>
   <div class="qhop"><label for="qh-op">Độ hiện rõ <b id="qh-opv">85%</b></label><input id="qh-op" type="range" min="10" max="100" value="85"></div>
-  <p class="note">Ảnh tờ <b>16 — Sơ đồ sử dụng đất khu vực đô thị</b> trong hồ sơ công bố Quy hoạch tổng thể TP.HCM thời kỳ 2025–2050, tầm nhìn 100 năm (Quyết định 7308). Lớp này là <b>chính ảnh bản đồ công bố</b> đã gắn tọa độ, không diễn giải lại màu. Ảnh được nắn theo sông, hồ và bờ biển trên OpenStreetMap: ở 90% khu vực đối chiếu được, độ lệch còn dưới <b>khoảng 100 m</b>; vùng ít sông hồ thì nội suy nên kém chắc hơn. Đủ để xem tổng thể, không dùng để xác định ranh thửa. Tờ gốc có độ phân giải khoảng 19 m mỗi điểm ảnh, phóng quá mức đó ảnh sẽ vỡ hạt. Phần Côn Đảo trên tờ gốc được vẽ chèn trong vùng biển gần Vũng Tàu, không đúng vị trí thật, nên đã lược khỏi lớp này.</p>
+<details class="grp"><summary>Nguồn và ký hiệu tờ 16</summary>  <p class="note">Ảnh tờ <b>16 — Sơ đồ sử dụng đất khu vực đô thị</b> trong hồ sơ công bố Quy hoạch tổng thể TP.HCM thời kỳ 2025–2050, tầm nhìn 100 năm (Quyết định 7308). Lớp này là <b>chính ảnh bản đồ công bố</b> đã gắn tọa độ, không diễn giải lại màu. Ảnh được nắn theo sông, hồ và bờ biển trên OpenStreetMap: ở 90% khu vực đối chiếu được, độ lệch còn dưới <b>khoảng 100 m</b>; vùng ít sông hồ thì nội suy nên kém chắc hơn. Đủ để xem tổng thể, không dùng để xác định ranh thửa. Tờ gốc có độ phân giải khoảng 19 m mỗi điểm ảnh, phóng quá mức đó ảnh sẽ vỡ hạt. Phần Côn Đảo trên tờ gốc được vẽ chèn trong vùng biển gần Vũng Tàu, không đúng vị trí thật, nên đã lược khỏi lớp này.</p>
   <p style="margin:2px 0 12px"><a href="../ban-do-quy-hoach/" style="color:var(--gold);font-size:12.5px">Xem toàn bộ tờ bản đồ quy hoạch →</a></p>
   <h3 class="sub">Kí hiệu</h3>
   <div class="qhleg"><div class="qhl"><i style="background:#984744"></i>Khu trung tâm thành phố</div><div class="qhl"><i style="background:#cf7e7b"></i>Khu trung tâm phân vùng</div><div class="qhl"><i style="background:#de6e6d"></i>Khu trung tâm khu vực</div><div class="qhl"><i style="background:#ffba86"></i>Khu vực đô thị</div><div class="qhl"><i style="background:#fadb7e"></i>Khu vực đô thị (định hướng)</div><div class="qhl"><i style="background:#dbebaa"></i>Khu vực nông thôn</div><div class="qhl"><i style="background:#6fdd00"></i>Khu vực đô thị - công viên công cộng</div><div class="qhl"><i style="background:#c0ff00"></i>Khu vực đô thị sinh thái, dịch vụ du lịch</div><div class="qhl"><i style="background:#beff7f"></i>Khu vực nông nghiệp, PT nông thôn - dự trữ phát triển đô thị</div><div class="qhl"><i style="background:#bcee8b"></i>Khu vực đa chức năng</div><div class="qhl"><i style="background:#fcdbec"></i>Khu phức hợp sân golf - dịch vụ</div><div class="qhl"><i style="background:#c0f1f8"></i>Khu đa chức năng không có ở</div><div class="qhl"><i style="background:#3ee5dd"></i>Khu vực đô thị du lịch</div><div class="qhl"><i style="background:#fe96e5"></i>Khu du lịch</div><div class="qhl"><i style="background:#816af8"></i>Khu công nghiệp, cụm CN, chế xuất, kho tàng, logistics, bến bãi</div><div class="qhl"><i style="background:#d9b6f6"></i>Khu vực đô thị công nghiệp, dịch vụ</div><div class="qhl"><i style="background:#75ccc6"></i>Khu công nghệ cao, công nghệ số, nghiên cứu, đào tạo, dịch vụ</div><div class="qhl"><i style="background:#63bb8e"></i>Khu vực đô thị công nghệ cao, nghiên cứu, đào tạo</div><div class="qhl"><i style="background:#007095"></i>Khu vực đô thị sinh thái, CNC, công nghiệp tiên tiến, y sinh, dịch vụ</div><div class="qhl"><i style="background:#00b800"></i>Khu thể dục thể thao, văn hóa</div><div class="qhl"><i style="background:#00ff7f"></i>Khu vực đô thị thể dục thể thao, văn hóa</div><div class="qhl"><i style="background:#6ddda5"></i>Khu công viên công cộng, công viên chuyên đề, du lịch, dịch vụ, hỗn hợp, tôn giáo</div><div class="qhl"><i style="background:#e700ae"></i>Khu phức hợp y tế</div><div class="qhl"><i style="background:#a7b7d0"></i>Khu đầu mối hạ tầng kỹ thuật</div><div class="qhl"><i style="background:#a5ace2"></i>Khu vực cảng</div><div class="qhl"><i style="background:#b95b01"></i>Khu vực di tích tôn giáo</div><div class="qhl"><i style="background:#5cb700"></i>Khu vực cây xanh đô thị tập trung</div><div class="qhl"><i style="background:#1cad46"></i>Khu vực cây xanh, công viên chuyên đề</div><div class="qhl"><i style="background:#00721b"></i>Khu vực cây xanh chuyên dùng</div><div class="qhl"><i style="background:#a9dd93"></i>Khu vực nông nghiệp, PT nông thôn hoặc đất NN đan xen chức năng đô thị</div><div class="qhl"><i style="background:#519b3a"></i>Khu vực lâm nghiệp</div><div class="qhl"><i style="background:#6c8454"></i>Khu vực an ninh, quốc phòng</div><div class="qhl"><i style="background:#2e7bb1"></i>Mặt nước</div></div>
   <p class="note">Nguồn: UBND TP.HCM · đơn vị lập quy hoạch VIUP – BCG – Nikken. Hồ sơ gốc là nguồn chính thức; lớp này chỉ để tra cứu nhanh vị trí.</p>
+</details>
   <h2 style="margin-top:18px">Cống ngăn triều (dự án 10.000 tỷ)</h2>
   <label class="flt"><input type="checkbox" id="t-on">Hiện 6 cống kiểm soát triều lớn<em id="t-n"></em></label>
   <div id="t-list"></div>
   <p class="note">Dự án Giải quyết ngập do triều cường khu vực TP.HCM có xét đến yếu tố biến đổi khí hậu – giai đoạn 1, chủ đầu tư Trung Nam. Vị trí và thân cống theo <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--gold)">OpenStreetMap</a>; tên sông, kênh và ghi chú theo báo chí, không phải hồ sơ thiết kế.</p>
   <h2 style="margin-top:18px">Hồ điều tiết</h2>
-  <label class="flt"><input type="checkbox" id="h-on">Hiện trên bản đồ<em id="h-n"></em></label>
+  <label class="flt"><input type="checkbox" id="h-on">Hiện vị trí hồ<em id="h-n"></em></label>
   <label class="flt"><input type="checkbox" id="h-hh" checked><span class="qk" style="background:#0e8f8a"></span>Hiện hữu</label>
   <label class="flt"><input type="checkbox" id="h-qh" checked><span class="qk" style="background:#fff;border:2px dashed #0e8f8a;box-sizing:border-box"></span>Quy hoạch, đề xuất (chưa xây)</label>
   <div id="h-list"></div>
   <details class="grp" id="h-cvt"><summary>Chưa ghim được vị trí <em id="h-cn"></em></summary><div id="h-cl"></div></details>
   <p class="note">Chỉ gồm hồ được nguồn gọi là hồ điều tiết, nêu rõ chức năng trữ nước mưa chống ngập, hoặc được Tú xác nhận; không gán nhãn chỉ vì là mặt nước. Viền đứt to: khu vực quy hoạch vẽ ước lượng theo tờ 16. Ranh hồ, ranh công viên theo <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" style="color:var(--gold)">OpenStreetMap</a>; hồ nằm trong công viên mà chưa có ranh mặt nước riêng thì vẽ ranh công viên. Thông số theo báo chí, có ghi ngày.</p>
+</div>
+<div data-book="DN" hidden>
+<h2>Quy hoạch tổng thể Đồng Nai</h2>
+<a class="pdfGo" target="_blank" rel="noopener" href="../ban-do-quy-hoach/#dong-nai">Hồ sơ và danh mục bản đồ · PDF ↗</a>
+<div class="pick"><button id="nat-allDN">Phân vùng kinh tế – xã hội · 95 xã, phường</button><button id="nat-lt">Khu kinh tế đặc biệt Long Thành · Đề án</button></div>
+  <section id="nat-dn" hidden>
+<h2 id="nat-title"></h2>
+<div id="nat-summary"></div>
+<div id="nat-key"></div>
+<select id="nat-ward" aria-label="Chọn xã hoặc phường"></select>
+<label id="nat-relrow" class="flt"><input type="checkbox" id="nat-related">Xem cả ghim chưa rõ thuộc đề án</label>
+<p class="note" id="nat-source"></p>
+<div class="zones"><button id="nat-reset">Toàn cảnh</button><button id="nat-exit">Tắt lớp</button></div>
+</section></div>
+<div data-book="TN" hidden><h2>Quy hoạch tổng thể Tây Ninh</h2>
+<a class="pdfGo" target="_blank" rel="noopener" href="../ban-do-quy-hoach/#tay-ninh">Sơ đồ toàn tỉnh và quyết định · PDF ↗</a>
+<details class="grp"><summary>Ba vùng phát triển · Hình 63</summary><a href="tay-ninh/504.webp" target="_blank" rel="noopener"><img loading="lazy" style="width:100%" src="tay-ninh/504.webp" alt="Ba vùng phát triển Tây Ninh, trích trang 504"></a><p class="note">Nhấn hình để phóng to. Sơ đồ tham khảo, chưa có ranh số.</p></details>
+<div class="pick"><button id="nat-overTN">Toàn tỉnh · 96 xã, phường</button><button id="nat-allTN">Quy hoạch chung và phân khu · 19 hồ sơ</button></div>
+<section id="nat-tn" hidden>
+<h2>Tây Ninh · Quy hoạch đã duyệt</h2>
+<div class="tnDetails" id="nat-tnInfo" aria-live="polite"></div>
+<select id="nat-tnPlan" aria-label="Lọc theo đồ án Tây Ninh"></select>
+<select id="nat-tnWard" aria-label="Chọn địa bàn Tây Ninh"></select>
+<div class="tnLegend"><span>Quy hoạch chung · Có quyết định PDF</span><span>Quy hoạch chung · Theo tin công bố</span><span>Địa bàn có phân khu · Chưa rõ ranh cắt</span></div>
+<p class="note">Màu theo địa giới tham khảo, không xác định loại đất. Viền xám là địa bàn chưa có hồ sơ trong kho. Rà soát 23/12/2026.</p>
+<details><summary>7 sơ đồ toàn tỉnh · QĐ 2968</summary><p class="note">Hình trích báo cáo tổng hợp. Số trang theo tệp PDF.</p><div id="nat-tnMaps"></div></details>
+<div class="zones"><button type="button" id="nat-tnReset">Toàn cảnh</button><button type="button" id="nat-tnExit">Tắt lớp</button></div>
+</section>
+</div>   <p id="nat-desc" class="note"></p>
+   <label class="flt">Độ đậm vùng <input id="nat-alpha" type="range" min="5" max="65" value="23" style="width:110px"></label>
 </section>
  <section class="pane" data-pane="dg" hidden>
 <h2>Địa giới sau sáp nhập</h2>
@@ -376,7 +405,7 @@ html,body{overflow:hidden}
 <button id="nat-badge" hidden></button><div id="map" role="application" aria-label="Bản đồ dự án, quy hoạch và metro"></div>
 <div class="mhint" id="mhint" hidden>Bấm lên bản đồ để đặt các điểm đo (đường chim bay). <button type="button" id="mend">Xong</button></div>
 </div>
-<script src="lop-ban-do.js?v=2.119.0"></script><script src="vendor/leaflet.js"></script><script>
+<script src="lop-ban-do.js?v=2.120.0"></script><script src="vendor/leaflet.js"></script><script>
 // https://github.com/topojson/topojson-client v3.1.0 Copyright 2019 Mike Bostock
 !function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e=e||self).topojson=e.topojson||{})}(this,function(e){"use strict";function t(e){return e}function r(e){if(null==e)return t;var r,n,o=e.scale[0],a=e.scale[1],i=e.translate[0],c=e.translate[1];return function(e,t){t||(r=n=0);var u=2,f=e.length,s=new Array(f);for(s[0]=(r+=e[0])*o+i,s[1]=(n+=e[1])*a+c;u<f;)s[u]=e[u],++u;return s}}function n(e){var t,n=r(e.transform),o=1/0,a=o,i=-o,c=-o;function u(e){(e=n(e))[0]<o&&(o=e[0]),e[0]>i&&(i=e[0]),e[1]<a&&(a=e[1]),e[1]>c&&(c=e[1])}function f(e){switch(e.type){case"GeometryCollection":e.geometries.forEach(f);break;case"Point":u(e.coordinates);break;case"MultiPoint":e.coordinates.forEach(u)}}for(t in e.arcs.forEach(function(e){for(var t,r=-1,u=e.length;++r<u;)(t=n(e[r],r))[0]<o&&(o=t[0]),t[0]>i&&(i=t[0]),t[1]<a&&(a=t[1]),t[1]>c&&(c=t[1])}),e.objects)f(e.objects[t]);return[o,a,i,c]}function o(e,t){var r=t.id,n=t.bbox,o=null==t.properties?{}:t.properties,i=a(e,t);return null==r&&null==n?{type:"Feature",properties:o,geometry:i}:null==n?{type:"Feature",id:r,properties:o,geometry:i}:{type:"Feature",id:r,bbox:n,properties:o,geometry:i}}function a(e,t){var n=r(e.transform),o=e.arcs;function a(e,t){t.length&&t.pop();for(var r=o[e<0?~e:e],a=0,i=r.length;a<i;++a)t.push(n(r[a],a));e<0&&function(e,t){for(var r,n=e.length,o=n-t;o<--n;)r=e[o],e[o++]=e[n],e[n]=r}(t,i)}function i(e){return n(e)}function c(e){for(var t=[],r=0,n=e.length;r<n;++r)a(e[r],t);return t.length<2&&t.push(t[0]),t}function u(e){for(var t=c(e);t.length<4;)t.push(t[0]);return t}function f(e){return e.map(u)}return function e(t){var r,n=t.type;switch(n){case"GeometryCollection":return{type:n,geometries:t.geometries.map(e)};case"Point":r=i(t.coordinates);break;case"MultiPoint":r=t.coordinates.map(i);break;case"LineString":r=c(t.arcs);break;case"MultiLineString":r=t.arcs.map(c);break;case"Polygon":r=f(t.arcs);break;case"MultiPolygon":r=t.arcs.map(f);break;default:return null}return{type:n,coordinates:r}}(t)}function i(e,t){var r={},n={},o={},a=[],i=-1;function c(e,t){for(var n in e){var o=e[n];delete t[o.start],delete o.start,delete o.end,o.forEach(function(e){r[e<0?~e:e]=1}),a.push(o)}}return t.forEach(function(r,n){var o,a=e.arcs[r<0?~r:r];a.length<3&&!a[1][0]&&!a[1][1]&&(o=t[++i],t[i]=r,t[n]=o)}),t.forEach(function(t){var r,a,i=function(t){var r,n=e.arcs[t<0?~t:t],o=n[0];e.transform?(r=[0,0],n.forEach(function(e){r[0]+=e[0],r[1]+=e[1]})):r=n[n.length-1];return t<0?[r,o]:[o,r]}(t),c=i[0],u=i[1];if(r=o[c])if(delete o[r.end],r.push(t),r.end=u,a=n[u]){delete n[a.start];var f=a===r?r:r.concat(a);n[f.start=r.start]=o[f.end=a.end]=f}else n[r.start]=o[r.end]=r;else if(r=n[u])if(delete n[r.start],r.unshift(t),r.start=c,a=o[c]){delete o[a.end];var s=a===r?r:a.concat(r);n[s.start=a.start]=o[s.end=r.end]=s}else n[r.start]=o[r.end]=r;else n[(r=[t]).start=c]=o[r.end=u]=r}),c(o,n),c(n,o),t.forEach(function(e){r[e<0?~e:e]||a.push([e])}),a}function c(e,t,r){var n,o,a;if(arguments.length>1)n=function(e,t,r){var n,o=[],a=[];function i(e){var t=e<0?~e:e;(a[t]||(a[t]=[])).push({i:e,g:n})}function c(e){e.forEach(i)}function u(e){e.forEach(c)}return function e(t){switch(n=t,t.type){case"GeometryCollection":t.geometries.forEach(e);break;case"LineString":c(t.arcs);break;case"MultiLineString":case"Polygon":u(t.arcs);break;case"MultiPolygon":!function(e){e.forEach(u)}(t.arcs)}}(t),a.forEach(null==r?function(e){o.push(e[0].i)}:function(e){r(e[0].g,e[e.length-1].g)&&o.push(e[0].i)}),o}(0,t,r);else for(o=0,n=new Array(a=e.arcs.length);o<a;++o)n[o]=o;return{type:"MultiLineString",arcs:i(e,n)}}function u(e,t){var r={},n=[],o=[];function c(e){e.forEach(function(t){t.forEach(function(t){(r[t=t<0?~t:t]||(r[t]=[])).push(e)})}),n.push(e)}function u(t){return function(e){for(var t,r=-1,n=e.length,o=e[n-1],a=0;++r<n;)t=o,o=e[r],a+=t[0]*o[1]-t[1]*o[0];return Math.abs(a)}(a(e,{type:"Polygon",arcs:[t]}).coordinates[0])}return t.forEach(function e(t){switch(t.type){case"GeometryCollection":t.geometries.forEach(e);break;case"Polygon":c(t.arcs);break;case"MultiPolygon":t.arcs.forEach(c)}}),n.forEach(function(e){if(!e._){var t=[],n=[e];for(e._=1,o.push(t);e=n.pop();)t.push(e),e.forEach(function(e){e.forEach(function(e){r[e<0?~e:e].forEach(function(e){e._||(e._=1,n.push(e))})})})}}),n.forEach(function(e){delete e._}),{type:"MultiPolygon",arcs:o.map(function(t){var n,o=[];if(t.forEach(function(e){e.forEach(function(e){e.forEach(function(e){r[e<0?~e:e].length<2&&o.push(e)})})}),(n=(o=i(e,o)).length)>1)for(var a,c,f=1,s=u(o[0]);f<n;++f)(a=u(o[f]))>s&&(c=o[0],o[0]=o[f],o[f]=c,s=a);return o}).filter(function(e){return e.length>0})}}function f(e,t){for(var r=0,n=e.length;r<n;){var o=r+n>>>1;e[o]<t?r=o+1:n=o}return r}function s(e){if(null==e)return t;var r,n,o=e.scale[0],a=e.scale[1],i=e.translate[0],c=e.translate[1];return function(e,t){t||(r=n=0);var u=2,f=e.length,s=new Array(f),l=Math.round((e[0]-i)/o),h=Math.round((e[1]-c)/a);for(s[0]=l-r,r=l,s[1]=h-n,n=h;u<f;)s[u]=e[u],++u;return s}}e.bbox=n,e.feature=function(e,t){return"string"==typeof t&&(t=e.objects[t]),"GeometryCollection"===t.type?{type:"FeatureCollection",features:t.geometries.map(function(t){return o(e,t)})}:o(e,t)},e.merge=function(e){return a(e,u.apply(this,arguments))},e.mergeArcs=u,e.mesh=function(e){return a(e,c.apply(this,arguments))},e.meshArcs=c,e.neighbors=function(e){var t={},r=e.map(function(){return[]});function n(e,r){e.forEach(function(e){e<0&&(e=~e);var n=t[e];n?n.push(r):t[e]=[r]})}function o(e,t){e.forEach(function(e){n(e,t)})}var a={LineString:n,MultiLineString:o,Polygon:o,MultiPolygon:function(e,t){e.forEach(function(e){o(e,t)})}};for(var i in e.forEach(function e(t,r){"GeometryCollection"===t.type?t.geometries.forEach(function(t){e(t,r)}):t.type in a&&a[t.type](t.arcs,r)}),t)for(var c=t[i],u=c.length,s=0;s<u;++s)for(var l=s+1;l<u;++l){var h,p=c[s],g=c[l];(h=r[p])[i=f(h,g)]!==g&&h.splice(i,0,g),(h=r[g])[i=f(h,p)]!==p&&h.splice(i,0,p)}return r},e.quantize=function(e,t){if(e.transform)throw new Error("already quantized");if(t&&t.scale)u=e.bbox;else{if(!((r=Math.floor(t))>=2))throw new Error("n must be ≥2");var r,o=(u=e.bbox||n(e))[0],a=u[1],i=u[2],c=u[3];t={scale:[i-o?(i-o)/(r-1):1,c-a?(c-a)/(r-1):1],translate:[o,a]}}var u,f,l=s(t),h=e.objects,p={};function g(e){return l(e)}function y(e){var t;switch(e.type){case"GeometryCollection":t={type:"GeometryCollection",geometries:e.geometries.map(y)};break;case"Point":t={type:"Point",coordinates:g(e.coordinates)};break;case"MultiPoint":t={type:"MultiPoint",coordinates:e.coordinates.map(g)};break;default:return e}return null!=e.id&&(t.id=e.id),null!=e.bbox&&(t.bbox=e.bbox),null!=e.properties&&(t.properties=e.properties),t}for(f in h)p[f]=y(h[f]);return{type:"Topology",bbox:u,transform:t,objects:p,arcs:e.arcs.map(function(e){var t,r=0,n=1,o=e.length,a=new Array(o);for(a[0]=l(e[0],0);++r<o;)((t=l(e[r],r))[0]||t[1])&&(a[n++]=t);return 1===n&&(a[n++]=[0,0]),a.length=n,a})}},e.transform=r,e.untransform=s,Object.defineProperty(e,"__esModule",{value:!0})});
 
@@ -415,8 +444,8 @@ html,body{overflow:hidden}
  var QHSDD=L.tileLayer('quy-hoach/sdd-do-thi/{z}/{x}/{y}.png',{tileSize:512,zoomOffset:-1,minZoom:6,maxNativeZoom:14,maxZoom:19,bounds:[[10.15,105.55],[11.97,108.1]],opacity:.85,pane:'qh',attribution:'Sơ đồ SDĐ đô thị: UBND TP.HCM (QĐ 7308) · VIUP–BCG–Nikken'});
  (function(){var cb=document.getElementById('qh-on'),op=document.getElementById('qh-op'),ov=document.getElementById('qh-opv');
   if(!cb)return;
-  function sync(){if(cb.checked)QHSDD.addTo(map);else if(map.hasLayer(QHSDD))map.removeLayer(QHSDD);try{localStorage.setItem('bdda-qh',cb.checked?'1':'0')}catch(e){}}
-  try{if(localStorage.getItem('bdda-qh')==='1')cb.checked=true}catch(e){}
+  function sync(){if(cb.checked)QHSDD.addTo(map);else if(map.hasLayer(QHSDD))map.removeLayer(QHSDD);}
+  
   if(['1','0'].includes(viewParams.get('qh')))cb.checked=viewParams.get('qh')==='1';
   cb.addEventListener('change',sync);sync();
   op.addEventListener('input',function(){QHSDD.setOpacity(op.value/100);ov.textContent=op.value+'%'});
@@ -488,7 +517,7 @@ html,body{overflow:hidden}
   else if(d.ends&&!isR){[0,d.pts.length-1].forEach(function(i,k){
    L.circleMarker(d.pts[i],{radius:5,color:d.color,weight:3,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(d.ends[k]),{className:'stn',direction:'top',offset:[0,-4]}).addTo(g);
   });}
-  var on0=d.cum==='2030';lineLayers[d.id]={g:g,on:on0,pl:pl,lab:lab,nl:nl,d:d,seg:segG,apx:apx};if(on0)g.addTo(map);
+  var on0=false;lineLayers[d.id]={g:g,on:on0,pl:pl,lab:lab,nl:nl,d:d,seg:segG,apx:apx};if(on0)g.addTo(map);
   var box=document.getElementById(d.group==='ct'?'ln-ct':isR?'ln-ring':d.group==='plan'?'ln-plan':'ln-metro');
   var row=document.createElement('div');row.className='lrow';
   row.innerHTML='<label class="flt"><input type="checkbox" data-ln="'+d.id+'"'+(on0?' checked':'')+'>'+(isR?'<span class="ln" style="height:7px;border:0;border-radius:4px;background:'+d.color+';box-shadow:0 0 0 2px #fff"></span>':'<span class="ln" style="border-color:'+d.color+';border-top-style:'+(d.status==='van-hanh'?'solid':d.status==='dang-xay'||d.status==='chuan-bi'?'dashed':'dotted')+';opacity:'+(d.status==='chuan-bi'?'.75':'1')+'"></span>')+'<span>'+esc(d.name)+'<small>'+ss.t+' · '+esc(d.length)+(d.ks?' · '+esc(d.ks):'')+'</small></span></label><button type="button" class="zoom" data-zl="'+d.id+'" title="Xem tuyến trên bản đồ" aria-label="Xem '+esc(d.name)+' trên bản đồ">Xem</button>';
@@ -691,7 +720,7 @@ html,body{overflow:hidden}
    p.m.bindTooltip(esc(p.name)+(p.approx?' (vị trí ước lượng)':''),{direction:'top',offset:[0,-8]});
    p.m.bindPopup(function(){return layerUI.cover(p.id)+'<div class="pp-t">'+esc(p.name)+'</div><div class="pp-m">'+esc(p.zone)+(p.sub?'<br>'+esc(p.sub):'')+nearHtml([p.lat,p.lng])+'<br><i>'+(p.approx?'Vị trí ước lượng theo khu vực, chưa xác minh.':'Tọa độ từ dữ liệu có sẵn của công cụ.')+'</i></div><a class="pp-a" href="/cam-nang/'+esc(p.id)+'/" target="_blank" rel="noopener">Đọc bài →</a><div class="pp-row"><button type="button" class="pp-c2" data-rad="c='+p.id+'">Vẽ vòng 500 m / 1 km</button>'+linkBtn('c='+p.id)+'</div>'},PO);
    idx.push({k:'c='+p.id,t:p.name,s:'Dự án Cẩm Nang · '+p.zone,n:norm(p.name+' '+p.zone)})});
-  layerUI.load(D.projects,C);cRefresh()}).catch(function(){document.getElementById('c-n').textContent='không tải được dữ liệu';if(new URLSearchParams(location.search).get('region')==='TN')layerUI.load(D.projects,[])});
+  layerUI.load(D.projects,C);cRefresh()}).catch(function(){document.getElementById('c-n').textContent='không tải được dữ liệu';layerUI.load(D.projects,[])});
  // ---------- cống ngăn triều ----------
  var T=[],tLayer=L.layerGroup().addTo(map),tOn=false;
  function tRefresh(){tLayer.clearLayers();if(tOn)T.forEach(function(p){tLayer.addLayer(p.g)});document.getElementById('t-n').textContent=tOn?T.length+' cống':''}
@@ -794,6 +823,30 @@ html,body{overflow:hidden}
  var tg=document.getElementById('tg'),side=document.getElementById('side');
  tg.addEventListener('click',function(){var c=side.classList.toggle('closed');tg.setAttribute('aria-expanded',String(!c));tg.textContent=c?'Hiện bảng':'Ẩn bảng';setTimeout(function(){map.invalidateSize()},60)});
  // thẻ (tab)
+ document.getElementById('blank').onclick=function(){
+  const pos=map.getCenter(),zoom=map.getZoom();
+  location.replace(location.pathname+'?view='+[pos.lat,pos.lng,zoom].join(','));
+ };
+ const papers=document.getElementById('papers'),archive=document.getElementById('archive'),back=document.getElementById('returnMap');
+ let lastLink;
+ document.querySelectorAll('.pdfGo,.hdr a.dnBtn').forEach(link=>link.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();lastLink=link;
+  document.getElementById('outside').href=archive.src=link.href;
+  papers.hidden=false;back.focus();
+ });
+ back.onclick=()=>{papers.hidden=true;archive.src='about:blank';lastLink?.focus()};
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==archive.contentWindow||e.data?.type!=='open-map'||papers.hidden)return;
+  const k=e.data.layer,action={DN:'nat-allDN',LT:'nat-lt',TN:'nat-allTN','06':'nat-fit','16':'qh-on'};
+  if(!Object.hasOwnProperty.call(action,k))return;
+  back.click();showTab('quy-hoach');
+  const place=k==='TN'?'TN':k==='DN'||k==='LT'?'DN':'HCM';
+  document.querySelector('[data-place="'+place+'"]').click();
+  const target=document.getElementById(action[k]);if(!target.checked)target.click();
+  if(k==='16')map.fitBounds(home,{animate:false});
+  if(!isMobile()&&side.classList.contains('closed'))tg.click();
+ });
+ document.addEventListener('keydown',e=>{if(!papers.hidden&&e.key==='Escape')back.click()});
  var tabs=document.querySelectorAll('[data-tab]');
  function showTab(k){Array.prototype.forEach.call(tabs,function(b){b.setAttribute('aria-selected',String(b.dataset.tab===k))});Array.prototype.forEach.call(document.querySelectorAll('[data-pane]'),function(p){p.hidden=p.dataset.pane!==k});document.querySelector('.panes').scrollTop=0}
  Array.prototype.forEach.call(tabs,function(b){b.addEventListener('click',function(){showTab(b.dataset.tab);if(isMobile()&&side.dataset.sheet==='peek')sheet('half')})});
@@ -858,7 +911,7 @@ map.createPane('dgfill').style.zIndex=335;
 map.createPane('dgline').style.cssText='z-index:345;pointer-events:none';
 map.createPane('dgtext').style.cssText='z-index:580;pointer-events:none';
 const pen=L.canvas({pane:'dgfill',padding:.25,tolerance:0}),edge=L.svg({pane:'dgline'});
-$('regions').innerHTML=names.map((n,i)=>'<label style="--region:'+base[i]+'"><input type="checkbox" checked>'+n+'<span>'+counts[i]+' đơn vị</span></label>').join('');
+$('regions').innerHTML=names.map((n,i)=>'<label style="--region:'+base[i]+'"><input type="checkbox">'+n+'<span>'+counts[i]+' đơn vị</span></label>').join('');
 const checks=[...$('regions').querySelectorAll('input')],enabled=i=>checks[i].checked;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
 function paint(w){return {color:w===selected?'#ffeb65':base[w.i],weight:w===selected?4:1.35,fillColor:w.c,fillOpacity:w===selected?.53:Number($('opacity').value)/100}}
