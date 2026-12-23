@@ -1,7 +1,8 @@
 # CHANGELOG — Cẩm Nang BĐS
 
-## Nội dung · 23/12/2026 · Altus City
-- Thêm mặt bằng tĩnh The Alto, 12 ảnh và lịch tính 11 đợt theo giá nhập tay. Hồ sơ có staticPlan dùng trang riêng khi chưa có danh sách mã căn.
+## Nội dung · 23/12/2026 — Waterpoint, ưu đãi Xuân 2027
+- Theo MyERA https://app.era.com.vn/s/XtmRkY, The Aqua đã xây và chưa xây cùng Park Village thêm 2%, Rivera Nagomi và The Pearl thêm 1%.
+- Cập nhật bài tổng và bốn phân khu, giữ trạng thái The Pearl. Ghi chú trên công cụ của ba phân khu có giỏ ERA. Giữ giá, lịch thanh toán và ngày giỏ 04/12/2026 cho đến khi xác nhận căn cứ tính và thời hạn.
 
 ## 2.120.0 · 23/12/2026 — Maps và kho PDF
 - Hai mục Bản đồ quy hoạch và Maps. Kho PDF theo ba khu vực, 23 bản tra cứu TP.HCM ghép từ ô ảnh.
