@@ -1,5 +1,8 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.121.0 · 23/12/2026 — Waterpoint
+- Tùy chọn Xuân 2027 mặc định tắt ở bản tính và phiếu giá sa bàn. Mô phỏng trừ cuối trên phần còn lại, giữ nguyên rổ hàng. The Pearl chưa có bảng tính.
+
 ## Nội dung · 23/12/2026 — Waterpoint, ưu đãi Xuân 2027
 - Theo MyERA https://app.era.com.vn/s/XtmRkY, The Aqua đã xây và chưa xây cùng Park Village thêm 2%, Rivera Nagomi và The Pearl thêm 1%.
 - Cập nhật bài tổng và bốn phân khu, giữ trạng thái The Pearl. Ghi chú trên công cụ của ba phân khu có giỏ ERA. Giữ giá, lịch thanh toán và ngày giỏ 04/12/2026 cho đến khi xác nhận căn cứ tính và thời hạn.

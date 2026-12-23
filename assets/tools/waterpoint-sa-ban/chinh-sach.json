@@ -2,6 +2,7 @@
  "capNhat": "2026-12-04",
  "khu": {
   "aqua1": {
+   "xuan2027": {"ten":"Ưu đãi Xuân 2027 (mô phỏng)","tyLe":0.02,"luc":"bước cuối sau các ưu đãi khác"},
    "ten": "The Aqua · Waterpoint",
    "ma": "TB 479/2026/CV-SG ngày 02/11/2026",
    "tu": "2026-11-02",
@@ -324,6 +325,7 @@
    "dotTuKy": true
   },
   "aqua2": {
+   "xuan2027": {"ten":"Ưu đãi Xuân 2027 (mô phỏng)","tyLe":0.02,"luc":"bước cuối sau các ưu đãi khác"},
    "ten": "The Aqua · Waterpoint",
    "ma": "TB 479/2026/CV-SG ngày 02/11/2026",
    "tu": "2026-11-02",
@@ -646,6 +648,7 @@
    "dotTuKy": true
   },
   "pv": {
+   "xuan2027": {"ten":"Ưu đãi Xuân 2027 (mô phỏng)","tyLe":0.02,"luc":"bước cuối sau các ưu đãi khác"},
    "ten": "Park Village · Waterpoint",
    "ma": "TB CSBH & TĐTT Park Village 02/12/2026",
    "tu": "2026-12-02",
@@ -933,6 +936,7 @@
    "dotTuKy": true
   },
   "rn": {
+   "xuan2027": {"ten":"Ưu đãi Xuân 2027 (mô phỏng)","tyLe":0.01,"luc":"bước cuối sau các ưu đãi khác"},
    "banTinh": false,
    "vatKpbt": 1,
    "vat": 0,

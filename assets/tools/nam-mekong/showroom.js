@@ -1778,12 +1778,21 @@ function canCard(o) {
     <p class="mute small">Chủ căn này muốn bán hoặc cho thuê? <button class="lk" data-mbky="${esc(o.ma)}">Ký gửi căn</button></p></div>`;
   return h;
 }
+// Chỉ mô phỏng trong phiếu của căn đang xem, không sửa rổ hàng.
+let maXuan2027 = null;
 function ptttHtml(o, pol) {
   if (!o.k || !o.k.gia) return `<h4 class="pt-h">Giá cuối theo phương thức thanh toán</h4><div class="note small">Căn ${esc(o.ma)} ${DA && DA.nhanThe && DA.nhanThe.chuaMo ? esc(DA.nhanThe.chuaMo) : 'chưa có trong bảng giá theo trục'}. Chọn căn để tham vấn, tư vấn sẽ báo giá và gửi bản tính đúng căn này.</div>${DA && DA.tinhTay ? `<p><a class="btn block" href="${esc(DA.tinhTay)}&can=${encodeURIComponent(o.ma)}${o.k && DA.tinhLoai && DA.tinhLoai[o.k.mau] ? '&loai=' + DA.tinhLoai[o.k.mau] : ''}" target="_top">Nhập giá, tính lịch thanh toán căn ${esc(o.ma)} →</a></p>` : ''}`;   // tinhTay (từ 2.94.0): dự án chưa có giá, mở bảng tính nhập giá tay
   if (!pol) return '';
   const opt = btOpt(), ds = giaCuoi(o, opt);
+  const extra = pol.xuan2027, active = extra && maXuan2027 === o.ma;
+  if (active) for (const row of ds) {
+    row.p = { ...row.p, ck: [...(row.p.ck || []), extra] };
+    row.ph = phieuCan(o, row.p, opt);
+  }
   const vay = ds.find(x => x.p.id === 'vay');
-  let h = `<h4 class="pt-h">Giá cuối theo phương thức thanh toán</h4><p class="mute small">Chạm một phương thức để mở phiếu tính giá và cân đối tài chính.</p><div class="pttts">`;
+  let h = `<h4 class="pt-h">Giá cuối theo phương thức thanh toán</h4><p class="mute small">Chạm một phương thức để mở phiếu tính giá và cân đối tài chính.</p>
+  ${extra ? `<label class="check"><input type="checkbox" data-bt="xuan2027" value="${esc(o.ma)}" ${active?'checked':''}><span>Ưu đãi Xuân 2027 · thêm ${ptVN(extra.tyLe,0)}</span></label>
+  <p class="mute small">Mô phỏng trên giá còn lại sau các ưu đãi khác, chỉ cho phiếu này. Rổ hàng giữ giá gốc theo phương thức. Cần xác nhận điều kiện áp dụng.</p>` : ''}<div class="pttts">`;
   for (const { p, ph } of ds) {
     const mo = state.pttt === p.id, cd = ph.canDoi, g = ph.gia;
     let y = '';
@@ -3298,7 +3307,8 @@ document.addEventListener('change', e => {
   const bt = e.target.dataset && e.target.dataset.bt;
   if (bt) {
     const v = e.target.value;
-    if (bt === 'ngayKy') state.bt.ngayKy = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
+    if (bt === 'xuan2027') maXuan2027 = e.target.checked ? v : null;
+    else if (bt === 'ngayKy') state.bt.ngayKy = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
     else if (bt === 'tyLeVay') state.bt.tyLeVay = Math.max(0, Math.min(.7, +v || 0));
     else if (bt === 'laiSau') state.bt.laiSau = Math.max(0, Math.min(25, +String(v).replace(',', '.') || 0));
     else if (bt === 'namVay') state.bt.namVay = +v || 25;

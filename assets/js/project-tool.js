@@ -101,7 +101,12 @@ try{
  }
  $('close').onclick=()=>$('zoom').close();
  for(const s of ['minus','plus'])$(s).onclick=()=>{zoom=Math.max(1,Math.min(5,zoom+(s==='plus'?.5:-.5)));$('large').firstChild.style.width=100*zoom+'%'};
+ const spring=E('input'),springBox=E('label');
+ spring.type='checkbox';
+ spring.style.cssText='width:1.2em;height:1.2em;margin:0 .6em 0 0;vertical-align:middle;accent-color:#c79b54';
+ spring.onchange=calculate;
  function draw(r){
+  if(current?.ma!==r.ma)spring.checked=false;
   current=r;
   $('notice').textContent='';$('find').value='';
   const group=rows.filter(v=>!filter||v.loai===filter);
@@ -182,17 +187,25 @@ try{
     note('Giả định giải ngân một lần, trả đều cuối mỗi tháng, lãi suất cố định suốt thời hạn vay.');
     return;
   }
+  springBox.remove();
   const pol=policies[r.k],date=$('date').value;
   if(!pol){note('Chưa có chính sách theo mã này.');return}
   $('cost').textContent=pol.vatKpbt===1?'Giá gồm VAT (đồng)':'Giá gồm VAT và bảo trì (đồng)';
   priceNote.textContent=(pol.ma||pol.ten)+' · '+(r.gia?'Giá nguồn '+money(r.gia)+' ngày '+day(book.date)+'. ':'Chưa có giá cho mã này. ')+
     'Bản tính tham khảo theo hồ sơ đã lưu. Cần xác nhận lại điều kiện áp dụng.';
+  const extra=pol.xuan2027;
+  if(extra){
+   springBox.style.cssText='display:block;padding:12px 0;cursor:pointer';
+   springBox.replaceChildren(spring,E('strong','Ưu đãi Xuân 2027 · thêm '+fmt(extra.tyLe*100)+'%'),
+     E('p','Mô phỏng trên giá còn lại sau các ưu đãi khác. Cần xác nhận thời hạn và cách tính cho từng căn.','muted'));
+   res.before(springBox);
+  }
   if(!date||date<pol.tu){note('Ngày áp dụng từ '+day(pol.tu));return}
   if(!(value>0)||!Number.isSafeInteger(value)){note('Nhập giá bán bằng đồng để xem các phương thức.');return}
   if(!r.pt?.length&&book.stock==='salacia-villas-sa-ban'){note('Chưa xác nhận phương thức được áp dụng cho mã này.');return}
   if(!$('interest').value||!$('years').value||!$('interest').checkValidity()||!$('years').checkValidity()){note('Kiểm tra lại lãi suất và thời hạn vay.');return}
   const opt={ngayKy:date,laiSau:+$('interest').value,namVay:+$('years').value};
-  const options=BanTinh.ptttHieuLuc(pol,date).filter(p=>!r.pt||r.pt.includes(p.id)).map(p=>BanTinh.phieu(value,r.loai,pol,p,opt));
+  const options=BanTinh.ptttHieuLuc(pol,date).filter(p=>!r.pt||r.pt.includes(p.id)).map(p=>BanTinh.phieu(value,r.loai,pol,extra&&spring.checked?{...p,ck:[...(p.ck||[]),extra]}:p,opt));
   if(!options.length){note('Không có phương thức phù hợp với mã và ngày đã chọn.');return}
   const chosen=options.find(x=>x.pttt.id===method)||options[0];method=chosen.pttt.id;context();
   const tabs=E('div',null,'chips');
@@ -203,6 +216,10 @@ try{
   res.append(tabs);
   const {gia:g,tienDo:td,canDoi:cd}=chosen;
   if(!Number.isFinite(g.T)||g.P<=0||Math.abs(td.tong-g.T)>2||td.rows.some(a=>a.so<0)){note('Giá nhập không phù hợp với tiến độ của phương thức này.');return}
+  if(extra&&spring.checked){
+   const base=BanTinh.phieu(value,r.loai,pol,pol.pttt.find(p=>p.id===method),opt);
+   res.append(stats([['Tổng khi chưa chọn',base.gia.T],['Ưu đãi Xuân 2027',g.ck.at(-1).so],['Tổng thanh toán giảm',base.gia.T-g.T]]));
+  }
   res.append(stats([['Chiết khấu',g.tongCk],[pol.vat?'Sau chiết khấu, trước VAT':'Sau chiết khấu, đã gồm VAT',g.P],...(pol.vat?[['VAT',g.V]]:[]),['Bảo trì',g.K],['Tổng thanh toán',g.T],['Vốn tự có',cd.tuCo]]));
   if(cd.vay?.L)res.append(stats([['Khoản vay',cd.vay.L],['Trả mỗi tháng sau hỗ trợ',cd.vay.traThang],['Tổng lãi ước tính',cd.vay.tongLai]]));
   const table=E('table'),row=(vals,th=false)=>{const tr=E('tr');for(const t of vals)tr.append(E(th?'th':'td',t));table.append(tr)};
