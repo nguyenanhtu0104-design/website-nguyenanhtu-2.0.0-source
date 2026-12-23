@@ -1,5 +1,16 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.119.0 · 23/12/2026 — Tra cứu quy hoạch Tây Ninh trên Maps
+- 17 quy hoạch chung và 2 phân khu. Địa giới dùng để tra cứu theo hồ sơ, không thể hiện ranh sử dụng đất. Đường đứt chỉ địa bàn liên quan tới phân khu.
+- Tách nguồn quyết định và tin công bố. Có thể chọn theo hồ sơ hoặc địa bàn, xem sơ đồ trong báo cáo, chia sẻ lựa chọn và lọc ghim.
+- Không đưa các nhiệm vụ lập quy hoạch hoặc bản đồ dự thảo vào lớp đã duyệt.
+
+## 2.118.0 · 22/12/2026 — Đồng Nai và Long Thành
+- Gỡ lớp 5 cực TP.HCM và các lối mở, giữ lớp cảnh quan độc lập. Ảnh trích cũ không còn được tham chiếu.
+- Tổng quan kinh tế – xã hội dựng theo QĐ 4079 (19/11/2026) từ 95 địa giới tham khảo. Không phải bản scan tờ 05. Chỉ tiêu sử dụng đất 2030 theo Phụ lục XXVI.
+- Long Thành đối chiếu bảng 1.2 hồ sơ lấy ý kiến tháng 12/2026. Chỉ tô phần nhập toàn bộ. Vẽ riêng đường viền 10 địa bàn góp một phần và ghi diện tích theo bảng, không suy ra hình cắt từ tỷ lệ diện tích. Không kết luận về vị trí thửa đất.
+- Hình học từ dia-gioi-75.js, giấy phép dia-gioi-LICENSE.txt. Khi có ranh cần cập nhật đồng thời tập lọc và hình hiển thị.
+
 ## 2.117.0 · 22/12/2026 — Năm cực phát triển TP.HCM
 - Menu Bản đồ, thư viện quy hoạch và nút 5 cực trên Maps. Sơ đồ gốc trích từ tờ 06 (ô ảnh z4). Lọc dự án theo các vùng tham chiếu 1, 2, 3A + 3B, 4, 8. Cực 5 hướng Nam gắn với cảng biển, không gán 5A và 5B cho cực này. Phạm vi là quy ước của website, không phải ranh giới pháp lý.
 - Giữ độc lập vùng cảnh quan, địa giới, đề án Long Thành. Tham số poles=all hoặc 1 đến 5. Bỏ toán tử gán không tương thích trên trình duyệt cũ.

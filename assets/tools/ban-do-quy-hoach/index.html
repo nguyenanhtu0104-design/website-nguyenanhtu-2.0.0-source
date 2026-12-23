@@ -60,9 +60,15 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
  .catch(()=>{get('wrap').textContent='Chưa tải được danh mục bản đồ. Vui lòng tải lại trang.'});
  function by(slug){for(var i=0;i<D.to.length;i++)if(D.to[i].slug===slug)return D.to[i];return null}
  function render(){
-  var h='<section style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:26px;padding:16px;border:1px solid #514533;border-radius:12px;background:#201d18"><a href="../ban-do-du-an-hcm/nam-cuc.webp" target="_blank" rel="noopener"><img src="../ban-do-du-an-hcm/nam-cuc.webp" width="220" style="max-width:100%;display:block;border-radius:6px" alt="Sơ đồ 5 cực động lực trên tờ 06"></a><div style="flex:1 1 250px"><small style="color:#dfc184">TP.HCM · TRÍCH TỜ 06</small><h2 style="margin:6px 0;font-size:21px">5 cực phát triển</h2><p>Trung tâm · Đông · Tây · Bắc · Nam</p><p style="margin:14px 0"><a style="color:#efcf91" href="../ban-do-du-an-hcm/?poles=all">Chọn cực và xem dự án trên Maps →</a></p><a style="color:#eee" target="_blank" rel="noopener" href="../ban-do-du-an-hcm/nam-cuc.webp">Phóng to sơ đồ gốc</a></div></section>';
+  var h='';
   D.khu.forEach(function(k){
    h+='<section class="khu" id="'+esc(k.id)+'"><h2>'+esc(k.ten)+'</h2>'+(k.mo?'<div class="mo">'+esc(k.mo)+'</div>':'');
+   if(k.id==='tay-ninh'){
+    h+='<p style="margin:16px 0"><a style="display:inline-block;background:#134e48;color:white;padding:12px;border-radius:8px" href="../ban-do-du-an-hcm/?region=TN">Mở Maps · Tây Ninh</a></p><div class="mo">Tra cứu địa bàn có quy hoạch chung và phân khu đã duyệt. Đường ranh theo đơn vị hành chính, chỉ dùng tham khảo. <a style="color:#efcc82" href="../ban-do-du-an-hcm/tay-ninh/trich-2968.pdf" target="_blank" rel="noopener">Sơ đồ trong báo cáo tỉnh ↗</a></div></section>';return
+   }
+   if(k.id==='dong-nai'){
+    h+='<div style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0"><a style="background:#134e48;color:white;padding:12px;border-radius:8px" href="../ban-do-du-an-hcm/?region=DN">Xem phân vùng kinh tế – xã hội · 95 xã, phường</a><a style="padding:12px;border:1px solid #b49d67;color:#eed7a1;border-radius:8px" href="../ban-do-du-an-hcm/?region=LT">Đề án Long Thành · 15 địa bàn</a></div><p class="mo">Lớp tổng quan dựng theo danh sách trong QĐ 4079 và địa giới tham khảo. Chưa có tờ số 05 gốc để chồng ghép. <a style="color:#efcc82" href="'+esc(k.url)+'" target="_blank" rel="noopener">Danh mục bản vẽ ↗</a></p></section>';return
+   }
    if(!k.to.length){h+='<div class="empty">Rà soát 21/12/2026 · Chưa xác minh được bộ bản vẽ tầm nhìn 100 năm. Chưa có lớp bản đồ để chồng ghép.<br><a style="color:#e1bf7b" href="'+esc(k.url)+'" target="_blank" rel="noopener">'+esc(k.label)+' ↗</a></div></section>';return}
    h+='<div class="grid">';
    k.to.forEach(function(s){var t=by(s);if(!t)return;
