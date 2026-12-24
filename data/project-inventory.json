@@ -188,8 +188,15 @@
     "ghiChu": "Sa bàn riêng theo khung Nam Mekong: 1.081 căn ba tháp; 34 căn đang mở bán ngày 24/12/2026 thắp sáng, có giá và phiếu tính giá."
   },
   "setia-edenia": {
-    "saBan": "vung-binh-duong",
-    "saBanTrang": "index.html#da=setia-edenia"
+    "saBan": "setia-edenia-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 20,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-24",
+    "snapshotDate": "2026-12-24",
+    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: 852 căn ba tháp theo mặt bằng CAD của chủ đầu tư; 20 căn nhóm A đang mở bán ngày 24/12/2026 thắp sáng, có giá và phiếu tính giá."
   },
   "habitat": {
     "saBan": "habitat-sa-ban",

@@ -14,6 +14,7 @@ try{
  const book=await read('/assets/tools/'+slug+'-mat-bang/catalog.json');
  if(book.slug!==slug)throw Error('Sai dự án');
  const {rows,plans,low,model}=book;
+ const typeName=t=>book.typeNames?.[t]||t;
  $('notice').textContent='';$('tools').hidden=false;
  if(book.hub){
    $('choose').textContent='Chọn dự án tại Sala';
@@ -105,12 +106,13 @@ try{
  spring.type='checkbox';
  spring.style.cssText='width:1.2em;height:1.2em;margin:0 .6em 0 0;vertical-align:middle;accent-color:#c79b54';
  spring.onchange=calculate;
+ const picks=E('div'),chosenCuts=new Map();
  function draw(r){
   if(current?.ma!==r.ma)spring.checked=false;
   current=r;
   $('notice').textContent='';$('find').value='';
   const group=rows.filter(v=>!filter||v.loai===filter);
-  $('types').replaceChildren(...['',...uniq(rows.map(u=>u.loai))].map(t=>chip(t||'Tất cả',()=>{filter=t;draw(match(rows.filter(i=>!t||i.loai===t),r))},filter===t)));
+  $('types').replaceChildren(...['',...uniq(rows.map(u=>u.loai))].map(t=>chip(typeName(t)||'Tất cả',()=>{filter=t;draw(match(rows.filter(i=>!t||i.loai===t),r))},filter===t)));
   if(!model){
    choose('tower',uniq(group.map(v=>v.toa)),r.toa);
    const floors=uniq(group.filter(v=>v.toa===r.toa).map(v=>v.tang)).sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
@@ -119,10 +121,10 @@ try{
    $('floor').onchange=()=>{const units=group.filter(v=>v.toa===r.toa&&v.tang===$('floor').value);draw(units.find(v=>v.so&&v.so===r.so)||units[0])};
   }
   const units=group.filter(v=>model||v.toa===r.toa&&v.tang===r.tang);
-  select($('unit'),units.map(u=>[rows.indexOf(u),(u.label||u.ma)+' · '+u.loai]),rows.indexOf(r));
+  select($('unit'),units.map(u=>[rows.indexOf(u),(u.label||u.ma)+' · '+typeName(u.loai)]),rows.indexOf(r));
   $('unit').onchange=()=>draw(rows[+$('unit').value]);
   const labels=slug==='the-orbis'?['GFA','NSA']:low?['Diện tích sàn','Diện tích đất']:['Tim tường','Thông thủy'];
-  const fields=[r.toa&&!low?'Tháp '+r.toa:'',r.tang&&!low?'Tầng '+r.tang:'',r.mau||r.loai,r.g?labels[0]+' '+fmt(r.g)+' m²':'',r.n?labels[1]+' '+fmt(r.n)+' m²':'',r.huong?'Hướng '+r.huong:''].filter(Boolean);
+  const fields=[r.toa&&!low?'Tháp '+r.toa:'',r.tang&&!low?'Tầng '+r.tang:'',book.typeNames?typeName(r.loai)+(r.mau?' · mẫu '+r.mau:''):r.mau||r.loai,r.g?labels[0]+' '+fmt(r.g)+' m²':'',r.n?labels[1]+' '+fmt(r.n)+' m²':'',r.huong?'Hướng '+r.huong:''].filter(Boolean);
   $('info').replaceChildren(E('b',r.label||r.ma),' · '+fields.join(' · '));
   const plan=plans[r.plan];
   $('plan').querySelector('h2').textContent=low?'Mặt bằng phân lô':'Mặt bằng tầng';
@@ -187,7 +189,7 @@ try{
     note('Giả định giải ngân một lần, trả đều cuối mỗi tháng, lãi suất cố định suốt thời hạn vay.');
     return;
   }
-  springBox.remove();
+  springBox.remove();picks.remove();
   const pol=policies[r.k],date=$('date').value;
   if(!pol){note('Chưa có chính sách theo mã này.');return}
   $('cost').textContent=pol.vatKpbt===1?'Giá gồm VAT (đồng)':'Giá gồm VAT và bảo trì (đồng)';
@@ -200,12 +202,26 @@ try{
      E('p','Mô phỏng trên giá còn lại sau các ưu đãi khác. Cần xác nhận thời hạn và cách tính cho từng căn.','muted'));
    res.before(springBox);
   }
+  // pol.tuyChon: chiết khấu có điều kiện, trừ lần lượt trước chiết khấu của phương thức
+  const cuts=pol.tuyChon||[];
+  if(cuts.length){
+   picks.className='pick';picks.style.marginTop='14px';
+   picks.replaceChildren(...cuts.map(c=>{
+    const lab=E('label',c.ten),el=E('select');
+    el.replaceChildren(...c.muc.map(([t],i)=>new Option(t,i)));
+    el.value=String(chosenCuts.get(c.ten)||0);
+    el.onchange=()=>{chosenCuts.set(c.ten,+el.value);calculate()};
+    lab.append(el);return lab;
+   }));
+   res.before(picks);
+  }
+  const extraCuts=m=>cuts.filter(c=>!c.tru?.includes(m.id)).map(c=>({ten:c.ten,tyLe:c.muc[chosenCuts.get(c.ten)||0][1],luc:'HĐMB'})).filter(c=>c.tyLe>0);
   if(!date||date<pol.tu){note('Ngày áp dụng từ '+day(pol.tu));return}
   if(!(value>0)||!Number.isSafeInteger(value)){note('Nhập giá bán bằng đồng để xem các phương thức.');return}
   if(!r.pt?.length&&book.stock==='salacia-villas-sa-ban'){note('Chưa xác nhận phương thức được áp dụng cho mã này.');return}
   if(!$('interest').value||!$('years').value||!$('interest').checkValidity()||!$('years').checkValidity()){note('Kiểm tra lại lãi suất và thời hạn vay.');return}
   const opt={ngayKy:date,laiSau:+$('interest').value,namVay:+$('years').value};
-  const options=BanTinh.ptttHieuLuc(pol,date).filter(p=>!r.pt||r.pt.includes(p.id)).map(p=>BanTinh.phieu(value,r.loai,pol,extra&&spring.checked?{...p,ck:[...(p.ck||[]),extra]}:p,opt));
+  const options=BanTinh.ptttHieuLuc(pol,date).filter(p=>!r.pt||r.pt.includes(p.id)).map(p=>BanTinh.phieu(value,r.loai,pol,cuts.length?{...p,ck:[...extraCuts(p),...(p.ck||[])]}:extra&&spring.checked?{...p,ck:[...(p.ck||[]),extra]}:p,opt));
   if(!options.length){note('Không có phương thức phù hợp với mã và ngày đã chọn.');return}
   const chosen=options.find(x=>x.pttt.id===method)||options[0];method=chosen.pttt.id;context();
   const tabs=E('div',null,'chips');

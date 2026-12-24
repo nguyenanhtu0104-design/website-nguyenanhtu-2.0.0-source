@@ -38,7 +38,9 @@ for(const [k,p] of Object.entries(profiles)){
   assert.deepEqual(Array.from(html.matchAll(/<h2 class="p-sec" id="sec-(\d+)"/g),m=>m[1]),['01','02','03','04'],k);
   assert(html.includes('id="secNav"')&&html.includes('id="asideNav"')&&html.includes('p-facts'),k);
   assert(html.includes('href="/tim-nha/#'+k+'"'),k);
-  assert(html.slice(html.indexOf('id="sec-04"')).includes('swot-grid'),k);
+  // Dự án chờ Tú gửi SWOT, chấm điểm: mục 04 ghi "Đang hoàn thiện" (RULE-Norton-Park §7).
+  const muc4=html.slice(html.indexOf('id="sec-04"'));
+  assert(muc4.includes('swot-grid')||(k==='setia-edenia'&&muc4.includes('Đang hoàn thiện')),k);
   const d=html.split('id="sec-02"')[1].split('id="sec-03"')[0];
   assert(d.includes('data-hs="'+k+'"')&&!d.includes('<!-- project-summary -->'),k);
   if(p.jump)assert(d.includes('id="'+p.jump+'"')&&d.includes('href="#'+p.jump+'"'),k);

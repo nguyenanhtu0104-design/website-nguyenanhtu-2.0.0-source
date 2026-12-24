@@ -1,0 +1,423 @@
+{
+ "capNhat": "2026-09-28",
+ "khu": {
+  "s": {
+   "ten": "Setia Edenia",
+   "ma": "CSBH giai đoạn 2 ngày 28/09/2026",
+   "tu": "2026-09-28",
+   "tieuDe": "SETIA EDENIA",
+   "banTinh": "/assets/tools/setia-edenia-bang-tinh/",
+   "nguon": "Chính sách bán hàng giai đoạn 2 Setia Edenia ngày 28/09/2026, áp dụng cho căn nhóm A. VAT trong bản tính lấy đủ 10%; hợp đồng có thể thấp hơn một chút vì phần tiền sử dụng đất không chịu thuế.",
+   "ghiGia": "Giá niêm yết căn nhóm A theo rổ ERA ngày 24/12/2026, trước các chiết khấu có điều kiện.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 0
+   },
+   "dotTuKy": true,
+   "hdmbSau": 1,
+   "nhanNha": "2028-03-31",
+   "banGiao": "2028-03-31",
+   "htls": {
+    "tyLeVay": 0.35,
+    "thang": 21,
+    "den": "2028-10-20",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Các đợt đã qua ngày (từ 20/10/2026) được dồn vào ngày ký. Hãy hỏi chủ đầu tư cách đóng bù và phương thức nào còn áp dụng.",
+    "Chiết khấu có điều kiện, chưa trừ trong phiếu này: đăng ký sớm 4%, tham quan dự án 1%, mua từ hai căn 0,5–2%, đóng tiền đúng hạn tối đa 1%. Chọn trong bản tính dự án.",
+    "Phương thức vay: chủ đầu tư hỗ trợ lãi tối đa 10%/năm trong 21 tháng từ lần giải ngân đầu, vay tối đa 35% giá trị hợp đồng. Không áp dụng cho người nước ngoài.",
+    "Phương thức linh hoạt: tối đa 50 khách, không áp dụng cho người nước ngoài.",
+    "Miễn phí quản lý đến 31/12/2029 khi thanh toán đủ và đúng hạn mọi đợt."
+   ],
+   "tuyChon": [
+    {
+     "ten": "Đăng ký quan tâm sớm",
+     "muc": [
+      [
+       "Không",
+       0
+      ],
+      [
+       "Đủ suất · 4%",
+       0.04
+      ]
+     ],
+     "tru": [
+      "vay"
+     ]
+    },
+    {
+     "ten": "Tham quan dự án",
+     "muc": [
+      [
+       "Không",
+       0
+      ],
+      [
+       "Có phiếu chính chủ · 1%",
+       0.01
+      ]
+     ]
+    },
+    {
+     "ten": "Số căn mua cùng tên",
+     "muc": [
+      [
+       "Căn đầu tiên",
+       0
+      ],
+      [
+       "2 căn · 0,5%",
+       0.005
+      ],
+      [
+       "3 căn · 1%",
+       0.01
+      ],
+      [
+       "4 căn · 1,5%",
+       0.015
+      ],
+      [
+       "Từ 5 căn · 2%",
+       0.02
+      ]
+     ]
+    },
+    {
+     "ten": "Đóng tiền đúng hạn",
+     "muc": [
+      [
+       "Chưa đạt",
+       0
+      ],
+      [
+       "Mốc 48 giờ · 0,35%",
+       0.0035
+      ],
+      [
+       "Mốc 72 giờ · 0,65%",
+       0.0065
+      ],
+      [
+       "Cả hai mốc · 1%",
+       0.01
+      ]
+     ]
+    }
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "ten": "Thanh toán chuẩn",
+     "phu": "15% khi ký, bảy đợt 5% mỗi 2 tháng, 45% ngày 31/03/2028",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương thức chuẩn",
+       "tyLe": 0.02,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 2% · 15% khi ký, 5% mỗi 2 tháng từ 01/2027 đến 01/2028, 45% khi bàn giao"
+    },
+    {
+     "id": "vay",
+     "ten": "Vay ngân hàng",
+     "phu": "Tự có 15% khi ký, ngân hàng giải ngân 35%, hỗ trợ lãi 21 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 65% · ngân hàng 35% giải ngân bảy đợt từ 20/01/2027 · hỗ trợ lãi 21 tháng"
+    },
+    {
+     "id": "nhanh",
+     "ten": "Thanh toán nhanh",
+     "phu": "50% trong ba đợt đầu, 45% ngày 31/03/2028",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương thức nhanh",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Chiết khấu 5% · 50% trong ba đợt đầu, 45% khi bàn giao"
+    },
+    {
+     "id": "linhhoat",
+     "ten": "Thanh toán linh hoạt",
+     "phu": "15% khi ký, 1% mỗi tháng trong 15 tháng, 65% ngày 31/03/2028",
+     "ck": [],
+     "tienDo": "linhhoat",
+     "tom": "15% khi ký · 1% mỗi tháng đến 02/2028 · 65% khi bàn giao"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-10-20",
+      "tenDot": "Đợt 1 · thỏa thuận, đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-11-20",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2026-11-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-01-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-03-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-05-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-07-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-11-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-01-20"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-10-20",
+      "tenDot": "Đợt 1 · thỏa thuận, đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-11-20",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2026-11-20"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-01-20",
+      "ghi": "giải ngân theo tiến độ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-03-20",
+      "ghi": "giải ngân theo tiến độ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-05-20",
+      "ghi": "giải ngân theo tiến độ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-07-20",
+      "ghi": "giải ngân theo tiến độ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-09-20",
+      "ghi": "giải ngân theo tiến độ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-11-20",
+      "ghi": "giải ngân theo tiến độ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2028-01-20",
+      "ghi": "giải ngân theo tiến độ"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-10-20",
+      "tenDot": "Đợt 1 · thỏa thuận, đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.25,
+      "ngayCo": "2026-11-20",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2026-11-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.2,
+      "ngayCo": "2026-12-20"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "linhhoat": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-10-20",
+      "tenDot": "Đợt 1 · thỏa thuận, đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2026-11-20",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2026-11-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2026-12-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-01-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-02-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-03-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-04-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-05-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-06-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-07-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-08-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-09-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-10-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-11-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-12-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-01-20"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-02-20"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  }
+ }
+}

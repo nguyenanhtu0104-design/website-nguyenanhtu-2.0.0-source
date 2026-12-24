@@ -110,7 +110,8 @@ for(const [slug,p] of Object.entries(profiles)){
       p.prices=Object.entries(p.priceGroups).map(([code,label])=>{
         const values=subset.filter(c=>c[p.groupBy]===code && c.gia>0).map(c=>c.gia/1e9);
         if(!values.length)throw Error('Thiếu giá '+slug+' '+code);
-        return [label,Math.min(...values),Math.max(...values)];
+        const low=Math.min(...values),high=Math.max(...values);
+        return low===high?[label,low]:[label,low,high];
       });
     }
   }

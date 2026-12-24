@@ -177,6 +177,86 @@
     ],
     "plan": true
   },
+  "setia-edenia": {
+    "title": "Số căn hộ theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "Studio",
+        96
+      ],
+      [
+        "1 phòng ngủ",
+        176
+      ],
+      [
+        "1 phòng ngủ lớn",
+        130
+      ],
+      [
+        "2 phòng ngủ",
+        399
+      ],
+      [
+        "3 phòng ngủ",
+        51
+      ]
+    ],
+    "note": "Tổng 852 căn hộ, chưa kể 13 shophouse. Diện tích tim tường: studio khoảng 46 m², 1 phòng ngủ 50–52 m², 1 phòng ngủ lớn 62–63 m², 2 phòng ngủ 72–74 m², 3 phòng ngủ 94 m².",
+    "price": "20 căn nhóm A đang mở bán ngày 24/12/2026. Mức dưới đây đã gồm VAT 10% và phí bảo trì 2%, trước chiết khấu.",
+    "period": "2026-12-24",
+    "mark": "Mốc ký gồm hai đợt đầu 20/10 và 20/11/2026, riêng phương thức nhanh gồm cả đợt 20/12/2026. Bàn giao dự kiến 31/03/2028. Phương thức vay: 35% trong các đợt tiếp do ngân hàng giải ngân. Giảm 2% cho lịch chuẩn, 5% cho lịch nhanh.",
+    "calculator": "setia-edenia",
+    "scene": "setia-edenia-sa-ban/index.html",
+    "stock": "setia-edenia-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-24",
+    "groupBy": "loai",
+    "priceGroups": {
+      "STU": "Studio",
+      "1BR": "1 phòng ngủ",
+      "1BRL": "1 phòng ngủ lớn",
+      "2BR": "2 phòng ngủ"
+    },
+    "payments": [
+      [
+        "Chuẩn",
+        15,
+        35,
+        45,
+        5
+      ],
+      [
+        "Vay ngân hàng",
+        15,
+        35,
+        45,
+        5
+      ],
+      [
+        "Nhanh",
+        50,
+        0,
+        45,
+        5
+      ],
+      [
+        "Linh hoạt",
+        15,
+        15,
+        65,
+        5
+      ]
+    ],
+    "plan": true,
+    "typeNames": {
+      "STU": "Studio",
+      "1BR": "1 phòng ngủ",
+      "1BRL": "1 phòng ngủ lớn",
+      "2BR": "2 phòng ngủ",
+      "3BR": "3 phòng ngủ"
+    }
+  },
   "salasia-phu-my": {
     "title": "Cơ cấu 333 biệt thự",
     "unit": "căn",

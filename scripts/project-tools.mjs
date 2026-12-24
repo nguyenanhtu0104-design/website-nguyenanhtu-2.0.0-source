@@ -9,7 +9,7 @@ export function catalog(slug,p,json,rd){
  const dir=p.stock||p.calculator.split('?')[0]+'-bang-tinh',base='assets/tools/'+dir+'/';
  const img=f=>f?.startsWith('/')?f:f?'/'+base+f:null;
  const rows=[],plans={},book={slug,rows,plans,date:p.period,stock:p.stock,scene:p.scene&&prefix+p.scene,mode:p.mode,price:p.price,
-   plan:prefix+slug+'-mat-bang/',calc:profileCalculator(p)};
+   plan:prefix+slug+'-mat-bang/',calc:profileCalculator(p),typeNames:p.typeNames};
  const read=name=>json(base+name+'.json');
  if(p.stock){
   const stock=read('can-ho'),maps=read('mat-bang'),layouts=read('layout').khu;
