@@ -1,12 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
-## 2.126.0 · 24/12/2026 — Setia Edenia đủ bộ theo chuẩn Norton Park
-- **Sa bàn 3D riêng** `setia-edenia-sa-ban/`: ba tháp dựng từ bản vẽ CAD mặt bằng tầng, 852 căn đúng số từng tháp, 34 vị trí căn khớp diện tích phiếu tính giá trong 0,6%; đặt theo ranh công trường và lõi thang trên ảnh vệ tinh (sai lệch khoảng 1–2 m). 20 căn nhóm A thắp sáng, có giá và phiếu tính giá.
-- **Bản tính** `/assets/tools/setia-edenia-bang-tinh/`: bốn phương thức theo chính sách 28/09/2026, chọn chiết khấu có điều kiện. Khớp hai ví dụ của chủ đầu tư (3.688.312.320 đ và 3.575.404.800 đ).
-- **Mặt bằng & layout** `/assets/tools/setia-edenia-mat-bang/`: 14 mẫu căn, hướng ban công từng căn.
-- Bài: thêm biểu đồ cơ cấu, giá, thanh toán; vạch 03 và 04 ghi "Đang hoàn thiện" chờ Tú. Sa bàn vùng Đại lộ Bình Dương có khối ba tháp.
-- Khung chung: `chinh-sach.json > tuyChon` (chiết khấu có điều kiện) và `project-profiles > typeNames` (tên loại căn dễ đọc); nhóm chỉ có một giá không còn ghi lặp.
-- Tầng 3 tháp B đánh số lại 7 căn, vị trí suy từ diện tích; 29 căn chưa có thông thủy trong nguồn nên để trống. Chiều cao tầng 3 tháp A (6 m) tính như tầng thường.
+## 2.126.0 · 24/12/2026 — Maps: chia lại tab Quy hoạch, bản vẽ TP.HCM nằm trên nền Maps
+- **Tú chốt:** chia theo ba bước Khu vực → Phạm vi (toàn tỉnh, thành phố hoặc từng khu) → Bản vẽ, mỗi tờ có nhãn Đã duyệt, Đang lập, Bản cũ. Các lớp tô màu gom vào "Tra theo xã, phường"; TP.HCM có thêm mục "Chống ngập".
+- **Sửa lỗi 2.124.0:** các tờ TP.HCM không trùng khung hoàn toàn với tờ 16. Tờ 08 lệch khoảng 24 km, các tờ 06, 07, 09, 10, 11, 15 lệch khoảng 200–500 m. Đã căn từng tờ theo tờ 16, khớp trong khoảng nửa điểm ảnh gốc.
+- Tờ 07, 08, 09, 10, 11, 12, 14: tách nét và ký hiệu chuyên ngành khỏi nền in của tờ gốc (so sánh các tờ chung nền), nền trong suốt nên thấy Maps bên dưới. Không diễn giải lại màu.
+- Tờ 06, 15, 16: cắt theo ranh thành phố. Tờ 16 gộp vào danh sách chung, đổi ô ảnh sang webp (41 MB còn 13 MB). Liên kết cũ `?qh=1&opacity=` vẫn chạy.
 
 ## 2.125.1 · 24/12/2026 — Quy tắc phân công làm trang dự án
 - **Tú chốt:** Norton Park là tiêu chuẩn cho mọi dự án. Claude làm trước cấu trúc trình bày, bản tính, layout, giỏ hàng, 3D. Tú gửi lời mở bài, clip, mục 03, SWOT, chấm điểm.
