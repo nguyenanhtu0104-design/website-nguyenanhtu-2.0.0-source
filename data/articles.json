@@ -4908,35 +4908,59 @@
   {
     "id": "izumi_city",
     "slug": "izumi-city",
-    "status": "stub",
+    "status": "published",
     "title": "Izumi City",
-    "subtitle": "Nam Long · Nhật Bản · Long An",
+    "subtitle": "Nam Long · Hankyu Hanshin · Long Hưng, Đồng Nai",
     "icon": "🏮",
     "category": "du-an-chon-loc",
     "parent": "vung-ve-tinh-san-bay-long-thanh",
     "tags": [
       "du-an-chon-loc",
       "vung-ve-tinh-san-bay-long-thanh",
-      "dang-cap-nhat"
+      "nam-long",
+      "nha-pho",
+      "ven-song"
     ],
-    "description": "Phân tích chi tiết về dự án 🏮 Izumi City đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Izumi City của Nam Long ở Long Hưng, Đồng Nai: giá 31 căn nhà phố vườn và biệt thự song lập Canaria, tiến độ thực tế, pháp lý và mốc nhận nhà từng nhóm.",
+    "thumbnail": "izumi-city/01",
+    "heroImage": "izumi-city/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/izumi-city.html",
-    "relatedArticles": [],
-    "seoTitle": "Izumi City — Nam Long · Nhật Bản · Long An",
-    "seoDescription": "Phân tích chi tiết về dự án 🏮 Izumi City đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "vung-ve-tinh-san-bay-long-thanh",
+      "water-point",
+      "altus-city"
+    ],
+    "seoTitle": "Izumi City Đồng Nai: Giá Canaria, Tiến Độ, Pháp Lý",
+    "seoDescription": "Izumi City của Nam Long ở Long Hưng, Đồng Nai: giá 31 căn nhà phố vườn và biệt thự song lập Canaria, tiến độ thực tế, pháp lý và mốc nhận nhà từng nhóm.",
     "ogImage": "assets/images/og/izumi-city.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "🏮 Izumi City Nam Long · Nhật Bản · Long An 🏮 Izumi City — Nam Long · Nhật Bản · Long An🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🏮 Izumi City đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "Izumi City Izumi Canaria Izumi Gardenia Nam Long Hankyu Hanshin Long Hưng Biên Hòa Đồng Nai Hương Lộ 2 Nam Cao Đồng Nai Waterfront nhà phố vườn biệt thự song lập shophouse 170 ha 461 căn giá bán pháp lý bàn giao tiến độ OCB",
     "legacy": {
       "source": "v57",
       "panelId": "izumi_city"
-    }
+    },
+    "facts": [
+      {
+        "n": "170 ha",
+        "l": "toàn khu · 9 phân khu"
+      },
+      {
+        "n": "461",
+        "l": "căn Canaria · 13,6 ha"
+      },
+      {
+        "n": "8,55 tỷ",
+        "l": "giá từ · gồm VAT"
+      },
+      {
+        "n": "31",
+        "l": "căn trong rổ 24/12/2026"
+      }
+    ]
   },
   {
     "id": "la_home",

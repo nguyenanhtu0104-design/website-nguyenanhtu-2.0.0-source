@@ -1,6 +1,6 @@
 {
  "note": "URL đã xuất bản (có trong sitemap) — không được mất hoặc đổi canonical nếu không có redirect 301 trong data/redirects.json. Chỉ cập nhật bằng: node scripts/check-dist.mjs --write-lock",
- "count": 159,
+ "count": 160,
  "urls": {
   "/": "https://nguyenanhtu.vn/",
   "/nguyen-anh-tu/": "https://nguyenanhtu.vn/nguyen-anh-tu/",
@@ -125,6 +125,7 @@
   "/cam-nang/charles-montgomery/": "https://nguyenanhtu.vn/cam-nang/charles-montgomery/",
   "/cam-nang/donald-shoup/": "https://nguyenanhtu.vn/cam-nang/donald-shoup/",
   "/cam-nang/artisan-park/": "https://nguyenanhtu.vn/cam-nang/artisan-park/",
+  "/cam-nang/izumi-city/": "https://nguyenanhtu.vn/cam-nang/izumi-city/",
   "/cam-nang/nam-mekong-grand-plaza/": "https://nguyenanhtu.vn/cam-nang/nam-mekong-grand-plaza/",
   "/cam-nang/sala-dai-quang-minh/": "https://nguyenanhtu.vn/cam-nang/sala-dai-quang-minh/",
   "/cam-nang/sun-thu-thiem-2c/": "https://nguyenanhtu.vn/cam-nang/sun-thu-thiem-2c/",
