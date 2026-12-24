@@ -5,7 +5,7 @@
    "ten": "Norton Park",
    "ma": "Chính sách Norton Park dự kiến 13/12/2026",
    "tu": "2026-12-13",
-   "nguon": "5 phương thức thanh toán và ưu đãi dự kiến ngày 13/12/2026. Tháp B2 lấy giá trung bình theo loại căn; chưa phải báo giá từng căn.",
+   "nguon": "5 phương thức thanh toán và ưu đãi dự kiến ngày 13/12/2026. Căn đang mở bán lấy giá từng căn theo rổ 24/12/2026; căn khác lấy giá tham khảo theo loại.",
    "vatKpbt": 1.12,
    "vat": 0.1,
    "kpbt": 0.02,
@@ -434,13 +434,13 @@
      }
     ]
    },
-   "ghiGia": "B2: giá trung bình theo loại căn (dự kiến 13/12/2026). B1, B3: giá rumor thấp nhất. Tư vấn xác nhận giá đúng căn."
+   "ghiGia": "Căn đang mở bán: giá niêm yết từng căn theo rổ 24/12/2026. Căn khác: giá tham khảo theo loại. Tư vấn xác nhận giá đúng căn."
   },
   "b1": {
    "ten": "Norton Park",
    "ma": "Chính sách Norton Park dự kiến 13/12/2026",
    "tu": "2026-12-13",
-   "nguon": "5 phương thức thanh toán và ưu đãi dự kiến ngày 13/12/2026. Tháp B2 lấy giá trung bình theo loại căn; chưa phải báo giá từng căn.",
+   "nguon": "5 phương thức thanh toán và ưu đãi dự kiến ngày 13/12/2026. Căn đang mở bán lấy giá từng căn theo rổ 24/12/2026; căn khác lấy giá tham khảo theo loại.",
    "vatKpbt": 1.12,
    "vat": 0.1,
    "kpbt": 0.02,
@@ -844,7 +844,7 @@
      }
     ]
    },
-   "ghiGia": "B2: giá trung bình theo loại căn (dự kiến 13/12/2026). B1, B3: giá rumor thấp nhất. Tư vấn xác nhận giá đúng căn."
+   "ghiGia": "Căn đang mở bán: giá niêm yết từng căn theo rổ 24/12/2026. Căn khác: giá tham khảo theo loại. Tư vấn xác nhận giá đúng căn."
   }
  }
 }

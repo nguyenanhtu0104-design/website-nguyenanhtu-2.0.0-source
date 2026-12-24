@@ -291,7 +291,7 @@ table.sched tbody td:not(:first-child):not(:nth-child(3)){text-align:right}
 <div class="hdr">
   <div class="hdr-badge">Artisan Park · A Gamuda Land Community</div>
   <h1>Bảng Tính Chiết Khấu &amp; Phương Thức Thanh Toán</h1>
-  <div class="hdr-sub">Nhà Phố Thương Mại · Phân Khu G · Bình Dương<br>Giỏ hàng cập nhật 04/12/2026 · CTBH số 15.2 · Áp dụng 01–31/07/2026</div>
+  <div class="hdr-sub">Nhà Phố Thương Mại · Phân Khu G · Bình Dương<br>Giỏ hàng cập nhật 24/12/2026 · CTBH số 15.2 · Áp dụng 01–31/07/2026</div>
   <div class="div-gold"></div>
 </div>
 
@@ -376,7 +376,7 @@ table.sched tbody td:not(:first-child):not(:nth-child(3)){text-align:right}
 <!-- NOTE: fix subtitle -->
 <script>
 // ── PRICE LIST — Artisan Park (cập nhật 03/07/2026 — theo BẢNG GIÁ AP_-QUOTATION_-_020726.xlsx + CTBH 15.2) ──
-// Giỏ hàng 04/12/2026 (2 ảnh giỏ nhà phố + shophouse): 31 căn đang mở; căn ngoài 2 ảnh mà trước đó chưa bán ghi 'ngoài giỏ'. pt = 'GRR'|'CN'|'60'|'ALL'
+// Giỏ hàng 24/12/2026: 30 căn đang mở (G9b.210 đã rời giỏ); căn ngoài 2 ảnh mà trước đó chưa bán ghi 'ngoài giỏ'. pt = 'GRR'|'CN'|'60'|'ALL'
 // LUR = Giá Bán − Giá Nhà Thuần (từ phiếu báo giá CĐT)
 // status: '' (còn hàng) | 'đã bán' | 'cam kết cho thuê' | 'lock' | 'ngoài giỏ'
 const PRICE_LIST = {
@@ -458,7 +458,7 @@ const PRICE_LIST = {
   'G9B.204': { subPlot:'G9b', type:'SH2aM', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'204 SH2aM' },
   'G9B.207': { subPlot:'G9b', type:'SH2a', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'207 SH2a' },
   'G9B.209': { subPlot:'G9b', type:'SH2a', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3465018800, group:'Group 2', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'209 SH2a' },
-  'G9B.210': { subPlot:'G9b', type:'SH2aM', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3487042200, group:'Group 2', gioHang:'Thường', pt:'CN', status:'', unitCode:'210 SH2aM' },
+  'G9B.210': { subPlot:'G9b', type:'SH2aM', floors:4, landArea:100.0, gfa:348.3, price:13317054710, lurFee:3487042200, group:'Group 2', gioHang:'Thường', pt:'CN', status:'ngoài giỏ', unitCode:'210 SH2aM' },
   // ━━ G9c1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
   'G9C1.212': { subPlot:'G9c1', type:'TH1e', floors:3, landArea:141.0, gfa:277.2, price:13804715983, lurFee:5064231435, group:'Group 1', gioHang:'Thường', pt:'ALL', status:'đã bán', unitCode:'212 TH1e' },
   'G9C1.213': { subPlot:'G9c1', type:'TH2aM', floors:3, landArea:100.0, gfa:216.2, price:9979510330, lurFee:3591653500, group:'Group 1', gioHang:'60 tháng', pt:'60', status:'đã bán', unitCode:'213 TH2aM' },

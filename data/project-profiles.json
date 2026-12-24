@@ -134,14 +134,14 @@
         320.0
       ]
     ],
-    "price": "30 căn có giá trong rổ chung ngày 11/11/2026. Mức dưới đây đã gồm VAT 10% và phí bảo trì 2%, trước chiết khấu.",
-    "period": "2026-11-11",
+    "price": "34 căn đang mở bán ngày 24/12/2026. Mức dưới đây đã gồm VAT 10% và phí bảo trì 2%, trước chiết khấu.",
+    "period": "2026-12-24",
     "mark": "Mốc ký tính cả 5% ký quỹ. Lịch vay gồm 30% ngân hàng giải ngân khi ký và 45% khi bàn giao. Chiết khấu lịch chuẩn 3% và lịch nhanh 8%.",
     "calculator": "skysolis",
     "scene": "skysolis-sa-ban/index.html",
     "stock": "skysolis-sa-ban",
     "jump": "ho-so-san-pham",
-    "stockDate": "2026-11-11",
+    "stockDate": "2026-12-24",
     "groupBy": "loai",
     "priceGroups": {
       "STU": "Studio",
@@ -149,7 +149,8 @@
       "2BR1": "2 PN · 1 WC",
       "2BR": "2 PN · 2 WC",
       "3BR": "3 PN",
-      "DK": "Dual Key"
+      "DK": "Dual Key",
+      "SV": "Sky Villa"
     },
     "payments": [
       [
@@ -249,10 +250,50 @@
     "jump": "ho-so-san-pham"
   },
   "the-marq": {
-    "title": "Căn hộ tại 29 Nguyễn Đình Chiểu",
+    "title": "16 căn đang chào bán theo loại",
     "note": "So sánh các căn cùng số phòng ngủ, hướng nhìn và tình trạng nội thất. Tách chi phí vận hành khi tính thu nhập cho thuê.",
-    "price": "Bài viết ước tính giá thứ cấp 150–200 triệu đồng/m². Chưa có giao dịch đối chứng theo căn, cơ sở tính diện tích hoặc thông tin thuế và phí.",
-    "period": "2026-09-28"
+    "price": "Giá chưa gồm VAT theo rổ ERA ngày 24/12/2026, tương đương khoảng 191 đến 231 triệu đồng/m² tim tường. Mức 150–200 triệu đồng/m² trong bài là ước tính thứ cấp.",
+    "period": "2026-12-24",
+    "unit": "căn",
+    "rows": [
+      [
+        "1 PN",
+        1
+      ],
+      [
+        "2 PN",
+        6
+      ],
+      [
+        "3 PN",
+        6
+      ],
+      [
+        "4 PN",
+        3
+      ]
+    ],
+    "prices": [
+      [
+        "1 PN · 58,8 m²",
+        11.22
+      ],
+      [
+        "2 PN · 71,8–77,4 m²",
+        15.34,
+        17.63
+      ],
+      [
+        "3 PN · 108,9–128,7 m²",
+        22.52,
+        29.56
+      ],
+      [
+        "4 PN · 145,9 m²",
+        32.74,
+        33.7
+      ]
+    ]
   },
   "grand-marina-saigon": {
     "title": "Căn hộ và văn phòng bên bến Bạch Đằng",
@@ -282,7 +323,7 @@
     "jumpLabel": "Xem hai tháp"
   },
   "global-city": {
-    "title": "Giỏ ERA ngày 04/12/2026 theo phân khu",
+    "title": "Giỏ đợt 04/12/2026 theo phân khu",
     "unit": "căn",
     "rows": [
       [
@@ -302,8 +343,8 @@
         32.0
       ]
     ],
-    "note": "163 căn có thông tin trong tổng số 165 mã. Hai mã Grand View còn thiếu dữ liệu. Số lượng thay đổi theo thời điểm.",
-    "price": "Giá chưa VAT theo giỏ ERA ngày 04/12/2026. Xem từng dòng bên dưới để đối chiếu mức chiết khấu, phương án vay và thời gian hỗ trợ.",
+    "note": "163 căn có đủ thông tin trong 165 mã của đợt 04/12/2026. Đến 24/12/2026 các căn này không còn trong rổ ERA.",
+    "price": "Giá chưa VAT của đợt 04/12/2026, dùng để tham khảo mặt bằng giá. Hỏi lại tình trạng căn, mức chiết khấu, phương án vay và thời gian hỗ trợ trước khi chọn.",
     "period": "2026-12-11",
     "prices": [
       [
@@ -397,10 +438,60 @@
     "plan": true
   },
   "eaton-park": {
-    "title": "Nhu cầu ở và thuê tại Rạch Chiếc",
-    "note": "Thử hành trình từ sảnh đến ga vào đúng giờ đi làm. Kiểm tra lối sang đường, thời gian chờ và phương tiện cho chặng cuối.",
-    "price": "Hồ sơ chưa có bảng giá, chiết khấu và lịch thanh toán theo căn. Khi khảo sát cho thuê, cần ghi riêng giá thuê thực nhận, phí quản lý và thời gian trống.",
-    "period": "2026-09-28"
+    "title": "103 mã đang chào bán theo loại",
+    "note": "Rổ ERA ngày 24/12/2026. Căn hộ từ 50,7 đến 115,6 m² tim tường, căn tầng đế từ 112 đến 417,7 m². Số lượng thay đổi theo thời điểm.",
+    "price": "Giá chưa gồm VAT và phí bảo trì, chưa trừ chiết khấu. Đơn giá căn hộ khoảng 129 đến 303 triệu đồng/m² tim tường. Khi khảo sát cho thuê, cần ghi riêng giá thuê thực nhận, phí quản lý và thời gian trống.",
+    "period": "2026-12-24",
+    "unit": "căn",
+    "rows": [
+      [
+        "1 PN",
+        31
+      ],
+      [
+        "2 PN",
+        23
+      ],
+      [
+        "3 PN",
+        7
+      ],
+      [
+        "Căn tầng đế",
+        33
+      ],
+      [
+        "Shophouse",
+        9
+      ]
+    ],
+    "prices": [
+      [
+        "1 PN",
+        7.16,
+        10.21
+      ],
+      [
+        "2 PN",
+        9.68,
+        30.03
+      ],
+      [
+        "3 PN",
+        15.09,
+        35.02
+      ],
+      [
+        "Căn tầng đế",
+        32.74,
+        166.74
+      ],
+      [
+        "Shophouse",
+        60.74,
+        125.76
+      ]
+    ]
   },
   "artisan-park": {
     "title": "Cơ cấu 349 căn nhà phố",
@@ -415,7 +506,7 @@
         175.0
       ]
     ],
-    "price": "Hai căn mẫu A và B có giá gốc trước VAT lần lượt khoảng 9,98 và 12,22 tỷ đồng. Bảng chi tiết bên dưới tách riêng từng khoản ưu đãi.",
+    "price": "30 căn đang mở bán ngày 24/12/2026: nhà phố 3 tầng từ 9,98 đến 10,05 tỷ đồng, nhà 4 tầng từ 12,22 đến 30,84 tỷ đồng, chưa gồm VAT. Hai căn mẫu A và B có giá gốc trước VAT lần lượt khoảng 9,98 và 12,22 tỷ đồng. Bảng chi tiết bên dưới tách riêng từng khoản ưu đãi.",
     "period": "2026-10-01",
     "payments": [
       [
@@ -609,7 +700,7 @@
     "plan": true
   },
   "water-point": {
-    "title": "Diện tích đất theo giỏ ERA",
+    "title": "Diện tích đất theo phân khu",
     "unit": "m²",
     "rows": [
       [
@@ -633,9 +724,9 @@
         576.0
       ]
     ],
-    "note": "Sa bàn có 72 mã của ba nhóm đầu. Ba căn Rivera 2 chỉ có trong bảng tổng hợp.",
-    "price": "Giỏ ERA ngày 04/12/2026, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Chính sách thay đổi theo phân khu và tiến độ xây dựng.",
-    "period": "2026-12-04",
+    "note": "Rổ ERA ngày 24/12/2026 có The Aqua (38 căn) và Rivera 2 (3 căn). Park Village và Rivera Nagomi là giá đợt 04/12/2026.",
+    "price": "Giá đã gồm VAT, chưa gồm phí bảo trì 1,5%. Park Village và Rivera Nagomi là giá đợt 04/12/2026, cần hỏi lại tình trạng. Chính sách thay đổi theo phân khu và tiến độ xây dựng.",
+    "period": "2026-12-24",
     "prices": [
       [
         "The Aqua",
@@ -662,7 +753,7 @@
     "stock": "waterpoint-sa-ban",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Xem các phân khu",
-    "stockDate": "2026-12-04",
+    "stockDate": "2026-12-24",
     "mode": "policy",
     "calculator": "water-point",
     "plan": true
@@ -780,7 +871,7 @@
         277.0
       ]
     ],
-    "price": "Giỏ ERA ngày 04/12/2026, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Bảng tháng 9 bên dưới là ví dụ cũ để so sánh phương thức.",
+    "price": "Giá đợt 04/12/2026, không còn trong rổ ERA ngày 24/12/2026, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Bảng tháng 9 bên dưới là ví dụ cũ để so sánh phương thức.",
     "period": "2026-12-04",
     "prices": [
       [
@@ -810,7 +901,7 @@
     "stock": "waterpoint-sa-ban",
     "jump": "ho-so-san-pham",
     "group": "rn",
-    "stockDate": "2026-12-04",
+    "stockDate": "2026-12-24",
     "mode": "policy",
     "calculator": "rivera-nagomi",
     "plan": true
@@ -837,8 +928,8 @@
       ]
     ],
     "note": "Số gần đúng theo mẫu. Diện tích đất của 38 căn trong giỏ từ 225 đến 764 m².",
-    "price": "Giỏ ERA ngày 04/12/2026 cho sản phẩm đã xây, gồm VAT và chưa gồm phí bảo trì 1,5%. Mỗi mức giá gắn với một lô cụ thể.",
-    "period": "2026-12-04",
+    "price": "Giỏ ERA ngày 24/12/2026 cho sản phẩm đã xây, gồm VAT và chưa gồm phí bảo trì 1,5%. Mỗi mức giá gắn với một lô cụ thể.",
+    "period": "2026-12-24",
     "prices": [
       [
         "38 căn · The Aqua",
@@ -860,7 +951,7 @@
     "stock": "waterpoint-sa-ban",
     "jump": "ho-so-san-pham",
     "group": "aqua1,aqua2",
-    "stockDate": "2026-12-04",
+    "stockDate": "2026-12-24",
     "mode": "policy",
     "calculator": "the-aqua",
     "plan": true
@@ -883,7 +974,7 @@
       ]
     ],
     "note": "Số gần đúng theo mẫu. Diện tích đất trong giỏ từ 306 đến 805 m².",
-    "price": "Giỏ ERA ngày 04/12/2026, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Giá cụ thể phụ thuộc vị trí lô và diện tích đất.",
+    "price": "Giá đợt 04/12/2026, không còn trong rổ ERA ngày 24/12/2026, đã gồm VAT, chưa gồm phí bảo trì 1,5%. Giá cụ thể phụ thuộc vị trí lô và diện tích đất.",
     "period": "2026-12-04",
     "prices": [
       [
@@ -897,7 +988,7 @@
     "stock": "waterpoint-sa-ban",
     "jump": "ho-so-san-pham",
     "group": "pv",
-    "stockDate": "2026-12-04",
+    "stockDate": "2026-12-24",
     "mode": "policy",
     "calculator": "park-village",
     "plan": true

@@ -1,6 +1,6 @@
 {
  "note": "URL đã xuất bản (có trong sitemap) — không được mất hoặc đổi canonical nếu không có redirect 301 trong data/redirects.json. Chỉ cập nhật bằng: node scripts/check-dist.mjs --write-lock",
- "count": 157,
+ "count": 158,
  "urls": {
   "/": "https://nguyenanhtu.vn/",
   "/nguyen-anh-tu/": "https://nguyenanhtu.vn/nguyen-anh-tu/",
@@ -158,6 +158,7 @@
   "/cam-nang/solaria-rise/": "https://nguyenanhtu.vn/cam-nang/solaria-rise/",
   "/cam-nang/de-an-khu-cong-nghe-so-tap-trung-tp-hcm/": "https://nguyenanhtu.vn/cam-nang/de-an-khu-cong-nghe-so-tap-trung-tp-hcm/",
   "/cam-nang/sarene-sala/": "https://nguyenanhtu.vn/cam-nang/sarene-sala/",
-  "/cam-nang/savila-sala/": "https://nguyenanhtu.vn/cam-nang/savila-sala/"
+  "/cam-nang/savila-sala/": "https://nguyenanhtu.vn/cam-nang/savila-sala/",
+  "/cam-nang/the-gio-heights/": "https://nguyenanhtu.vn/cam-nang/the-gio-heights/"
  }
 }

@@ -273,6 +273,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-24 — **2.122.0** (Tú chốt khi đối chiếu rổ hàng): căn đã rời rổ đại lý mà còn giá thì đặt `tinhTrang: "dot-truoc"`, giữ giá để tham khảo và ghi rõ ngày của đợt; không tính vào `primaryCount`, không ghi "đang mở bán". Rổ đổi kỳ thì đổi cùng lúc bài, bản tính, sa bàn, `project-inventory.json` và `project-profiles.json`.
 - 2026-12-24 — **2.121.2** (Tú chốt, Altus City): bài dự án chỉ nêu có những loại sản phẩm nào và dẫn liên kết; diện tích, thiết kế, mặt bằng từng loại đặt ở trang mặt bằng & layout. Dự án nhiều phân khu có bài riêng cho từng phân khu, trang chính liệt kê phân khu. Phân khu dùng chung trang layout của dự án: `staticPlan` ghi slug của trang đó.
 - 2026-12-24 — **2.121.1** (Tú chốt): (1) **mọi dự án theo cấu trúc hồ sơ và cách chấm điểm của Norton Park**, tổng điểm = trung bình cộng 19 chỉ số (3 nền tảng, 5 vị trí, 7 cư dân, 4 nhà đầu tư), không dùng cách trung bình 6 tiêu chí; (2) giữ thao tác sa bàn một ngón xoay, hai ngón kéo và thu phóng; (3) không đặt liên kết hệ thống nội bộ (MY ERA, Drive) vào bài công khai.
 - 2026-12-21 — **2.113.0** Chuẩn hóa các hồ sơ dự án và phân khu khác theo Norton Park. Giữ nguyên trạng thái công bố, đường dẫn, điểm tác giả, nội dung vùng và các công cụ chuyên biệt.

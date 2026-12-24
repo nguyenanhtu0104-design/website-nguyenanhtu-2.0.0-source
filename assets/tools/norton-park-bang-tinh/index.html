@@ -626,7 +626,7 @@ async function quote(code){
       $('price-note').textContent='Chưa có giá tham chiếu cho căn này. Vui lòng nhập đơn giá hoặc giá căn.';
       return;
     }
-    st.stock=unit.gia/1.12;
+    st.stock=unit.gia/1.12;st.stockRo=unit.tinhTrang==='trong';
     st.price=r(st.stock-r(st.stock*st.ckPT[0]));
     syncPrice();recalc();
   }catch{stock=null;if(seq===st.seq && !st.price)$('price-note').textContent='Chưa tải được bảng giá. Bạn có thể nhập giá tay.'}
@@ -771,7 +771,8 @@ function autoPriceValue(){return (st.area>0&&st.ppm>0)?r(st.ppm*st.area):0;}
 function syncPrice(){
   $('priceInp').value=st.price?st.price.toLocaleString('vi-VN'):'';
     let note;
-  if(st.stock)note=(towerNow()==='B2'?'B2 · Giá trung bình dự kiến':'B1/B3 · Giá thị trường thấp nhất, chưa xác nhận')+' · 13/12/2026. Giá nhập đã trừ chiết khấu PT 01, chưa trừ ưu đãi mở bán và chưa gồm VAT, phí bảo trì.';
+  if(st.stock&&st.stockRo)note='Giá niêm yết của đúng căn này theo rổ 24/12/2026. Giá nhập đã trừ chiết khấu PT 01, chưa trừ ưu đãi mở bán và chưa gồm VAT, phí bảo trì.';
+  else if(st.stock)note=(towerNow()==='B2'?'B2 · Giá trung bình dự kiến':'B1/B3 · Giá thị trường thấp nhất, chưa xác nhận')+' · 13/12/2026. Giá nhập đã trừ chiết khấu PT 01, chưa trừ ưu đãi mở bán và chưa gồm VAT, phí bảo trì.';
   else if(st.sample) note='Giá minh họa — thay bằng giá thực tế của căn';
   else if(!st.priceManual&&st.area>0&&st.ppm>0) note=`= ${fmtS(st.ppm)} × ${st.area.toLocaleString('vi-VN')} m² · sửa tay để ghi đè`;
   else if(st.priceManual&&st.area>0&&st.price>0) note=`Giá nhập tay · tương đương ${fmtS(st.price/st.area)} đ/m²`;

@@ -608,40 +608,44 @@ for(let f=7;f<=20;f++) PLANS.ftyp.units.forEach(u=>addUnit(f,u,'ftyp','7-20',PLA
 PLANS.f21.units.forEach(u=>addUnit(21,u,'f21','21',PLANS.f21.src,u.nsa,u.nfa));
 for(let f=22;f<=40;f++) PLANS.ftyp.units.forEach(u=>addUnit(f,u,'ftyp','22-40',PLANS.ftyp.src,u.nsa2,u.nfa2));
 
-// ── BẢNG GIÁ CÓ SẴN (nguồn: CSBH 11/11/2026 · sheet RỔ CHUNG, 30 căn) ──
-// p = giá niêm yết chưa VAT & KPBT = đơn giá/m² × NFA làm tròn (cách tính của sheet PTTT) · nfa = tim tường · nsa = thông thủy
-const LIST_DATE='11/11/2026';
+// ── BẢNG GIÁ CÓ SẴN (rổ ERA 24/12/2026, 34 căn) ──
+// p = giá niêm yết chưa VAT & KPBT của từng căn trong rổ · nfa = tim tường · nsa = thông thủy
+const LIST_DATE='24/12/2026';
 const LISTED=[
-  {c:"B.09.01",nsa:107.42,nfa:116.01,t:"Dual Key",p:5561576129},
-  {c:"B.09.02",nsa:106.24,nfa:116.02,t:"Dual Key",p:5560128442},
-  {c:"B.09.03",nsa:106.03,nfa:115.37,t:"Dual Key",p:5661049228},
-  {c:"B.09.05",nsa:54.78,nfa:59.56,t:"Mixed-used",p:2995884677},
-  {c:"B.10.01",nsa:107.42,nfa:116.01,t:"Dual Key",p:5577437248},
-  {c:"B.10.02",nsa:106.24,nfa:116.02,t:"Dual Key",p:5575990928},
-  {c:"B.10.03",nsa:106.03,nfa:115.37,t:"Dual Key",p:5676822845},
-  {c:"B.10.05",nsa:54.78,nfa:59.56,t:"Mixed-used",p:3004027780},
-  {c:"B.11.01",nsa:107.42,nfa:116.01,t:"Dual Key",p:5646168997},
-  {c:"B.11.02",nsa:106.24,nfa:116.02,t:"Dual Key",p:5644728485},
-  {c:"B.11.03",nsa:106.03,nfa:115.37,t:"Dual Key",p:5745175301},
-  {c:"B.11.03A",nsa:54.79,nfa:59.8,t:"Mixed-used",p:2983087240},
-  {c:"B.11.05",nsa:54.78,nfa:59.56,t:"Mixed-used",p:3012171001},
-  {c:"C.07.02",nsa:93.56,nfa:103.19,t:"3PN2WC",p:5389911816},
-  {c:"C.07.03A",nsa:74.33,nfa:82.87,t:"2PN2WC",p:4487646680},
-  {c:"C.07.06",nsa:63.75,nfa:70.3,t:"2PN1WC",p:3718538536},
-  {c:"C.08.03",nsa:93.81,nfa:103.06,t:"3PN2WC",p:5483447977},
-  {c:"C.08.03A",nsa:74.33,nfa:82.87,t:"2PN2WC",p:4630509753},
-  {c:"C.09.10",nsa:74.01,nfa:81.43,t:"2PN2WC",p:4427811785},
-  {c:"C.09.12",nsa:74.44,nfa:82.52,t:"2PN2WC",p:4549231464},
-  {c:"C.11.06",nsa:63.75,nfa:70.3,t:"2PN1WC",p:3840283372},
-  {c:"C.14.07",nsa:64.28,nfa:70.61,t:"2PN1WC",p:3771299447},
-  {c:"C.15.07",nsa:64.28,nfa:70.61,t:"2PN1WC",p:3825247323},
-  {c:"C.15.12",nsa:74.44,nfa:82.52,t:"2PN2WC",p:4679529389},
-  {c:"C.16.07",nsa:64.28,nfa:70.61,t:"2PN1WC",p:3843229925},
-  {c:"C.18.12",nsa:74.44,nfa:82.52,t:"2PN2WC",p:4793014606},
-  {c:"C.22.08",nsa:30.19,nfa:34.07,t:"Studio",p:1984961060},
-  {c:"C.24.05",nsa:62.64,nfa:69.9,t:"2PN2WC",p:4084263641},
-  {c:"C.25.05",nsa:62.64,nfa:69.9,t:"2PN2WC",p:4105625849},
-  {c:"C.29.08",nsa:30.19,nfa:34.07,t:"Studio",p:2004049970}
+  {c:"B.09.01",nsa:107.42,nfa:116.01,t:"Dual Key",p:5561580000},
+  {c:"B.09.02",nsa:106.24,nfa:116.02,t:"Dual Key",p:5560130000},
+  {c:"B.09.03",nsa:106.03,nfa:115.37,t:"Dual Key",p:5661050000},
+  {c:"B.09.05",nsa:54.78,nfa:59.56,t:"Mixed-used",p:2995880000},
+  {c:"B.10.01",nsa:107.42,nfa:116.01,t:"Dual Key",p:5577440000},
+  {c:"B.10.02",nsa:106.24,nfa:116.02,t:"Dual Key",p:5575990000},
+  {c:"B.10.03",nsa:106.03,nfa:115.37,t:"Dual Key",p:5676820000},
+  {c:"B.10.05",nsa:54.78,nfa:59.56,t:"Mixed-used",p:3004030000},
+  {c:"B.11.01",nsa:107.42,nfa:116.01,t:"Dual Key",p:5646170000},
+  {c:"B.11.02",nsa:106.24,nfa:116.02,t:"Dual Key",p:5644730000},
+  {c:"B.11.03",nsa:106.03,nfa:115.37,t:"Dual Key",p:5745180000},
+  {c:"B.11.03A",nsa:54.79,nfa:59.8,t:"Mixed-used",p:2983090000},
+  {c:"B.11.05",nsa:54.78,nfa:59.56,t:"Mixed-used",p:3012170000},
+  {c:"C.07.02",nsa:93.56,nfa:103.19,t:"3PN2WC",p:5299810000},
+  {c:"C.07.03A",nsa:74.33,nfa:82.87,t:"2PN2WC",p:4412630000},
+  {c:"C.07.06",nsa:63.75,nfa:70.3,t:"2PN1WC",p:3656400000},
+  {c:"C.08.03",nsa:93.81,nfa:103.06,t:"3PN2WC",p:5391800000},
+  {c:"C.08.03A",nsa:74.33,nfa:82.87,t:"2PN2WC",p:4495640000},
+  {c:"C.08.08",nsa:30.1,nfa:34,t:"Studio",p:1903040000},
+  {c:"C.09.03A",nsa:74.3,nfa:82.8,t:"2PN2WC",p:4512240000},
+  {c:"C.09.08",nsa:30.1,nfa:34,t:"Studio",p:1910000000},
+  {c:"C.09.09",nsa:121.6,nfa:131.9,t:"Sky Villa",p:6926000000},
+  {c:"C.09.10",nsa:74.01,nfa:81.43,t:"2PN2WC",p:4353800000},
+  {c:"C.09.12",nsa:74.44,nfa:82.52,t:"2PN2WC",p:4473200000},
+  {c:"C.10.03A",nsa:74.3,nfa:82.8,t:"2PN2WC",p:4524700000},
+  {c:"C.13.05",nsa:62.6,nfa:69.9,t:"2PN2WC",p:3891000000},
+  {c:"C.14.07",nsa:64.28,nfa:70.61,t:"2PN1WC",p:3708300000},
+  {c:"C.15.12",nsa:74.44,nfa:82.52,t:"2PN2WC",p:4601300000},
+  {c:"C.16.07",nsa:64.28,nfa:70.61,t:"2PN1WC",p:3778980000},
+  {c:"C.18.05",nsa:62.6,nfa:69.9,t:"2PN2WC",p:4013000000},
+  {c:"C.18.12",nsa:74.44,nfa:82.52,t:"2PN2WC",p:4712900000},
+  {c:"C.24.05",nsa:62.64,nfa:69.9,t:"2PN2WC",p:4015990000},
+  {c:"C.26.05",nsa:62.6,nfa:69.9,t:"2PN2WC",p:4054500000},
+  {c:"C.27.05",nsa:62.6,nfa:69.9,t:"2PN2WC",p:4026500000}
 ];
 LISTED.forEach(l=>{const u=UNIT_MAP[l.c.replace(/[^A-Z0-9]/g,'')]; if(!u) return;
   u.list={price:l.p,extra:!!l.x}; u.nfa=l.nfa; u.nsa=l.nsa; if(!l.x) u.type=l.t;});
@@ -962,7 +966,7 @@ function renderDDList(){
     <span class="di-badge ${TYPE_CLS[u.type]}">${u.type.toUpperCase()}</span></div>`).join('')
     +(total>150?`<div style="padding:8px 14px;font-size:11px;color:var(--mut)">Hiển thị 150/${total} căn — gõ thêm để lọc</div>`:'')
     +(total===0?`<div style="padding:12px 14px;font-size:12px;color:var(--mut)">Không có căn phù hợp</div>`:'')
-    +(ddTab==='listed'&&total?`<div style="padding:8px 14px;font-size:11px;color:var(--mut)">Giá niêm yết chưa VAT &amp; KPBT · rổ chung CSBH ${LIST_DATE}</div>`:'');
+    +(ddTab==='listed'&&total?`<div style="padding:8px 14px;font-size:11px;color:var(--mut)">Giá niêm yết chưa VAT &amp; KPBT · rổ ERA ${LIST_DATE}</div>`:'');
 }
 function setDDTab(t){ddTab=t;document.querySelectorAll('.dd-tab').forEach(b=>b.classList.toggle('active',b.dataset.f===t));renderDDList();}
 function toggleFullList(){ddOpen?closeDD():(ddOpen=true,$('unit-dropdown').style.display='block',renderDDList(),$('dd-search').focus());}

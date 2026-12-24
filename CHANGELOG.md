@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.122.0 · 24/12/2026 — The Gió Heights, rổ hàng 24/12/2026
+- **Tú giao:** đối chiếu dự án chọn lọc với hồ sơ đại lý, thêm The Gió Heights (có sao, vùng Đô Thị Sinh Thái Phía Đông), cập nhật rổ hàng 8 dự án.
+- **Tú chốt số liệu vênh:** The Gió Heights 922 căn hộ, bàn giao ghi chưa công bố; Nam Mekong 30 tầng; Upper East 90–180 m²; Salacia 12/2028; The Gió Riverside quý I/2028.
+- Bài mới `the-gio-heights` (01–02), ghim bản đồ gần đúng, liên kết từ vùng và An Gia Group. Góc nhìn và chấm điểm chờ Tú.
+- Norton Park: 110 căn B2, B3 có giá từng căn, thắp sáng trên sa bàn, bản tính tự lấy giá theo mã. Căn khác giữ giá tham khảo.
+- SkySOLIS 34 căn; Artisan Park 30 căn (G9b.210 rời giỏ); Eaton Park 103 mã; The Marq 16 căn; Blanca City 22 căn tòa E8, E9.
+- Waterpoint 41 căn (The Aqua 38, Rivera 2 3 căn). Park Village, Rivera Nagomi và 163 căn The Global City đổi trạng thái thành `dot-truoc`: giữ giá đợt 04/12/2026 để tham khảo, không tính là đang mở bán.
+
 ## 2.121.4 · 24/12/2026 — Maps: bản vẽ Bến Lức, giao thông Tây Ninh, QĐ 4356 Long Thành, cụm trung tâm Đồng Nai
 - **Tú giao:** đưa bản vẽ Bến Lức lên Maps theo cách mở của TP.HCM, dùng bản vẽ địa giới Tây Ninh, và đưa cụm Đồng Nai theo đề xuất (tô theo xã, phường, hai nhóm Đã duyệt và Đang lập).
 - Ba lớp chồng cùng cách với tờ 16: Bến Lức QH-03, sơ đồ giao thông tỉnh Tây Ninh 1:100.000, sử dụng đất Khu đô thị hỗn hợp Long Thành (QĐ 4356). Khi bật bản vẽ, màu tô xã, phường tự tắt để không lẫn màu loại đất.

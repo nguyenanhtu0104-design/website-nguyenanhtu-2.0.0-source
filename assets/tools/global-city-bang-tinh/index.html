@@ -98,7 +98,7 @@ const q=new URLSearchParams(location.search);
 const st={k:0,ma:'',pt:0,tang:0,gia:0,mb:'dh'};
 const VC={lp:'#c47834',kenh:'#2c80be',tp:'#469650'};
 $('ky').value=B.homNay();
-$('sub').textContent='Giỏ hàng chung MY ERA ngày '+dmy(CS.capNhat)+' · '+CH.can.length+' căn có đủ thông tin';
+$('sub').textContent='Giá tham khảo đợt '+dmy(CH.capNhat)+' · '+CH.can.length+' căn · cần hỏi lại tình trạng từng căn';
 function khuBtn(){$('khu').innerHTML=KHU.map((k,i)=>`<button class="opt${i===st.k?' on':''}" data-k="${i}">${k[1]} · ${k[0]==='ct2'?CT.can.length+' mã căn':CH.can.filter(c=>k[3].includes(c.phanKhu)).length+' căn'}</button>`).join('');}
 function canSel(){$('ct2x').style.display=isCt2()?'':'none';$('gia').parentElement.style.display=$('loai').parentElement.style.display=isCt2()?'none':'';
  if(isCt2()){const og=(n,t)=>`<optgroup label="${t}">`+CT.can.filter(c=>c.nhom===n).map(c=>`<option value="${c.id}"${c.id===st.ma?' selected':''}>${c.ch} · ${TL[c.loai]} · ${String(c.thongThuy).replace('.',',')} m² TT · ${esc(CT.view[c.view].replace('View ',''))}</option>`).join('')+'</optgroup>';

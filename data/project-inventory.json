@@ -3,15 +3,15 @@
     "saBan": "nam-mekong",
     "saBanTrang": "nam-mekong.html#artisan",
     "anhSaBan": "nam-mekong/anh-artisan",
-    "primaryCount": 32,
+    "primaryCount": 30,
     "secondaryCount": null,
-    "meanAskingVnd": 15948113846,
+    "meanAskingVnd": 14799755162,
     "inventoryUrl": null,
     "updatedAt": null,
-    "snapshotDate": "2026-11-17",
+    "snapshotDate": "2026-12-24",
     "nenTang": "tp-moi-binh-duong",
     "quyDaiLy": 108,
-    "ghiChu": "Dựng chung sa bàn Thành phố mới với Nam Mekong Grand Plaza: 292 lô theo mặt bằng phân lô trên ảnh vệ tinh; quỹ đại lý 108 căn (còn 56) theo bảng tính 17/11/2026."
+    "ghiChu": "Dựng chung sa bàn Thành phố mới với Nam Mekong Grand Plaza: 292 lô theo mặt bằng phân lô trên ảnh vệ tinh; quỹ đại lý 108 mã, 30 căn đang mở bán ngày 24/12/2026."
   },
   "blanca-city": {
     "saBan": "casa-blanca",
@@ -168,24 +168,24 @@
   "norton-park": {
     "saBan": "norton-park-sa-ban",
     "saBanTrang": "index.html",
-    "primaryCount": null,
+    "primaryCount": 110,
     "secondaryCount": null,
     "meanAskingVnd": null,
     "inventoryUrl": null,
-    "updatedAt": "2026-12-16",
-    "snapshotDate": "2026-12-16",
-    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: 645 căn phân khu B (B1, B2, B3), B2 theo giá trung bình dự kiến 13/12/2026, B1 và B3 theo giá rumor; chưa có tình trạng còn/đã bán từng căn."
+    "updatedAt": "2026-12-24",
+    "snapshotDate": "2026-12-24",
+    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: 645 căn phân khu B. 110 căn tòa B2, B3 đang mở bán có giá từng căn (24/12/2026); căn còn lại dùng giá trung bình dự kiến hoặc giá thị trường tham khảo."
   },
   "skysolis": {
     "saBan": "skysolis-sa-ban",
     "saBanTrang": "index.html",
-    "primaryCount": 30,
+    "primaryCount": 34,
     "secondaryCount": null,
     "meanAskingVnd": null,
     "inventoryUrl": null,
-    "updatedAt": "2026-11-11",
-    "snapshotDate": "2026-11-11",
-    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: 1.081 căn ba tháp; 30 căn rổ hàng chung CSBH 11/11/2026 thắp sáng, có giá và phiếu tính giá."
+    "updatedAt": "2026-12-24",
+    "snapshotDate": "2026-12-24",
+    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: 1.081 căn ba tháp; 34 căn đang mở bán ngày 24/12/2026 thắp sáng, có giá và phiếu tính giá."
   },
   "setia-edenia": {
     "saBan": "vung-binh-duong",
@@ -231,13 +231,13 @@
   "water-point": {
     "saBan": "waterpoint-sa-ban",
     "saBanTrang": "index.html",
-    "primaryCount": 72,
+    "primaryCount": 38,
     "secondaryCount": null,
-    "meanAskingVnd": 22474258668,
+    "meanAskingVnd": 24968697105,
     "inventoryUrl": null,
-    "updatedAt": "2026-12-04",
-    "snapshotDate": "2026-12-04",
-    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: lô biệt thự The Aqua (49) và Park Village (96) dựng theo đường bao trên ảnh flycam của ERA, Rivera Nagomi (143 lô) theo mặt bằng tổng thể của chủ đầu tư, khớp ảnh vệ tinh; 72 căn ERA phân phối đang mở bán (The Aqua 38, Park Village 21, Rivera Nagomi 13 theo rổ hàng MY ERA 04/12/2026), giá gồm VAT chưa gồm phí bảo trì; phiếu tính giá theo TB 479/2026 (02/11/2026), CSBH Park Village 02/12/2026 và CSBH Rivera Nagomi A62/2026 (06/10/2026)."
+    "updatedAt": "2026-12-24",
+    "snapshotDate": "2026-12-24",
+    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: lô biệt thự The Aqua (49) và Park Village (96) dựng theo đường bao trên ảnh flycam của ERA, Rivera Nagomi (143 lô) theo mặt bằng tổng thể của chủ đầu tư, khớp ảnh vệ tinh; The Aqua 38 căn đang mở bán (24/12/2026); Park Village 21 và Rivera Nagomi 13 căn giữ giá đợt 04/12/2026 để tham khảo, giá gồm VAT chưa gồm phí bảo trì; phiếu tính giá theo TB 479/2026 (02/11/2026), CSBH Park Village 02/12/2026 và CSBH Rivera Nagomi A62/2026 (06/10/2026)."
   },
   "the-gio-riverside": {
     "saBan": "the-gio-sa-ban",
@@ -253,13 +253,13 @@
   "global-city": {
     "saBan": "global-city-sa-ban",
     "saBanTrang": "index.html",
-    "primaryCount": 163,
+    "primaryCount": null,
     "secondaryCount": null,
     "meanAskingVnd": null,
     "inventoryUrl": "/assets/tools/global-city-bang-tinh/",
     "updatedAt": null,
     "snapshotDate": "2026-12-04",
-    "ghiChu": "Sa bàn toàn khu The Global City: Masteri Cosmo Central (CT4), Masteri Park Place (CT5), LUMIÈRE Midtown (CT7), Masteri Grand View (CT8, CT9) dựng khối theo ảnh vệ tinh và phối cảnh tổng thể; SOHO, SOLA, TTTM, CT1–CT3, CT6 khối minh hoạ. 163/165 căn giỏ hàng chung MY ERA (04/12/2026) thắp sáng, phiếu tính giá 3 phương thức mỗi phân khu. Sơ đồ vị trí căn minh hoạ, chưa có layout chính thức."
+    "ghiChu": "Sa bàn toàn khu The Global City: Masteri Cosmo Central (CT4), Masteri Park Place (CT5), LUMIÈRE Midtown (CT7), Masteri Grand View (CT8, CT9) dựng khối theo ảnh vệ tinh và phối cảnh tổng thể; SOHO, SOLA, TTTM, CT1–CT3, CT6 khối minh hoạ. 163 căn có giá tham khảo đợt 04/12/2026, không còn trong rổ ERA ngày 24/12/2026; phiếu tính giá 3 phương thức mỗi phân khu. Sơ đồ vị trí căn minh hoạ, chưa có layout chính thức."
   },
   "sarene-sala": {
     "nenTang": "thu-thiem",
@@ -362,7 +362,7 @@
     "meanAskingVnd": null,
     "inventoryUrl": null,
     "updatedAt": null,
-    "snapshotDate": "2026-12-04",
+    "snapshotDate": "2026-12-24",
     "saBan": "waterpoint-sa-ban",
     "saBanTrang": "index.html",
     "ghiChu": "Sa bàn chung Waterpoint. Số căn đã được tính trong dự án mẹ."

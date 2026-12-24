@@ -1237,19 +1237,20 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/do-thi-sinh-thai-phia-dong.html",
     "relatedArticles": [
       "vinhomes-grand-park",
-      "dong-tang-long"
+      "dong-tang-long",
+      "the-gio-heights"
     ],
     "seoTitle": "Đô Thị Sinh Thái Phía Đông — Ven sông Đồng Nai · Long Phước · đại học mở rộng · Vành đai 3",
     "seoDescription": "Bài dẫn phân tích tiềm năng đầu tư của vùng đang được biên soạn. Danh sách dự án chọn lọc bên dưới.",
     "ogImage": "assets/images/og/do-thi-sinh-thai-phia-dong.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#c89540",
-    "searchKeywords": "Đô Thị Sinh Thái Phía Đông Ven sông Đồng Nai · Long Phước · đại học mở rộng · Vành đai 3 Vinhomes Grand Park Đông Tăng Long",
+    "searchKeywords": "Đô Thị Sinh Thái Phía Đông Ven sông Đồng Nai · Long Phước · đại học mở rộng · Vành đai 3 Vinhomes Grand Park Đông Tăng Long The Gió Heights",
     "legacy": {
       "source": "v57",
       "panelId": "zone_sinhthai_dong"
@@ -1754,7 +1755,7 @@
     "thumbnail": "skysolis/28",
     "heroImage": "skysolis/28",
     "publishedDate": "2026-10-02",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/skysolis.html",
     "relatedArticles": [
@@ -2673,7 +2674,7 @@
     "thumbnail": "the-marq/01",
     "heroImage": "the-marq/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-marq.html",
     "relatedArticles": [],
@@ -2846,8 +2847,8 @@
         "l": "km kênh đào nhạc nước"
       },
       {
-        "n": "165",
-        "l": "căn đang mở bán · 12/2026"
+        "n": "4",
+        "l": "phân khu cao tầng đã mở bán"
       }
     ]
   },
@@ -2980,6 +2981,14 @@
       "panelId": "eaton"
     },
     "facts": [
+      {
+        "n": "1.980",
+        "l": "căn hộ · 6 tháp"
+      },
+      {
+        "n": "3,76 ha",
+        "l": "diện tích khu đất"
+      },
       {
         "n": "~500 m",
         "l": "đến ga theo hồ sơ"
@@ -3429,11 +3438,12 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/an-gia-group.html",
     "relatedArticles": [
-      "the-gio-riverside"
+      "the-gio-riverside",
+      "the-gio-heights"
     ],
     "seoTitle": "An Gia Group: Chủ Đầu Tư Nhà Ở Giá Trị Thực",
     "seoDescription": "An Gia Group là chủ đầu tư Việt Nam tập trung vào phân khúc affordable-to-mid market — \"nhà cho người Việt thực sự cần\".",
@@ -9231,5 +9241,59 @@
       "poster": "assets/clips/du-an/savila-sala.webp"
     },
     "stage": "dang"
+  },
+  {
+    "id": "the_gio_heights",
+    "slug": "the-gio-heights",
+    "status": "published",
+    "title": "The Gió Heights",
+    "subtitle": "Ven sông Đồng Nai · Bùi Hữu Nghĩa · Biên Hòa",
+    "icon": "🌬️",
+    "category": "du-an-chon-loc",
+    "parent": "do-thi-sinh-thai-phia-dong",
+    "tags": [
+      "du-an-chon-loc",
+      "do-thi-sinh-thai-phia-dong",
+      "an-gia",
+      "can-ho",
+      "ven-song"
+    ],
+    "description": "The Gió Heights của An Gia bên sông Đồng Nai, Biên Hòa: 2 tháp 30 tầng, 922 căn hộ, dự kiến ra mắt quý I/2027 và những điều cần hỏi trước khi giữ chỗ.",
+    "thumbnail": "the-gio-heights/01",
+    "heroImage": "the-gio-heights/01",
+    "publishedDate": "2026-12-24",
+    "updatedDate": "2026-12-24",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/the-gio-heights.html",
+    "relatedArticles": [
+      "an-gia-group",
+      "the-gio-riverside",
+      "do-thi-sinh-thai-phia-dong"
+    ],
+    "seoTitle": "The Gió Heights Biên Hòa: Vị Trí, Quy Mô, Tiến Độ",
+    "seoDescription": "The Gió Heights của An Gia bên sông Đồng Nai, Biên Hòa: 2 tháp 30 tầng, 922 căn hộ, dự kiến ra mắt quý I/2027 và những điều cần hỏi trước khi giữ chỗ.",
+    "ogImage": "assets/images/og/the-gio-heights.jpg",
+    "section": "🏛️ Dự Án Chọn Lọc",
+    "accent": "#b05040",
+    "searchKeywords": "The Gió Heights Gio Height River Collection An Gia Dream Home Hóa An Bùi Hữu Nghĩa phường Biên Hòa Đồng Nai Hóa An căn hộ ven sông Đồng Nai 922 căn hộ 30 tầng Hòa Bình ra mắt quý I/2027",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "~1 ha",
+        "l": "khu đất · ven sông"
+      },
+      {
+        "n": "2 tháp",
+        "l": "30 tầng · 2 hầm"
+      },
+      {
+        "n": "922",
+        "l": "căn hộ · 9 shophouse"
+      },
+      {
+        "n": "Q1/2027",
+        "l": "dự kiến ra mắt"
+      }
+    ]
   }
 ]
