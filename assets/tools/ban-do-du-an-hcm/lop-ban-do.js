@@ -16,15 +16,16 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  book('HCM');
  for(const b of places)b.onclick=()=>{
   if(b.getAttribute('aria-pressed')==='true')return;
-  for(const id of ['qh-on','t-on','h-on','sh-ben-luc','sh-giao-thong','sh-long-thanh']){
+  for(const id of ['qh-on','t-on','h-on']){
    const box=document.getElementById(id);if(box.checked)box.click();
   }
+  natSheets.off();
   line.checked=false;area.value='';chosen=tnChoice='';book(b.dataset.place);update(false);
  };
  const pane=map.createPane('natRegions');pane.style.zIndex=355;
  const pen=L.svg({pane:'natRegions'});
  let cards={},points=[],active=[],regions,loading;
- const read=async file=>{const r=await fetch(file+'.json?v=2.121.4');if(!r.ok)throw Error(file);return r.json()};
+ const read=async file=>{const r=await fetch(file+'.json?v=2.124.0');if(!r.ok)throw Error(file);return r.json()};
  function cover(id){
   const c=cards[id];return c?'<a href="/cam-nang/'+esc(id)+'/"><img class="nat-cover" src="'+esc(c.image)+'" alt="'+esc(c.caption+' · '+c.name)+'"></a><small>'+esc(c.caption)+'</small>':'';
  }
@@ -115,7 +116,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  $('lt').onclick=()=>switchDN('LT');
  $('allDN').onclick=()=>switchDN('DN');
  $('cc').onclick=()=>switchDN('CC');
- document.addEventListener('click',e=>{const b=e.target.closest('.sheetGo');if(!b)return;const c=document.getElementById('sh-'+b.dataset.go);map.closePopup();closeSide();if(c.checked)c.checked=false;c.click()});
+ document.addEventListener('click',e=>{const b=e.target.closest('.sheetGo');if(!b)return;map.closePopup();closeSide();natSheets.open(b.dataset.go)});
  $('exit').onclick=()=>{chosen='';area.value='';update(false)};
  $('reset').onclick=()=>{chosen='';update(true)};
  $('related').onchange=()=>update(false);
@@ -407,7 +408,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
     book(isTN()?'TN':isDN()?'DN':'HCM');showTab('quy-hoach');
    }
    const sheet=(params.get('sheet')||'').split(',')[0];
-   if(sheet&&!area.value){book(sheet==='long-thanh'?'DN':'TN');showTab('quy-hoach')}
+   if(natSheets.place(sheet)&&!area.value){book(natSheets.place(sheet));showTab('quy-hoach')}
    if(params.has('shade'))$('alpha').value=params.get('shade');
    refresh(!params.has('view')&&(!!area.value||line.checked));
   }catch(e){$('total').textContent='Chưa tải được hồ sơ. Vui lòng tải lại.';console.error(e)}

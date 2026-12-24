@@ -1,5 +1,14 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.124.0 · 24/12/2026 — Maps: 22 bản vẽ quy hoạch gắn tọa độ cho TP.HCM, Đồng Nai, Tây Ninh
+- **Tú giao:** đưa Nhơn Trạch và Long Tân lên Maps, tìm thêm bản vẽ tương tự, rà các tờ TP.HCM đã có tọa độ chưa rồi chồng lên Maps như Bến Lức.
+- Danh mục chung `assets/tools/ban-do-du-an-hcm/ban-ve.js`: mỗi khu vực một ô chọn bản vẽ, một nút bật, một thanh độ rõ. Mỗi lúc chỉ hiện một bản vẽ. Ô ảnh mới cỡ 1024 px để giảm số file.
+- TP.HCM: thêm tờ 06, 07, 08, 09, 10, 11, 12, 14, 15, dùng lại phép nắn của tờ 16 (cùng khung vẽ). Các tờ 01–05 và 18–25 là sơ đồ vị trí, hiện trạng, nhiều hình nhỏ hoặc biểu đồ nên không chồng.
+- Đồng Nai: Nhơn Trạch (quy hoạch chung 2016, ghi rõ bản cũ), Long Tân (đang lập), Đại Phước 2 (QĐ 4410), Phước An 1 (QĐ 1880), Long Thành thương mại dịch vụ (QĐ 2878), phường Biên Hòa (đang lấy ý kiến).
+- Tây Ninh: sử dụng đất 2030, tổ chức không gian, đô thị nông thôn, khu cụm công nghiệp. **Thay sơ đồ giao thông:** tệp cũ là bản dự thảo tạo tháng 12/2025, nay dùng bản có dấu tỉnh công bố 01/10/2026.
+- Tây Ninh thêm 8 quyết định (Mộc Hóa, Hậu Thạnh, Nhơn Ninh, Tân Đông, Ninh Điền, Thạnh Phước, Thuận Mỹ, Vàm Cỏ), bổ sung PDF cho Hòa Hội và Nhơn Hòa Lập: 27 hồ sơ.
+- Cụm trung tâm Đồng Nai: 12 đồ án, 6 đã duyệt và 6 đang lập.
+
 ## 2.123.0 · 24/12/2026 — Setia Edenia có bài (mục 01–02)
 - **Tú chốt:** chỉ đăng giá 20 căn nhóm A (đủ điều kiện bán); căn nhóm B chờ quý II/2027. Bàn giao ghi dự kiến quý I/2028.
 - `setia-edenia` chuyển từ `stub` sang `published`: quy mô, tiến độ, mặt bằng tầng, 5 mẫu căn, giá từng căn nhóm A, phương thức thanh toán, tiện ích, hỏi đáp, 12 ảnh. Góc nhìn và chấm điểm chờ Tú.
