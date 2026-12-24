@@ -1,6 +1,6 @@
 {
  "note": "URL đã xuất bản (có trong sitemap) — không được mất hoặc đổi canonical nếu không có redirect 301 trong data/redirects.json. Chỉ cập nhật bằng: node scripts/check-dist.mjs --write-lock",
- "count": 158,
+ "count": 159,
  "urls": {
   "/": "https://nguyenanhtu.vn/",
   "/nguyen-anh-tu/": "https://nguyenanhtu.vn/nguyen-anh-tu/",
@@ -87,6 +87,7 @@
   "/cam-nang/imperia-sensa-park/": "https://nguyenanhtu.vn/cam-nang/imperia-sensa-park/",
   "/cam-nang/norton-park/": "https://nguyenanhtu.vn/cam-nang/norton-park/",
   "/cam-nang/skysolis/": "https://nguyenanhtu.vn/cam-nang/skysolis/",
+  "/cam-nang/setia-edenia/": "https://nguyenanhtu.vn/cam-nang/setia-edenia/",
   "/cam-nang/salasia-phu-my/": "https://nguyenanhtu.vn/cam-nang/salasia-phu-my/",
   "/cam-nang/altus-city/": "https://nguyenanhtu.vn/cam-nang/altus-city/",
   "/cam-nang/the-alto/": "https://nguyenanhtu.vn/cam-nang/the-alto/",

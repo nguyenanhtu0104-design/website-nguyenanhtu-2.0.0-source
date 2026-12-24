@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.123.0 · 24/12/2026 — Setia Edenia có bài (mục 01–02)
+- **Tú chốt:** chỉ đăng giá 20 căn nhóm A (đủ điều kiện bán); căn nhóm B chờ quý II/2027. Bàn giao ghi dự kiến quý I/2028.
+- `setia-edenia` chuyển từ `stub` sang `published`: quy mô, tiến độ, mặt bằng tầng, 5 mẫu căn, giá từng căn nhóm A, phương thức thanh toán, tiện ích, hỏi đáp, 12 ảnh. Góc nhìn và chấm điểm chờ Tú.
+- Cập nhật nhãn ở vùng Đại lộ Bình Dương, Maps và sa bàn vùng.
+
 ## 2.122.0 · 24/12/2026 — The Gió Heights, rổ hàng 24/12/2026
 - **Tú giao:** đối chiếu dự án chọn lọc với hồ sơ đại lý, thêm The Gió Heights (có sao, vùng Đô Thị Sinh Thái Phía Đông), cập nhật rổ hàng 8 dự án.
 - **Tú chốt số liệu vênh:** The Gió Heights 922 căn hộ, bàn giao ghi chưa công bố; Nam Mekong 30 tầng; Upper East 90–180 m²; Salacia 12/2028; The Gió Riverside quý I/2028.

@@ -1794,35 +1794,58 @@
   {
     "id": "setia_edenia",
     "slug": "setia-edenia",
-    "status": "stub",
+    "status": "published",
     "title": "Setia Edenia",
-    "subtitle": "Đại lộ Bình Dương (QL13) · Đang cập nhật",
+    "subtitle": "S P Setia · Trong khu EcoXuân · Lái Thiêu",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "truc-quoc-lo-13",
     "tags": [
       "du-an-chon-loc",
       "truc-quoc-lo-13",
-      "dang-cap-nhat"
+      "s-p-setia",
+      "can-ho"
     ],
-    "description": "Phân tích chi tiết về dự án Setia Edenia đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Setia Edenia trong khu EcoXuân, Lái Thiêu: 852 căn hộ, 3 tháp, giá 20 căn ký hợp đồng được ngay, phương thức thanh toán và mốc nhận nhà dự kiến quý I/2028.",
+    "thumbnail": "setia-edenia/01",
+    "heroImage": "setia-edenia/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/setia-edenia.html",
-    "relatedArticles": [],
-    "seoTitle": "Setia Edenia — Đại lộ Bình Dương (QL13)",
-    "seoDescription": "Phân tích chi tiết về dự án Setia Edenia đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "truc-quoc-lo-13",
+      "skysolis",
+      "norton-park"
+    ],
+    "seoTitle": "Setia Edenia Lái Thiêu: Giá, Pháp Lý, Tiến Độ 2026",
+    "seoDescription": "Setia Edenia trong khu EcoXuân, Lái Thiêu: 852 căn hộ, 3 tháp, giá 20 căn ký hợp đồng được ngay, phương thức thanh toán và mốc nhận nhà dự kiến quý I/2028.",
     "ogImage": "assets/images/og/setia-edenia.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Setia Edenia Đại lộ Bình Dương (QL13) Trục Quốc Lộ 13 QL13",
+    "searchKeywords": "Setia Edenia Setia Gardens Residences S P Setia Setia Lái Thiêu EcoXuân Eco Xuân Lái Thiêu Đại lộ Bình Dương Quốc lộ 13 QL13 Azalea Begonia Camellia 852 căn hộ 13 shophouse studio 1PN 2PN 3PN giá bán pháp lý nhóm A nhóm B phương thức thanh toán bàn giao quý I/2028 metro ga C10",
     "legacy": {
       "source": "v57",
       "panelId": "setia_edenia"
-    }
+    },
+    "facts": [
+      {
+        "n": "852",
+        "l": "căn hộ · 13 shophouse"
+      },
+      {
+        "n": "3 tháp",
+        "l": "27–28 tầng · 1 hầm"
+      },
+      {
+        "n": "8.629",
+        "l": "m² đất · mật độ 40%"
+      },
+      {
+        "n": "Q1/2028",
+        "l": "bàn giao dự kiến"
+      }
+    ]
   },
   {
     "id": "habitat_ql13",
