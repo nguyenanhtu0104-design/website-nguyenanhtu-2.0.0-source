@@ -1,0 +1,731 @@
+{
+ "capNhat": "2026-11-19",
+ "khu": {
+  "t3": {
+   "ten": "Palm River · tháp T3",
+   "ma": "Thông báo ưu đãi ngày 19/11/2026",
+   "tu": "2026-11-19",
+   "tieuDe": "PALM RIVER",
+   "banTinh": "/assets/tools/palm-river-bang-tinh/",
+   "nguon": "Chương trình ưu đãi Palm River ngày 19/11/2026, áp dụng đến khi có thông báo thay thế.",
+   "ghiGia": "Giá niêm yết theo rổ ERA ngày 24/12/2026, trước các ưu đãi có điều kiện.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 0
+   },
+   "dotTuKy": true,
+   "hdmbSau": 92,
+   "nhanNha": "2028-12-31",
+   "banGiao": "2028-12-31",
+   "htls": {
+    "tyLeVay": 0.75,
+    "thang": 24,
+    "den": "2028-12-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Ưu đãi có điều kiện, chưa trừ trong phiếu này: khách hàng thân thiết 1%, mua từ 2 căn 0,5%, từ 3 căn 1%, từ 5 căn 1,5%.",
+    "Duplex, penthouse có thêm ưu đãi đăng ký sớm 1%. Shoplot có ưu đãi riêng tối đa 2,5%.",
+    "Phương án vay: ngân hàng cho vay tối đa 75%, lãi suất 0% trong 24 tháng từ lần giải ngân đầu nhưng không quá ngày bàn giao, phần được hỗ trợ lãi tối đa 55%. Ân hạn gốc 36–60 tháng.",
+    "Lịch giả định ký hợp đồng mua bán sau ký thỏa thuận 3 tháng, bàn giao cuối quý IV/2028."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "btPt": 0,
+     "ten": "Chuẩn",
+     "phu": "10% khi ký, 60% theo bảy đợt 3 tháng, 25% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Chuẩn",
+       "tyLe": 0.11,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 11% · 10% khi ký · 60% trong bảy đợt · 25% khi bàn giao"
+    },
+    {
+     "id": "dacbiet",
+     "btPt": 1,
+     "ten": "Đặc biệt",
+     "phu": "30% trước bàn giao, 65% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Đặc biệt",
+       "tyLe": 0.065,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "dacbiet",
+     "tom": "Chiết khấu 6,5% · 30% trước bàn giao · 65% khi bàn giao"
+    },
+    {
+     "id": "dacbiet2",
+     "btPt": 1,
+     "ten": "Đặc biệt",
+     "phu": "10% khi ký, bốn đợt 5%, 65% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Đặc biệt",
+       "tyLe": 0.065,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "dacbiet2",
+     "tom": "Chiết khấu 6,5% · 10% khi ký · bốn đợt 5% · 65% khi bàn giao"
+    },
+    {
+     "id": "vay",
+     "btPt": 2,
+     "ten": "Vay ngân hàng",
+     "phu": "Tự có 10% khi ký, ngân hàng giải ngân 55%, hỗ trợ lãi đến 24 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 25% · ngân hàng đến 75% · hỗ trợ lãi đến 24 tháng"
+    },
+    {
+     "id": "nhanh",
+     "btPt": 3,
+     "ten": "Nhanh",
+     "phu": "70% khi ký, 25% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Nhanh",
+       "tyLe": 0.13,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Chiết khấu 13% · 70% khi ký · 25% khi bàn giao"
+    },
+    {
+     "id": "nhanh1",
+     "btPt": 3,
+     "ten": "Nhanh 1",
+     "phu": "50% khi ký, 45% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Nhanh 1",
+       "tyLe": 0.13,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh1",
+     "tom": "Chiết khấu 13% · 50% khi ký · 45% khi bàn giao"
+    },
+    {
+     "id": "nhanh2",
+     "btPt": 3,
+     "ten": "Nhanh 2",
+     "phu": "70% khi ký, 25% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Nhanh 2",
+       "tyLe": 0.15,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Chiết khấu 15% · 70% khi ký · 25% khi bàn giao"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 183
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 274
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 366
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 457
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 548
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 639
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 731
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "dacbiet": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 183
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 366
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "dacbiet2": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 183
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 366
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 548
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 731
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.55,
+      "sauHdmb": 1,
+      "ghi": "khi ký HĐMB"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.15,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.15
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "theo": "banGiao",
+      "ghi": "khi có giấy chứng nhận"
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.65,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh1": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  },
+  "t4": {
+   "ten": "Palm River · tháp T4",
+   "ma": "Thông báo ưu đãi ngày 19/11/2026",
+   "tu": "2026-11-19",
+   "tieuDe": "PALM RIVER",
+   "banTinh": "/assets/tools/palm-river-bang-tinh/",
+   "nguon": "Chương trình ưu đãi Palm River ngày 19/11/2026, áp dụng đến khi có thông báo thay thế.",
+   "ghiGia": "Giá niêm yết theo rổ ERA ngày 24/12/2026, trước các ưu đãi có điều kiện.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 0
+   },
+   "dotTuKy": true,
+   "hdmbSau": 92,
+   "nhanNha": "2028-12-31",
+   "banGiao": "2028-12-31",
+   "htls": {
+    "tyLeVay": 0.75,
+    "thang": 24,
+    "den": "2028-12-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Ưu đãi có điều kiện, chưa trừ trong phiếu này: khách hàng thân thiết 1%, mua từ 2 căn 0,5%, từ 3 căn 1%, từ 5 căn 1,5%.",
+    "Duplex, penthouse có thêm ưu đãi đăng ký sớm 1%. Shoplot có ưu đãi riêng tối đa 2,5%.",
+    "Phương án vay: ngân hàng cho vay tối đa 75%, lãi suất 0% trong 24 tháng từ lần giải ngân đầu nhưng không quá ngày bàn giao, phần được hỗ trợ lãi tối đa 55%. Ân hạn gốc 36–60 tháng.",
+    "Lịch giả định ký hợp đồng mua bán sau ký thỏa thuận 3 tháng, bàn giao cuối quý IV/2028."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "btPt": 0,
+     "ten": "Chuẩn",
+     "phu": "10% khi ký, 60% theo bảy đợt 3 tháng, 25% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Chuẩn",
+       "tyLe": 0.11,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 11% · 10% khi ký · 60% trong bảy đợt · 25% khi bàn giao"
+    },
+    {
+     "id": "dacbiet",
+     "btPt": 1,
+     "ten": "Đặc biệt",
+     "phu": "30% trước bàn giao, 65% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Đặc biệt",
+       "tyLe": 0.065,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "dacbiet",
+     "tom": "Chiết khấu 6,5% · 30% trước bàn giao · 65% khi bàn giao"
+    },
+    {
+     "id": "dacbiet2",
+     "btPt": 1,
+     "ten": "Đặc biệt",
+     "phu": "10% khi ký, bốn đợt 5%, 65% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Đặc biệt",
+       "tyLe": 0.065,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "dacbiet2",
+     "tom": "Chiết khấu 6,5% · 10% khi ký · bốn đợt 5% · 65% khi bàn giao"
+    },
+    {
+     "id": "vay",
+     "btPt": 2,
+     "ten": "Vay ngân hàng",
+     "phu": "Tự có 10% khi ký, ngân hàng giải ngân 55%, hỗ trợ lãi đến 24 tháng",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 25% · ngân hàng đến 75% · hỗ trợ lãi đến 24 tháng"
+    },
+    {
+     "id": "nhanh",
+     "btPt": 3,
+     "ten": "Nhanh",
+     "phu": "70% khi ký, 25% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Nhanh",
+       "tyLe": 0.13,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Chiết khấu 13% · 70% khi ký · 25% khi bàn giao"
+    },
+    {
+     "id": "nhanh1",
+     "btPt": 3,
+     "ten": "Nhanh 1",
+     "phu": "50% khi ký, 45% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Nhanh 1",
+       "tyLe": 0.13,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh1",
+     "tom": "Chiết khấu 13% · 50% khi ký · 45% khi bàn giao"
+    },
+    {
+     "id": "nhanh2",
+     "btPt": 3,
+     "ten": "Nhanh 2",
+     "phu": "70% khi ký, 25% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương án Nhanh 2",
+       "tyLe": 0.15,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Chiết khấu 15% · 70% khi ký · 25% khi bàn giao"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 183
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 274
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 366
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 457
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 548
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 639
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 731
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "dacbiet": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 183
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 366
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "dacbiet2": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 183
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 366
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 548
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 731
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.55,
+      "sauHdmb": 1,
+      "ghi": "khi ký HĐMB"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.15,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.15
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "theo": "banGiao",
+      "ghi": "khi có giấy chứng nhận"
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.65,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh1": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký thỏa thuận"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngay": 92,
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  }
+ }
+}

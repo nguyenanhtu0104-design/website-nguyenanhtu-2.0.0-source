@@ -81,20 +81,6 @@ export function catalog(slug,p,json,rd){
       plan:pt?key:null,x:pt?100*pt.x/m.w:undefined,y:pt?100*pt.y/m.h:undefined,sample:true});
   }
   book.scope='Tháp B, C, D · 30 mã trong giỏ và 2 căn mẫu. Căn hai tầng chỉ có mẫu thiết kế tham khảo.';
- }else if(slug==='palm-river'){
-  const groups=constant('GM'),pu=constant('PU'),imgs=constant('PLANIMG'),layouts=constant('UNITS'),prices=constant('PRICED');
-  for(const [key,grp] of Object.entries(groups)){
-   plans[key]={img:imgs[key],title:grp.name};
-   const floors=grp.floors.flatMap(n=>n===12?[n,'12A','12S']:[n]);
-   for(const f of floors)for(const [i,[type,g,n,x,y,g2,n2]] of Object.entries(pu[key])){
-    if(!/^\d+$/.test(i))continue;
-    const ma=[grp.tw,String(f).padStart(2,'0'),i.padStart(2,'0')].join('-'),sale=prices.find(a=>a.c===ma);
-    const lay=layouts.find(a=>a.name===type);
-    rows.push({ma,toa:grp.tw,tang:String(f),so:i,loai:type,plan:key,x,y,layout:lay?.img,sample:true,
-      g:sale?.g??+(g+(g2||0)).toFixed(2),n:sale?.s??+(n+(n2||0)).toFixed(2),gia:sale?.ex});
-   }
-  }
-  book.scope='Tháp T3 và T4. Duplex dùng mã tầng dưới. Giá chỉ có cho các mã trong bảng giá mẫu.';
  }else if(slug==='celesta-gold'){
   for(const [key,pts] of Object.entries(constant('PLAN'))){
    plans[key]={img:img('mat-bang-tang-'+(key==='4'?'4':'5-24')+'.webp'),title:key==='4'?'Tầng 4':'Tầng 5–24'};

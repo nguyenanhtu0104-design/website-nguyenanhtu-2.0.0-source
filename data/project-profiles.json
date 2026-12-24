@@ -867,7 +867,7 @@
         157.0
       ]
     ],
-    "price": "59 căn trong rổ ngày 24/12/2026. Giá niêm yết và lịch thanh toán của từng căn nằm trong bản tính.",
+    "price": "59 căn trong rổ ngày 24/12/2026. Mức dưới đây đã gồm VAT 10% và phí bảo trì 2%, trước chiết khấu.",
     "period": "2026-12-24",
     "payments": [
       [
@@ -896,7 +896,28 @@
     "calculator": "palm-river",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Mẫu căn và layout",
-    "plan": true
+    "plan": true,
+    "scene": "palm-river-sa-ban/index.html",
+    "stock": "palm-river-sa-ban",
+    "stockDate": "2026-12-24",
+    "groupBy": "loai",
+    "priceGroups": {
+      "SH": "Shoplot",
+      "2BR": "2 phòng ngủ",
+      "2BRL": "2 phòng ngủ đặc biệt",
+      "3BR": "3 phòng ngủ",
+      "DUP": "Duplex",
+      "PH": "Penthouse"
+    },
+    "typeNames": {
+      "2BR": "2 phòng ngủ",
+      "2BRL": "2 phòng ngủ đặc biệt",
+      "3BR": "3 phòng ngủ",
+      "3BRL": "3 phòng ngủ đặc biệt",
+      "DUP": "Duplex",
+      "PH": "Penthouse",
+      "SH": "Shoplot"
+    }
   },
   "celesta-gold": {
     "title": "Diện tích thông thủy",

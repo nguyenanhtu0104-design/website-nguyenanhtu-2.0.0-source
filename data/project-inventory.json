@@ -308,12 +308,15 @@
   "palm-river": {
     "timNha": true,
     "timNhaRegion": "vung-rach-chiec-truong-tho",
+    "saBan": "palm-river-sa-ban",
+    "saBanTrang": "index.html",
     "primaryCount": 59,
     "secondaryCount": null,
     "meanAskingVnd": null,
     "inventoryUrl": null,
     "updatedAt": "2026-12-24",
-    "snapshotDate": "2026-12-24"
+    "snapshotDate": "2026-12-24",
+    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: tháp T3, T4 dựng từ mặt bằng tầng; 59 căn trong rổ ngày 24/12/2026 thắp sáng hoặc có trong danh sách, có giá và phiếu tính giá. Shoplot, penthouse chưa có mặt bằng tầng."
   },
   "celesta-gold": {
     "timNha": true,

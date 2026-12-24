@@ -1,0 +1,204 @@
+{
+ "nguon": "Layout căn hộ của chủ đầu tư.",
+ "khu": {
+  "t3": [
+   {
+    "id": "2br-ba",
+    "loai": "2BR",
+    "mau": [
+     "2BR Ba"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR Ba",
+    "timTuong": 84.9,
+    "thongThuy": 76.3,
+    "anh": "layout/img-01.webp?v=2.127.0",
+    "w": 720,
+    "h": 689
+   },
+   {
+    "id": "2br-aa",
+    "loai": "2BR",
+    "mau": [
+     "2BR Aa"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR Aa",
+    "timTuong": 85.9,
+    "thongThuy": 77.3,
+    "anh": "layout/2br-aa.webp?v=2.127.0",
+    "w": 762,
+    "h": 728
+   },
+   {
+    "id": "2br-c1a",
+    "loai": "2BRL",
+    "mau": [
+     "2BR C1a"
+    ],
+    "ten": "2 phòng ngủ đặc biệt · mẫu 2BR C1a",
+    "timTuong": 120.2,
+    "thongThuy": 111.5,
+    "anh": "layout/img-04.webp?v=2.127.0",
+    "w": 720,
+    "h": 537
+   },
+   {
+    "id": "3br-aa",
+    "loai": "3BR",
+    "mau": [
+     "3BR Aa"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR Aa",
+    "timTuong": 125.3,
+    "thongThuy": 116.0,
+    "anh": "layout/3br-aa.webp?v=2.127.0",
+    "w": 1083,
+    "h": 730
+   },
+   {
+    "id": "3br-ba",
+    "loai": "3BR",
+    "mau": [
+     "3BR Ba"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR Ba",
+    "timTuong": 126.1,
+    "thongThuy": 116.2,
+    "anh": "layout/img-06.webp?v=2.127.0",
+    "w": 720,
+    "h": 475
+   },
+   {
+    "id": "dup-a",
+    "loai": "DUP",
+    "mau": [
+     "DUP A"
+    ],
+    "ten": "Duplex · mẫu DUP A",
+    "timTuong": 229.5,
+    "thongThuy": 209.7,
+    "anh": "layout/img-08.webp?v=2.127.0",
+    "w": 922,
+    "h": 520
+   }
+  ],
+  "t4": [
+   {
+    "id": "2br-ba",
+    "loai": "2BR",
+    "mau": [
+     "2BR Ba"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR Ba",
+    "timTuong": 84.9,
+    "thongThuy": 76.3,
+    "anh": "layout/img-01.webp?v=2.127.0",
+    "w": 720,
+    "h": 689
+   },
+   {
+    "id": "2br-aa",
+    "loai": "2BR",
+    "mau": [
+     "2BR Aa"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR Aa",
+    "timTuong": 85.9,
+    "thongThuy": 77.3,
+    "anh": "layout/2br-aa.webp?v=2.127.0",
+    "w": 762,
+    "h": 728
+   },
+   {
+    "id": "2br-b",
+    "loai": "2BRL",
+    "mau": [
+     "2BR B"
+    ],
+    "ten": "2 phòng ngủ đặc biệt · mẫu 2BR B",
+    "timTuong": 121.9,
+    "thongThuy": 111.3,
+    "anh": "layout/2br-b.webp?v=2.127.0",
+    "w": 967,
+    "h": 676
+   },
+   {
+    "id": "2br-c1a",
+    "loai": "2BRL",
+    "mau": [
+     "2BR C1a"
+    ],
+    "ten": "2 phòng ngủ đặc biệt · mẫu 2BR C1a",
+    "timTuong": 120.2,
+    "thongThuy": 111.5,
+    "anh": "layout/img-04.webp?v=2.127.0",
+    "w": 720,
+    "h": 537
+   },
+   {
+    "id": "3br-b1a",
+    "loai": "3BR",
+    "mau": [
+     "3BR B1a"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR B1a",
+    "timTuong": 126.1,
+    "thongThuy": 116.2,
+    "anh": "layout/img-06.webp?v=2.127.0",
+    "w": 720,
+    "h": 475
+   },
+   {
+    "id": "3br-c1a",
+    "loai": "3BRL",
+    "mau": [
+     "3BR C1a"
+    ],
+    "ten": "3 phòng ngủ đặc biệt · mẫu 3BR C1a",
+    "timTuong": 157.0,
+    "thongThuy": 144.8,
+    "anh": "layout/img-07.webp?v=2.127.0",
+    "w": 720,
+    "h": 439
+   },
+   {
+    "id": "dup-b",
+    "loai": "DUP",
+    "mau": [
+     "DUP B"
+    ],
+    "ten": "Duplex · mẫu DUP B",
+    "timTuong": 234.2,
+    "thongThuy": 215.0,
+    "anh": "layout/img-09.webp?v=2.127.0",
+    "w": 974,
+    "h": 520
+   },
+   {
+    "id": "dup-c",
+    "loai": "DUP",
+    "mau": [
+     "DUP C"
+    ],
+    "ten": "Duplex · mẫu DUP C",
+    "timTuong": 238.3,
+    "thongThuy": 219.3,
+    "anh": "layout/img-10.webp?v=2.127.0",
+    "w": 1064,
+    "h": 495
+   },
+   {
+    "id": "dup-d",
+    "loai": "DUP",
+    "mau": [
+     "DUP D"
+    ],
+    "ten": "Duplex · mẫu DUP D",
+    "timTuong": 301.6,
+    "thongThuy": 280.2,
+    "anh": "layout/img-11.webp?v=2.127.0",
+    "w": 1064,
+    "h": 483
+   }
+  ]
+ }
+}

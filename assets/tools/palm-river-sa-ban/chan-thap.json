@@ -1,0 +1,23 @@
+{
+ "nguon": "Khối tháp T3, T4 dựng từ đường nét căn trên mặt bằng tầng (diện tích khớp công bố trong 2%); vị trí theo sơ đồ khu đất trên bản vẽ, khớp vào hàng rào khu đất trên ảnh vệ tinh, tỷ lệ theo diện tích 1,89 ha và kích thước tháp. Sai lệch ước khoảng 3–5 m. Tháp T1, T2 lấy đường bao trên sơ đồ vị trí. Khối đế minh hoạ theo phối cảnh. Chiều cao chia đều theo 149,45 m, 36 tầng.",
+ "khoi": {
+  "t3": {
+   "tam": [
+    508.14,
+    265.82
+   ],
+   "rong": 48.09,
+   "cao": 22.66,
+   "xoay": -52.64
+  },
+  "t4": {
+   "tam": [
+    552.3,
+    307.33
+   ],
+   "rong": 51.62,
+   "cao": 22.82,
+   "xoay": -22.22
+  }
+ }
+}
