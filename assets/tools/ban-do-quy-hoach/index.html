@@ -61,7 +61,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
    const a=e.target.closest('a');if(!a)return;
    const url=new URL(a.href);
    if(url.origin===location.origin&&url.pathname.endsWith('/ban-do-du-an-hcm/')){
-    e.preventDefault();window.parent.postMessage({type:'open-map',layer:url.searchParams.get('region')||(url.searchParams.has('qh')?'16':'06')},location.origin)
+    e.preventDefault();window.parent.postMessage({type:'open-map',layer:url.searchParams.get('sheet')||url.searchParams.get('region')||(url.searchParams.has('qh')?'16':'06')},location.origin)
    }
   });
  }
@@ -85,6 +85,8 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
    h+='<section class="khu" id="'+esc(k.id)+'"><h2>'+esc(k.ten)+'</h2>'+(k.mo?'<div class="mo">'+esc(k.mo)+'</div>':'');
    if(k.id==='tay-ninh'){
     h+=file('../ban-do-du-an-hcm/tay-ninh/trich-2968.pdf','7 sơ đồ toàn tỉnh · Trích báo cáo QĐ 2968 · PDF');
+    h+=file('../ban-do-du-an-hcm/tay-ninh/giao-thong-tinh.pdf','Sơ đồ mạng lưới giao thông tỉnh · 1:100.000 · PDF')+file('../ban-do-du-an-hcm/?sheet=giao-thong','Maps · Chồng sơ đồ giao thông');
+    h+='<h3>Bến Lức · Bản vẽ quy hoạch chung</h3>'+file('../ban-do-du-an-hcm/tay-ninh/ben-luc-qh03.pdf','QH-03 · Sử dụng đất quy hoạch · PDF')+file('../ban-do-du-an-hcm/tay-ninh/ben-luc-qh05.jpg','QH-05 · Giao thông · Ảnh')+file('../ban-do-du-an-hcm/?sheet=ben-luc','Maps · Chồng bản vẽ QH-03')+'<p class="mo">Các tệp bản vẽ này để trống ô số và ngày quyết định. Đối chiếu với QĐ 24180 khi cần căn cứ pháp lý.</p>';
     h+='<h3>Quyết định theo địa bàn</h3>';
     for(const [url,label] of [["../ban-do-du-an-hcm/tay-ninh/24180.pdf", "Bến Lức · QĐ 24180 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/24114.pdf", "Cần Giuộc · QĐ 24114 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/23913.pdf", "Tân An · QĐ 23913 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/22872.pdf", "Thủ Thừa · QĐ 22872 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/22722.pdf", "Tân Thạnh · QĐ 22722 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/22721.pdf", "Tân Tây · QĐ 22721 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/21728.pdf", "Bình Hòa · QĐ 21728 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/21722.pdf", "Truông Mít · QĐ 21722 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/21721.pdf", "Hưng Điền · QĐ 21721 · PDF"], ["../ban-do-du-an-hcm/tay-ninh/23689.pdf", "Tân Lập · QĐ 23689 · PDF"], ["https://storage-vnportal.vnpt.vn/gov-lan/1/FileQuanTriTinTuc/21724_Q%C4%90-UBND_16-11-2026_QD-PD%20QHC%20TAN%20HOA.signed.pdf", "Tân Hòa · QĐ 21724 · PDF"], ["https://cdn.thuviennhadat.vn/upload/hinh-anh-bai-viet/2026/nhom2/NTTH/thang-04/17-04-2026/11830-QD-UBND.pdf", "Long Hựu · QĐ 11830 · PDF"]])h+=file(url,label);
     h+=file('../ban-do-du-an-hcm/?region=TN','Maps · 19 hồ sơ và nguồn công bố')+'</section>';return
@@ -93,6 +95,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:14
     h+=file('pdf/4079.pdf','QĐ 4079 · Phụ lục XXXIII · Danh mục bản đồ · PDF');
     h+=file('https://binhan.dongnai.gov.vn/vi/news/hoat-dong-chinh-quyen-nha-nuoc/xa-binh-an-to-chuc-lay-y-kien-nhan-dan-ve-de-an-thanh-lap-don-vi-hanh-chinh-gan-voi-hinh-thanh-khu-kinh-te-dac-biet-long-thanh-1748.html?download=1&id=0#page=1','Long Thành · Sơ đồ đề án lấy ý kiến · PDF nguồn');
     h+='<p class="mo">Phụ lục liệt kê các tờ bản đồ. Chưa có bản vẽ tổng thể gốc trong kho.</p>';
+    h+=file('https://dongnai.gov.vn/uploads/binhphuoc/news/2026_12/qh04-sdd-quyhoach-20261214t115132z-1-001.zip','Khu đô thị hỗn hợp Long Thành · QĐ 4356 · Bản vẽ QH04 (CAD)')+file('../ban-do-du-an-hcm/?sheet=long-thanh','Maps · Chồng bản vẽ QĐ 4356')+file('../ban-do-du-an-hcm/?region=CC','Maps · Cụm trung tâm Biên Hòa – Nhơn Trạch – Long Thành');
     h+=file('../ban-do-du-an-hcm/?region=DN','Maps · Phân vùng kinh tế – xã hội')+file('../ban-do-du-an-hcm/?region=LT','Maps · Đề án Long Thành')+'</section>';return
    }
    h+='<p class="mo">Chọn ảnh để phóng to và so sánh. PDF tra cứu được ghép từ ảnh bản đồ trên website.</p>';

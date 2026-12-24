@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.121.4 · 24/12/2026 — Maps: bản vẽ Bến Lức, giao thông Tây Ninh, QĐ 4356 Long Thành, cụm trung tâm Đồng Nai
+- **Tú giao:** đưa bản vẽ Bến Lức lên Maps theo cách mở của TP.HCM, dùng bản vẽ địa giới Tây Ninh, và đưa cụm Đồng Nai theo đề xuất (tô theo xã, phường, hai nhóm Đã duyệt và Đang lập).
+- Ba lớp chồng cùng cách với tờ 16: Bến Lức QH-03, sơ đồ giao thông tỉnh Tây Ninh 1:100.000, sử dụng đất Khu đô thị hỗn hợp Long Thành (QĐ 4356). Khi bật bản vẽ, màu tô xã, phường tự tắt để không lẫn màu loại đất.
+- Sai lệch so với địa giới chi tiết: Bến Lức 90% dưới 50 m, giao thông Tây Ninh 90% dưới 20 m. Lớp Long Thành dựng từ tệp CAD, diện tích đo lại khớp bảng tổng hợp.
+- Hai bản vẽ Tây Ninh để trống ô số và ngày quyết định, có ghi rõ trên web.
+- Lớp mới "Cụm trung tâm": 8 đồ án, 3 đã duyệt và 5 đang lập, dữ liệu ở `cum-dong-nai.json`.
+- Thư viện bản đồ thêm PDF QH-03, ảnh QH-05, PDF giao thông tỉnh.
+
 ## 2.121.3 · 24/12/2026 — Altus City: bảng tính nhập giá hai chiều, ghim The Alto
 - **Tú giao:** chưa có giá, bảng tính để công thức. Nhập tổng giá (chưa VAT, PBT) thì ra đơn giá, nhập đơn giá thì ra tổng giá, theo diện tích có sẵn. Đơn giá tính trên đất hoặc sàn. Loại nhà chưa công bố diện tích thì tự nhập diện tích.
 - Ghim The Alto trên bản đồ theo vị trí Tú gửi. Premium Garden Home chốt 123 m² đất.
