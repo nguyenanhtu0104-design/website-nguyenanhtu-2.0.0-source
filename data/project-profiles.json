@@ -244,8 +244,8 @@
       ]
     ],
     "note": "Ba hạng mục này chỉ chiếm một phần quỹ đất của dự án.",
-    "price": "The Alto có lịch thanh toán tham khảo gồm 11 đợt. Trước bàn giao đóng 30%, tại bàn giao thêm 30%, sau đó còn 40% gồm cả 5% khi nhận sổ. Chưa có bảng giá theo căn trong hồ sơ.",
-    "period": "2026-12-23",
+    "price": "Giá công bố theo từng phân khu. The Alto đi trước, đã có lịch thanh toán 11 đợt và bảng tính. Chưa có bảng giá theo căn.",
+    "period": "2026-12-24",
     "jump": "ho-so-san-pham"
   },
   "the-marq": {
@@ -1094,5 +1094,25 @@
     "stock": "savila-sa-ban",
     "stockDate": "2026-12-15",
     "plan": true
+  },
+  "the-alto": {
+    "staticPlan": "altus-city",
+    "calculator": "altus-city",
+    "title": "Diện tích đất hai loại đã công bố",
+    "unit": "m²",
+    "rows": [
+      [
+        "Garden Home",
+        102
+      ],
+      [
+        "Premium Garden Home",
+        123
+      ]
+    ],
+    "note": "Cả hai loại có 229 m² sàn. Ba loại còn lại chưa công bố diện tích.",
+    "price": "Lịch chuẩn 11 đợt: 30% trước bàn giao, 30% khi bàn giao, 35% trong 12 tháng tiếp theo và 5% khi nhận sổ. Chưa có bảng giá theo căn.",
+    "period": "2026-12-24",
+    "jump": "ho-so-san-pham"
   }
 }

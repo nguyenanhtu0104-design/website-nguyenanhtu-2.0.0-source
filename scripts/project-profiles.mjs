@@ -42,7 +42,7 @@ ${scene&&p.stock?`<details class="hs-select" data-stock="${p.stock}" data-group=
 ${(p.plan||p.staticPlan)?'':'<p>Chưa có bộ mặt bằng và bản tính riêng cho dự án này.</p>'}
 <nav class="np-links" aria-label="Công cụ dự án">
 ${link(target,calc?'Bản tính mẫu':'Tính khoản vay chung',calc?'data-hs-calc':'')}
-${(p.plan||p.staticPlan)?link('/assets/tools/'+slug+'-mat-bang/','Xem mặt bằng & layout','data-hs-plan'):''}
+${(p.plan||p.staticPlan)?link('/assets/tools/'+(typeof p.staticPlan==='string'?p.staticPlan:slug)+'-mat-bang/','Xem mặt bằng & layout','data-hs-plan'):''}
 </nav>
 <nav class="np-links hs-extra" aria-label="Tra cứu thêm">
 ${p.jump?link('#'+p.jump,'Xem thông tin trong bài'):''}

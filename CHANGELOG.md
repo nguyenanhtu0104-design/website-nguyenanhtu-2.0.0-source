@@ -1,14 +1,31 @@
 # CHANGELOG — Cẩm Nang BĐS
 
-## Nội dung · 24/12/2026 — Maps Tây Ninh theo quyết định phê duyệt
-- Rà lại 19 hồ sơ. 14 hồ sơ có dân số dự báo năm 2035 và 2050. Bến Lức, Cần Giuộc, Tân An, Thủ Thừa ghi vai trò và dân số từng xã, phường theo quyết định.
-- Tổng dân số các phân khu khớp số toàn đô thị ở cả bốn hồ sơ. Chưa có bản vẽ đã duyệt nên không thêm lớp ảnh. Bản vẽ Bến Lức tháng 10/2026 là hồ sơ lấy ý kiến, không đưa vào lớp đã duyệt.
+## 2.121.3 · 24/12/2026 — Altus City: bảng tính nhập giá hai chiều, ghim The Alto
+- **Tú giao:** chưa có giá, bảng tính để công thức. Nhập tổng giá (chưa VAT, PBT) thì ra đơn giá, nhập đơn giá thì ra tổng giá, theo diện tích có sẵn. Đơn giá tính trên đất hoặc sàn. Loại nhà chưa công bố diện tích thì tự nhập diện tích.
+- Ghim The Alto trên bản đồ theo vị trí Tú gửi. Premium Garden Home chốt 123 m² đất.
+
+## 2.121.2 · 24/12/2026 — Altus City: loại sản phẩm, layout, phân khu The Alto
+- **Tú giao:** trang chính nêu dự án có mấy loại sản phẩm, chi tiết từng loại nằm ở trang mặt bằng & layout, chia dự án theo phân khu.
+- Bài mới `the-alto`, phân khu đầu tiên. Lịch thanh toán 11 đợt chuyển từ bài Altus City sang đây.
+- Trang layout có phần riêng cho Retail Home, Garden Home, Premium Garden Home, Twin Villa, Oasis Villa. Loại chưa có diện tích ghi "chưa công bố".
+- Premium Garden Home thống nhất 123 m² (6 × 20,5 m), sửa cả chú giải trên mặt bằng. Tên phòng trên bản vẽ Garden Home đặt lại bằng tiếng Việt theo thiết bị.
+- `staticPlan` trong project-profiles nhận slug của trang layout dùng chung.
+
+## 2.121.1 · 24/12/2026 — Công bố ba dự án, một chuẩn chấm điểm
+- **Tú duyệt công bố:** Metronas, The Upper East Saigon, Solaria Rise. Solaria Rise viết lại SWOT từ dữ kiện trong bài.
+- **Tú chốt chuẩn chấm điểm Norton Park cho mọi dự án:** tổng điểm là trung bình cộng 19 chỉ số, giữ nguyên điểm từng chỉ số. Imperia Sensa Park 3,95 → 4,00; Palm River 3,97 → 4,08; Celesta Gold 3,90 → 3,84; Nam Mekong 3,98 → 4,16; Artisan Park giữ 4,45 (chỉ số thứ 20 để ngoài tổng điểm).
+- **Tú chốt giữ thao tác sa bàn 2.105.1:** một ngón xoay, hai ngón kéo và thu phóng.
+- Gỡ liên kết hệ thống nội bộ ở năm bài Waterpoint và khối dẫn nguồn ở các bài dự án (§8.1A).
+- Sửa nội dung cũ ở Blanca City (cao tốc), Eaton Park (giai đoạn mua), Sun Thủ Thiêm (mốc giá).
+- Sycamore: bản thảo bài theo bốn mục, vẫn ẩn, chờ ảnh, bảng giá và thang điểm.
+- Chỉ số đô thị dùng Chart.js 4.4.4 lưu trong `assets/vendor`, không tải từ bên ngoài.
+- Cập nhật tests/project-tools.mjs, tests/smoke.py và khóa URL đã công bố.
 
 ## 2.121.0 · 23/12/2026 — Waterpoint
 - Tùy chọn Xuân 2027 mặc định tắt ở bản tính và phiếu giá sa bàn. Mô phỏng trừ cuối trên phần còn lại, giữ nguyên rổ hàng. The Pearl chưa có bảng tính.
 
 ## Nội dung · 23/12/2026 — Waterpoint, ưu đãi Xuân 2027
-- Theo MyERA https://app.era.com.vn/s/XtmRkY, The Aqua đã xây và chưa xây cùng Park Village thêm 2%, Rivera Nagomi và The Pearl thêm 1%.
+- Theo MyERA, The Aqua đã xây và chưa xây cùng Park Village thêm 2%, Rivera Nagomi và The Pearl thêm 1%.
 - Cập nhật bài tổng và bốn phân khu, giữ trạng thái The Pearl. Ghi chú trên công cụ của ba phân khu có giỏ ERA. Giữ giá, lịch thanh toán và ngày giỏ 04/12/2026 cho đến khi xác nhận căn cứ tính và thời hạn.
 
 ## 2.120.0 · 23/12/2026 — Maps và kho PDF

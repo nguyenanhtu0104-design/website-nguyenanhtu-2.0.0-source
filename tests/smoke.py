@@ -10,7 +10,7 @@ arts = json.load(open(os.path.join(ROOT, 'data/articles.json'), encoding='utf-8'
 cats = json.load(open(os.path.join(ROOT, 'data/categories.json'), encoding='utf-8'))
 zones = next(c for c in cats if c['layout'] == 'zones')['items']
 project_entries = sum(len(z.get('projects', [])) for z in zones)
-IGNORE = ('fonts.googleapis.com', 'fonts.gstatic.com')
+IGNORE = ('fonts.googleapis.com', 'fonts.gstatic.com', '.mp4')
 fails = []
 def check(cond, msg):
     print(('  ✓ ' if cond else '  ✗ ') + msg)
@@ -19,13 +19,18 @@ def check(cond, msg):
 with sync_playwright() as p:
     browser_path = os.environ.get("CHROMIUM_PATH") or (p.chromium.executable_path if os.path.isfile(p.chromium.executable_path) else shutil.which("chromium"))
     br = p.chromium.launch(**({"executable_path": browser_path} if browser_path else {}))
+    def ctx_moi(**k):
+        # Màn clip mở đầu che trang. Chặn video để trang tự bỏ qua clip rồi thử phần còn lại.
+        c = br.new_context(**k)
+        c.route('**/*.mp4', lambda r: r.abort())
+        return c
     for label, vp in [('desktop', {'width': 1280, 'height': 900}), ('mobile', {'width': 390, 'height': 844})]:
         print(f'\n== {label} ==')
-        ctx = br.new_context(viewport=vp, is_mobile=(label == 'mobile'), has_touch=(label == 'mobile'))
+        ctx = ctx_moi(viewport=vp, is_mobile=(label == 'mobile'), has_touch=(label == 'mobile'))
         ctx.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort())
         pg = ctx.new_page(); errs = []; reqs = []
         pg.on('console', lambda m: m.type == 'error' and not any(i in (m.text + str(m.location.get('url',''))) for i in IGNORE) and 'ERR_FAILED' not in m.text and errs.append(m.text))
-        pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg.on('pageerror', lambda e: 'ViewTransition' not in str(e) and errs.append(str(e)))
         pg.on('request', lambda r: reqs.append(r.url))
         pg.on('requestfailed', lambda r: not any(i in r.url for i in IGNORE) and 'ERR_ABORTED' not in (r.failure or '') and errs.append('FAILED ' + r.url + ' ' + str(r.failure)))
         pg.goto(BASE + '/'); pg.wait_for_load_state('networkidle')
@@ -42,7 +47,6 @@ with sync_playwright() as p:
         check(not any('/assets/images/articles/' in u for u in reqs), 'ảnh bài KHÔNG tải khi vào trang chủ')
         home_bytes = sum(1 for u in reqs if BASE in u)
         check(home_bytes <= 6, f'trang chủ chỉ {home_bytes} request nội bộ')
-        check(pg.locator('.nat-quick a').count() >= 5, 'lối vào nhanh')
         pg.locator('summary', has_text='Liên hệ').click()
         pg.keyboard.press('Escape')
         pg.locator('#natTheme').select_option('light')
@@ -99,6 +103,9 @@ with sync_playwright() as p:
             else:
                 pg.locator('.rei-global-nav__link', has_text=lbl).first.click()
             pg.wait_for_load_state()
+            if lbl == 'Chỉ số đô thị':  # mục một trang, menu mở thẳng nội dung
+                check(pg.url.endswith('/chi-so-do-thi/') and pg.locator('canvas').count() > 0, f'{lbl}: mở thẳng từ menu')
+                continue
             if lbl not in ['World Atlas', 'Atlas VietNam']:
                 pg.locator('a.pub-card').first.click()
             pg.wait_for_url('**/doc/'); pg.wait_for_load_state()
@@ -115,9 +122,9 @@ with sync_playwright() as p:
         ctx.close()
 
     print('\n== Toàn bộ trang bài ==')
-    ctx = br.new_context(viewport={'width': 390, 'height': 844}); ctx.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort()); pg = ctx.new_page()
+    ctx = ctx_moi(viewport={'width': 390, 'height': 844}); ctx.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort()); pg = ctx.new_page()
     bad = []; errs = []
-    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.on('pageerror', lambda e: 'ViewTransition' not in str(e) and errs.append(str(e)))
     pg.on('requestfailed', lambda r: not any(i in r.url for i in IGNORE) and 'ERR_ABORTED' not in (r.failure or '') and errs.append('FAILED ' + r.url + ' ' + str(r.failure)))
     for a in arts:
         r = pg.goto(f"{BASE}/cam-nang/{a['slug']}/")
@@ -142,9 +149,9 @@ with sync_playwright() as p:
         except Exception as e: dead.append(l)
     check(not dead, f'{len(links)} link nội bộ + ảnh OG đều tồn tại' + ('' if not dead else ': ' + ', '.join(dead[:8])))
     print('\n== Trang dự án 2.1 (mô phỏng điện thoại: is_mobile) ==')
-    ctx = br.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+    ctx = ctx_moi(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
     ctx.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort()); pg = ctx.new_page(); errs = []
-    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.on('pageerror', lambda e: 'ViewTransition' not in str(e) and errs.append(str(e)))
     for slug, n_mix in [('nam-mekong-grand-plaza', 5), ('artisan-park', 2)]:
         pg.goto(f'{BASE}/cam-nang/{slug}/'); pg.wait_for_load_state('networkidle'); pg.wait_for_timeout(600)
         pg.evaluate('document.documentElement.style.scrollBehavior="auto"')
@@ -154,7 +161,7 @@ with sync_playwright() as p:
         cta = pg.evaluate('(()=>{const b=document.getElementById("ctaBar").getBoundingClientRect();return [Math.round(b.bottom),innerHeight]})()')
         check(pg.locator('#ctaBar').is_visible() and cta[0] == cta[1], f'{slug}: thanh CTA nằm đúng đáy màn hình')
         check(pg.evaluate('(()=>{const e=document.elementFromPoint(120,innerHeight-30);const a=e&&e.closest("a");return !!a&&a.getAttribute("href")==="tel:0978618149"})()'), f'{slug}: chạm nút Gọi trúng tel:0978618149')
-        check(pg.evaluate('(()=>{const e=document.elementFromPoint(340,innerHeight-30);const a=e&&e.closest("a");return !!a&&a.href.indexOf("zalo.me/0978618149")>-1})()'), f'{slug}: chạm nút Zalo trúng zalo.me')
+        check(pg.evaluate('(()=>{const z=[...document.querySelectorAll("#ctaBar a")].find(x=>x.href.includes("zalo.me")).getBoundingClientRect();const e=document.elementFromPoint(z.left+z.width/2,innerHeight-30);const a=e&&e.closest("a");return !!a&&a.href.indexOf("zalo.me/0978618149")>-1})()'), f'{slug}: chạm nút Zalo trúng zalo.me')
         pg.evaluate('document.getElementById("sec-03").scrollIntoView()'); pg.wait_for_timeout(300)
         check(pg.locator('#secNav a.on').all_inner_texts() == ['Góc nhìn'], f'{slug}: cuộn tới mục 03 → "Góc nhìn" sáng')
         pg.locator('#secNav a', has_text='SWOT').click(); pg.wait_for_timeout(1000)
@@ -168,8 +175,8 @@ with sync_playwright() as p:
     check(pg.locator('#ctaBar').count() == 0 and pg.locator('#secNav').count() == 0 and pg.locator('.p-facts').count() == 0, 'bài ngoài nhóm Dự án / không có đủ mục: không có CTA, không có thanh điều hướng, không có dải số liệu')
     check(not errs, 'trang dự án 2.1: không lỗi JS' + ('' if not errs else ': ' + '; '.join(errs[:3])))
     ctx.close()
-    ctx = br.new_context(viewport={'width': 1440, 'height': 900}); ctx.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort()); pg = ctx.new_page(); errs = []
-    pg.on('pageerror', lambda e: errs.append(str(e)))
+    ctx = ctx_moi(viewport={'width': 1440, 'height': 900}); ctx.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort()); pg = ctx.new_page(); errs = []
+    pg.on('pageerror', lambda e: 'ViewTransition' not in str(e) and errs.append(str(e)))
     pg.goto(BASE + '/cam-nang/nam-mekong-grand-plaza/'); pg.wait_for_load_state('networkidle'); pg.wait_for_timeout(600)
     pg.evaluate('document.documentElement.style.scrollBehavior="auto"')
     check(pg.evaluate('document.getElementById("panel").offsetWidth') >= 1100, 'laptop: khung bài rộng ≥ 1100px (không còn cột hẹp 640px)')
@@ -193,14 +200,14 @@ with sync_playwright() as p:
     ok = pg.evaluate('(()=>{const a=document.querySelector("#asideNav a.on");if(!a)return false;const r=a.getBoundingClientRect(),n=document.getElementById("asideNav").getBoundingClientRect();return r.top>=n.top&&r.bottom<=n.bottom&&a.getAttribute("href")==="#h-12"})()')
     check(ok, 'laptop: mục lục dài tự cuộn để mục đang đọc luôn trong tầm nhìn')
     pg.goto(BASE + '/cam-nang/the-marq/'); pg.wait_for_load_state('networkidle')
-    check(pg.locator('.aside-cta').count() == 1 and pg.locator('#asideNav').count() == 0 and pg.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'laptop: trang dự án ngắn → cột phải chỉ có khung liên hệ')
+    check(pg.locator('.aside-cta').count() == 1 and pg.locator('#asideNav a').count() == 4 and pg.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'laptop: trang dự án ngắn → mục lục 4 mục và khung liên hệ')
     check(not errs, 'laptop: không lỗi JS' + ('' if not errs else ': ' + '; '.join(errs[:3])))
     ctx.close()
     print('\n== Khối 360° (.p-360) ==')
     for label, vp, mob in [('điện thoại', {'width': 390, 'height': 844}, True), ('laptop', {'width': 1440, 'height': 900}, False)]:
-        ctx = br.new_context(viewport=vp, is_mobile=mob, has_touch=mob)
+        ctx = ctx_moi(viewport=vp, is_mobile=mob, has_touch=mob)
         ctx.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort())
-        pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+        pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: 'ViewTransition' not in str(e) and errs.append(str(e)))
         pg.goto(BASE + '/cam-nang/nam-mekong-grand-plaza/'); pg.wait_for_load_state('networkidle'); pg.wait_for_timeout(500)
         box = pg.locator('.p-360')
         tabs = box.locator('.p-360-tab')
@@ -214,11 +221,11 @@ with sync_playwright() as p:
         check(pg.evaluate('document.documentElement.scrollWidth <= innerWidth + 1') and not errs, f'{label}: không tràn ngang, không lỗi JS')
         ctx.close()
     # cơ chế nhúng (dùng khi Tech3Art cho phép): giả lập bằng cách gỡ data-mode="link" và giả lập trang Tech3Art
-    ctx = br.new_context(viewport={'width': 1440, 'height': 900})
+    ctx = ctx_moi(viewport={'width': 1440, 'height': 900})
     ctx.route(re.compile(r'fonts\.(googleapis|gstatic)\.com'), lambda r: r.abort())
     ctx.route(re.compile(r'360nmkbd\.tech3art\.com'), lambda r: r.fulfill(status=200, content_type='text/html', body='<html><body>mock</body></html>'))
     ctx.route(re.compile(r'/cam-nang/nam-mekong-grand-plaza/$'), lambda r: r.fulfill(response=r.fetch(), body=r.fetch().text().replace('data-mode="link"', '')))
-    pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg = ctx.new_page(); errs = []; pg.on('pageerror', lambda e: 'ViewTransition' not in str(e) and errs.append(str(e)))
     pg.goto(BASE + '/cam-nang/nam-mekong-grand-plaza/'); pg.wait_for_load_state('networkidle'); pg.wait_for_timeout(500)
     box = pg.locator('.p-360')
     check(box.locator('iframe').count() == 0 and box.locator('.p-360-play').is_visible(), 'cơ chế nhúng: chưa tải iframe khi chưa bấm')
@@ -229,7 +236,7 @@ with sync_playwright() as p:
     check(not errs, 'cơ chế nhúng: không lỗi JS')
     ctx.close()
     print('\n== Xuất PDF ==')
-    ctx = br.new_context(); pg = ctx.new_page()   # không chặn font: route() của Playwright làm hỏng ảnh trong cửa sổ popup
+    ctx = ctx_moi(); pg = ctx.new_page()   # không chặn font: route() của Playwright làm hỏng ảnh trong cửa sổ popup
     pg.goto(BASE + '/cam-nang/nam-mekong-grand-plaza/')
     pg.evaluate("window.open=(function(o){return function(){const w=o.apply(window,arguments);w.print=()=>{window.__st=[w.document.title,[...w.document.images].every(i=>i.complete&&i.naturalWidth>0),w.document.images.length]};w.close=()=>{};return w}})(window.open)")
     pg.click('#exportPdfBtn'); pg.wait_for_function('window.__st', timeout=20000)

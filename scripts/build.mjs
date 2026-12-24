@@ -92,7 +92,7 @@ for (const [k, v] of Object.entries(images)) for (const w of v.v) {
 const SEC_RE = /<div style="(display:flex;align-items:center;gap:10px;margin:\d+px 0 6px)"><span style="[^"]*">(0\d)<\/span><span style="[^"]*">([^<]*)<\/span><\/div>/g;
 const SEC_SHORT = { '01': 'Tổng quan', '02': 'Chi tiết', '03': 'Góc nhìn', '04': 'SWOT' };
 const profiles = json('data/project-profiles.json');
-// Hai bài đang cập nhật giữ nguyên trạng thái và thẻ noindex.
+// Bài có công cụ nhưng chưa có hồ sơ project-profiles. Trạng thái công bố lấy theo articles.json.
 const partialTools=json('data/project-tools-extra.json');
 const toolProfiles={...profiles,...partialTools};
 const marker = '<!-- project-summary -->';

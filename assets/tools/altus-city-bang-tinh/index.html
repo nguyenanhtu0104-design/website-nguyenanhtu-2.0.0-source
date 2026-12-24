@@ -3,8 +3,8 @@
 *{box-sizing:border-box}body{margin:0;background:#101d20;color:#edf4ef;font:16px/1.55 system-ui}main{max-width:1050px;margin:auto;padding:26px clamp(12px,4vw,42px) 95px}nav,.flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}nav{justify-content:space-between;margin-bottom:40px}a,summary{color:#f3d695}small{color:#9ed5c7;letter-spacing:2px}h1{font:normal clamp(34px,5vw,53px)/1.12 Georgia;margin:10px 0 22px}label{flex:1 1 170px}button,input,select,nav a{font:inherit;border-radius:8px;padding:10px;border:1px solid #63827c;background:#1c3436;color:white;text-decoration:none}input,select{display:block;width:100%;margin-top:6px}button,summary{cursor:pointer}button:hover,nav a:hover{background:#305553}section{background:#172b2d;border-radius:12px;padding:clamp(10px,2vw,22px);margin:18px 0}table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}td,th{text-align:right;padding:10px 4px;border-bottom:1px solid #395252}td:first-child,th:first-child{text-align:left}section tr:nth-child(6),section strong,output{color:#f4d694}output{display:block;font-size:1.2em;margin-top:14px}#loan{background:white;color:#162c37;padding:12px;border-radius:10px;margin-top:22px}img{max-width:100%}p{max-width:76ch}figure a{cursor:zoom-in}#gallery a{display:inline-block;padding:6px 10px}#gallery{margin:18px 0}figcaption{color:#b8d5ce}
 @media(max-width:600px){table{font-size:clamp(10px,2.85vw,14px)}td,th{padding:10px 2px}nav a{font-size:13px}nav{margin-bottom:26px}section{padding:10px 6px}}
 @media print{nav,button,#loan,details,#gallery{display:none}*{color:black!important;background:white!important}main{padding:0}td,th{padding:5px}figure{break-inside:avoid}body{font-size:12px}}
-</style><body><main><nav><a href="/cam-nang/altus-city/#sec-02">← Altus City</a><a href="/assets/tools/altus-city-mat-bang/">Xem mặt bằng →</a></nav><small>ALTUS CITY　 /　 THE ALTO</small><h1>Lịch thanh toán 11 đợt</h1><p>Lịch chuẩn tham khảo · 23/12/2026. Nhập giá trước chiết khấu. Phép tính giả định mức giảm áp dụng trên toàn bộ giá nhập, chưa tính thêm thuế, phí hoặc tiền giữ chỗ.</p>
-<section><div class="flex"><label>Mẫu nhà<select id="unit"><option>Garden Home</option><option>Premium Garden Home</option><option>Khác</option></select></label><label>Giá bán (đồng)<input id="price" inputmode="numeric" placeholder="Nhập giá theo căn" maxlength="19"></label><label>Chiết khấu (%)<input id="discount" inputmode="decimal" value="0"></label></div>
+</style><body><main><nav><a href="/cam-nang/the-alto/#sec-02">← The Alto</a><a href="/assets/tools/altus-city-mat-bang/">Xem mặt bằng →</a></nav><small>ALTUS CITY　 /　 THE ALTO</small><h1>Lịch thanh toán 11 đợt</h1><p>Lịch chuẩn tham khảo · 23/12/2026. Chưa có bảng giá chính thức. Nhập tổng giá hoặc đơn giá, ô còn lại tự tính theo diện tích. Giá nhập là giá trước chiết khấu, chưa gồm VAT và phí bảo trì (PBT); số tiền từng đợt cũng chưa gồm hai khoản này.</p>
+<section><div class="flex"><label>Mẫu nhà<select id="unit"><option>Retail Home</option><option selected>Garden Home</option><option>Premium Garden Home</option><option>Twin Villa</option><option>Oasis Villa</option></select></label><label>Đơn giá tính trên<select id="basis"><option value="0">Diện tích đất</option><option value="1">Diện tích sàn</option></select></label><label>Diện tích (m²)<input id="area" inputmode="decimal" placeholder="Chưa công bố, tự nhập" maxlength="8"></label></div><div class="flex" style="margin:14px 0"><label>Tổng giá chưa VAT, PBT (đồng)<input id="price" inputmode="numeric" placeholder="Nhập tổng giá" maxlength="19"></label><label>Đơn giá chưa VAT, PBT (đồng/m²)<input id="rate" inputmode="numeric" placeholder="Hoặc nhập đơn giá" maxlength="19"></label><label>Chiết khấu (%)<input id="discount" inputmode="decimal" value="0"></label></div>
 <output id="net" aria-live="polite"></output></section>
 <section><table><thead><tr><th>Mốc</th><th>Đợt</th><th>Số tiền (đ)</th><th>Lũy kế (đ)</th></tr></thead><tbody></tbody></table><p>Trước bàn giao 30% · Đến hết đợt bàn giao 60% · Nhận sổ 100%.</p></section>
 <div class="flex"><button id="print">In / Lưu PDF</button><button id="csv" disabled>Tải bảng CSV</button><button id="reset">Đặt lại</button></div>
@@ -14,12 +14,29 @@
 <script>
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('vi-VN');
 const dates=['Ký HĐMB','03/2027','06/2027','12/2027','03/2028','06/2028 · Nhận nhà','09/2028','12/2028','03/2029','06/2029','Nhận sổ'],rates=[10,5,5,5,5,30,10,10,10,5,5];
-let rows,ctx,ready=false;
+// Diện tích [đất, sàn] đã công bố; loại chưa có thì để trống cho người dùng tự nhập.
+const areas={'Garden Home':[102,229],'Premium Garden Home':[123,229]};
+let rows,ctx,ready=false,master='price';
+const num=id=>Number($(id).value.replace(/\D/g,''));
+const dt=()=>{const s=$('area').value.trim().replace(',','.');return /^\d+(\.\d+)?$/.test(s)?Number(s):0};
+// Ô nhập sau cùng (master) giữ nguyên, ô kia tính lại theo diện tích.
+function sync(){
+ const other=master==='price'?'rate':'price',v=num(master),s=dt();
+ $(other).value=v&&s?fmt(Math.round(master==='price'?v/s:v*s)):'';
+}
+function fillArea(){const a=areas[$('unit').value];$('area').value=a?String(a[+$('basis').value]):''}
+function typed(e){
+ const el=e.target,after=el.value.slice(el.selectionStart).replace(/\D/g,'').length,d=el.value.replace(/\D/g,'').slice(0,15);
+ el.value=d?fmt(Number(d)):'';
+ let p=el.value.length;for(let k=after;k>0&&p>0;p--)if(/\d/.test(el.value[p-1]))k--;
+ el.setSelectionRange(p,p);
+ master=el.id;sync();update();
+}
 function update(){
- const raw=$('price').value.trim(),v=Number(raw.replace(/[. ]/g,'')),c=$('discount').value.trim().replace(',','.');
- const ok=/^(?:[0-9]+|[0-9]{1,3}(?:[. ][0-9]{3})+)$/.test(raw)&&v>0&&v<=1e14&&/^\d{1,2}(?:\.\d{1,2})?$/.test(c);
+ const v=num('price'),s=dt(),c=$('discount').value.trim().replace(',','.');
+ const ok=v>0&&v<=1e14&&/^\d{1,2}(?:\.\d{1,2})?$/.test(c);
  const net=v-Math.round(v*Math.round(Number(c)*100)/10000);
- $('net').textContent=ok?'Sau giảm còn '+fmt(net)+' đ · Tiết kiệm '+fmt(v-net)+' đ':!raw?'Nhập giá để xem tiền từng đợt.':'Kiểm tra giá nguyên dương đến 100 nghìn tỷ và mức giảm từ 0 đến 99,99%.';
+ $('net').textContent=ok?(v>net?'Sau giảm còn '+fmt(net)+' đ · Tiết kiệm '+fmt(v-net)+' đ':'Tổng giá '+fmt(net)+' đ')+(s?' · '+fmt(Math.round(net/s))+' đ/m² '+($('basis').value==='1'?'sàn':'đất'):'')+' (chưa VAT, PBT)':!v?(num('rate')&&!s?'Loại nhà này chưa công bố diện tích. Nhập diện tích để tính tổng giá.':'Nhập tổng giá hoặc đơn giá để xem tiền từng đợt.'):'Kiểm tra lại giá (tối đa 100 nghìn tỷ) và mức giảm từ 0 đến 99,99%.';
  $('csv').disabled=!ok;
  let pct=0,last=0;
  rows=rates.map((r,i)=>{pct+=r;let sum=Math.round(net*pct/100),due=sum-last;last=sum;return [dates[i],r+'%',due,sum]});
@@ -30,12 +47,14 @@ function update(){
  if(!ready){NATLoan.mount('loan',{getCtx:()=>ctx});ready=true}else NATLoan.refresh();
  }
 }
-for(const k of ['price','discount','unit'])$(k).oninput=update;
-$('price').onblur=()=>{if(/^\d+$/.test($('price').value)&&Number($('price').value)<=1e14)$('price').value=fmt(Number($('price').value));update()};
+$('price').oninput=$('rate').oninput=typed;
+$('discount').oninput=update;
+$('area').oninput=()=>{sync();update()};
+$('unit').onchange=$('basis').onchange=()=>{fillArea();sync();update()};
 $('print').onclick=()=>window.print();
-$('reset').onclick=()=>{$('price').value="";$('unit').selectedIndex=0;$('discount').value="0";update()};
+$('reset').onclick=()=>{$('price').value=$('rate').value='';master='price';$('unit').selectedIndex=1;$('basis').selectedIndex=0;$('discount').value='0';fillArea();update()};
 $('csv').onclick=()=>{
- const data=[['Mẫu nhà',$('unit').value],['Giá gốc',Number($('price').value.replace(/[. ]/g,''))],['Chiết khấu (%)',$('discount').value],['Mốc','Tỷ lệ','Đợt (đ)','Lũy kế (đ)'],...rows];
+ const data=[['Mẫu nhà',$('unit').value],['Diện tích '+($('basis').value==='1'?'sàn':'đất')+' (m²)',$('area').value],['Tổng giá chưa VAT, PBT (đ)',num('price')],['Đơn giá chưa VAT, PBT (đ/m²)',$('rate').value?num('rate'):''],['Chiết khấu (%)',$('discount').value],['Mốc','Tỷ lệ','Đợt (đ)','Lũy kế (đ)'],...rows];
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+data.map(r=>r.join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Altus-City.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
-};update();
+};fillArea();update();
 </script></main></body></html>

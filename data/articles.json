@@ -1578,7 +1578,7 @@
     "thumbnail": "imperia-sensa-park/01",
     "heroImage": "imperia-sensa-park/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/imperia-sensa-park.html",
     "relatedArticles": [],
@@ -1695,7 +1695,7 @@
     "thumbnail": "norton-park/27",
     "heroImage": "norton-park/27",
     "publishedDate": "2026-10-04",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/norton-park.html",
     "relatedArticles": [
@@ -2100,19 +2100,20 @@
       "du-an-chon-loc",
       "vung-ve-tinh-san-bay-long-thanh"
     ],
-    "description": "Altus City Long Thành của Frasers Property. Xem mặt bằng The Alto, thiết kế Garden Home, ảnh công trường và tính số tiền cần chuẩn bị theo 11 đợt.",
+    "description": "Altus City Long Thành của Frasers Property: 113 ha, năm loại nhà phố và biệt thự, phân khu đầu tiên The Alto, vị trí, tiện ích và những điều cần hỏi.",
     "thumbnail": "altus-city/01",
     "heroImage": "altus-city/01",
     "publishedDate": "2026-12-15",
-    "updatedDate": "2026-12-23",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/altus-city.html",
     "relatedArticles": [
+      "the-alto",
       "frasers-property",
       "vung-ve-tinh-san-bay-long-thanh"
     ],
     "seoTitle": "Altus City Long Thành: Vị Trí, Quy Mô, Sản Phẩm",
-    "seoDescription": "Altus City Long Thành của Frasers Property. Xem mặt bằng The Alto, thiết kế Garden Home, ảnh công trường và tính số tiền cần chuẩn bị theo 11 đợt.",
+    "seoDescription": "Altus City Long Thành của Frasers Property: 113 ha, năm loại nhà phố và biệt thự, phân khu đầu tiên The Alto, vị trí, tiện ích và những điều cần hỏi.",
     "ogImage": "assets/images/og/altus-city.jpg",
     "section": "🏛️ Vệ tinh sân bay Long Thành · Dự án",
     "accent": "#b05040",
@@ -2132,14 +2133,66 @@
         "l": "trung tâm thương mại"
       },
       {
-        "n": "4",
-        "l": "dòng nhà phố, biệt thự"
+        "n": "5",
+        "l": "loại nhà phố, biệt thự"
       }
     ],
     "introClip": {
       "src": "assets/clips/du-an/altus-city.mp4",
       "poster": "assets/clips/du-an/altus-city.webp"
     }
+  },
+  {
+    "id": "the_alto",
+    "slug": "the-alto",
+    "status": "published",
+    "title": "The Alto",
+    "subtitle": "Altus City · Phân khu đầu tiên · Long Thành",
+    "icon": "🌳",
+    "category": "du-an-chon-loc",
+    "parent": "altus-city",
+    "tags": [
+      "du-an-chon-loc",
+      "vung-ve-tinh-san-bay-long-thanh",
+      "altus-city"
+    ],
+    "description": "The Alto, phân khu đầu tiên của Altus City Long Thành: mặt bằng, năm loại nhà, clubhouse, vườn và lịch thanh toán 11 đợt, bàn giao dự kiến 6/2028.",
+    "thumbnail": "altus-city/27",
+    "heroImage": "altus-city/27",
+    "publishedDate": "2026-12-24",
+    "updatedDate": "2026-12-24",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/the-alto.html",
+    "relatedArticles": [
+      "altus-city",
+      "frasers-property"
+    ],
+    "seoTitle": "The Alto Altus City: Mặt Bằng, Lịch Thanh Toán",
+    "seoDescription": "The Alto, phân khu đầu tiên của Altus City Long Thành: mặt bằng, năm loại nhà, clubhouse, vườn và lịch thanh toán 11 đợt, bàn giao dự kiến 6/2028.",
+    "ogImage": "assets/images/og/the-alto.jpg",
+    "section": "🏛️ Altus City · Phân khu",
+    "accent": "#b05040",
+    "searchKeywords": "The Alto Altus City phân khu Long Thành Frasers Property Retail Home Garden Home Premium Garden Home Twin Villa Oasis Villa mặt bằng lịch thanh toán",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "5",
+        "l": "loại nhà"
+      },
+      {
+        "n": "11 đợt",
+        "l": "lịch thanh toán chuẩn"
+      },
+      {
+        "n": "06/2028",
+        "l": "bàn giao dự kiến"
+      },
+      {
+        "n": "~100 m",
+        "l": "tới khu giáo dục"
+      }
+    ],
+    "stage": "dang"
   },
   {
     "id": "sun_thanh_da",
@@ -2757,7 +2810,7 @@
     "thumbnail": "global-city/01",
     "heroImage": "global-city/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/global-city.html",
     "relatedArticles": [
@@ -2864,7 +2917,7 @@
     "thumbnail": "blanca-city/02",
     "heroImage": "blanca-city/02",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/blanca-city.html",
     "relatedArticles": [
@@ -2912,7 +2965,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/eaton-park.html",
     "relatedArticles": [],
@@ -4229,7 +4282,7 @@
     "thumbnail": "artisan-park/01",
     "heroImage": "artisan-park/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/artisan-park.html",
     "relatedArticles": [
@@ -5006,7 +5059,7 @@
     "thumbnail": "nam-mekong-grand-plaza/01",
     "heroImage": "nam-mekong-grand-plaza/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/nam-mekong-grand-plaza.html",
     "relatedArticles": [
@@ -5288,7 +5341,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/sun-thu-thiem-2c.html",
     "relatedArticles": [],
@@ -5388,7 +5441,7 @@
     "slug": "sycamore",
     "status": "stub",
     "title": "Sycamore",
-    "subtitle": "CapitaLand · 18,9ha · Thủ Đức",
+    "subtitle": "CapitaLand · 18,9 ha · Thành phố mới Bình Dương",
     "icon": "🌳",
     "category": "du-an-chon-loc",
     "parent": "vung-khcn-cao-tpm-binh-duong",
@@ -5397,20 +5450,20 @@
       "vung-khcn-cao-tpm-binh-duong",
       "dang-cap-nhat"
     ],
-    "description": "Phân tích chi tiết về dự án 🌳 Sycamore đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "description": "Sycamore 18,9 ha của CapitaLand tại Thành phố mới Bình Dương: sáu phân khu, mốc bàn giao, mặt bằng giá và góc nhìn khi chọn mua.",
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/sycamore.html",
     "relatedArticles": [],
-    "seoTitle": "Sycamore — CapitaLand · 18,9ha · Thủ Đức",
-    "seoDescription": "Phân tích chi tiết về dự án 🌳 Sycamore đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "seoTitle": "Sycamore Bình Dương: Phân Khu, Giá, Bàn Giao",
+    "seoDescription": "Sycamore 18,9 ha của CapitaLand tại Thành phố mới Bình Dương: sáu phân khu, mốc bàn giao, mặt bằng giá và góc nhìn khi chọn mua.",
     "ogImage": "assets/images/og/sycamore.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "🌳 Sycamore CapitaLand · 18,9ha · Thủ Đức 🌳 Sycamore — CapitaLand · 18,9ha · Thủ Đức🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🌳 Sycamore đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "Sycamore CapitaLand Bình Dương Thành phố mới The Orchard Orchard Hill Orchard Heights Orchard Grand Orchard Mansion Orchard Collection UOA đại lộ Hùng Vương",
     "legacy": {
       "source": "v57",
       "panelId": "sycamore"
@@ -5469,7 +5522,7 @@
     "thumbnail": "the-gio-riverside/01",
     "heroImage": "the-gio-riverside/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-gio-riverside.html",
     "relatedArticles": [
@@ -5720,7 +5773,7 @@
     "thumbnail": "water-point/01",
     "heroImage": "water-point/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-23",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/water-point.html",
     "relatedArticles": [
@@ -6287,7 +6340,7 @@
     "thumbnail": "palm-river/01",
     "heroImage": "palm-river/01",
     "publishedDate": "2026-10-01",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/palm-river.html",
     "relatedArticles": [
@@ -6549,7 +6602,7 @@
     "thumbnail": "celesta-gold/07",
     "heroImage": "celesta-gold/07",
     "publishedDate": "2026-10-04",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/celesta-gold.html",
     "relatedArticles": [
@@ -6715,7 +6768,7 @@
     "thumbnail": "rivera-nagomi/01",
     "heroImage": "rivera-nagomi/01",
     "publishedDate": "2026-10-18",
-    "updatedDate": "2026-12-23",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/rivera-nagomi.html",
     "relatedArticles": [
@@ -6770,7 +6823,7 @@
     "thumbnail": "the-aqua/01",
     "heroImage": "the-aqua/01",
     "publishedDate": "2026-10-18",
-    "updatedDate": "2026-12-23",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-aqua.html",
     "relatedArticles": [
@@ -6821,7 +6874,7 @@
     "thumbnail": "park-village/03",
     "heroImage": "park-village/03",
     "publishedDate": "2026-10-18",
-    "updatedDate": "2026-12-23",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/park-village.html",
     "relatedArticles": [
@@ -6954,7 +7007,7 @@
     "thumbnail": "global-city-soho/01",
     "heroImage": "global-city-soho/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/global-city-soho.html",
     "relatedArticles": [
@@ -7022,7 +7075,7 @@
     "thumbnail": "masteri-grand-view/01",
     "heroImage": "masteri-grand-view/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/masteri-grand-view.html",
     "relatedArticles": [
@@ -7070,7 +7123,7 @@
     "thumbnail": "masteri-cosmo-central/01",
     "heroImage": "masteri-cosmo-central/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/masteri-cosmo-central.html",
     "relatedArticles": [
@@ -7118,7 +7171,7 @@
     "thumbnail": "masteri-park-place/01",
     "heroImage": "masteri-park-place/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/masteri-park-place.html",
     "relatedArticles": [
@@ -7166,7 +7219,7 @@
     "thumbnail": "lumiere-midtown/01",
     "heroImage": "lumiere-midtown/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/lumiere-midtown.html",
     "relatedArticles": [
@@ -7566,7 +7619,7 @@
     "seoDescription": "Masteri Cosmo Central Nexus (CT3) là phân khu căn hộ cao tầng của The Global City, hiện đang triển khai.",
     "seoTitle": "Masteri Cosmo Central Nexus (CT3) — The Global City",
     "searchKeywords": "Masteri Cosmo Central Nexus (CT3) The Global City Masterise Homes Đang triển khai",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-24",
     "stage": "dang"
   },
   {
@@ -7655,7 +7708,7 @@
     "thumbnail": "global-city-ct2/18",
     "heroImage": "global-city-ct2/18",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-12-21",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/global-city-ct2.html",
     "relatedArticles": [
@@ -8609,12 +8662,12 @@
   {
     "id": "the_metropolis",
     "slug": "the-metropolis",
-    "status": "stub",
+    "status": "published",
     "icon": "🚉",
     "thumbnail": "the-metropolis/01",
     "heroImage": "the-metropolis/01",
-    "publishedDate": "2026-12-10",
-    "updatedDate": "2026-12-10",
+    "publishedDate": "2026-12-24",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "relatedArticles": [
       "the-orbis"
@@ -8635,7 +8688,25 @@
     "ogImage": "assets/images/og/the-metropolis.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#c8993a",
-    "searchKeywords": "Metronas SonKim Land ga Thủ Thiêm TOD 5.0 Mai Chí Thọ Saigon Broadway The East Valley 10 ha 53 tầng 60 tầng Thủ Thiêm Long Thành metro số 2"
+    "searchKeywords": "Metronas SonKim Land ga Thủ Thiêm TOD 5.0 Mai Chí Thọ Saigon Broadway The East Valley 10 ha 53 tầng 60 tầng Thủ Thiêm Long Thành metro số 2",
+    "facts": [
+      {
+        "n": "~9,6 ha",
+        "l": "khu đất cạnh ga Thủ Thiêm"
+      },
+      {
+        "n": "53 · 60",
+        "l": "tầng, hai tháp giai đoạn 1"
+      },
+      {
+        "n": "~1.000",
+        "l": "căn hộ giai đoạn 1"
+      },
+      {
+        "n": "Q1/27",
+        "l": "dự kiến mở bán"
+      }
+    ]
   },
   {
     "id": "the_orbis",
@@ -8690,12 +8761,12 @@
   {
     "id": "the_upper_east_saigon",
     "slug": "the-upper-east-saigon",
-    "status": "stub",
+    "status": "published",
     "icon": "🌇",
     "thumbnail": "the-upper-east-saigon/01",
     "heroImage": "the-upper-east-saigon/01",
-    "publishedDate": "2026-12-10",
-    "updatedDate": "2026-12-10",
+    "publishedDate": "2026-12-24",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "relatedArticles": [],
     "legacy": null,
@@ -8714,12 +8785,30 @@
     "ogImage": "assets/images/og/the-upper-east-saigon.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "The Upper East Saigon Bách Lộc HASCO Thạnh Mỹ Lợi 336 căn 5 tòa 22 tầng căn góc đa thế hệ sông Sài Gòn Upper East Side"
+    "searchKeywords": "The Upper East Saigon Bách Lộc HASCO Thạnh Mỹ Lợi 336 căn 5 tòa 22 tầng căn góc đa thế hệ sông Sài Gòn Upper East Side",
+    "facts": [
+      {
+        "n": "336",
+        "l": "căn hộ · 5 tòa 22 tầng"
+      },
+      {
+        "n": "3–4",
+        "l": "căn mỗi sàn"
+      },
+      {
+        "n": "100%",
+        "l": "căn góc"
+      },
+      {
+        "n": "90–180 m²",
+        "l": "căn 3–4 phòng ngủ"
+      }
+    ]
   },
   {
     "id": "solaria_rise",
     "slug": "solaria-rise",
-    "status": "stub",
+    "status": "published",
     "title": "Solaria Rise",
     "subtitle": "Waterpoint · Căn hộ cao tầng · 698 căn · Giao dự kiến từ 09/2027",
     "icon": "🌅",
@@ -8729,14 +8818,13 @@
       "du-an-chon-loc",
       "truc-giao-thuong-mien-tay",
       "water-point",
-      "nam-long",
-      "dang-cap-nhat"
+      "nam-long"
     ],
     "description": "Solaria Rise, 4 tháp 698 căn trong Waterpoint: giá và 5 phương thức thanh toán 12/2026, đóng 5% khi ký, tiện ích, xe buýt, bảng tính.",
     "thumbnail": "solaria-rise/01",
     "heroImage": "solaria-rise/01",
-    "publishedDate": "2026-12-11",
-    "updatedDate": "2026-12-16",
+    "publishedDate": "2026-12-24",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/solaria-rise.html",
     "relatedArticles": [
@@ -8792,7 +8880,7 @@
     "thumbnail": "aquaria/01",
     "heroImage": "aquaria/01",
     "publishedDate": "2026-12-11",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/aquaria.html",
     "relatedArticles": [
@@ -8849,7 +8937,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-12-11",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/rivera.html",
     "relatedArticles": [
@@ -8906,7 +8994,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-12-11",
-    "updatedDate": "2026-12-23",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-pearl.html",
     "relatedArticles": [
@@ -8963,7 +9051,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-12-11",
-    "updatedDate": "2026-12-11",
+    "updatedDate": "2026-12-24",
     "author": "nguyen-anh-tu",
     "content": "content/articles/ehome-southgate.html",
     "relatedArticles": [
