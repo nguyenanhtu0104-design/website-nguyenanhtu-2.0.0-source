@@ -24,7 +24,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  const pane=map.createPane('natRegions');pane.style.zIndex=355;
  const pen=L.svg({pane:'natRegions'});
  let cards={},points=[],active=[],regions,loading;
- const read=async file=>{const r=await fetch(file+'.json?v=2.120.0');if(!r.ok)throw Error(file);return r.json()};
+ const read=async file=>{const r=await fetch(file+'.json?v=2.121.1');if(!r.ok)throw Error(file);return r.json()};
  function cover(id){
   const c=cards[id];return c?'<a href="/cam-nang/'+esc(id)+'/"><img class="nat-cover" src="'+esc(c.image)+'" alt="'+esc(c.caption+' · '+c.name)+'"></a><small>'+esc(c.caption)+'</small>':'';
  }
@@ -217,7 +217,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  const tnLink=(url,name)=>'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(name)+' ↗</a>';
  function tnDetail(r,w){
   const label=r.ref?'QĐ '+r.ref+'/QĐ-UBND':'Đã công bố';
-  return '<article><strong>'+tnType(r)+' · '+esc(r.name)+'</strong><div>'+label+(r.date?' · '+r.date:'')+'</div><div>Khoảng '+r.ha.toLocaleString('vi-VN')+' ha cho cả đồ án</div>'+
+  return '<article><strong>'+tnType(r)+' · '+esc(r.name)+'</strong><div>'+label+(r.date?' · '+r.date:'')+'</div><div>Khoảng '+r.ha.toLocaleString('vi-VN')+' ha cho cả đồ án</div>'+(r.dan?'<div>Dân số dự báo: '+esc(r.dan)+'</div>':'')+
    (w&&r.topics[w.code]?'<p><b>'+esc(r.topics[w.code])+'</b></p>':'')+
    '<p>'+esc(r.note)+'</p>'+(r.kind==='part'?'<p><b>Chưa có đường ranh phân khu trên nền bản đồ.</b></p>':'')+
    tnLink(r.url,r.source)+(r.maps?' · '+tnLink(r.maps,'Bản đồ phân khu'):'')+'</article>';

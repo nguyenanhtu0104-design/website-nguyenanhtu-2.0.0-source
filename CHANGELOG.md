@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## Nội dung · 24/12/2026 — Maps Tây Ninh theo quyết định phê duyệt
+- Rà lại 19 hồ sơ. 14 hồ sơ có dân số dự báo năm 2035 và 2050. Bến Lức, Cần Giuộc, Tân An, Thủ Thừa ghi vai trò và dân số từng xã, phường theo quyết định.
+- Tổng dân số các phân khu khớp số toàn đô thị ở cả bốn hồ sơ. Chưa có bản vẽ đã duyệt nên không thêm lớp ảnh. Bản vẽ Bến Lức tháng 10/2026 là hồ sơ lấy ý kiến, không đưa vào lớp đã duyệt.
+
 ## 2.121.0 · 23/12/2026 — Waterpoint
 - Tùy chọn Xuân 2027 mặc định tắt ở bản tính và phiếu giá sa bàn. Mô phỏng trừ cuối trên phần còn lại, giữ nguyên rổ hàng. The Pearl chưa có bảng tính.
 
