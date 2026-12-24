@@ -91,15 +91,6 @@ export function catalog(slug,p,json,rd){
    }
   }
   book.scope='Mã trục theo nhóm tầng. Chọn đúng nhóm trước khi tính, đơn giá do người xem nhập.';
- }else if(slug==='imperia-sensa-park'){
-  const plan=constant('PLAN'),s=rd(base+'tinh.js');
-  for(const [,ma,pn,g,n,gia] of s.matchAll(/\['([AB]-[\dA-Z]+-[\dA-Z]+)',(\d+),([\d.]+),([\d.]+),(\d+)\]/g)){
-   const [toa,tang,num]=ma.split('-'),a=plan[toa+'.'+num];
-   plans[toa]={img:img('mat-bang-thap-'+toa.toLowerCase()+'.webp'),title:'Tầng điển hình · '+toa};
-   const file=pn==='3'?(+g>100?'3pn-dac-biet':'3pn'):(+g>=80?'2pn-lon':'2pn');
-   rows.push({ma,toa,tang,loai:pn+'PN',g:+g,n:+n,gia:+gia,plan:toa,x:a?.x,y:a?.y,layout:img('mau-'+file+'.webp'),sample:true});
-  }
-  book.scope='Quỹ căn trong bảng tính Sensa. Vị trí tham khảo trên tầng điển hình.';
  }else if(slug==='artisan-park'){
   const units=json('assets/tools/nam-mekong/artisan.json').lo;
   plans.site={img:img('mat-bang-tong-the.webp'),title:'Mặt bằng phân lô'};

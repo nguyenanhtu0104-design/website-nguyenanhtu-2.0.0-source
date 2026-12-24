@@ -1,0 +1,23 @@
+{
+ "nguon": "Khối tháp dựng từ nét vector mặt bằng từng nhóm tầng; vị trí theo ảnh tổng thể của chủ đầu tư, khớp vào ranh khu đất đã san lấp và các dãy nhà hiện hữu trên ảnh vệ tinh. Sai lệch ước khoảng 3–6 m. Nhà phố, song lập là khối minh hoạ theo ảnh tổng thể. Chiều cao tầng 3,3 m suy từ chiều cao thông tầng 6,6 m của duplex.",
+ "khoi": {
+  "a": {
+   "tam": [
+    466.96,
+    239.02
+   ],
+   "rong": 98.57,
+   "cao": 67.64,
+   "xoay": -64.51
+  },
+  "b": {
+   "tam": [
+    490.25,
+    291.06
+   ],
+   "rong": 75.84,
+   "cao": 70.46,
+   "xoay": -64.51
+  }
+ }
+}

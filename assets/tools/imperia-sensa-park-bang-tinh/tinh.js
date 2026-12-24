@@ -24,7 +24,10 @@
     ['B-23-02',3,120.3,109.6,9817972122]
   ].map(function (x) {
     var p = x[0].split('-');
-    return { ma: x[0], pn: x[1], g: x[2], n: x[3], gia: x[4], thap: p[0], tang: p[1], mau: p[0] + '.' + p[2] };
+    /* Tầng 11, 12A, 15, 17, 19, 21, 23 là tầng trên của duplex nên số căn dồn lại: quy về ô căn trên mặt bằng tầng điển hình */
+    var LE = { A: { '18': '19', '19': '20' }, B: { '03': '03A', '03A': '05', '05': '06', '06': '07', '07': '08', '08': '09', '09': '10', '10': '11', '11': '12', '12': '12A', '12A': '15', '12B': '16', '15': '17', '16': '18', '17': '19', '18': '20' } };
+    var o = /^(11|12A|15|17|19|21|23)$/.test(p[1]) && LE[p[0]][p[2]] || p[2];
+    return { ma: x[0], pn: x[1], g: x[2], n: x[3], gia: x[4], thap: p[0], tang: p[1], mau: p[0] + '.' + o };
   });
 
   /* Lịch hợp đồng mua bán. kh = % giá bán + VAT; nh = % ngân hàng; dc = % giá chưa VAT nộp TTĐC;

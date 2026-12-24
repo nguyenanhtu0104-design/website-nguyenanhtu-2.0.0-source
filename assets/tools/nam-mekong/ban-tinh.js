@@ -16,6 +16,7 @@
    - biệt thự, nhà phố giá đã gồm VAT (vatKpbt 1, vat 0): kpbtCo = kinh phí bảo trì cố định theo loại căn (đồng),
      lamTron = làm tròn chiết khấu và từng đợt như bảng tính chủ đầu tư (vd 1000 đồng), phần lẻ dồn vào đợt bàn giao.
    - ưu đãi số tiền theo loại căn (ck[].soLoai) (từ 2.82.0, The Global City); tỷ lệ theo loại căn (ck[].tyLeLoai) (từ 2.88.0, Solaria Rise);
+   - chiết khấu trừ vào tiền thanh toán, giá hợp đồng và VAT giữ nguyên (pttt[].ckThanhToan, trừ ở đợt có truTT); giá niêm yết đã trừ VAT của phần đất (pol.niemYetTruDat) (từ 2.128.0, Imperia Sensa Park);
    - ưu đãi số tiền cố định (ck[].so, đồng) trừ trước ưu đãi phần trăm; phương thức có giá riêng (pttt[].heSoGia) (từ 2.80.0, Waterpoint). */
 (function (root) {
   'use strict';
@@ -50,11 +51,12 @@
   function lamTron(pol, x) { return pol.lamTron ? R(x / pol.lamTron) * pol.lamTron : R(x); }
   function kpbtCo(pol, loai) { var k = nhomLoai(loai), m = pol.kpbtCo; return m[k] != null ? m[k] : m['*'] || 0; }
   function tinhGia(niemYet, pol, p, khongVat, loai) {
-    var P0 = niemYet * (p.heSoGia || 1) / pol.vatKpbt, con = P0, ck = [];   // heSoGia: phương thức dùng giá riêng (vd giá có tài trợ lãi suất = giá công bố × hệ số)
+    var P0 = (niemYet * (p.heSoGia || 1) + (pol.niemYetTruDat ? (khongVat || 0) * pol.vat : 0)) / pol.vatKpbt, con = P0, ck = [];   // heSoGia: phương thức dùng giá riêng (vd giá có tài trợ lãi suất = giá công bố × hệ số)
     (p.ck || []).forEach(function (c) { var tl = c.tyLeLoai ? (c.tyLeLoai[nhomLoai(loai)] || 0) : c.tyLe;   // c.tyLeLoai: tỷ lệ theo loại căn (từ 2.88.0, Solaria Rise)
       var so = c.soLoai ? (c.soLoai[nhomLoai(loai)] || 0) : c.so != null ? c.so : lamTron(pol, tl * con); if (!so && c.tyLeLoai) return; ck.push({ ten: c.ten, tyLe: c.so != null || c.soLoai ? null : tl, luc: c.luc || 'HĐTHNV', so: so }); con -= so; });   // c.so: ưu đãi số tiền cố định
     var P = R(con), V = R(Math.max(0, P - (khongVat || 0)) * pol.vat), K = pol.kpbtCo ? kpbtCo(pol, loai) : R(P * pol.kpbt);   // khongVat: phần không chịu VAT (tiền sử dụng đất)
-    return { niemYet: niemYet, P0: R(P0), ck: ck, tongCk: ck.reduce(function (s, c) { return s + c.so; }, 0), P: P, V: V, K: K, T: P + V + K };
+    var TT = p.ckThanhToan ? R(P * p.ckThanhToan) : 0;
+    return { niemYet: niemYet, P0: R(P0), ck: ck, tongCk: ck.reduce(function (s, c) { return s + c.so; }, 0), P: P, V: V, K: K, TT: TT, T: P + V + K - TT };
   }
 
   /* Phần TIẾN ĐỘ THANH TOÁN. opt: { ngayKy, tyLeVay } */
@@ -73,9 +75,9 @@
       if (b.loai === 'coc') { lan++; rows.push({ lan: lan, ten: 'Ký TTĐC · đặt cọc', pt: null, phan: 'Đặt cọc', ngay: ky, so: coc, nguon: 'kh', ptGoc: coc / PV }); }
       else if (b.loai === 'dot') {
         lan++;
-        var ngay = cap(b.ngayCo ? (b.ngay ? [co(b.ngayCo), ngayThu(ky, b.ngay)].sort().pop() : co(b.ngayCo)) : ngayThu(ky, b.ngay)), so = lamTron(pol, tien(b) - (b.truCoc ? coc : 0));
+        var ngay = cap(b.ngayCo ? (b.ngay ? [co(b.ngayCo), ngayThu(ky, b.ngay)].sort().pop() : co(b.ngayCo)) : ngayThu(ky, b.ngay)), so = lamTron(pol, tien(b) - (b.truCoc ? coc : 0) - (b.truTT ? g.TT || 0 : 0));
         var r = { lan: lan, ten: b.tenDot || 'Đợt ' + (lan - d0), pt: b.pt, ngay: ngay, so: so, nguon: 'kh', ngayThu: b.ngay, ptGoc: so / PV };
-        if (!b.chuaVat && !b.vatThem) r.ptGoc = b.pt - (b.truCoc ? coc / PV : 0);
+        if (!b.chuaVat && !b.vatThem && !b.truTT) r.ptGoc = b.pt - (b.truCoc ? coc / PV : 0);
         if (b.ghi) r.ghi = b.ghi;
         if (b.ngayTxt && (!b.ngayCo || ngay === b.ngayCo)) r.ngayTxt = b.ngayTxt;
         if (b.truCoc) { r.ghi = 'đủ ' + Math.round(b.pt * 100) + '%, đã gồm tiền cọc'; lan2 = ngay; }

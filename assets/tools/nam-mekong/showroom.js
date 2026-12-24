@@ -1693,12 +1693,12 @@ const TEN_KHU_DU = { ...TEN_KHU };
 const chinhSach = (khu) => (CS && CS.khu && CS.khu[khu]) || null;
 function canQuyMa(ma) { return CAN && CAN.can.find(x => x.ma === ma); }
 function canTuQuy(k) {
-  return { ma: k.ma, khu: k.phanKhu, cs: k.khuCs || k.phanKhu, toa: k.toa, tang: tangNhan(k.tang), so: k.can, loai: k.loai, thongThuy: k.thongThuy, timTuong: k.timTuong, k, ptDuoc: k.pt, mbIdx: mbViTri(k.phanKhu, k.toa, k.can, k.tang) };
+  return { ma: k.ma, khu: k.phanKhu, cs: k.khuCs || k.phanKhu, toa: k.toa, tang: tangNhan(k.tang), so: k.can, loai: k.loai, thongThuy: k.thongThuy, timTuong: k.timTuong, k, ptDuoc: k.pt, khongVat: k.khongVat, mbIdx: mbViTri(k.phanKhu, k.toa, k.can, k.tang) };
 }
 function mbViTri(khu, toa, so, tang) { const d = mbCua(khu, tang); return d ? d.can.findIndex(c => c.toa === toa && c.so === so) : -1; }
 function canTuMB(khu, i, tang) {
   const c = mbCua(khu, tang).can[i], ma = maDayDu(c, tang), k = canQuyMa(ma);
-  return { ma, khu, toa: c.toa, tang: tangNhan(tang), so: c.so, loai: k ? k.loai : c.loai, thongThuy: k ? k.thongThuy : null, timTuong: k ? k.timTuong : null, k, ptDuoc: k && k.pt, mbIdx: i };
+  return { ma, khu, toa: c.toa, tang: tangNhan(tang), so: c.so, loai: k ? k.loai : c.loai, thongThuy: k ? k.thongThuy : null, timTuong: k ? k.timTuong : null, k, ptDuoc: k && k.pt, khongVat: k ? k.khongVat : undefined, mbIdx: i };
 }
 // Tìm căn theo mã: trước tiên trong quỹ đại lý, sau đó trên mặt bằng đã số hoá (mã = toà + tầng + số căn).
 // Mã căn Nam Mekong: G1.12.CH05 (toà · tầng · căn). Nhận cả cách gõ G1-12-CH05, g1 12 5, G112CH05.
@@ -1813,7 +1813,7 @@ function phieuHtml(o, pol, p, ph) {
   const dong = (stt, ten, phu, c, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><td class="c">${stt}</td><td>${ten}${phu ? `<small>${phu}</small>` : ''}</td><td class="r">${c}</td></tr>`;
   let ck = '';
   g.ck.forEach(c => { ck += dong('', esc(c.ten), `áp dụng tại ${esc(c.luc)} · ${c.tyLe == null ? 'số tiền cố định' : 'mức ' + ptVN(c.tyLe)}`, '−' + soVN(c.so), 'ck'); });
-  if (!g.ck.length) ck = dong('', 'Chiết khấu', 'phương thức này không có chiết khấu', '0', 'ck');
+  if (!g.ck.length && !g.TT) ck = dong('', 'Chiết khấu', 'phương thức này không có chiết khấu', '0', 'ck');
   const nnRow = td.rows.find(r => r.moc === 'nhanNha');
   const thieu = nnRow ? Math.max(0, Math.round(.7 * (g.P + g.V) - nnRow.luyKe)) : 0;
   const ten = pol.tieuDe || `${PROJECT.toUpperCase()} · ${(TEN_KHU_DU[o.khu] || o.khu).toUpperCase()}`;
@@ -1830,6 +1830,7 @@ function phieuHtml(o, pol, p, ph) {
       ${ck}
       ${dong(N.tang ? 9 : 7, N.p, '', soVN(g.P), 'b')}
       ${pol.vat === 0 ? '' : dong('', 'Thuế VAT (tạm tính)', N.vatPhu, soVN(g.V))}${pol.kpbt || pol.kpbtCo ? dong('', 'Kinh phí bảo trì' + (pol.kpbtCo ? '' : ' (tạm tính)'), N.kpbtPhu || '2% giá sau chiết khấu', soVN(g.K)) : ''}
+      ${g.TT ? dong('', esc(p.ckThanhToanTen || 'Chiết khấu trừ vào tiền thanh toán'), 'mức ' + ptVN(p.ckThanhToan) + ' trên giá chưa VAT, giá hợp đồng không đổi', '−' + soVN(g.TT), 'ck') : ''}
       ${dong(N.tang ? 10 : 8, 'Tổng giá trị khách hàng phải thanh toán', N.tPhu, soVN(g.T), 'tong')}
     </tbody></table>
     <h5>TIẾN ĐỘ THANH TOÁN</h5>
@@ -1859,7 +1860,7 @@ function phieuHtml(o, pol, p, ph) {
       <label>Thời hạn vay<select data-bt="namVay">${[10, 15, 20, 25, 30, 35].map(n => `<option value="${n}"${n === v.namVay ? ' selected' : ''}>${n} năm</option>`).join('')}</select></label></div>
     <ul class="ph-vay">
       ${v.htlsThang > 0 ? `<li><b>${v.htlsThang} tháng đầu</b> (đến ${thangVN(v.htlsDen)}): chủ đầu tư hỗ trợ lãi, khách trả <b>0 đ/tháng</b>. Ân hạn nợ gốc và phí trả trước hạn theo quy định của ngân hàng.</li>` : ''}
-      ${v.soLan > 1 ? `<li>Ngân hàng giải ngân <b>${v.soLan} lần</b> theo tiến độ, từ ${thangVN(v.ngayGiaiNgan)} đến ${thangVN(v.ngayCuoi)}; trong thời gian này khách trả lãi trên phần đã giải ngân, tổng khoảng <b>${soVN(v.laiTruoc)}</b>. Phương thức này không có hỗ trợ lãi suất.</li>` : ''}
+      ${v.soLan > 1 ? `<li>Ngân hàng giải ngân <b>${v.soLan} lần</b> theo tiến độ, từ ${thangVN(v.ngayGiaiNgan)} đến ${thangVN(v.ngayCuoi)}; ${v.htlsThang > 0 ? (v.laiTruoc > 0 ? `lãi khách trả trước kỳ trả góp khoảng <b>${soVN(v.laiTruoc)}</b>.` : 'phần giải ngân trong thời gian hỗ trợ chưa phải trả lãi.') : `trong thời gian này khách trả lãi trên phần đã giải ngân, tổng khoảng <b>${soVN(v.laiTruoc)}</b>. Phương thức này không có hỗ trợ lãi suất.`}</li>` : ''}
       <li><b>Từ ${thangVN(v.traTu)}</b>: trả đều khoảng <b>${soVN(v.traThang)}/tháng</b> trong ${v.soKy} tháng (lãi giả định ${String(v.laiNam).replace('.', ',')}%/năm, vay ${v.namVay} năm tính từ lần giải ngân).</li>
       <li>Thu nhập nên từ khoảng <b>${trieu(v.thuNhapGoiY)}/tháng</b> để khoản trả không vượt một nửa thu nhập.</li>
       <li>Tổng lãi nếu trả đủ kỳ: ${soVN(v.tongLai)}. Tổng chi phí sở hữu (giá cuối + lãi): <b>${soVN(g.T + v.tongLai)}</b>.</li></ul>`;

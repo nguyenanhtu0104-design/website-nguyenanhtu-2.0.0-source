@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.128.0 · 24/12/2026 — Imperia Sensa Park có sa bàn 3D và giỏ hàng
+- **Sa bàn 3D riêng** `imperia-sensa-park-sa-ban/`: hai tháp Sensa A, Sensa B dựng từ bản vẽ vector mặt bằng của 12 nhóm tầng. Đủ 922 căn (A 468, B 454), trùng số chủ đầu tư công bố. Đặt theo ảnh tổng thể khớp vào ranh khu đất và các dãy nhà hiện hữu trên ảnh vệ tinh (sai lệch ước khoảng 3–6 m). 93 căn thấp tầng là khối minh hoạ.
+- **27 căn trong giỏ** ngày 16/12/2026 thắp sáng, có layout, vị trí trên tầng và phiếu tính giá theo 5 phương thức. 135 phiếu khớp bản tính dự án từng đồng.
+- Trang mặt bằng & layout có đủ 12 nhóm tầng, layout cho mọi loại căn. Bản tính: sửa vị trí ghim của căn ở các tầng 11, 12A, 15, 17, 19, 21, 23 (số căn dồn lại vì là tầng trên của duplex).
+- Khung chung: `chinh-sach.json` nhận chiết khấu trừ vào tiền thanh toán (`ckThanhToan`, `truTT`), giá niêm yết đã trừ VAT phần đất (`niemYetTruDat`), căn có `khongVat`. Sửa dòng ghi "không có hỗ trợ lãi suất" ở phiếu vay giải ngân nhiều lần có hỗ trợ lãi.
+
 ## 2.127.0 · 24/12/2026 — Palm River đủ bộ theo chuẩn Norton Park
 - **Sa bàn 3D riêng** `palm-river-sa-ban/`: tháp T3, T4 dựng từ đường nét căn trên mặt bằng tầng (diện tích khớp công bố trong 2%), 11 nhóm tầng, đặt theo sơ đồ khu đất của chủ đầu tư khớp vào hàng rào khu đất trên ảnh vệ tinh (sai lệch ước khoảng 3–5 m). Tháp T1, T2 lấy đường bao trên sơ đồ vị trí; khối đế minh hoạ theo phối cảnh; chiều cao chia đều theo 149,45 m.
 - **59 căn trong rổ** ngày 24/12/2026 lên giỏ: 45 căn thắp sáng trên khối; 12 shoplot và 2 penthouse chưa có mặt bằng tầng nên chỉ có trong danh sách, vẫn mở được phiếu tính giá. 40 căn giá tháng 10 không tính là đang bán.

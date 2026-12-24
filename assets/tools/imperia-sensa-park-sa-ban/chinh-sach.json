@@ -1,0 +1,633 @@
+{
+ "capNhat": "2026-11-25",
+ "khu": {
+  "a": {
+   "ten": "Sensa A",
+   "ma": "CSBH hiệu lực từ 25/11/2026",
+   "tu": "2026-11-25",
+   "tieuDe": "IMPERIA SENSA PARK",
+   "banTinh": "/assets/tools/imperia-sensa-park-bang-tinh/",
+   "nguon": "Chính sách hợp đồng mua bán áp dụng từ 25/11/2026 cho khách hàng Việt Nam.",
+   "ghiGia": "Giá niêm yết theo giỏ hàng ngày 16/12/2026, trước các ưu đãi có điều kiện.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "niemYetTruDat": true,
+   "coc": {
+    "*": 0
+   },
+   "dotTuKy": true,
+   "hdmbSau": 1,
+   "nhanNha": "2028-10-31",
+   "banGiao": "2028-10-31",
+   "htls": {
+    "tyLeVay": 0.7,
+    "thang": 24,
+    "den": "2029-04-30",
+    "nhieuLan": true
+   },
+   "nhan": {
+    "vatPhu": "10% giá sau chiết khấu, trừ tiền sử dụng đất không chịu thuế",
+    "p0Phu": "giá niêm yết của căn",
+    "nyPhu": "giá niêm yết của căn"
+   },
+   "uuDai": [
+    "Ưu đãi có điều kiện, chưa trừ trong phiếu này: từ chối bảo lãnh ngân hàng 0,7%, thanh toán sớm trong 48 giờ 1%, khách hàng đồng hành cùng MIK 1,5%, khách hàng Tiên phong đến 3,5% (hạn 31/12/2026). Chọn trong bản tính dự án.",
+    "Phương thức sớm 95% và sớm 70%: chiết khấu trừ vào tiền thanh toán, giá hợp đồng không đổi.",
+    "Phương thức vay: VPBank cho vay tối đa 70%, lãi suất 0% tối đa 24 tháng, không quá 30/04/2029.",
+    "Vay đặc biệt áp dụng cho căn từ 2 phòng ngủ, không cộng chiết khấu phương thức.",
+    "Tặng phí quản lý 2 năm. Chủ đầu tư trả lãi 7,5%/năm trên khoản 5% đặt cọc nộp khi bàn giao."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "btPt": 0,
+     "ten": "Chuẩn",
+     "phu": "20% đến khi ký HĐMB, năm đợt 5%, 50% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu tiến độ chuẩn",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 5% · 20% đến khi ký HĐMB · 25% trong năm đợt · 50% khi bàn giao"
+    },
+    {
+     "id": "som95",
+     "btPt": 1,
+     "ten": "Sớm 95%",
+     "phu": "20% đến khi ký HĐMB, 75% sau đó 30 ngày",
+     "ck": [],
+     "ckThanhToan": 0.14,
+     "ckThanhToanTen": "Chiết khấu thanh toán sớm 95%",
+     "tienDo": "som95",
+     "tom": "Trừ 14% vào tiền thanh toán · đóng đủ 95% sau ký HĐMB 30 ngày"
+    },
+    {
+     "id": "som70",
+     "btPt": 2,
+     "ten": "Sớm 70%",
+     "phu": "20% đến khi ký HĐMB, 50% sau đó 30 ngày, 25% khi bàn giao",
+     "ck": [],
+     "ckThanhToan": 0.11,
+     "ckThanhToanTen": "Chiết khấu thanh toán sớm 70%",
+     "tienDo": "som70",
+     "tom": "Trừ 11% vào tiền thanh toán · đóng đủ 70% sau ký HĐMB 30 ngày"
+    },
+    {
+     "id": "vay",
+     "btPt": 3,
+     "ten": "Vay ngân hàng",
+     "phu": "Tự có 20%, ngân hàng giải ngân 70%, hỗ trợ lãi đến 24 tháng",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương thức vay",
+       "tyLe": 0.015,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nh",
+     "tom": "Chiết khấu 1,5% · tự có 20% · ngân hàng 70% · hỗ trợ lãi đến 24 tháng"
+    },
+    {
+     "id": "vaydb",
+     "btPt": 4,
+     "ten": "Vay đặc biệt",
+     "phu": "Tự có 10% khi ký, ngân hàng 55% rồi 15% khi bàn giao",
+     "ck": [],
+     "tienDo": "nhdb",
+     "tom": "Tự có 10% khi ký · ngân hàng 55% rồi 15% khi bàn giao · hỗ trợ lãi đến 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-30"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-30"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-03-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-30"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.5,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ],
+    "som95": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.75,
+      "ngayCo": "2027-04-30",
+      "truTT": true,
+      "ghi": "đã trừ chiết khấu thanh toán sớm"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ],
+    "som70": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.5,
+      "ngayCo": "2027-04-30",
+      "truTT": true,
+      "ghi": "đã trừ chiết khấu thanh toán sớm"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.7,
+      "ngayCo": "2027-04-30",
+      "ghi": "30 ngày sau ký HĐMB"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ],
+    "nhdb": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.55,
+      "ngayCo": "2027-04-30",
+      "ghi": "30 ngày sau ký HĐMB"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.15,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.15,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ]
+   }
+  },
+  "b": {
+   "ten": "Sensa B",
+   "ma": "CSBH hiệu lực từ 25/11/2026",
+   "tu": "2026-11-25",
+   "tieuDe": "IMPERIA SENSA PARK",
+   "banTinh": "/assets/tools/imperia-sensa-park-bang-tinh/",
+   "nguon": "Chính sách hợp đồng mua bán áp dụng từ 25/11/2026 cho khách hàng Việt Nam.",
+   "ghiGia": "Giá niêm yết theo giỏ hàng ngày 16/12/2026, trước các ưu đãi có điều kiện.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "niemYetTruDat": true,
+   "coc": {
+    "*": 0
+   },
+   "dotTuKy": true,
+   "hdmbSau": 1,
+   "nhanNha": "2028-10-31",
+   "banGiao": "2028-10-31",
+   "htls": {
+    "tyLeVay": 0.7,
+    "thang": 24,
+    "den": "2029-04-30",
+    "nhieuLan": true
+   },
+   "nhan": {
+    "vatPhu": "10% giá sau chiết khấu, trừ tiền sử dụng đất không chịu thuế",
+    "p0Phu": "giá niêm yết của căn",
+    "nyPhu": "giá niêm yết của căn"
+   },
+   "uuDai": [
+    "Ưu đãi có điều kiện, chưa trừ trong phiếu này: từ chối bảo lãnh ngân hàng 0,7%, thanh toán sớm trong 48 giờ 1%, khách hàng đồng hành cùng MIK 1,5%, khách hàng Tiên phong đến 3,5% (hạn 31/12/2026). Chọn trong bản tính dự án.",
+    "Phương thức sớm 95% và sớm 70%: chiết khấu trừ vào tiền thanh toán, giá hợp đồng không đổi.",
+    "Phương thức vay: VPBank cho vay tối đa 70%, lãi suất 0% tối đa 24 tháng, không quá 30/04/2029.",
+    "Vay đặc biệt áp dụng cho căn từ 2 phòng ngủ, không cộng chiết khấu phương thức.",
+    "Tặng phí quản lý 2 năm. Chủ đầu tư trả lãi 7,5%/năm trên khoản 5% đặt cọc nộp khi bàn giao."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "btPt": 0,
+     "ten": "Chuẩn",
+     "phu": "20% đến khi ký HĐMB, năm đợt 5%, 50% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Chiết khấu tiến độ chuẩn",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Chiết khấu 5% · 20% đến khi ký HĐMB · 25% trong năm đợt · 50% khi bàn giao"
+    },
+    {
+     "id": "som95",
+     "btPt": 1,
+     "ten": "Sớm 95%",
+     "phu": "20% đến khi ký HĐMB, 75% sau đó 30 ngày",
+     "ck": [],
+     "ckThanhToan": 0.14,
+     "ckThanhToanTen": "Chiết khấu thanh toán sớm 95%",
+     "tienDo": "som95",
+     "tom": "Trừ 14% vào tiền thanh toán · đóng đủ 95% sau ký HĐMB 30 ngày"
+    },
+    {
+     "id": "som70",
+     "btPt": 2,
+     "ten": "Sớm 70%",
+     "phu": "20% đến khi ký HĐMB, 50% sau đó 30 ngày, 25% khi bàn giao",
+     "ck": [],
+     "ckThanhToan": 0.11,
+     "ckThanhToanTen": "Chiết khấu thanh toán sớm 70%",
+     "tienDo": "som70",
+     "tom": "Trừ 11% vào tiền thanh toán · đóng đủ 70% sau ký HĐMB 30 ngày"
+    },
+    {
+     "id": "vay",
+     "btPt": 3,
+     "ten": "Vay ngân hàng",
+     "phu": "Tự có 20%, ngân hàng giải ngân 70%, hỗ trợ lãi đến 24 tháng",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương thức vay",
+       "tyLe": 0.015,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nh",
+     "tom": "Chiết khấu 1,5% · tự có 20% · ngân hàng 70% · hỗ trợ lãi đến 24 tháng"
+    },
+    {
+     "id": "vaydb",
+     "btPt": 4,
+     "ten": "Vay đặc biệt",
+     "phu": "Tự có 10% khi ký, ngân hàng 55% rồi 15% khi bàn giao",
+     "ck": [],
+     "tienDo": "nhdb",
+     "tom": "Tự có 10% khi ký · ngân hàng 55% rồi 15% khi bàn giao · hỗ trợ lãi đến 24 tháng"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-06-30"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-30"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-03-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-30"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.5,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ],
+    "som95": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.75,
+      "ngayCo": "2027-04-30",
+      "truTT": true,
+      "ghi": "đã trừ chiết khấu thanh toán sớm"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ],
+    "som70": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.5,
+      "ngayCo": "2027-04-30",
+      "truTT": true,
+      "ghi": "đã trừ chiết khấu thanh toán sớm"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 2 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.7,
+      "ngayCo": "2027-04-30",
+      "ghi": "30 ngày sau ký HĐMB"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ],
+    "nhdb": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 10,
+      "tenDot": "Đợt 1 · ký quỹ",
+      "ghi": "gồm 100 triệu đặt chỗ"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.55,
+      "ngayCo": "2027-04-30",
+      "ghi": "30 ngày sau ký HĐMB"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.15,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.15,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "ngayCo": "2028-10-31",
+      "tenDot": "5% thỏa thuận đặt cọc",
+      "ghi": "nộp khi bàn giao, khấu trừ khi nhận sổ"
+     }
+    ]
+   }
+  }
+ }
+}

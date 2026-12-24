@@ -28,25 +28,8 @@
         193.8
       ]
     ],
-    "price": "Giỏ 27 căn ngày 16/12/2026. Giá niêm yết trước ưu đãi, chưa gồm VAT và phí bảo trì. Bảng giá dùng diện tích thông thủy.",
+    "price": "Giỏ 27 căn ngày 16/12/2026. Mức dưới đây đã gồm VAT và phí bảo trì 2%, trước ưu đãi.",
     "period": "2026-12-16",
-    "prices": [
-      [
-        "2 PN",
-        6.3,
-        7.7
-      ],
-      [
-        "2 PN lớn",
-        7.39,
-        9.12
-      ],
-      [
-        "3 PN",
-        9.71,
-        9.82
-      ]
-    ],
     "payments": [
       [
         "Chuẩn",
@@ -88,7 +71,25 @@
     "calculator": "imperia-sensa-park",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Mẫu căn và layout",
-    "plan": true
+    "plan": true,
+    "scene": "imperia-sensa-park-sa-ban/index.html",
+    "stock": "imperia-sensa-park-sa-ban",
+    "stockDate": "2026-12-16",
+    "groupBy": "loai",
+    "priceGroups": {
+      "2BR": "2 phòng ngủ",
+      "2BRL": "2 phòng ngủ lớn",
+      "3BR": "3 phòng ngủ"
+    },
+    "typeNames": {
+      "STU": "Studio",
+      "1BR+": "1 phòng ngủ+",
+      "2BR": "2 phòng ngủ",
+      "2BRL": "2 phòng ngủ lớn",
+      "3BR": "3 phòng ngủ",
+      "3BRL": "3 phòng ngủ lớn",
+      "DUP": "Duplex"
+    }
   },
   "skysolis": {
     "title": "Diện tích tim tường",
