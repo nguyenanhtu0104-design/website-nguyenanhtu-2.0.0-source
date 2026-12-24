@@ -42,3 +42,14 @@ Lưu URL dự án, mục, vị trí cuộn, mã căn và phương thức trướ
 2. Ưu tiên phục hồi chức năng cũ và sửa sai dữ liệu. Sau đó xử lý phần thiếu, tối ưu biểu đồ và ảnh. Bản tính chung không thay thế bản tính chuyên biệt đã có.
 3. Chọn ít nhất một căn có đủ dữ liệu để đi từ mặt bằng đến bản tính, giỏ, 3D rồi về bài. Đối chiếu mã, diện tích, số tiền, điều kiện và vị trí đọc. Thử thêm trường hợp chưa có giá hoặc giỏ. Kiểm tra liên kết trực tiếp, chia sẻ, PDF, điều hướng di động và máy tính.
 4. Ghi rõ bằng chứng sau build, check-dist và thao tác trình duyệt. Chỉ đánh dấu đạt khi đã quan sát kết quả. Đóng gói tệp thay đổi và giữ phiên bản có thể khôi phục.
+
+## 7. Phân công từng dự án (Tú chốt 24/12/2026)
+| Người làm | Phần việc |
+|---|---|
+| Claude, làm trước | Cấu trúc trình bày mục 01 và 02, biểu đồ, giá, lịch thanh toán, ảnh, bản tính, bản loại căn (layout) và mặt bằng, giỏ hàng, sa bàn 3D riêng, hỏi đáp. Tất cả theo Norton Park. |
+| Tú gửi | Lời mở bài, clip đầu bài, mục 03 "Vì sao tôi chọn" (cư dân, nhà đầu tư), SWOT, chấm điểm 19 chỉ số. |
+
+- Claude không tự viết phần của Tú và không tự chấm điểm. Chưa có thì để trống trên bài, ghi "Thiếu" trong bảng tiến độ.
+- Tú nhập vào bảng "Nhập liệu và tiến độ dự án" (đường dẫn trong tài liệu dự án `claude/chuan-norton-park.md`). Ô trống nghĩa là giữ nội dung đang có trên web. Tú nhắn "Đưa [tên dự án] lên web" thì Claude đọc bảng, đưa đúng chữ của Tú vào bài, chỉ sửa chính tả và định dạng.
+- Claude chỉ báo một dự án xong phần mình khi đủ: biểu đồ và thanh toán, bản tính, layout, 3D riêng, giỏ hàng. Thiếu dữ liệu thì nêu rõ thiếu gì. Không báo hoàn thành khi mới có chữ và bảng giá.
+- Mỗi lần giao gói, Claude cập nhật bảng tiến độ và báo dự án đó còn thiếu gì, của ai.

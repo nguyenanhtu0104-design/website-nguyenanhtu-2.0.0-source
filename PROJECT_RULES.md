@@ -237,6 +237,8 @@ Sau khi nhận gói, Tú: giải nén **đè** vào thư mục kho trên máy �
 
 AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ đưa vào gói các file đã đổi; nói rõ nếu có file cần **xóa** (kèm `DELETED_FILES.txt`); không bắt Tú chạy lệnh hay sửa file.
 
+**Bài dự án (từ 24/12/2026):** phân công giữa Tú và Claude theo `docs/RULE-Norton-Park.md` §7.
+
 ### 11.1 Quy trình "Thêm bài này vào Cẩm nang"
 1. Lấy source mới nhất: `git clone --depth 1 https://github.com/nguyenanhtu0104-design/website-nguyenanhtu-2.0.0-source.git`. Kho công khai, không cần mật khẩu.
 2. `node scripts/new-article.mjs --title … --category … [--parent …] [--nav] [--star]` để tạo slug, metadata và file khung.
@@ -273,6 +275,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-24 — **2.125.1** (Tú chốt): Norton Park là tiêu chuẩn cho mọi dự án từ cấu trúc trình bày, bản tính, layout, giỏ hàng đến 3D; Claude làm trước các phần này. Tú gửi lời mở bài, clip đầu bài, mục 03 "Vì sao tôi chọn", SWOT và chấm điểm qua bảng nhập liệu. Claude không tự viết phần của Tú, báo tiến độ từng dự án mỗi lần giao gói. Chi tiết: [RULE-Norton-Park §7](docs/RULE-Norton-Park.md).
 - 2026-12-24 — **2.122.0** (Tú chốt khi đối chiếu rổ hàng): căn đã rời rổ đại lý mà còn giá thì đặt `tinhTrang: "dot-truoc"`, giữ giá để tham khảo và ghi rõ ngày của đợt; không tính vào `primaryCount`, không ghi "đang mở bán". Rổ đổi kỳ thì đổi cùng lúc bài, bản tính, sa bàn, `project-inventory.json` và `project-profiles.json`.
 - 2026-12-24 — **2.121.2** (Tú chốt, Altus City): bài dự án chỉ nêu có những loại sản phẩm nào và dẫn liên kết; diện tích, thiết kế, mặt bằng từng loại đặt ở trang mặt bằng & layout. Dự án nhiều phân khu có bài riêng cho từng phân khu, trang chính liệt kê phân khu. Phân khu dùng chung trang layout của dự án: `staticPlan` ghi slug của trang đó.
 - 2026-12-24 — **2.121.1** (Tú chốt): (1) **mọi dự án theo cấu trúc hồ sơ và cách chấm điểm của Norton Park**, tổng điểm = trung bình cộng 19 chỉ số (3 nền tảng, 5 vị trí, 7 cư dân, 4 nhà đầu tư), không dùng cách trung bình 6 tiêu chí; (2) giữ thao tác sa bàn một ngón xoay, hai ngón kéo và thu phóng; (3) không đặt liên kết hệ thống nội bộ (MY ERA, Drive) vào bài công khai.

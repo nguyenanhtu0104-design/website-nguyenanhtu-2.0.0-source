@@ -301,12 +301,12 @@
   "palm-river": {
     "timNha": true,
     "timNhaRegion": "vung-rach-chiec-truong-tho",
-    "primaryCount": null,
+    "primaryCount": 59,
     "secondaryCount": null,
     "meanAskingVnd": null,
     "inventoryUrl": null,
-    "updatedAt": null,
-    "snapshotDate": null
+    "updatedAt": "2026-12-24",
+    "snapshotDate": "2026-12-24"
   },
   "celesta-gold": {
     "timNha": true,
