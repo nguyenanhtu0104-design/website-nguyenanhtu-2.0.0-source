@@ -13,7 +13,7 @@ export function catalog(slug,p,json,rd){
  const read=name=>json(base+name+'.json');
  if(p.stock){
   const stock=read('can-ho'),maps=read('mat-bang'),layouts=read('layout').khu;
-  book.low=['salacia-villas-sa-ban','waterpoint-sa-ban'].includes(dir);
+  book.low=['salacia-villas-sa-ban','waterpoint-sa-ban','elyse-island-sa-ban'].includes(dir);
   if(slug==='blanca-city'){
    book.gallery=[];
    for(const [k,v] of Object.entries(maps)){

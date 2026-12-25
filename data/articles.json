@@ -4615,35 +4615,58 @@
   {
     "id": "elyse_island",
     "slug": "elyse-island",
-    "status": "stub",
+    "status": "published",
     "title": "Elyse Island",
-    "subtitle": "Đại Phước · Luxury · Nhơn Trạch",
+    "subtitle": "Nam Long · Đảo Đại Phước · 333 biệt thự ven sông",
     "icon": "🏝️",
     "category": "du-an-chon-loc",
     "parent": "dao-ty-phu-dai-phuoc",
     "tags": [
       "du-an-chon-loc",
       "dao-ty-phu-dai-phuoc",
-      "dang-cap-nhat"
+      "nam-long",
+      "biet-thu"
     ],
-    "description": "Phân tích chi tiết về dự án 🏝️ Elyse Island đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Elyse Island trên đảo Đại Phước: 333 biệt thự khu B và khu C của Nam Long, giá 7 căn đang mở bán, pháp lý, lịch thanh toán, mặt bằng và sa bàn 3D.",
+    "thumbnail": "elyse-island/01",
+    "heroImage": "elyse-island/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-25",
     "author": "nguyen-anh-tu",
     "content": "content/articles/elyse-island.html",
-    "relatedArticles": [],
-    "seoTitle": "Elyse Island — Đại Phước · Luxury · Nhơn Trạch",
-    "seoDescription": "Phân tích chi tiết về dự án 🏝️ Elyse Island đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "dao-ty-phu-dai-phuoc",
+      "water-point",
+      "izumi-city"
+    ],
+    "seoTitle": "Elyse Island Đại Phước: Giá, Pháp Lý, Mặt Bằng 2026",
+    "seoDescription": "Elyse Island trên đảo Đại Phước: 333 biệt thự khu B và khu C của Nam Long, giá 7 căn đang mở bán, pháp lý, lịch thanh toán, mặt bằng và sa bàn 3D.",
     "ogImage": "assets/images/og/elyse-island.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "🏝️ Elyse Island Đại Phước · Luxury · Nhơn Trạch 🏝️ Elyse Island — Đại Phước · Luxury · Nhơn Trạch🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🏝️ Elyse Island đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "Elyse Island Paragon Đại Phước Khu biệt thự Đại Phước Paragon Nam Long Nishi-Nippon Railroad đảo Đại Phước Nhơn Trạch Đồng Nai Garden Villa Park Villa Grand Villa song lập đơn lập khu B khu C ELY-B03 ELY-B08 giá bán pháp lý bến du thuyền clubhouse onsen sân golf cầu Cát Lái sa bàn 3D",
     "legacy": {
       "source": "v57",
       "panelId": "elyse_island"
-    }
+    },
+    "facts": [
+      {
+        "n": "45 ha",
+        "l": "trên đảo Đại Phước"
+      },
+      {
+        "n": "333",
+        "l": "biệt thự khu B, C"
+      },
+      {
+        "n": "17,9–45,7 tỷ",
+        "l": "7 căn đang mở bán"
+      },
+      {
+        "n": "09/2029",
+        "l": "bàn giao dự kiến"
+      }
+    ]
   },
   {
     "id": "elysian",

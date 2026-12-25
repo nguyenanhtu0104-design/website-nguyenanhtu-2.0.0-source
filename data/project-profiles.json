@@ -1623,5 +1623,60 @@
     "jump": "ho-so-san-pham",
     "jumpLabel": "Xem các hợp phần",
     "scene": "metronas-sa-ban/index.html"
+  },
+  "elyse-island": {
+    "title": "Cơ cấu 333 căn khu B và khu C",
+    "unit": "căn",
+    "rows": [
+      [
+        "Garden Villa song lập",
+        233
+      ],
+      [
+        "Park Villa đơn lập",
+        58
+      ],
+      [
+        "Grand Villa đơn lập",
+        42
+      ]
+    ],
+    "note": "Khu B có 201 căn, khu C có 132 căn. Garden Villa thường trên lô 10 × 20 m; Park Villa và Grand Villa trên lô khoảng 400 m² trở lên.",
+    "price": "7 căn khu B đang mở bán ngày 25/12/2026. Giá đã gồm VAT, chưa gồm phí bảo trì 1,5%, trước ưu đãi.",
+    "period": "2026-12-25",
+    "mark": "Lịch chuẩn được chiết khấu 4%. Phương thức vay: khách đóng 30% đến tháng 02/2028, ngân hàng giải ngân từ tháng 06/2028. Bàn giao dự kiến tháng 09/2029.",
+    "calculator": "elyse-island",
+    "scene": "elyse-island-sa-ban/index.html",
+    "stock": "elyse-island-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-25",
+    "groupBy": "loai",
+    "priceGroups": {
+      "SL": "Garden Villa",
+      "PV": "Park Villa"
+    },
+    "payments": [
+      [
+        "Chuẩn",
+        10,
+        40,
+        45,
+        5
+      ],
+      [
+        "Vay ngân hàng",
+        10,
+        40,
+        45,
+        5
+      ]
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "typeNames": {
+      "SL": "Garden Villa · song lập",
+      "PV": "Park Villa · đơn lập",
+      "GR": "Grand Villa · đơn lập"
+    }
   }
 }

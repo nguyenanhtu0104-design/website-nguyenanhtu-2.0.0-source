@@ -472,5 +472,16 @@
     "timNha": true,
     "timNhaRegion": "vung-loi-thu-thiem",
     "ghiChu": "Sa bàn toàn khu: The Orbis theo mặt bằng, các tháp còn lại là khối minh họa. Mã căn, layout và bản tính ở sa bàn The Orbis."
+  },
+  "elyse-island": {
+    "saBan": "elyse-island-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 7,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-25",
+    "snapshotDate": "2026-12-25",
+    "ghiChu": "Sa bàn 333 căn khu B và khu C theo tổng mặt bằng; 7 căn khu B đang mở bán ngày 25/12/2026 có giá và phiếu tính giá."
   }
 }

@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.140.0 · 25/12/2026 — Trang Elyse Island có sa bàn 3D, giỏ hàng, mẫu nhà và bản tính
+- **Sa bàn 3D** `elyse-island-sa-ban/`: 333 lô khu B và khu C số hóa từ tổng mặt bằng, khớp ảnh vệ tinh. 7 căn khu B trong rổ ngày 25/12/2026 có giá và phiếu tính giá.
+- **Trang mặt bằng và bản tính:** 2 mẫu nhà khu B, 26 mẫu khu C; lịch chuẩn và lịch vay ngân hàng theo bảng tháng 12/2026.
+- **Bài:** từ trang trống thành bài đủ mục 01, 02 và hỏi đáp. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+- **Bản đồ:** ghim Elyse Island dời về đúng khu đất.
+
 ## 2.139.0 · 25/12/2026 — Metronas có sa bàn 3D toàn khu
 - **Sa bàn 3D** `metronas-sa-ban/`: hai tháp The Orbis lấy từ sa bàn riêng; 5 tháp căn hộ, 2 tháp đa chức năng, tháp biểu tượng và bảo tàng là khối minh họa, vị trí theo phối cảnh tổng thể.
 - **Bài Metronas:** mục 01, 02 và hỏi đáp theo khung chuẩn; quỹ đất sửa thành 86.257 m², thêm biểu đồ, đơn vị tư vấn, tiến độ các tuyến đường sắt. Lời mở bài, mục 03, 04 giữ nguyên.
