@@ -326,7 +326,10 @@
     "meanAskingVnd": null,
     "inventoryUrl": null,
     "updatedAt": null,
-    "snapshotDate": null
+    "snapshotDate": null,
+    "saBan": "celesta-gold-sa-ban",
+    "saBanTrang": "index.html",
+    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: đủ 420 căn hai tháp theo mặt bằng tầng 4 và tầng 5–24 của chủ đầu tư. Chưa có giá và tình trạng từng căn nên không thắp sáng."
   },
   "global-city-ct2": {
     "timNha": true,

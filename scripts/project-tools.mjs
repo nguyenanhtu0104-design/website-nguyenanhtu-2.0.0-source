@@ -81,16 +81,6 @@ export function catalog(slug,p,json,rd){
       plan:pt?key:null,x:pt?100*pt.x/m.w:undefined,y:pt?100*pt.y/m.h:undefined,sample:true});
   }
   book.scope='Tháp B, C, D · 30 mã trong giỏ và 2 căn mẫu. Căn hai tầng chỉ có mẫu thiết kế tham khảo.';
- }else if(slug==='celesta-gold'){
-  for(const [key,pts] of Object.entries(constant('PLAN'))){
-   plans[key]={img:img('mat-bang-tang-'+(key==='4'?'4':'5-24')+'.webp'),title:key==='4'?'Tầng 4':'Tầng 5–24'};
-   for(const [ma,a] of Object.entries(pts)){
-    const code=a.ty.toLowerCase(),file=['1br-1','1br-2','2bs-1d','2bl-2am','3br-1','3br-2','4br-1a','4br-1b'].find(s=>s===code)
-      ||(code.startsWith('2bl-2am')?'2bl-2am':code==='1br-2m'?'1br-2':null);
-    rows.push({ma,toa:ma.split('.')[0],tang:key==='4'?'4':'5–24',loai:a.ty,plan:key,x:a.x,y:a.y,g:a.g,n:a.n,layout:file?img('mau-'+file+'.webp'):null,sample:!!file&&file!==code});
-   }
-  }
-  book.scope='Mã trục theo nhóm tầng. Chọn đúng nhóm trước khi tính, đơn giá do người xem nhập.';
  }else if(slug==='artisan-park'){
   const units=json('assets/tools/nam-mekong/artisan.json').lo;
   plans.site={img:img('mat-bang-tong-the.webp'),title:'Mặt bằng phân lô'};

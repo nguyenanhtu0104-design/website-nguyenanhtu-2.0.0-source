@@ -1,0 +1,363 @@
+{
+ "capNhat": "2026-11-10",
+ "khu": {
+  "t1": {
+   "ten": "Celesta Gold · tháp T1",
+   "ma": "Lịch thanh toán 10/11/2026",
+   "tu": "2026-11-10",
+   "tieuDe": "CELESTA GOLD",
+   "banTinh": "/assets/tools/celesta-gold-bang-tinh/",
+   "nguon": "Lịch thanh toán của chủ đầu tư ngày 10/11/2026.",
+   "ghiGia": "Chủ đầu tư chưa công bố giá từng căn.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 0,
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "htls": {
+    "tyLeVay": 0.75,
+    "thang": 24,
+    "den": "2028-12-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Đặt cọc 100 triệu đồng, ký hợp đồng mua bán dự kiến từ tháng 12/2026, bàn giao dự kiến tháng 12/2027.",
+    "Thanh toán nhanh: hoàn tiền 7%, dự kiến trong 30 ngày sau khi đóng đủ 50%.",
+    "Ưu đãi đặc biệt: chủ đầu tư trả toàn bộ lãi đến 12 tháng sau bàn giao, 12 tháng kế tiếp người mua chịu lãi tối đa 6%/năm.",
+    "Khách đăng ký sớm có chiết khấu 2%."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "btPt": 0,
+     "ten": "Chuẩn",
+     "phu": "30% trong 11 tháng đầu, 65% khi bàn giao",
+     "ck": [],
+     "tienDo": "chuan",
+     "tom": "5% khi ký · 25% trong bốn đợt · 65% khi bàn giao"
+    },
+    {
+     "id": "nhanh",
+     "btPt": 1,
+     "ten": "Nhanh",
+     "phu": "50% sau 2 tháng, hoàn tiền 7%",
+     "ck": [
+      {
+       "ten": "Hoàn tiền thanh toán nhanh, quy đổi vào giá",
+       "tyLe": 0.07,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Hoàn tiền 7% · 50% sau 2 tháng · 45% khi bàn giao"
+    },
+    {
+     "id": "vay",
+     "btPt": 2,
+     "ten": "Ưu đãi đặc biệt",
+     "phu": "Tự có 20% đến khi nhận nhà, ngân hàng 75%, hỗ trợ lãi 3 năm",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 20% · ngân hàng 75% · hỗ trợ lãi 3 năm"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 14,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 75
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 165
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 255
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 345
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 14,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngay": 75,
+      "ghi": "đủ 50%, hoàn tiền 7% dự kiến trong 30 ngày"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 14,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 75
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.1,
+      "sauHdmb": 61,
+      "ghi": "2 tháng sau ký HĐMB"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.65,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  },
+  "t2": {
+   "ten": "Celesta Gold · tháp T2",
+   "ma": "Lịch thanh toán 10/11/2026",
+   "tu": "2026-11-10",
+   "tieuDe": "CELESTA GOLD",
+   "banTinh": "/assets/tools/celesta-gold-bang-tinh/",
+   "nguon": "Lịch thanh toán của chủ đầu tư ngày 10/11/2026.",
+   "ghiGia": "Chủ đầu tư chưa công bố giá từng căn.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 0,
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "htls": {
+    "tyLeVay": 0.75,
+    "thang": 24,
+    "den": "2028-12-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Đặt cọc 100 triệu đồng, ký hợp đồng mua bán dự kiến từ tháng 12/2026, bàn giao dự kiến tháng 12/2027.",
+    "Thanh toán nhanh: hoàn tiền 7%, dự kiến trong 30 ngày sau khi đóng đủ 50%.",
+    "Ưu đãi đặc biệt: chủ đầu tư trả toàn bộ lãi đến 12 tháng sau bàn giao, 12 tháng kế tiếp người mua chịu lãi tối đa 6%/năm.",
+    "Khách đăng ký sớm có chiết khấu 2%."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "btPt": 0,
+     "ten": "Chuẩn",
+     "phu": "30% trong 11 tháng đầu, 65% khi bàn giao",
+     "ck": [],
+     "tienDo": "chuan",
+     "tom": "5% khi ký · 25% trong bốn đợt · 65% khi bàn giao"
+    },
+    {
+     "id": "nhanh",
+     "btPt": 1,
+     "ten": "Nhanh",
+     "phu": "50% sau 2 tháng, hoàn tiền 7%",
+     "ck": [
+      {
+       "ten": "Hoàn tiền thanh toán nhanh, quy đổi vào giá",
+       "tyLe": 0.07,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Hoàn tiền 7% · 50% sau 2 tháng · 45% khi bàn giao"
+    },
+    {
+     "id": "vay",
+     "btPt": 2,
+     "ten": "Ưu đãi đặc biệt",
+     "phu": "Tự có 20% đến khi nhận nhà, ngân hàng 75%, hỗ trợ lãi 3 năm",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 20% · ngân hàng 75% · hỗ trợ lãi 3 năm"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 14,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 75
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 165
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 255
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 345
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 14,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngay": 75,
+      "ghi": "đủ 50%, hoàn tiền 7% dự kiến trong 30 ngày"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 14,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 75
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.1,
+      "sauHdmb": 61,
+      "ghi": "2 tháng sau ký HĐMB"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.65,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,321 @@
+{
+ "nguon": "Layout mẫu căn và nét vẽ trên mặt bằng tầng của chủ đầu tư.",
+ "khu": {
+  "t1": [
+   {
+    "id": "2bl-2a-1",
+    "loai": "2BL",
+    "mau": [
+     "2BL-2a-1"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-2a-1",
+    "timTuong": 85.3,
+    "thongThuy": 80.1,
+    "anh": "layout/2bl-2a-1.webp?v=2.129.0",
+    "w": 760,
+    "h": 696
+   },
+   {
+    "id": "2bl-2a-2",
+    "loai": "2BL",
+    "mau": [
+     "2BL-2a-2"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-2a-2",
+    "timTuong": 85.3,
+    "thongThuy": 79.9,
+    "anh": "layout/2bl-2a-2.webp?v=2.129.0",
+    "w": 760,
+    "h": 700
+   },
+   {
+    "id": "2bl-2am-1",
+    "loai": "2BL",
+    "mau": [
+     "2BL-2aM-1"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-2aM-1",
+    "timTuong": 85.4,
+    "thongThuy": 80.0,
+    "anh": "layout/2bl-2am.webp?v=2.129.0",
+    "w": 917,
+    "h": 1100
+   },
+   {
+    "id": "2bl-2am-2",
+    "loai": "2BL",
+    "mau": [
+     "2BL-2aM-2"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-2aM-2",
+    "timTuong": 85.4,
+    "thongThuy": 79.9,
+    "anh": "layout/2bl-2am-2.webp?v=2.129.0",
+    "w": 760,
+    "h": 702
+   },
+   {
+    "id": "2bl-2b",
+    "loai": "2BL",
+    "mau": [
+     "2BL-2b"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-2b",
+    "timTuong": 85.5,
+    "thongThuy": 80.1,
+    "anh": "layout/2bl-2b.webp?v=2.129.0",
+    "w": 760,
+    "h": 702
+   },
+   {
+    "id": "2bl-2d",
+    "loai": "2BL",
+    "mau": [
+     "2BL-2d"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-2d",
+    "timTuong": 85.3,
+    "thongThuy": 79.9,
+    "anh": "layout/2bl-2d.webp?v=2.129.0",
+    "w": 760,
+    "h": 700
+   },
+   {
+    "id": "2bs-1a",
+    "loai": "2BS",
+    "mau": [
+     "2BS-1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BS-1a",
+    "timTuong": 78.1,
+    "thongThuy": 72.8,
+    "anh": "layout/2bs-1a.webp?v=2.129.0",
+    "w": 760,
+    "h": 646
+   },
+   {
+    "id": "2bs-1b",
+    "loai": "2BS",
+    "mau": [
+     "2BS-1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BS-1b",
+    "timTuong": 78.9,
+    "thongThuy": 73.8,
+    "anh": "layout/2bs-1b.webp?v=2.129.0",
+    "w": 760,
+    "h": 675
+   },
+   {
+    "id": "3br-3a",
+    "loai": "3BR",
+    "mau": [
+     "3BR-3a"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-3a",
+    "timTuong": 111.9,
+    "thongThuy": 105.6,
+    "anh": "layout/3br-3a.webp?v=2.129.0",
+    "w": 760,
+    "h": 518
+   },
+   {
+    "id": "3br-3b",
+    "loai": "3BR",
+    "mau": [
+     "3BR-3b"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-3b",
+    "timTuong": 111.9,
+    "thongThuy": 105.6,
+    "anh": "layout/3br-3b.webp?v=2.129.0",
+    "w": 760,
+    "h": 519
+   },
+   {
+    "id": "3br-3c",
+    "loai": "3BR",
+    "mau": [
+     "3BR-3c"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-3c",
+    "timTuong": 111.9,
+    "thongThuy": 105.6,
+    "anh": "layout/3br-3c.webp?v=2.129.0",
+    "w": 760,
+    "h": 520
+   }
+  ],
+  "t2": [
+   {
+    "id": "1br-1",
+    "loai": "1BR",
+    "mau": [
+     "1BR-1"
+    ],
+    "ten": "1 phòng ngủ · mẫu 1BR-1",
+    "timTuong": 51.9,
+    "thongThuy": 48.4,
+    "anh": "layout/1br-1.webp?v=2.129.0",
+    "w": 920,
+    "h": 1100
+   },
+   {
+    "id": "1br-2",
+    "loai": "1BR",
+    "mau": [
+     "1BR-2"
+    ],
+    "ten": "1 phòng ngủ · mẫu 1BR-2",
+    "timTuong": 66.2,
+    "thongThuy": 60.6,
+    "anh": "layout/1br-2.webp?v=2.129.0",
+    "w": 917,
+    "h": 1100
+   },
+   {
+    "id": "1br-2m",
+    "loai": "1BR",
+    "mau": [
+     "1BR-2M"
+    ],
+    "ten": "1 phòng ngủ · mẫu 1BR-2M",
+    "timTuong": 66.2,
+    "thongThuy": 60.6,
+    "anh": "layout/1br-2m.webp?v=2.129.0",
+    "w": 760,
+    "h": 588
+   },
+   {
+    "id": "2bl-1a",
+    "loai": "2BL",
+    "mau": [
+     "2BL-1a"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-1a",
+    "timTuong": 80.0,
+    "thongThuy": 74.5,
+    "anh": "layout/2bl-1a.webp?v=2.129.0",
+    "w": 760,
+    "h": 821
+   },
+   {
+    "id": "2bl-1b",
+    "loai": "2BL",
+    "mau": [
+     "2BL-1b"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-1b",
+    "timTuong": 80.0,
+    "thongThuy": 74.5,
+    "anh": "layout/2bl-1b.webp?v=2.129.0",
+    "w": 760,
+    "h": 818
+   },
+   {
+    "id": "2bl-2am-1",
+    "loai": "2BL",
+    "mau": [
+     "2BL-2aM-1"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-2aM-1",
+    "timTuong": 85.4,
+    "thongThuy": 80.0,
+    "anh": "layout/2bl-2am.webp?v=2.129.0",
+    "w": 917,
+    "h": 1100
+   },
+   {
+    "id": "2bl-2c",
+    "loai": "2BL",
+    "mau": [
+     "2BL-2c"
+    ],
+    "ten": "2 phòng ngủ rộng · mẫu 2BL-2c",
+    "timTuong": 85.3,
+    "thongThuy": 79.9,
+    "anh": "layout/2bl-2c.webp?v=2.129.0",
+    "w": 760,
+    "h": 691
+   },
+   {
+    "id": "2bs-1c",
+    "loai": "2BS",
+    "mau": [
+     "2BS-1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BS-1c",
+    "timTuong": 78.1,
+    "thongThuy": 72.8,
+    "anh": "layout/2bs-1c.webp?v=2.129.0",
+    "w": 760,
+    "h": 646
+   },
+   {
+    "id": "2bs-1d",
+    "loai": "2BS",
+    "mau": [
+     "2BS-1d"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BS-1d",
+    "timTuong": 78.2,
+    "thongThuy": 73.1,
+    "anh": "layout/2bs-1d.webp?v=2.129.0",
+    "w": 920,
+    "h": 1100
+   },
+   {
+    "id": "3br-1",
+    "loai": "3BR",
+    "mau": [
+     "3BR-1"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-1",
+    "timTuong": 110.2,
+    "thongThuy": 103.4,
+    "anh": "layout/3br-1.webp?v=2.129.0",
+    "w": 920,
+    "h": 1100
+   },
+   {
+    "id": "3br-2",
+    "loai": "3BR",
+    "mau": [
+     "3BR-2"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-2",
+    "timTuong": 115.7,
+    "thongThuy": 109.0,
+    "anh": "layout/3br-2.webp?v=2.129.0",
+    "w": 917,
+    "h": 1100
+   },
+   {
+    "id": "4br-1a",
+    "loai": "4BR",
+    "mau": [
+     "4BR-1a"
+    ],
+    "ten": "4 phòng ngủ · mẫu 4BR-1a",
+    "timTuong": 147.3,
+    "thongThuy": 138.4,
+    "anh": "layout/4br-1a.webp?v=2.129.0",
+    "w": 750,
+    "h": 1100
+   },
+   {
+    "id": "4br-1b",
+    "loai": "4BR",
+    "mau": [
+     "4BR-1b"
+    ],
+    "ten": "4 phòng ngủ · mẫu 4BR-1b",
+    "timTuong": 147.3,
+    "thongThuy": 138.5,
+    "anh": "layout/4br-1b.webp?v=2.129.0",
+    "w": 751,
+    "h": 1100
+   }
+  ]
+ }
+}

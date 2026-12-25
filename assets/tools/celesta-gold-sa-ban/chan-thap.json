@@ -1,0 +1,23 @@
+{
+ "nguon": "Khối tháp dựng từ đường nét căn trên mặt bằng tầng của chủ đầu tư, tỷ lệ khoá theo tổng diện tích tim tường công bố. Vị trí áp mặt bằng tổng thể vào mép đường Nguyễn Hữu Thọ, bờ rạch và ranh công trường trên ảnh vệ tinh, đối chiếu ảnh chụp công trường. Sai lệch ước khoảng 3–6 m. Khối đế lấy theo nét mái đế trên mặt bằng, chiều cao đế 5 m mỗi tầng và tầng căn hộ 3,3 m là minh hoạ.",
+ "khoi": {
+  "t1": {
+   "tam": [
+    455.79,
+    278.17
+   ],
+   "rong": 78.08,
+   "cao": 21.27,
+   "xoay": -54
+  },
+  "t2": {
+   "tam": [
+    500.2,
+    310.27
+   ],
+   "rong": 37.96,
+   "cao": 55.16,
+   "xoay": -54
+  }
+ }
+}

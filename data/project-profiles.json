@@ -941,16 +941,52 @@
       ],
       [
         "4 PN",
-        137.4,
+        138.4,
         138.5
       ]
     ],
-    "price": "Khoảng 98 triệu đồng/m² theo giá dự kiến. Cần xác nhận diện tích dùng tính giá, VAT và phí bảo trì trước khi so sánh.",
-    "period": "2026-12-08",
-    "mark": "Theo phương án tham khảo, đóng 5% khi ký. Phương án nhanh 50% có hoàn tiền 7%. Phương án vay hỗ trợ lãi trong 36 tháng.",
+    "price": "Khoảng 98 triệu đồng/m² theo giá dự kiến. Chủ đầu tư chưa công bố giá từng căn. Cần xác nhận diện tích dùng tính giá, VAT và phí bảo trì trước khi so sánh.",
+    "period": "2026-11-10",
+    "mark": "Lịch thanh toán của chủ đầu tư ngày 10/11/2026, tỷ lệ trên giá gồm VAT. Ưu đãi đặc biệt tính cả tiền ngân hàng: vốn tự có 20% đến khi nhận nhà, ngân hàng 75%.",
     "calculator": "celesta-gold",
     "jump": "ho-so-san-pham",
-    "plan": true
+    "plan": true,
+    "note": "420 căn: 23 căn 1 PN, 252 căn 2 PN, 105 căn 3 PN và 40 căn 4 PN.",
+    "payments": [
+      [
+        "Chuẩn",
+        5,
+        25,
+        65,
+        5
+      ],
+      [
+        "Nhanh, hoàn tiền 7%",
+        5,
+        45,
+        45,
+        5
+      ],
+      [
+        "Ưu đãi đặc biệt",
+        5,
+        15,
+        75,
+        5
+      ]
+    ],
+    "scene": "celesta-gold-sa-ban/index.html",
+    "stock": "celesta-gold-sa-ban",
+    "stockDate": "2026-10-03",
+    "groupBy": "loai",
+    "typeNames": {
+      "1BR": "1 phòng ngủ",
+      "2BS": "2 phòng ngủ",
+      "2BL": "2 phòng ngủ rộng",
+      "3BR": "3 phòng ngủ",
+      "4BR": "4 phòng ngủ"
+    },
+    "jumpLabel": "Mẫu căn và layout"
   },
   "rivera-nagomi": {
     "title": "Diện tích đất theo mẫu",

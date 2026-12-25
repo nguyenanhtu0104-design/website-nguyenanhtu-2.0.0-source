@@ -396,12 +396,12 @@ table.sched tbody td:nth-child(2){color:rgba(255,255,255,.7);font-size:12px}
 <div class="hdr">
   <div class="hdr-badge">Celesta Gold · Bảng Tính Thanh Toán</div>
   <h1>Bảng Tính Phương Thức Thanh Toán</h1>
-  <div class="hdr-sub">Căn hộ · 2 phương thức: Thanh toán nhanh 50% (cashback 7%) · Vay hỗ trợ lãi suất 36 tháng<br>Nhận nhà ~12 tháng sau HĐMB · Keppel dự kiến bàn giao Q4/2027</div>
+  <div class="hdr-sub">Căn hộ · 3 phương thức: Chuẩn · Nhanh 50% (hoàn tiền 7%) · Ưu đãi đặc biệt (hỗ trợ lãi suất 3 năm)<br>Ký HĐMB dự kiến từ 12/2026 · Bàn giao dự kiến 12/2027</div>
   <div class="div-gold"></div>
 </div>
 
 <div class="terms" style="margin:-14px 0 20px;border-color:rgba(232,106,26,.45)">
-  <b>Nguồn số liệu:</b> chính sách (HĐMB 5%, thanh toán nhanh 50% nhận cashback 7%, vốn tự có 20% – vay đến 75% – hỗ trợ lãi suất 36 tháng – nhận nhà sau 12 tháng, booking sớm 2%, 2 năm quản lý 5 sao) do <b>Nguyễn Anh Tú ghi nhận tại buổi kickoff phân khu căn hộ thứ 3 (11/2026)</b>; diện tích theo mặt bằng và layout trong brochure. Mức giá <b>~98 triệu đồng/m²</b> là giá dự kiến, <b>chưa phải bảng giá chính thức</b>. <b>Các đợt trung gian đánh dấu “⚠ mốc giả định”, tỷ lệ 5% GCN, VAT 10%, KPBT 2% là giả định của bảng tính</b> vì chưa có văn bản lịch thanh toán; sửa lại khi chủ đầu tư công bố. Bảng chỉ mang tính minh họa, không phải báo giá hay cam kết của chủ đầu tư.
+  <b>Nguồn số liệu:</b> ba lịch thanh toán, hoàn tiền 7%, hỗ trợ lãi suất 3 năm theo <b>lịch thanh toán của chủ đầu tư ngày 10/11/2026</b>; ưu đãi đăng ký sớm 2% theo chương trình bán hàng; 2 năm quản lý 5 sao theo ghi nhận của <b>Nguyễn Anh Tú</b> tại buổi kickoff (11/2026); diện tích theo mặt bằng và layout trong brochure. Mức giá <b>~98 triệu đồng/m²</b> là giá dự kiến, <b>chưa phải bảng giá chính thức</b>. <b>VAT 10%, KPBT 2% là giả định của bảng tính</b>; sửa lại khi chủ đầu tư công bố. Bảng chỉ mang tính minh họa, không phải báo giá hay cam kết của chủ đầu tư.
 </div>
 
 <!-- SECTION 1: THÔNG TIN CĂN -->
@@ -464,18 +464,18 @@ table.sched tbody td:nth-child(2){color:rgba(255,255,255,.7);font-size:12px}
       <input class="price-inp" id="kpbtInp" type="text" inputmode="decimal" value="2" oninput="onKPBT(this)" style="font-size:16px">
       <div class="inp-note">Chưa có thông tin KPBT của dự án. 2% là mức giả định (mức tối đa theo quy định); sửa theo thông báo của chủ đầu tư.</div></div>
   </div>
-  <div class="input-group" style="margin-top:14px;max-width:360px"><label for="bookInp">Tiền booking (VND)</label>
-    <input class="price-inp" id="bookInp" type="text" inputmode="numeric" value="" placeholder="0 = không tính" oninput="onBook(this)" style="font-size:16px">
-    <div class="inp-note">Chưa có thông tin tiền booking; để trống thì bảng tính bỏ qua dòng booking. Nếu nhập, số tiền được trừ vào đợt ký HĐMB.</div></div>
-  <div class="terms" style="margin-top:14px"><b>Cách tính:</b> ưu đãi booking sớm và cashback là % của <b>giá bán trước ưu đãi</b> và <b>cộng dồn</b> (không trừ nối tiếp); cashback 7% được quy đổi thành chiết khấu giảm vào giá. Giá sau ưu đãi + VAT = “giá sau ưu đãi (gồm VAT)”. KPBT được thêm riêng, nộp cùng đợt nhận nhà. Tỷ lệ các đợt tính trên giá gồm VAT.</div>
+  <div class="input-group" style="margin-top:14px;max-width:360px"><label for="bookInp">Tiền đặt cọc (VND)</label>
+    <input class="price-inp" id="bookInp" type="text" inputmode="numeric" value="100.000.000" placeholder="0 = không tính" oninput="onBook(this)" style="font-size:16px">
+    <div class="inp-note">Đặt cọc 100 triệu đồng theo chính sách, được trừ vào đợt ký HĐMB. Xóa trống để bỏ dòng này.</div></div>
+  <div class="terms" style="margin-top:14px"><b>Cách tính:</b> ưu đãi đăng ký sớm và hoàn tiền là % của <b>giá bán trước ưu đãi</b> và <b>cộng dồn</b> (không trừ nối tiếp); hoàn tiền 7% được quy đổi thành chiết khấu giảm vào giá. Giá sau ưu đãi + VAT = “giá sau ưu đãi (gồm VAT)”. KPBT được thêm riêng, nộp cùng đợt nhận nhà. Tỷ lệ các đợt tính trên giá gồm VAT.</div>
 </div>
 
 <!-- SECTION 2: ƯU ĐÃI & CK THEO PTTT -->
 <div class="card">
   <div class="card-title">🎯 Ưu Đãi &amp; Chiết Khấu Theo Phương Thức</div>
-  <div style="margin-bottom:16px"><span class="lbl">Ưu đãi booking sớm 2% (chưa rõ thời hạn áp dụng)</span>
-    <div class="radio-group horizontal" id="grp-eb"><button class="opt-btn" onclick="setEB(true)">Áp dụng booking sớm 2%</button><button class="opt-btn active-ck" onclick="setEB(false)">Không áp dụng</button></div></div>
-  <div class="inp-note" style="margin-bottom:14px;font-size:12px">Nhập <strong>cashback / chiết khấu (%)</strong> của từng phương thức. Theo chính sách kickoff: Thanh toán nhanh 50% nhận cashback 7% · Vay hỗ trợ 0%. Cách hoàn cashback (trừ vào giá hay hoàn sau) chưa có văn bản; bảng tính quy đổi thành chiết khấu. Ngoài ra: tặng 2 năm quản lý tiêu chuẩn 5 sao.</div>
+  <div style="margin-bottom:16px"><span class="lbl">Ưu đãi đăng ký sớm 2% (chưa rõ thời hạn áp dụng)</span>
+    <div class="radio-group horizontal" id="grp-eb"><button class="opt-btn" onclick="setEB(true)">Áp dụng đăng ký sớm 2%</button><button class="opt-btn active-ck" onclick="setEB(false)">Không áp dụng</button></div></div>
+  <div class="inp-note" style="margin-bottom:14px;font-size:12px">Nhập <strong>hoàn tiền / chiết khấu (%)</strong> của từng phương thức. Theo lịch của chủ đầu tư: Chuẩn 0% · Nhanh 50% hoàn tiền 7%, dự kiến trong 30 ngày sau khi đóng đủ 50% · Ưu đãi đặc biệt 0%. Căn cứ tính 7% chưa nêu rõ; bảng tính quy đổi thành chiết khấu trên giá bán. Ngoài ra: tặng 2 năm quản lý tiêu chuẩn 5 sao.</div>
   <div class="ck-grid" id="ck-grid"></div>
   <div style="margin-top:16px"><span class="lbl">Xem bảng tính theo phương thức</span>
     <div class="radio-group horizontal" id="grp-pt"></div></div>
@@ -503,7 +503,7 @@ table.sched tbody td:nth-child(2){color:rgba(255,255,255,.7);font-size:12px}
 </div>
 
 <!-- SO SÁNH -->
-<div class="sec-div"><div class="sec-div-line"></div><div class="sec-div-text">So Sánh 2 Phương Thức</div><div class="sec-div-line"></div></div>
+<div class="sec-div"><div class="sec-div-line"></div><div class="sec-div-text">So Sánh 3 Phương Thức</div><div class="sec-div-line"></div></div>
 <div class="card">
   <div class="cmp-wrap" id="cmp-wrap"></div>
   <div class="sec-note">Bấm vào một dòng để xem lịch thanh toán chi tiết. Số tiền gồm VAT; “Đợt nhận nhà” gồm cả phí bảo trì.</div>
@@ -521,18 +521,18 @@ table.sched tbody td:nth-child(2){color:rgba(255,255,255,.7);font-size:12px}
 <div class="terms">
   <b>(*) Điều kiện &amp; điều khoản:</b> báo giá và lịch thanh toán chỉ mang tính minh họa; toàn bộ thông tin về giá, số tiền chính xác và các khoản phí khác sẽ quy định trong hợp đồng chính thức với Chủ đầu tư. Mọi thông tin có thể thay đổi theo quyết định cuối cùng của Chủ đầu tư.<br>
   <b>(**)</b> VAT (tạm tính 10%) và phí bảo trì (giả định 2%) có thể điều chỉnh theo quy định pháp luật và thông báo của chủ đầu tư.<br>
-  <b>Mốc thời gian:</b> theo chính sách ghi nhận tại kickoff, nhận nhà sau 12 tháng (Keppel dự kiến bàn giao quý IV/2027). Các đợt trung gian (+3 tháng, +6 tháng sau HĐMB) và tỷ lệ 5% giữ lại đến khi nhận GCN là <b>giả định</b> của bảng tính do chưa có lịch thanh toán chính thức.<br>
+  <b>Mốc thời gian:</b> theo lịch thanh toán ngày 10/11/2026: ký HĐMB dự kiến từ tháng 12/2026, bàn giao dự kiến tháng 12/2027. Ký muộn hơn thì khoảng cách tới ngày bàn giao ngắn lại, các đợt giữa có thể dồn.<br>
   <b>Giá:</b> ~98 triệu đồng/m² là mức dự kiến do tác giả ghi nhận tại kickoff, chưa VAT &amp; KPBT, trước ưu đãi, <b>chưa phải bảng giá chính thức</b>; chưa rõ tính trên diện tích thông thủy hay tim tường nên bảng tính cho chọn cả hai.<br>
-  <b>Vay hỗ trợ:</b> vốn tự có 20%, ngân hàng giải ngân tối đa 75% giá sau ưu đãi gồm VAT khi nhận nhà, chủ đầu tư hỗ trợ lãi suất 36 tháng (bảng tính giả định chủ đầu tư chịu toàn bộ lãi trong 36 tháng; chỉnh ở ô “CĐT hỗ trợ lãi” cho đúng văn bản chính sách). Khả năng được duyệt, hạn mức và lãi suất do ngân hàng quyết định.<br>
+  <b>Ưu đãi đặc biệt:</b> vốn tự có 20% đến khi nhận nhà, ngân hàng giải ngân 10% sau ký HĐMB 2 tháng và 65% khi bàn giao. Chủ đầu tư trả toàn bộ lãi đến hết 12 tháng sau bàn giao; 12 tháng kế tiếp người mua chịu lãi tối đa 6%/năm, phần vượt do chủ đầu tư trả. Ân hạn gốc trong thời gian hỗ trợ lãi. Khả năng được duyệt, hạn mức và lãi suất do ngân hàng quyết định.<br>
   <b>Diện tích &amp; mã căn:</b> theo mặt bằng tầng 4, tầng 5–24 và layout trong brochure; hình ảnh mang tính minh họa.
 </div>
-<div class="footer-note">Celesta Gold · Bảng tính phương thức thanh toán · Chính sách ghi nhận tại kickoff 11/2026 (một số mốc là giả định)</div>
+<div class="footer-note">Celesta Gold · Bảng tính phương thức thanh toán · Lịch thanh toán của chủ đầu tư ngày 10/11/2026</div>
 </div>
 
 <div id="print-sheet"></div>
 
 <script src="/assets/tools/shared/zalo-qr.js?v=2.16.0"></script>
-<script src="/assets/tools/shared/vay-ngan-hang.js?v=2.18.0"></script>
+<script src="/assets/tools/shared/vay-ngan-hang.js?v=2.129.0"></script>
 <script>
 const r=Math.round;
 const fmt=n=>r(n).toLocaleString('vi-VN')+' đ';
@@ -545,23 +545,21 @@ const parseDec=s=>{const v=parseFloat(String(s).replace(',','.'));return isFinit
 const clampPct=(v,max)=>Math.min(Math.max(v,0),max)/100;
 const nf2=x=>x.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1});
 
-// ── 2 PHƯƠNG THỨC (theo chính sách ghi nhận tại kickoff 11/2026; các mốc ⚠ là giả định) ──
-// p = tỷ lệ trên giá sau ưu đãi GỒM VAT · k1 = booking, HĐMB · k2 = theo tiến độ · k3 = nhận nhà · k4 = GCN
+// ── 3 PHƯƠNG THỨC (lịch thanh toán của chủ đầu tư 10/11/2026) ──
+// p = tỷ lệ trên giá sau ưu đãi GỒM VAT · k1 = cọc, HĐMB · k2 = theo tiến độ · k3 = nhận nhà · k4 = GCN
 // mo = số tháng tính từ khi ký HĐMB (dùng cho khối vay ngân hàng)
-const BOOKROW=()=>({w:'Khi đặt cọc',d:'Booking (đặt cọc)',fixed:true,k:'k1',mo:0,tag:'💳 Booking'});
-const HDMB=()=>({w:'Khi ký HĐMB',d:'Ký HĐMB — 5% (đã trừ booking)',p:.05,sub:true,k:'k1',mo:0,tag:'📝 Ký HĐMB'});
-const GCN=()=>({w:'Khi nhận GCN',d:'Nhận Giấy chứng nhận (5% giữ lại — giả định)',p:.05,k:'k4',mo:null,tag:'📄 GCN',gcn:true});
+const BOOKROW=()=>({w:'Khi đặt cọc',d:'Đặt cọc',fixed:true,k:'k1',mo:0,tag:'💳 Đặt cọc'});
+const HDMB=()=>({w:'Khi ký HĐMB',g:'dự kiến từ 12/2026',d:'Ký HĐMB — 5% (đã trừ tiền cọc)',p:.05,sub:true,k:'k1',mo:0,tag:'📝 Ký HĐMB'});
+const GCN=()=>({w:'Khi nhận GCN',d:'Nhận Giấy chứng nhận',p:.05,k:'k4',mo:null,tag:'📄 GCN',gcn:true});
+const DOT=(mo,p,d,x)=>({w:'+'+mo+' tháng',g:'sau HĐMB',d,p,k:'k2',mo,...x});
+const NHAN=(p,d,x)=>({w:'Nhận nhà',g:'dự kiến 12/2027',d,p,k:'k3',mo:12,tag:'🏠 Nhận nhà',...x});
 const SC=[
- {no:'01',short:'Nhanh 50%',name:'Thanh toán nhanh 50%',full:'Phương thức 01 — Thanh toán nhanh 50% (cashback 7%)',rows:[
-   BOOKROW(),HDMB(),
-   {w:'+3 tháng',g:'sau HĐMB (giả định)',d:'Thanh toán đến 50% giá trị căn · nhận cashback 7%',p:.45,k:'k2',mo:3,tag:'⚠ mốc giả định'},
-   {w:'Nhận nhà',g:'~12 tháng sau HĐMB',d:'Bàn giao căn hộ',p:.45,k:'k3',mo:12,tag:'🏠 Nhận nhà',hand:true},
-   GCN()]},
- {no:'02',short:'Vay hỗ trợ',name:'Vay hỗ trợ lãi suất 36 tháng',full:'Phương thức 02 — Vay hỗ trợ (vốn tự có 20%, vay đến 75%)',bank:true,bankPct:.75,rows:[
-   BOOKROW(),HDMB(),
-   {w:'+6 tháng',g:'sau HĐMB (giả định)',d:'Vốn tự có bổ sung để đủ 20%',p:.15,k:'k2',mo:6,tag:'⚠ mốc giả định'},
-   {w:'Nhận nhà',g:'~12 tháng sau HĐMB',d:'Ngân hàng giải ngân — hỗ trợ vay đến 75%',p:.75,k:'k3',mo:12,bank:true,tag:'🏠 Nhận nhà',hand:true},
-   GCN()]}
+ {no:'01',short:'Chuẩn',name:'Thanh toán chuẩn',full:'Phương thức 01 — Thanh toán chuẩn (30% đến trước khi nhận nhà)',rows:[
+   BOOKROW(),HDMB(),DOT(2,.05,'Thanh toán đợt 2'),DOT(5,.05,'Thanh toán đợt 3'),DOT(8,.05,'Thanh toán đợt 4'),DOT(11,.10,'Thanh toán đợt 5'),NHAN(.65,'Bàn giao căn hộ',{hand:true}),GCN()]},
+ {no:'02',short:'Nhanh 50%',name:'Thanh toán nhanh 50%',full:'Phương thức 02 — Thanh toán nhanh 50% (hoàn tiền 7%)',rows:[
+   BOOKROW(),HDMB(),DOT(2,.45,'Thanh toán đủ 50% · hoàn tiền 7%, dự kiến trong 30 ngày'),NHAN(.45,'Bàn giao căn hộ',{hand:true}),GCN()]},
+ {no:'03',short:'Ưu đãi đặc biệt',name:'Ưu đãi đặc biệt · hỗ trợ lãi 3 năm',full:'Phương thức 03 — Ưu đãi đặc biệt (vốn tự có 20%, vay 75%)',bank:true,bankPct:.75,rows:[
+   BOOKROW(),HDMB(),DOT(2,.05,'Vốn tự có'),DOT(2,.10,'Ngân hàng giải ngân lần 1',{bank:true}),NHAN(.10,'Bàn giao căn hộ — vốn tự có',{hand:true}),NHAN(.65,'Ngân hàng giải ngân lần 2',{bank:true,tag:''}),GCN()]}
 ];
 const PH_COL={k1:'var(--ph1)',k2:'var(--ph2)',k3:'var(--ph3)',k4:'var(--ph4)'};
 
@@ -588,7 +586,9 @@ const PLANIMG={'4':D+'mat-bang-tang-4.webp','5':D+'mat-bang-tang-5-24.webp'};
 const PLANLBL={'4':'Tầng 4','5':'Tầng 5–24'};
 const LAYOUT=ty=>{const k=String(ty).toUpperCase();return UNITS.find(u=>k===u.code.toUpperCase()||(k.startsWith('2BL-2AM')&&u.code==='2BL-2aM')||(k==='1BR-2M'&&u.code==='1BR-2'));};
 let CURT='5';
-function normCode(v){const m=String(v).toUpperCase().replace(/[\s_\-\/]/g,'').match(/^T?([12])\.?(\d{1,2})$/);return m?`T${m[1]}.${m[2].padStart(2,'0')}`:null;}
+function normCode(v){const f=fullCode(v);if(f)return f.c;const m=String(v).toUpperCase().replace(/[\s_\-\/]/g,'').match(/^T?([12])\.?(\d{1,2})$/);return m?`T${m[1]}.${m[2].padStart(2,'0')}`:null;}
+// mã đầy đủ Tháp.Tầng.Căn, ví dụ T1.12.05
+function fullCode(v){const m=String(v).toUpperCase().replace(/\s/g,'').match(/^T?([12])[.\-](\d{1,2})[.\-](\d{1,2})$/);if(!m)return null;const t=+m[2];if(t<4||t>24)return null;const p=x=>x.padStart(2,'0');return {t:t===4?'4':'5',c:`T${m[1]}.${p(m[3])}`,ma:`T${m[1]}.${p(m[2])}.${p(m[3])}`};}
 function planHTML(t,sel){
   const chips=['4','5'].map(k=>`<button class="opt-btn${k===t?' active-ck':''}" style="padding:6px 14px;font-size:12px" onclick="showPlan('${k}')">${PLANLBL[k]}</button>`).join('');
   const P=PLAN[t];
@@ -600,19 +600,19 @@ function showPlan(t){CURT=t;const c=normCode($('codeInp').value);$('map-box').in
 function pickMap(c){$('codeInp').value=c;onCode(c);}
 const areaOf=(g,n)=>st.basis==='n'?n:g;
 function onCode(v){
-  const info=$('code-info'),c=normCode(v);st.loc=null;st.mau=null;
-  const hint='Chọn <b>Tầng 4</b> hoặc <b>Tầng 5–24</b>, rồi nhập mã căn dạng <b>T1.05</b> hoặc <b>T2.03</b> (hai khối T1, T2; mỗi tầng 20 căn), hoặc bấm vào chấm trên mặt bằng. Mã này là mã căn trên <b>mặt bằng tầng</b>; mã đầy đủ theo tầng do chủ đầu tư công bố.';
+  const info=$('code-info'),F=fullCode(v),c=normCode(v);if(F)CURT=F.t;st.loc=null;st.mau=null;
+  const hint='Chọn <b>Tầng 4</b> hoặc <b>Tầng 5–24</b>, rồi nhập mã căn dạng <b>T1.05</b>, hoặc mã đầy đủ có số tầng dạng <b>T1.12.05</b> (hai khối T1, T2; mỗi tầng 20 căn), hoặc bấm vào chấm trên mặt bằng.';
   if(!String(v).trim()){info.innerHTML=hint;$('map-box').innerHTML=planHTML(CURT,null);return;}
   if(!c||!PLAN[CURT][c]){info.innerHTML=`<span style="color:#ff9f8a">Không có mã căn này trên mặt bằng ${PLANLBL[CURT]}. Ví dụ đúng: T1.05, T2.03${CURT==='4'?', T2.11':''}.</span>`;$('map-box').innerHTML=planHTML(CURT,null);return;}
   const p=PLAN[CURT][c];
-  st.unit=c;$('unitInp').value=c;
+  st.unit=F?F.ma:c;$('unitInp').value=st.unit;
   const ty=p.ty.slice(0,1)+'PN';
   st.type=ty;$('typeInp').value=ty;
   st.plan={t:CURT,c};
   st.g=p.g;st.n=p.n;st.area=areaOf(p.g,p.n);$('areaInp').value=String(st.area).replace('.',',');
   st.loc={img:PLANIMG[CURT],x:p.x,y:p.y,use:p.n,plan:PLANLBL[CURT]};
   const lay=LAYOUT(p.ty);
-  info.innerHTML=`Căn <b>${c}</b> · <b>${PLANLBL[CURT]}</b><br>Loại: <b>${p.ty}</b> (${ty})<br>Diện tích tim tường: <b>${nf2(p.g)} m²</b><br>Diện tích thông thủy: <b>${nf2(p.n)} m²</b>${lay?`<br><span style="font-size:11px;color:var(--mut)">Có layout loại ${lay.code} ở mục “Theo mẫu căn”.</span>`:''}<br><span style="font-size:11px;color:var(--mut)">Theo mặt bằng trong brochure; chấm đỏ đánh dấu vị trí căn (mang tính minh họa).</span>`;
+  info.innerHTML=`Căn <b>${st.unit}</b> · <b>${PLANLBL[CURT]}</b><br>Loại: <b>${p.ty}</b> (${ty})<br>Diện tích tim tường: <b>${nf2(p.g)} m²</b><br>Diện tích thông thủy: <b>${nf2(p.n)} m²</b>${lay?`<br><span style="font-size:11px;color:var(--mut)">Có layout loại ${lay.code} ở mục “Theo mẫu căn”.</span>`:''}<br><span style="font-size:11px;color:var(--mut)">Theo mặt bằng trong brochure; chấm đỏ đánh dấu vị trí căn (mang tính minh họa).</span>`;
   $('map-box').innerHTML=planHTML(CURT,c);
   setCat(catOf(ty),true);autoPrice();recalc();
 }
@@ -640,7 +640,7 @@ function setBasis(b){
 }
 // ── STATE ──
 const st={unit:'',type:'2PN',area:80.0,g:85.3,n:80.0,basis:'n',ppm:REF_PPM,price:REF_PPM*80.0,priceManual:false,sample:true,
-  vat:.10,kpbt:.02,book:0,eb:false,cat:'pn2',ck:[.07,0],ckEdit:[false,false],pt:0,mau:null,loc:null,plan:null};
+  vat:.10,kpbt:.02,book:100_000_000,eb:false,cat:'pn2',ck:[0,.07,0],ckEdit:[false,false,false],pt:0,mau:null,loc:null,plan:null};
 const avail=i=>true;
 function setCat(c,fromSel){
   if(!c)return;
@@ -698,14 +698,14 @@ function setPT(i){
 
 
 // ── CHIẾT KHẤU: mọi mức là % của giá bán trước ưu đãi, cộng dồn (đúng phiếu tính giá) ──
-function adjText(i){const p=st.ck[i];return p>0?(i===0?`Cashback ${pc(p)}`:`CK ${pc(p)}`):'CK 0%';}
+function adjText(i){const p=st.ck[i];return p>0?(i===1?`Hoàn tiền ${pc(p)}`:`CK ${pc(p)}`):'CK 0%';}
 function compute(pt){
   const L=st.price,steps=[];let tot=0;
   if(st.eb){
-    const a=r(L*.02);steps.push({id:'eb',label:'Ưu đãi booking sớm (2%)',pct:.02,amt:a});tot+=a;
+    const a=r(L*.02);steps.push({id:'eb',label:'Ưu đãi đăng ký sớm (2%)',pct:.02,amt:a});tot+=a;
   }
   const p=st.ck[pt];
-  if(p>0){const a=r(L*p);steps.push({id:'pt',label:pt===0?`Cashback thanh toán nhanh (${pc(p)}) — quy đổi thành chiết khấu`:`Chiết khấu thanh toán — PT ${SC[pt].no} (${pc(p)})`,pct:p,amt:a});tot+=a;}
+  if(p>0){const a=r(L*p);steps.push({id:'pt',label:pt===1?`Hoàn tiền thanh toán nhanh (${pc(p)}) — quy đổi thành chiết khấu`:`Chiết khấu thanh toán — PT ${SC[pt].no} (${pc(p)})`,pct:p,amt:a});tot+=a;}
   const A=L-tot,C=r(A*st.vat),D=A+C,B=r(A*st.kpbt);
   return {list:L,steps,A,B,C,D,totalDisc:tot};
 }
@@ -744,7 +744,7 @@ function buildUI(){
   <div class="pt-panel${i===0?' active':''}" id="pp${i}">
     <div class="pt-info">
       <div class="pi-item"><label>Căn Hộ</label><div class="piv" id="pt${i}-prod"></div></div>
-      <div class="pi-item"><label>Ký HĐMB · Nhận Nhà</label><div class="piv">Nhận nhà ~12 tháng sau HĐMB</div></div>
+      <div class="pi-item"><label>Ký HĐMB · Nhận Nhà</label><div class="piv">12/2026 · 12/2027 (dự kiến)</div></div>
       <div class="pi-item"><label>Chiết khấu PT</label><div class="piv" id="pt${i}-ckbadge"></div></div>
       <div class="pi-item big"><label>Giá Sau Ưu Đãi (Gồm VAT)</label><div class="piv" id="pt${i}-total-info">—</div></div>
     </div>
@@ -780,7 +780,7 @@ function renderPanel(i){
   $(`pt${i}-ckbadge`).innerHTML=`<span class="${ckp>0?'badge-green':'badge-orange'}">${adjText(i)}</span>`;
   $(`pt${i}-total-info`).textContent=fmt(R.D);
   if(bank){
-    $(`pt${i}-note1`).textContent=`Ngân hàng giải ngân tối đa ${pc(S.pctBank)} giá sau ưu đãi gồm VAT khi nhận nhà · chủ đầu tư hỗ trợ lãi suất 36 tháng (theo chính sách) · khách hàng tự có phần còn lại`;
+    $(`pt${i}-note1`).textContent=`Ngân hàng giải ngân tối đa ${pc(S.pctBank)} giá sau ưu đãi gồm VAT, chia hai lần · chủ đầu tư trả lãi đến 12 tháng sau bàn giao, 12 tháng kế tiếp lãi tối đa 6%/năm`;
     $(`pt${i}-note2`).textContent=`Tự có trước nhận nhà: ${fmtS(S.ownPre)} đ`;
   }else{
     $(`pt${i}-note1`).textContent='Tỷ lệ thanh toán đến trước khi nhận nhà (trên giá sau ưu đãi gồm VAT)';
@@ -791,9 +791,9 @@ function renderPanel(i){
   const cum={v:0};
   const k2rows=S.rows.filter(x=>x.k==='k2');
   const phases=[
-    {k:'ph1',t:'Đặt Cọc & Ký HĐMB',s:'Booking (nếu có) · ký HĐMB thanh toán 5%',ks:['k1']},
-    {k:'ph2',t:'Thanh Toán Theo Tiến Độ',s:k2rows.length?`${k2rows[0].g?k2rows[0].w+' '+k2rows[0].g:k2rows[0].w}${k2rows.length>1?' → '+k2rows[k2rows.length-1].w+' '+k2rows[k2rows.length-1].g:''} · ${k2rows.length} đợt`:'',ks:['k2']},
-    {k:'ph3',t:bank?'Nhận Nhà, Giải Ngân & GCN':'Nhận Nhà & GCN',s:'Nhận nhà ~12 tháng sau HĐMB (Keppel dự kiến Q4/2027) → khi nhận GCN',ks:['k3','k4']}
+    {k:'ph1',t:'Đặt Cọc & Ký HĐMB',s:'Đặt cọc 100 triệu · ký HĐMB thanh toán 5%',ks:['k1']},
+    {k:'ph2',t:'Thanh Toán Theo Tiến Độ',s:k2rows.length?`${k2rows[0].g?k2rows[0].w+' '+k2rows[0].g:k2rows[0].w}${k2rows.length>1&&k2rows[k2rows.length-1].mo!==k2rows[0].mo?' → '+k2rows[k2rows.length-1].w+' '+k2rows[k2rows.length-1].g:''} · ${k2rows.length} đợt`:'',ks:['k2']},
+    {k:'ph3',t:bank?'Nhận Nhà, Giải Ngân & GCN':'Nhận Nhà & GCN',s:'Nhận nhà dự kiến 12/2027 → khi nhận GCN',ks:['k3','k4']}
   ];
   $(`pt${i}-phases`).innerHTML=phases.map((ph,pi)=>{
     const rs=S.rows.filter(x=>ph.ks.includes(x.k));
@@ -853,7 +853,7 @@ function recalc(){
   const R=compute(st.pt);
   $('sum-box').innerHTML=summaryHTML(R);
   $('tb-pre').textContent=fmt(R.A);$('tb-kpbt').textContent=fmt(R.B);$('tb-total').textContent=fmt(R.D);
-  $('tb-note').textContent=`PT ${SC[st.pt].no} ${SC[st.pt].short} · ${adjText(st.pt)}${st.eb?' · có booking sớm 2%':''}`;
+  $('tb-note').textContent=`PT ${SC[st.pt].no} ${SC[st.pt].short} · ${adjText(st.pt)}${st.eb?' · có đăng ký sớm 2%':''}`;
   SC.forEach((_,i)=>renderPanel(i));
   renderCompare();
   document.querySelectorAll('#grp-pt .opt-btn').forEach((b,j)=>b.classList.toggle('active-ck',j===st.pt));
@@ -879,7 +879,7 @@ function exportPDF(){
   const sh=bank?'<th>Đợt</th><th>Mốc / Mô tả</th><th class="r">%</th><th class="r">Vốn tự có</th><th class="r">NH giải ngân</th><th class="r">Tổng đợt</th>'
                :'<th>Đợt</th><th>Mốc / Mô tả</th><th class="r">%</th><th class="r">Số tiền đợt (có VAT)</th>';
   const info=`<div class="ps-grid"><div><span>Mã căn</span><b>${esc(st.unit)||'—'}</b></div><div><span>Loại căn</span><b>${esc(st.type)||CATS[st.cat]}</b></div><div><span>DT tính giá (${st.basis==='n'?'thông thủy':'tim tường'})</span><b>${st.area?st.area.toLocaleString('vi-VN')+' m²':'—'}</b></div>
-    <div><span>Đơn giá / m²</span><b>${st.area>0&&R.list>0?fmtS(R.list/st.area)+' đ':'—'}</b></div><div><span>Nhận nhà</span><b>~12 tháng sau HĐMB</b></div><div><span>Keppel dự kiến bàn giao</span><b>Q4/2027</b></div></div>`;
+    <div><span>Đơn giá / m²</span><b>${st.area>0&&R.list>0?fmtS(R.list/st.area)+' đ':'—'}</b></div><div><span>Nhận nhà</span><b>dự kiến 12/2027</b></div><div><span>Ký HĐMB</span><b>dự kiến từ 12/2026</b></div></div>`;
   $('print-sheet').innerHTML=`
   <div class="ps-hd"><div><div class="ps-brand">Celesta Gold</div><div class="ps-badge">Bảng Tiến Độ Thanh Toán Dự Kiến</div></div>
    <div class="ps-meta">Ngày lập: <b>${today}</b><br>Phương thức: <b>${sc.full}</b><br>Khách hàng: <b>${cust||'______________'}</b><br>Chuyên viên: <b>${agent||'______________'}</b></div></div>
@@ -895,7 +895,7 @@ function exportPDF(){
   <h2>Lịch Thanh Toán — ${sc.full}</h2>
   <table><thead><tr>${sh}</tr></thead><tbody>${sched}
    <tr><td></td><td><b>Tổng (gồm KPBT giả định)</b></td><td></td>${bank?`<td class="r"><b>${fmtS(S.ownTotal)}</b></td><td class="r"><b>${fmtS(S.bankTotal)}</b></td>`:''}<td class="r"><b>${fmtS(S.total)}</b></td></tr></tbody></table>
-  <div class="ps-note">(*) Báo giá và lịch thanh toán chỉ mang tính minh họa, không phải cam kết chính thức; toàn bộ thông tin về giá, số tiền chính xác và các khoản phí khác sẽ quy định trong hợp đồng chính thức với Chủ đầu tư, và có thể thay đổi theo quyết định cuối cùng của Chủ đầu tư. (**) VAT (tạm tính ${pc(st.vat)}) và phí bảo trì có thể điều chỉnh theo quy định pháp luật tại thời điểm ký hợp đồng. Giá ~98 triệu/m² là mức dự kiến, chưa phải bảng giá chính thức. Mốc thời gian: nhận nhà sau 12 tháng theo chính sách kickoff; các đợt trung gian và 5% giữ lại đến khi nhận GCN là giả định của bảng tính.${bank?' Khả năng được duyệt vay và hạn mức do ngân hàng quyết định.':''}</div>
+  <div class="ps-note">(*) Báo giá và lịch thanh toán chỉ mang tính minh họa, không phải cam kết chính thức; toàn bộ thông tin về giá, số tiền chính xác và các khoản phí khác sẽ quy định trong hợp đồng chính thức với Chủ đầu tư, và có thể thay đổi theo quyết định cuối cùng của Chủ đầu tư. (**) VAT (tạm tính ${pc(st.vat)}) và phí bảo trì có thể điều chỉnh theo quy định pháp luật tại thời điểm ký hợp đồng. Giá ~98 triệu/m² là mức dự kiến, chưa phải bảng giá chính thức. Mốc thời gian theo lịch thanh toán của chủ đầu tư ngày 10/11/2026.${bank?' Khả năng được duyệt vay và hạn mức do ngân hàng quyết định.':''}</div>
   ${NATQR.contact({phone:$('agentPhone').value.trim()})}
   <div class="ps-foot"><div>Celesta Gold · Bảng tính phương thức thanh toán</div><div>Xuất ngày ${today}</div></div>`;
   window.print();
@@ -911,8 +911,8 @@ function loanCtx(){
     const tr=[];S.rows.forEach(x=>{if(x.bank>0)tr.push({m:x.mo!=null?x.mo:hand,amt:x.bank});});
     const iv=tr.length>0;
     methods.push({id:'p'+i,name:sc.short,f:R.D+R.B,h:R.D,tr,ho:hr?{m:hand,amt:hr.own}:null,hand,
-      htls:iv?{m:36,pct:100}:null,maxPct:iv?sc.bankPct:null,
-      note:iv?'Chính sách ghi hỗ trợ vay đến '+pc(sc.bankPct)+' và hỗ trợ lãi suất 36 tháng; bảng tính giả định chủ đầu tư chịu toàn bộ lãi trong thời gian này (chỉnh ở ô “CĐT hỗ trợ lãi” cho đúng văn bản chính sách). Thời điểm giải ngân giả định khi nhận nhà.':''});
+      htls:iv?{m:22,pct:100,tran:{m:12,r:6}}:null,maxPct:iv?sc.bankPct:null,
+      note:iv?'Chủ đầu tư trả toàn bộ lãi từ lần giải ngân đầu đến hết 12 tháng sau bàn giao; 12 tháng kế tiếp người mua chịu lãi tối đa 6%/năm. Bảng tính lấy bàn giao sau ký HĐMB 12 tháng, tổng thời gian hỗ trợ 34 tháng.':''});
   });
   return {sel:'p'+st.pt,methods,brand:{project:'CELESTA GOLD',unit:(st.unit||'Căn hộ')+(st.type?' · '+st.type:''),footer:'Bảng tính tham khảo · nguyenanhtu.vn'}};
 }

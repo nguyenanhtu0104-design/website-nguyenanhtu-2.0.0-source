@@ -62,7 +62,8 @@
     var pol = !!(m.htls && !tr[0].own);
     var H = pol ? (P.hm != null ? P.hm : m.htls.m) : 0;
     var hp = pol ? (P.hpct != null ? P.hpct : m.htls.pct / 100) : 0;
-    var G = P.grace != null ? P.grace : (pol ? H : 0);
+    var TR = pol && P.hm == null && P.hpct == null && m.htls.tran || null;   // tran {m, r}: sau thời gian hỗ trợ toàn bộ, người mua chịu tối đa r %/năm trong m tháng
+    var G = P.grace != null ? P.grace : (pol ? H + (TR ? TR.m : 0) : 0);
     G = Math.min(G, P.termM - 1);
     var bal = 0, rows = [], k;
     for (k = 0; k < tr.length && tr[k].m === m0; k++) bal += tr[k].amt;
@@ -75,7 +76,7 @@
         else pr = (r === 0 ? bal / n : bal * r / (1 - Math.pow(1 + r, -n)) - i);
         pr = Math.min(Math.max(pr, 0), bal);
       }
-      var sup = t <= H ? i * hp : 0, kh = i - sup;
+      var sup = t <= H ? i * hp : TR && t <= H + TR.m ? Math.max(0, i - bal * TR.r / 1200) : 0, kh = i - sup;
       rows.push({ t: t, M: M, i: i, pr: pr, sup: sup, kh: kh, pay: kh + pr, rate: r * 12, bal0: bal });
       bal -= pr;
       totI += i; hI += sup; khI += kh; khP += pr;
@@ -97,9 +98,9 @@
     var at = function (t) { return rows[Math.min(Math.max(t, 1), rows.length) - 1]; };
     var cap = m.maxPct ? m.maxPct * m.h : null;
     return {
-      L: L, m0: m0, H: H, hp: hp, G: G, pol: pol, rows: rows, yearly: yearly, peak: peak,
+      L: L, m0: m0, H: H, HT: H + (TR ? TR.m : 0), TR: TR, hp: hp, G: G, pol: pol, rows: rows, yearly: yearly, peak: peak,
       totI: totI, hI: hI, khI: khI, khP: khP,
-      p1: at(1).pay, pH: H > 0 && H < rows.length ? at(H + 1).pay : null, pPromo: P.m1 > 0 && P.m1 < rows.length ? at(P.m1 + 1).pay : null,
+      p1: at(1).pay, pH: H > 0 && H + (TR ? TR.m : 0) < rows.length ? at(H + (TR ? TR.m : 0) + 1).pay : null, pPromo: P.m1 > 0 && P.m1 < rows.length ? at(P.m1 + 1).pay : null,
       pMax: rows.reduce(function (a, x) { return Math.max(a, x.pay); }, 0),
       over: cap != null && L > cap + 1000, cap: cap,
       cost: m.f + khI
@@ -156,7 +157,7 @@
     var W = 640, H = 118, l = 10, r = 10, end = s.m0 + P.termM;
     var marks = [[0, 'Ký TTĐC'], [s.m0, 'Giải ngân']];
     if (m.hand) marks.push([m.hand, 'Bàn giao']);
-    if (s.H > 0) marks.push([s.m0 + s.H, 'Hết HTLS']);
+    if (s.H > 0) marks.push([s.m0 + s.HT, 'Hết HTLS']);
     if (P.m1 > 0 && P.m1 < P.termM) marks.push([s.m0 + P.m1, 'Hết ưu đãi']);
     marks.sort(function (a, b) { return a[0] - b[0]; });
     var inner = marks.map(function (k) { return k[0]; }).filter(function (v) { return v < end; });
@@ -172,7 +173,7 @@
     var pEnd = Math.min(end, s.m0 + P.m1);
     seg(s.m0, pEnd, C.gold, y1, hh);
     seg(pEnd, end, C.blue, y1, hh, .85);
-    if (s.H > 0) seg(s.m0, Math.min(end, s.m0 + s.H), C.green, y1 + hh + 5, 8);
+    if (s.H > 0) seg(s.m0, Math.min(end, s.m0 + s.HT), C.green, y1 + hh + 5, 8);
     marks.forEach(function (k, i) {
       var x = X(k[0]), ty = 12 + (i % 3) * 13, anchor = i === 0 ? 'start' : 'middle';
       g += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + (ty + 3) + '" y2="' + (y1 + hh + 2) + '" stroke="currentColor" stroke-opacity=".4"/><text x="' + x.toFixed(1) + '" y="' + ty + '" text-anchor="' + anchor + '" font-size="9.5" font-weight="600" fill="currentColor">T' + k[0] + ' ' + esc(k[1]) + '</text>';
@@ -209,10 +210,11 @@
   function kpis(s, m, P) {
     var k = [['Khoản vay', fb(s.L), pc(s.L / m.h, 0) + ' giá trị căn']];
     k.push(['Khách trả tháng đầu', fb(s.p1) + ' đ', s.H > 0 ? 'đang được CĐT hỗ trợ lãi' : 'tháng đầu sau giải ngân']);
-    if (s.pH != null) k.push(['Khách trả hàng tháng sau khi hết hỗ trợ', fb(s.pH) + ' đ', 'từ T' + (s.m0 + s.H + 1) + (P.method === 'equal' ? ', giảm dần theo thời gian' : '')]);
+    if (s.pH != null) k.push(['Khách trả hàng tháng sau khi hết hỗ trợ', fb(s.pH) + ' đ', 'từ T' + (s.m0 + s.HT + 1) + (P.method === 'equal' ? ', giảm dần theo thời gian' : '')]);
     else if (s.pPromo != null) k.push(['Trả sau ưu đãi', fb(s.pPromo) + ' đ', 'tháng T' + (s.m0 + P.m1 + 1)]);
     k.push(['Tổng lãi khách tự trả', fb(s.khI) + ' đ', 'trong ' + P.termY.toLocaleString('vi-VN') + ' năm']);
-    if (s.hI > 0) k.push(['Chủ đầu tư hỗ trợ lãi', fb(s.hI) + ' đ', 'trong ' + s.H + ' tháng']);
+    if (s.TR) k.push(['Khách trả khi lãi chạm trần ' + s.TR.r + '%', fb(s.rows[s.H].pay) + ' đ', 'từ T' + (s.m0 + s.H + 1) + ' đến T' + (s.m0 + s.HT)]);
+    if (s.hI > 0) k.push(['Chủ đầu tư hỗ trợ lãi', fb(s.hI) + ' đ', s.TR ? s.H + ' tháng toàn bộ, ' + s.TR.m + ' tháng phần vượt ' + s.TR.r + '%' : 'trong ' + s.H + ' tháng']);
     return '<div class="nl-kpis">' + k.map(function (x) { return '<div class="nl-k"><span>' + x[0] + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></div>'; }).join('') + '</div>';
   }
 
@@ -221,7 +223,7 @@
   function phases(s) {
     var out = [], cur = null;
     s.rows.forEach(function (x) {
-      var sup = x.sup > 0 ? 1 : 0, key = sup + '|' + x.rate;
+      var sup = s.TR && x.t > s.H && x.t <= s.HT ? 2 : x.sup > 0 ? 1 : 0, key = sup + '|' + x.rate;
       if (!cur || cur.key !== key) { cur = { key: key, sup: sup, rate: x.rate, a: x.t, b: x.t, p0: x.pay, p1: x.pay, i0: x.i, g: x.pr > 0 }; out.push(cur); }
       cur.b = x.t; cur.p1 = x.pay; cur.hasP = cur.hasP || x.pr > 0;
     });
@@ -230,7 +232,7 @@
   function phaseTable(s) {
     var h = '<table class="nl-t"><thead><tr><th>Giai đoạn</th><th>Từ tháng vay</th><th>Đến tháng vay</th><th>Lãi suất</th><th>Khách trả mỗi tháng (đ)</th></tr></thead><tbody>';
     phases(s).forEach(function (f) {
-      var name = (f.sup ? 'CĐT hỗ trợ lãi' : (f.rate <= (readP().r1 + 1e-9) && readP().m1 > 0 && f.a <= readP().m1 ? 'Lãi ưu đãi' : 'Lãi thả nổi')) + (f.hasP ? '' : ' · chưa trả gốc');
+      var name = (f.sup === 2 ? 'Lãi khách chịu tối đa ' + s.TR.r + '%' : f.sup ? 'CĐT hỗ trợ lãi' : (f.rate <= (readP().r1 + 1e-9) && readP().m1 > 0 && f.a <= readP().m1 ? 'Lãi ưu đãi' : 'Lãi thả nổi')) + (f.hasP ? '' : ' · chưa trả gốc');
       var pay = Math.abs(f.p0 - f.p1) < 1 ? fm(f.p0) : fm(f.p0) + ' → ' + fm(f.p1);
       h += '<tr><td>' + name + '</td><td>' + f.a + '</td><td>' + f.b + '</td><td>' + (f.rate * 100).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + '%</td><td><b>' + pay + '</b></td></tr>';
     });
@@ -282,7 +284,7 @@
   function assumptions(P, s, m) {
     var h = 'Giả định: lãi suất ưu đãi <b>' + (P.r1 * 100).toLocaleString('vi-VN') + '%/năm</b> trong ' + P.m1 + ' tháng đầu, sau đó thả nổi <b>' + (P.r2 * 100).toLocaleString('vi-VN') + '%/năm</b>; vay <b>' + P.termY.toLocaleString('vi-VN') + ' năm</b>; trả <b>' + (P.method === 'equal' ? 'gốc đều, lãi giảm dần' : 'gốc + lãi chia đều (niên kim)') + '</b>';
     if (s.G > 0) h += '; ân hạn gốc <b>' + s.G + ' tháng</b>';
-    if (s.pol) h += '; chủ đầu tư hỗ trợ <b>' + pc(s.hp, 0) + '</b> lãi trong <b>' + s.H + ' tháng</b> đầu';
+    if (s.pol) h += '; chủ đầu tư hỗ trợ <b>' + pc(s.hp, 0) + '</b> lãi trong <b>' + s.H + ' tháng</b> đầu' + (s.TR ? ', <b>' + s.TR.m + ' tháng</b> kế tiếp khách chịu lãi tối đa <b>' + s.TR.r + '%/năm</b>' : '');
     return h + '.';
   }
 

@@ -18,9 +18,10 @@
    const sub=projects.includes(query.get('hs'))||['mcc','mpp','lmt','mgv'].includes(query.get('khu'));
    target=idx===4?'global-city-ct2':sub&&projects[idx]?projects[idx]:'global-city';
   }
-  const u=new URL('/assets/tools/'+target+'-mat-bang/',location.origin),v=field()?.value?.trim();
+  const u=new URL('/assets/tools/'+target+'-mat-bang/',location.origin);let v=field()?.value?.trim();
+  if(dir==='celesta-gold-bang-tinh')v=/^T[12]\.\d\d$/.test(v)?v.replace('.',CURT==='4'?'.04.':'.05.'):v;
   if(v)u.searchParams.set('can',v);
-  const t=dir==='celesta-gold-bang-tinh'&&typeof CURT!=='undefined'?(CURT==='4'?'4':'5–24'):$('#tang')?.value;
+  const t=$('#tang')?.value;
   if(t)u.searchParams.set('tang',t);
   plan.href=u.href;
   if(!back.hasAttribute('href'))back.href='/cam-nang/'+target+'/#sec-02';

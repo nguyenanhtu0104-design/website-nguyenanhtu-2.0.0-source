@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.129.0 · 25/12/2026 — Celesta Gold có sa bàn 3D, cập nhật chính sách
+- **Sa bàn 3D riêng** `celesta-gold-sa-ban/`: tháp T1 (229 căn), T2 (191 căn) dựng từ nét căn trên mặt bằng tầng 4 và tầng 5–24, khớp từng mã, loại và diện tích với bảng căn của chủ đầu tư; 420 căn trùng số công bố. Vị trí áp vào mép đường Nguyễn Hữu Thọ, bờ rạch, ranh công trường và ảnh chụp công trường (sai lệch ước khoảng 3–6 m). Khối đế và chiều cao tầng là minh hoạ. Chưa có giá và tình trạng từng căn nên không thắp sáng.
+- **Sửa ghim Maps** của Celesta Gold: ghim cũ là ước lượng, lệch khoảng 600 m.
+- **Bản tính** có đủ ba lịch thanh toán của chủ đầu tư ngày 10/11/2026 (Chuẩn, Nhanh 50% hoàn tiền 7%, Ưu đãi đặc biệt), thay các mốc giả định cũ. Nhận mã đầy đủ dạng T1.12.05. Phần vay tính đúng 22 tháng miễn lãi và 12 tháng lãi tối đa 6%/năm.
+- Bài và biểu đồ: cơ cấu 420 căn theo loại, bảng chính sách, ba lịch thanh toán. Trang mặt bằng có đủ 420 mã, 23 mẫu layout.
+- Khung chung: `vay-ngan-hang.js` nhận `htls.tran` (trần lãi người mua sau thời gian hỗ trợ toàn bộ).
+
 ## 2.128.0 · 24/12/2026 — Imperia Sensa Park có sa bàn 3D và giỏ hàng
 - **Sa bàn 3D riêng** `imperia-sensa-park-sa-ban/`: hai tháp Sensa A, Sensa B dựng từ bản vẽ vector mặt bằng của 12 nhóm tầng. Đủ 922 căn (A 468, B 454), trùng số chủ đầu tư công bố. Đặt theo ảnh tổng thể khớp vào ranh khu đất và các dãy nhà hiện hữu trên ảnh vệ tinh (sai lệch ước khoảng 3–6 m). 93 căn thấp tầng là khối minh hoạ.
 - **27 căn trong giỏ** ngày 16/12/2026 thắp sáng, có layout, vị trí trên tầng và phiếu tính giá theo 5 phương thức. 135 phiếu khớp bản tính dự án từng đồng.
