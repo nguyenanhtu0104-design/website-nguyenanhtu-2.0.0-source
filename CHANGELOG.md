@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.133.0 · 25/12/2026 — Masteri CT2 có sa bàn 3D, sửa vị trí căn trên mặt bằng
+- **Sa bàn 3D riêng** `global-city-ct2-sa-ban/`: tòa B đủ 532 căn (tầng 6–25) theo ba mặt bằng tầng của chủ đầu tư, bấm căn xem hướng, diện tích, bản vẽ đúng mẫu; tòa A là khối minh hoạ theo sơ đồ khu đất. Khung chung: `cong-trinh.json` nhận `nhom` để khối phụ cắt cùng tầng với tòa đang xem. Vị trí áp ranh trên sơ đồ vào ba con đường quanh khu đất (lệch 0,2–4,3 m), hai ghim ngày 13/12/2026 cách góc ngoài mỗi tòa 2–4 m.
+- **Sửa lỗi mặt bằng bản tính** (`ct2.json`, tầng 6–24): ô CH-01 và CH-27 bị đổi chỗ, ô CH-24, 25, 26 bị xoay vòng. Đặt lại theo đường chỉ dẫn trên bản vẽ và đặt lại toàn bộ ô căn theo tường. Diện tích, loại căn, bản vẽ và khoảng giá của từng mã không đổi.
+- **Mã tầng**: tầng 7 là 08A, tầng 13 là 12A (theo danh mục căn). Bản tính trước đây ghi 07 và 13.
+- **Bài**: thêm biểu đồ ba phương thức thanh toán, số căn theo loại, cách đọc mã căn. Ghim Bản đồ và khối CT2 trong sa bàn The Global City chuyển về vị trí mới.
+
 ## 2.132.0 · 25/12/2026 — Solaria Rise có sa bàn 3D và biểu đồ
 - **Sa bàn 3D riêng** `solaria-rise-sa-ban/`: bốn tháp A, B, C, D (632 căn theo 27 mặt bằng tầng) và 66 căn hộ 2 tầng dựng từng khối. Cơ cấu trùng số công bố: 150 studio, 223 căn 1PN+1, 250 căn 2PN, 9 căn 3PN. 696 mã có trong danh mục; 2 căn hộ 2 tầng ở đầu dãy chưa có mã. Vị trí áp mặt bằng tổng thể vào kênh, đại lộ và các đường quanh khu đất (lệch 1–10 m).
 - **Bài:** biểu đồ diện tích, giá và năm phương thức thanh toán ở mục 02; diện tích theo loại cập nhật gồm cả tầng trên cùng; thêm một câu hỏi đáp.

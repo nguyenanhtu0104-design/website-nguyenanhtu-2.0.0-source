@@ -339,7 +339,10 @@
     "meanAskingVnd": null,
     "inventoryUrl": null,
     "updatedAt": null,
-    "snapshotDate": null
+    "snapshotDate": null,
+    "saBan": "global-city-ct2-sa-ban",
+    "saBanTrang": "index.html",
+    "ghiChu": "Sa bàn riêng: tòa B đủ 532 mã căn theo mặt bằng tầng; tòa A khối minh hoạ. Giá khảo sát theo khoảng, chưa có giá chốt và tình trạng từng căn nên không thắp sáng."
   },
   "rivera-nagomi": {
     "timNha": true,

@@ -65,14 +65,6 @@ export function catalog(slug,p,json,rd){
    if(a)rows.push({ma,toa:ma.split('.')[0],tang:String(a.tang),loai:a.loaiCan,g:a.san,n:a.dat,gia:a.gia,plan:'site',x:+x,y:+y});
   }
   book.low=true;book.scope='Sơ đồ phân lô theo quỹ đại lý. Mã trên sơ đồ không xác nhận còn bán.';
- }else if(slug==='global-city-ct2'){
-  const d=read('ct2');book.date=d.capNhat;
-  for(const [key,a] of Object.entries(d.matBang))plans[key]={img:img(a.anh),w:a.w,h:a.h,title:a.ten};
-  for(const a of d.can)for(const t of a.tang){
-   rows.push({ma:a.id,label:a.ch,toa:'B',tang:String(t),loai:a.loai,g:a.timTuong,n:a.thongThuy,
-    plan:a.nhom,box:a.o,layout:img(a.mau||d.mau[a.loai]),sample:!a.mau,caption:d.view[a.view]});
-  }
-  book.scope='Tòa B · Giá khảo sát theo khoảng, chưa có giá chốt từng căn.';
  }
  return book;
 }

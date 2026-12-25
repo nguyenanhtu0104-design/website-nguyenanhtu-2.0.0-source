@@ -1134,7 +1134,7 @@
   },
   "global-city-ct2": {
     "title": "Hai tháp trên khối đế 5 tầng",
-    "note": "Hai tháp cao 25–26 tầng. Bộ mặt bằng dưới đây tập trung vào tòa B.",
+    "note": "Hai tháp cao 25–26 tầng. Tòa B có 532 căn từ tầng 6 đến tầng 25: 116 studio, 153 căn 1 PN, 178 căn 2 PN và 2 PN+, 61 căn 3 PN, 24 căn 4 PN.",
     "price": "Khảo sát dự kiến ngày 11/12/2026. Giá gồm VAT và phí bảo trì, chưa trừ ưu đãi. Khoảng giá gộp các hướng nhìn có dữ liệu.",
     "period": "2026-12-12",
     "prices": [
@@ -1179,11 +1179,48 @@
         12.21
       ]
     ],
-    "mark": "Lịch sớm dự kiến thu 30% đến khi ký hợp đồng mua bán và 70% vào tháng 11/2027.",
+    "mark": "Chính sách khảo sát dự kiến ngày 11/12/2026, chưa chính thức. Phần 70% ở phương thức sớm và vay rơi vào tháng 11/2027; phương thức vay do ngân hàng giải ngân.",
     "calculator": "global-city?khu=ct2",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Mặt bằng tòa B",
-    "plan": true
+    "plan": true,
+    "payments": [
+      [
+        "Tiến độ, hỗ trợ dự kiến 6%",
+        30,
+        45,
+        25,
+        0
+      ],
+      [
+        "Sớm, hỗ trợ dự kiến 12%",
+        30,
+        70,
+        0,
+        0
+      ],
+      [
+        "Vay 70%, hỗ trợ lãi suất",
+        30,
+        70,
+        0,
+        0
+      ]
+    ],
+    "scene": "global-city-ct2-sa-ban/index.html",
+    "stock": "global-city-ct2-sa-ban",
+    "stockDate": "2026-12-25",
+    "groupBy": "loai",
+    "typeNames": {
+      "STU": "Studio",
+      "1BRS": "1 phòng ngủ",
+      "1BRL": "1 phòng ngủ lớn",
+      "2BR": "2 phòng ngủ",
+      "2BR+": "2 phòng ngủ+",
+      "3BR": "3 phòng ngủ",
+      "3BRL": "3 phòng ngủ lớn",
+      "4BR": "4 phòng ngủ"
+    }
   },
   "the-orbis": {
     "title": "Diện tích sử dụng NSA theo hồ sơ layout",

@@ -1,0 +1,436 @@
+{
+ "nguon": "Bản vẽ từng mẫu căn tòa B của chủ đầu tư (12/2026).",
+ "khu": {
+  "b": [
+   {
+    "id": "stu-t1",
+    "loai": "STU",
+    "mau": [
+     "STU-T1"
+    ],
+    "ten": "Studio · mẫu Type 1",
+    "timTuong": 29.0,
+    "thongThuy": 25.4,
+    "anh": "../global-city-bang-tinh/mb/can-stu-t1.webp",
+    "w": 513,
+    "h": 778
+   },
+   {
+    "id": "1brs-t1",
+    "loai": "1BRS",
+    "mau": [
+     "1BRS-T1"
+    ],
+    "ten": "1 phòng ngủ · mẫu Type 1",
+    "timTuong": 43.6,
+    "thongThuy": 39.0,
+    "anh": "../global-city-bang-tinh/mb/can-1brs-t1.webp",
+    "w": 482,
+    "h": 843
+   },
+   {
+    "id": "3br-t1",
+    "loai": "3BR",
+    "mau": [
+     "3BR-T1"
+    ],
+    "ten": "3 phòng ngủ · mẫu Type 1",
+    "timTuong": 86.2,
+    "thongThuy": 79.2,
+    "anh": "../global-city-bang-tinh/mb/can-3br-t1.webp",
+    "w": 586,
+    "h": 813
+   },
+   {
+    "id": "2brplus-t1",
+    "loai": "2BR+",
+    "mau": [
+     "2BRPLUS-T1"
+    ],
+    "ten": "2 phòng ngủ+ · mẫu Type 1",
+    "timTuong": 70.9,
+    "thongThuy": 64.2,
+    "anh": "../global-city-bang-tinh/mb/can-2brplus-t1.webp",
+    "w": 585,
+    "h": 864
+   },
+   {
+    "id": "stu-t2",
+    "loai": "STU",
+    "mau": [
+     "STU-T2"
+    ],
+    "ten": "Studio · mẫu Type 2",
+    "timTuong": 28.5,
+    "thongThuy": 25.1,
+    "anh": "../global-city-bang-tinh/mb/can-stu-t2.webp",
+    "w": 511,
+    "h": 851
+   },
+   {
+    "id": "2br-t1",
+    "loai": "2BR",
+    "mau": [
+     "2BR-T1"
+    ],
+    "ten": "2 phòng ngủ · mẫu Type 1",
+    "timTuong": 65.0,
+    "thongThuy": 59.7,
+    "anh": "../global-city-bang-tinh/mb/can-2br-t1.webp",
+    "w": 552,
+    "h": 846
+   },
+   {
+    "id": "2br-t2",
+    "loai": "2BR",
+    "mau": [
+     "2BR-T2"
+    ],
+    "ten": "2 phòng ngủ · mẫu Type 2",
+    "timTuong": 71.1,
+    "thongThuy": 65.7,
+    "anh": "../global-city-bang-tinh/mb/can-2br-t2.webp",
+    "w": 560,
+    "h": 864
+   },
+   {
+    "id": "4br-t1",
+    "loai": "4BR",
+    "mau": [
+     "4BR-T1"
+    ],
+    "ten": "4 phòng ngủ · mẫu Type 1",
+    "timTuong": 106.0,
+    "thongThuy": 99.3,
+    "anh": "../global-city-bang-tinh/mb/can-4br-t1.webp",
+    "w": 628,
+    "h": 900
+   },
+   {
+    "id": "2br-t3",
+    "loai": "2BR",
+    "mau": [
+     "2BR-T3"
+    ],
+    "ten": "2 phòng ngủ · mẫu Type 3",
+    "timTuong": 70.9,
+    "thongThuy": 65.7,
+    "anh": "../global-city-bang-tinh/mb/can-2br-t3.webp",
+    "w": 550,
+    "h": 870
+   },
+   {
+    "id": "1brl-t1",
+    "loai": "1BRL",
+    "mau": [
+     "1BRL-T1"
+    ],
+    "ten": "1 phòng ngủ lớn · mẫu Type 1",
+    "timTuong": 50.0,
+    "thongThuy": 45.1,
+    "anh": "../global-city-bang-tinh/mb/can-1brl-t1.webp",
+    "w": 511,
+    "h": 873
+   },
+   {
+    "id": "2br-t4",
+    "loai": "2BR",
+    "mau": [
+     "2BR-T4"
+    ],
+    "ten": "2 phòng ngủ · mẫu Type 4",
+    "timTuong": 70.6,
+    "thongThuy": 65.3,
+    "anh": "../global-city-bang-tinh/mb/can-2br-t4.webp",
+    "w": 581,
+    "h": 873
+   },
+   {
+    "id": "1brl-t2",
+    "loai": "1BRL",
+    "mau": [
+     "1BRL-T2"
+    ],
+    "ten": "1 phòng ngủ lớn · mẫu Type 2",
+    "timTuong": 49.5,
+    "thongThuy": 45.0,
+    "anh": "../global-city-bang-tinh/mb/can-1brl-t2.webp",
+    "w": 511,
+    "h": 870
+   },
+   {
+    "id": "1brl-t3",
+    "loai": "1BRL",
+    "mau": [
+     "1BRL-T3"
+    ],
+    "ten": "1 phòng ngủ lớn · mẫu Type 3",
+    "timTuong": 49.7,
+    "thongThuy": 45.1,
+    "anh": "../global-city-bang-tinh/mb/can-1brl-t3.webp",
+    "w": 511,
+    "h": 880
+   },
+   {
+    "id": "2br-t5",
+    "loai": "2BR",
+    "mau": [
+     "2BR-T5"
+    ],
+    "ten": "2 phòng ngủ · mẫu Type 5",
+    "timTuong": 67.1,
+    "thongThuy": 61.5,
+    "anh": "../global-city-bang-tinh/mb/can-2br-t5.webp",
+    "w": 527,
+    "h": 900
+   },
+   {
+    "id": "2br-t6",
+    "loai": "2BR",
+    "mau": [
+     "2BR-T6"
+    ],
+    "ten": "2 phòng ngủ · mẫu Type 6",
+    "timTuong": 70.9,
+    "thongThuy": 65.4,
+    "anh": "../global-city-bang-tinh/mb/can-2br-t6.webp",
+    "w": 547,
+    "h": 900
+   },
+   {
+    "id": "1brs-t2",
+    "loai": "1BRS",
+    "mau": [
+     "1BRS-T2"
+    ],
+    "ten": "1 phòng ngủ · mẫu Type 2",
+    "timTuong": 42.3,
+    "thongThuy": 38.3,
+    "anh": "../global-city-bang-tinh/mb/can-1brs-t2.webp",
+    "w": 478,
+    "h": 849
+   },
+   {
+    "id": "stu-t3",
+    "loai": "STU",
+    "mau": [
+     "STU-T3"
+    ],
+    "ten": "Studio · mẫu Type 3",
+    "timTuong": 28.9,
+    "thongThuy": 25.4,
+    "anh": "../global-city-bang-tinh/mb/can-stu-t3.webp",
+    "w": 484,
+    "h": 852
+   },
+   {
+    "id": "3br-t2",
+    "loai": "3BR",
+    "mau": [
+     "3BR-T2"
+    ],
+    "ten": "3 phòng ngủ · mẫu Type 2",
+    "timTuong": 85.9,
+    "thongThuy": 79.1,
+    "anh": "../global-city-bang-tinh/mb/can-3br-t2.webp",
+    "w": 577,
+    "h": 894
+   },
+   {
+    "id": "3br-t3",
+    "loai": "3BR",
+    "mau": [
+     "3BR-T3"
+    ],
+    "ten": "3 phòng ngủ · mẫu Type 3",
+    "timTuong": 85.7,
+    "thongThuy": 78.9,
+    "anh": "../global-city-bang-tinh/mb/can-3br-t3.webp",
+    "w": 566,
+    "h": 818
+   },
+   {
+    "id": "stu-t4",
+    "loai": "STU",
+    "mau": [
+     "STU-T4"
+    ],
+    "ten": "Studio · mẫu Type 4",
+    "timTuong": 28.5,
+    "thongThuy": 25.3,
+    "anh": "../global-city-bang-tinh/mb/can-stu-t4.webp",
+    "w": 511,
+    "h": 798
+   },
+   {
+    "id": "2br-t7",
+    "loai": "2BR",
+    "mau": [
+     "2BR-T7"
+    ],
+    "ten": "2 phòng ngủ · mẫu Type 7",
+    "timTuong": 69.9,
+    "thongThuy": 64.6,
+    "anh": "../global-city-bang-tinh/mb/can-2br-t7.webp",
+    "w": 553,
+    "h": 782
+   },
+   {
+    "id": "2brplus-t2",
+    "loai": "2BR+",
+    "mau": [
+     "2BRPLUS-T2"
+    ],
+    "ten": "2 phòng ngủ+ · mẫu Type 2",
+    "timTuong": 70.8,
+    "thongThuy": 65.1,
+    "anh": "../global-city-bang-tinh/mb/can-2brplus-t2.webp",
+    "w": 567,
+    "h": 830
+   },
+   {
+    "id": "stu-t5",
+    "loai": "STU",
+    "mau": [
+     "STU-T5"
+    ],
+    "ten": "Studio · mẫu Type 5",
+    "timTuong": 29.5,
+    "thongThuy": 25.9,
+    "anh": "../global-city-bang-tinh/mb/can-stu-t5.webp",
+    "w": 511,
+    "h": 783
+   },
+   {
+    "id": "1brl-t4",
+    "loai": "1BRL",
+    "mau": [
+     "1BRL-T4"
+    ],
+    "ten": "1 phòng ngủ lớn · mẫu Type 4",
+    "timTuong": 49.7,
+    "thongThuy": 45.1,
+    "anh": "../global-city-bang-tinh/mb/can-1brl-t4.webp",
+    "w": 575,
+    "h": 796
+   },
+   {
+    "id": "stu-t6",
+    "loai": "STU",
+    "mau": [
+     "STU-T6"
+    ],
+    "ten": "Studio · mẫu Type 6",
+    "timTuong": 28.9,
+    "thongThuy": 25.6,
+    "anh": "../global-city-bang-tinh/mb/can-stu-t6.webp",
+    "w": 511,
+    "h": 776
+   },
+   {
+    "id": "2brplus-t3",
+    "loai": "2BR+",
+    "mau": [
+     "2BRPLUS-T3"
+    ],
+    "ten": "2 phòng ngủ+ · mẫu Type 3",
+    "timTuong": 72.2,
+    "thongThuy": 66.0,
+    "anh": "../global-city-bang-tinh/mb/can-2brplus-t3.webp",
+    "w": 577,
+    "h": 754
+   },
+   {
+    "id": "3br-t4",
+    "loai": "3BRL",
+    "mau": [
+     "3BR-T4"
+    ],
+    "ten": "3 phòng ngủ lớn · mẫu Type 4",
+    "timTuong": 99.2,
+    "thongThuy": 91.4,
+    "anh": "../global-city-bang-tinh/mb/can-3br-t4.webp",
+    "w": 732,
+    "h": 788
+   },
+   {
+    "id": "4br-t2",
+    "loai": "4BR",
+    "mau": [
+     "4BR-T2"
+    ],
+    "ten": "4 phòng ngủ · mẫu Type 2",
+    "timTuong": 120.0,
+    "thongThuy": 111.6,
+    "anh": "../global-city-bang-tinh/mb/can-4br-t2.webp",
+    "w": 857,
+    "h": 866
+   },
+   {
+    "id": "3br-t5",
+    "loai": "3BRL",
+    "mau": [
+     "3BR-T5"
+    ],
+    "ten": "3 phòng ngủ lớn · mẫu Type 5",
+    "timTuong": 99.3,
+    "thongThuy": 92.8,
+    "anh": "../global-city-bang-tinh/mb/can-3br-t5.webp",
+    "w": 701,
+    "h": 873
+   },
+   {
+    "id": "4br-t3",
+    "loai": "4BR",
+    "mau": [
+     "4BR-T3"
+    ],
+    "ten": "4 phòng ngủ · mẫu Type 3",
+    "timTuong": 109.9,
+    "thongThuy": 102.7,
+    "anh": "../global-city-bang-tinh/mb/can-4br-t3.webp",
+    "w": 828,
+    "h": 900
+   },
+   {
+    "id": "4br-t4",
+    "loai": "4BR",
+    "mau": [
+     "4BR-T4"
+    ],
+    "ten": "4 phòng ngủ · mẫu Type 4",
+    "timTuong": 114.9,
+    "thongThuy": 105.8,
+    "anh": "../global-city-bang-tinh/mb/can-4br-t4.webp",
+    "w": 776,
+    "h": 893
+   },
+   {
+    "id": "4br-t5",
+    "loai": "4BR",
+    "mau": [
+     "4BR-T5"
+    ],
+    "ten": "4 phòng ngủ · mẫu Type 5",
+    "timTuong": 114.1,
+    "thongThuy": 105.6,
+    "anh": "../global-city-bang-tinh/mb/can-4br-t5.webp",
+    "w": 758,
+    "h": 826
+   },
+   {
+    "id": "3br-t6",
+    "loai": "3BRL",
+    "mau": [
+     "3BR-T6"
+    ],
+    "ten": "3 phòng ngủ lớn · mẫu Type 6",
+    "timTuong": 98.1,
+    "thongThuy": 91.1,
+    "anh": "../global-city-bang-tinh/mb/can-3br-t6.webp",
+    "w": 698,
+    "h": 796
+   }
+  ]
+ }
+}

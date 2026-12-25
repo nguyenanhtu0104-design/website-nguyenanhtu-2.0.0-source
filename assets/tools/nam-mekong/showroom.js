@@ -235,7 +235,7 @@ let CT = null;
 function dungCongTrinh() {
   const t = []; if (!CT) return t;
   for (const c of CT.congTrinh) for (const [x, y, w, h, xoay, z0, z, col, mau] of c.khoi)
-    t.push({ x, y, w, h, rot: rad(xoay), z0, z, khoi: 'ct', zone: 'congtrinh', ct: c.id, col, mau, name: c.ten + ' · ' + c.phu });
+    t.push({ x, y, w, h, rot: rad(xoay), z0, z, khoi: c.nhom || 'ct', zone: 'congtrinh', ct: c.id, col, mau, name: c.ten + ' · ' + c.phu });
   return t;
 }
 // Artisan Park: mỗi lô một khối, chia đều dãy nhà theo số lô trên mặt bằng phân lô. Căn còn trong quỹ đại lý tô màu loại căn;
