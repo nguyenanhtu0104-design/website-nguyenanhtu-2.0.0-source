@@ -1,0 +1,59 @@
+{
+ "nguon": "Khối tháp dựng từ mặt bằng tầng của chủ đầu tư, tỷ lệ khoá theo diện tích tim tường. Vị trí: áp sơ đồ định vị sáu tháp vào mái sáu tháp đang xây trên ảnh vệ tinh (lệch 1–4 m), rồi dịch về chân công trình theo sân vườn và đường nội bộ. Tầng cao 3,5 m từ tầng 3; khối đế quy ước 5 m mỗi tầng.",
+ "khoi": {
+  "a3": {
+   "tam": [
+    503.9,
+    225.3
+   ],
+   "rong": 51.42,
+   "cao": 20.44,
+   "xoay": -126.36
+  },
+  "a4": {
+   "tam": [
+    463.69,
+    279.92
+   ],
+   "rong": 51.42,
+   "cao": 20.44,
+   "xoay": -126.36
+  },
+  "a1": {
+   "tam": [
+    483.66,
+    169.12
+   ],
+   "rong": 51.43,
+   "cao": 20.44,
+   "xoay": 170.64
+  },
+  "a2": {
+   "tam": [
+    547.86,
+    178.9
+   ],
+   "rong": 47.72,
+   "cao": 20.19,
+   "xoay": 170.64
+  },
+  "a5": {
+   "tam": [
+    448.61,
+    359.14
+   ],
+   "rong": 52.59,
+   "cao": 20.09,
+   "xoay": 136.34
+  },
+  "a6": {
+   "tam": [
+    432.27,
+    407.63
+   ],
+   "rong": 52.59,
+   "cao": 20.09,
+   "xoay": 131.84
+  }
+ }
+}

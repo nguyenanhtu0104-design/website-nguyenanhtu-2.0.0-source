@@ -1432,7 +1432,7 @@ function mbCua(khu, tang) {
   return MBC[key] || (MBC[key] = { anh: p.anh, can: p.can, rong: p.rong || M.rong, cao: p.cao || M.cao, ten: p.ten, tangDung: M.tangDung, tenTang: p.ten, khung: kh });
 }
 const mbDung = () => state.mb ? mbCua(state.mb.khu, state.mb.tang) : null;
-const maDayDu = (c, tang) => DA && DA.maMau ? DA.maMau.replace('{toa}', c.toa).replace('{tang2}', tangNhan(tang).padStart(2, '0')).replace('{tang3}', tangNhan(tang).padStart(3, '0')).replace('{tangP}', tangNhan(tang).replace(/^(\d)(?!\d)/, '0$1')).replace('{tang}', tangNhan(tang)).replace('{so}', c.so) : `${c.toa}.${tangNhan(tang)}.${c.so}`;
+const maDayDu = (c, tang) => DA && DA.maMau ? DA.maMau.replace('{toa}', c.toa).replace('{tang2}', tangNhan(tang).padStart(2, '0')).replace('{tang3}', tangNhan(tang).padStart(3, '0')).replace('{tangT}', +tangNhan(tang) === 1 ? '0' : String(+tangNhan(tang) - 1).padStart(2, '0')).replace('{tangP}', tangNhan(tang).replace(/^(\d)(?!\d)/, '0$1')).replace('{tang}', tangNhan(tang)).replace('{so}', c.so) : `${c.toa}.${tangNhan(tang)}.${c.so}`;
 const mbCoTang = (c) => !!mbCua(c.phanKhu, c.tang);
 const TEN_KHU = DA ? Object.fromEntries(DA.khu.map(k => [k.key, k.ten])) : { g1: 'Toà G1', g2: 'Toà G2' };
 const KHU_DAU = DA ? DA.khu[0].key : 'g1';
@@ -1772,7 +1772,7 @@ function canCard(o) {
       <tr><td>${NT.dt2 || 'Tim tường'}</td><td class="r">${m2(o.timTuong)}</td></tr>
       ${o.k && o.k.huong ? `<tr><td>Hướng</td><td class="r">${esc(o.k.huong)}</td></tr>` : ''}
       <tr><td>${NT.gia || 'Giá từ (gồm VAT, KPBT)'}</td><td class="r"><b>${o.k && o.k.gia ? soVN(o.k.gia) : NT.chuaGia || 'Liên hệ'}</b></td></tr>
-    </tbody></table>`;
+    </tbody></table>${o.k && o.k.gia ? '' : roCua(o).map(r => `<p class="note small">Rổ ngày ${ngayVN(CAN.roNgay)} có <b>${esc(r.ma)}</b> cùng vị trí này (${esc(r.tangTxt)}): <b>${tien(r.giaVat)}</b> gồm VAT. <a href="${esc(CAN.roBanTinh)}?can=${encodeURIComponent(r.ma)}" target="_top">Tính phương thức thanh toán →</a></p>`).join('')}`;
   h += ptttHtml(o, pol);
   h += `<div class="row"><button class="btn ${chon ? '' : 'primary'}" data-chon="${esc(o.ma)}">${chon ? '✓ Đã chọn để tham vấn · bỏ chọn' : 'Chọn căn này để tham vấn'}</button></div>
     <p class="mute small">Chủ căn này muốn bán hoặc cho thuê? <button class="lk" data-mbky="${esc(o.ma)}">Ký gửi căn</button></p></div>`;
@@ -2973,6 +2973,12 @@ function canLoc(ds) {
     (!q || c.ma.toUpperCase().replace(/[\s.\-]/g, '').includes(q)));
 }
 const SO_DONG = 60;
+// Rổ không ghi rõ tầng (can-ho.json: ro, roNgay, roBanTinh): liệt kê đúng mã và giá trong rổ, không gán vào một tầng cụ thể.
+const roCua = (o) => (CAN && CAN.ro || []).filter(r => r.toa === o.toa && r.so === o.so && r.tang.includes(tangNhan(o.tang)));
+function roCheHtml() {
+  if (!CAN || !CAN.ro) return '';
+  return `<table class="rogia"><thead><tr><th>Rổ ngày ${ngayVN(CAN.roNgay)} · ${CAN.ro.length} căn</th><th class="r">Gồm VAT</th><th></th></tr></thead><tbody>${CAN.ro.map(r => `<tr><td><b>${esc(r.ma)}</b><span class="mute small">${esc(tenLoai(r.loai))} · ${m2(r.thongThuy)} · ${esc(r.tangTxt)}</span></td><td class="r">${tien(r.giaVat)}</td><td class="r"><a href="${esc(CAN.roBanTinh)}?can=${encodeURIComponent(r.ma)}" target="_top" aria-label="Bản tính ${esc(r.ma)}">›</a></td></tr>`).join('')}</tbody></table><p class="mute small">Giá đã gồm VAT, chưa gồm phí bảo trì 2%, chưa trừ chiết khấu. X là chữ số tầng rổ hàng chưa ghi; hỏi tư vấn để biết tầng và tình trạng căn.</p><h3>Tất cả căn</h3>`;
+}
 function canHoHtml(pk) {
   const ds = canPK(pk);
   if (!CAN || !ds.length) return '';
@@ -2984,6 +2990,7 @@ function canHoHtml(pk) {
   return `<h3 id="roGia">Rổ giá${pk ? ' ' + esc(TEN_KHU_DU[pk]) : ''}</h3>
   <p class="mute small">${DA && DA.nhanThe && DA.nhanThe.roGia ? esc(DA.nhanThe.roGia) : 'Giá từ đã gồm VAT và kinh phí bảo trì.'} Chạm một căn để xem layout, giá cuối theo từng phương thức và phiếu tính giá.</p>
   ${roHangHtml()}
+  ${roCheHtml()}
   ${CAN.can.some(c => c.tinhTrang === 'trong') ? `<p><button type="button" class="chip" data-chitrong="1" aria-pressed="${!!state.chiTrong}">✓ ${DA && DA.nhanThe && DA.nhanThe.chiTrong ? esc(DA.nhanThe.chiTrong) : 'Chỉ căn còn trống'} · ${nf.format(ds.filter(c => c.tinhTrang === 'trong').length)}</button></p>` : ''}
   <div class="canloc">
     <label class="small">Mã căn <input id="qcan" type="search" inputmode="latin" placeholder="ví dụ ${esc(DA ? DA.viDu : 'G1.12.CH05')}" value="${esc(state.qcan)}"></label>

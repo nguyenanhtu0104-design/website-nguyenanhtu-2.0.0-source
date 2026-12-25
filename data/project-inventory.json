@@ -334,15 +334,15 @@
   "global-city-ct2": {
     "timNha": true,
     "timNhaRegion": "vung-rach-chiec-truong-tho",
-    "primaryCount": null,
+    "primaryCount": 22,
     "secondaryCount": null,
     "meanAskingVnd": null,
     "inventoryUrl": null,
     "updatedAt": null,
-    "snapshotDate": null,
+    "snapshotDate": "2026-12-25",
     "saBan": "global-city-ct2-sa-ban",
     "saBanTrang": "index.html",
-    "ghiChu": "Sa bàn riêng: tòa B đủ 532 mã căn theo mặt bằng tầng; tòa A khối minh hoạ. Giá khảo sát theo khoảng, chưa có giá chốt và tình trạng từng căn nên không thắp sáng."
+    "ghiChu": "Sa bàn riêng: tòa B đủ 532 mã căn theo mặt bằng tầng; tòa A khối minh hoạ. Rổ ngày 25/12/2026 có 22 căn kèm giá, phần lớn chưa ghi rõ tầng nên không thắp sáng trên khối."
   },
   "rivera-nagomi": {
     "timNha": true,
@@ -419,5 +419,18 @@
     "saBan": "solaria-rise-sa-ban",
     "saBanTrang": "index.html",
     "ghiChu": "Sa bàn riêng: 696 mã căn theo mặt bằng từng tầng, bốn tháp và các dãy căn hộ 2 tầng. Chưa có giá mới và tình trạng từng căn nên không thắp sáng."
+  },
+  "eaton-park": {
+    "saBan": "eaton-park-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 103,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-25",
+    "snapshotDate": "2026-12-25",
+    "timNha": true,
+    "timNhaRegion": "vung-rach-chiec-truong-tho",
+    "ghiChu": "Sa bàn riêng: 2.043 mã của sáu tháp, shop khối đế và shophouse; 103 căn trong giỏ ngày 25/12/2026 có giá và phiếu tính giá. Shop tháp A3, A4 và 9 shophouse chưa có mặt bằng nên chỉ có trong danh sách."
   }
 }

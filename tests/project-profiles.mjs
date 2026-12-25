@@ -73,7 +73,7 @@ for(const [k,p] of Object.entries(profiles)){
     const r=rows.at(-1);tower.value=r.toa;tower.onchange();unit.value=r.ma;unit.onchange();
     const scene=a.anchors.find(l=>l.href.includes(p.scene));
     const next=a.go(scene);
-    assert.equal(next.hash,'#can='+r.ma,k);
+    assert.equal(decodeURIComponent(next.hash),'#can='+r.ma,k);
     if(['nam-mekong-grand-plaza','skysolis','global-city'].includes(k))assert.equal(new URL(a.anchors[0].href).searchParams.get('can'),r.ma,k);
     const tool=visit(next),back=visit(tool.go(tool.back),k,hrefs);await tick();
     assert(back.panel.open);assert.equal(back.controls[1].value,r.ma,k);assert.equal(back.y,385);

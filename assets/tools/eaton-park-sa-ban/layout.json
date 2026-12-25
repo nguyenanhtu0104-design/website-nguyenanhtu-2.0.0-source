@@ -1,0 +1,1654 @@
+{
+ "nguon": "Layout căn hộ và nét vẽ trên mặt bằng tầng của chủ đầu tư.",
+ "khu": {
+  "a1": [
+   {
+    "id": "a1-1a",
+    "loai": "1BR",
+    "mau": [
+     "A1.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1a",
+    "timTuong": 50.7,
+    "thongThuy": 46.1,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261
+   },
+   {
+    "id": "a1-1b",
+    "loai": "1BR",
+    "mau": [
+     "A1.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1b (bản vẽ mẫu A1.1a cùng loại)",
+    "timTuong": 51.9,
+    "thongThuy": 47.2,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-1a",
+    "loai": "1BR",
+    "mau": [
+     "A3.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1a",
+    "timTuong": 55.5,
+    "thongThuy": 49.4,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100
+   },
+   {
+    "id": "a3-1b",
+    "loai": "1BR",
+    "mau": [
+     "A3.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1b (bản vẽ mẫu A3.1a cùng loại)",
+    "timTuong": 55.8,
+    "thongThuy": 49.7,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-3a",
+    "loai": "1BR",
+    "mau": [
+     "A3.3a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3a",
+    "timTuong": 54.9,
+    "thongThuy": 48.5,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101
+   },
+   {
+    "id": "a3-3b",
+    "loai": "1BR",
+    "mau": [
+     "A3.3b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3b (bản vẽ mẫu A3.3a cùng loại)",
+    "timTuong": 55.0,
+    "thongThuy": 48.7,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1a",
+    "loai": "2BR",
+    "mau": [
+     "B1.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1a",
+    "timTuong": 74.9,
+    "thongThuy": 69.3,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866
+   },
+   {
+    "id": "b1-1b",
+    "loai": "2BR",
+    "mau": [
+     "B1.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1b (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.0,
+    "thongThuy": 69.8,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1c",
+    "loai": "2BR",
+    "mau": [
+     "B1.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1c (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.4,
+    "thongThuy": 70.2,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-3a",
+    "loai": "2BR",
+    "mau": [
+     "B1.3a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.3a",
+    "timTuong": 75.0,
+    "thongThuy": 69.4,
+    "anh": "layout/b1-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 861
+   },
+   {
+    "id": "b1-3b",
+    "loai": "2BR",
+    "mau": [
+     "B1.3b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.3b (bản vẽ mẫu B1.3a cùng loại)",
+    "timTuong": 75.1,
+    "thongThuy": 70.0,
+    "anh": "layout/b1-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 861,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b2-1a",
+    "loai": "2BR",
+    "mau": [
+     "B2.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1a (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 74.8,
+    "thongThuy": 68.2,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b2-1b",
+    "loai": "2BR",
+    "mau": [
+     "B2.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1b",
+    "timTuong": 75.2,
+    "thongThuy": 69.0,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903
+   },
+   {
+    "id": "b2-1c",
+    "loai": "2BR",
+    "mau": [
+     "B2.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1c (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 75.2,
+    "thongThuy": 69.4,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b5a",
+    "loai": "2BR",
+    "mau": [
+     "B5a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B5a",
+    "timTuong": 79.7,
+    "thongThuy": 73.2,
+    "anh": "layout/b5.webp?v=2.135.0",
+    "w": 900,
+    "h": 728
+   },
+   {
+    "id": "b5b",
+    "loai": "2BR",
+    "mau": [
+     "B5b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B5b (bản vẽ mẫu B5a cùng loại)",
+    "timTuong": 80.0,
+    "thongThuy": 73.7,
+    "anh": "layout/b5.webp?v=2.135.0",
+    "w": 900,
+    "h": 728,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "c1a",
+    "loai": "3BR",
+    "mau": [
+     "C1a"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1a (bản vẽ mẫu C1b cùng loại)",
+    "timTuong": 103.7,
+    "thongThuy": 95.0,
+    "anh": "layout/c1.webp?v=2.135.0",
+    "w": 900,
+    "h": 666,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "c1b",
+    "loai": "3BR",
+    "mau": [
+     "C1b"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1b",
+    "timTuong": 103.7,
+    "thongThuy": 95.1,
+    "anh": "layout/c1.webp?v=2.135.0",
+    "w": 900,
+    "h": 666
+   },
+   {
+    "id": "c1c",
+    "loai": "3BR",
+    "mau": [
+     "C1c"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1c (bản vẽ mẫu C1b cùng loại)",
+    "timTuong": 103.7,
+    "thongThuy": 95.5,
+    "anh": "layout/c1.webp?v=2.135.0",
+    "w": 900,
+    "h": 666,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "ph1-1",
+    "loai": "PH",
+    "mau": [
+     "PH1.1"
+    ],
+    "ten": "Penthouse 3 phòng ngủ · mẫu PH1.1 (cắt từ mặt bằng tầng)",
+    "timTuong": 207.7,
+    "thongThuy": 196.0,
+    "anh": "layout/ph1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 706
+   },
+   {
+    "id": "ph2-1",
+    "loai": "PH",
+    "mau": [
+     "PH2.1"
+    ],
+    "ten": "Penthouse 3 phòng ngủ · mẫu PH2.1 (cắt từ mặt bằng tầng)",
+    "timTuong": 219.9,
+    "thongThuy": 209.3,
+    "anh": "layout/ph2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 738
+   }
+  ],
+  "a2": [
+   {
+    "id": "a1-1a",
+    "loai": "1BR",
+    "mau": [
+     "A1.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1a",
+    "timTuong": 50.7,
+    "thongThuy": 46.1,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261
+   },
+   {
+    "id": "a1-2",
+    "loai": "1BR",
+    "mau": [
+     "A1.2"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.2",
+    "timTuong": 50.7,
+    "thongThuy": 46.4,
+    "anh": "layout/a1-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261
+   },
+   {
+    "id": "a2a",
+    "loai": "1BR",
+    "mau": [
+     "A2a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A2a (bản vẽ mẫu A2b cùng loại)",
+    "timTuong": 59.5,
+    "thongThuy": 54.5,
+    "anh": "layout/a2.webp?v=2.135.0",
+    "w": 900,
+    "h": 1534,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a2b",
+    "loai": "1BR",
+    "mau": [
+     "A2b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A2b",
+    "timTuong": 59.3,
+    "thongThuy": 54.5,
+    "anh": "layout/a2.webp?v=2.135.0",
+    "w": 900,
+    "h": 1534
+   },
+   {
+    "id": "a3-2",
+    "loai": "1BR",
+    "mau": [
+     "A3.2"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.2",
+    "timTuong": 54.9,
+    "thongThuy": 49.2,
+    "anh": "layout/a3-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 1287
+   },
+   {
+    "id": "b1-4a",
+    "loai": "2BR",
+    "mau": [
+     "B1.4a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.4a (bản vẽ mẫu B1.4b cùng loại)",
+    "timTuong": 74.1,
+    "thongThuy": 69.1,
+    "anh": "layout/b1-4.webp?v=2.135.0",
+    "w": 900,
+    "h": 864,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-4b",
+    "loai": "2BR",
+    "mau": [
+     "B1.4b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.4b",
+    "timTuong": 74.1,
+    "thongThuy": 69.3,
+    "anh": "layout/b1-4.webp?v=2.135.0",
+    "w": 900,
+    "h": 864
+   },
+   {
+    "id": "b2-2a",
+    "loai": "2BR",
+    "mau": [
+     "B2.2a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.2a (bản vẽ mẫu B2.2b cùng loại)",
+    "timTuong": 74.0,
+    "thongThuy": 68.6,
+    "anh": "layout/b2-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 895,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b2-2b",
+    "loai": "2BR",
+    "mau": [
+     "B2.2b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.2b",
+    "timTuong": 74.0,
+    "thongThuy": 68.9,
+    "anh": "layout/b2-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 895
+   },
+   {
+    "id": "b3a",
+    "loai": "2BR",
+    "mau": [
+     "B3a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B3a (bản vẽ mẫu B3b cùng loại)",
+    "timTuong": 75.8,
+    "thongThuy": 70.3,
+    "anh": "layout/b3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1211,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b3b",
+    "loai": "2BR",
+    "mau": [
+     "B3b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B3b",
+    "timTuong": 76.0,
+    "thongThuy": 70.7,
+    "anh": "layout/b3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1211
+   },
+   {
+    "id": "d1",
+    "loai": "DUP",
+    "mau": [
+     "D1"
+    ],
+    "ten": "Duplex 2 phòng ngủ · mẫu D1 (cắt từ mặt bằng tầng)",
+    "timTuong": 113.9,
+    "thongThuy": 103.6,
+    "anh": "layout/d1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1402
+   }
+  ],
+  "a3": [
+   {
+    "id": "a1-1a",
+    "loai": "1BR",
+    "mau": [
+     "A1.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1a",
+    "timTuong": 50.7,
+    "thongThuy": 46.1,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261
+   },
+   {
+    "id": "a1-1b",
+    "loai": "1BR",
+    "mau": [
+     "A1.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1b (bản vẽ mẫu A1.1a cùng loại)",
+    "timTuong": 51.9,
+    "thongThuy": 47.2,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-1a",
+    "loai": "1BR",
+    "mau": [
+     "A3.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1a",
+    "timTuong": 55.5,
+    "thongThuy": 49.4,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100
+   },
+   {
+    "id": "a3-1b",
+    "loai": "1BR",
+    "mau": [
+     "A3.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1b (bản vẽ mẫu A3.1a cùng loại)",
+    "timTuong": 55.8,
+    "thongThuy": 49.7,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-3a",
+    "loai": "1BR",
+    "mau": [
+     "A3.3a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3a",
+    "timTuong": 54.9,
+    "thongThuy": 48.5,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101
+   },
+   {
+    "id": "a3-3b",
+    "loai": "1BR",
+    "mau": [
+     "A3.3b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3b (bản vẽ mẫu A3.3a cùng loại)",
+    "timTuong": 55.0,
+    "thongThuy": 48.7,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1a",
+    "loai": "2BR",
+    "mau": [
+     "B1.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1a",
+    "timTuong": 74.9,
+    "thongThuy": 69.3,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866
+   },
+   {
+    "id": "b1-1b",
+    "loai": "2BR",
+    "mau": [
+     "B1.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1b (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.0,
+    "thongThuy": 69.8,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1c",
+    "loai": "2BR",
+    "mau": [
+     "B1.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1c (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.4,
+    "thongThuy": 70.2,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-3a",
+    "loai": "2BR",
+    "mau": [
+     "B1.3a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.3a",
+    "timTuong": 75.0,
+    "thongThuy": 69.4,
+    "anh": "layout/b1-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 861
+   },
+   {
+    "id": "b1-3b",
+    "loai": "2BR",
+    "mau": [
+     "B1.3b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.3b (bản vẽ mẫu B1.3a cùng loại)",
+    "timTuong": 75.1,
+    "thongThuy": 70.0,
+    "anh": "layout/b1-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 861,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b2-1a",
+    "loai": "2BR",
+    "mau": [
+     "B2.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1a (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 74.8,
+    "thongThuy": 68.2,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b2-1b",
+    "loai": "2BR",
+    "mau": [
+     "B2.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1b",
+    "timTuong": 75.2,
+    "thongThuy": 69.0,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903
+   },
+   {
+    "id": "b2-1c",
+    "loai": "2BR",
+    "mau": [
+     "B2.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1c (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 75.2,
+    "thongThuy": 69.4,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b5a",
+    "loai": "2BR",
+    "mau": [
+     "B5a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B5a",
+    "timTuong": 79.7,
+    "thongThuy": 73.2,
+    "anh": "layout/b5.webp?v=2.135.0",
+    "w": 900,
+    "h": 728
+   },
+   {
+    "id": "b5b",
+    "loai": "2BR",
+    "mau": [
+     "B5b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B5b (bản vẽ mẫu B5a cùng loại)",
+    "timTuong": 80.0,
+    "thongThuy": 73.7,
+    "anh": "layout/b5.webp?v=2.135.0",
+    "w": 900,
+    "h": 728,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "c1a",
+    "loai": "3BR",
+    "mau": [
+     "C1a"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1a (bản vẽ mẫu C1b cùng loại)",
+    "timTuong": 103.7,
+    "thongThuy": 95.0,
+    "anh": "layout/c1.webp?v=2.135.0",
+    "w": 900,
+    "h": 666,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "c1b",
+    "loai": "3BR",
+    "mau": [
+     "C1b"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1b",
+    "timTuong": 103.7,
+    "thongThuy": 95.1,
+    "anh": "layout/c1.webp?v=2.135.0",
+    "w": 900,
+    "h": 666
+   },
+   {
+    "id": "c1c",
+    "loai": "3BR",
+    "mau": [
+     "C1c"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1c (bản vẽ mẫu C1b cùng loại)",
+    "timTuong": 103.7,
+    "thongThuy": 95.5,
+    "anh": "layout/c1.webp?v=2.135.0",
+    "w": 900,
+    "h": 666,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "d2",
+    "loai": "DK",
+    "mau": [
+     "D2"
+    ],
+    "ten": "Căn hai chìa khóa 3 phòng ngủ · mẫu D2 (cắt từ mặt bằng tầng)",
+    "timTuong": 115.6,
+    "thongThuy": 104.7,
+    "anh": "layout/d2.webp?v=2.135.0",
+    "w": 900,
+    "h": 539
+   },
+   {
+    "id": "ph1-1",
+    "loai": "PH",
+    "mau": [
+     "PH1.1"
+    ],
+    "ten": "Penthouse 3 phòng ngủ · mẫu PH1.1 (cắt từ mặt bằng tầng)",
+    "timTuong": 207.7,
+    "thongThuy": 196.0,
+    "anh": "layout/ph1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 706
+   },
+   {
+    "id": "ph2-1",
+    "loai": "PH",
+    "mau": [
+     "PH2.1"
+    ],
+    "ten": "Penthouse 3 phòng ngủ · mẫu PH2.1 (cắt từ mặt bằng tầng)",
+    "timTuong": 219.9,
+    "thongThuy": 209.3,
+    "anh": "layout/ph2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 738
+   }
+  ],
+  "a4": [
+   {
+    "id": "a1-1a",
+    "loai": "1BR",
+    "mau": [
+     "A1.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1a",
+    "timTuong": 50.7,
+    "thongThuy": 46.1,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261
+   },
+   {
+    "id": "a1-1b",
+    "loai": "1BR",
+    "mau": [
+     "A1.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1b (bản vẽ mẫu A1.1a cùng loại)",
+    "timTuong": 51.9,
+    "thongThuy": 47.2,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-1a",
+    "loai": "1BR",
+    "mau": [
+     "A3.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1a",
+    "timTuong": 55.5,
+    "thongThuy": 49.4,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100
+   },
+   {
+    "id": "a3-1b",
+    "loai": "1BR",
+    "mau": [
+     "A3.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1b (bản vẽ mẫu A3.1a cùng loại)",
+    "timTuong": 55.8,
+    "thongThuy": 49.7,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-3a",
+    "loai": "1BR",
+    "mau": [
+     "A3.3a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3a",
+    "timTuong": 54.9,
+    "thongThuy": 48.5,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101
+   },
+   {
+    "id": "a3-3b",
+    "loai": "1BR",
+    "mau": [
+     "A3.3b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3b (bản vẽ mẫu A3.3a cùng loại)",
+    "timTuong": 55.0,
+    "thongThuy": 48.7,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1a",
+    "loai": "2BR",
+    "mau": [
+     "B1.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1a",
+    "timTuong": 74.9,
+    "thongThuy": 69.3,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866
+   },
+   {
+    "id": "b1-1b",
+    "loai": "2BR",
+    "mau": [
+     "B1.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1b (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.0,
+    "thongThuy": 69.8,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1c",
+    "loai": "2BR",
+    "mau": [
+     "B1.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1c (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.4,
+    "thongThuy": 70.2,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-3a",
+    "loai": "2BR",
+    "mau": [
+     "B1.3a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.3a",
+    "timTuong": 75.0,
+    "thongThuy": 69.4,
+    "anh": "layout/b1-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 861
+   },
+   {
+    "id": "b1-3b",
+    "loai": "2BR",
+    "mau": [
+     "B1.3b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.3b (bản vẽ mẫu B1.3a cùng loại)",
+    "timTuong": 75.1,
+    "thongThuy": 70.0,
+    "anh": "layout/b1-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 861,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b2-1a",
+    "loai": "2BR",
+    "mau": [
+     "B2.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1a (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 74.8,
+    "thongThuy": 68.2,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b2-1b",
+    "loai": "2BR",
+    "mau": [
+     "B2.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1b",
+    "timTuong": 75.2,
+    "thongThuy": 69.0,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903
+   },
+   {
+    "id": "b2-1c",
+    "loai": "2BR",
+    "mau": [
+     "B2.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1c (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 75.2,
+    "thongThuy": 69.4,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b5a",
+    "loai": "2BR",
+    "mau": [
+     "B5a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B5a",
+    "timTuong": 79.7,
+    "thongThuy": 73.2,
+    "anh": "layout/b5.webp?v=2.135.0",
+    "w": 900,
+    "h": 728
+   },
+   {
+    "id": "b5b",
+    "loai": "2BR",
+    "mau": [
+     "B5b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B5b (bản vẽ mẫu B5a cùng loại)",
+    "timTuong": 80.0,
+    "thongThuy": 73.7,
+    "anh": "layout/b5.webp?v=2.135.0",
+    "w": 900,
+    "h": 728,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "c1a",
+    "loai": "3BR",
+    "mau": [
+     "C1a"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1a (bản vẽ mẫu C1b cùng loại)",
+    "timTuong": 103.7,
+    "thongThuy": 95.0,
+    "anh": "layout/c1.webp?v=2.135.0",
+    "w": 900,
+    "h": 666,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "c1b",
+    "loai": "3BR",
+    "mau": [
+     "C1b"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1b",
+    "timTuong": 103.7,
+    "thongThuy": 95.1,
+    "anh": "layout/c1.webp?v=2.135.0",
+    "w": 900,
+    "h": 666
+   },
+   {
+    "id": "c1c",
+    "loai": "3BR",
+    "mau": [
+     "C1c"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1c (bản vẽ mẫu C1b cùng loại)",
+    "timTuong": 103.7,
+    "thongThuy": 95.5,
+    "anh": "layout/c1.webp?v=2.135.0",
+    "w": 900,
+    "h": 666,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "ph1-1",
+    "loai": "PH",
+    "mau": [
+     "PH1.1"
+    ],
+    "ten": "Penthouse 3 phòng ngủ · mẫu PH1.1 (cắt từ mặt bằng tầng)",
+    "timTuong": 207.7,
+    "thongThuy": 196.0,
+    "anh": "layout/ph1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 706
+   },
+   {
+    "id": "ph2-1",
+    "loai": "PH",
+    "mau": [
+     "PH2.1"
+    ],
+    "ten": "Penthouse 3 phòng ngủ · mẫu PH2.1 (cắt từ mặt bằng tầng)",
+    "timTuong": 219.9,
+    "thongThuy": 209.3,
+    "anh": "layout/ph2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 738
+   }
+  ],
+  "a5": [
+   {
+    "id": "a1-1a",
+    "loai": "1BR",
+    "mau": [
+     "A1.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1a",
+    "timTuong": 50.7,
+    "thongThuy": 46.1,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261
+   },
+   {
+    "id": "a1-1b",
+    "loai": "1BR",
+    "mau": [
+     "A1.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1b (bản vẽ mẫu A1.1a cùng loại)",
+    "timTuong": 51.9,
+    "thongThuy": 47.2,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-1a",
+    "loai": "1BR",
+    "mau": [
+     "A3.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1a",
+    "timTuong": 55.5,
+    "thongThuy": 49.4,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100
+   },
+   {
+    "id": "a3-1b",
+    "loai": "1BR",
+    "mau": [
+     "A3.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1b (bản vẽ mẫu A3.1a cùng loại)",
+    "timTuong": 55.8,
+    "thongThuy": 49.7,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-3a",
+    "loai": "1BR",
+    "mau": [
+     "A3.3a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3a",
+    "timTuong": 54.9,
+    "thongThuy": 48.5,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101
+   },
+   {
+    "id": "a3-3b",
+    "loai": "1BR",
+    "mau": [
+     "A3.3b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3b (bản vẽ mẫu A3.3a cùng loại)",
+    "timTuong": 55.0,
+    "thongThuy": 48.7,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1a",
+    "loai": "2BR",
+    "mau": [
+     "B1.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1a",
+    "timTuong": 74.9,
+    "thongThuy": 69.3,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866
+   },
+   {
+    "id": "b1-1b",
+    "loai": "2BR",
+    "mau": [
+     "B1.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1b (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.0,
+    "thongThuy": 69.8,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1c",
+    "loai": "2BR",
+    "mau": [
+     "B1.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1c (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.4,
+    "thongThuy": 70.2,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-2a",
+    "loai": "2BR",
+    "mau": [
+     "B1.2a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.2a (cắt từ mặt bằng tầng)",
+    "timTuong": 75.4,
+    "thongThuy": 69.4,
+    "anh": "layout/b1-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 812
+   },
+   {
+    "id": "b1-2b",
+    "loai": "2BR",
+    "mau": [
+     "B1.2b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.2b (cắt từ mặt bằng tầng)",
+    "timTuong": 75.8,
+    "thongThuy": 70.2,
+    "anh": "layout/b1-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 812
+   },
+   {
+    "id": "b1-2c",
+    "loai": "2BR",
+    "mau": [
+     "B1.2c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.2c (cắt từ mặt bằng tầng)",
+    "timTuong": 75.9,
+    "thongThuy": 70.7,
+    "anh": "layout/b1-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 812
+   },
+   {
+    "id": "b2-1a",
+    "loai": "2BR",
+    "mau": [
+     "B2.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1a (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 74.8,
+    "thongThuy": 68.2,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b2-1b",
+    "loai": "2BR",
+    "mau": [
+     "B2.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1b",
+    "timTuong": 75.2,
+    "thongThuy": 69.0,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903
+   },
+   {
+    "id": "b2-1c",
+    "loai": "2BR",
+    "mau": [
+     "B2.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1c (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 75.2,
+    "thongThuy": 69.4,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b4a",
+    "loai": "2BR",
+    "mau": [
+     "B4a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B4a (cắt từ mặt bằng tầng)",
+    "timTuong": 72.0,
+    "thongThuy": 65.3,
+    "anh": "layout/b4.webp?v=2.135.0",
+    "w": 900,
+    "h": 860
+   },
+   {
+    "id": "b4b",
+    "loai": "2BR",
+    "mau": [
+     "B4b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B4b (cắt từ mặt bằng tầng)",
+    "timTuong": 71.7,
+    "thongThuy": 65.4,
+    "anh": "layout/b4.webp?v=2.135.0",
+    "w": 900,
+    "h": 860
+   },
+   {
+    "id": "b4c",
+    "loai": "2BR",
+    "mau": [
+     "B4c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B4c (cắt từ mặt bằng tầng)",
+    "timTuong": 71.7,
+    "thongThuy": 65.8,
+    "anh": "layout/b4.webp?v=2.135.0",
+    "w": 900,
+    "h": 860
+   },
+   {
+    "id": "b6a",
+    "loai": "2BR",
+    "mau": [
+     "B6a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B6a (cắt từ mặt bằng tầng)",
+    "timTuong": 79.3,
+    "thongThuy": 72.9,
+    "anh": "layout/b6.webp?v=2.135.0",
+    "w": 900,
+    "h": 1019
+   },
+   {
+    "id": "b6b",
+    "loai": "2BR",
+    "mau": [
+     "B6b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B6b (cắt từ mặt bằng tầng)",
+    "timTuong": 79.5,
+    "thongThuy": 73.3,
+    "anh": "layout/b6.webp?v=2.135.0",
+    "w": 900,
+    "h": 1019
+   },
+   {
+    "id": "c2a",
+    "loai": "3BR",
+    "mau": [
+     "C2a"
+    ],
+    "ten": "3 phòng ngủ · mẫu C2a (cắt từ mặt bằng tầng)",
+    "timTuong": 104.4,
+    "thongThuy": 95.0,
+    "anh": "layout/c2.webp?v=2.135.0",
+    "w": 900,
+    "h": 590
+   },
+   {
+    "id": "c2b",
+    "loai": "3BR",
+    "mau": [
+     "C2b"
+    ],
+    "ten": "3 phòng ngủ · mẫu C2b (cắt từ mặt bằng tầng)",
+    "timTuong": 104.8,
+    "thongThuy": 95.8,
+    "anh": "layout/c2.webp?v=2.135.0",
+    "w": 900,
+    "h": 590
+   },
+   {
+    "id": "c2c",
+    "loai": "3BR",
+    "mau": [
+     "C2c"
+    ],
+    "ten": "3 phòng ngủ · mẫu C2c (cắt từ mặt bằng tầng)",
+    "timTuong": 104.8,
+    "thongThuy": 96.2,
+    "anh": "layout/c2.webp?v=2.135.0",
+    "w": 900,
+    "h": 590
+   }
+  ],
+  "a6": [
+   {
+    "id": "a1-1a",
+    "loai": "1BR",
+    "mau": [
+     "A1.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1a",
+    "timTuong": 50.7,
+    "thongThuy": 46.1,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261
+   },
+   {
+    "id": "a1-1b",
+    "loai": "1BR",
+    "mau": [
+     "A1.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1.1b (bản vẽ mẫu A1.1a cùng loại)",
+    "timTuong": 51.9,
+    "thongThuy": 47.2,
+    "anh": "layout/a1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1261,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-1a",
+    "loai": "1BR",
+    "mau": [
+     "A3.1a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1a",
+    "timTuong": 55.5,
+    "thongThuy": 49.4,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100
+   },
+   {
+    "id": "a3-1b",
+    "loai": "1BR",
+    "mau": [
+     "A3.1b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.1b (bản vẽ mẫu A3.1a cùng loại)",
+    "timTuong": 55.8,
+    "thongThuy": 49.7,
+    "anh": "layout/a3-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 1100,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "a3-3a",
+    "loai": "1BR",
+    "mau": [
+     "A3.3a"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3a",
+    "timTuong": 54.9,
+    "thongThuy": 48.5,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101
+   },
+   {
+    "id": "a3-3b",
+    "loai": "1BR",
+    "mau": [
+     "A3.3b"
+    ],
+    "ten": "1 phòng ngủ · mẫu A3.3b (bản vẽ mẫu A3.3a cùng loại)",
+    "timTuong": 55.0,
+    "thongThuy": 48.7,
+    "anh": "layout/a3-3.webp?v=2.135.0",
+    "w": 900,
+    "h": 1101,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1a",
+    "loai": "2BR",
+    "mau": [
+     "B1.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1a",
+    "timTuong": 74.9,
+    "thongThuy": 69.3,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866
+   },
+   {
+    "id": "b1-1b",
+    "loai": "2BR",
+    "mau": [
+     "B1.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1b (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.0,
+    "thongThuy": 69.8,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-1c",
+    "loai": "2BR",
+    "mau": [
+     "B1.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.1c (bản vẽ mẫu B1.1a cùng loại)",
+    "timTuong": 75.4,
+    "thongThuy": 70.2,
+    "anh": "layout/b1-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 866,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b1-2a",
+    "loai": "2BR",
+    "mau": [
+     "B1.2a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.2a (cắt từ mặt bằng tầng)",
+    "timTuong": 75.4,
+    "thongThuy": 69.4,
+    "anh": "layout/b1-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 812
+   },
+   {
+    "id": "b1-2b",
+    "loai": "2BR",
+    "mau": [
+     "B1.2b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.2b (cắt từ mặt bằng tầng)",
+    "timTuong": 75.8,
+    "thongThuy": 70.2,
+    "anh": "layout/b1-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 812
+   },
+   {
+    "id": "b1-2c",
+    "loai": "2BR",
+    "mau": [
+     "B1.2c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1.2c (cắt từ mặt bằng tầng)",
+    "timTuong": 75.9,
+    "thongThuy": 70.7,
+    "anh": "layout/b1-2.webp?v=2.135.0",
+    "w": 900,
+    "h": 812
+   },
+   {
+    "id": "b2-1a",
+    "loai": "2BR",
+    "mau": [
+     "B2.1a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1a (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 74.8,
+    "thongThuy": 68.2,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b2-1b",
+    "loai": "2BR",
+    "mau": [
+     "B2.1b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1b",
+    "timTuong": 75.2,
+    "thongThuy": 69.0,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903
+   },
+   {
+    "id": "b2-1c",
+    "loai": "2BR",
+    "mau": [
+     "B2.1c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2.1c (bản vẽ mẫu B2.1b cùng loại)",
+    "timTuong": 75.2,
+    "thongThuy": 69.4,
+    "anh": "layout/b2-1.webp?v=2.135.0",
+    "w": 900,
+    "h": 903,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "b4a",
+    "loai": "2BR",
+    "mau": [
+     "B4a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B4a (cắt từ mặt bằng tầng)",
+    "timTuong": 72.0,
+    "thongThuy": 65.3,
+    "anh": "layout/b4.webp?v=2.135.0",
+    "w": 900,
+    "h": 860
+   },
+   {
+    "id": "b4b",
+    "loai": "2BR",
+    "mau": [
+     "B4b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B4b (cắt từ mặt bằng tầng)",
+    "timTuong": 71.7,
+    "thongThuy": 65.4,
+    "anh": "layout/b4.webp?v=2.135.0",
+    "w": 900,
+    "h": 860
+   },
+   {
+    "id": "b4c",
+    "loai": "2BR",
+    "mau": [
+     "B4c"
+    ],
+    "ten": "2 phòng ngủ · mẫu B4c (cắt từ mặt bằng tầng)",
+    "timTuong": 71.7,
+    "thongThuy": 65.8,
+    "anh": "layout/b4.webp?v=2.135.0",
+    "w": 900,
+    "h": 860
+   },
+   {
+    "id": "b6a",
+    "loai": "2BR",
+    "mau": [
+     "B6a"
+    ],
+    "ten": "2 phòng ngủ · mẫu B6a (cắt từ mặt bằng tầng)",
+    "timTuong": 79.3,
+    "thongThuy": 72.9,
+    "anh": "layout/b6.webp?v=2.135.0",
+    "w": 900,
+    "h": 1019
+   },
+   {
+    "id": "b6b",
+    "loai": "2BR",
+    "mau": [
+     "B6b"
+    ],
+    "ten": "2 phòng ngủ · mẫu B6b (cắt từ mặt bằng tầng)",
+    "timTuong": 79.5,
+    "thongThuy": 73.3,
+    "anh": "layout/b6.webp?v=2.135.0",
+    "w": 900,
+    "h": 1019
+   },
+   {
+    "id": "c2a",
+    "loai": "3BR",
+    "mau": [
+     "C2a"
+    ],
+    "ten": "3 phòng ngủ · mẫu C2a (cắt từ mặt bằng tầng)",
+    "timTuong": 104.4,
+    "thongThuy": 95.0,
+    "anh": "layout/c2.webp?v=2.135.0",
+    "w": 900,
+    "h": 590
+   },
+   {
+    "id": "c2b",
+    "loai": "3BR",
+    "mau": [
+     "C2b"
+    ],
+    "ten": "3 phòng ngủ · mẫu C2b (cắt từ mặt bằng tầng)",
+    "timTuong": 104.8,
+    "thongThuy": 95.8,
+    "anh": "layout/c2.webp?v=2.135.0",
+    "w": 900,
+    "h": 590
+   },
+   {
+    "id": "c2c",
+    "loai": "3BR",
+    "mau": [
+     "C2c"
+    ],
+    "ten": "3 phòng ngủ · mẫu C2c (cắt từ mặt bằng tầng)",
+    "timTuong": 104.8,
+    "thongThuy": 96.2,
+    "anh": "layout/c2.webp?v=2.135.0",
+    "w": 900,
+    "h": 590
+   }
+  ]
+ }
+}
