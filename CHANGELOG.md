@@ -1,16 +1,8 @@
 # CHANGELOG — Cẩm Nang BĐS
 
-## 2.135.0 · 25/12/2026 — Eaton Park có sa bàn 3D, giỏ hàng và bản tính
-- **Sa bàn 3D riêng** `eaton-park-sa-ban/`: sáu tháp A1–A6 theo mặt bằng từng nhóm tầng, 33 shop khối đế, 11 shophouse. Danh mục đủ 2.043 mã; 103 căn trong giỏ ngày 25/12/2026 có giá.
-- **Bản tính và trang mặt bằng** theo chương trình bán hàng từ 26/10/2026: năm phương thức thanh toán, layout theo mẫu căn.
-- **Bài:** viết lại mục 01, 02 theo khung chuẩn; sửa khoảng cách ga metro (khoảng 1,2 km đường chim bay, trước ghi 500 m); thêm hỏi đáp. Mục 03, 04 giữ nguyên.
-- **Bản đồ:** ghim Eaton Park dời về đúng khu đất (trước lệch khoảng 390 m). Có mặt trong Tìm nhà.
-- Khung chung: `showroom.js` nhận `{tangT}` (số tầng trừ một) trong mẫu mã căn.
-
-## 2.134.1 · 25/12/2026 — Masteri CT2: 22 căn có giá và chính sách của chủ đầu tư
-- **Tú chọn** đăng giá và mã căn CT2. Rổ ngày 25/12/2026 có 22 căn tòa B, đăng đúng mã trong rổ; rổ che số tầng (0X, 1X, 2X, XX) nên không gán vào một căn cụ thể. Hai mã 2X-17 và 2X-15 xác định được là tầng 25 vì loại căn và giá chỉ khớp tầng này.
-- **Chính sách** thay bản khảo sát bằng bản của chủ đầu tư áp dụng 11/12/2026 – 28/02/2027: mốc đóng tiền ngày 20, lãi 0% đến khi nhận bàn giao (bỏ mốc 30/06/2029), thêm chiết khấu 0,35% khi không nhận thư bảo lãnh.
-- Bản tính, sa bàn, Tìm nhà và bài CT2 dùng chung danh sách này. Khung chung: `showroom.js` nhận `ro`, `roNgay`, `roBanTinh` trong `can-ho.json` cho rổ không ghi rõ tầng.
+## 2.135.0 · 25/12/2026 — Maps: 4 khu đô thị đã duyệt và ranh Nhơn Trạch mới
+- **Tú giao:** thêm lớp bốn khu đã duyệt vào nút Khu kinh tế đặc biệt Long Thành (QĐ 4356, 4410, 1880, 2878). Lấy ranh từ bản vẽ đã gắn tọa độ, bật tắt được, nhấn để xem chức năng và mở bản vẽ sử dụng đất.
+- Ranh phường Nhơn Trạch mới vẽ nét liền, rõ hơn nét đứt cũ.
 
 ## 2.134.0 · 25/12/2026 — Maps: đường ranh Khu kinh tế đặc biệt Long Thành
 - **Tú giao:** khu kinh tế đặc biệt là toàn bộ phường Long Thành mới. Lớp cũ viền đứt cả 10 xã, phường nhập một phần nên rộng hơn thật.

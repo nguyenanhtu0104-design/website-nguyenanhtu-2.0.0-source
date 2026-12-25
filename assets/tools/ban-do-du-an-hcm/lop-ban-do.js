@@ -25,7 +25,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  const pane=map.createPane('natRegions');pane.style.zIndex=355;
  const pen=L.svg({pane:'natRegions'});
  let cards={},points=[],active=[],regions,loading;
- const read=async file=>{const r=await fetch(file+'.json?v=2.134.0');if(!r.ok)throw Error(file);return r.json()};
+ const read=async file=>{const r=await fetch(file+'.json?v=2.135.0');if(!r.ok)throw Error(file);return r.json()};
  function cover(id){
   const c=cards[id];return c?'<a href="/cam-nang/'+esc(id)+'/"><img class="nat-cover" src="'+esc(c.image)+'" alt="'+esc(c.caption+' · '+c.name)+'"></a><small>'+esc(c.caption)+'</small>':'';
  }
@@ -120,6 +120,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  $('exit').onclick=()=>{chosen='';area.value='';update(false)};
  $('reset').onclick=()=>{chosen='';update(true)};
  $('related').onchange=()=>update(false);
+ $('khu').onchange=()=>update(false);
  badge.onclick=()=>{
   showTab('quy-hoach');const side=document.getElementById('side');
   if(innerWidth<=760)side.dataset.sheet=side.dataset.sheet==='peek'?'half':'peek';
@@ -161,14 +162,21 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
     if(b.isValid())tag(b.getCenter(),n,colors[z]);
    });
   }else{
-   if(isLT()){const [a,,c]=ranh.sanBay;tag([(a[0]+c[0])/2,(a[1]+c[1])/2],'Sân bay Long Thành','#fff');tag(ranh.nhonTrach,'Nhơn Trạch mới · ngoài ranh','#8fb6ff')}
+   if(isLT()){const [a,,c]=ranh.sanBay;tag([(a[0]+c[0])/2,(a[1]+c[1])/2],'Sân bay Long Thành','#fff');tag(ranh.nhonTrach,'Phường Nhơn Trạch mới','#4b9bff');if($('khu').checked)for(const k of ranh.khu)tag(k.pt,k.nhan||k.ten,'#b57be8')}
    for(const w of visible)tag(isLT()?w.ptLT:w.pt,fmtName(w),color(w));
   }
  }
  map.on('moveend',labelDN);
  let ranh;
  function createWards([top,d,detail,cum,cut]){
-  ranh={...cut,shape:cut.outline,line:L.geoJSON(cut.outline,{renderer:dnPen,pane:'natDongNai',interactive:false,smoothFactor:.25,style:{color:'#d3242b',weight:3.2,fill:false}}),nt:L.geoJSON(cut.nhonTrachRanh,{renderer:dnPen,pane:'natDongNai',interactive:false,smoothFactor:.25,style:{color:'#8fb6ff',weight:2,dashArray:'7 5',fill:true,fillColor:'#8fb6ff',fillOpacity:.1}}),bay:L.polygon(cut.sanBay,{renderer:dnPen,pane:'natDongNai',interactive:false,color:'#fff',weight:1.8,dashArray:'6 5',fill:false})};
+  ranh={...cut,shape:cut.outline,line:L.geoJSON(cut.outline,{renderer:dnPen,pane:'natDongNai',interactive:false,smoothFactor:.25,style:{color:'#d3242b',weight:3.2,fill:false}}),nt:L.geoJSON(cut.nhonTrachRanh,{renderer:dnPen,pane:'natDongNai',interactive:false,smoothFactor:.25,style:{color:'#4b9bff',weight:7,fill:true,fillColor:'#4b9bff',fillOpacity:.14}}),bay:L.polygon(cut.sanBay,{renderer:dnPen,pane:'natDongNai',interactive:false,color:'#fff',weight:1.8,dashArray:'6 5',fill:false})};
+  ranh.khu.forEach(k=>{
+   k.lop=L.geoJSON(k.g,{renderer:dnPen,pane:'natDongNai',smoothFactor:.25,bubblingMouseEvents:false,style:{color:'#fff',weight:2,fillColor:'#8b46c9',fillOpacity:.62}})
+    .bindTooltip(esc(k.ten)+' · đã duyệt',{sticky:true}).on('click',e=>{
+     if(measuring())return;
+     L.popup(PO).setLatLng(e.latlng).setContent('<div class="pp-t">'+esc(k.ten)+'</div><div class="tnDetails"><article><div>Phân khu 1/2.000 đã duyệt · '+esc(k.qd)+'</div><div>'+esc(k.ha)+' · '+esc(k.dan)+'</div><p>'+esc(k.viec)+'</p>'+sheetBtn(k.ve)+'</article></div>').openOn(map);
+    });
+  });
   dataset=d;
   return topojson.feature(top,top.objects.wards).features.map(f=>{
    const [code,name,pt,z,km,whole]=f.properties;
@@ -191,7 +199,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
   $('dn').hidden=badge.hidden=false;
   $('lt').setAttribute('aria-pressed',String(lt));$('allDN').setAttribute('aria-pressed',String(!lt&&!cc));$('cc').setAttribute('aria-pressed',String(cc));
   $('title').textContent=cc?'Cụm trung tâm Đồng Nai':lt?'Khu kinh tế đặc biệt Long Thành':'Đồng Nai · Quy hoạch đến 2030';
-  $('desc').textContent='';$('relrow').hidden=!lt;
+  $('desc').textContent='';$('relrow').hidden=$('khurow').hidden=!lt;
   if(!all.length){
    $('summary').textContent='Đang tải địa giới Đồng Nai…';group.clearLayers();$('list').textContent='';badge.textContent='Đang tải…';
    if(!request)request=Promise.all([read('dong-nai-4079'),read('chi-tieu-dat-75'),read('long-thanh-dia-gioi'),read('cum-dong-nai'),read('long-thanh-ranh')]).then(createWards);
@@ -211,8 +219,8 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
    w.layer.setStyle({color:color(w),weight:part?2:lt||cc?1.8:1.2,fillOpacity:part?0:alpha,dashArray:part?'6 5':null,fillColor:color(w)}).addTo(here);
    if(cc&&!part&&doing(w))L.geoJSON(w.layer.toGeoJSON(),{renderer:dnPen,pane:'natDongNai',interactive:false,style:{weight:2.4,dashArray:'6 7',color:'#ee902e',fill:false}}).addTo(here);
   }
-  if(lt){ranh.nt.addTo(here);ranh.line.addTo(here).bringToFront();ranh.bay.addTo(here).bringToFront()}
-  $('summary').textContent=cc?'Xanh là địa bàn có đồ án đã duyệt. Viền cam đứt là địa bàn có đồ án đang lập. Tô theo xã, phường, chưa phải ranh đồ án. Quy hoạch chung Biên Hòa, Trảng Bom, Long Thành, Nhơn Trạch đang tạm dừng theo công văn 10250 ngày 05/12/2026. Rà soát 24/12/2026.':lt?'Khu kinh tế đặc biệt là toàn bộ phường Long Thành mới (dự kiến), hơn 918 km², hơn 367.000 người. Viền đỏ là ranh. Xanh là 5 xã nhập trọn, cam là phần nhập từ 10 xã, phường. Viền xanh dương là phường Nhơn Trạch mới, nằm ngoài khu: gần 104 km², hơn 287.000 người. HĐND thành phố thông qua ngày 09/12/2026, đang chờ cấp trung ương quyết định. Ranh nắn từ sơ đồ phương án, có thể lệch khoảng 100 m, không dùng xác định ranh thửa. Rà soát 25/12/2026.':'95 xã, phường · Tầm nhìn 2050. Phân vùng theo QĐ 4079, dựng lại từ địa giới tham khảo. Chọn địa bàn để xem chỉ tiêu đất.';
+  if(lt){ranh.nt.addTo(here);if($('khu').checked)for(const k of ranh.khu)k.lop.addTo(here).bringToFront();ranh.line.addTo(here).bringToFront();ranh.bay.addTo(here).bringToFront()}
+  $('summary').textContent=cc?'Xanh là địa bàn có đồ án đã duyệt. Viền cam đứt là địa bàn có đồ án đang lập. Tô theo xã, phường, chưa phải ranh đồ án. Quy hoạch chung Biên Hòa, Trảng Bom, Long Thành, Nhơn Trạch đang tạm dừng theo công văn 10250 ngày 05/12/2026. Rà soát 24/12/2026.':lt?'Khu kinh tế đặc biệt là toàn bộ phường Long Thành mới (dự kiến), hơn 918 km², hơn 367.000 người. Viền đỏ là ranh. Xanh là 5 xã nhập trọn, cam là phần nhập từ 10 xã, phường. Tím là 4 khu đô thị đã duyệt quy hoạch, nhấn để xem chức năng và mở bản vẽ. Viền xanh dương là phường Nhơn Trạch mới, nằm ngoài khu: gần 104 km², hơn 287.000 người. HĐND thành phố thông qua ngày 09/12/2026, đang chờ cấp trung ương quyết định. Ranh nắn từ sơ đồ phương án, có thể lệch khoảng 100 m, không dùng xác định ranh thửa. Rà soát 25/12/2026.':'95 xã, phường · Tầm nhìn 2050. Phân vùng theo QĐ 4079, dựng lại từ địa giới tham khảo. Chọn địa bàn để xem chỉ tiêu đất.';
   $('source').innerHTML=cc?'<span class="tnDetails" style="display:block">'+[...new Set(visible.flatMap(w=>w.cum))].filter(r=>!['duyet','lap'].includes(chosen)||r.st===chosen).sort((a,b)=>a.st.localeCompare(b.st)).map(cumDetail).join('')+'</span>':lt?'<a target="_blank" rel="noopener" href="https://binhan.dongnai.gov.vn/vi/news/hoat-dong-chinh-quyen-nha-nuoc/xa-binh-an-to-chuc-lay-y-kien-nhan-dan-ve-de-an-thanh-lap-don-vi-hanh-chinh-gan-voi-hinh-thanh-khu-kinh-te-dac-biet-long-thanh-1748.html?download=1&id=0#page=1">Sơ đồ đề án ↗</a> · <a target="_blank" rel="noopener" href="https://binhan.dongnai.gov.vn/vi/news/hoat-dong-chinh-quyen-nha-nuoc/xa-binh-an-to-chuc-lay-y-kien-nhan-dan-ve-de-an-thanh-lap-don-vi-hanh-chinh-gan-voi-hinh-thanh-khu-kinh-te-dac-biet-long-thanh-1748.html?download=1&id=0#page=3">Diện tích từng phần ↗</a>':'<a target="_blank" rel="noopener" href="https://sct.dongnai.gov.vn/vi/news/Tin-tuyen-truyen/quyet-dinh-phe-duyet-dieu-chinh-quy-hoach-thanh-pho-dong-nai-thoi-ky-2021-2030-tam-nhin-den-nam-2050-54489.html">Quyết định và phụ lục ↗</a>';
   $('key').textContent='';
   const buttons=cc?[['duyet','Đã duyệt','#13a889'],['lap','Đang lập','#ee902e']]:lt?[['whole','Nhập toàn bộ','#13a889'],['part','Nhập một phần','#ee902e']]:themes.map((s,i)=>['z'+i,s,colors[i]]);
