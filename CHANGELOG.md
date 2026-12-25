@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.132.0 · 25/12/2026 — Solaria Rise có sa bàn 3D và biểu đồ
+- **Sa bàn 3D riêng** `solaria-rise-sa-ban/`: bốn tháp A, B, C, D (632 căn theo 27 mặt bằng tầng) và 66 căn hộ 2 tầng dựng từng khối. Cơ cấu trùng số công bố: 150 studio, 223 căn 1PN+1, 250 căn 2PN, 9 căn 3PN. 696 mã có trong danh mục; 2 căn hộ 2 tầng ở đầu dãy chưa có mã. Vị trí áp mặt bằng tổng thể vào kênh, đại lộ và các đường quanh khu đất (lệch 1–10 m).
+- **Bài:** biểu đồ diện tích, giá và năm phương thức thanh toán ở mục 02; diện tích theo loại cập nhật gồm cả tầng trên cùng; thêm một câu hỏi đáp.
+- **Trang mặt bằng và bản tính** chọn được mọi mã trong danh mục (trước đây 32 mã). Có mặt trong Tìm nhà và Bản đồ.
+- Khung chung: `showroom.js` nhận `{tang3}` trong mẫu mã căn.
+
 ## 2.131.0 · 25/12/2026 — Altus City và The Alto có sa bàn 3D
 - **Sa bàn 3D** `altus-city-sa-ban/` cho toàn khu 113 ha, mở được thẳng phân khu The Alto. Phối cảnh tổng thể được nắn phẳng theo 7 giao lộ trên ảnh vệ tinh (sai lệch tại mốc 4–35 m). The Alto tô màu theo Retail Home, Garden Home, Twin Villa, Oasis Villa; các khu còn lại ghi "chưa công bố loại". Có 16 tiện ích và công trình.
 - Dãy nhà, số khối và chiều cao là minh hoạ. Chưa có mã lô, giá và bảng hàng nên không chọn căn.

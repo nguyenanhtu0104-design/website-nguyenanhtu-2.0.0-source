@@ -1,0 +1,41 @@
+{
+ "nguon": "Khối tháp dựng từ mặt bằng tầng của chủ đầu tư, tỷ lệ khoá theo diện tích tim tường. Vị trí áp mặt bằng tổng thể vào kênh, đại lộ, hai đường bên và lối vào phía nam trên ảnh vệ tinh, lệch 1–10 m tại 8 mốc. Tầng cao 3,2 m theo công bố; tum mái không dựng. Vị trí mã căn 2 tầng suy theo thứ tự mã và diện tích từng dãy.",
+ "khoi": {
+  "a": {
+   "tam": [
+    341.16,
+    307.52
+   ],
+   "rong": 60.23,
+   "cao": 30.39,
+   "xoay": -172.8
+  },
+  "b": {
+   "tam": [
+    413.69,
+    298.81
+   ],
+   "rong": 54.58,
+   "cao": 30.09,
+   "xoay": -172.8
+  },
+  "c": {
+   "tam": [
+    531.0,
+    284.7
+   ],
+   "rong": 54.38,
+   "cao": 31.05,
+   "xoay": -172.8
+  },
+  "d": {
+   "tam": [
+    604.43,
+    275.87
+   ],
+   "rong": 59.12,
+   "cao": 30.49,
+   "xoay": -172.8
+  }
+ }
+}

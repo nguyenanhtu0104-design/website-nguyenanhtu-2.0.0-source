@@ -1355,5 +1355,92 @@
     "period": "2026-12-24",
     "jump": "ho-so-san-pham",
     "scene": "altus-city-sa-ban/index.html#the-alto"
+  },
+  "solaria-rise": {
+    "title": "Diện tích thông thủy",
+    "unit": "m²",
+    "rows": [
+      [
+        "Studio",
+        28.9,
+        36.0
+      ],
+      [
+        "1PN+1",
+        39.5,
+        51.3
+      ],
+      [
+        "2 PN",
+        59.8,
+        79.4
+      ],
+      [
+        "3 PN",
+        80.5,
+        109.0
+      ],
+      [
+        "Căn hộ 2 tầng",
+        124.7,
+        169.6
+      ]
+    ],
+    "note": "698 căn: 150 studio, 223 căn 1PN+1, 250 căn 2PN, 9 căn 3PN và 66 căn hộ 2 tầng.",
+    "price": "Hai căn mẫu ngày 15/12/2026, chưa VAT: studio 35,96 m² giá 1,433 tỷ (Giá 1) hoặc 1,606 tỷ (Giá 2); căn 2PN 70,28 m² giá 2,887 tỷ hoặc 3,236 tỷ. Chưa có bảng giá mới theo từng căn.",
+    "period": "2026-12-15",
+    "payments": [
+      [
+        "Chuẩn, nhận nhà 09/2028",
+        5,
+        25,
+        65,
+        5
+      ],
+      [
+        "Nhanh, chiết khấu 6,5%, nhận nhà 09/2027",
+        5,
+        15,
+        75,
+        5
+      ],
+      [
+        "Giãn, nhận nhà 09/2029",
+        5,
+        45,
+        45,
+        5
+      ],
+      [
+        "Vay BS01, nhận nhà 09/2027",
+        5,
+        15,
+        75,
+        5
+      ],
+      [
+        "Vay BS02, nhận nhà 09/2028",
+        5,
+        25,
+        65,
+        5
+      ]
+    ],
+    "mark": "Chính sách dự kiến ngày 15/12/2026. Hai phương thức vay tính cả tiền ngân hàng: 65% khi bàn giao và 5% khi nhận sổ.",
+    "calculator": "solaria-rise",
+    "jump": "loai-can",
+    "jumpLabel": "Loại căn và giá dự kiến",
+    "plan": true,
+    "scene": "solaria-rise-sa-ban/index.html",
+    "stock": "solaria-rise-sa-ban",
+    "stockDate": "2026-12-25",
+    "groupBy": "loai",
+    "typeNames": {
+      "STU": "Studio",
+      "1BR+": "1PN+1",
+      "2BR": "2 phòng ngủ",
+      "3BR": "3 phòng ngủ",
+      "DUP": "Căn hộ 2 tầng"
+    }
   }
 }

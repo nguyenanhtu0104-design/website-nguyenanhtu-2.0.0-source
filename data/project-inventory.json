@@ -403,5 +403,18 @@
     "updatedAt": "2026-12-16",
     "snapshotDate": "2026-12-16",
     "ghiChu": "Sa bàn riêng theo khung Nam Mekong: 922 căn hai tháp theo mặt bằng từng nhóm tầng của chủ đầu tư; 27 căn trong giỏ ngày 16/12/2026 thắp sáng, có giá và phiếu tính giá. 93 căn thấp tầng là khối minh hoạ."
+  },
+  "solaria-rise": {
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null,
+    "timNha": true,
+    "timNhaRegion": "truc-giao-thuong-mien-tay",
+    "saBan": "solaria-rise-sa-ban",
+    "saBanTrang": "index.html",
+    "ghiChu": "Sa bàn riêng: 696 mã căn theo mặt bằng từng tầng, bốn tháp và các dãy căn hộ 2 tầng. Chưa có giá mới và tình trạng từng căn nên không thắp sáng."
   }
 }

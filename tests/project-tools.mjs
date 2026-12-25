@@ -10,7 +10,6 @@ for(const [slug,p] of Object.entries(profiles)){
  const page=read('dist/cam-nang/'+slug+'/index.html');
  assert.equal(page.includes('data-hs-plan'),!!(p.plan||p.staticPlan),slug);
  if(slug==='habitat'||p.projectIndex)assert(page.includes('noindex')&&page.includes('hs-tools'),slug);
- if(slug==='solaria-rise')assert(!page.includes('noindex')&&page.includes('hs-tools'),slug);
  assert(!page.includes('&amp;amp; layout'),slug);
  if(!p.plan)continue;
  const dir='/assets/tools/'+slug+'-mat-bang/';

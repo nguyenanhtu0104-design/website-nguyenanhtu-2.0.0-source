@@ -62,7 +62,6 @@ try{
    else if(slug==='artisan-park')u.hash='ap='+encodeURIComponent(r.ma);
    $('scene').href=u.href;
   }
-  $('stock').hidden=slug==='solaria-rise';
   $('stock').href=update('/tim-nha/#'+(book.projectIndex||slug),book.stock?{can:r.ma,hs:slug}:{});
   history.replaceState(history.state,'',update(location.href,fields));
  }

@@ -57,20 +57,7 @@ export function catalog(slug,p,json,rd){
   return {...book,model:true,low:true,scope:'Mẫu thiết kế theo tài liệu dự án. Chưa có bảng đối chiếu từng lô với giá và lịch thanh toán.'};
  }
  const html=rd(base+'index.html'),constant=k=>field(html,k);
- if(slug==='solaria-rise'){
-  const d=read('sr');
-  book.date=d.capNhat;
-  for(const a of [...d.canMau,...d.can]){
-   const toa=a.thap,tang=String(a.tang),so=a.ma.split('.')[1];
-   const group=d.matBang.thap[toa].tang.find(([t])=>t===tang)?.[1];
-   const key=toa+'|'+group,m=d.matBang.nhom[key];
-   const pt=a.loai==='DUP'?null:m?.can.find(v=>v.ch===so);
-   if(m)plans[key]={img:img(m.anh),title:'Tầng '+group};
-   rows.push({ma:a.ma,toa,tang,so,loai:a.loai,g:a.timTuong,n:a.thongThuy,gia:a.gia2,layout:img(d.mau[a.loai]?.anh),
-      plan:pt?key:null,x:pt?100*pt.x/m.w:undefined,y:pt?100*pt.y/m.h:undefined,sample:true});
-  }
-  book.scope='Tháp B, C, D · 30 mã trong giỏ và 2 căn mẫu. Căn hai tầng chỉ có mẫu thiết kế tham khảo.';
- }else if(slug==='artisan-park'){
+ if(slug==='artisan-park'){
   const units=json('assets/tools/nam-mekong/artisan.json').lo;
   plans.site={img:img('mat-bang-tong-the.webp'),title:'Mặt bằng phân lô'};
   for(const [,ma,x,y] of html.split('const UNIT_COORDS = {')[1].split('};')[0].matchAll(/'([^']+)':\s*\[([\d.]+),\s*([\d.]+)\]/g)){

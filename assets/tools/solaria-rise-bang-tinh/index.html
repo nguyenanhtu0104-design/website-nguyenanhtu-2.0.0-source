@@ -106,7 +106,8 @@ const dong=s=>parseInt(String(s).replace(/\D/g,''),10)||0;
 if(document.readyState==='loading')await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
 const D=await fetch('/assets/tools/solaria-rise-bang-tinh/sr.json?v=20261216',{cache:'no-cache'}).then(r=>r.json());
 const P=D.chinhSach,TL=D.loaiTen,MB=D.matBang,q=new URLSearchParams(location.search);
-const CAN=D.canMau.concat(D.can),tim=m=>CAN.find(x=>x.ma===m);
+const KHO=await fetch('/assets/tools/solaria-rise-sa-ban/can-ho.json?v=2.132.0').then(r=>r.json()).catch(()=>({can:[]})),LK={'STU':'STU','1BR+':'1PN+1','2BR':'2PN','3BR':'3PN','DUP':'DUP'};
+const GOC=new Set(D.canMau.concat(D.can).map(c=>c.ma)),CAN=D.canMau.concat(D.can,KHO.can.filter(c=>!GOC.has(c.ma)).map(c=>({ma:c.ma,thap:c.toa,tang:c.loai==='DUP'?'1 – 2':c.tang,loai:LK[c.loai],timTuong:c.timTuong,thongThuy:c.thongThuy}))),tim=m=>CAN.find(x=>x.ma===m);
 const st={th:'',ma:'',pt:0,mt:'B',mf:'3',g1:0,g2:0,dg:0,tay:false};
 const maCan=(t,f,ch)=>'SR'+t+'-'+String(f).padStart(3,'0')+'.'+ch;
 $('ky').value=$('ky').value||new Date(Date.now()+7*36e5).toISOString().slice(0,10);
@@ -115,7 +116,7 @@ function loc(){const ths=[...new Set(CAN.map(c=>c.thap))].sort();
  $('loc').innerHTML=[['','Tất cả tháp']].concat(ths.map(t=>[t,'Tháp '+t])).map(([k,t])=>`<button class="opt${k===st.th?' on':''}" data-th="${k}">${t}</button>`).join('');}
 function canSel(){const f=c=>!st.th||c.thap===st.th,o=c=>`<option value="${c.ma}"${c.ma===st.ma?' selected':''}>${c.ma} · tầng ${c.tang} · ${num(c.thongThuy)} m² · ${c.gia1?ty(c.gia1):'Liên hệ giá'}</option>`;
  const og=(t,x)=>x.length?`<optgroup label="${t}">${x.map(o).join('')}</optgroup>`:'';
- $('can').innerHTML='<option value="">— Nhập tay, không chọn mã căn —</option>'+og('Căn có giá mẫu 15/12/2026',D.canMau.filter(f))+['STU','1PN+1','2PN','3PN','DUP'].map(l=>og(TL[l]+' · giỏ hàng '+dmy(D.capNhat),D.can.filter(c=>f(c)&&c.loai===l))).join('');}
+ $('can').innerHTML='<option value="">— Nhập tay, không chọn mã căn —</option>'+og('Căn có giá mẫu 15/12/2026',D.canMau.filter(f))+['STU','1PN+1','2PN','3PN','DUP'].map(l=>og(TL[l]+' · giỏ hàng '+dmy(D.capNhat),D.can.filter(c=>f(c)&&c.loai===l))).join('')+(st.ma&&!GOC.has(st.ma)?og('Căn đang chọn',CAN.filter(c=>c.ma===st.ma)):'');}
 const dtCan=c=>$('dtk').value==='tuong'?c.timTuong:c.thongThuy;
 /* Đơn giá × diện tích ↔ Giá 1: ô nào sửa sau cùng thì ô kia tính theo. */
 function ghi(tru){if(tru!=='g1')$('g1').value=st.g1?so(st.g1):'';if(tru!=='dg')$('dg').value=st.dg?(st.dg/1e6).toFixed(2).replace(/\.?0+$/,'').replace('.',','):'';if(tru!=='g2')$('g2').value=st.g2?so(st.g2):'';

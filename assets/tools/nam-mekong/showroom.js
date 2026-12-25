@@ -1432,7 +1432,7 @@ function mbCua(khu, tang) {
   return MBC[key] || (MBC[key] = { anh: p.anh, can: p.can, rong: p.rong || M.rong, cao: p.cao || M.cao, ten: p.ten, tangDung: M.tangDung, tenTang: p.ten, khung: kh });
 }
 const mbDung = () => state.mb ? mbCua(state.mb.khu, state.mb.tang) : null;
-const maDayDu = (c, tang) => DA && DA.maMau ? DA.maMau.replace('{toa}', c.toa).replace('{tang2}', tangNhan(tang).padStart(2, '0')).replace('{tangP}', tangNhan(tang).replace(/^(\d)(?!\d)/, '0$1')).replace('{tang}', tangNhan(tang)).replace('{so}', c.so) : `${c.toa}.${tangNhan(tang)}.${c.so}`;
+const maDayDu = (c, tang) => DA && DA.maMau ? DA.maMau.replace('{toa}', c.toa).replace('{tang2}', tangNhan(tang).padStart(2, '0')).replace('{tang3}', tangNhan(tang).padStart(3, '0')).replace('{tangP}', tangNhan(tang).replace(/^(\d)(?!\d)/, '0$1')).replace('{tang}', tangNhan(tang)).replace('{so}', c.so) : `${c.toa}.${tangNhan(tang)}.${c.so}`;
 const mbCoTang = (c) => !!mbCua(c.phanKhu, c.tang);
 const TEN_KHU = DA ? Object.fromEntries(DA.khu.map(k => [k.key, k.ten])) : { g1: 'Toà G1', g2: 'Toà G2' };
 const KHU_DAU = DA ? DA.khu[0].key : 'g1';
