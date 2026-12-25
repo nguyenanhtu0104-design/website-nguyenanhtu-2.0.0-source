@@ -75,26 +75,6 @@
     760,
     943
   ],
-  "/assets/images/articles/the-orbis/07-1800.webp": [
-    1800,
-    1018
-  ],
-  "/assets/images/articles/the-orbis/06-1800.webp": [
-    1800,
-    1018
-  ],
-  "/assets/images/articles/the-orbis/08-1800.webp": [
-    1800,
-    1018
-  ],
-  "/assets/images/articles/the-orbis/10-1800.webp": [
-    1800,
-    1018
-  ],
-  "/assets/images/articles/the-orbis/12-1800.webp": [
-    1800,
-    1018
-  ],
   "/assets/tools/habitat-sa-ban/layout/b1d.webp": [
     879,
     441
@@ -182,5 +162,25 @@
   "/assets/tools/nam-mekong/layout/3pn.webp": [
     1400,
     898
+  ],
+  "/assets/tools/the-orbis-sa-ban/mb/t2-8-24.webp": [
+    1565,
+    897
+  ],
+  "/assets/tools/the-orbis-sa-ban/layout/1br-1.webp": [
+    778,
+    1000
+  ],
+  "/assets/tools/the-orbis-sa-ban/layout/2br-1.webp": [
+    900,
+    813
+  ],
+  "/assets/tools/the-orbis-sa-ban/layout/3br-2c.webp": [
+    900,
+    730
+  ],
+  "/assets/tools/the-orbis-sa-ban/layout/4br-1.webp": [
+    900,
+    982
   ]
 }

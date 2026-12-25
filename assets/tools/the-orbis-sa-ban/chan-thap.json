@@ -1,0 +1,23 @@
+{
+ "nguon": "Khối tháp dựng từ đường nét căn trên mặt bằng của chủ đầu tư, tỷ lệ khoá theo diện tích GFA công bố, vị trí hai tháp khớp lõi thang trên mặt bằng tầng 7. Tổng mặt bằng áp vào đường hiện hữu phía tây bắc và bờ rạch trên ảnh vệ tinh, hướng theo la bàn bản vẽ. Sai lệch ước khoảng 10–20 m dọc theo đường. Khối đế và chiều cao tầng là minh hoạ; tầng 52–53 Tháp 1 và 59–60 Tháp 2 chưa có mã căn, dựng theo khối tầng dưới.",
+ "khoi": {
+  "t1": {
+   "tam": [
+    440.93,
+    291.44
+   ],
+   "rong": 61.02,
+   "cao": 37.43,
+   "xoay": 18.28
+  },
+  "t2": {
+   "tam": [
+    509.14,
+    260.0
+   ],
+   "rong": 65.19,
+   "cao": 37.39,
+   "xoay": 34.05
+  }
+ }
+}

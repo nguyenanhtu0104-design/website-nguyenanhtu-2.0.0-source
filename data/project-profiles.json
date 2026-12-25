@@ -1209,14 +1209,24 @@
         227.5
       ]
     ],
-    "note": "Gồm các mẫu đọc từ mặt bằng tầng. Xem dấu * trong bảng mã và lưu ý về phiên bản bản vẽ ở mục 04.",
+    "note": "1.025 mã căn: 221 căn 1 PN, 424 căn 2 PN, 258 căn 3 PN và 122 căn 4 PN. Chưa gồm duplex và penthouse.",
     "price": "Chưa có bảng giá và chính sách theo căn. Có thể nhập tay giá đã xác nhận vào bảng tính tài chính.",
     "period": "2026-12-20",
     "jump": "ho-so-san-pham",
-    "jumpLabel": "Mã mẫu và diện tích",
+    "jumpLabel": "Mẫu căn và layout",
     "mode": "manual",
     "calculator": "the-orbis",
-    "plan": true
+    "plan": true,
+    "scene": "the-orbis-sa-ban/index.html",
+    "stock": "the-orbis-sa-ban",
+    "stockDate": "2026-12-25",
+    "groupBy": "loai",
+    "typeNames": {
+      "1BR": "1 phòng ngủ",
+      "2BR": "2 phòng ngủ",
+      "3BR": "3 phòng ngủ",
+      "4BR": "4 phòng ngủ"
+    }
   },
   "sarene-sala": {
     "title": "Diện tích thông thủy",

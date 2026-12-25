@@ -44,17 +44,6 @@ export function catalog(slug,p,json,rd){
   return book;
  }
  if(slug==='sala-dai-quang-minh')return {...book,hub:true,scope:'Chọn Sarene hoặc Savila để xem bản vẽ theo từng tháp.'};
- if(slug==='the-orbis'){
-  plans.typical={img:'/assets/images/articles/the-orbis/06-1800.webp',title:'Tháp 2 · Tầng 25–58'};
-  const groups=[['1BR-1','1BR-1B','1BR-1C','1BR-1D'],['2BR-1','2BR-1B'],['2BR-3','2BR-3B'],['3BR-2C'],['3BR-2D','3BR-2D H'],['4BR-1H'],['4BR-2']];
-  const text=rd('content/articles/the-orbis.html').replace(/<[^>]*>/g,' ');
-  for(const [,ma,g,n] of text.matchAll(/(\dBR-[\dA-Z]+(?: H)?)\*?\s+(\d+,\d+)\s+(\d+,\d+)/g)){
-   const j=groups.findIndex(a=>a.includes(ma));
-   rows.push({ma,loai:ma.split('-')[0],g:+g.replace(',','.'),n:+n.replace(',','.'),plan:'typical',
-     layout:j<0?null:'/assets/images/articles/the-orbis/'+String(j+7).padStart(2,'0')+'-1800.webp'});
-  }
-  return {...book,model:true,scope:'Mã mẫu theo GFA và NSA. Mặt bằng Tháp 2 dùng để đối chiếu, chưa xác định vị trí từng mẫu trên tầng.'};
- }
  if(slug==='vinhome-green-paradise'){
   const d=JSON.parse(rd('assets/tools/green-paradise-sa-ban/index.html').match(/window.SB_DA = (.*?);\s*<\/script>/)[1]);
   const gallery=new Map();

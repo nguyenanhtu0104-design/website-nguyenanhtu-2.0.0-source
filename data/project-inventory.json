@@ -295,15 +295,15 @@
   "the-orbis": {
     "timNha": true,
     "timNhaRegion": "vung-loi-thu-thiem",
-    "saBan": "vung-trung-tam",
-    "saBanTrang": "index.html#da=the-orbis",
+    "saBan": "the-orbis-sa-ban",
+    "saBanTrang": "index.html",
     "primaryCount": null,
     "secondaryCount": null,
     "meanAskingVnd": null,
     "inventoryUrl": null,
     "updatedAt": null,
     "snapshotDate": null,
-    "ghiChu": "Chưa có bảng giá, bảng hàng và chính sách đủ điều kiện để dựng dữ liệu căn. Khối 3D dùng vị trí tham khảo của Metronas; không dùng để đo ranh hoặc khoảng cách."
+    "ghiChu": "Sa bàn riêng: 1.025 mã căn hai tháp theo mặt bằng và danh mục căn của chủ đầu tư. Chưa có giá và tình trạng từng căn nên không thắp sáng."
   },
   "palm-river": {
     "timNha": true,

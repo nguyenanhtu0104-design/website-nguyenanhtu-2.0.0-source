@@ -1,0 +1,297 @@
+{
+ "nguon": "Layout mẫu căn và nét vẽ trên mặt bằng tầng 25–58 của chủ đầu tư.",
+ "khu": {
+  "t1": [
+   {
+    "id": "2br-1",
+    "loai": "2BR",
+    "mau": [
+     "2BR-1"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR-1",
+    "timTuong": 74.78,
+    "thongThuy": 63.92,
+    "anh": "layout/2br-1.webp?v=2.130.0",
+    "w": 900,
+    "h": 813
+   },
+   {
+    "id": "2br-1b",
+    "loai": "2BR",
+    "mau": [
+     "2BR-1B"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR-1B",
+    "timTuong": 74.93,
+    "thongThuy": 63.59,
+    "anh": "layout/2br-1b.webp?v=2.130.0",
+    "w": 900,
+    "h": 791
+   },
+   {
+    "id": "2br-3",
+    "loai": "2BR",
+    "mau": [
+     "2BR-3"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR-3",
+    "timTuong": 108.64,
+    "thongThuy": 95.51,
+    "anh": "layout/2br-3.webp?v=2.130.0",
+    "w": 900,
+    "h": 696
+   },
+   {
+    "id": "2br-3b",
+    "loai": "2BR",
+    "mau": [
+     "2BR-3B"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR-3B",
+    "timTuong": 107.83,
+    "thongThuy": 95.02,
+    "anh": "layout/2br-3b.webp?v=2.130.0",
+    "w": 900,
+    "h": 688
+   },
+   {
+    "id": "3br-2b",
+    "loai": "3BR",
+    "mau": [
+     "3BR-2B"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-2B (đường bao, chưa có bản vẽ nội thất)",
+    "timTuong": 173.2,
+    "thongThuy": 151.26,
+    "anh": "layout/3br-2b.webp?v=2.130.0",
+    "w": 900,
+    "h": 848,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "3br-2c",
+    "loai": "3BR",
+    "mau": [
+     "3BR-2C"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-2C",
+    "timTuong": 178.3,
+    "thongThuy": 155.08,
+    "anh": "layout/3br-2c.webp?v=2.130.0",
+    "w": 900,
+    "h": 730
+   },
+   {
+    "id": "4br-1",
+    "loai": "4BR",
+    "mau": [
+     "4BR-1"
+    ],
+    "ten": "4 phòng ngủ · mẫu 4BR-1 (theo bản vẽ mẫu 4BR-1H, cùng diện tích)",
+    "timTuong": 249.37,
+    "thongThuy": 214.22,
+    "anh": "layout/4br-1.webp?v=2.130.0",
+    "w": 900,
+    "h": 982
+   }
+  ],
+  "t2": [
+   {
+    "id": "1br-1",
+    "loai": "1BR",
+    "mau": [
+     "1BR-1"
+    ],
+    "ten": "1 phòng ngủ · mẫu 1BR-1",
+    "timTuong": 62.69,
+    "thongThuy": 54.03,
+    "anh": "layout/1br-1.webp?v=2.130.0",
+    "w": 778,
+    "h": 1000
+   },
+   {
+    "id": "1br-1b",
+    "loai": "1BR",
+    "mau": [
+     "1BR-1B"
+    ],
+    "ten": "1 phòng ngủ · mẫu 1BR-1B",
+    "timTuong": 63.16,
+    "thongThuy": 55.75,
+    "anh": "layout/1br-1b.webp?v=2.130.0",
+    "w": 698,
+    "h": 1000
+   },
+   {
+    "id": "1br-1c",
+    "loai": "1BR",
+    "mau": [
+     "1BR-1C"
+    ],
+    "ten": "1 phòng ngủ · mẫu 1BR-1C",
+    "timTuong": 50.22,
+    "thongThuy": 44.8,
+    "anh": "layout/1br-1c.webp?v=2.130.0",
+    "w": 652,
+    "h": 1000
+   },
+   {
+    "id": "1br-1d",
+    "loai": "1BR",
+    "mau": [
+     "1BR-1D"
+    ],
+    "ten": "1 phòng ngủ · mẫu 1BR-1D",
+    "timTuong": 63.16,
+    "thongThuy": 56.09,
+    "anh": "layout/1br-1d.webp?v=2.130.0",
+    "w": 698,
+    "h": 1000
+   },
+   {
+    "id": "2br-1",
+    "loai": "2BR",
+    "mau": [
+     "2BR-1"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR-1",
+    "timTuong": 74.78,
+    "thongThuy": 63.92,
+    "anh": "layout/2br-1.webp?v=2.130.0",
+    "w": 900,
+    "h": 813
+   },
+   {
+    "id": "2br-1b",
+    "loai": "2BR",
+    "mau": [
+     "2BR-1B"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR-1B",
+    "timTuong": 74.93,
+    "thongThuy": 63.59,
+    "anh": "layout/2br-1b.webp?v=2.130.0",
+    "w": 900,
+    "h": 791
+   },
+   {
+    "id": "2br-2",
+    "loai": "2BR",
+    "mau": [
+     "2BR-2"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR-2 (theo nét mẫu 2BR-2H, cùng vị trí và diện tích)",
+    "timTuong": 110.3,
+    "thongThuy": 94.38,
+    "anh": "layout/2br-2h.webp?v=2.130.0",
+    "w": 900,
+    "h": 864
+   },
+   {
+    "id": "2br-2h",
+    "loai": "2BR",
+    "mau": [
+     "2BR-2H"
+    ],
+    "ten": "2 phòng ngủ · mẫu 2BR-2H",
+    "timTuong": 110.3,
+    "thongThuy": 94.38,
+    "anh": "layout/2br-2h.webp?v=2.130.0",
+    "w": 900,
+    "h": 864
+   },
+   {
+    "id": "3br-2",
+    "loai": "3BR",
+    "mau": [
+     "3BR-2"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-2 (theo nét mẫu 3BR-2H; căn 08 đối xứng, 173,20 m² GFA)",
+    "timTuong": 172.47,
+    "thongThuy": 150.99,
+    "anh": "layout/3br-2h.webp?v=2.130.0",
+    "w": 900,
+    "h": 732
+   },
+   {
+    "id": "3br-2ah",
+    "loai": "3BR",
+    "mau": [
+     "3BR-2AH"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-2AH",
+    "timTuong": 173.2,
+    "thongThuy": 151.26,
+    "anh": "layout/3br-2ah.webp?v=2.130.0",
+    "w": 900,
+    "h": 743
+   },
+   {
+    "id": "3br-2d",
+    "loai": "3BR",
+    "mau": [
+     "3BR-2D"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-2D",
+    "timTuong": 206.37,
+    "thongThuy": 172.91,
+    "anh": "layout/3br-2d.webp?v=2.130.0",
+    "w": 791,
+    "h": 1000
+   },
+   {
+    "id": "3br-2d-h",
+    "loai": "3BR",
+    "mau": [
+     "3BR-2D H"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-2D H",
+    "timTuong": 206.85,
+    "thongThuy": 175.02,
+    "anh": "layout/3br-2d-h.webp?v=2.130.0",
+    "w": 791,
+    "h": 1000
+   },
+   {
+    "id": "3br-2e",
+    "loai": "3BR",
+    "mau": [
+     "3BR-2E"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-2E (đường bao, chưa có bản vẽ nội thất)",
+    "timTuong": 203.73,
+    "thongThuy": 173.47,
+    "anh": "layout/3br-2e.webp?v=2.130.0",
+    "w": 900,
+    "h": 839,
+    "kieu": "minh-hoa"
+   },
+   {
+    "id": "3br-2h",
+    "loai": "3BR",
+    "mau": [
+     "3BR-2H"
+    ],
+    "ten": "3 phòng ngủ · mẫu 3BR-2H",
+    "timTuong": 172.47,
+    "thongThuy": 150.99,
+    "anh": "layout/3br-2h.webp?v=2.130.0",
+    "w": 900,
+    "h": 732
+   },
+   {
+    "id": "4br-2",
+    "loai": "4BR",
+    "mau": [
+     "4BR-2"
+    ],
+    "ten": "4 phòng ngủ · mẫu 4BR-2",
+    "timTuong": 266.42,
+    "thongThuy": 227.5,
+    "anh": "layout/4br-2.webp?v=2.130.0",
+    "w": 900,
+    "h": 804
+   }
+  ]
+ }
+}

@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.130.0 · 25/12/2026 — The Orbis có sa bàn 3D riêng
+- **Sa bàn 3D riêng** `the-orbis-sa-ban/`: Tháp 1 (396 căn, tầng 8–51), Tháp 2 (629 căn, tầng 8–58) dựng từ bản vẽ vector của chủ đầu tư, đủ 1.025 mã căn. Vị trí áp tổng mặt bằng giai đoạn 1 vào đường hiện hữu và bờ rạch trên ảnh vệ tinh (sai lệch ước khoảng 10–20 m). Khối đế, chiều cao tầng, tầng 52–53 Tháp 1 và 59–60 Tháp 2 là minh hoạ. Chưa có giá và tình trạng từng căn nên không thắp sáng.
+- **20 mẫu căn**: 18 mẫu có nét vẽ của chủ đầu tư, 2 mẫu 3BR-2B và 3BR-2E mới có đường bao.
+- **Sửa ghim Maps** và khối trên sa bàn vùng theo vị trí mới. Trang mặt bằng, bản tính chuyển từ mã mẫu sang mã căn thật.
+- Bài: cơ cấu 1.025 căn theo loại, bảng 20 mẫu có số căn, thêm một câu hỏi đáp.
+
 ## 2.129.0 · 25/12/2026 — Celesta Gold có sa bàn 3D, cập nhật chính sách
 - **Sa bàn 3D riêng** `celesta-gold-sa-ban/`: tháp T1 (229 căn), T2 (191 căn) dựng từ nét căn trên mặt bằng tầng 4 và tầng 5–24, khớp từng mã, loại và diện tích với bảng căn của chủ đầu tư; 420 căn trùng số công bố. Vị trí áp vào mép đường Nguyễn Hữu Thọ, bờ rạch, ranh công trường và ảnh chụp công trường (sai lệch ước khoảng 3–6 m). Khối đế và chiều cao tầng là minh hoạ. Chưa có giá và tình trạng từng căn nên không thắp sáng.
 - **Sửa ghim Maps** của Celesta Gold: ghim cũ là ước lượng, lệch khoảng 600 m.
