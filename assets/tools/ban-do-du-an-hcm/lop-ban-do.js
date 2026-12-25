@@ -25,7 +25,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  const pane=map.createPane('natRegions');pane.style.zIndex=355;
  const pen=L.svg({pane:'natRegions'});
  let cards={},points=[],active=[],regions,loading;
- const read=async file=>{const r=await fetch(file+'.json?v=2.124.0');if(!r.ok)throw Error(file);return r.json()};
+ const read=async file=>{const r=await fetch(file+'.json?v=2.134.0');if(!r.ok)throw Error(file);return r.json()};
  function cover(id){
   const c=cards[id];return c?'<a href="/cam-nang/'+esc(id)+'/"><img class="nat-cover" src="'+esc(c.image)+'" alt="'+esc(c.caption+' · '+c.name)+'"></a><small>'+esc(c.caption)+'</small>':'';
  }
@@ -103,7 +103,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  const placeText=p=>{
   const w=all.find(a=>a.code===p.dn);
   if(!w)return 'Ngoài phạm vi đang xem';
-  return w.name+(p.approx?' · Ghim ước lượng':'')+(isLT()?w.whole?' · Địa bàn nhập toàn bộ theo phương án':' · Chưa rõ thuộc đề án':'');
+  return w.name+(p.approx?' · Ghim ước lượng':'')+(isLT()?p.lt?' · Trong ranh khu kinh tế đặc biệt (dự kiến)':' · Ngoài ranh':'');
  };
  function hideDN(){
   here.clearLayers();names.clearLayers();badge.hidden=$('dn').hidden=true;
@@ -137,12 +137,12 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
    L.popup({...PO,maxHeight:Math.max(140,Math.min(330,innerHeight-310))}).setLatLng(w.pt).setContent('<div class="pp-t">'+esc(w.name)+'</div><div class="tnDetails">'+w.cum.map(cumDetail).join('')+'<small>Tô theo địa giới xã, phường. Không phải ranh đồ án.</small></div>').openOn(map);return;
   }
   const v=dataset.xa[w.code];
-  const source=w.km!==null?'<p><strong>'+decimal(w.km)+' km²</strong> đề xuất nhập '+(w.whole?'toàn bộ.':'từ địa bàn này. Chưa xác định đường cắt, viền đứt chỉ là địa giới hiện hữu.')+'</p>':'';
+  const source=w.km!==null?'<p><strong>'+decimal(w.km)+' km²</strong> đề xuất nhập '+(w.whole?'toàn bộ.':'từ địa bàn này, phần tô màu bên trong viền đỏ.')+'<br>'+ranh.dan[w.code].toLocaleString('vi-VN')+' người trong phần nhập.'+(ranh.con[w.code]?' Phần còn lại: '+ranh.con[w.code]+'.':'')+'</p>':'';
   L.popup(PO).setLatLng(w.pt).setContent('<div class="pp-t">'+esc(w.name)+'</div>'+source+'<div class="pp-m">'+themes[w.z]+'</div><b>Chỉ tiêu năm 2030 · cả địa bàn</b><br>'+['Diện tích tự nhiên','Nông nghiệp','Phi nông nghiệp','Đất ở','Khu công nghiệp','Cụm công nghiệp','Thương mại, dịch vụ','Giao thông','Khu vui chơi'].map((n,i)=>v[i]==null?'':n+' · '+decimal(v[i],2)+' ha').filter(Boolean).join('<br>')+'<p>QĐ 4079 · Phụ lục XXVI. Không dùng để tra cứu thửa đất.</p>'+(dataset.raSoat.includes(w.code)?'<b>Đường địa giới đang rà soát.</b>':'')).openOn(map);
  }
  choice.onchange=()=>{chosen=choice.value;update(true);const w=all.find(x=>x.code===chosen);if(w)focusWard(w)};
  function frameDN(){
-  const b=L.latLngBounds([]);for(const w of visible)b.extend(w.layer.getBounds());
+  const b=L.latLngBounds([]);for(const w of visible)b.extend((isLT()?w.phan:w.layer).getBounds());
   if(b.isValid()){closeSide();map.fitBounds(b,{paddingTopLeft:[32,48],paddingBottomRight:[30,innerWidth<=760?174:60],maxZoom:14,animate:false})}
  }
  function labelDN(){
@@ -160,10 +160,15 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
     const b=L.latLngBounds([]);visible.filter(w=>w.z===z).forEach(w=>b.extend(w.layer.getBounds()));
     if(b.isValid())tag(b.getCenter(),n,colors[z]);
    });
-  }else for(const w of visible)tag(w.pt,fmtName(w),color(w));
+  }else{
+   if(isLT()){const [a,,c]=ranh.sanBay;tag([(a[0]+c[0])/2,(a[1]+c[1])/2],'Sân bay Long Thành','#fff');tag(ranh.nhonTrach,'Nhơn Trạch mới · ngoài ranh','#8fb6ff')}
+   for(const w of visible)tag(isLT()?w.ptLT:w.pt,fmtName(w),color(w));
+  }
  }
  map.on('moveend',labelDN);
- function createWards([top,d,detail,cum]){
+ let ranh;
+ function createWards([top,d,detail,cum,cut]){
+  ranh={...cut,shape:cut.outline,line:L.geoJSON(cut.outline,{renderer:dnPen,pane:'natDongNai',interactive:false,smoothFactor:.25,style:{color:'#d3242b',weight:3.2,fill:false}}),nt:L.geoJSON(cut.nhonTrachRanh,{renderer:dnPen,pane:'natDongNai',interactive:false,smoothFactor:.25,style:{color:'#8fb6ff',weight:2,dashArray:'7 5',fill:true,fillColor:'#8fb6ff',fillOpacity:.1}}),bay:L.polygon(cut.sanBay,{renderer:dnPen,pane:'natDongNai',interactive:false,color:'#fff',weight:1.8,dashArray:'6 5',fill:false})};
   dataset=d;
   return topojson.feature(top,top.objects.wards).features.map(f=>{
    const [code,name,pt,z,km,whole]=f.properties;
@@ -173,6 +178,11 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
    const w={code,name,pt,z,km,whole,shape,cum:cum.plans.filter(r=>r.wards.includes(code))};
    w.layer=L.geoJSON(f,{renderer:dnPen,pane:'natDongNai',smoothFactor:.25,bubblingMouseEvents:false})
     .bindTooltip(esc(name),{sticky:true}).on('click',()=>focusWard(w));
+   if(cut.parts[code]){
+    w.ptLT=cut.pt[code];
+    w.phan=L.geoJSON(cut.parts[code],{renderer:dnPen,pane:'natDongNai',smoothFactor:.25,bubblingMouseEvents:false})
+     .bindTooltip(esc(name)+' · phần thuộc khu kinh tế đặc biệt',{sticky:true}).on('click',()=>focusWard(w));
+   }
    return w;
   }).sort((a,b)=>fmtName(a).localeCompare(fmtName(b),'vi'));
  }
@@ -184,7 +194,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
   $('desc').textContent='';$('relrow').hidden=!lt;
   if(!all.length){
    $('summary').textContent='Đang tải địa giới Đồng Nai…';group.clearLayers();$('list').textContent='';badge.textContent='Đang tải…';
-   if(!request)request=Promise.all([read('dong-nai-4079'),read('chi-tieu-dat-75'),read('long-thanh-dia-gioi'),read('cum-dong-nai')]).then(createWards);
+   if(!request)request=Promise.all([read('dong-nai-4079'),read('chi-tieu-dat-75'),read('long-thanh-dia-gioi'),read('cum-dong-nai'),read('long-thanh-ranh')]).then(createWards);
    request.then(data=>{all=data;if(isDN())drawDN(zoom)}).catch(e=>{request=null;console.error(e);$('summary').textContent=badge.textContent='Lỗi dữ liệu · Chọn lại để thử lại'});
    return;
   }
@@ -193,10 +203,16 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
   const alpha=+$('alpha').value/100;
   for(const w of visible){
    const part=cc?!ok(w):lt&&!w.whole;
+   if(lt){
+    w.layer.setStyle({color:'#dfe3e8',weight:1,fillOpacity:0,fillColor:'#dfe3e8',dashArray:'3 4'}).addTo(here);
+    w.phan.setStyle({color:'#fff',weight:1.1,fillColor:color(w),fillOpacity:Math.max(.12,alpha*1.3)}).addTo(here);
+    continue;
+   }
    w.layer.setStyle({color:color(w),weight:part?2:lt||cc?1.8:1.2,fillOpacity:part?0:alpha,dashArray:part?'6 5':null,fillColor:color(w)}).addTo(here);
    if(cc&&!part&&doing(w))L.geoJSON(w.layer.toGeoJSON(),{renderer:dnPen,pane:'natDongNai',interactive:false,style:{weight:2.4,dashArray:'6 7',color:'#ee902e',fill:false}}).addTo(here);
   }
-  $('summary').textContent=cc?'Xanh là địa bàn có đồ án đã duyệt. Viền cam đứt là địa bàn có đồ án đang lập. Tô theo xã, phường, chưa phải ranh đồ án. Quy hoạch chung Biên Hòa, Trảng Bom, Long Thành, Nhơn Trạch đang tạm dừng theo công văn 10250 ngày 05/12/2026. Rà soát 24/12/2026.':lt?'Hồ sơ lấy ý kiến tháng 12/2026 · khoảng 918 km². Xanh là 5 xã nhập trọn. Viền cam là 10 địa bàn chỉ nhập một phần. Chưa xác định ranh cắt bên trong.':'95 xã, phường · Tầm nhìn 2050. Phân vùng theo QĐ 4079, dựng lại từ địa giới tham khảo. Chọn địa bàn để xem chỉ tiêu đất.';
+  if(lt){ranh.nt.addTo(here);ranh.line.addTo(here).bringToFront();ranh.bay.addTo(here).bringToFront()}
+  $('summary').textContent=cc?'Xanh là địa bàn có đồ án đã duyệt. Viền cam đứt là địa bàn có đồ án đang lập. Tô theo xã, phường, chưa phải ranh đồ án. Quy hoạch chung Biên Hòa, Trảng Bom, Long Thành, Nhơn Trạch đang tạm dừng theo công văn 10250 ngày 05/12/2026. Rà soát 24/12/2026.':lt?'Khu kinh tế đặc biệt là toàn bộ phường Long Thành mới (dự kiến), hơn 918 km², hơn 367.000 người. Viền đỏ là ranh. Xanh là 5 xã nhập trọn, cam là phần nhập từ 10 xã, phường. Viền xanh dương là phường Nhơn Trạch mới, nằm ngoài khu: gần 104 km², hơn 287.000 người. HĐND thành phố thông qua ngày 09/12/2026, đang chờ cấp trung ương quyết định. Ranh nắn từ sơ đồ phương án, có thể lệch khoảng 100 m, không dùng xác định ranh thửa. Rà soát 25/12/2026.':'95 xã, phường · Tầm nhìn 2050. Phân vùng theo QĐ 4079, dựng lại từ địa giới tham khảo. Chọn địa bàn để xem chỉ tiêu đất.';
   $('source').innerHTML=cc?'<span class="tnDetails" style="display:block">'+[...new Set(visible.flatMap(w=>w.cum))].filter(r=>!['duyet','lap'].includes(chosen)||r.st===chosen).sort((a,b)=>a.st.localeCompare(b.st)).map(cumDetail).join('')+'</span>':lt?'<a target="_blank" rel="noopener" href="https://binhan.dongnai.gov.vn/vi/news/hoat-dong-chinh-quyen-nha-nuoc/xa-binh-an-to-chuc-lay-y-kien-nhan-dan-ve-de-an-thanh-lap-don-vi-hanh-chinh-gan-voi-hinh-thanh-khu-kinh-te-dac-biet-long-thanh-1748.html?download=1&id=0#page=1">Sơ đồ đề án ↗</a> · <a target="_blank" rel="noopener" href="https://binhan.dongnai.gov.vn/vi/news/hoat-dong-chinh-quyen-nha-nuoc/xa-binh-an-to-chuc-lay-y-kien-nhan-dan-ve-de-an-thanh-lap-don-vi-hanh-chinh-gan-voi-hinh-thanh-khu-kinh-te-dac-biet-long-thanh-1748.html?download=1&id=0#page=3">Diện tích từng phần ↗</a>':'<a target="_blank" rel="noopener" href="https://sct.dongnai.gov.vn/vi/news/Tin-tuyen-truyen/quyet-dinh-phe-duyet-dieu-chinh-quy-hoach-thanh-pho-dong-nai-thoi-ky-2021-2030-tam-nhin-den-nam-2050-54489.html">Quyết định và phụ lục ↗</a>';
   $('key').textContent='';
   const buttons=cc?[['duyet','Đã duyệt','#13a889'],['lap','Đang lập','#ee902e']]:lt?[['whole','Nhập toàn bộ','#13a889'],['part','Nhập một phần','#ee902e']]:themes.map((s,i)=>['z'+i,s,colors[i]]);
@@ -210,11 +226,10 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
   choice.value=all.some(w=>w.code===chosen)?chosen:'';
   badge.textContent=(cc?'Cụm trung tâm':lt?'Long Thành':'Đồng Nai')+' · '+visible.length+' địa bàn ▴';
   for(const p of points)if(p.dn===undefined){
-   const hits=all.filter(w=>w.layer.getBounds().contains(p.ll)&&inside(p,w));p.dn=hits.length===1?hits[0].code:'';
+   const hits=all.filter(w=>w.layer.getBounds().contains(p.ll)&&inside(p,w));p.dn=hits.length===1?hits[0].code:'';p.lt=inside(p,ranh);
   }
-  active=points.filter(p=>(cards[p.id].published||stub.checked)&&visible.some(w=>w.code===p.dn&&(!lt||w.whole||$('related').checked)));
-  if(lt&&!$('related').checked)$('desc').textContent='Chỉ lọc ghim trên địa bàn nhập trọn. Ghim ước lượng không xác nhận vị trí pháp lý.';
-  else if(lt)$('desc').textContent='Ghim trong viền cam chỉ dùng đối chiếu, chưa xác định thuộc khu kinh tế.';
+  active=points.filter(p=>(cards[p.id].published||stub.checked)&&visible.some(w=>w.code===p.dn&&(!lt||p.lt||$('related').checked)));
+  if(lt)$('desc').textContent=$('related').checked?'Gồm cả dự án nằm ngoài ranh, trong cùng 15 xã, phường. Nhấn ghim để xem trong hay ngoài.':'Chỉ hiện dự án nằm trong viền đỏ. Ghim ước lượng gần ranh cần đối chiếu lại.';
   showList(zoom);labelDN();
  }
 

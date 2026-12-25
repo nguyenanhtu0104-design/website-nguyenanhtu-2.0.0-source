@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.134.0 · 25/12/2026 — Maps: đường ranh Khu kinh tế đặc biệt Long Thành
+- **Tú giao:** khu kinh tế đặc biệt là toàn bộ phường Long Thành mới. Lớp cũ viền đứt cả 10 xã, phường nhập một phần nên rộng hơn thật.
+- `long-thanh-ranh.json`: ranh dự kiến và phần nhập của từng xã, phường, theo Phương án thành lập đơn vị hành chính của TP Đồng Nai (tháng 12/2026), nắn theo địa giới 15 đơn vị. Có số dân từng phần, nơi phần còn lại chuyển về, và ranh phường Nhơn Trạch mới. Diện tích đo lại 917,8 km² so với 918,2 km² công bố, từng phần lệch không quá 0,4 km².
+- Lớp hiện viền đỏ, ranh sân bay, ranh phường Nhơn Trạch mới nằm ngoài khu. Ghim dự án lọc theo đường ranh, không theo xã phường.
+
 ## 2.133.0 · 25/12/2026 — Masteri CT2 có sa bàn 3D, sửa vị trí căn trên mặt bằng
 - **Sa bàn 3D riêng** `global-city-ct2-sa-ban/`: tòa B đủ 532 căn (tầng 6–25) theo ba mặt bằng tầng của chủ đầu tư, bấm căn xem hướng, diện tích, bản vẽ đúng mẫu; tòa A là khối minh hoạ theo sơ đồ khu đất. Khung chung: `cong-trinh.json` nhận `nhom` để khối phụ cắt cùng tầng với tòa đang xem. Vị trí áp ranh trên sơ đồ vào ba con đường quanh khu đất (lệch 0,2–4,3 m), hai ghim ngày 13/12/2026 cách góc ngoài mỗi tòa 2–4 m.
 - **Sửa lỗi mặt bằng bản tính** (`ct2.json`, tầng 6–24): ô CH-01 và CH-27 bị đổi chỗ, ô CH-24, 25, 26 bị xoay vòng. Đặt lại theo đường chỉ dẫn trên bản vẽ và đặt lại toàn bộ ô căn theo tường. Diện tích, loại căn, bản vẽ và khoảng giá của từng mã không đổi.
