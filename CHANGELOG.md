@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.131.0 · 25/12/2026 — Altus City và The Alto có sa bàn 3D
+- **Sa bàn 3D** `altus-city-sa-ban/` cho toàn khu 113 ha, mở được thẳng phân khu The Alto. Phối cảnh tổng thể được nắn phẳng theo 7 giao lộ trên ảnh vệ tinh (sai lệch tại mốc 4–35 m). The Alto tô màu theo Retail Home, Garden Home, Twin Villa, Oasis Villa; các khu còn lại ghi "chưa công bố loại". Có 16 tiện ích và công trình.
+- Dãy nhà, số khối và chiều cao là minh hoạ. Chưa có mã lô, giá và bảng hàng nên không chọn căn.
+- Sửa ghim Maps của Altus City về giữa khu đất (ghim cũ nằm trên Quốc lộ 51).
+- Khung chung: `showroom.js` nhận `loaiNha` (thẻ loại nhà cho sa bàn chưa có mã lô).
+
 ## 2.130.0 · 25/12/2026 — The Orbis có sa bàn 3D riêng
 - **Sa bàn 3D riêng** `the-orbis-sa-ban/`: Tháp 1 (396 căn, tầng 8–51), Tháp 2 (629 căn, tầng 8–58) dựng từ bản vẽ vector của chủ đầu tư, đủ 1.025 mã căn. Vị trí áp tổng mặt bằng giai đoạn 1 vào đường hiện hữu và bờ rạch trên ảnh vệ tinh (sai lệch ước khoảng 10–20 m). Khối đế, chiều cao tầng, tầng 52–53 Tháp 1 và 59–60 Tháp 2 là minh hoạ. Chưa có giá và tình trạng từng căn nên không thắp sáng.
 - **20 mẫu căn**: 18 mẫu có nét vẽ của chủ đầu tư, 2 mẫu 3BR-2B và 3BR-2E mới có đường bao.

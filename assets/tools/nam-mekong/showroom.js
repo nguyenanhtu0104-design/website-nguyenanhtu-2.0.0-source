@@ -2430,6 +2430,8 @@ function chonHtml() {
   if (state.tatCa) return `<h2>Thành phố mới Bình Dương</h2><p class="mute small">Chạm vào khối hoặc tên dự án để mở hồ sơ, giỏ hàng.</p>${dsDuAnHtml()}`;
   if (KHOI.some(k => k.zone === state.zone)) return toaHtml(state.zone);
   if (state.zone === 'artisan') return apDsHtml();
+  if (DA && DA.loaiNha) return `<h2>Khám phá khu đô thị</h2><p class="mute small">Chạm từng khu để xem loại nhà. ${esc((DA.nhanThe && DA.nhanThe.roGia) || '')}</p>
+  <div class="zones">${ZONES.filter(z => z.key !== 'all').map(z => `<button class="zone" type="button" data-zone="${z.key}" aria-pressed="${state.zone === z.key}"><span class="dot" style="background:${z.col}"></span><b>${esc(z.name)}</b><span>${esc(z.sub)}</span></button>`).join('')}</div>`;
   return `<h2>Chọn căn</h2><ol class="buoc"><li><b>Xem</b> căn trên sa bàn, mặt bằng tầng hoặc rổ giá</li><li><b>Chọn</b> căn, xem layout và giá cuối theo phương thức thanh toán</li><li><b>Chat Zalo</b> với tư vấn, gửi kèm bản tóm tắt</li></ol>
   ${timNhanh()}
   <div class="zones">${ZONES.filter(z => z.key !== 'all').map(z => `<button class="zone" type="button" data-zone="${z.key}" aria-pressed="${state.zone === z.key}"><span class="dot" style="background:${z.col}"></span><b>${esc(z.name)}</b><span>${esc(z.sub)}${giaPhanKhu(z.key) ? ' · ' + giaPhanKhu(z.key) : ''}</span></button>`).join('')}</div>
@@ -2521,6 +2523,14 @@ function loTheHtml(z) {
     <p><button class="btn primary block" type="button" data-hoilo="${esc(o.ma)}">Hỏi lô này qua Zalo</button></p>
   </div>`;
 }
+// Sa bàn dựng theo dãy nhà khi chưa có mã lô (DA.loaiNha, từ 2.131.0): mỗi loại nhà một thẻ, không nêu số lượng.
+function loaiNhaHtml(z) {
+  const ds = DA.loaiNha && DA.loaiNha[z]; if (!ds) return '';
+  return `<h3>Loại nhà trong khu</h3><p class="mute small">Dãy nhà dựng minh hoạ theo phối cảnh. Chưa có mã lô, giá và bảng hàng.</p>` + ds.map(o => {
+    const L = DA.loMinhHoa[o.k] || {}, mau = `rgb(${(L.mau || [.8, .8, .8]).map(v => Math.round(v * 255)).join(',')})`;
+    return `<div class="card" style="border-left:4px solid ${mau}"><b>${esc(L.ten || '')}</b><p class="small" style="margin:4px 0 0">${esc(o.mo || '')}</p>${o.anh ? `<img src="${esc(o.anh)}" alt="${esc(L.ten || '')}" loading="lazy" data-zoom="${esc(o.anh)}" style="width:100%;border-radius:8px;margin-top:8px;cursor:zoom-in">` : ''}${o.trang ? `<p style="margin:8px 0 0"><a class="btn block" href="${esc(o.trang)}" target="_top">Xem thiết kế →</a></p>` : ''}</div>`;
+  }).join('');
+}
 function loChuGiaiHtml(z) {
   const dem = {};
   for (const t of TOWERS) if (t.loMH && t.loMH.khu === z && t.z0 === 0) dem[t.loMH.loai] = (dem[t.loMH.loai] || 0) + 1;
@@ -2592,7 +2602,7 @@ function toaHtml(z) {
   return `<p><button class="chip" data-zone="all">← Toàn dự án</button></p><h2>${esc(o.name)}</h2><p class="mute small">${esc(o.sub)}</p>
   ${MB && MB[z] && !MB[z].mb.length && !(DA && DA.loMinhHoa) ? `<div class="note small">${esc(o.sub)}. Chưa có mặt bằng tầng và bảng hàng.</div>` : ''}<div class="card mbmo"${MB && MB[z] && !MB[z].mb.length ? ' hidden' : ''}><b>Bóc tầng, chọn căn trên mặt bằng</b><span class="mute small">Mặt bằng từng tầng dán lên khối 3D. Chạm vào căn để xem layout và giá.</span><button class="btn primary" data-mbtang="${tangMacDinh()}" data-mbkhu="${z}">Mở tầng ${tangMacDinh()}</button></div>
   ${DA ? '' : '<div class="row"><button class="btn" data-detang="1">Khối đế tầng 1 · thương mại</button><button class="btn" data-detang="2">Tầng 2 · văn phòng</button></div>'}
-  ${DA && DA.loMinhHoa ? loTheHtml(z) + loChuGiaiHtml(z) : ''}
+  ${DA && DA.loMinhHoa ? loTheHtml(z) + loChuGiaiHtml(z) + loaiNhaHtml(z) : ''}
   ${canHoHtml(z)}
   <p><a class="btn block" href="${esc(DU_AN.nmk.bai)}" target="_top">Hồ sơ dự án →</a></p>`;
 }

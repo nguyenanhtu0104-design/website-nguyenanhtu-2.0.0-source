@@ -389,7 +389,9 @@
     "inventoryUrl": null,
     "updatedAt": null,
     "snapshotDate": null,
-    "ghiChu": "Phân khu đầu tiên của Altus City. Chưa có bảng giá và bảng hàng."
+    "ghiChu": "Phân khu đầu tiên của Altus City. Sa bàn chung toàn khu 113 ha, dãy nhà dựng minh hoạ theo phối cảnh. Chưa có mã lô, bảng giá và bảng hàng.",
+    "saBan": "altus-city-sa-ban",
+    "saBanTrang": "index.html#the-alto"
   },
   "imperia-sensa-park": {
     "saBan": "imperia-sensa-park-sa-ban",

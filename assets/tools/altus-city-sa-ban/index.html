@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#12100d">
+<title>Altus City · Sa bàn 3D The Alto | Nguyễn Anh Tú</title>
+<meta name="description" content="Sa bàn 3D Altus City trên ảnh vệ tinh thật: phân khu The Alto với các dãy Retail Home, Garden Home, Twin Villa, Oasis Villa và tiện ích toàn khu 113 ha, dựng minh hoạ.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Altus City · Sa bàn 3D">
+<meta property="og:description" content="Sa bàn 3D Altus City trên ảnh vệ tinh thật: phân khu The Alto với các dãy Retail Home, Garden Home, Twin Villa, Oasis Villa và tiện ích toàn khu 113 ha, dựng minh hoạ.">
+<meta property="og:image" content="https://nguyenanhtu.vn/assets/tools/altus-city-sa-ban/anh-chia-se.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../nam-mekong/showroom.css?v=2.110.0">
+<link rel="stylesheet" href="../shared/nat-camera.css?v=2.110.0">
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="Sa bàn 3D Altus City">
+    <canvas id="gl" tabindex="0" aria-label="Sa bàn 3D Altus City trên nền bản đồ thật. Vuốt một ngón để xoay hoặc nghiêng. Kéo hai ngón để di chuyển, chụm hoặc mở để thu phóng. Chạm để chọn. Chuột trái di chuyển, chuột phải xoay. Có thể dùng danh sách căn bên cạnh thay cho thao tác chạm."></canvas>
+    <div id="labels"></div>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <div id="tip" hidden></div>
+    <p id="touchHint" hidden><b>Một ngón</b> vuốt ngang để xoay, dọc để nghiêng<br><b>Hai ngón</b> kéo để di chuyển, chụm hoặc mở để thu phóng<br><b>Chạm</b> để chọn</p>
+
+    <header class="topbar">
+      <a class="tb back" href="/tim-nha/" target="_top" aria-label="Về Tìm nhà">←</a>
+      <div class="title"><b>Altus City</b><span>Bình An, Đồng Nai · 113 ha · dãy nhà minh hoạ</span></div>
+      <button class="tb" id="bNight" aria-pressed="false">☾ <span>Tối</span></button>
+      <button class="tb" id="bLabels" aria-pressed="false">👁 <span>Ẩn thông số</span></button>
+    </header>
+
+    <nav class="zonebar" id="zoneChips" aria-label="Chọn phân khu"></nav>
+
+    <nav class="rail" id="rail" aria-label="Công cụ">
+      <button class="rb" data-rail="cart"><i><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.6 11.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i><em id="railCart">0</em><span>Rổ giá</span></button>
+      <button class="rb" data-rail="floors"><i><svg viewBox="0 0 24 24"><path d="M3 18h18M3 13h18M3 8h18"/><path d="M8 8V5h8v3"/></svg></i><span>Mặt cắt</span></button>
+      <button class="rb" data-rail="env"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></i><span>Nắng</span></button>
+      <button class="rb" data-rail="metro"><i><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 16l-2 4M15 16l2 4M8.5 13.5h.01M15.5 13.5h.01"/></svg></i><span>Quanh dự án</span></button>
+      <button class="rb" data-rail="blocks"><i><svg viewBox="0 0 24 24"><path d="M4 20V9l5-3 5 3v11"/><path d="M14 20V12l6-2v10"/><path d="M4 20h16"/></svg></i><span>Khối 3D</span></button>
+    </nav>
+
+    <nav class="floors" id="floorRail" hidden aria-label="Chọn cao độ cắt"></nav>
+
+    <div class="tools" role="group" aria-label="Thu phóng">
+      <button type="button" id="bIn" aria-label="Phóng to">＋</button>
+      <button type="button" id="bOut" aria-label="Thu nhỏ">－</button>
+    </div>
+
+    <button type="button" id="compass" aria-label="Đưa Bắc địa lý lên trên" title="Đưa Bắc lên trên">
+      <svg viewBox="-50 -50 100 100" width="74" height="74">
+        <circle r="46" fill="#0b0a08cc" stroke="#3d382d"/>
+        <g id="cRose">
+          <path d="M0-40 8-6 0 2 -8-6Z" fill="#e9c683"/><path d="M0 40 8 6 0-2 -8 6Z" fill="#7b7466"/>
+          <text y="-30" text-anchor="middle" font-size="13" font-weight="700" fill="#12100d">B</text>
+        </g>
+        <g id="cSun" style="display:none"><circle cy="-38" r="5.5" fill="#ffd45e"/><circle cy="-38" r="10" fill="#ffd45e" opacity=".25"/></g>
+      </svg>
+    </button>
+
+    <footer class="bottombar">
+      <button class="bb" id="bNorth">▲ <span>Bắc</span></button>
+      <button class="bb" id="bHome">↻ <span>Toàn cảnh</span></button>
+      <div class="bb docao" role="group" aria-label="Góc nhìn theo độ cao">
+        <span class="mute">Độ cao <b id="doCao">—</b></span>
+        <button type="button" data-docao="500" title="Nhìn từ độ cao 500 m">500 m</button>
+        <button type="button" data-docao="1000" title="Nhìn từ độ cao 1 km">1 km</button>
+      </div>
+      <div class="bb time"><b id="clock">—</b><input id="sunh" type="range" min="0" max="143" step="1" aria-label="Giờ trong ngày để xem hướng nắng"></div>
+      <button class="bb" id="bBase" hidden>🗺 <span id="baseName">Bản đồ</span></button>
+      <button class="bb" id="bRanh" aria-pressed="true">⬠ <span>Ranh đất</span></button>
+    </footer>
+    <p class="caption" id="caption"></p>
+
+    <div id="nogl" hidden>
+      <b>Trình duyệt chưa bật được đồ họa 3D.</b>
+      <span>Anh/chị vẫn chọn căn, thêm vào giỏ và gửi yêu cầu bằng danh sách bên cạnh.</span>
+    </div>
+  </section>
+
+  <aside id="panel" aria-label="Chọn căn, bản tính và tham vấn">
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div id="pane" role="tabpanel" tabindex="-1"></div>
+    <div id="flow" class="flow" aria-label="Căn đã chọn và chat với tư vấn"></div>
+  </aside>
+</div>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ">
+  <button type="button" id="lbClose" aria-label="Đóng">×</button>
+  <img id="lbImg" alt="">
+</div>
+<noscript><p style="padding:20px;color:#eee">Trang này cần JavaScript để hiện sa bàn và giỏ hàng. Liên hệ Zalo 0978 618 149.</p></noscript>
+<script>window.SB_DA = {"minhHoaToanKhu": true, "ten": "Altus City", "dc": "Bình An, Đồng Nai · 113 ha · The Alto dựng theo dãy nhà", "bai": "/cam-nang/altus-city/", "ma": "altus-city", "neo": [10.8101504, 106.9473267], "khu": [{"key": "the-alto", "ten": "The Alto", "sub": "Phân khu đầu tiên · Retail Home, Garden Home, Twin Villa, Oasis Villa · dãy nhà minh hoạ, chưa có mã lô", "col": [0.52, 0.8, 0.38], "hex": "#85cc61", "so": 0, "nhan": [331.4, -590.3, 45]}, {"key": "khu-247", "ten": "Khu trung tâm 24/7", "sub": "Quanh trung tâm dịch vụ khu ở 2 ha · chưa công bố phân khu", "col": [0.82, 0.56, 0.46], "hex": "#d18f75", "so": 0, "nhan": [394.0, -168.0, 45]}, {"key": "phia-nam", "ten": "Phần phía nam", "sub": "77,28 ha · chưa công bố tên phân khu", "col": [0.9, 0.88, 0.8], "hex": "#e6e0cc", "so": 0, "nhan": [558.2, 661.0, 45]}], "khuView": {"the-alto": {"tx": 331.4, "ty": 1122.5, "tz": 0, "dist": 900, "pitch": 0.85}, "khu-247": {"tx": 394.0, "ty": 708.0, "tz": 0, "dist": 620, "pitch": 0.85}, "phia-nam": {"tx": 511.3, "ty": -230.5, "tz": 0, "dist": 1700, "pitch": 0.85}}, "cao": {"tang": 3.6, "de": 4.2, "soTangDe": 1}, "tang": ["1"], "tangMacDinh": "1", "dsTang": [0], "floors": [1], "home": {"tx": 480.0, "ty": 144.9, "tz": 0, "dist": 3500, "pitch": 0.95, "yaw": 0}, "phuong": 0, "loaiTen": {}, "mauLoai": {}, "maMau": "{toa}-{so}", "viDu": "", "dtGia": "diện tích đất", "banTinh": "/assets/tools/altus-city-bang-tinh/", "congTrinh": "/assets/tools/altus-city-sa-ban/cong-trinh.json?v=2.131.0", "oDen": false, "thapTang": true, "chiTrongMacDinh": false, "xaNhat": 5000, "ranh": {"diem": [[10.8198175, 106.9433498], [10.8202671, 106.9443226], [10.8202952, 106.9470406], [10.8183, 106.9477272], [10.8146468, 106.9487572], [10.8135227, 106.9488287], [10.8128201, 106.9480419], [10.8123283, 106.9473267], [10.8123705, 106.9483995], [10.8102909, 106.9491148], [10.80675, 106.9501162], [10.8043893, 106.9507599], [10.8017195, 106.9516897], [10.8003425, 106.9517183], [10.8000755, 106.9499016], [10.7994432, 106.9446373], [10.8021411, 106.9442511], [10.805654, 106.9444656], [10.8091668, 106.9450092], [10.8104314, 106.9450951], [10.8112042, 106.9453239], [10.8121176, 106.9451237], [10.8157709, 106.9444656]], "dienTichHa": 113, "nguon": "Đường bao đặt theo ranh thửa đất trống trên ảnh vệ tinh và phối cảnh tổng thể. Không phải ranh pháp lý"}, "loMinhHoa": {"RH": {"ten": "Retail Home", "mau": [0.27, 0.66, 0.93]}, "GH": {"ten": "Garden Home", "mau": [0.52, 0.8, 0.38]}, "TV": {"ten": "Twin Villa", "mau": [0.96, 0.58, 0.24]}, "OV": {"ten": "Oasis Villa", "mau": [0.9, 0.36, 0.55]}, "C": {"ten": "Nhà thấp tầng, chưa công bố loại", "mau": [0.9, 0.88, 0.8]}, "P": {"ten": "Dãy phố và dịch vụ, chưa công bố loại", "mau": [0.82, 0.56, 0.46]}}, "loaiNha": {"the-alto": [{"k": "RH", "mo": "Nhà phố kinh doanh, tầng trệt mở ra vỉa hè. Diện tích chưa công bố.", "anh": "/assets/images/articles/altus-city/03-800.webp", "trang": "/assets/tools/altus-city-mat-bang/#retail-home"}, {"k": "GH", "mo": "Lô 6 × 17 m, đất 102 m²; bản Premium 6 × 20,5 m, đất 123 m². Cùng 229 m² sàn.", "anh": "/assets/images/articles/altus-city/28-1895.webp", "trang": "/assets/tools/altus-city-mat-bang/#garden-home"}, {"k": "TV", "mo": "Hai căn song lập chung một vách. Diện tích chưa công bố.", "anh": "/assets/images/articles/altus-city/05-800.webp", "trang": "/assets/tools/altus-city-mat-bang/#twin-villa"}, {"k": "OV", "mo": "Biệt thự đơn lập quanh Zen Garden. Diện tích chưa công bố.", "anh": "/assets/images/articles/altus-city/06-800.webp", "trang": "/assets/tools/altus-city-mat-bang/#oasis-villa"}], "khu-247": [{"k": "P", "mo": "Khu dịch vụ quanh trung tâm 24/7. Chưa công bố tên phân khu và loại sản phẩm."}], "phia-nam": [{"k": "C", "mo": "Các dãy nhà và biệt thự theo phối cảnh tổng thể. Chưa công bố tên phân khu, loại nhà và diện tích."}, {"k": "P", "mo": "Các dãy phố và khối dịch vụ dọc trục Finest Mile."}]}, "nhanThe": {"toa": "Phân khu", "roGia": "Chưa có bảng hàng và mã lô: các dãy nhà dựng minh hoạ, chưa chọn được căn."}, "matBang": "mat-bang.json?v=2.131.0"};</script>
+<script src="../nam-mekong/ban-tinh.js?v=2.87.2"></script>
+<script defer src="../shared/nat-touch.js?v=2.110.0"></script>
+<script defer src="../shared/nat-camera.js?v=2.110.0"></script>
+<script defer src="../shared/nat-bat-trach.js?v=2.110.0"></script>
+<script defer src="../nam-mekong/showroom.js?v=2.110.0"></script>
+</body>
+</html>
