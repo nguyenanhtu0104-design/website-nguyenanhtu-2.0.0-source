@@ -1,0 +1,23 @@
+{
+ "nguon": "Khối tháp dựng từ mặt bằng tầng của chủ đầu tư, tỷ lệ khoá theo diện tích tim tường. Vị trí: áp mặt bằng vào mái trên ảnh vệ tinh rồi dời về chân công trình theo độ nghiêng của ảnh; độ nghiêng đo trên mặt đông nam tháp B, đối chiếu ranh nhà phía đông bắc, đông nam. Sai lệch ước 2–4 m. Tầng cao 3,7 m, tầng trệt 12,5 m đo trên mặt đứng.",
+ "khoi": {
+  "a": {
+   "tam": [
+    465.75,
+    256.5
+   ],
+   "rong": 44.6,
+   "cao": 48.84,
+   "xoay": 133.45
+  },
+  "b": {
+   "tam": [
+    497.21,
+    286.31
+   ],
+   "rong": 44.6,
+   "cao": 40.66,
+   "xoay": 133.45
+  }
+ }
+}

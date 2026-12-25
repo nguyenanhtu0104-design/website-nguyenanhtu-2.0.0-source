@@ -83,16 +83,43 @@
     "nenTang": "tp-moi-binh-duong"
   },
   "the-marq": {
-    "saBan": "vung-trung-tam",
-    "saBanTrang": "index.html#da=the-marq"
+    "saBan": "the-marq-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 16,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-25",
+    "snapshotDate": "2026-12-25",
+    "timNha": true,
+    "timNhaRegion": "vung-trung-tam",
+    "ghiChu": "Sa bàn riêng: đủ 515 căn của hai tháp; 16 căn trong giỏ ngày 25/12/2026 có giá gồm VAT. Nhà đã bàn giao, chưa có chính sách thanh toán."
   },
   "grand-marina-saigon": {
-    "saBan": "vung-trung-tam",
-    "saBanTrang": "index.html#da=grand-marina-saigon"
+    "saBan": "grand-marina-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null,
+    "timNha": true,
+    "timNhaRegion": "vung-trung-tam",
+    "ghiChu": "Sa bàn riêng: 625 mã căn tòa Sea và 431 căn tòa Lake theo mặt bằng của chủ đầu tư. Chưa có giá và tình trạng từng căn nên không thắp sáng."
   },
   "one-central-saigon": {
-    "saBan": "vung-trung-tam",
-    "saBanTrang": "index.html#da=one-central-saigon"
+    "saBan": "one-central-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null,
+    "timNha": true,
+    "timNhaRegion": "vung-trung-tam",
+    "ghiChu": "Sa bàn khối minh họa hai tháp và khối đế. Chưa có mặt bằng, mã căn, bảng giá và bảng hàng."
   },
   "grand-habitat": {
     "nenTang": "tp-moi-binh-duong"
@@ -432,5 +459,18 @@
     "timNha": true,
     "timNhaRegion": "vung-rach-chiec-truong-tho",
     "ghiChu": "Sa bàn riêng: 2.043 mã của sáu tháp, shop khối đế và shophouse; 103 căn trong giỏ ngày 25/12/2026 có giá và phiếu tính giá. Shop tháp A3, A4 và 9 shophouse chưa có mặt bằng nên chỉ có trong danh sách."
+  },
+  "the-metropolis": {
+    "saBan": "metronas-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null,
+    "timNha": true,
+    "timNhaRegion": "vung-loi-thu-thiem",
+    "ghiChu": "Sa bàn toàn khu: The Orbis theo mặt bằng, các tháp còn lại là khối minh họa. Mã căn, layout và bản tính ở sa bàn The Orbis."
   }
 }

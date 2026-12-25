@@ -106,12 +106,13 @@ try{
  spring.style.cssText='width:1.2em;height:1.2em;margin:0 .6em 0 0;vertical-align:middle;accent-color:#c79b54';
  spring.onchange=calculate;
  const picks=E('div'),chosenCuts=new Map();
+ const order=Object.keys(book.typeNames||{}),types=uniq(rows.map(u=>u.loai)).sort((a,b)=>order.indexOf(a)-order.indexOf(b));
  function draw(r){
   if(current?.ma!==r.ma)spring.checked=false;
   current=r;
   $('notice').textContent='';$('find').value='';
   const group=rows.filter(v=>!filter||v.loai===filter);
-  $('types').replaceChildren(...['',...uniq(rows.map(u=>u.loai))].map(t=>chip(typeName(t)||'Tất cả',()=>{filter=t;draw(match(rows.filter(i=>!t||i.loai===t),r))},filter===t)));
+  $('types').replaceChildren(...['',...types].map(t=>chip(typeName(t)||'Tất cả',()=>{filter=t;draw(match(rows.filter(i=>!t||i.loai===t),r))},filter===t)));
   if(!model){
    choose('tower',uniq(group.map(v=>v.toa)),r.toa);
    const floors=uniq(group.filter(v=>v.toa===r.toa).map(v=>v.tang)).sort((a,b)=>a.localeCompare(b,'vi',{numeric:true}));
@@ -174,7 +175,7 @@ try{
   const r=current,value=+$('price').value,res=$('result'),priceNote=$('priceNote');
   res.replaceChildren();const note=txt=>res.append(E('p',txt,'muted'));
   if(manual){
-    priceNote.textContent='Ước tính theo giá tự nhập. Chưa có chính sách để xác định thuế, phí, chiết khấu và lịch thanh toán.';
+    priceNote.textContent=r.gia&&value===r.gia?'Giá theo giỏ hàng ngày '+day(book.date)+', đã gồm VAT. Lệ phí, phí bảo trì và các đợt thanh toán cần hỏi riêng.':'Ước tính theo giá tự nhập. Chưa có chính sách để xác định thuế, phí, chiết khấu và lịch thanh toán.';
     if(!(value>0&&Number.isSafeInteger(value))){note('Nhập giá bằng đồng để tính theo mẫu đang xem.');return}
     const cash=+$('cash').value;
     if(!$('cash').value||cash<0||!Number.isSafeInteger(cash)){note('Nhập số vốn tự có để tính khoản vay.');return}
@@ -235,11 +236,11 @@ try{
    const base=BanTinh.phieu(value,r.loai,pol,pol.pttt.find(p=>p.id===method),opt);
    res.append(stats([['Tổng khi chưa chọn',base.gia.T],['Ưu đãi Xuân 2027',g.ck.at(-1).so],['Tổng thanh toán giảm',base.gia.T-g.T]]));
   }
-  res.append(stats([['Chiết khấu',g.tongCk],[pol.vat?'Sau chiết khấu, trước VAT':'Sau chiết khấu, đã gồm VAT',g.P],...(pol.vat?[['VAT',g.V]]:[]),['Bảo trì',g.K],['Tổng thanh toán',g.T],['Vốn tự có',cd.tuCo]]));
+  res.append(stats([['Chiết khấu',g.tongCk],[pol.vat?'Sau chiết khấu, trước VAT':'Sau chiết khấu, đã gồm VAT',g.P],...(pol.vat?[['VAT',g.V]]:[]),...(pol.kpbtSau?[]:[['Bảo trì',g.K]]),['Tổng thanh toán',g.T],['Vốn tự có',cd.tuCo]]));
   if(cd.vay?.L)res.append(stats([['Khoản vay',cd.vay.L],['Trả mỗi tháng sau hỗ trợ',cd.vay.traThang],['Tổng lãi ước tính',cd.vay.tongLai]]));
   const table=E('table'),row=(vals,th=false)=>{const tr=E('tr');for(const t of vals)tr.append(E(th?'th':'td',t));table.append(tr)};
   row(['Mốc dự kiến','Nội dung','Số tiền'],true);
-  for(const a of td.rows)row([day(a.ngay)||a.ghi||'—',a.ten+(a.nguon==='nh'?' · Ngân hàng':'')+(a.ngay&&a.ghi?' · '+a.ghi:''),money(a.so)]);
+  for(const a of td.rows)row([day(a.ngay)||a.ghi||'—',a.ten+(a.nguon==='nh'?' · Ngân hàng':'')+(a.ngay&&a.ghi?' · '+a.ghi:''),a.banGiao&&pol.kpbtSau&&!a.so?'Theo thông báo':money(a.so)]);
   res.append(table);note(pol.nguon||'');
  }
  const wanted=params.get('can'),choices=rows.filter(r=>r.ma===wanted);

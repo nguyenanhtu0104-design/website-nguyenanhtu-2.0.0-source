@@ -1,8 +1,45 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.139.0 · 25/12/2026 — Metronas có sa bàn 3D toàn khu
+- **Sa bàn 3D** `metronas-sa-ban/`: hai tháp The Orbis lấy từ sa bàn riêng; 5 tháp căn hộ, 2 tháp đa chức năng, tháp biểu tượng và bảo tàng là khối minh họa, vị trí theo phối cảnh tổng thể.
+- **Bài Metronas:** mục 01, 02 và hỏi đáp theo khung chuẩn; quỹ đất sửa thành 86.257 m², thêm biểu đồ, đơn vị tư vấn, tiến độ các tuyến đường sắt. Lời mở bài, mục 03, 04 giữ nguyên.
+- **The Orbis:** thêm giá dự kiến, chiết khấu, bàn giao dự kiến quý 3/2030 và diện tích duplex, penthouse.
+
+## 2.138.0 · 25/12/2026 — One Central Saigon có sa bàn 3D khối minh họa
+- **Sa bàn 3D** `one-central-sa-ban/`: tháp Đông 47 tầng, tháp Tây 56 tầng, khối đế 7 tầng dựng theo ảnh vệ tinh. Chưa có mặt bằng căn, mã căn và giá nên không dựng căn, layout hay bản tính riêng.
+- **Bài:** mục 01, 02 theo khung chuẩn. Khách sạn sửa thành 231 phòng, mốc khởi công lại 14/03/2026, thêm 214 căn đủ điều kiện bán từ tháng 7/2026 và khung thanh toán theo luật. Lời mở bài, mục 03, 04 giữ nguyên.
+- **Bản đồ và sa bàn vùng:** ghim dời về giữa khu đất.
+
+## 2.137.0 · 25/12/2026 — Grand Marina Saigon có sa bàn 3D, layout và bản tính
+- **Sa bàn 3D riêng** `grand-marina-sa-ban/`: tòa Sea 625 mã căn, tòa Lake 431 căn dựng từ mặt bằng 14 nhóm tầng. Cove, Lagoon và dãy L4B của Sea là khối minh họa.
+- **Trang mặt bằng và bản tính** tòa Sea theo chính sách 01/12/2026–31/03/2027: thanh toán sớm và vay ngân hàng. Chưa có giá từng căn nên khách nhập giá được báo. Tòa Lake chờ chính sách mới.
+- **Bài:** mục 01, 02 theo khung chuẩn, thêm tổng mặt bằng và hỏi đáp; bỏ khoảng giá 120–200 triệu/m² vì không còn nguồn. Mục 03, 04 giữ nguyên.
+- **Bản đồ và sa bàn vùng:** ghim dời về giữa tòa Sea và tòa Lake; số tầng 45–47.
+- Khung chung: `ban-tinh.js` nhận `sau`, `ten` cho mốc ký hợp đồng và `phan` cho đợt bàn giao; hồ sơ nhận `paymentSteps` để đặt tên bốn chặng thanh toán.
+
+## 2.136.0 · 25/12/2026 — The MarQ có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D riêng** `the-marq-sa-ban/`: hai tháp dựng từ mặt bằng bảy nhóm tầng, đủ 515 mã căn. 16 căn trong giỏ ngày 25/12/2026 có giá gồm VAT.
+- **Trang mặt bằng và bản tính vốn:** 30 mẫu căn; dự án đã bàn giao nên bản tính tính vốn tự có và khoản vay, không có lịch thanh toán.
+- **Bài:** mục 01, 02 theo khung chuẩn, thêm ba ảnh thực tế và hỏi đáp; số tầng sửa thành 26 (trước ghi 29, nhầm với số nhà). Mục 03, 04 giữ nguyên.
+- Khung chung: `showroom.js` thêm `catChung` (các tháp dính nhau bóc tầng cùng lúc), nút ước tính vốn cho dự án có giá mà không có chính sách; `project-tool.js` ghi rõ khi giá lấy từ giỏ hàng, xếp loại căn theo thứ tự.
+- **Bản đồ và sa bàn vùng:** ghim The MarQ dời khoảng 49 m về đúng khu đất.
+- Khôi phục ghim Eaton Park trên bản đồ và hai mục nhật ký 2.135.0, 2.134.1 bị gói bản đồ cùng ngày ghi đè.
+
 ## 2.135.0 · 25/12/2026 — Maps: 4 khu đô thị đã duyệt và ranh Nhơn Trạch mới
 - **Tú giao:** thêm lớp bốn khu đã duyệt vào nút Khu kinh tế đặc biệt Long Thành (QĐ 4356, 4410, 1880, 2878). Lấy ranh từ bản vẽ đã gắn tọa độ, bật tắt được, nhấn để xem chức năng và mở bản vẽ sử dụng đất.
 - Ranh phường Nhơn Trạch mới vẽ nét liền, rõ hơn nét đứt cũ.
+
+## 2.135.0 · 25/12/2026 — Eaton Park có sa bàn 3D, giỏ hàng và bản tính
+- **Sa bàn 3D riêng** `eaton-park-sa-ban/`: sáu tháp A1–A6 theo mặt bằng từng nhóm tầng, 33 shop khối đế, 11 shophouse. Danh mục đủ 2.043 mã; 103 căn trong giỏ ngày 25/12/2026 có giá.
+- **Bản tính và trang mặt bằng** theo chương trình bán hàng từ 26/10/2026: năm phương thức thanh toán, layout theo mẫu căn.
+- **Bài:** viết lại mục 01, 02 theo khung chuẩn; sửa khoảng cách ga metro (khoảng 1,2 km đường chim bay, trước ghi 500 m); thêm hỏi đáp. Mục 03, 04 giữ nguyên.
+- **Bản đồ:** ghim Eaton Park dời về đúng khu đất (trước lệch khoảng 390 m). Có mặt trong Tìm nhà.
+- Khung chung: `showroom.js` nhận `{tangT}` (số tầng trừ một) trong mẫu mã căn.
+
+## 2.134.1 · 25/12/2026 — Masteri CT2: 22 căn có giá và chính sách của chủ đầu tư
+- **Tú chọn** đăng giá và mã căn CT2. Rổ ngày 25/12/2026 có 22 căn tòa B, đăng đúng mã trong rổ; rổ che số tầng (0X, 1X, 2X, XX) nên không gán vào một căn cụ thể. Hai mã 2X-17 và 2X-15 xác định được là tầng 25 vì loại căn và giá chỉ khớp tầng này.
+- **Chính sách** thay bản khảo sát bằng bản của chủ đầu tư áp dụng 11/12/2026 – 28/02/2027: mốc đóng tiền ngày 20, lãi 0% đến khi nhận bàn giao (bỏ mốc 30/06/2029), thêm chiết khấu 0,35% khi không nhận thư bảo lãnh.
+- Bản tính, sa bàn, Tìm nhà và bài CT2 dùng chung danh sách này. Khung chung: `showroom.js` nhận `ro`, `roNgay`, `roBanTinh` trong `can-ho.json` cho rổ không ghi rõ tầng.
 
 ## 2.134.0 · 25/12/2026 — Maps: đường ranh Khu kinh tế đặc biệt Long Thành
 - **Tú giao:** khu kinh tế đặc biệt là toàn bộ phường Long Thành mới. Lớp cũ viền đứt cả 10 xã, phường nhập một phần nên rộng hơn thật.

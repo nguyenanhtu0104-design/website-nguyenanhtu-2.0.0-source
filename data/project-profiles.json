@@ -332,77 +332,157 @@
     "scene": "altus-city-sa-ban/index.html"
   },
   "the-marq": {
-    "title": "16 căn đang chào bán theo loại",
-    "note": "So sánh các căn cùng số phòng ngủ, hướng nhìn và tình trạng nội thất. Tách chi phí vận hành khi tính thu nhập cho thuê.",
-    "price": "Giá chưa gồm VAT theo rổ ERA ngày 24/12/2026, tương đương khoảng 191 đến 231 triệu đồng/m² tim tường. Mức 150–200 triệu đồng/m² trong bài là ước tính thứ cấp.",
-    "period": "2026-12-24",
+    "title": "Số căn theo loại",
     "unit": "căn",
     "rows": [
       [
-        "1 PN",
-        1
+        "1 phòng ngủ",
+        167
       ],
       [
-        "2 PN",
-        6
+        "2 phòng ngủ",
+        170
       ],
       [
-        "3 PN",
-        6
+        "3 phòng ngủ",
+        117
       ],
       [
-        "4 PN",
-        3
+        "4 phòng ngủ",
+        57
+      ],
+      [
+        "Penthouse",
+        4
       ]
     ],
+    "note": "Đếm trên mặt bằng từng tầng, đủ 515 căn. Diện tích tim tường: 1 phòng ngủ 48,4–58,8 m², 2 phòng ngủ 71,8–77,4 m², 3 phòng ngủ 108,9–128,7 m², 4 phòng ngủ 145,9 m². Một số mẫu chưa có số diện tích.",
+    "price": "16 căn trong giỏ ngày 25/12/2026, gồm một căn 1 phòng ngủ, sáu căn 2 phòng ngủ, sáu căn 3 phòng ngủ và ba căn 4 phòng ngủ. Giá đã gồm VAT 10%.",
+    "period": "2026-12-25",
     "prices": [
       [
         "1 PN · 58,8 m²",
-        11.22
+        12.34
       ],
       [
         "2 PN · 71,8–77,4 m²",
-        15.34,
-        17.63
+        16.87,
+        19.4
       ],
       [
         "3 PN · 108,9–128,7 m²",
-        22.52,
-        29.56
+        24.77,
+        32.51
       ],
       [
         "4 PN · 145,9 m²",
-        32.74,
-        33.7
+        36.01,
+        37.08
       ]
-    ]
+    ],
+    "mark": "Dự án đã bàn giao nên không có lịch đóng tiền theo tiến độ xây dựng. Đợt thanh toán theo thỏa thuận của từng hợp đồng.",
+    "mode": "manual",
+    "calculator": "the-marq",
+    "plan": true,
+    "scene": "the-marq-sa-ban/index.html",
+    "stock": "the-marq-sa-ban",
+    "stockDate": "2026-12-25",
+    "groupBy": "loai",
+    "typeNames": {
+      "1BR": "1 phòng ngủ",
+      "2BR": "2 phòng ngủ",
+      "3BR": "3 phòng ngủ",
+      "4BR": "4 phòng ngủ",
+      "PH": "Penthouse"
+    }
   },
   "grand-marina-saigon": {
-    "title": "Căn hộ và văn phòng bên bến Bạch Đằng",
-    "note": "Tách các tháp căn hộ Marriott và tòa văn phòng Marina Central khi so sánh công năng, dịch vụ và chi phí vận hành.",
-    "price": "Khoảng giá sơ cấp trong hồ sơ là 120–200 triệu đồng/m². Cần xác nhận lại thời điểm báo giá, diện tích tính tiền, thuế và phí từng tháp.",
-    "period": "2026-11-03",
+    "title": "Số căn theo loại, tòa Sea dãy L4A và tòa Lake",
+    "unit": "căn",
+    "rows": [
+      [
+        "Studio",
+        11
+      ],
+      [
+        "1 phòng ngủ",
+        535
+      ],
+      [
+        "2 phòng ngủ",
+        250
+      ],
+      [
+        "3 phòng ngủ",
+        214
+      ],
+      [
+        "Hai chìa khóa",
+        46
+      ]
+    ],
+    "note": "Đếm trên mặt bằng từng tầng: 625 căn của tòa Sea và 431 căn của tòa Lake. Diện tích tim tường: studio 52,6 m², 1 phòng ngủ 51–85 m², 2 phòng ngủ 78–132 m², 3 phòng ngủ 117–192 m², căn hai chìa khóa 161–172 m².",
+    "price": "Giỏ ngày 25/12/2026 chưa có căn nào mở bán nên chưa có giá từng căn. Liên hệ để nhận giá của đúng mã căn.",
+    "period": "2026-12-25",
+    "payments": [
+      [
+        "Tòa Sea · Thanh toán sớm",
+        10,
+        10,
+        80,
+        0
+      ],
+      [
+        "Tòa Sea · Vay ngân hàng",
+        10,
+        10,
+        10,
+        70
+      ]
+    ],
+    "paymentSteps": [
+      "Trong 7 ngày",
+      "Sau 30 ngày",
+      "Ký chuyển nhượng",
+      "Ngân hàng"
+    ],
+    "mark": "Chính sách tòa Sea từ 01/12/2026 đến hết 31/03/2027. Đợt đầu đã gồm 250 triệu đồng đặt trước. Phương án vay có giá cao hơn giá gốc 8,2%, đổi lại lãi 0% đến không quá 31/01/2028. Kinh phí bảo trì đóng khi có thông báo bàn giao. Chính sách tòa Lake gần nhất đã hết hạn ngày 30/09/2026, chờ bản mới.",
+    "mode": "policy",
+    "calculator": "grand-marina-saigon",
+    "plan": true,
+    "scene": "grand-marina-sa-ban/index.html",
+    "stock": "grand-marina-sa-ban",
+    "stockDate": "2026-12-25",
+    "groupBy": "loai",
+    "typeNames": {
+      "STU": "Studio",
+      "1BR": "1 phòng ngủ",
+      "2BR": "2 phòng ngủ",
+      "3BR": "3 phòng ngủ",
+      "DK": "Căn hai chìa khóa"
+    },
     "jump": "ho-so-san-pham",
     "jumpLabel": "Xem các phân khu"
   },
   "one-central-saigon": {
-    "title": "Chiều cao theo số tầng",
-    "unit": "tầng",
+    "title": "Căn hộ và phòng khách sạn trong tổ hợp",
+    "unit": "sản phẩm",
     "rows": [
       [
-        "West",
-        56.0
+        "Căn hộ The Ritz-Carlton Residences",
+        214
       ],
       [
-        "East",
-        47.0
+        "Phòng khách sạn The Ritz-Carlton",
+        231
       ]
     ],
-    "note": "Tháp West tập trung khách sạn và văn phòng. Tháp East có 214 căn hộ theo hồ sơ dự án.",
-    "price": "Mức dự kiến 23.000–40.000 USD/m² trong hồ sơ chưa xác định căn cụ thể, diện tích tính giá, thuế hoặc phí.",
-    "period": "2026-09-28",
+    "note": "Căn hộ nằm ở tháp Đông, khách sạn ở tháp Tây. Chủ đầu tư chưa công bố cơ cấu loại căn, diện tích từng căn và mặt bằng tầng của phương án 214 căn.",
+    "price": "Chủ đầu tư chưa công bố bảng giá và lịch thanh toán. Mức 23.000–40.000 USD/m² là dự kiến trên thị trường, chưa gắn với căn cụ thể, loại diện tích, thuế hay phí.",
+    "period": "2026-12-25",
     "jump": "ho-so-san-pham",
-    "jumpLabel": "Xem hai tháp"
+    "jumpLabel": "Xem hai tháp",
+    "scene": "one-central-sa-ban/index.html"
   },
   "global-city": {
     "title": "Giỏ đợt 04/12/2026 theo phân khu",
@@ -1292,8 +1372,8 @@
       ]
     ],
     "note": "1.025 mã căn: 221 căn 1 PN, 424 căn 2 PN, 258 căn 3 PN và 122 căn 4 PN. Chưa gồm duplex và penthouse.",
-    "price": "Chưa có bảng giá và chính sách theo căn. Có thể nhập tay giá đã xác nhận vào bảng tính tài chính.",
-    "period": "2026-12-20",
+    "price": "Giá dự kiến 178 triệu đồng/m², chưa gồm thuế và phí. Tài liệu không nói rõ tính trên diện tích sàn hay diện tích sử dụng. Chưa có bảng giá từng căn và lịch thanh toán. Có thể nhập giá đã xác nhận vào bảng tính tài chính.",
+    "period": "2026-12-25",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Mẫu căn và layout",
     "mode": "manual",
@@ -1523,5 +1603,25 @@
       "3BR": "3 phòng ngủ",
       "DUP": "Căn hộ 2 tầng"
     }
+  },
+  "the-metropolis": {
+    "title": "Diện tích sàn dự kiến toàn khu",
+    "unit": "m²",
+    "rows": [
+      [
+        "Thương mại, dịch vụ",
+        550000
+      ],
+      [
+        "Căn hộ, văn phòng, khách sạn và công trình khác",
+        350000
+      ]
+    ],
+    "note": "Tổng sàn khoảng 900.000 m² theo hồ sơ giới thiệu tháng 12/2026. Phần 350.000 m² là số còn lại sau khi trừ thương mại; chủ đầu tư chưa công bố diện tích từng hạng mục.",
+    "price": "Phân khu The Orbis: giá dự kiến 178 triệu đồng/m², chưa gồm thuế và phí. Tài liệu không nói rõ tính trên diện tích sàn hay diện tích sử dụng. Chưa có bảng giá từng căn và lịch thanh toán. Các phân khu khác chưa công bố giá.",
+    "period": "2026-12-25",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Xem các hợp phần",
+    "scene": "metronas-sa-ban/index.html"
   }
 }

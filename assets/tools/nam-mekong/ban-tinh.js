@@ -84,7 +84,7 @@
         if (buSau) { r.so += buSau; r.bu = buSau; r.ptGoc += buSau / PV; r.ghi = 'gồm ' + buSau.toLocaleString('vi-VN') + ' đ vốn tự có bù phần vay còn thiếu'; buSau = 0; }
         rows.push(r);
       }
-      else if (b.loai === 'hdmb') { hdmb = b.ngayCo ? cap(co(b.ngayCo)) : ngayThu(lan2, pol.hdmbSau); rows.push({ moc: 'hdmb', ten: 'Ký hợp đồng mua bán (HĐMB)', ghi: lan > 1 ? 'cùng đợt ' + (lan - d0) : 'cùng ngày ký', ngay: hdmb }); }
+      else if (b.loai === 'hdmb') { hdmb = b.ngayCo ? cap(co(b.ngayCo)) : ngayThu(lan2, b.sau != null ? b.sau : pol.hdmbSau); rows.push({ moc: 'hdmb', ten: b.ten || 'Ký hợp đồng mua bán (HĐMB)', ghi: b.ghi || (lan > 1 ? 'cùng đợt ' + (lan - d0) : 'cùng ngày ký'), ngay: hdmb }); }
       else if (b.loai === 'nganHang') {
         lan++;
         var ng = b.theo === 'banGiao' ? bg : b.ngayCo ? cap(co(b.ngayCo)) : ngayThu(hdmb || lan2, b.sauHdmb);
@@ -99,7 +99,7 @@
       else if (b.loai === 'nhanNha') rows.push({ moc: 'nhanNha', ten: 'Nhận nhà sử dụng (Sun Early Key)', ghi: 'cần đã đóng đủ 70% giá trị gồm VAT', ngay: nn });
       else if (b.loai === 'banGiao') {
         lan++; ngayBanGiao = b.theo === 'nhanNha' ? nn : bg;
-        rows.push({ lan: lan, ten: 'Đợt ' + (lan - d0) + ' · theo thông báo bàn giao', pt: b.pt || null, phan: (b.pt ? '+ ' : '') + (b.vatThem ? 'VAT phần cấp sổ + ' : '') + '100% kinh phí bảo trì', ngay: ngayBanGiao, so: R(tien(b) + g.K), nguon: 'kh', banGiao: true, ptGoc: b.pt || 0 });
+        rows.push({ lan: lan, ten: 'Đợt ' + (lan - d0) + ' · theo thông báo bàn giao', pt: b.pt || null, phan: b.phan || (b.pt ? '+ ' : '') + (b.vatThem ? 'VAT phần cấp sổ + ' : '') + '100% kinh phí bảo trì', ngay: ngayBanGiao, so: R(tien(b) + g.K), nguon: 'kh', banGiao: true, ptGoc: b.pt || 0 });
       }
       else if (b.loai === 'gcn') {
         lan++;

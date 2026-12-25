@@ -18,7 +18,7 @@ export function projectSummary(slug,p,esc,publicMap,assessment){
   };
   function stage([name,...values]){
     if(![2,4].includes(values.length)||values.some(v=>v<0)||values.reduce((a,b)=>a+b,0)!==100)throw Error(slug+' · Sai lịch thanh toán');
-    const steps=values.length===2?['Nhận nhà','Trong 36 tháng']:labels;
+    const steps=p.paymentSteps?.length===values.length?p.paymentSteps:values.length===2?['Nhận nhà','Trong 36 tháng']:labels;
     return `<div class="np-method"><strong>${esc(name)}</strong><div class="np-track" aria-hidden="true">${values.map(v=>`<i style="width:${v}%"></i>`).join('')}</div><div class="np-steps">${steps.map((s,i)=>`<span><b>${values[i]}%</b>${s}</span>`).join('')}</div></div>`;
   }
   const calc=p.calculator,target=profileCalculator(p);

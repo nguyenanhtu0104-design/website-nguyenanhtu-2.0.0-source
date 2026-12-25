@@ -63,7 +63,7 @@ const KHOI = [
 if (DA) KHOI.splice(0, KHOI.length, ...DA.khu.map(k => ({ zone: k.key, col: k.col, ten: k.ten })));
 const THAP_B = [];
 const NHOM = { g1: 1, g2: 2 };   // nhóm cắt tầng (iZ.z); dự án có bóc tầng trên sa bàn vùng thêm 'vtb:<id>' = 4, 5… khi nạp
-if (DA) { delete NHOM.g1; delete NHOM.g2; DA.khu.forEach((k, i) => { NHOM[k.key] = 10 + i; }); }
+if (DA) { delete NHOM.g1; delete NHOM.g2; DA.khu.forEach((k, i) => { NHOM[k.key] = DA.catChung ? 10 : 10 + i; }); }   // catChung (từ 2.136.0): các tháp dính nhau, bóc tầng cắt cùng lúc để tháp này không che tháp kia
 const MAU_MAI = [.96, .95, .92];
 // Ô đèn: mỗi căn còn trống trong quỹ đại lý là một ô sáng trên mặt đứng, đúng tầng và đúng vị trí căn trên mặt bằng.
 // Chạm vào ô đèn: bóc tầng đó, mở mặt bằng và thẻ căn (PROJECT_RULES §16.2).
@@ -1780,9 +1780,11 @@ function canCard(o) {
 }
 // Chỉ mô phỏng trong phiếu của căn đang xem, không sửa rổ hàng.
 let maXuan2027 = null;
+// Dự án không có chính sách bán hàng (chinh-sach.json > khu trống): không nhắc giá theo phương thức.
+const coCS = () => !CS || !!Object.keys(CS.khu || {}).length;
 function ptttHtml(o, pol) {
   if (!o.k || !o.k.gia) return `<h4 class="pt-h">Giá cuối theo phương thức thanh toán</h4><div class="note small">Căn ${esc(o.ma)} ${DA && DA.nhanThe && DA.nhanThe.chuaMo ? esc(DA.nhanThe.chuaMo) : 'chưa có trong bảng giá theo trục'}. Chọn căn để tham vấn, tư vấn sẽ báo giá và gửi bản tính đúng căn này.</div>${DA && DA.tinhTay ? `<p><a class="btn block" href="${esc(DA.tinhTay)}&can=${encodeURIComponent(o.ma)}${o.k && DA.tinhLoai && DA.tinhLoai[o.k.mau] ? '&loai=' + DA.tinhLoai[o.k.mau] : ''}" target="_top">Nhập giá, tính lịch thanh toán căn ${esc(o.ma)} →</a></p>` : ''}`;   // tinhTay (từ 2.94.0): dự án chưa có giá, mở bảng tính nhập giá tay
-  if (!pol) return '';
+  if (!pol) return DA && DA.banTinh && coCS() === false ? `<p><a class="btn block" href="${esc(DA.banTinh)}?can=${encodeURIComponent(o.ma)}" target="_top">Ước tính vốn và khoản vay căn ${esc(o.ma)} →</a></p>` : '';
   const opt = btOpt(), ds = giaCuoi(o, opt);
   const extra = pol.xuan2027, active = extra && maXuan2027 === o.ma;
   if (active) for (const row of ds) {
@@ -1883,7 +1885,7 @@ function mbHtml() {
     : `<p><button class="chip" data-mbdong="1">← Hiện đủ khối</button></p><h2>${ten} · Tầng ${esc(m.tang)}</h2>${chon}`;
   if (!d) return h + `<div class="note">Tầng ${esc(m.tang)} là tầng tiện ích, không có căn hộ.</div>`;
   if (m.sel >= 0 && d.can[m.sel]) h += canCard(canTuMB(m.khu, m.sel, m.tang));
-  else h += `<div class="note">Chạm vào một căn trên mặt bằng để xem layout và giá theo từng phương thức thanh toán.</div>`;
+  else h += `<div class="note">Chạm vào một căn trên mặt bằng để xem layout và giá${coCS() ? ' theo từng phương thức thanh toán' : ''}.</div>`;
   const ds = CAN ? CAN.can.filter(x => x.phanKhu === m.khu && tangNhan(x.tang) === m.tang && (!state.chiTrong || x.tinhTrang === 'trong')) : [];
   const coTT = CAN && CAN.can.some(c => c.tinhTrang === 'trong');
   h += `<h3>${DA && DA.nhanThe && DA.nhanThe.dsCan ? esc(DA.nhanThe.dsCan) : 'Căn hộ tầng ' + esc(m.tang)}</h3>${coTT ? `<p><button type="button" class="chip" data-chitrong="1" aria-pressed="${!!state.chiTrong}">✓ ${DA && DA.nhanThe && DA.nhanThe.chiTrong ? esc(DA.nhanThe.chiTrong) : 'Chỉ căn còn trống'}</button></p>` : ''}<div class="mbds">${ds.length ? '' : '<p class="mute small">Tầng này không còn căn trống.</p>'}${ds.map(x => { const i = d.can.findIndex(c => c.toa === x.toa && c.so === x.can);
@@ -2361,7 +2363,7 @@ function renderChrome() {
     else if (state.mb) {
       const ds = dsTang().slice().reverse(), dung = new Set((mbDung() || { tangDung: [] }).tangDung);
       const trong = {}; if (CAN) for (const c of CAN.can) if (c.tinhTrang === 'trong' && c.phanKhu === state.mb.khu) trong[tangNhan(c.tang)] = (trong[tangNhan(c.tang)] || 0) + 1;
-      fr.innerHTML = '<b>TẦNG</b><button class="fb" data-mbdong="1" title="Hiện đủ khối">Mái</button>' + ds.map(t => `<button class="fb${dung.has(t) && (!state.chiTrong || trong[t]) ? '' : ' xam'}" data-mbtang="${t}" aria-pressed="${state.mb.tang === t}">T${t}${trong[t] ? `<i class="ntr" title="${trong[t]} căn còn trống">${trong[t]}</i>` : ''}</button>`).join('') + (DA ? '' : deNut());
+      fr.innerHTML = '<b>TẦNG</b><button class="fb" data-mbdong="1" title="Hiện đủ khối">Mái</button>' + ds.map(t => `<button class="fb${dung.has(t) && (!state.chiTrong || trong[t]) ? '' : ' xam'}" data-mbtang="${t}" aria-pressed="${state.mb.tang === t}">${/^\d/.test(t) ? 'T' + t : t}${trong[t] ? `<i class="ntr" title="${trong[t]} căn còn trống">${trong[t]}</i>` : ''}</button>`).join('') + (DA ? '' : deNut());
       const on = fr.querySelector('[aria-pressed=true]'); if (on) on.scrollIntoView({ block: 'nearest' });
     } else if (hien) fr.innerHTML = '<b>CAO ĐỘ</b>' + FLOORS.map(([t, z]) => `<button class="fb" data-cut="${z}" aria-pressed="${state.cut === z}">${t}</button>`).join('');
     veThanhMB();
@@ -2432,7 +2434,7 @@ function chonHtml() {
   if (state.zone === 'artisan') return apDsHtml();
   if (DA && DA.loaiNha) return `<h2>Khám phá khu đô thị</h2><p class="mute small">Chạm từng khu để xem loại nhà. ${esc((DA.nhanThe && DA.nhanThe.roGia) || '')}</p>
   <div class="zones">${ZONES.filter(z => z.key !== 'all').map(z => `<button class="zone" type="button" data-zone="${z.key}" aria-pressed="${state.zone === z.key}"><span class="dot" style="background:${z.col}"></span><b>${esc(z.name)}</b><span>${esc(z.sub)}</span></button>`).join('')}</div>`;
-  return `<h2>Chọn căn</h2><ol class="buoc"><li><b>Xem</b> căn trên sa bàn, mặt bằng tầng hoặc rổ giá</li><li><b>Chọn</b> căn, xem layout và giá cuối theo phương thức thanh toán</li><li><b>Chat Zalo</b> với tư vấn, gửi kèm bản tóm tắt</li></ol>
+  return `<h2>Chọn căn</h2><ol class="buoc"><li><b>Xem</b> căn trên sa bàn, mặt bằng tầng hoặc rổ giá</li><li><b>Chọn</b> căn, xem layout và ${coCS() ? 'giá cuối theo phương thức thanh toán' : 'giá'}</li><li><b>Chat Zalo</b> với tư vấn, gửi kèm bản tóm tắt</li></ol>
   ${timNhanh()}
   <div class="zones">${ZONES.filter(z => z.key !== 'all').map(z => `<button class="zone" type="button" data-zone="${z.key}" aria-pressed="${state.zone === z.key}"><span class="dot" style="background:${z.col}"></span><b>${esc(z.name)}</b><span>${esc(z.sub)}${giaPhanKhu(z.key) ? ' · ' + giaPhanKhu(z.key) : ''}</span></button>`).join('')}</div>
   ${DA ? '' : tienIchHtml()}
@@ -2988,7 +2990,7 @@ function canHoHtml(pk) {
     <select data-canloc="${khoa}"><option value="">Tất cả</option>${gt.map(v => `<option value="${esc(v)}"${state[khoa] === v ? ' selected' : ''}>${esc(ten(v))}</option>`).join('')}</select></label>`;
   const opt = btOpt();
   return `<h3 id="roGia">Rổ giá${pk ? ' ' + esc(TEN_KHU_DU[pk]) : ''}</h3>
-  <p class="mute small">${DA && DA.nhanThe && DA.nhanThe.roGia ? esc(DA.nhanThe.roGia) : 'Giá từ đã gồm VAT và kinh phí bảo trì.'} Chạm một căn để xem layout, giá cuối theo từng phương thức và phiếu tính giá.</p>
+  <p class="mute small">${DA && DA.nhanThe && DA.nhanThe.roGia ? esc(DA.nhanThe.roGia) : 'Giá từ đã gồm VAT và kinh phí bảo trì.'} ${coCS() ? 'Chạm một căn để xem layout, giá cuối theo từng phương thức và phiếu tính giá.' : 'Chạm một căn để xem layout, vị trí và diện tích.'}</p>
   ${roHangHtml()}
   ${roCheHtml()}
   ${CAN.can.some(c => c.tinhTrang === 'trong') ? `<p><button type="button" class="chip" data-chitrong="1" aria-pressed="${!!state.chiTrong}">✓ ${DA && DA.nhanThe && DA.nhanThe.chiTrong ? esc(DA.nhanThe.chiTrong) : 'Chỉ căn còn trống'} · ${nf.format(ds.filter(c => c.tinhTrang === 'trong').length)}</button></p>` : ''}
