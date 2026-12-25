@@ -1446,7 +1446,7 @@ function catHienTai() { return region?.plane ? region.plane.z + .02 : vtBat() ? 
 // Mặt bằng khối đế tầng 1 (thương mại dịch vụ) và tầng 2 (văn phòng, sinh hoạt cộng đồng, nhà trẻ) của chủ đầu tư,
 // khớp vào đường bao khối đế (chan-thap.json > khoiDe) bằng phép đồng dạng, khung ảnh theo toạ độ sa bàn (m).
 const DE = DA ? {} : {
-  '1': { anh: 'mb/de-tang-1.webp?v=2.54.0', cao: 5, ten: 'Tầng 1', mo: '29 căn thương mại dịch vụ (TMDV 01–29), sảnh căn hộ và sảnh văn phòng hai toà' },
+  '1': { anh: 'mb/shophouse-tang-1-3d.webp?v=2.141.0', cao: 5, ten: 'Tầng 1', mo: '29 căn thương mại dịch vụ (TMDV 01–29), sảnh căn hộ và sảnh văn phòng hai toà' },
   '2': { anh: 'mb/de-tang-2.webp?v=2.54.0', cao: 10, ten: 'Tầng 2', mo: '16 văn phòng (VP 01–16), hai khu sinh hoạt cộng đồng và nhà trẻ' },
 };
 const DE_KHUNG = [392, 196, 582, 342];
@@ -2692,6 +2692,12 @@ function apDsHtml() {
   </tbody></table>` : '<div class="note">Không có căn nào khớp bộ lọc.</div>'}
   <p><a class="btn block" href="${DU_AN.artisan.bai}" target="_top">Hồ sơ dự án Artisan Park →</a></p>`;
 }
+function shopHtml() {
+  const S = window.NMK_SH; if (!S) return '';
+  const g = (c, v) => (c.m2 * v / 1e9).toFixed(2).replace('.', ',');
+  return `<h3>Giá shophouse, chưa VAT</h3><p class="mute small">Giá min ${S.giaMin / 1e6}, giá max ${S.giaMax / 1e6} triệu/m². Dấu ≈ là diện tích tạm đo. Bấm một căn để mở bản tính.</p>
+  <table style="width:100%;border-collapse:collapse;font-size:13px">${S.can.map(c => { const n = String(c.so).padStart(2, '0'); return `<tr style="border-top:1px solid rgba(128,128,128,.3)"><td style="padding:9px 4px"><a href="../nam-mekong-bang-tinh/?can=${c.toa}.1.TMDV${n}" target="_top" style="color:inherit"><b>TMDV ${n}</b></a> · ${c.toa}</td><td style="padding:9px 4px;text-align:right">${c.tam ? '≈' : ''}${String(c.m2).replace('.', ',')} m²</td><td style="padding:9px 4px;text-align:right;white-space:nowrap">${g(c, S.giaMin)} – ${g(c, S.giaMax)} tỷ</td></tr>`; }).join('')}</table>`;
+}
 function deHtml() {
   const t = state.de, d = DE[t], k = 'tm:tang-' + t;
   return `<p><button class="chip" data-dedong="1">← Hiện đủ khối</button></p><h2>Khối đế · ${d.ten}</h2>
@@ -2699,6 +2705,7 @@ function deHtml() {
   <div class="row"><button class="btn${t === '1' ? ' primary' : ''}" data-detang="1">Tầng 1 · thương mại</button><button class="btn${t === '2' ? ' primary' : ''}" data-detang="2">Tầng 2 · văn phòng</button></div>
   <p class="mute small">Mặt bằng của chủ đầu tư dán trên mặt cắt khối đế, diện tích ghi trên từng căn là diện tích thông thuỷ (DTTT). Bấm đúp để phóng to, kéo để xem các mặt.</p>
   <div class="row"><button class="btn ${inCart(k) ? '' : 'primary'}" data-tmchon="${t}">${inCart(k) ? '✓ Đã chọn để tham vấn · bỏ chọn' : 'Hỏi giá thuê, mua mặt bằng ' + (t === '1' ? 'thương mại' : 'văn phòng')}</button></div>
+  ${t === '1' ? shopHtml() : ''}
   <p><button class="btn block" data-mbtang="3" data-mbkhu="g1">Lên tầng 3 · căn hộ toà G1</button></p>`;
 }
 function moDuAn(id, toa, code, floor) {

@@ -16,7 +16,7 @@
 <div class="hdr">
   <div class="hdr-badge">Nam Mekong Grand Plaza · Bảng Tính Thanh Toán</div>
   <h1>Bảng Tính Phương Thức Thanh Toán</h1>
-  <div class="hdr-sub">Căn hộ · 4 phương thức: Chuẩn điều chỉnh · Vay NH hỗ trợ lãi suất 50% · Thanh toán sớm 70% · Thanh toán sớm 95%<br>Thành phố mới Bình Dương · Tòa G1 &amp; G2 · Chính sách bán hàng họp đại lý 20/11/2026</div>
+  <div class="hdr-sub">Căn hộ và shophouse tầng 1 · 4 phương thức: Chuẩn điều chỉnh · Vay NH hỗ trợ lãi suất 50% · Thanh toán sớm 70% · Thanh toán sớm 95%<br>Thành phố mới Bình Dương · Tòa G1 &amp; G2 · Chính sách bán hàng họp đại lý 20/11/2026</div>
   <div class="div-gold"></div>
 </div>
 
@@ -147,6 +147,7 @@
 <div class="footer-note">Nam Mekong Grand Plaza · Bảng tính phương thức thanh toán · Số liệu theo chính sách bán hàng họp đại lý 20/11/2026</div>
 </div>
 
+<script src="/assets/tools/nam-mekong/shophouse.js?v=2.141.0"></script>
 <script src="/assets/tools/shared/zalo-qr.js?v=2.16.0"></script>
 <script src="/assets/tools/shared/vay-ngan-hang.js?v=2.18.0"></script>
 <script>
@@ -208,6 +209,13 @@ const FO_G2={"3":MB_G2_1,"3A":MB_G2_1,"6":MB_G2_2,"8":MB_G2_2,"10":MB_G2_2,"12":
 const FLOORS={"G1": ["3", "3A", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30"], "G2": ["3", "3A", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30"]};
 const STUDIO_UNITS=new Set(["G1.10.CH01","G1.10.CH02","G1.10.CH17","G1.10.CH24","G1.10.CH27","G1.10.CH28","G1.10.CH29","G1.11.CH01","G1.11.CH02","G1.11.CH17","G1.11.CH24","G1.11.CH27","G1.11.CH28","G1.11.CH29","G1.12.CH01","G1.12.CH02","G1.12.CH17","G1.12.CH24","G1.12.CH27","G1.12.CH28","G1.12.CH29","G1.13.CH01","G1.13.CH02","G1.13.CH17","G1.13.CH24","G1.13.CH27","G1.13.CH28","G1.13.CH29","G1.14.CH01","G1.14.CH02","G1.14.CH17","G1.14.CH24","G1.14.CH27","G1.14.CH28","G1.14.CH29","G1.15.CH01","G1.15.CH02","G1.15.CH17","G1.15.CH24","G1.15.CH27","G1.15.CH28","G1.15.CH29","G1.16.CH01","G1.16.CH02","G1.16.CH17","G1.16.CH24","G1.16.CH27","G1.16.CH28","G1.16.CH29","G1.17.CH01","G1.17.CH02","G1.17.CH17","G1.17.CH24","G1.17.CH27","G1.17.CH28","G1.17.CH29","G1.18.CH01","G1.18.CH02","G1.18.CH17","G1.18.CH24","G1.18.CH27","G1.18.CH28","G1.18.CH29","G1.19.CH01","G1.19.CH02","G1.19.CH17","G1.19.CH24","G1.19.CH27","G1.19.CH28","G1.19.CH29","G1.21.CH01","G1.21.CH02","G1.21.CH17","G1.21.CH24","G1.21.CH27","G1.21.CH28","G1.21.CH29","G1.22.CH01","G1.22.CH02","G1.22.CH17","G1.22.CH24","G1.22.CH27","G1.22.CH28","G1.22.CH29","G1.23.CH01","G1.23.CH02","G1.23.CH17","G1.23.CH24","G1.23.CH27","G1.23.CH28","G1.23.CH29","G1.24.CH01","G1.24.CH02","G1.24.CH17","G1.24.CH24","G1.25.CH01","G1.25.CH02","G1.25.CH17","G1.25.CH24","G1.26.CH01","G1.26.CH02","G1.26.CH17","G1.26.CH24","G1.27.CH01","G1.27.CH02","G1.27.CH17","G1.28.CH01","G1.28.CH02","G1.28.CH17","G1.29.CH01","G1.29.CH02","G1.29.CH17","G1.3.CH01","G1.3.CH02","G1.3.CH27","G1.3.CH28","G1.3.CH29","G1.30.CH01","G1.30.CH02","G1.3A.CH01","G1.3A.CH02","G1.3A.CH27","G1.3A.CH28","G1.3A.CH29","G1.5.CH01","G1.5.CH02","G1.5.CH17","G1.5.CH24","G1.5.CH27","G1.5.CH28","G1.5.CH29","G1.6.CH01","G1.6.CH02","G1.6.CH17","G1.6.CH24","G1.6.CH27","G1.6.CH28","G1.6.CH29","G1.7.CH01","G1.7.CH02","G1.7.CH17","G1.7.CH24","G1.7.CH27","G1.7.CH28","G1.7.CH29","G1.8.CH01","G1.8.CH02","G1.8.CH17","G1.8.CH24","G1.8.CH27","G1.8.CH28","G1.8.CH29","G1.9.CH01","G1.9.CH02","G1.9.CH17","G1.9.CH24","G1.9.CH27","G1.9.CH28","G1.9.CH29","G2.10.CH07","G2.10.CH08","G2.10.CH09","G2.10.CH12","G2.10.CH18","G2.11.CH07","G2.11.CH08","G2.11.CH09","G2.11.CH12","G2.11.CH18","G2.12.CH07","G2.12.CH08","G2.12.CH09","G2.12.CH12","G2.12.CH18","G2.13.CH07","G2.13.CH08","G2.13.CH09","G2.13.CH12","G2.13.CH18","G2.14.CH07","G2.14.CH08","G2.14.CH09","G2.14.CH12","G2.14.CH18","G2.15.CH07","G2.15.CH08","G2.15.CH09","G2.15.CH12","G2.15.CH18","G2.16.CH07","G2.16.CH08","G2.16.CH09","G2.16.CH12","G2.16.CH18","G2.17.CH07","G2.17.CH08","G2.17.CH09","G2.17.CH12","G2.17.CH18","G2.18.CH07","G2.18.CH08","G2.18.CH09","G2.18.CH12","G2.18.CH18","G2.19.CH07","G2.19.CH08","G2.19.CH09","G2.19.CH12","G2.19.CH18","G2.21.CH07","G2.21.CH08","G2.21.CH09","G2.21.CH12","G2.21.CH18","G2.22.CH07","G2.22.CH08","G2.22.CH09","G2.22.CH12","G2.22.CH18","G2.23.CH07","G2.23.CH08","G2.23.CH09","G2.23.CH12","G2.23.CH18","G2.24.CH07","G2.24.CH13","G2.25.CH07","G2.25.CH13","G2.26.CH06","G2.26.CH12","G2.27.CH08","G2.28.CH07","G2.29.CH05","G2.3.CH07","G2.3.CH08","G2.3.CH09","G2.3.CH12","G2.3.CH18","G2.3A.CH07","G2.3A.CH08","G2.3A.CH09","G2.3A.CH12","G2.3A.CH18","G2.5.CH07","G2.5.CH08","G2.5.CH09","G2.5.CH12","G2.5.CH18","G2.6.CH07","G2.6.CH08","G2.6.CH09","G2.6.CH12","G2.6.CH18","G2.7.CH07","G2.7.CH08","G2.7.CH09","G2.7.CH12","G2.7.CH18","G2.8.CH07","G2.8.CH08","G2.8.CH09","G2.8.CH12","G2.8.CH18","G2.9.CH07","G2.9.CH08","G2.9.CH09","G2.9.CH12","G2.9.CH18"]);
 const ONEPN_UNITS=new Set(["G1.3.CH17","G1.3.CH24","G1.3A.CH17","G1.3A.CH24","G2.10.CH21","G2.11.CH21","G2.12.CH21","G2.13.CH21","G2.14.CH21","G2.15.CH21","G2.16.CH21","G2.17.CH21","G2.18.CH21","G2.19.CH21","G2.21.CH21","G2.22.CH21","G2.23.CH21","G2.24.CH16","G2.25.CH16","G2.26.CH15","G2.27.CH11","G2.28.CH10","G2.29.CH08","G2.30.CH05","G2.5.CH21","G2.6.CH21","G2.7.CH21","G2.8.CH21","G2.9.CH21"]);
+
+/* ── SHOPHOUSE TẦNG 1 (dữ liệu: ../nam-mekong/shophouse.js) ── */
+const SH=window.NMK_SH,SHU={};
+SH.can.forEach(c=>{const ch='TMDV'+String(c.so).padStart(2,'0'),k=c.toa+'.1.'+ch;U[k]={t:c.m2};SHU[k]=c;
+  const fo=c.toa==='G1'?FO_G1:FO_G2;(fo['1']=fo['1']||{})[ch]=c.pin;});
+['G1','G2'].forEach(t=>{FLOORS[t].unshift('1');FI[t+'.1']=SH.anh;});
+const isSH=k=>!!SHU[k];
 
 const r=Math.round;
 const fmt=n=>r(n).toLocaleString('vi-VN')+' đ';
@@ -431,6 +439,7 @@ function setPT(i){
 /* ── CHỌN CĂN ── */
 function showLayout(uk){
   const lyW=$('lyW'),lyI=$('lyI'),lyT=$('lyT');
+  if(isSH(uk)){lyI.src='/assets/tools/nam-mekong/shophouse/tmdv-'+uk.slice(-2)+'.webp';lyT.textContent='Mặt bằng shophouse TMDV '+uk.slice(-2);lyW.style.display='flex';return;}
   if(uk&&STUDIO_UNITS.has(uk)){lyI.src=ISTUDIO;lyT.textContent='Mặt bằng căn hộ — Căn Studio';lyW.style.display='flex';}
   else if(uk&&ONEPN_UNITS.has(uk)){lyI.src=I1PN;lyT.textContent='Mặt bằng căn hộ — Căn 1 Ngủ';lyW.style.display='flex';}
   else lyW.style.display='none';
@@ -457,7 +466,7 @@ function oTC(){
   st.tw=$('sT').value;st.fl='';
   const sF=$('sF');sF.innerHTML='<option value="">— Chọn tầng —</option>';
   $('sU').innerHTML='<option value="">— Chọn tầng trước —</option>';
-  if(st.tw)FLOORS[st.tw].forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent='Tầng '+f;sF.appendChild(o);});
+  if(st.tw)FLOORS[st.tw].forEach(f=>{const o=document.createElement('option');o.value=f;o.textContent=f==='1'?'Tầng 1 · Shophouse':'Tầng '+f;sF.appendChild(o);});
   showPlan();clr();
 }
 function oFC(){
@@ -466,18 +475,19 @@ function oFC(){
   showPlan();
   if(st.fl&&st.tw){
     const px=st.tw+'.'+st.fl+'.';
-    Object.keys(U).filter(k=>k.startsWith(px)).sort((a,b)=>parseInt(a.split('.CH')[1])-parseInt(b.split('.CH')[1])).forEach(k=>{
-      const u=U[k],o=document.createElement('option');o.value=k;o.textContent=`${k.split('.')[2]} — TT: ${u.t}m² | TTg: ${u.g}m²`;s.appendChild(o);});
+    Object.keys(U).filter(k=>k.startsWith(px)).sort((a,b)=>parseInt(a.slice(-2))-parseInt(b.slice(-2))).forEach(k=>{
+      const u=U[k],o=document.createElement('option');o.value=k;o.textContent=isSH(k)?`TMDV ${k.slice(-2)} — ${u.t.toLocaleString('vi-VN')} m²`:`${k.split('.')[2]} — TT: ${u.t}m² | TTg: ${u.g}m²`;s.appendChild(o);});
   }
   clr();
 }
 function oUC(){
   const c=$('sU').value;
   if(!c){$('fpM').style.display='none';clr();return}
-  st.key=c;
+  if(isSH(c)!==isSH(st.last||'')&&st.ppm)setPPM(0);
+  st.key=st.last=c;
   const u=U[c],ch=c.split('.')[2];
-  $('xTT').value=u.t+' m²';$('xTG').value=u.g+' m²';
-  $('unit-info').innerHTML=`<b>${st.tw==='G1'?'Tòa G1':'Tòa G2'} · Tầng ${st.fl} · ${ch}</b><br>Thông thủy ${u.t} m² · Tim tường ${u.g} m²`;
+  $('xTT').value=u.t+' m²';$('xTG').value=u.g?u.g+' m²':'—';
+  $('unit-info').innerHTML=`<b>${st.tw==='G1'?'Tòa G1':'Tòa G2'} · Tầng ${st.fl} · ${ch}</b><br>Thông thủy ${u.t} m²`+(u.g?` · Tim tường ${u.g} m²`:SHU[c]?.tam?' (tạm đo trên mặt bằng, chờ xác nhận)':'');
   sM(ch);showLayout(c);recalc();showBand(c);
 }
 
@@ -532,7 +542,7 @@ function pdfDeck(){
   const fp0=$('fpW').style.display!=='none'?$('fpI').src:'';
   const ly=$('lyW').style.display!=='none'?$('lyI').src:'';
   const img=(src,cap,marker)=>src?`<div style="flex:1;min-width:0"><div style="position:relative"><img src="${src}" alt="${esc(cap)}" style="width:100%;max-height:105mm;object-fit:contain;display:block;border:1px solid #dee2e6">${marker?`<div style="position:absolute;left:${mk.style.left};top:${mk.style.top};width:20px;height:20px;border-radius:50%;background:rgba(220,38,38,.85);border:2px solid #fff;transform:translate(-50%,-50%)"></div>`:''}</div><div style="font-size:10px;color:#6c757d;margin-top:3px">${esc(cap)}</div></div>`:'';
-  const kv=[['Tòa / Tầng / Căn',`${tw} · Tầng ${st.fl} · ${st.key.split('.')[2]}`],['DT thông thủy',u.t+' m²'],['DT tim tường',u.g+' m²'],['Đơn giá',fmtS(st.ppm)+' đ/m² (chưa VAT & KPBT)'],['Giá gốc',fmt(R.b)],['Phương thức đang chọn',SC[i].full],['Tổng chiết khấu',`${pc(R.ck)} · - ${fmt(R.k)}`],['Giá bán sau CK (A)',fmt(R.A)],['VAT '+pc(st.vat)+' + KPBT '+pc(st.kpbt),'+ '+fmt(R.V+R.B)],['Tổng giá bán (D)',fmt(R.D)]];
+  const kv=[['Tòa / Tầng / Căn',`${tw} · Tầng ${st.fl} · ${st.key.split('.')[2]}`],['DT thông thủy',u.t+' m²'],['DT tim tường',u.g?u.g+' m²':'—'],['Đơn giá',fmtS(st.ppm)+' đ/m² (chưa VAT & KPBT)'],['Giá gốc',fmt(R.b)],['Phương thức đang chọn',SC[i].full],['Tổng chiết khấu',`${pc(R.ck)} · - ${fmt(R.k)}`],['Giá bán sau CK (A)',fmt(R.A)],['VAT '+pc(st.vat)+' + KPBT '+pc(st.kpbt),'+ '+fmt(R.V+R.B)],['Tổng giá bán (D)',fmt(R.D)]];
   const cover=`<div class="cov"><b>${tw} · Căn ${ch}</b><span>${SC[i].full}${cl?' · Khách hàng: '+esc(cl):''}</span></div>`+
     `<table style="margin-bottom:12px">${kv.map(r_=>`<tr><td style="padding:6px 8px;border-bottom:1px solid #dee2e6;color:#6c757d;width:42%">${r_[0]}</td><td style="padding:6px 8px;border-bottom:1px solid #dee2e6;font-weight:700;color:#0c2340">${r_[1]}</td></tr>`).join('')}</table>`+
     `<div style="display:flex;gap:10px">${img(ly,'Mặt bằng căn hộ')}${img(fp0,'Mặt bằng tầng '+st.fl+' · '+tw,mkOn)}</div>`;
@@ -560,7 +570,7 @@ const t2=n=>n.toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDig
 const aRng=x=>x.a0===x.a1?t2(x.a0):`${t2(x.a0)} – ${t2(x.a1)}`;
 const bgF={l:'',b0:0,b1:0,sel:-1};
 function bgRows(){return BG.map((x,i)=>({...x,i})).filter(x=>(!bgF.l||x.l===bgF.l)&&(!bgF.b0||x.gMax>=bgF.b0)&&(!bgF.b1||x.g<=bgF.b1));}
-function bgUnits(x){return Object.keys(U).filter(k=>U[k].t>=x.a0-BG_TOL&&U[k].t<=x.a1+BG_TOL)
+function bgUnits(x){return Object.keys(U).filter(k=>!isSH(k)&&U[k].t>=x.a0-BG_TOL&&U[k].t<=x.a1+BG_TOL)
   .sort((a,b)=>{const A=a.split('.'),B=b.split('.');return A[0]<B[0]?-1:A[0]>B[0]?1:(parseFloat(A[1])-parseFloat(B[1]))||(parseInt(A[2].slice(2))-parseInt(B[2].slice(2)));});}
 function bgRender(){
   const types=['',...new Set(BG.map(x=>x.l))];
@@ -589,6 +599,13 @@ function bgUse(k,i){
 function showBand(k){
   const el=$('unit-band');
   if(!k||!U[k]){el.style.display='none';el.innerHTML='';return;}
+  if(isSH(k)){
+    const t=U[k].t,b=(l,v)=>`<button class="opt-btn" style="font-size:12px;padding:7px 11px" onclick="setPPM(${v})">${l} · ${v/1e6} tr/m²<br><b>${t2(t*v/1e9)} tỷ</b></button>`;
+    el.style.display='block';
+    el.innerHTML='<div class="inp-note" style="margin-bottom:6px">Hai mức giá shophouse, chưa VAT:</div><div style="display:flex;gap:8px;flex-wrap:wrap">'+b('Giá min',SH.giaMin)+b('Giá max',SH.giaMax)+'</div><div class="inp-note" style="margin-top:8px">Shophouse tạm dùng lịch thanh toán và chiết khấu của căn hộ (20/11/2026), chờ chính sách riêng.</div>';
+    if(!st.ppm)setPPM(SH.giaMin);
+    return;
+  }
   const t=U[k].t,ms=BG.filter(x=>t>=x.a0-BG_TOL&&t<=x.a1+BG_TOL);
   if(!ms.length){el.style.display='block';el.innerHTML='<div class="inp-note">Diện tích căn này nằm ngoài các khoảng của bảng giá theo trục căn; nhập đơn giá theo bảng hàng.</div>';return;}
   el.style.display='block';

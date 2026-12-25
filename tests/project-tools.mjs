@@ -26,7 +26,7 @@ for(const [slug,p] of Object.entries(profiles)){
  for(const href of new Set([...b.rows.map(r=>r.layout),...Object.values(b.plans).map(m=>m.img),...(b.gallery||[]).map(v=>v[1])].filter(Boolean)))assert(existsSync(file(href)),href);
  const d='dist/assets/tools/';
  const stock=p.stock&&json(d+p.stock+'/can-ho.json').can.filter(r=>!p.group||p.group.split(',').includes(r.phanKhu));
- if(stock)assert.deepEqual(b.rows.map(r=>r.ma),stock.map(r=>r.ma),slug);
+ if(stock)assert.deepEqual(b.rows.filter(r=>r.loai!=='Shophouse').map(r=>r.ma),stock.map(r=>r.ma),slug);
  for(const r of b.rows){
   if(r.plan)assert(b.plans[r.plan],slug+r.ma);
   if(r.hit)assert(b.plans[r.plan].shapes.some(([t,n])=>t===r.toa&&n===r.so),slug+r.ma);

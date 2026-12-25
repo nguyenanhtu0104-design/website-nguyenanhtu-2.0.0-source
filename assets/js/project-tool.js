@@ -58,11 +58,12 @@ try{
   if(book.scene){
    $('scene').hidden=false;
    const u=new URL(book.scene,location.origin);
-   if(book.stock)u.hash='can='+encodeURIComponent(r.ma);
+   if(r.scene)u.hash=r.scene;
+   else if(book.stock)u.hash='can='+encodeURIComponent(r.ma);
    else if(slug==='artisan-park')u.hash='ap='+encodeURIComponent(r.ma);
    $('scene').href=u.href;
   }
-  $('stock').href=update('/tim-nha/#'+(book.projectIndex||slug),book.stock?{can:r.ma,hs:slug}:{});
+  $('stock').href=update('/tim-nha/#'+(book.projectIndex||slug),book.stock&&!r.scene?{can:r.ma,hs:slug}:{});
   history.replaceState(history.state,'',update(location.href,fields));
  }
  const coord=(node,attrs)=>{for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);return node};
@@ -124,7 +125,7 @@ try{
   select($('unit'),units.map(u=>[rows.indexOf(u),(u.label||u.ma)+' · '+typeName(u.loai)]),rows.indexOf(r));
   $('unit').onchange=()=>draw(rows[+$('unit').value]);
   const labels=slug==='the-orbis'?['GFA','NSA']:low?['Diện tích sàn','Diện tích đất']:['Tim tường','Thông thủy'];
-  const fields=[r.toa&&!low?'Tháp '+r.toa:'',r.tang&&!low?'Tầng '+r.tang:'',book.typeNames?typeName(r.loai)+(r.mau?' · mẫu '+r.mau:''):r.mau||r.loai,r.g?labels[0]+' '+fmt(r.g)+' m²':'',r.n?labels[1]+' '+fmt(r.n)+' m²':'',r.huong?'Hướng '+r.huong:''].filter(Boolean);
+  const fields=[r.toa&&!low?'Tháp '+r.toa:'',r.tang&&!low?'Tầng '+r.tang:'',book.typeNames?typeName(r.loai)+(r.mau?' · mẫu '+r.mau:''):r.mau||r.loai,r.g?labels[0]+' '+fmt(r.g)+' m²':'',r.n?labels[1]+' '+fmt(r.n)+' m²':'',r.huong?'Hướng '+r.huong:'',r.tam?'diện tích tạm đo, chờ xác nhận':'',r.giaTu?'Giá '+fmt(r.giaTu/1e9)+' – '+fmt(r.giaDen/1e9)+' tỷ, chưa VAT':''].filter(Boolean);
   $('info').replaceChildren(E('b',r.label||r.ma),' · '+fields.join(' · '));
   const plan=plans[r.plan];
   $('plan').querySelector('h2').textContent=low?'Mặt bằng phân lô':'Mặt bằng tầng';

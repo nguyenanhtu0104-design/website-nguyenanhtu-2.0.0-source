@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.141.0 · 25/12/2026 — Nam Mekong Grand Plaza có shophouse tầng 1
+- **Tú giao:** 29 shophouse (TMDV 01–29), hai mức giá 92 và 110 triệu/m² chưa VAT, chỉ tính tầng 1; lịch thanh toán tạm theo căn hộ.
+- **Một nguồn dữ liệu** `assets/tools/nam-mekong/shophouse.js`: bản tính, trang mặt bằng và sa bàn cùng đọc. Bảng giá trong bài và poster (ảnh 16) là bản tĩnh, đổi giá thì làm lại hai chỗ này.
+- **Diện tích:** 24 căn theo nhãn mặt bằng chủ đầu tư; 5 căn (03, 08, 09, 10, 26) nhãn sai hoặc thiếu nên tạm đo trên bản vẽ (`tam: 1`), chờ số chính thức.
+- **Bản tính** thêm "Tầng 1 · Shophouse"; **trang mặt bằng** thêm tầng 1 và layout từng căn; **sa bàn** thay mặt bằng khối đế tầng 1 và thêm bảng giá.
 ## 2.140.0 · 25/12/2026 — Trang Elyse Island có sa bàn 3D, giỏ hàng, mẫu nhà và bản tính
 - **Sa bàn 3D** `elyse-island-sa-ban/`: 333 lô khu B và khu C số hóa từ tổng mặt bằng, khớp ảnh vệ tinh. 7 căn khu B trong rổ ngày 25/12/2026 có giá và phiếu tính giá.
 - **Trang mặt bằng và bản tính:** 2 mẫu nhà khu B, 26 mẫu khu C; lịch chuẩn và lịch vay ngân hàng theo bảng tháng 12/2026.

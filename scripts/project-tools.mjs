@@ -37,6 +37,14 @@ export function catalog(slug,p,json,rd){
      k,gia:c.gia,pt:c.pt,plan:key,hit:!!f?.can.find(a=>a.toa===c.toa&&a.so===c.can),
      layout:img(lay?.anh),caption:lay?.ten,sample:!!lay&&(!exact||lay.kieu==='minh-hoa')});
   }
+  if(slug==='nam-mekong-grand-plaza'){
+   // Shophouse tầng 1: cùng nguồn với bản tính và sa bàn
+   const sh=JSON.parse(rd('assets/tools/nam-mekong/shophouse.js').match(/NMK_SH=([\s\S]*);\s*$/)[1]),key='shophouse-tang-1';
+   const so=c=>'TMDV '+String(c.so).padStart(2,'0');
+   plans[key]={img:sh.anh,title:'Tầng 1 · Shophouse',w:sh.rong,h:sh.cao,shapes:sh.can.map(c=>[c.toa,so(c),c.poly])};
+   for(const c of sh.can)rows.push({ma:c.toa+'.1.'+so(c).replace(' ',''),label:so(c),toa:c.toa,tang:'1',so:so(c),loai:'Shophouse',n:c.m2,tam:c.tam,
+     giaTu:c.m2*sh.giaMin,giaDen:c.m2*sh.giaMax,plan:key,hit:true,layout:'/assets/tools/nam-mekong/shophouse/tmdv-'+so(c).slice(-2)+'.webp',caption:so(c)+' · tầng 1',scene:'de=1'});
+  }
   if(p.projectIndex){
    book.projectIndex=p.projectIndex;
    book.scope='Quỹ đại lý của phân khu này gồm '+rows.length+' mã trong giỏ The Global City. Cần xác nhận lại tình trạng từng căn.';
