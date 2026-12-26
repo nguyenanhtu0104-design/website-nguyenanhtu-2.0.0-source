@@ -2073,5 +2073,112 @@
       "TL": "Biệt thự tứ lập",
       "DL": "Biệt thự đơn lập"
     }
+  },
+  "mt-eastmark-city": {
+    "title": "Số sản phẩm theo loại",
+    "unit": "sản phẩm",
+    "rows": [
+      [
+        "Căn hộ 1+1 phòng ngủ",
+        838
+      ],
+      [
+        "Căn hộ 3 phòng ngủ Duokey",
+        292
+      ],
+      [
+        "Căn hộ 2 phòng ngủ",
+        234
+      ],
+      [
+        "Thương mại dịch vụ",
+        99
+      ],
+      [
+        "Văn phòng",
+        95
+      ],
+      [
+        "Duplex",
+        20
+      ]
+    ],
+    "note": "Tổng 1.578 sản phẩm trong năm tháp: 1.384 căn hộ, 95 văn phòng, 99 căn thương mại. Diện tích thông thủy: 1+1 phòng ngủ 59–61 m², 2 phòng ngủ 66–69 m², 3 phòng ngủ 88–93 m², duplex 126 và 181,7 m².",
+    "price": "348 sản phẩm trong giỏ ngày 26/12/2026. Giá niêm yết đã gồm VAT 10%, chưa gồm phí bảo trì, trước ưu đãi.",
+    "period": "2026-12-26",
+    "prices": [
+      [
+        "1+1 PN · 59–61 m²",
+        3.7,
+        4.17
+      ],
+      [
+        "2 PN · 65,9 m²",
+        4.03,
+        4.31
+      ],
+      [
+        "Duplex · 126–182 m²",
+        7.96,
+        13.19
+      ],
+      [
+        "Văn phòng · 56–116 m²",
+        2.9,
+        5.68
+      ],
+      [
+        "Thương mại · 111–305 m²",
+        9.06,
+        24.44
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Phương thức vay tính cả tiền ngân hàng 60%, người mua tự có 40%. Theo chương trình bán hàng số 05, áp dụng từ 06/05/2026.",
+    "calculator": "mt-eastmark-city",
+    "scene": "mt-eastmark-city-sa-ban/index.html",
+    "stock": "mt-eastmark-city-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-26",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Thanh toán sớm",
+        15,
+        0,
+        80,
+        5
+      ],
+      [
+        "Siêu giãn",
+        25,
+        30,
+        40,
+        5
+      ],
+      [
+        "Vay hỗ trợ lãi",
+        15,
+        0,
+        85,
+        0
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Khi có sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "1BRP": "1+1 phòng ngủ",
+      "2BR": "2 phòng ngủ",
+      "3BRD": "3 phòng ngủ Duokey",
+      "DUP": "Duplex",
+      "VP": "Văn phòng",
+      "SH": "Thương mại dịch vụ"
+    }
   }
 }

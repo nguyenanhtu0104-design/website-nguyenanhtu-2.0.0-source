@@ -1,0 +1,1450 @@
+{
+ "capNhat": "2026-12-26",
+ "khu": {
+  "a": {
+   "ten": "MT Eastmark City · tháp A",
+   "ma": "Chương trình bán hàng số 05, từ 06/05/2026",
+   "tu": "2026-05-06",
+   "tieuDe": "MT EASTMARK CITY",
+   "banTinh": "/assets/tools/mt-eastmark-city-bang-tinh/",
+   "nguon": "Chương trình bán hàng số 05 của chủ đầu tư, áp dụng từ 06/05/2026 cho đến khi có thông báo mới.",
+   "ghiGia": "Giá niêm yết theo giỏ hàng ngày 26/12/2026.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0,
+   "kpbtM2": 1015806,
+   "dotTuKy": true,
+   "hdmbSau": 1,
+   "nhanNha": "2026-05-06",
+   "banGiao": "2026-05-06",
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 18,
+    "den": "2032-12-31",
+    "nhieuLan": false
+   },
+   "nhan": {
+    "ny": "Giá niêm yết gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 26/12/2026",
+    "p0": "Giá niêm yết chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "uuDai": [
+    "Ưu đãi trừ thẳng vào giá chưa VAT: khoản tiền trừ trước, tỷ lệ phần trăm trừ sau, lần lượt từng khoản.",
+    "Miễn phí quản lý 1 năm cho căn 1+1 phòng ngủ, duplex, văn phòng và thương mại dịch vụ.",
+    "Phương thức vay: chủ đầu tư trả thay lãi, tối đa 12% một năm, cho khoản vay 60% giá trị hợp đồng trong 18 tháng, ân hạn gốc cùng thời gian. Số lượng giới hạn.",
+    "Nếu dùng chính căn này thế chấp để vay, cần thanh toán đủ 100% khi ký hợp đồng mua bán, nhà bàn giao sau khi công chứng thế chấp.",
+    "Bản tính lấy một tháng bằng khoảng 30 ngày. Cần xác nhận chương trình còn áp dụng cho căn đang chọn."
+   ],
+   "pttt": [
+    {
+     "id": "som",
+     "btPt": 0,
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong một tháng, giảm 15%",
+     "ck": [
+      {
+       "ten": "Ưu đãi thanh toán sớm",
+       "tyLe": 0.15,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "som",
+     "tom": "Giảm 15% · 15% khi ký, 80% sau một tháng và nhận nhà · 5% khi có sổ"
+    },
+    {
+     "id": "gian",
+     "btPt": 1,
+     "ten": "Siêu giãn",
+     "phu": "Trả dần 21 tháng, nhận nhà tháng thứ 22",
+     "ck": [
+      {
+       "ten": "Gói cho thuê và gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 190000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi phương thức siêu giãn",
+       "tyLe": 0.02,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi theo loại hình sản phẩm",
+       "tyLeLoai": {
+        "DUP": 0.03,
+        "VP": 0.03,
+        "SH": 0.02
+       },
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "gian",
+     "tom": "Giảm 2% đến 5% và gói tiền theo loại · 25% khi ký · 1–2% mỗi tháng · 40% khi nhận nhà"
+    },
+    {
+     "id": "vay",
+     "btPt": 2,
+     "ten": "Vay hỗ trợ lãi",
+     "phu": "Tự có 40%, ngân hàng 60%, hỗ trợ lãi 18 tháng",
+     "ck": [
+      {
+       "ten": "Gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 50000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "vay",
+     "tom": "Tự có 15% khi ký, 25% sau một tháng · ngân hàng 60% · nhận nhà sau một tháng"
+    }
+   ],
+   "tienDo": {
+    "som": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.8,
+      "ngay": 31
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "gian": [
+     {
+      "loai": "dot",
+      "pt": 0.25,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 62
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 92
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 123
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 153
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 184
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 214
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 244
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 275
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 305
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 336
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 366
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 396
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 427
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 457
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 488
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 518
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 549
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 579
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 609
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 640
+     },
+     {
+      "loai": "hdmb",
+      "sau": 670,
+      "ghi": "tháng thứ 22"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngay": 670
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "ngay": 31
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "khi ký hợp đồng mua bán và nhận nhà"
+     }
+    ]
+   }
+  },
+  "e": {
+   "ten": "MT Eastmark City · tháp E",
+   "ma": "Chương trình bán hàng số 05, từ 06/05/2026",
+   "tu": "2026-05-06",
+   "tieuDe": "MT EASTMARK CITY",
+   "banTinh": "/assets/tools/mt-eastmark-city-bang-tinh/",
+   "nguon": "Chương trình bán hàng số 05 của chủ đầu tư, áp dụng từ 06/05/2026 cho đến khi có thông báo mới.",
+   "ghiGia": "Giá niêm yết theo giỏ hàng ngày 26/12/2026.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0,
+   "kpbtM2": 1015806,
+   "dotTuKy": true,
+   "hdmbSau": 1,
+   "nhanNha": "2026-05-06",
+   "banGiao": "2026-05-06",
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 18,
+    "den": "2032-12-31",
+    "nhieuLan": false
+   },
+   "nhan": {
+    "ny": "Giá niêm yết gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 26/12/2026",
+    "p0": "Giá niêm yết chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "uuDai": [
+    "Ưu đãi trừ thẳng vào giá chưa VAT: khoản tiền trừ trước, tỷ lệ phần trăm trừ sau, lần lượt từng khoản.",
+    "Miễn phí quản lý 1 năm cho căn 1+1 phòng ngủ, duplex, văn phòng và thương mại dịch vụ.",
+    "Phương thức vay: chủ đầu tư trả thay lãi, tối đa 12% một năm, cho khoản vay 60% giá trị hợp đồng trong 18 tháng, ân hạn gốc cùng thời gian. Số lượng giới hạn.",
+    "Nếu dùng chính căn này thế chấp để vay, cần thanh toán đủ 100% khi ký hợp đồng mua bán, nhà bàn giao sau khi công chứng thế chấp.",
+    "Bản tính lấy một tháng bằng khoảng 30 ngày. Cần xác nhận chương trình còn áp dụng cho căn đang chọn."
+   ],
+   "pttt": [
+    {
+     "id": "som",
+     "btPt": 0,
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong một tháng, giảm 15%",
+     "ck": [
+      {
+       "ten": "Ưu đãi thanh toán sớm",
+       "tyLe": 0.15,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "som",
+     "tom": "Giảm 15% · 15% khi ký, 80% sau một tháng và nhận nhà · 5% khi có sổ"
+    },
+    {
+     "id": "gian",
+     "btPt": 1,
+     "ten": "Siêu giãn",
+     "phu": "Trả dần 21 tháng, nhận nhà tháng thứ 22",
+     "ck": [
+      {
+       "ten": "Gói cho thuê và gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 190000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi phương thức siêu giãn",
+       "tyLe": 0.02,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi theo loại hình sản phẩm",
+       "tyLeLoai": {
+        "DUP": 0.03,
+        "VP": 0.03,
+        "SH": 0.02
+       },
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "gian",
+     "tom": "Giảm 2% đến 5% và gói tiền theo loại · 25% khi ký · 1–2% mỗi tháng · 40% khi nhận nhà"
+    },
+    {
+     "id": "vay",
+     "btPt": 2,
+     "ten": "Vay hỗ trợ lãi",
+     "phu": "Tự có 40%, ngân hàng 60%, hỗ trợ lãi 18 tháng",
+     "ck": [
+      {
+       "ten": "Gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 50000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "vay",
+     "tom": "Tự có 15% khi ký, 25% sau một tháng · ngân hàng 60% · nhận nhà sau một tháng"
+    }
+   ],
+   "tienDo": {
+    "som": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.8,
+      "ngay": 31
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "gian": [
+     {
+      "loai": "dot",
+      "pt": 0.25,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 62
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 92
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 123
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 153
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 184
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 214
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 244
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 275
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 305
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 336
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 366
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 396
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 427
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 457
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 488
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 518
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 549
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 579
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 609
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 640
+     },
+     {
+      "loai": "hdmb",
+      "sau": 670,
+      "ghi": "tháng thứ 22"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngay": 670
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "ngay": 31
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "khi ký hợp đồng mua bán và nhận nhà"
+     }
+    ]
+   }
+  },
+  "d": {
+   "ten": "MT Eastmark City · tháp D",
+   "ma": "Chương trình bán hàng số 05, từ 06/05/2026",
+   "tu": "2026-05-06",
+   "tieuDe": "MT EASTMARK CITY",
+   "banTinh": "/assets/tools/mt-eastmark-city-bang-tinh/",
+   "nguon": "Chương trình bán hàng số 05 của chủ đầu tư, áp dụng từ 06/05/2026 cho đến khi có thông báo mới.",
+   "ghiGia": "Giá niêm yết theo giỏ hàng ngày 26/12/2026.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0,
+   "kpbtM2": 1015806,
+   "dotTuKy": true,
+   "hdmbSau": 1,
+   "nhanNha": "2026-05-06",
+   "banGiao": "2026-05-06",
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 18,
+    "den": "2032-12-31",
+    "nhieuLan": false
+   },
+   "nhan": {
+    "ny": "Giá niêm yết gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 26/12/2026",
+    "p0": "Giá niêm yết chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "uuDai": [
+    "Ưu đãi trừ thẳng vào giá chưa VAT: khoản tiền trừ trước, tỷ lệ phần trăm trừ sau, lần lượt từng khoản.",
+    "Miễn phí quản lý 1 năm cho căn 1+1 phòng ngủ, duplex, văn phòng và thương mại dịch vụ.",
+    "Phương thức vay: chủ đầu tư trả thay lãi, tối đa 12% một năm, cho khoản vay 60% giá trị hợp đồng trong 18 tháng, ân hạn gốc cùng thời gian. Số lượng giới hạn.",
+    "Nếu dùng chính căn này thế chấp để vay, cần thanh toán đủ 100% khi ký hợp đồng mua bán, nhà bàn giao sau khi công chứng thế chấp.",
+    "Bản tính lấy một tháng bằng khoảng 30 ngày. Cần xác nhận chương trình còn áp dụng cho căn đang chọn."
+   ],
+   "pttt": [
+    {
+     "id": "som",
+     "btPt": 0,
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong một tháng, giảm 15%",
+     "ck": [
+      {
+       "ten": "Ưu đãi thanh toán sớm",
+       "tyLe": 0.15,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "som",
+     "tom": "Giảm 15% · 15% khi ký, 80% sau một tháng và nhận nhà · 5% khi có sổ"
+    },
+    {
+     "id": "gian",
+     "btPt": 1,
+     "ten": "Siêu giãn",
+     "phu": "Trả dần 21 tháng, nhận nhà tháng thứ 22",
+     "ck": [
+      {
+       "ten": "Gói cho thuê và gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 190000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi phương thức siêu giãn",
+       "tyLe": 0.02,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi theo loại hình sản phẩm",
+       "tyLeLoai": {
+        "DUP": 0.03,
+        "VP": 0.03,
+        "SH": 0.02
+       },
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "gian",
+     "tom": "Giảm 2% đến 5% và gói tiền theo loại · 25% khi ký · 1–2% mỗi tháng · 40% khi nhận nhà"
+    },
+    {
+     "id": "vay",
+     "btPt": 2,
+     "ten": "Vay hỗ trợ lãi",
+     "phu": "Tự có 40%, ngân hàng 60%, hỗ trợ lãi 18 tháng",
+     "ck": [
+      {
+       "ten": "Gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 50000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "vay",
+     "tom": "Tự có 15% khi ký, 25% sau một tháng · ngân hàng 60% · nhận nhà sau một tháng"
+    }
+   ],
+   "tienDo": {
+    "som": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.8,
+      "ngay": 31
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "gian": [
+     {
+      "loai": "dot",
+      "pt": 0.25,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 62
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 92
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 123
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 153
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 184
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 214
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 244
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 275
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 305
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 336
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 366
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 396
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 427
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 457
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 488
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 518
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 549
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 579
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 609
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 640
+     },
+     {
+      "loai": "hdmb",
+      "sau": 670,
+      "ghi": "tháng thứ 22"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngay": 670
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "ngay": 31
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "khi ký hợp đồng mua bán và nhận nhà"
+     }
+    ]
+   }
+  },
+  "b": {
+   "ten": "MT Eastmark City · tháp B",
+   "ma": "Chương trình bán hàng số 05, từ 06/05/2026",
+   "tu": "2026-05-06",
+   "tieuDe": "MT EASTMARK CITY",
+   "banTinh": "/assets/tools/mt-eastmark-city-bang-tinh/",
+   "nguon": "Chương trình bán hàng số 05 của chủ đầu tư, áp dụng từ 06/05/2026 cho đến khi có thông báo mới.",
+   "ghiGia": "Giá niêm yết theo giỏ hàng ngày 26/12/2026.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0,
+   "kpbtM2": 1015806,
+   "dotTuKy": true,
+   "hdmbSau": 1,
+   "nhanNha": "2026-05-06",
+   "banGiao": "2026-05-06",
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 18,
+    "den": "2032-12-31",
+    "nhieuLan": false
+   },
+   "nhan": {
+    "ny": "Giá niêm yết gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 26/12/2026",
+    "p0": "Giá niêm yết chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "uuDai": [
+    "Ưu đãi trừ thẳng vào giá chưa VAT: khoản tiền trừ trước, tỷ lệ phần trăm trừ sau, lần lượt từng khoản.",
+    "Miễn phí quản lý 1 năm cho căn 1+1 phòng ngủ, duplex, văn phòng và thương mại dịch vụ.",
+    "Phương thức vay: chủ đầu tư trả thay lãi, tối đa 12% một năm, cho khoản vay 60% giá trị hợp đồng trong 18 tháng, ân hạn gốc cùng thời gian. Số lượng giới hạn.",
+    "Nếu dùng chính căn này thế chấp để vay, cần thanh toán đủ 100% khi ký hợp đồng mua bán, nhà bàn giao sau khi công chứng thế chấp.",
+    "Bản tính lấy một tháng bằng khoảng 30 ngày. Cần xác nhận chương trình còn áp dụng cho căn đang chọn."
+   ],
+   "pttt": [
+    {
+     "id": "som",
+     "btPt": 0,
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong một tháng, giảm 15%",
+     "ck": [
+      {
+       "ten": "Ưu đãi thanh toán sớm",
+       "tyLe": 0.15,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "som",
+     "tom": "Giảm 15% · 15% khi ký, 80% sau một tháng và nhận nhà · 5% khi có sổ"
+    },
+    {
+     "id": "gian",
+     "btPt": 1,
+     "ten": "Siêu giãn",
+     "phu": "Trả dần 21 tháng, nhận nhà tháng thứ 22",
+     "ck": [
+      {
+       "ten": "Gói cho thuê và gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 190000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi phương thức siêu giãn",
+       "tyLe": 0.02,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi theo loại hình sản phẩm",
+       "tyLeLoai": {
+        "DUP": 0.03,
+        "VP": 0.03,
+        "SH": 0.02
+       },
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "gian",
+     "tom": "Giảm 2% đến 5% và gói tiền theo loại · 25% khi ký · 1–2% mỗi tháng · 40% khi nhận nhà"
+    },
+    {
+     "id": "vay",
+     "btPt": 2,
+     "ten": "Vay hỗ trợ lãi",
+     "phu": "Tự có 40%, ngân hàng 60%, hỗ trợ lãi 18 tháng",
+     "ck": [
+      {
+       "ten": "Gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 50000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "vay",
+     "tom": "Tự có 15% khi ký, 25% sau một tháng · ngân hàng 60% · nhận nhà sau một tháng"
+    }
+   ],
+   "tienDo": {
+    "som": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.8,
+      "ngay": 31
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "gian": [
+     {
+      "loai": "dot",
+      "pt": 0.25,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 62
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 92
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 123
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 153
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 184
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 214
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 244
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 275
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 305
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 336
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 366
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 396
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 427
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 457
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 488
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 518
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 549
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 579
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 609
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 640
+     },
+     {
+      "loai": "hdmb",
+      "sau": 670,
+      "ghi": "tháng thứ 22"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngay": 670
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "ngay": 31
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "khi ký hợp đồng mua bán và nhận nhà"
+     }
+    ]
+   }
+  },
+  "c": {
+   "ten": "MT Eastmark City · tháp C",
+   "ma": "Chương trình bán hàng số 05, từ 06/05/2026",
+   "tu": "2026-05-06",
+   "tieuDe": "MT EASTMARK CITY",
+   "banTinh": "/assets/tools/mt-eastmark-city-bang-tinh/",
+   "nguon": "Chương trình bán hàng số 05 của chủ đầu tư, áp dụng từ 06/05/2026 cho đến khi có thông báo mới.",
+   "ghiGia": "Giá niêm yết theo giỏ hàng ngày 26/12/2026.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0,
+   "kpbtM2": 1015806,
+   "dotTuKy": true,
+   "hdmbSau": 1,
+   "nhanNha": "2026-05-06",
+   "banGiao": "2026-05-06",
+   "htls": {
+    "tyLeVay": 0.6,
+    "thang": 18,
+    "den": "2032-12-31",
+    "nhieuLan": false
+   },
+   "nhan": {
+    "ny": "Giá niêm yết gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 26/12/2026",
+    "p0": "Giá niêm yết chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "uuDai": [
+    "Ưu đãi trừ thẳng vào giá chưa VAT: khoản tiền trừ trước, tỷ lệ phần trăm trừ sau, lần lượt từng khoản.",
+    "Miễn phí quản lý 1 năm cho căn 1+1 phòng ngủ, duplex, văn phòng và thương mại dịch vụ.",
+    "Phương thức vay: chủ đầu tư trả thay lãi, tối đa 12% một năm, cho khoản vay 60% giá trị hợp đồng trong 18 tháng, ân hạn gốc cùng thời gian. Số lượng giới hạn.",
+    "Nếu dùng chính căn này thế chấp để vay, cần thanh toán đủ 100% khi ký hợp đồng mua bán, nhà bàn giao sau khi công chứng thế chấp.",
+    "Bản tính lấy một tháng bằng khoảng 30 ngày. Cần xác nhận chương trình còn áp dụng cho căn đang chọn."
+   ],
+   "pttt": [
+    {
+     "id": "som",
+     "btPt": 0,
+     "ten": "Thanh toán sớm",
+     "phu": "95% trong một tháng, giảm 15%",
+     "ck": [
+      {
+       "ten": "Ưu đãi thanh toán sớm",
+       "tyLe": 0.15,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "som",
+     "tom": "Giảm 15% · 15% khi ký, 80% sau một tháng và nhận nhà · 5% khi có sổ"
+    },
+    {
+     "id": "gian",
+     "btPt": 1,
+     "ten": "Siêu giãn",
+     "phu": "Trả dần 21 tháng, nhận nhà tháng thứ 22",
+     "ck": [
+      {
+       "ten": "Gói cho thuê và gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 190000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi phương thức siêu giãn",
+       "tyLe": 0.02,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Ưu đãi theo loại hình sản phẩm",
+       "tyLeLoai": {
+        "DUP": 0.03,
+        "VP": 0.03,
+        "SH": 0.02
+       },
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "gian",
+     "tom": "Giảm 2% đến 5% và gói tiền theo loại · 25% khi ký · 1–2% mỗi tháng · 40% khi nhận nhà"
+    },
+    {
+     "id": "vay",
+     "btPt": 2,
+     "ten": "Vay hỗ trợ lãi",
+     "phu": "Tự có 40%, ngân hàng 60%, hỗ trợ lãi 18 tháng",
+     "ck": [
+      {
+       "ten": "Gói hỗ trợ căn 1+1 phòng ngủ",
+       "soLoai": {
+        "1BRP": 50000000
+       },
+       "an0": true,
+       "luc": "HĐĐC"
+      },
+      {
+       "ten": "Gói hỗ trợ vận hành thương mại 600.000 đ/m²",
+       "soM2": {
+        "SH": 600000
+       },
+       "toiDa": 182000000,
+       "luc": "HĐĐC"
+      }
+     ],
+     "tienDo": "vay",
+     "tom": "Tự có 15% khi ký, 25% sau một tháng · ngân hàng 60% · nhận nhà sau một tháng"
+    }
+   ],
+   "tienDo": {
+    "som": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.8,
+      "ngay": 31
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "gian": [
+     {
+      "loai": "dot",
+      "pt": 0.25,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 62
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 92
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 123
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 153
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 184
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 214
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 244
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 275
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 305
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 336
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 366
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 396
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 427
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 457
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 488
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 518
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 549
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 579
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 609
+     },
+     {
+      "loai": "dot",
+      "pt": 0.02,
+      "ngay": 640
+     },
+     {
+      "loai": "hdmb",
+      "sau": 670,
+      "ghi": "tháng thứ 22"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.4,
+      "ngay": 670
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "vay": [
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 31,
+      "ghi": "trong một tháng"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "ngay": 31
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.6,
+      "theo": "banGiao",
+      "ghi": "khi ký hợp đồng mua bán và nhận nhà"
+     }
+    ]
+   }
+  }
+ }
+}

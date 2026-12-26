@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.146.0 · 26/12/2026 — Trang MT Eastmark City có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `mt-eastmark-city-sa-ban/`: đủ 1.578 căn hộ, văn phòng, thương mại của năm tháp theo mặt bằng từng tầng, khớp mái tháp trên ảnh vệ tinh; 348 sản phẩm trong giỏ ngày 26/12/2026 có giá.
+- **Trang mặt bằng và bản tính:** tám mẫu căn hộ, ba phương thức thanh toán. Bản tính thêm hai cách tính: phí bảo trì theo m² thông thủy và ưu đãi theo m² có mức trần; kết quả các dự án khác không đổi.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; sửa tên chủ đầu tư và vị trí ghi sai (Masterise, Long Bình) thành Điền Phúc Thành, Long Trường. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.145.0 · 26/12/2026 — Trang mới Gladia by The Waters có sa bàn 3D, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `gladia-by-the-waters-sa-ban/`: đủ 226 căn ba phân khu số hóa từ tổng mặt bằng, khớp đường nội khu và mái nhà trên ảnh vệ tinh; 20 căn trong giỏ ngày 26/12/2026 có giá gồm VAT.
 - **Trang mặt bằng và bản tính:** tám bản vẽ mẫu nhà, ba phương thức thanh toán. Hoàn tiền 8% trừ vào tiền thanh toán, giá hợp đồng và VAT giữ nguyên.

@@ -193,7 +193,7 @@ try{
   springBox.remove();picks.remove();
   const pol=policies[r.k],date=$('date').value;
   if(!pol){note('Chưa có chính sách theo mã này.');return}
-  $('cost').textContent=pol.vatKpbt===1?'Giá gồm VAT (đồng)':'Giá gồm VAT và bảo trì (đồng)';
+  $('cost').textContent=pol.vatKpbt===1||pol.kpbtM2?'Giá gồm VAT (đồng)':'Giá gồm VAT và bảo trì (đồng)';
   priceNote.textContent=(pol.ma||pol.ten)+' · '+(r.gia?'Giá nguồn '+money(r.gia)+' ngày '+day(book.date)+'. ':'Chưa có giá cho mã này. ')+
     'Bản tính tham khảo theo hồ sơ đã lưu. Cần xác nhận lại điều kiện áp dụng.';
   const extra=pol.xuan2027;
@@ -221,7 +221,7 @@ try{
   if(!(value>0)||!Number.isSafeInteger(value)){note('Nhập giá bán bằng đồng để xem các phương thức.');return}
   if(!r.pt?.length&&book.stock==='salacia-villas-sa-ban'){note('Chưa xác nhận phương thức được áp dụng cho mã này.');return}
   if(!$('interest').value||!$('years').value||!$('interest').checkValidity()||!$('years').checkValidity()){note('Kiểm tra lại lãi suất và thời hạn vay.');return}
-  const opt={ngayKy:date,laiSau:+$('interest').value,namVay:+$('years').value};
+  const opt={ngayKy:date,laiSau:+$('interest').value,namVay:+$('years').value,dienTich:r.n};
   const options=BanTinh.ptttHieuLuc(pol,date).filter(p=>!r.pt||r.pt.includes(p.id)).map(p=>BanTinh.phieu(value,r.loai,pol,cuts.length?{...p,ck:[...extraCuts(p),...(p.ck||[])]}:extra&&spring.checked?{...p,ck:[...(p.ck||[]),extra]}:p,opt));
   if(!options.length){note('Không có phương thức phù hợp với mã và ngày đã chọn.');return}
   const chosen=options.find(x=>x.pttt.id===method)||options[0];method=chosen.pttt.id;context();

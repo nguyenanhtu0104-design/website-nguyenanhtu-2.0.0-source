@@ -523,5 +523,16 @@
     "updatedAt": "2026-12-26",
     "snapshotDate": "2026-12-26",
     "ghiChu": "Sa bàn đủ 226 căn thấp tầng theo tổng mặt bằng của chủ đầu tư; 20 căn trong giỏ ngày 26/12/2026 có giá gồm VAT."
+  },
+  "mt-eastmark-city": {
+    "saBan": "mt-eastmark-city-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 348,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-26",
+    "snapshotDate": "2026-12-26",
+    "ghiChu": "Sa bàn riêng: đủ 1.578 sản phẩm năm tháp theo mặt bằng từng tầng của chủ đầu tư; 348 sản phẩm trong giỏ ngày 26/12/2026 có giá gồm VAT, chưa gồm phí bảo trì."
   }
 }

@@ -1739,12 +1739,12 @@ function soDoViTri(o) {
 const btOpt = () => ({ ngayKy: state.bt.ngayKy || BT.homNay(), tyLeVay: state.bt.tyLeVay, laiSau: state.bt.laiSau, namVay: state.bt.namVay });
 function phieuCan(o, p, opt = btOpt()) {
   const pol = chinhSach(o.cs || o.khu); if (!pol || !o.k || !o.k.gia || !p) return null;
-  return BT.phieu(o.k.gia, o.loai, pol, p, o.khongVat ? { ...opt, khongVat: o.khongVat } : opt);
+  return BT.phieu(o.k.gia, o.loai, pol, p, { ...opt, khongVat: o.khongVat, dienTich: o.thongThuy });
 }
 // Giá cuối mọi phương thức còn hiệu lực của một căn (dùng ở thẻ căn, rổ giá, phiếu tham vấn)
 function giaCuoi(o, opt = btOpt()) {
   const pol = chinhSach(o.cs || o.khu); if (!pol || !o.k || !o.k.gia) return [];
-  const op = o.khongVat ? { ...opt, khongVat: o.khongVat } : opt;   // nhà phố: tiền sử dụng đất không chịu VAT
+  const op = { ...opt, khongVat: o.khongVat, dienTich: o.thongThuy };   // nhà phố: tiền sử dụng đất không chịu VAT
   return BT.ptttHieuLuc(pol, opt.ngayKy).filter(p => !o.ptDuoc || o.ptDuoc.includes(p.id)).map(p => ({ p, ph: BT.phieu(o.k.gia, o.loai, pol, p, op) }));
 }
 function goiBanTinh(o, ph) {
@@ -1834,7 +1834,7 @@ function phieuHtml(o, pol, p, ph) {
       ${dong(N.tang ? (pol.vatKpbt === 1 ? 7 : 8) : 6, N.p0, p.heSoGia ? esc(p.heSoTen || 'giá riêng của phương thức') : N.p0Phu, soVN(g.P0))}
       ${ck}
       ${dong(N.tang ? 9 : 7, N.p, '', soVN(g.P), 'b')}
-      ${pol.vat === 0 ? '' : dong('', 'Thuế VAT (tạm tính)', N.vatPhu, soVN(g.V))}${pol.kpbt || pol.kpbtCo ? dong('', 'Kinh phí bảo trì' + (pol.kpbtCo ? '' : ' (tạm tính)'), N.kpbtPhu || '2% giá sau chiết khấu', soVN(g.K)) : ''}
+      ${pol.vat === 0 ? '' : dong('', 'Thuế VAT (tạm tính)', N.vatPhu, soVN(g.V))}${pol.kpbt || pol.kpbtCo || pol.kpbtM2 ? dong('', 'Kinh phí bảo trì' + (pol.kpbtCo ? '' : ' (tạm tính)'), N.kpbtPhu || (pol.kpbtM2 ? soVN(pol.kpbtM2) + ' đ/m² thông thủy' : '2% giá sau chiết khấu'), soVN(g.K)) : ''}
       ${g.TT ? dong('', esc(p.ckThanhToanTen || 'Chiết khấu trừ vào tiền thanh toán'), 'mức ' + ptVN(p.ckThanhToan) + ' trên giá chưa VAT, giá hợp đồng không đổi', '−' + soVN(g.TT), 'ck') : ''}
       ${dong(N.tang ? 10 : 8, 'Tổng giá trị khách hàng phải thanh toán', N.tPhu, soVN(g.T), 'tong')}
     </tbody></table>

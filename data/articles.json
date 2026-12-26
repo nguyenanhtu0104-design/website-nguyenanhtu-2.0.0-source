@@ -5190,35 +5190,57 @@
   {
     "id": "mt_eastmark",
     "slug": "mt-eastmark-city",
-    "status": "stub",
+    "status": "published",
     "title": "MT Eastmark City",
-    "subtitle": "Masterise · ICD · Long Bình",
+    "subtitle": "Điền Phúc Thành · 1.384 căn hộ, đã bàn giao",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "vung-khcn-hcm-ii-hub-icd",
     "tags": [
       "du-an-chon-loc",
       "vung-khcn-hcm-ii-hub-icd",
-      "dang-cap-nhat"
+      "can-ho"
     ],
-    "description": "Phân tích chi tiết về dự án 🏢 MT Eastmark City đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "MT Eastmark City: 1.384 căn hộ đã bàn giao cạnh Vành đai 3, 348 sản phẩm có giá, mặt bằng từng tầng, layout, bản tính và sa bàn 3D từng căn.",
+    "thumbnail": "mt-eastmark-city/01",
+    "heroImage": "mt-eastmark-city/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-26",
     "author": "nguyen-anh-tu",
     "content": "content/articles/mt-eastmark-city.html",
-    "relatedArticles": [],
-    "seoTitle": "MT Eastmark City — Masterise · ICD · Long Bình",
-    "seoDescription": "Phân tích chi tiết về dự án 🏢 MT Eastmark City đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "gladia-khang-dien-keppel-land",
+      "imperia-sensa-park",
+      "eaton-park"
+    ],
+    "seoTitle": "MT Eastmark City: Giá Bán, Mặt Bằng, Layout 2026",
+    "seoDescription": "MT Eastmark City: 1.384 căn hộ đã bàn giao cạnh Vành đai 3, 348 sản phẩm có giá, mặt bằng từng tầng, layout, bản tính và sa bàn 3D từng căn.",
     "ogImage": "assets/images/og/mt-eastmark-city.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "🏢 MT Eastmark City Masterise · ICD · Long Bình 🏢 MT Eastmark City — Masterise · ICD · Long Bình🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🏢 MT Eastmark City đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "MT Eastmark City Eastmark City Điền Phúc Thành Long Trường Trường Lưu Lò Lu Vành đai 3 Quận 9 Thủ Đức tháp A B C D E 1+1PN 2PN 3PN Duokey duplex văn phòng shophouse thương mại giá bán giỏ hàng layout thanh toán sa bàn 3D",
     "legacy": {
       "source": "v57",
       "panelId": "mt_eastmark"
-    }
+    },
+    "facts": [
+      {
+        "n": "1.384",
+        "l": "căn hộ · 348 sản phẩm đang mở bán"
+      },
+      {
+        "n": "5 tháp",
+        "l": "16–22 tầng · cạnh Vành đai 3"
+      },
+      {
+        "n": "từ 3,7 tỷ",
+        "l": "căn 1+1PN gồm VAT · giỏ 26/12/2026"
+      },
+      {
+        "n": "Đã bàn giao",
+        "l": "nghiệm thu 10/2024"
+      }
+    ]
   },
   {
     "id": "nam_mekong",
