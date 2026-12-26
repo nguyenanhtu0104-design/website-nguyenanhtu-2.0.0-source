@@ -1678,5 +1678,96 @@
       "PV": "Park Villa · đơn lập",
       "GR": "Grand Villa · đơn lập"
     }
+  },
+  "the-aspira": {
+    "title": "Số căn hộ theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "1 phòng ngủ",
+        140
+      ],
+      [
+        "1 phòng ngủ+",
+        84
+      ],
+      [
+        "2 phòng ngủ",
+        840
+      ],
+      [
+        "2 phòng ngủ+",
+        140
+      ]
+    ],
+    "note": "Tổng 1.204 căn hộ, chưa kể 8 căn thương mại. Diện tích thông thủy: 1 phòng ngủ 35–37 m², 1 phòng ngủ+ 49–51 m², 2 phòng ngủ 58–62 m², 2 phòng ngủ+ 72–76 m².",
+    "price": "Chưa có giá từng căn đang mở bán. Khi dùng bản tính, nhập giá trước ưu đãi đã gồm VAT 10% và phí bảo trì 2%. Nếu có giá chưa VAT thì nhân 1,12 rồi nhập.",
+    "period": "2026-11-30",
+    "mark": "Tỷ lệ trên giá gồm VAT. Phương thức vay tính cả tiền ngân hàng: 75% khi vốn tự có 25%, 70% khi vốn tự có 30%. An Toàn và An Cư: 50% cuối gồm 25% chia năm đợt trong 5 tháng sau bàn giao và 25% khi có sổ.",
+    "calculator": "the-aspira",
+    "scene": "the-aspira-sa-ban/index.html",
+    "stock": "the-aspira-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-26",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "An Tâm",
+        10,
+        28,
+        57,
+        5
+      ],
+      [
+        "An Toàn",
+        10,
+        20,
+        20,
+        50
+      ],
+      [
+        "An Cư",
+        10,
+        20,
+        20,
+        50
+      ],
+      [
+        "Nhanh 70%",
+        10,
+        60,
+        25,
+        5
+      ],
+      [
+        "Vay, vốn tự có 25%",
+        10,
+        60,
+        25,
+        5
+      ],
+      [
+        "Vay, vốn tự có 30%",
+        10,
+        60,
+        25,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Sau nhận nhà, khi có sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "1BR": "1 phòng ngủ",
+      "1BRP": "1 phòng ngủ+",
+      "2BR": "2 phòng ngủ",
+      "2BRP": "2 phòng ngủ+"
+    }
   }
 }

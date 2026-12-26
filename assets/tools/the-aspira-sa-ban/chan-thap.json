@@ -1,0 +1,23 @@
+{
+ "nguon": "Khối tháp dựng từ đường bao từng căn trên mặt bằng tầng của chủ đầu tư, tỷ lệ khóa theo tổng diện tích tim tường tháp Moonara. Vị trí khớp mái và chân hai tháp đang xây trên ảnh vệ tinh, đối chiếu tường rào công trường. Sai lệch ước khoảng 2–4 m. Khối đế lấy theo mặt bằng tầng trệt; chiều cao từng tầng chia đều theo chiều cao công trình 98,8 m.",
+ "khoi": {
+  "a": {
+   "tam": [
+    451.36,
+    277.15
+   ],
+   "rong": 83.7,
+   "cao": 33.98,
+   "xoay": -18.6
+  },
+  "b": {
+   "tam": [
+    522.0,
+    277.73
+   ],
+   "rong": 49.63,
+   "cao": 55.15,
+   "xoay": -18.6
+  }
+ }
+}

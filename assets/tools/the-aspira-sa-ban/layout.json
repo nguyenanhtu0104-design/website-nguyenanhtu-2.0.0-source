@@ -1,0 +1,334 @@
+{
+ "nguon": "Phối cảnh mặt bằng từng mẫu căn của chủ đầu tư. Nội thất trang trí mang tính minh họa.",
+ "khu": {
+  "a": [
+   {
+    "id": "a1",
+    "loai": "1BR",
+    "mau": [
+     "A1"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1",
+    "timTuong": null,
+    "thongThuy": 36.4,
+    "anh": "layout/a1.webp?v=2.142.0",
+    "w": 1094,
+    "h": 686
+   },
+   {
+    "id": "a1-1",
+    "loai": "1BR",
+    "mau": [
+     "A1-1"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1-1",
+    "timTuong": null,
+    "thongThuy": 35.4,
+    "anh": "layout/a1-1.webp?v=2.142.0",
+    "w": 1059,
+    "h": 721
+   },
+   {
+    "id": "a2",
+    "loai": "1BR",
+    "mau": [
+     "A2"
+    ],
+    "ten": "1 phòng ngủ · mẫu A2",
+    "timTuong": null,
+    "thongThuy": 35.1,
+    "anh": "layout/a2.webp?v=2.142.0",
+    "w": 977,
+    "h": 750
+   },
+   {
+    "id": "a3",
+    "loai": "1BRP",
+    "mau": [
+     "A3"
+    ],
+    "ten": "1 phòng ngủ+ · mẫu A3",
+    "timTuong": null,
+    "thongThuy": 49.1,
+    "anh": "layout/a3.webp?v=2.142.0",
+    "w": 888,
+    "h": 709
+   },
+   {
+    "id": "b1",
+    "loai": "2BR",
+    "mau": [
+     "B1"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1",
+    "timTuong": null,
+    "thongThuy": 60.7,
+    "anh": "layout/b1.webp?v=2.142.0",
+    "w": 875,
+    "h": 724
+   },
+   {
+    "id": "b1-1",
+    "loai": "2BR",
+    "mau": [
+     "B1-1"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1-1",
+    "timTuong": null,
+    "thongThuy": 60.8,
+    "anh": "layout/b1-1.webp?v=2.142.0",
+    "w": 875,
+    "h": 724
+   },
+   {
+    "id": "b1-2",
+    "loai": "2BR",
+    "mau": [
+     "B1-2"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1-2",
+    "timTuong": null,
+    "thongThuy": 58.9,
+    "anh": "layout/b1-2.webp?v=2.142.0",
+    "w": 875,
+    "h": 724
+   },
+   {
+    "id": "b3",
+    "loai": "2BR",
+    "mau": [
+     "B3"
+    ],
+    "ten": "2 phòng ngủ · mẫu B3",
+    "timTuong": null,
+    "thongThuy": 61.1,
+    "anh": "layout/b3.webp?v=2.142.0",
+    "w": 783,
+    "h": 699
+   },
+   {
+    "id": "b3-1",
+    "loai": "2BR",
+    "mau": [
+     "B3-1"
+    ],
+    "ten": "2 phòng ngủ · mẫu B3-1",
+    "timTuong": null,
+    "thongThuy": 59.0,
+    "anh": "layout/b3-1.webp?v=2.142.0",
+    "w": 782,
+    "h": 699
+   },
+   {
+    "id": "b4",
+    "loai": "2BR",
+    "mau": [
+     "B4"
+    ],
+    "ten": "2 phòng ngủ · mẫu B4",
+    "timTuong": null,
+    "thongThuy": 59.8,
+    "anh": "layout/b4.webp?v=2.142.0",
+    "w": 905,
+    "h": 691
+   },
+   {
+    "id": "c1",
+    "loai": "2BRP",
+    "mau": [
+     "C1"
+    ],
+    "ten": "2 phòng ngủ+ · mẫu C1",
+    "timTuong": null,
+    "thongThuy": 75.6,
+    "anh": "layout/c1.webp?v=2.142.0",
+    "w": 948,
+    "h": 762
+   },
+   {
+    "id": "c2",
+    "loai": "2BRP",
+    "mau": [
+     "C2"
+    ],
+    "ten": "2 phòng ngủ+ · mẫu C2",
+    "timTuong": null,
+    "thongThuy": 73.0,
+    "anh": "layout/c2.webp?v=2.142.0",
+    "w": 877,
+    "h": 792
+   },
+   {
+    "id": "c3",
+    "loai": "2BRP",
+    "mau": [
+     "C3"
+    ],
+    "ten": "2 phòng ngủ+ · mẫu C3",
+    "timTuong": null,
+    "thongThuy": 72.4,
+    "anh": "layout/c3.webp?v=2.142.0",
+    "w": 882,
+    "h": 756
+   },
+   {
+    "id": "c3-1",
+    "loai": "2BRP",
+    "mau": [
+     "C3-1"
+    ],
+    "ten": "2 phòng ngủ+ · mẫu C3-1",
+    "timTuong": null,
+    "thongThuy": 71.9,
+    "anh": "layout/c3-1.webp?v=2.142.0",
+    "w": 882,
+    "h": 756
+   }
+  ],
+  "b": [
+   {
+    "id": "a1",
+    "loai": "1BR",
+    "mau": [
+     "A1"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1",
+    "timTuong": 42.0,
+    "thongThuy": 36.5,
+    "anh": "layout/a1.webp?v=2.142.0",
+    "w": 1094,
+    "h": 686
+   },
+   {
+    "id": "a3-1",
+    "loai": "1BRP",
+    "mau": [
+     "A3-1"
+    ],
+    "ten": "1 phòng ngủ+ · mẫu A3-1",
+    "timTuong": 56.6,
+    "thongThuy": 51.1,
+    "anh": "layout/a3-1.webp?v=2.142.0",
+    "w": 888,
+    "h": 709
+   },
+   {
+    "id": "b1",
+    "loai": "2BR",
+    "mau": [
+     "B1"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1",
+    "timTuong": 66.8,
+    "thongThuy": 60.6,
+    "anh": "layout/b1.webp?v=2.142.0",
+    "w": 875,
+    "h": 724
+   },
+   {
+    "id": "b1-3",
+    "loai": "2BR",
+    "mau": [
+     "B1-3"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1-3",
+    "timTuong": 65.2,
+    "thongThuy": 58.7,
+    "anh": "layout/b1-3.webp?v=2.142.0",
+    "w": 876,
+    "h": 752
+   },
+   {
+    "id": "b2",
+    "loai": "2BR",
+    "mau": [
+     "B2"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2",
+    "timTuong": 66.2,
+    "thongThuy": 58.3,
+    "anh": "layout/b2.webp?v=2.142.0",
+    "w": 973,
+    "h": 742
+   },
+   {
+    "id": "b3",
+    "loai": "2BR",
+    "mau": [
+     "B3"
+    ],
+    "ten": "2 phòng ngủ · mẫu B3",
+    "timTuong": 67.7,
+    "thongThuy": 61.2,
+    "anh": "layout/b3.webp?v=2.142.0",
+    "w": 783,
+    "h": 699
+   },
+   {
+    "id": "b3-2",
+    "loai": "2BR",
+    "mau": [
+     "B3-2"
+    ],
+    "ten": "2 phòng ngủ · mẫu B3-2",
+    "timTuong": 68.7,
+    "thongThuy": 61.0,
+    "anh": "layout/b3-2.webp?v=2.142.0",
+    "w": 783,
+    "h": 699
+   },
+   {
+    "id": "b3-3",
+    "loai": "2BR",
+    "mau": [
+     "B3-3"
+    ],
+    "ten": "2 phòng ngủ · mẫu B3-3",
+    "timTuong": 64.3,
+    "thongThuy": 58.1,
+    "anh": "layout/b3-3.webp?v=2.142.0",
+    "w": 783,
+    "h": 699
+   },
+   {
+    "id": "b3-4",
+    "loai": "2BR",
+    "mau": [
+     "B3-4"
+    ],
+    "ten": "2 phòng ngủ · mẫu B3-4",
+    "timTuong": 65.2,
+    "thongThuy": 58.8,
+    "anh": "layout/b3-4.webp?v=2.142.0",
+    "w": 783,
+    "h": 699
+   },
+   {
+    "id": "b4-1",
+    "loai": "2BR",
+    "mau": [
+     "B4-1"
+    ],
+    "ten": "2 phòng ngủ · mẫu B4-1",
+    "timTuong": 69.4,
+    "thongThuy": 62.3,
+    "anh": "layout/b4-1.webp?v=2.142.0",
+    "w": 918,
+    "h": 691
+   },
+   {
+    "id": "c2-1",
+    "loai": "2BRP",
+    "mau": [
+     "C2-1"
+    ],
+    "ten": "2 phòng ngủ+ · mẫu C2-1",
+    "timTuong": 83.7,
+    "thongThuy": 75.6,
+    "anh": "layout/c2-1.webp?v=2.142.0",
+    "w": 877,
+    "h": 790
+   }
+  ]
+ }
+}

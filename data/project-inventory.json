@@ -483,5 +483,16 @@
     "updatedAt": "2026-12-25",
     "snapshotDate": "2026-12-25",
     "ghiChu": "Sa bàn 333 căn khu B và khu C theo tổng mặt bằng; 7 căn khu B đang mở bán ngày 25/12/2026 có giá và phiếu tính giá."
+  },
+  "the-aspira": {
+    "saBan": "the-aspira-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null,
+    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: đủ 1.204 căn hai tháp theo mặt bằng tầng 3 và tầng 4–30 của chủ đầu tư. Chưa có giá và tình trạng từng căn nên không thắp sáng."
   }
 }

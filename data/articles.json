@@ -2320,35 +2320,58 @@
   {
     "id": "the_aspira",
     "slug": "the-aspira",
-    "status": "stub",
+    "status": "published",
     "title": "The Aspira",
-    "subtitle": "Trục Mỹ Phước – Tân Vạn · Đang cập nhật",
+    "subtitle": "Phúc An Gia · Tân Đông Hiệp · 1.204 căn hộ",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "truc-my-phuoc-tan-van",
     "tags": [
       "du-an-chon-loc",
       "truc-my-phuoc-tan-van",
-      "dang-cap-nhat"
+      "phuc-an-gia",
+      "can-ho"
     ],
-    "description": "Phân tích chi tiết về dự án The Aspira đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "The Aspira tại Tân Đông Hiệp: 1.204 căn hộ, hai tháp 30 tầng, pháp lý, sáu phương thức thanh toán, mặt bằng, layout và sa bàn 3D từng căn.",
+    "thumbnail": "the-aspira/01",
+    "heroImage": "the-aspira/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-26",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-aspira.html",
-    "relatedArticles": [],
-    "seoTitle": "The Aspira — Trục Mỹ Phước – Tân Vạn",
-    "seoDescription": "Phân tích chi tiết về dự án The Aspira đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "truc-my-phuoc-tan-van",
+      "setia-edenia",
+      "skysolis"
+    ],
+    "seoTitle": "The Aspira Dĩ An: Pháp Lý, Mặt Bằng, Thanh Toán 2026",
+    "seoDescription": "The Aspira tại Tân Đông Hiệp: 1.204 căn hộ, hai tháp 30 tầng, pháp lý, sáu phương thức thanh toán, mặt bằng, layout và sa bàn 3D từng căn.",
     "ogImage": "assets/images/og/the-aspira.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "The Aspira Trục Mỹ Phước – Tân Vạn",
+    "searchKeywords": "The Aspira Chung cư Tân Bình Phúc An Gia Sài Gòn High Rise SGHR Tân Đông Hiệp Dĩ An Bình Dương Nguyễn Thị Minh Khai Mỹ Phước Tân Vạn Sunara Moonara 1PN 1PN+ 2PN 2PN+ studio giá bán pháp lý An Tâm An Toàn An Cư hỗ trợ lãi suất metro số 1 nối dài ga S12 S13 DECOFI CBRE sa bàn 3D",
     "legacy": {
       "source": "v57",
       "panelId": "the_aspira"
-    }
+    },
+    "facts": [
+      {
+        "n": "1.204",
+        "l": "căn hộ · 8 căn thương mại"
+      },
+      {
+        "n": "2 tháp",
+        "l": "30 tầng · 2 hầm"
+      },
+      {
+        "n": "9.372",
+        "l": "m² đất · mật độ 46,49%"
+      },
+      {
+        "n": "2027",
+        "l": "bàn giao quý II – tháng 08"
+      }
+    ]
   },
   {
     "id": "westique",

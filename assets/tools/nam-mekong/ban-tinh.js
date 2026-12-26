@@ -17,7 +17,8 @@
      lamTron = làm tròn chiết khấu và từng đợt như bảng tính chủ đầu tư (vd 1000 đồng), phần lẻ dồn vào đợt bàn giao.
    - ưu đãi số tiền theo loại căn (ck[].soLoai) (từ 2.82.0, The Global City); tỷ lệ theo loại căn (ck[].tyLeLoai) (từ 2.88.0, Solaria Rise);
    - chiết khấu trừ vào tiền thanh toán, giá hợp đồng và VAT giữ nguyên (pttt[].ckThanhToan, trừ ở đợt có truTT); giá niêm yết đã trừ VAT của phần đất (pol.niemYetTruDat) (từ 2.128.0, Imperia Sensa Park);
-   - ưu đãi số tiền cố định (ck[].so, đồng) trừ trước ưu đãi phần trăm; phương thức có giá riêng (pttt[].heSoGia) (từ 2.80.0, Waterpoint). */
+   - ưu đãi số tiền cố định (ck[].so, đồng) trừ trước ưu đãi phần trăm; phương thức có giá riêng (pttt[].heSoGia) (từ 2.80.0, Waterpoint);
+   - đợt đóng sau bàn giao (sauBanGiao: n ngày); ngân hàng giải ngân kèm VAT của phần cấp sổ (vatThem) hoặc phần cấp sổ chưa VAT (chuaVat, ngayTxt) (từ 2.142.0, The Aspira). */
 (function (root) {
   'use strict';
   var DAY = 864e5, R = Math.round;
@@ -75,7 +76,7 @@
       if (b.loai === 'coc') { lan++; rows.push({ lan: lan, ten: 'Ký TTĐC · đặt cọc', pt: null, phan: 'Đặt cọc', ngay: ky, so: coc, nguon: 'kh', ptGoc: coc / PV }); }
       else if (b.loai === 'dot') {
         lan++;
-        var ngay = cap(b.ngayCo ? (b.ngay ? [co(b.ngayCo), ngayThu(ky, b.ngay)].sort().pop() : co(b.ngayCo)) : ngayThu(ky, b.ngay)), so = lamTron(pol, tien(b) - (b.truCoc ? coc : 0) - (b.truTT ? g.TT || 0 : 0));
+        var ngay = b.sauBanGiao ? ngayThu(bg, b.sauBanGiao + 1) : cap(b.ngayCo ? (b.ngay ? [co(b.ngayCo), ngayThu(ky, b.ngay)].sort().pop() : co(b.ngayCo)) : ngayThu(ky, b.ngay)), so = lamTron(pol, tien(b) - (b.truCoc ? coc : 0) - (b.truTT ? g.TT || 0 : 0));
         var r = { lan: lan, ten: b.tenDot || 'Đợt ' + (lan - d0), pt: b.pt, ngay: ngay, so: so, nguon: 'kh', ngayThu: b.ngay, ptGoc: so / PV };
         if (!b.chuaVat && !b.vatThem && !b.truTT) r.ptGoc = b.pt - (b.truCoc ? coc / PV : 0);
         if (b.ghi) r.ghi = b.ghi;
@@ -89,8 +90,9 @@
         lan++;
         var ng = b.theo === 'banGiao' ? bg : b.ngayCo ? cap(co(b.ngayCo)) : ngayThu(hdmb || lan2, b.sauHdmb);
         var tl = opt.tyLeVay == null ? b.pt : Math.max(0, Math.min(b.pt, opt.tyLeVay));
-        var goc = b.chuaVat ? g.P : PV, vay = lamTron(pol, tl * goc), du = lamTron(pol, b.pt * goc) - vay;
+        var goc = tien(b) / b.pt, vay = lamTron(pol, tl * goc), du = lamTron(pol, b.pt * goc) - vay;
         rows.push({ lan: lan, ten: 'Đợt ' + (lan - d0) + ' · ngân hàng giải ngân', pt: tl, ngay: ng, so: vay, nguon: 'nh', ghi: b.ghi || (b.theo === 'banGiao' ? 'khi bàn giao' : b.ngayCo ? 'theo tiến độ xây dựng' : 'trong ' + b.sauHdmb + ' ngày kể từ ký HĐMB') });
+        if (b.ngayTxt) rows[rows.length - 1].ngayTxt = b.ngayTxt;
         if (du > 0) {
           if (b.buVaoDotSau) buSau = du;
           else rows.push({ lan: lan, ten: 'Đợt ' + (lan - d0) + ' · vốn tự có bù phần vay còn thiếu', pt: b.pt - tl, ngay: ng, so: du, nguon: 'kh', ptGoc: du / PV });
@@ -103,7 +105,7 @@
       }
       else if (b.loai === 'gcn') {
         lan++;
-        rows.push({ lan: lan, ten: 'Đợt ' + (lan - d0) + ' · theo thông báo cấp sổ', pt: b.pt, ngay: bg, ngayTxt: 'sau bàn giao', so: lamTron(pol, tien(b)), nguon: 'kh', gcn: true, ptGoc: b.pt });
+        rows.push({ lan: lan, ten: 'Đợt ' + (lan - d0) + ' · theo thông báo cấp sổ', pt: b.pt, ngay: b.sauBanGiao ? ngayThu(bg, b.sauBanGiao + 1) : bg, ngayTxt: 'sau bàn giao', so: lamTron(pol, tien(b)), nguon: 'kh', gcn: true, ptGoc: b.pt });
         if (b.chuaVat) rows[rows.length - 1].phan = 'chưa VAT';
       }
       else if (b.loai === 'kyQuy' && b.pt) { lan++; rows.push({ lan: lan, ten: b.tenDot || 'Ký quỹ', pt: b.pt, phan: 'giá chưa VAT', ghi: b.ghi || '', ngay: b.ngayCo ? cap(co(b.ngayCo)) : ky, so: R(b.pt * g.P), nguon: 'kh', ptGoc: b.pt * g.P / PV }); }

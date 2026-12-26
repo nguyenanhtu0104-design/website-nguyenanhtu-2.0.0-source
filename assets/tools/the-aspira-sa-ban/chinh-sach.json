@@ -1,0 +1,1053 @@
+{
+ "capNhat": "2026-11-30",
+ "khu": {
+  "a": {
+   "ten": "The Aspira · tháp Sunara",
+   "ma": "Chính sách bán hàng tháng 8–11/2026",
+   "tu": "2026-11-30",
+   "tieuDe": "THE ASPIRA",
+   "banTinh": "/assets/tools/the-aspira-bang-tinh/",
+   "nguon": "Phương thức thanh toán theo thông báo ngày 07/08/2026; ưu đãi theo các thông báo đến ngày 30/11/2026 của chủ đầu tư.",
+   "ghiGia": "Chưa có giá từng căn. Giá trên phiếu tính giá của chủ đầu tư là giá chưa VAT, chưa phí bảo trì.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 50000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-08-31",
+   "banGiao": "2027-08-31",
+   "htls": {
+    "tyLeVay": 0.75,
+    "thang": 24,
+    "den": "2030-08-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Đặc quyền sản phẩm đã trừ trong phiếu: căn 1PN và 1PN+ giảm 5%, căn 2PN+ giảm 6%, căn 2PN giảm 8%.",
+    "Không nhận chứng thư bảo lãnh của ngân hàng: thêm 0,5%. Mua 2–5 căn: 0,5%; 6–9 căn: 1%. Chọn trong bản tính dự án.",
+    "Phương thức vay: chủ đầu tư trả lãi tối đa 12%/năm trong 24 tháng từ lần giải ngân đầu, sau đó hỗ trợ tối đa 10%/năm thêm 12 tháng, tổng không quá 36 tháng hoặc đến khi nhận sổ. Dư nợ được hỗ trợ tối đa 70% giá bán.",
+    "An Toàn và An Cư: mỗi phương thức tối đa 30 suất.",
+    "Tặng gói nhà thông minh, bếp từ và hút mùi Hafele trị giá 80 triệu đồng; miễn phí quản lý 1 năm.",
+    "Các đợt đến hạn sau ngày bàn giao dự kiến 08/2027 được gộp vào đợt bàn giao."
+   ],
+   "tuyChon": [
+    {
+     "ten": "Chứng thư bảo lãnh",
+     "muc": [
+      [
+       "Nhận bảo lãnh ngân hàng",
+       0
+      ],
+      [
+       "Không nhận · 0,5%",
+       0.005
+      ]
+     ]
+    },
+    {
+     "ten": "Số căn mua",
+     "muc": [
+      [
+       "1 căn",
+       0
+      ],
+      [
+       "2–5 căn · 0,5%",
+       0.005
+      ],
+      [
+       "6–9 căn · 1%",
+       0.01
+      ]
+     ]
+    }
+   ],
+   "pttt": [
+    {
+     "id": "antam",
+     "ten": "An Tâm",
+     "phu": "30% trong 2 tháng, 1% mỗi tháng, 57% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu phương thức An Tâm",
+       "tyLe": 0.015,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "antam",
+     "tom": "Chiết khấu 1,5% · 30% trong 60 ngày · 1% mỗi tháng · 57% khi bàn giao"
+    },
+    {
+     "id": "antoan",
+     "ten": "An Toàn",
+     "phu": "50% đến khi nhận nhà, 25% trong 5 tháng sau đó, 25% khi có sổ",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "antoan",
+     "tom": "10% khi ký · 20% sau 60 ngày · 20% khi bàn giao · 50% sau bàn giao"
+    },
+    {
+     "id": "ancu",
+     "ten": "An Cư",
+     "phu": "30% giãn trong 8 tháng, 20% khi nhận nhà, 50% sau đó",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "ancu",
+     "tom": "10% khi ký · 5% mỗi 2 tháng · 20% khi bàn giao · 50% sau bàn giao"
+    },
+    {
+     "id": "nhanh",
+     "ten": "Nhanh 70%",
+     "phu": "70% trong 30 ngày sau khi ký",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu thanh toán nhanh",
+       "tyLe": 0.06,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Chiết khấu 6% · 70% trong 30 ngày · 25% khi bàn giao"
+    },
+    {
+     "id": "vay25",
+     "ten": "Vay · vốn tự có 25%",
+     "phu": "Ngân hàng 75%, hỗ trợ lãi 24 + 12 tháng",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "vay25",
+     "tom": "Tự có 25% · ngân hàng 75% · hỗ trợ lãi 24 + 12 tháng"
+    },
+    {
+     "id": "vay30",
+     "ten": "Vay · vốn tự có 30%",
+     "phu": "Ngân hàng 70%, hỗ trợ lãi 24 + 12 tháng",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "vay30",
+     "tom": "Tự có 30% · ngân hàng 70% · hỗ trợ lãi 24 + 12 tháng"
+    }
+   ],
+   "tienDo": {
+    "antam": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 37
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 67
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 97
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 127
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 157
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 187
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 217
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 247
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 277
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 307
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.57,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "antoan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.2,
+      "ngay": 67
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.2
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 30
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 90
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 120
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 150,
+      "vatThem": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.25,
+      "chuaVat": true,
+      "sauBanGiao": 151
+     }
+    ],
+    "ancu": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 67
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 127
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 187
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 247
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.2
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 30
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 90
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 120
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 150,
+      "vatThem": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.25,
+      "chuaVat": true,
+      "sauBanGiao": 151
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.6,
+      "ngay": 37
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "vay25": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 37
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 67
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.5,
+      "sauHdmb": 61,
+      "ghi": "60 ngày sau đợt 1"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "theo": "banGiao",
+      "vatThem": 0.05,
+      "ghi": "khi bàn giao, gồm VAT của phần cấp sổ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "theo": "banGiao",
+      "chuaVat": true,
+      "ngayTxt": "sau bàn giao",
+      "ghi": "khi có thông báo cấp sổ, chưa VAT"
+     }
+    ],
+    "vay30": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 37
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 67
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.45,
+      "sauHdmb": 61,
+      "ghi": "60 ngày sau đợt 1"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "theo": "banGiao",
+      "vatThem": 0.05,
+      "ghi": "khi bàn giao, gồm VAT của phần cấp sổ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "theo": "banGiao",
+      "chuaVat": true,
+      "ngayTxt": "sau bàn giao",
+      "ghi": "khi có thông báo cấp sổ, chưa VAT"
+     }
+    ]
+   }
+  },
+  "b": {
+   "ten": "The Aspira · tháp Moonara",
+   "ma": "Chính sách bán hàng tháng 8–11/2026",
+   "tu": "2026-11-30",
+   "tieuDe": "THE ASPIRA",
+   "banTinh": "/assets/tools/the-aspira-bang-tinh/",
+   "nguon": "Phương thức thanh toán theo thông báo ngày 07/08/2026; ưu đãi theo các thông báo đến ngày 30/11/2026 của chủ đầu tư.",
+   "ghiGia": "Chưa có giá từng căn. Giá trên phiếu tính giá của chủ đầu tư là giá chưa VAT, chưa phí bảo trì.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 50000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-08-31",
+   "banGiao": "2027-08-31",
+   "htls": {
+    "tyLeVay": 0.75,
+    "thang": 24,
+    "den": "2030-08-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Đặc quyền sản phẩm đã trừ trong phiếu: căn 1PN và 1PN+ giảm 5%, căn 2PN+ giảm 6%, căn 2PN giảm 8%.",
+    "Không nhận chứng thư bảo lãnh của ngân hàng: thêm 0,5%. Mua 2–5 căn: 0,5%; 6–9 căn: 1%. Chọn trong bản tính dự án.",
+    "Phương thức vay: chủ đầu tư trả lãi tối đa 12%/năm trong 24 tháng từ lần giải ngân đầu, sau đó hỗ trợ tối đa 10%/năm thêm 12 tháng, tổng không quá 36 tháng hoặc đến khi nhận sổ. Dư nợ được hỗ trợ tối đa 70% giá bán.",
+    "An Toàn và An Cư: mỗi phương thức tối đa 30 suất.",
+    "Tặng gói nhà thông minh, bếp từ và hút mùi Hafele trị giá 80 triệu đồng; miễn phí quản lý 1 năm.",
+    "Các đợt đến hạn sau ngày bàn giao dự kiến 08/2027 được gộp vào đợt bàn giao."
+   ],
+   "tuyChon": [
+    {
+     "ten": "Chứng thư bảo lãnh",
+     "muc": [
+      [
+       "Nhận bảo lãnh ngân hàng",
+       0
+      ],
+      [
+       "Không nhận · 0,5%",
+       0.005
+      ]
+     ]
+    },
+    {
+     "ten": "Số căn mua",
+     "muc": [
+      [
+       "1 căn",
+       0
+      ],
+      [
+       "2–5 căn · 0,5%",
+       0.005
+      ],
+      [
+       "6–9 căn · 1%",
+       0.01
+      ]
+     ]
+    }
+   ],
+   "pttt": [
+    {
+     "id": "antam",
+     "ten": "An Tâm",
+     "phu": "30% trong 2 tháng, 1% mỗi tháng, 57% khi bàn giao",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu phương thức An Tâm",
+       "tyLe": 0.015,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "antam",
+     "tom": "Chiết khấu 1,5% · 30% trong 60 ngày · 1% mỗi tháng · 57% khi bàn giao"
+    },
+    {
+     "id": "antoan",
+     "ten": "An Toàn",
+     "phu": "50% đến khi nhận nhà, 25% trong 5 tháng sau đó, 25% khi có sổ",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "antoan",
+     "tom": "10% khi ký · 20% sau 60 ngày · 20% khi bàn giao · 50% sau bàn giao"
+    },
+    {
+     "id": "ancu",
+     "ten": "An Cư",
+     "phu": "30% giãn trong 8 tháng, 20% khi nhận nhà, 50% sau đó",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "ancu",
+     "tom": "10% khi ký · 5% mỗi 2 tháng · 20% khi bàn giao · 50% sau bàn giao"
+    },
+    {
+     "id": "nhanh",
+     "ten": "Nhanh 70%",
+     "phu": "70% trong 30 ngày sau khi ký",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu thanh toán nhanh",
+       "tyLe": 0.06,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Chiết khấu 6% · 70% trong 30 ngày · 25% khi bàn giao"
+    },
+    {
+     "id": "vay25",
+     "ten": "Vay · vốn tự có 25%",
+     "phu": "Ngân hàng 75%, hỗ trợ lãi 24 + 12 tháng",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "vay25",
+     "tom": "Tự có 25% · ngân hàng 75% · hỗ trợ lãi 24 + 12 tháng"
+    },
+    {
+     "id": "vay30",
+     "ten": "Vay · vốn tự có 30%",
+     "phu": "Ngân hàng 70%, hỗ trợ lãi 24 + 12 tháng",
+     "ck": [
+      {
+       "ten": "Đặc quyền sản phẩm",
+       "tyLeLoai": {
+        "1BR": 0.05,
+        "1BRP": 0.05,
+        "2BRP": 0.06,
+        "2BR": 0.08
+       },
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "vay30",
+     "tom": "Tự có 30% · ngân hàng 70% · hỗ trợ lãi 24 + 12 tháng"
+    }
+   ],
+   "tienDo": {
+    "antam": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 37
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 67
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 97
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 127
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 157
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 187
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 217
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 247
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 277
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngay": 307
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.57,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "antoan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.2,
+      "ngay": 67
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.2
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 30
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 90
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 120
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 150,
+      "vatThem": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.25,
+      "chuaVat": true,
+      "sauBanGiao": 151
+     }
+    ],
+    "ancu": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 67
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 127
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 187
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 247
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.2
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 30
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 90
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 120
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 150,
+      "vatThem": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.25,
+      "chuaVat": true,
+      "sauBanGiao": 151
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.6,
+      "ngay": 37
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "vay25": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 37
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 67
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.5,
+      "sauHdmb": 61,
+      "ghi": "60 ngày sau đợt 1"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "theo": "banGiao",
+      "vatThem": 0.05,
+      "ghi": "khi bàn giao, gồm VAT của phần cấp sổ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "theo": "banGiao",
+      "chuaVat": true,
+      "ngayTxt": "sau bàn giao",
+      "ghi": "khi có thông báo cấp sổ, chưa VAT"
+     }
+    ],
+    "vay30": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 37
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 67
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.45,
+      "sauHdmb": 61,
+      "ghi": "60 ngày sau đợt 1"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "theo": "banGiao",
+      "vatThem": 0.05,
+      "ghi": "khi bàn giao, gồm VAT của phần cấp sổ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "theo": "banGiao",
+      "chuaVat": true,
+      "ngayTxt": "sau bàn giao",
+      "ghi": "khi có thông báo cấp sổ, chưa VAT"
+     }
+    ]
+   }
+  }
+ }
+}

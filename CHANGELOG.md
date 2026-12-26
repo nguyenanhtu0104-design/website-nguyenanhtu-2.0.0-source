@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.142.0 · 26/12/2026 — Trang The Aspira có sa bàn 3D, layout và bản tính
+- **Sa bàn 3D** `the-aspira-sa-ban/`: đủ 1.204 căn hai tháp Sunara, Moonara, đặt theo mái và chân tháp đang xây trên ảnh vệ tinh. Chưa có giá và tình trạng từng căn nên không thắp sáng.
+- **Trang mặt bằng và bản tính:** 22 mẫu căn, sáu phương thức thanh toán, ưu đãi theo loại căn.
+- **Bộ tính** `nam-mekong/ban-tinh.js`: thêm đợt đóng sau bàn giao và ngân hàng giải ngân phần cấp sổ; kết quả các dự án cũ không đổi.
+- **Bài:** từ trang trống thành bài đủ mục 01, 02 và hỏi đáp. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.141.0 · 25/12/2026 — Nam Mekong Grand Plaza có shophouse tầng 1
 - **Tú giao:** 29 shophouse (TMDV 01–29), hai mức giá 92 và 110 triệu/m² chưa VAT, chỉ tính tầng 1; lịch thanh toán tạm theo căn hộ.
 - **Một nguồn dữ liệu** `assets/tools/nam-mekong/shophouse.js`: bản tính, trang mặt bằng và sa bàn cùng đọc. Bảng giá trong bài và poster (ảnh 16) là bản tĩnh, đổi giá thì làm lại hai chỗ này.
