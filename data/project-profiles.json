@@ -1882,5 +1882,104 @@
       "3BR": "3 phòng ngủ",
       "PH": "Penthouse"
     }
+  },
+  "gladia-khang-dien-keppel-land": {
+    "title": "Số căn hộ theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "1 phòng ngủ",
+        70
+      ],
+      [
+        "2 phòng ngủ",
+        308
+      ],
+      [
+        "3 phòng ngủ",
+        210
+      ],
+      [
+        "4 phòng ngủ",
+        28
+      ]
+    ],
+    "note": "Tổng 616 căn hộ: The Future 112 căn, The First 224 căn, The Advanta 280 căn. Chưa kể 23 căn thương mại ở tầng trệt. Diện tích thông thủy: 1 phòng ngủ 45–48 m², 2 phòng ngủ 64–77 m², 3 phòng ngủ 105–114 m², 4 phòng ngủ 131 m².",
+    "price": "15 căn hộ trong giỏ ngày 26/12/2026. Giá đã gồm VAT 10% và phí bảo trì 2%, trước ưu đãi.",
+    "period": "2026-12-26",
+    "prices": [
+      [
+        "1 PN · 45,8 m²",
+        6.23,
+        6.23
+      ],
+      [
+        "2 PN · 64,4–64,7 m²",
+        7.33,
+        7.96
+      ],
+      [
+        "3 PN · 105,3–113,8 m²",
+        11.12,
+        13.52
+      ],
+      [
+        "4 PN · 130,8 m²",
+        15.05,
+        15.05
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Ưu đãi đặc biệt tính cả tiền ngân hàng 75%: người mua tự có 10% khi ký, 10% khi nhận nhà và 5% khi có sổ. Lịch phát hành cho đợt mở bán tháng 08/2026.",
+    "calculator": "gladia-khang-dien-keppel-land",
+    "scene": "gladia-heights-sa-ban/index.html",
+    "stock": "gladia-heights-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-26",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Chuẩn",
+        10,
+        20,
+        65,
+        5
+      ],
+      [
+        "Nhanh 50%",
+        10,
+        40,
+        45,
+        5
+      ],
+      [
+        "Nhanh 70%",
+        10,
+        60,
+        25,
+        5
+      ],
+      [
+        "Ưu đãi đặc biệt",
+        10,
+        40,
+        45,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Khi có sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "1BR": "1 phòng ngủ",
+      "2BR": "2 phòng ngủ",
+      "3BR": "3 phòng ngủ",
+      "4BR": "4 phòng ngủ"
+    }
   }
 }

@@ -501,5 +501,16 @@
     "updatedAt": null,
     "snapshotDate": null,
     "ghiChu": "Sa bàn riêng theo khung Nam Mekong: đủ 1.204 căn hai tháp theo mặt bằng tầng 3 và tầng 4–30 của chủ đầu tư. Chưa có giá và tình trạng từng căn nên không thắp sáng."
+  },
+  "gladia-khang-dien-keppel-land": {
+    "saBan": "gladia-heights-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 15,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-26",
+    "snapshotDate": "2026-12-26",
+    "ghiChu": "Sa bàn riêng: đủ 616 căn ba tháp theo mặt bằng tầng điển hình của chủ đầu tư; 15 căn hộ trong giỏ ngày 26/12/2026 có giá gồm VAT và phí bảo trì. Căn thương mại TMDV 09 chỉ nêu trong bài."
   }
 }

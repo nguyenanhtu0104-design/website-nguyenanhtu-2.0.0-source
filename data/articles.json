@@ -1615,35 +1615,58 @@
   {
     "id": "gladia",
     "slug": "gladia-khang-dien-keppel-land",
-    "status": "stub",
-    "title": "Gladia",
-    "subtitle": "Đông Thành Phố · Đang cập nhật",
+    "status": "published",
+    "title": "Gladia Heights",
+    "subtitle": "Keppel · Khang Điền · 616 căn hộ",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "vung-khcn-hcm-ii-hub-icd",
     "tags": [
       "du-an-chon-loc",
       "vung-khcn-hcm-ii-hub-icd",
-      "dang-cap-nhat"
+      "keppel-land",
+      "can-ho"
     ],
-    "description": "Phân tích chi tiết về dự án Gladia — Khang Điền · Keppel Land đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Gladia Heights: 616 căn hộ của Keppel và Khang Điền trên đường Võ Chí Công, 15 căn có giá, mặt bằng, 17 mẫu layout, bản tính và sa bàn 3D từng căn.",
+    "thumbnail": "gladia-khang-dien-keppel-land/01",
+    "heroImage": "gladia-khang-dien-keppel-land/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-26",
     "author": "nguyen-anh-tu",
     "content": "content/articles/gladia-khang-dien-keppel-land.html",
-    "relatedArticles": [],
-    "seoTitle": "Gladia — Khang Điền · Keppel Land — Đông Thành Phố",
-    "seoDescription": "Phân tích chi tiết về dự án Gladia — Khang Điền · Keppel Land đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "imperia-sensa-park",
+      "palm-river",
+      "eaton-park"
+    ],
+    "seoTitle": "Gladia Heights: Giá Bán, Mặt Bằng, Layout 2026",
+    "seoDescription": "Gladia Heights: 616 căn hộ của Keppel và Khang Điền trên đường Võ Chí Công, 15 căn có giá, mặt bằng, 17 mẫu layout, bản tính và sa bàn 3D từng căn.",
     "ogImage": "assets/images/og/gladia-khang-dien-keppel-land.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Gladia — Khang Điền · Keppel Land Đông Thành Phố",
+    "searchKeywords": "Gladia Heights Gladia Khang Điền Keppel Land Đoàn Nguyên Võ Chí Công Bình Trưng Đông Quận 2 Thủ Đức The Future The First The Advanta B1 B2 B3 1PN 2PN 3PN 4PN giá bán giỏ hàng layout thanh toán sa bàn 3D Gladia by The Waters",
     "legacy": {
       "source": "v57",
       "panelId": "gladia"
-    }
+    },
+    "facts": [
+      {
+        "n": "616",
+        "l": "căn hộ · 15 căn đang mở bán"
+      },
+      {
+        "n": "3 tháp",
+        "l": "15 tầng · Võ Chí Công"
+      },
+      {
+        "n": "từ 6,23 tỷ",
+        "l": "gồm VAT, bảo trì · giỏ 26/12/2026"
+      },
+      {
+        "n": "12/2027",
+        "l": "dự kiến bàn giao"
+      }
+    ]
   },
   {
     "id": "gs_city_xlhn",

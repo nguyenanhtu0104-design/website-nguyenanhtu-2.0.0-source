@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.144.0 · 26/12/2026 — Trang Gladia Heights có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `gladia-heights-sa-ban/`: đủ 616 căn ba tháp theo mặt bằng tầng điển hình, đặt theo đường nội khu và tường rào công trường trên ảnh vệ tinh; 15 căn trong giỏ ngày 26/12/2026 có giá gồm VAT và phí bảo trì.
+- **Trang mặt bằng và bản tính:** 17 mẫu căn, bốn phương thức thanh toán. Hoàn tiền 9% và 12% trừ vào tiền thanh toán, giá hợp đồng và VAT giữ nguyên.
+- **Bài:** trang Gladia (trống) thành trang Gladia Heights đủ mục 01, 02 và hỏi đáp; đường dẫn giữ nguyên. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+- **Bản đồ:** ghim dời về đúng khu đất trên đường Võ Chí Công.
+
 ## 2.143.0 · 26/12/2026 — Trang Midori Park The Nest có sa bàn 3D, giỏ hàng và layout
 - **Sa bàn 3D** `midori-the-nest-sa-ban/`: đủ 972 căn tháp East và West theo mặt bằng từng tầng, đặt theo móng hai tháp trên ảnh vệ tinh; 101 căn trong giỏ ngày 26/12/2026 có giá gồm VAT.
 - **Trang mặt bằng và ước tính vốn:** 58 mẫu căn. Chưa đăng lịch thanh toán vì chưa có văn bản của chủ đầu tư.

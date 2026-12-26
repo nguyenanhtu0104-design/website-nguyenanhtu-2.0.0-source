@@ -1,0 +1,641 @@
+{
+ "capNhat": "2026-12-26",
+ "khu": {
+  "b1": {
+   "ten": "Gladia Heights · tháp The Future",
+   "ma": "Lịch thanh toán của chủ đầu tư, đợt mở bán 08/2026",
+   "tu": "2026-06-14",
+   "tieuDe": "GLADIA HEIGHTS",
+   "banTinh": "/assets/tools/gladia-khang-dien-keppel-land-bang-tinh/",
+   "nguon": "Lịch thanh toán bốn phương thức do chủ đầu tư phát hành trước đợt mở bán tháng 08/2026.",
+   "ghiGia": "Giá theo giỏ hàng ngày 26/12/2026, trước ưu đãi.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "htls": {
+    "tyLeVay": 0.75,
+    "thang": 24,
+    "den": "2029-12-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Hoàn tiền 9% (Nhanh 50%) hoặc 12% (Nhanh 70%), tính trên giá trước thuế. Bản tính trừ luôn khoản này vào đợt đóng nhanh để dễ so sánh; thời điểm nhận tiền thực tế theo văn bản của chủ đầu tư.",
+    "Phương thức vay: không trả gốc và lãi trong 24 tháng kể từ ngày ngân hàng giải ngân lần đầu.",
+    "Bản tính tạm lấy ngày ký hợp đồng mua bán là 7 ngày sau khi đặt cọc. Đợt đến hạn sau ngày bàn giao dự kiến 12/2027 được gộp vào lúc bàn giao.",
+    "Lịch này phát hành cho đợt mở bán tháng 08/2026. Cần xác nhận còn áp dụng cho căn đang chọn."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "btPt": 0,
+     "ten": "Chuẩn",
+     "phu": "30% trong một năm, 65% khi bàn giao",
+     "ck": [],
+     "tienDo": "chuan",
+     "tom": "10% khi ký · bốn đợt 5%, mỗi 3 tháng · 65% khi bàn giao"
+    },
+    {
+     "id": "nhanh50",
+     "btPt": 1,
+     "ten": "Nhanh 50%",
+     "phu": "50% trong 30 ngày, hoàn tiền 9%",
+     "ck": [],
+     "ckThanhToan": 0.09,
+     "ckThanhToanTen": "Hoàn tiền thanh toán nhanh 50%",
+     "tienDo": "nhanh50",
+     "tom": "Hoàn tiền 9% · 50% trong 30 ngày · 45% khi bàn giao"
+    },
+    {
+     "id": "nhanh70",
+     "btPt": 2,
+     "ten": "Nhanh 70%",
+     "phu": "70% trong 30 ngày, hoàn tiền 12%",
+     "ck": [],
+     "ckThanhToan": 0.12,
+     "ckThanhToanTen": "Hoàn tiền thanh toán nhanh 70%",
+     "tienDo": "nhanh70",
+     "tom": "Hoàn tiền 12% · 70% trong 30 ngày · 25% khi bàn giao"
+    },
+    {
+     "id": "vay",
+     "btPt": 3,
+     "ten": "Ưu đãi đặc biệt",
+     "phu": "Tự có 10% đến khi nhận nhà, ngân hàng 75%",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 10% khi ký, 10% khi nhận nhà · ngân hàng 75% · 24 tháng không trả gốc lãi"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 97
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 187
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 277
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 367
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh50": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.4,
+      "ngay": 37,
+      "truTT": true,
+      "ghi": "đã trừ khoản hoàn tiền 9%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh70": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.6,
+      "ngay": 37,
+      "truTT": true,
+      "ghi": "đã trừ khoản hoàn tiền 12%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.4,
+      "sauHdmb": 11,
+      "ghi": "10 ngày sau khi ký HĐMB"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.35,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  },
+  "b2": {
+   "ten": "Gladia Heights · tháp The First",
+   "ma": "Lịch thanh toán của chủ đầu tư, đợt mở bán 08/2026",
+   "tu": "2026-06-14",
+   "tieuDe": "GLADIA HEIGHTS",
+   "banTinh": "/assets/tools/gladia-khang-dien-keppel-land-bang-tinh/",
+   "nguon": "Lịch thanh toán bốn phương thức do chủ đầu tư phát hành trước đợt mở bán tháng 08/2026.",
+   "ghiGia": "Giá theo giỏ hàng ngày 26/12/2026, trước ưu đãi.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "htls": {
+    "tyLeVay": 0.75,
+    "thang": 24,
+    "den": "2029-12-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Hoàn tiền 9% (Nhanh 50%) hoặc 12% (Nhanh 70%), tính trên giá trước thuế. Bản tính trừ luôn khoản này vào đợt đóng nhanh để dễ so sánh; thời điểm nhận tiền thực tế theo văn bản của chủ đầu tư.",
+    "Phương thức vay: không trả gốc và lãi trong 24 tháng kể từ ngày ngân hàng giải ngân lần đầu.",
+    "Bản tính tạm lấy ngày ký hợp đồng mua bán là 7 ngày sau khi đặt cọc. Đợt đến hạn sau ngày bàn giao dự kiến 12/2027 được gộp vào lúc bàn giao.",
+    "Lịch này phát hành cho đợt mở bán tháng 08/2026. Cần xác nhận còn áp dụng cho căn đang chọn."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "btPt": 0,
+     "ten": "Chuẩn",
+     "phu": "30% trong một năm, 65% khi bàn giao",
+     "ck": [],
+     "tienDo": "chuan",
+     "tom": "10% khi ký · bốn đợt 5%, mỗi 3 tháng · 65% khi bàn giao"
+    },
+    {
+     "id": "nhanh50",
+     "btPt": 1,
+     "ten": "Nhanh 50%",
+     "phu": "50% trong 30 ngày, hoàn tiền 9%",
+     "ck": [],
+     "ckThanhToan": 0.09,
+     "ckThanhToanTen": "Hoàn tiền thanh toán nhanh 50%",
+     "tienDo": "nhanh50",
+     "tom": "Hoàn tiền 9% · 50% trong 30 ngày · 45% khi bàn giao"
+    },
+    {
+     "id": "nhanh70",
+     "btPt": 2,
+     "ten": "Nhanh 70%",
+     "phu": "70% trong 30 ngày, hoàn tiền 12%",
+     "ck": [],
+     "ckThanhToan": 0.12,
+     "ckThanhToanTen": "Hoàn tiền thanh toán nhanh 70%",
+     "tienDo": "nhanh70",
+     "tom": "Hoàn tiền 12% · 70% trong 30 ngày · 25% khi bàn giao"
+    },
+    {
+     "id": "vay",
+     "btPt": 3,
+     "ten": "Ưu đãi đặc biệt",
+     "phu": "Tự có 10% đến khi nhận nhà, ngân hàng 75%",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 10% khi ký, 10% khi nhận nhà · ngân hàng 75% · 24 tháng không trả gốc lãi"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 97
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 187
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 277
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 367
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh50": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.4,
+      "ngay": 37,
+      "truTT": true,
+      "ghi": "đã trừ khoản hoàn tiền 9%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh70": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.6,
+      "ngay": 37,
+      "truTT": true,
+      "ghi": "đã trừ khoản hoàn tiền 12%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.4,
+      "sauHdmb": 11,
+      "ghi": "10 ngày sau khi ký HĐMB"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.35,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  },
+  "b3": {
+   "ten": "Gladia Heights · tháp The Advanta",
+   "ma": "Lịch thanh toán của chủ đầu tư, đợt mở bán 08/2026",
+   "tu": "2026-06-14",
+   "tieuDe": "GLADIA HEIGHTS",
+   "banTinh": "/assets/tools/gladia-khang-dien-keppel-land-bang-tinh/",
+   "nguon": "Lịch thanh toán bốn phương thức do chủ đầu tư phát hành trước đợt mở bán tháng 08/2026.",
+   "ghiGia": "Giá theo giỏ hàng ngày 26/12/2026, trước ưu đãi.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "htls": {
+    "tyLeVay": 0.75,
+    "thang": 24,
+    "den": "2029-12-31",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Hoàn tiền 9% (Nhanh 50%) hoặc 12% (Nhanh 70%), tính trên giá trước thuế. Bản tính trừ luôn khoản này vào đợt đóng nhanh để dễ so sánh; thời điểm nhận tiền thực tế theo văn bản của chủ đầu tư.",
+    "Phương thức vay: không trả gốc và lãi trong 24 tháng kể từ ngày ngân hàng giải ngân lần đầu.",
+    "Bản tính tạm lấy ngày ký hợp đồng mua bán là 7 ngày sau khi đặt cọc. Đợt đến hạn sau ngày bàn giao dự kiến 12/2027 được gộp vào lúc bàn giao.",
+    "Lịch này phát hành cho đợt mở bán tháng 08/2026. Cần xác nhận còn áp dụng cho căn đang chọn."
+   ],
+   "pttt": [
+    {
+     "id": "chuan",
+     "btPt": 0,
+     "ten": "Chuẩn",
+     "phu": "30% trong một năm, 65% khi bàn giao",
+     "ck": [],
+     "tienDo": "chuan",
+     "tom": "10% khi ký · bốn đợt 5%, mỗi 3 tháng · 65% khi bàn giao"
+    },
+    {
+     "id": "nhanh50",
+     "btPt": 1,
+     "ten": "Nhanh 50%",
+     "phu": "50% trong 30 ngày, hoàn tiền 9%",
+     "ck": [],
+     "ckThanhToan": 0.09,
+     "ckThanhToanTen": "Hoàn tiền thanh toán nhanh 50%",
+     "tienDo": "nhanh50",
+     "tom": "Hoàn tiền 9% · 50% trong 30 ngày · 45% khi bàn giao"
+    },
+    {
+     "id": "nhanh70",
+     "btPt": 2,
+     "ten": "Nhanh 70%",
+     "phu": "70% trong 30 ngày, hoàn tiền 12%",
+     "ck": [],
+     "ckThanhToan": 0.12,
+     "ckThanhToanTen": "Hoàn tiền thanh toán nhanh 70%",
+     "tienDo": "nhanh70",
+     "tom": "Hoàn tiền 12% · 70% trong 30 ngày · 25% khi bàn giao"
+    },
+    {
+     "id": "vay",
+     "btPt": 3,
+     "ten": "Ưu đãi đặc biệt",
+     "phu": "Tự có 10% đến khi nhận nhà, ngân hàng 75%",
+     "ck": [],
+     "tienDo": "nh",
+     "tom": "Tự có 10% khi ký, 10% khi nhận nhà · ngân hàng 75% · 24 tháng không trả gốc lãi"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 97
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 187
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 277
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 367
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh50": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.4,
+      "ngay": 37,
+      "truTT": true,
+      "ghi": "đã trừ khoản hoàn tiền 9%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh70": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.6,
+      "ngay": 37,
+      "truTT": true,
+      "ghi": "đã trừ khoản hoàn tiền 12%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 7,
+      "truCoc": true,
+      "tenDot": "Đợt 1 · ký HĐMB"
+     },
+     {
+      "loai": "hdmb"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.4,
+      "sauHdmb": 11,
+      "ghi": "10 ngày sau khi ký HĐMB"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.35,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  }
+ }
+}

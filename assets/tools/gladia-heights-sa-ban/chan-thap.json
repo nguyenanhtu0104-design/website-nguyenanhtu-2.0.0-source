@@ -1,0 +1,32 @@
+{
+ "nguon": "Khối tháp dựng từ đường bao từng căn trên mặt bằng tầng điển hình của chủ đầu tư, tỷ lệ khóa theo tổng diện tích tim tường. Vị trí khớp theo tim ba con đường quanh lô và tường rào công trường trên ảnh vệ tinh. Sai lệch ước khoảng 3–4 m. Chiều cao tầng 3,4 m là ước tính từ chiều cao trần 2,95 m, chưa có số công bố.",
+ "khoi": {
+  "b1": {
+   "tam": [
+    414.44,
+    327.21
+   ],
+   "rong": 44.07,
+   "cao": 45.82,
+   "xoay": 44.4
+  },
+  "b2": {
+   "tam": [
+    476.63,
+    277.92
+   ],
+   "rong": 64.49,
+   "cao": 44.91,
+   "xoay": 44.4
+  },
+  "b3": {
+   "tam": [
+    509.42,
+    231.02
+   ],
+   "rong": 79.68,
+   "cao": 66.15,
+   "xoay": 44.4
+  }
+ }
+}
