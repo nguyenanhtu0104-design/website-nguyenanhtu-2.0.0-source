@@ -545,5 +545,16 @@
     "updatedAt": "2026-12-26",
     "snapshotDate": "2026-12-26",
     "ghiChu": "Sa bàn riêng phân khu Trellia Cove: đủ 817 căn ba tháp theo mặt bằng từng tầng của chủ đầu tư; 40 căn trong giỏ ngày 26/12/2026 có giá gồm VAT, chưa gồm kinh phí bảo trì."
+  },
+  "la-home": {
+    "saBan": "la-home-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 60,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-26",
+    "snapshotDate": "2026-12-26",
+    "ghiChu": "Sa bàn phân khu River Park: đủ 699 căn thấp tầng theo mặt bằng phân lô của chủ đầu tư; 60 căn trong giỏ ngày 26/12/2026 có giá gồm VAT, chưa gồm kinh phí bảo trì."
   }
 }

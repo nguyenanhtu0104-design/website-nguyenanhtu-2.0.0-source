@@ -5086,35 +5086,53 @@
   {
     "id": "la_home",
     "slug": "la-home",
-    "status": "stub",
-    "title": "La Home",
-    "subtitle": "Long An · Ven TP.HCM",
+    "status": "published",
+    "title": "LA Home",
+    "subtitle": "Prodezi · đang bán River Park, 699 căn",
     "icon": "🏡",
     "category": "du-an-chon-loc",
     "parent": "truc-giao-thuong-mien-tay",
     "tags": [
       "du-an-chon-loc",
       "truc-giao-thuong-mien-tay",
-      "dang-cap-nhat"
+      "nha-pho"
     ],
-    "description": "Phân tích chi tiết về dự án 🏡 La Home đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "LA Home (Prodezi, Lương Hòa): phân khu River Park 699 nhà phố và biệt thự, 60 căn có giá, mặt bằng phân lô, layout, bản tính và sa bàn 3D từng căn.",
+    "thumbnail": "la-home/01",
+    "heroImage": "la-home/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-26",
     "author": "nguyen-anh-tu",
     "content": "content/articles/la-home.html",
     "relatedArticles": [],
-    "seoTitle": "La Home — Long An · Ven TP.HCM",
-    "seoDescription": "Phân tích chi tiết về dự án 🏡 La Home đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "seoTitle": "LA Home – River Park: Giá Bán, Mặt Bằng, Layout 2026",
+    "seoDescription": "LA Home (Prodezi, Lương Hòa): phân khu River Park 699 nhà phố và biệt thự, 60 căn có giá, mặt bằng phân lô, layout, bản tính và sa bàn 3D từng căn.",
     "ogImage": "assets/images/og/la-home.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "🏡 La Home Long An · Ven TP.HCM 🏡 La Home — Long An · Ven TP.HCM🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🏡 La Home đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "LA Home La Home River Park LA Sol Prodezi Long An Hướng Việt Holdings Lương Hòa Bến Lức Long An Tây Ninh Bình Chánh nhà phố liền kề shophouse nhà phố thương mại biệt thự ven kênh shop villa giá bán giỏ hàng layout thanh toán sa bàn 3D",
     "legacy": {
       "source": "v57",
       "panelId": "la_home"
-    }
+    },
+    "facts": [
+      {
+        "n": "699 căn",
+        "l": "phân khu River Park · 60 căn đang mở bán"
+      },
+      {
+        "n": "100 ha",
+        "l": "khu đô thị thấp tầng"
+      },
+      {
+        "n": "từ 4,4 tỷ",
+        "l": "nhà phố gồm VAT · giỏ 26/12/2026"
+      },
+      {
+        "n": "07/2027",
+        "l": "dự kiến bàn giao sớm nhất"
+      }
+    ]
   },
   {
     "id": "metropole",

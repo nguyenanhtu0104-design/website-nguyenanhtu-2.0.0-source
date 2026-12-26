@@ -2274,5 +2274,120 @@
       "3BR": "3 phòng ngủ",
       "SH": "Căn thương mại"
     }
+  },
+  "la-home": {
+    "title": "Số căn River Park theo loại nhà",
+    "unit": "căn",
+    "rows": [
+      [
+        "Nhà phố liền kề",
+        317
+      ],
+      [
+        "Nhà phố thương mại lộ 18 m",
+        225
+      ],
+      [
+        "Biệt thự ven kênh",
+        65
+      ],
+      [
+        "Nhà phố thương mại lộ 60 m",
+        43
+      ],
+      [
+        "Nhà phố hai mặt tiền",
+        43
+      ],
+      [
+        "Biệt thự thương mại",
+        6
+      ]
+    ],
+    "note": "Tổng 699 căn theo bảng cơ cấu của chủ đầu tư. Lô phổ biến: liền kề 80, 90 và 96 m²; nhà phố thương mại 102 m²; biệt thự ven kênh 136 m². Lô góc rộng hơn.",
+    "price": "60 căn trong giỏ ngày 26/12/2026. Giá đã gồm VAT 10%, chưa gồm kinh phí bảo trì 1%, trước ưu đãi.",
+    "period": "2026-12-26",
+    "prices": [
+      [
+        "Liền kề ngang 6 m",
+        4.4,
+        6.15
+      ],
+      [
+        "Hai mặt tiền",
+        4.87,
+        8.78
+      ],
+      [
+        "Thương mại lộ 18 m",
+        6.11,
+        8.2
+      ],
+      [
+        "Thương mại lộ 60 m",
+        7.73,
+        7.77
+      ],
+      [
+        "Biệt thự ven kênh",
+        7.31,
+        10.32
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Phương thức vay tính cả tiền ngân hàng 70%, phần nhận nhà gồm 10% đóng ngày 25/09/2027. Theo thông báo chính sách ngày 28/10/2026.",
+    "calculator": "la-home",
+    "scene": "la-home-sa-ban/index.html",
+    "stock": "la-home-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-26",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Chuẩn 1 · 36 tháng",
+        5,
+        65,
+        25,
+        5
+      ],
+      [
+        "Chuẩn 2 · ưu đãi 5%",
+        5,
+        45,
+        45,
+        5
+      ],
+      [
+        "Nhanh · ưu đãi 10%",
+        5,
+        65,
+        25,
+        5
+      ],
+      [
+        "Vay hỗ trợ lãi",
+        5,
+        65,
+        25,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Khi có sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu nhà và layout",
+    "typeNames": {
+      "L5": "Nhà phố liền kề ngang 5 m",
+      "L6": "Nhà phố liền kề ngang 6 m",
+      "M2": "Nhà phố hai mặt tiền",
+      "S18": "Nhà phố thương mại lộ 18 m",
+      "S60": "Nhà phố thương mại lộ 60 m",
+      "BT": "Biệt thự ven kênh",
+      "SV": "Biệt thự thương mại"
+    }
   }
 }

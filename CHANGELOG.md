@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.148.0 · 26/12/2026 — Trang LA Home có sa bàn 3D River Park, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `la-home-sa-ban/`: đủ 699 căn phân khu River Park số hóa từ mặt bằng phân lô, khớp kênh và đại lộ trên ảnh vệ tinh; 60 căn trong giỏ ngày 26/12/2026 có giá gồm VAT.
+- **Trang mặt bằng và bản tính:** sáu bản vẽ mẫu nhà, bốn phương thức thanh toán. Ưu đãi 5% và 10% trả bằng tiền mặt nên trừ vào đợt đóng, giá hợp đồng và VAT giữ nguyên.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; thêm ghim vào bản đồ dự án. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.147.0 · 26/12/2026 — Trang Mizuki Park có sa bàn 3D Trellia Cove, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `mizuki-park-sa-ban/`: đủ 817 căn của ba tháp Trellia Cove theo mặt bằng từng tầng, khớp ba tháp đang xây trên ảnh vệ tinh; 40 căn trong giỏ ngày 26/12/2026 có giá.
 - **Trang mặt bằng và bản tính:** 14 mẫu căn, ba phương thức mỗi tháp. Bản tính thêm ba cách tính: đợt số tiền cố định hằng tháng, đợt đóng cho đủ một tỷ lệ lũy kế, phương thức có bảng giá riêng; kết quả các dự án khác không đổi.
