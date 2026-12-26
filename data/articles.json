@@ -1635,9 +1635,9 @@
     "author": "nguyen-anh-tu",
     "content": "content/articles/gladia-khang-dien-keppel-land.html",
     "relatedArticles": [
+      "gladia-by-the-waters",
       "imperia-sensa-park",
-      "palm-river",
-      "eaton-park"
+      "palm-river"
     ],
     "seoTitle": "Gladia Heights: Giá Bán, Mặt Bằng, Layout 2026",
     "seoDescription": "Gladia Heights: 616 căn hộ của Keppel và Khang Điền trên đường Võ Chí Công, 15 căn có giá, mặt bằng, 17 mẫu layout, bản tính và sa bàn 3D từng căn.",
@@ -1665,6 +1665,58 @@
       {
         "n": "12/2027",
         "l": "dự kiến bàn giao"
+      }
+    ]
+  },
+  {
+    "id": "gladia-by-the-waters",
+    "slug": "gladia-by-the-waters",
+    "status": "published",
+    "title": "Gladia by The Waters",
+    "subtitle": "Keppel · Khang Điền · 226 biệt thự, nhà liền kề",
+    "icon": "🏡",
+    "category": "du-an-chon-loc",
+    "parent": "vung-khcn-hcm-ii-hub-icd",
+    "tags": [
+      "du-an-chon-loc",
+      "vung-khcn-hcm-ii-hub-icd",
+      "keppel-land",
+      "biet-thu"
+    ],
+    "description": "Gladia by The Waters: 226 nhà liền kề và biệt thự đã xây xong ở Bình Trưng, 20 căn có giá, mặt bằng phân lô, layout, bản tính và sa bàn 3D từng căn.",
+    "thumbnail": "gladia-by-the-waters/01",
+    "heroImage": "gladia-by-the-waters/01",
+    "publishedDate": "2026-12-26",
+    "updatedDate": "2026-12-26",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/gladia-by-the-waters.html",
+    "relatedArticles": [
+      "gladia-khang-dien-keppel-land",
+      "elyse-island",
+      "palm-city"
+    ],
+    "seoTitle": "Gladia by The Waters: Giá Bán, Mặt Bằng, Layout 2026",
+    "seoDescription": "Gladia by The Waters: 226 nhà liền kề và biệt thự đã xây xong ở Bình Trưng, 20 căn có giá, mặt bằng phân lô, layout, bản tính và sa bàn 3D từng căn.",
+    "ogImage": "assets/images/og/gladia-by-the-waters.jpg",
+    "section": "🏛️ Dự Án Chọn Lọc",
+    "accent": "#b05040",
+    "searchKeywords": "Gladia by The Waters Gladia Khang Điền Keppel Đoàn Nguyên Bình Trưng Mới Võ Chí Công Bình Trưng Đông Quận 2 Thủ Đức The Grand The Grace The Posh nhà phố liền kề biệt thự song lập đơn lập tứ lập giá bán giỏ hàng layout thanh toán sa bàn 3D",
+    "facts": [
+      {
+        "n": "226",
+        "l": "căn · 20 căn đang mở bán"
+      },
+      {
+        "n": "Đã xây xong",
+        "l": "nhà và công viên, từ 10/2025"
+      },
+      {
+        "n": "từ 29,13 tỷ",
+        "l": "gồm VAT · giỏ 26/12/2026"
+      },
+      {
+        "n": "102–518 m²",
+        "l": "diện tích đất mỗi lô"
       }
     ]
   },

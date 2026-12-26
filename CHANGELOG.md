@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.145.0 · 26/12/2026 — Trang mới Gladia by The Waters có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `gladia-by-the-waters-sa-ban/`: đủ 226 căn ba phân khu số hóa từ tổng mặt bằng, khớp đường nội khu và mái nhà trên ảnh vệ tinh; 20 căn trong giỏ ngày 26/12/2026 có giá gồm VAT.
+- **Trang mặt bằng và bản tính:** tám bản vẽ mẫu nhà, ba phương thức thanh toán. Hoàn tiền 8% trừ vào tiền thanh toán, giá hợp đồng và VAT giữ nguyên.
+- **Bài:** trang mới đủ mục 01, 02 và hỏi đáp; thêm vào vùng Đô thị ICD, bản đồ dự án và liên kết qua lại với Gladia Heights. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.144.0 · 26/12/2026 — Trang Gladia Heights có sa bàn 3D, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `gladia-heights-sa-ban/`: đủ 616 căn ba tháp theo mặt bằng tầng điển hình, đặt theo đường nội khu và tường rào công trường trên ảnh vệ tinh; 15 căn trong giỏ ngày 26/12/2026 có giá gồm VAT và phí bảo trì.
 - **Trang mặt bằng và bản tính:** 17 mẫu căn, bốn phương thức thanh toán. Hoàn tiền 9% và 12% trừ vào tiền thanh toán, giá hợp đồng và VAT giữ nguyên.

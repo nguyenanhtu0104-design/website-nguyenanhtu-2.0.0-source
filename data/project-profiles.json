@@ -1981,5 +1981,97 @@
       "3BR": "3 phòng ngủ",
       "4BR": "4 phòng ngủ"
     }
+  },
+  "gladia-by-the-waters": {
+    "title": "Số căn theo loại nhà",
+    "unit": "căn",
+    "rows": [
+      [
+        "Nhà liền kề có sân vườn",
+        86
+      ],
+      [
+        "Biệt thự song lập",
+        64
+      ],
+      [
+        "Biệt thự đơn lập",
+        60
+      ],
+      [
+        "Biệt thự tứ lập",
+        16
+      ]
+    ],
+    "note": "Tổng 226 căn: The Grand 67 căn, The Grace 73 căn, The Posh 86 căn. Mẫu phổ biến: liền kề đất 102 và 114 m², song lập 153 và 171 m², đơn lập 240 và 280 m², tứ lập 252 m².",
+    "price": "20 căn trong giỏ ngày 26/12/2026. Giá đã gồm VAT 10%, trước ưu đãi. Khu thấp tầng không thu phí bảo trì.",
+    "period": "2026-12-26",
+    "prices": [
+      [
+        "Liền kề · đất 102–114 m²",
+        29.13,
+        33.17
+      ],
+      [
+        "Song lập · đất 153–180 m²",
+        39.14,
+        55.02
+      ],
+      [
+        "Đơn lập · đất 240–280 m²",
+        58.25,
+        82.12
+      ],
+      [
+        "Tứ lập · đất 252 m²",
+        71.62,
+        80.71
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Với hai phương thức sau, 75% đóng hoặc giải ngân cùng lúc nhận nhà; phương thức vay tính cả tiền ngân hàng. Lịch công bố từ cuối năm 2025, cần xác nhận lại.",
+    "calculator": "gladia-by-the-waters",
+    "scene": "gladia-by-the-waters-sa-ban/index.html",
+    "stock": "gladia-by-the-waters-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-26",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Chuẩn",
+        20,
+        30,
+        45,
+        5
+      ],
+      [
+        "Thanh toán nhanh",
+        20,
+        0,
+        75,
+        5
+      ],
+      [
+        "Vay hỗ trợ lãi 18 tháng",
+        20,
+        0,
+        75,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Khi có sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu nhà và layout",
+    "typeNames": {
+      "LK": "Nhà liền kề",
+      "SL": "Biệt thự song lập",
+      "TL": "Biệt thự tứ lập",
+      "DL": "Biệt thự đơn lập"
+    }
   }
 }
