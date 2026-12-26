@@ -2180,5 +2180,99 @@
       "VP": "Văn phòng",
       "SH": "Thương mại dịch vụ"
     }
+  },
+  "mizuki-park": {
+    "title": "Số căn Trellia Cove theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "2 phòng ngủ, 2 phòng tắm",
+        492
+      ],
+      [
+        "2 phòng ngủ, 1 phòng tắm",
+        207
+      ],
+      [
+        "3 phòng ngủ",
+        116
+      ],
+      [
+        "Căn thương mại",
+        2
+      ]
+    ],
+    "note": "Tổng 817 căn trong ba tháp: T1 có 266 căn, T2 có 215 căn, T3 Trellia Vista có 336 căn. Diện tích thông thủy: 2 phòng ngủ 1 phòng tắm 54–55 m², 2 phòng ngủ 2 phòng tắm 68–76 m², 3 phòng ngủ 90–99 m².",
+    "price": "40 căn trong giỏ ngày 26/12/2026. Giá đã gồm VAT 10%, chưa gồm kinh phí bảo trì 2%, trước ưu đãi.",
+    "period": "2026-12-26",
+    "prices": [
+      [
+        "2 PN 1 WC · 54,5 m²",
+        4.5,
+        4.76
+      ],
+      [
+        "2 PN 2 WC · 68–75 m²",
+        5.08,
+        6.17
+      ],
+      [
+        "3 PN · 90–99 m²",
+        7.85,
+        8.2
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Phương thức vay tính cả tiền ngân hàng 70%, người mua tự có 30%. Theo thông báo chính sách ngày 25/12/2026.",
+    "calculator": "mizuki-park",
+    "scene": "mizuki-park-sa-ban/index.html",
+    "stock": "mizuki-park-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-26",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Không vay · bàn giao 2027",
+        10,
+        10,
+        75,
+        5
+      ],
+      [
+        "Thanh toán nhanh · T1, T2",
+        10,
+        40,
+        45,
+        5
+      ],
+      [
+        "Bàn giao 2028 · T3",
+        10,
+        20,
+        65,
+        5
+      ],
+      [
+        "Vay hỗ trợ lãi",
+        10,
+        30,
+        55,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Khi có sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "2BR1": "2 phòng ngủ, 1 phòng tắm",
+      "2BR2": "2 phòng ngủ, 2 phòng tắm",
+      "3BR": "3 phòng ngủ",
+      "SH": "Căn thương mại"
+    }
   }
 }

@@ -534,5 +534,16 @@
     "updatedAt": "2026-12-26",
     "snapshotDate": "2026-12-26",
     "ghiChu": "Sa bàn riêng: đủ 1.578 sản phẩm năm tháp theo mặt bằng từng tầng của chủ đầu tư; 348 sản phẩm trong giỏ ngày 26/12/2026 có giá gồm VAT, chưa gồm phí bảo trì."
+  },
+  "mizuki-park": {
+    "saBan": "mizuki-park-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 40,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-26",
+    "snapshotDate": "2026-12-26",
+    "ghiChu": "Sa bàn riêng phân khu Trellia Cove: đủ 817 căn ba tháp theo mặt bằng từng tầng của chủ đầu tư; 40 căn trong giỏ ngày 26/12/2026 có giá gồm VAT, chưa gồm kinh phí bảo trì."
   }
 }

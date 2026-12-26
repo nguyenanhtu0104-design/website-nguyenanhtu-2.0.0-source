@@ -193,7 +193,7 @@ try{
   springBox.remove();picks.remove();
   const pol=policies[r.k],date=$('date').value;
   if(!pol){note('Chưa có chính sách theo mã này.');return}
-  $('cost').textContent=pol.vatKpbt===1||pol.kpbtM2?'Giá gồm VAT (đồng)':'Giá gồm VAT và bảo trì (đồng)';
+  $('cost').textContent=pol.vatKpbt===1||pol.kpbtM2||pol.giaChuaKpbt?'Giá gồm VAT (đồng)':'Giá gồm VAT và bảo trì (đồng)';
   priceNote.textContent=(pol.ma||pol.ten)+' · '+(r.gia?'Giá nguồn '+money(r.gia)+' ngày '+day(book.date)+'. ':'Chưa có giá cho mã này. ')+
     'Bản tính tham khảo theo hồ sơ đã lưu. Cần xác nhận lại điều kiện áp dụng.';
   const extra=pol.xuan2027;

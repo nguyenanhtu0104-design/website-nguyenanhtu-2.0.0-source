@@ -8536,22 +8536,22 @@
   {
     "id": "mizuki_park",
     "slug": "mizuki-park",
-    "status": "stub",
+    "status": "published",
     "title": "Mizuki Park",
-    "subtitle": "Nam Long · Bình Chánh · 4 phân khu",
+    "subtitle": "Nam Long · đang bán Trellia Cove, 817 căn",
     "icon": "🌸",
     "category": "du-an-chon-loc",
     "parent": "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
     "tags": [
       "du-an-chon-loc",
       "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
-      "dang-cap-nhat"
+      "can-ho"
     ],
-    "description": "Mizuki Park (Nam Long) trên đại lộ Nguyễn Văn Linh, Bình Chánh, gồm Flora Mizuki, Valora Mizuki, Valora Island và Flora Panorama.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Mizuki Park (Nam Long, Bình Hưng): phân khu Trellia Cove 817 căn, 40 căn có giá, mặt bằng từng tầng, layout, bản tính và sa bàn 3D từng căn.",
+    "thumbnail": "mizuki-park/01",
+    "heroImage": "mizuki-park/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-26",
     "author": "nguyen-anh-tu",
     "content": "content/articles/mizuki-park.html",
     "relatedArticles": [
@@ -8560,13 +8560,31 @@
       "mizuki-valora-island",
       "mizuki-flora-panorama"
     ],
-    "seoTitle": "Mizuki Park — Nam Long · Bình Chánh",
-    "seoDescription": "Mizuki Park (Nam Long) trên đại lộ Nguyễn Văn Linh, Bình Chánh, gồm Flora Mizuki, Valora Mizuki, Valora Island và Flora Panorama.",
+    "seoTitle": "Mizuki Park – Trellia Cove: Giá Bán, Mặt Bằng 2026",
+    "seoDescription": "Mizuki Park (Nam Long, Bình Hưng): phân khu Trellia Cove 817 căn, 40 căn có giá, mặt bằng từng tầng, layout, bản tính và sa bàn 3D từng căn.",
     "ogImage": "assets/images/og/mizuki-park.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Mizuki Park Nam Long Bình Chánh Nguyễn Văn Linh Flora Valora Panorama Hankyu Hanshin Nishi Nippon",
-    "legacy": null
+    "searchKeywords": "Mizuki Park Trellia Cove Trellia Vista CC5 LK11 Nam Long Bình Hưng Bình Chánh Nguyễn Văn Linh Nguyên Sơn Flora Valora Panorama Hankyu Hanshin Nishi Nippon tháp T1 T2 T3 TC1 TC2 TC3 2PN 3PN giá bán giỏ hàng layout thanh toán sa bàn 3D",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "817 căn",
+        "l": "ba tháp Trellia Cove · 40 căn đang mở bán"
+      },
+      {
+        "n": "26 ha",
+        "l": "khu đô thị đã có cư dân"
+      },
+      {
+        "n": "từ 4,5 tỷ",
+        "l": "căn 2PN gồm VAT · giỏ 26/12/2026"
+      },
+      {
+        "n": "11–12/2027",
+        "l": "dự kiến bàn giao"
+      }
+    ]
   },
   {
     "id": "luat_phat_trien_do_thi_2026",

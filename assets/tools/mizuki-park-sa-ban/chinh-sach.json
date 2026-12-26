@@ -1,0 +1,792 @@
+{
+ "capNhat": "2026-12-26",
+ "khu": {
+  "t1": {
+   "ten": "Trellia Cove · tháp T1",
+   "tu": "2026-12-25",
+   "tieuDe": "MIZUKI PARK · TRELLIA COVE",
+   "banTinh": "/assets/tools/mizuki-park-bang-tinh/",
+   "ghiGia": "Giá theo giỏ hàng ngày 26/12/2026, trước ưu đãi.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "dotTuKy": true,
+   "giaChuaKpbt": true,
+   "hdmbSau": 1,
+   "htls": {
+    "tyLeVay": 0.7,
+    "thang": 24,
+    "den": "2029-07-31",
+    "nhieuLan": true
+   },
+   "nhan": {
+    "ny": "Giá bán gồm VAT, chưa gồm kinh phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 26/12/2026",
+    "p0": "Giá bán chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "tuyChon": [
+    {
+     "ten": "Bảo lãnh ngân hàng",
+     "muc": [
+      [
+       "Nhận bảo lãnh",
+       0
+      ],
+      [
+       "Không nhận · giảm 0,5%",
+       0.005
+      ]
+     ]
+    },
+    {
+     "ten": "Nam Long Club",
+     "muc": [
+      [
+       "Không áp dụng",
+       0
+      ],
+      [
+       "1–dưới 5 tỷ · 1%",
+       0.01
+      ],
+      [
+       "5–dưới 10 tỷ · 1,5%",
+       0.015
+      ],
+      [
+       "Từ 10 tỷ · 2%",
+       0.02
+      ]
+     ]
+    }
+   ],
+   "ma": "Thông báo 71 ngày 25/12/2026",
+   "nguon": "Chính sách bán hàng tháp T1, T2 theo thông báo ngày 25/12/2026 của chủ đầu tư, ký hợp đồng mua bán từ 25/12/2026 đến 28/02/2027. Phương thức vay dùng bảng giá riêng, cao hơn giá thường khoảng 15%. 10 căn tháp T1, T2 trong giỏ có giá riêng theo bảng tháng 12/2026; 20 căn tháp T1, T2 còn lại bản tính suy ra từ bảng đó, cần xác nhận trước khi đặt cọc.",
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "uuDai": [
+    "Ưu đãi trừ vào giá chưa VAT.",
+    "Giảm 0,5% nếu không nhận bảo lãnh ngân hàng. Khách đã mua sản phẩm Nam Long được giảm 1% đến 2% theo tổng giá trị đã mua, số lượng có hạn.",
+    "Miễn phí quản lý 24 tháng từ ngày bàn giao, không quá ngày 30/11/2029.",
+    "Vay có hỗ trợ lãi: chủ đầu tư trả toàn bộ lãi đến ngày bàn giao, không quá ngày 30/11/2027. Sau đó hỗ trợ tối đa 9% một năm. Tổng thời gian hỗ trợ 24 tháng, không quá ngày 31/07/2029. Còn 24 suất theo thông báo ngày 25/12/2026.",
+    "Phương thức vay dùng bảng giá riêng, cao hơn giá thường khoảng 15%. 10 căn tháp T1, T2 trong giỏ có giá riêng theo bảng tháng 12/2026; 20 căn tháp T1, T2 còn lại bản tính suy ra từ bảng đó, cần xác nhận trước khi đặt cọc.",
+    "Áp dụng cho hợp đồng mua bán ký từ 25/12/2026 đến 28/02/2027. Ngày bàn giao trong bản tính là dự kiến."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "ck": [],
+     "id": "chuan",
+     "ten": "Không vay",
+     "phu": "20% trước bàn giao, trả dần 34 triệu mỗi tháng",
+     "tienDo": "chuan",
+     "tom": "10% khi ký · 34 triệu mỗi tháng · đủ 20% tháng 11/2027 · 75% khi bàn giao"
+    },
+    {
+     "btPt": 1,
+     "ck": [
+      {
+       "ten": "Ưu đãi thanh toán nhanh",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "id": "nhanh",
+     "ten": "Thanh toán nhanh",
+     "phu": "95% đến tháng 6/2027, giảm 3%",
+     "tienDo": "nhanh",
+     "tom": "Giảm 3% · 10% khi ký · 40% tháng 3/2027 · 45% tháng 6/2027"
+    },
+    {
+     "btPt": 2,
+     "ck": [],
+     "id": "vay",
+     "ten": "Vay hỗ trợ lãi",
+     "phu": "Tự có 30%, ngân hàng 70%, giá riêng",
+     "giaGoi": {
+      "bang": {
+       "5439503300": 6256707600,
+       "5487180600": 6311812100,
+       "5521235500": 6351172300,
+       "5467305800": 6288840800,
+       "5550714400": 6385242600,
+       "6119052500": 7042338600,
+       "5572956400": 6410949600,
+       "5589637900": 6430230400,
+       "5717529400": 6578345400,
+       "5734210900": 6597622900,
+       "5917708500": 6809669900,
+       "5080688800": 5841996600,
+       "5809574100": 6684428300,
+       "5847319500": 6728053200,
+       "5819831600": 6696283000,
+       "5307088600": 6103664600,
+       "5558379200": 6394102000,
+       "8022837900": 9242475000,
+       "6068020200": 6983135500,
+       "5860708700": 6743306900,
+       "5896797500": 6785009000,
+       "5375008100": 6182165000,
+       "5408967300": 6221321700,
+       "5661827600": 6513501500,
+       "5324068200": 6123289700,
+       "6166990500": 7097215400,
+       "5312748100": 6110139200
+      },
+      "a": 1.15578067,
+      "b": -30165456
+     },
+     "heSoTen": "giá riêng của phương thức vay",
+     "tienDo": "nh",
+     "tom": "Tự có 20% trước bàn giao, 10% khi bàn giao · ngân hàng 70%"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ghi": "gồm 68 triệu đồng đã đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "cùng đợt 1"
+     },
+     {
+      "loai": "moiThang",
+      "soTien": 34000000,
+      "den": "2027-10-31",
+      "ghi": "34 triệu đồng mỗi tháng"
+     },
+     {
+      "loai": "dot",
+      "denDu": 0.2,
+      "ngayCo": "2027-11-30",
+      "ngayTxt": "tháng 11/2027",
+      "ghi": "đóng cho đủ 20%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.75,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ghi": "gồm 68 triệu đồng đã đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "cùng đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.4,
+      "ngayCo": "2027-03-31",
+      "ngayTxt": "tháng 3/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2027-06-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ghi": "gồm 68 triệu đồng đã đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "cùng đợt 1"
+     },
+     {
+      "loai": "moiThang",
+      "soTien": 34000000,
+      "den": "2027-10-31",
+      "ghi": "34 triệu đồng mỗi tháng"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "ngayCo": "2027-09-30",
+      "ngayTxt": "tháng 9/2027"
+     },
+     {
+      "loai": "dot",
+      "denDu": 0.2,
+      "ngayCo": "2027-11-30",
+      "ngayTxt": "tháng 11/2027",
+      "ghi": "đóng cho đủ 20%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.45,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "theo": "banGiao",
+      "ngayTxt": "sau bàn giao",
+      "ghi": "khi có sổ"
+     }
+    ]
+   }
+  },
+  "t2": {
+   "ten": "Trellia Cove · tháp T2",
+   "tu": "2026-12-25",
+   "tieuDe": "MIZUKI PARK · TRELLIA COVE",
+   "banTinh": "/assets/tools/mizuki-park-bang-tinh/",
+   "ghiGia": "Giá theo giỏ hàng ngày 26/12/2026, trước ưu đãi.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "dotTuKy": true,
+   "giaChuaKpbt": true,
+   "hdmbSau": 1,
+   "htls": {
+    "tyLeVay": 0.7,
+    "thang": 24,
+    "den": "2029-07-31",
+    "nhieuLan": true
+   },
+   "nhan": {
+    "ny": "Giá bán gồm VAT, chưa gồm kinh phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 26/12/2026",
+    "p0": "Giá bán chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "tuyChon": [
+    {
+     "ten": "Bảo lãnh ngân hàng",
+     "muc": [
+      [
+       "Nhận bảo lãnh",
+       0
+      ],
+      [
+       "Không nhận · giảm 0,5%",
+       0.005
+      ]
+     ]
+    },
+    {
+     "ten": "Nam Long Club",
+     "muc": [
+      [
+       "Không áp dụng",
+       0
+      ],
+      [
+       "1–dưới 5 tỷ · 1%",
+       0.01
+      ],
+      [
+       "5–dưới 10 tỷ · 1,5%",
+       0.015
+      ],
+      [
+       "Từ 10 tỷ · 2%",
+       0.02
+      ]
+     ]
+    }
+   ],
+   "ma": "Thông báo 71 ngày 25/12/2026",
+   "nguon": "Chính sách bán hàng tháp T1, T2 theo thông báo ngày 25/12/2026 của chủ đầu tư, ký hợp đồng mua bán từ 25/12/2026 đến 28/02/2027. Phương thức vay dùng bảng giá riêng, cao hơn giá thường khoảng 15%. 10 căn tháp T1, T2 trong giỏ có giá riêng theo bảng tháng 12/2026; 20 căn tháp T1, T2 còn lại bản tính suy ra từ bảng đó, cần xác nhận trước khi đặt cọc.",
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "uuDai": [
+    "Ưu đãi trừ vào giá chưa VAT.",
+    "Giảm 0,5% nếu không nhận bảo lãnh ngân hàng. Khách đã mua sản phẩm Nam Long được giảm 1% đến 2% theo tổng giá trị đã mua, số lượng có hạn.",
+    "Miễn phí quản lý 24 tháng từ ngày bàn giao, không quá ngày 30/11/2029.",
+    "Vay có hỗ trợ lãi: chủ đầu tư trả toàn bộ lãi đến ngày bàn giao, không quá ngày 30/11/2027. Sau đó hỗ trợ tối đa 9% một năm. Tổng thời gian hỗ trợ 24 tháng, không quá ngày 31/07/2029. Còn 24 suất theo thông báo ngày 25/12/2026.",
+    "Phương thức vay dùng bảng giá riêng, cao hơn giá thường khoảng 15%. 10 căn tháp T1, T2 trong giỏ có giá riêng theo bảng tháng 12/2026; 20 căn tháp T1, T2 còn lại bản tính suy ra từ bảng đó, cần xác nhận trước khi đặt cọc.",
+    "Áp dụng cho hợp đồng mua bán ký từ 25/12/2026 đến 28/02/2027. Ngày bàn giao trong bản tính là dự kiến."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "ck": [],
+     "id": "chuan",
+     "ten": "Không vay",
+     "phu": "20% trước bàn giao, trả dần 34 triệu mỗi tháng",
+     "tienDo": "chuan",
+     "tom": "10% khi ký · 34 triệu mỗi tháng · đủ 20% tháng 11/2027 · 75% khi bàn giao"
+    },
+    {
+     "btPt": 1,
+     "ck": [
+      {
+       "ten": "Ưu đãi thanh toán nhanh",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "id": "nhanh",
+     "ten": "Thanh toán nhanh",
+     "phu": "95% đến tháng 6/2027, giảm 3%",
+     "tienDo": "nhanh",
+     "tom": "Giảm 3% · 10% khi ký · 40% tháng 3/2027 · 45% tháng 6/2027"
+    },
+    {
+     "btPt": 2,
+     "ck": [],
+     "id": "vay",
+     "ten": "Vay hỗ trợ lãi",
+     "phu": "Tự có 30%, ngân hàng 70%, giá riêng",
+     "giaGoi": {
+      "bang": {
+       "5439503300": 6256707600,
+       "5487180600": 6311812100,
+       "5521235500": 6351172300,
+       "5467305800": 6288840800,
+       "5550714400": 6385242600,
+       "6119052500": 7042338600,
+       "5572956400": 6410949600,
+       "5589637900": 6430230400,
+       "5717529400": 6578345400,
+       "5734210900": 6597622900,
+       "5917708500": 6809669900,
+       "5080688800": 5841996600,
+       "5809574100": 6684428300,
+       "5847319500": 6728053200,
+       "5819831600": 6696283000,
+       "5307088600": 6103664600,
+       "5558379200": 6394102000,
+       "8022837900": 9242475000,
+       "6068020200": 6983135500,
+       "5860708700": 6743306900,
+       "5896797500": 6785009000,
+       "5375008100": 6182165000,
+       "5408967300": 6221321700,
+       "5661827600": 6513501500,
+       "5324068200": 6123289700,
+       "6166990500": 7097215400,
+       "5312748100": 6110139200
+      },
+      "a": 1.15578067,
+      "b": -30165456
+     },
+     "heSoTen": "giá riêng của phương thức vay",
+     "tienDo": "nh",
+     "tom": "Tự có 20% trước bàn giao, 10% khi bàn giao · ngân hàng 70%"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ghi": "gồm 68 triệu đồng đã đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "cùng đợt 1"
+     },
+     {
+      "loai": "moiThang",
+      "soTien": 34000000,
+      "den": "2027-10-31",
+      "ghi": "34 triệu đồng mỗi tháng"
+     },
+     {
+      "loai": "dot",
+      "denDu": 0.2,
+      "ngayCo": "2027-11-30",
+      "ngayTxt": "tháng 11/2027",
+      "ghi": "đóng cho đủ 20%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.75,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ghi": "gồm 68 triệu đồng đã đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "cùng đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.4,
+      "ngayCo": "2027-03-31",
+      "ngayTxt": "tháng 3/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2027-06-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ghi": "gồm 68 triệu đồng đã đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "cùng đợt 1"
+     },
+     {
+      "loai": "moiThang",
+      "soTien": 34000000,
+      "den": "2027-10-31",
+      "ghi": "34 triệu đồng mỗi tháng"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "ngayCo": "2027-09-30",
+      "ngayTxt": "tháng 9/2027"
+     },
+     {
+      "loai": "dot",
+      "denDu": 0.2,
+      "ngayCo": "2027-11-30",
+      "ngayTxt": "tháng 11/2027",
+      "ghi": "đóng cho đủ 20%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.45,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "theo": "banGiao",
+      "ngayTxt": "sau bàn giao",
+      "ghi": "khi có sổ"
+     }
+    ]
+   }
+  },
+  "t3": {
+   "ten": "Trellia Cove · tháp T3 Trellia Vista",
+   "tu": "2026-12-25",
+   "tieuDe": "MIZUKI PARK · TRELLIA COVE",
+   "banTinh": "/assets/tools/mizuki-park-bang-tinh/",
+   "ghiGia": "Giá theo giỏ hàng ngày 26/12/2026, trước ưu đãi.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "dotTuKy": true,
+   "giaChuaKpbt": true,
+   "hdmbSau": 1,
+   "htls": {
+    "tyLeVay": 0.7,
+    "thang": 24,
+    "den": "2029-07-31",
+    "nhieuLan": true
+   },
+   "nhan": {
+    "ny": "Giá bán gồm VAT, chưa gồm kinh phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 26/12/2026",
+    "p0": "Giá bán chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "tuyChon": [
+    {
+     "ten": "Bảo lãnh ngân hàng",
+     "muc": [
+      [
+       "Nhận bảo lãnh",
+       0
+      ],
+      [
+       "Không nhận · giảm 0,5%",
+       0.005
+      ]
+     ]
+    },
+    {
+     "ten": "Nam Long Club",
+     "muc": [
+      [
+       "Không áp dụng",
+       0
+      ],
+      [
+       "1–dưới 5 tỷ · 1%",
+       0.01
+      ],
+      [
+       "5–dưới 10 tỷ · 1,5%",
+       0.015
+      ],
+      [
+       "Từ 10 tỷ · 2%",
+       0.02
+      ]
+     ]
+    }
+   ],
+   "ma": "Thông báo 72 ngày 25/12/2026",
+   "nguon": "Chính sách bán hàng tháp T3 Trellia Vista theo thông báo ngày 25/12/2026 của chủ đầu tư, ký hợp đồng mua bán từ 25/12/2026 đến 28/02/2027. Phương thức vay và phương thức bàn giao 2028 dùng bảng giá riêng tháng 12/2026, cao hơn giá thường khoảng 15%.",
+   "nhanNha": "2027-11-30",
+   "banGiao": "2027-11-30",
+   "uuDai": [
+    "Ưu đãi trừ vào giá chưa VAT.",
+    "Giảm 0,5% nếu không nhận bảo lãnh ngân hàng. Khách đã mua sản phẩm Nam Long được giảm 1% đến 2% theo tổng giá trị đã mua, số lượng có hạn.",
+    "Miễn phí quản lý 24 tháng từ ngày bàn giao, không quá ngày 30/11/2029.",
+    "Vay có hỗ trợ lãi: chủ đầu tư trả toàn bộ lãi đến ngày bàn giao, không quá ngày 30/11/2027. Sau đó hỗ trợ tối đa 9% một năm. Tổng thời gian hỗ trợ 24 tháng, không quá ngày 31/07/2029. Còn 101 suất theo thông báo ngày 25/12/2026.",
+    "Phương thức vay và phương thức bàn giao 2028 dùng bảng giá riêng tháng 12/2026, cao hơn giá thường khoảng 15%.",
+    "Áp dụng cho hợp đồng mua bán ký từ 25/12/2026 đến 28/02/2027. Ngày bàn giao trong bản tính là dự kiến."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "ck": [],
+     "id": "chuan",
+     "ten": "Bàn giao 2027",
+     "phu": "20% trước bàn giao, trả dần 34 triệu mỗi tháng",
+     "tienDo": "chuan",
+     "tom": "10% khi ký · 34 triệu mỗi tháng · đủ 20% tháng 10/2027 · 75% khi bàn giao"
+    },
+    {
+     "btPt": 1,
+     "ck": [
+      {
+       "ten": "Ưu đãi phương thức bàn giao 2028",
+       "tyLe": 0.03,
+       "luc": "HĐMB"
+      }
+     ],
+     "id": "gian",
+     "ten": "Bàn giao 2028",
+     "phu": "30% trước bàn giao, giá riêng, giảm 3%",
+     "giaGoi": {
+      "bang": {
+       "6047794500": 6975610400,
+       "8200812400": 9459993400,
+       "5489058300": 6330083100,
+       "4498275100": 5185396700,
+       "5581215200": 6436556500,
+       "7854267300": 9059617600,
+       "4763683100": 5492031600,
+       "4630979100": 5338713600,
+       "5794330300": 6682775000,
+       "5926806600": 6835830100
+      },
+      "a": 1.15440977,
+      "b": -6793544
+     },
+     "heSoTen": "giá riêng của phương thức bàn giao 2028",
+     "tienDo": "gian",
+     "tom": "Giảm 3% trên giá riêng · 10% khi ký · 34 triệu mỗi tháng · đủ 30% tháng 10/2028 · 65% khi bàn giao"
+    },
+    {
+     "btPt": 2,
+     "ck": [],
+     "id": "vay",
+     "ten": "Vay hỗ trợ lãi",
+     "phu": "Tự có 30%, ngân hàng 70%, giá riêng",
+     "giaGoi": {
+      "bang": {
+       "6047794500": 6975610400,
+       "8200812400": 9459993400,
+       "5489058300": 6330083100,
+       "4498275100": 5185396700,
+       "5581215200": 6436556500,
+       "7854267300": 9059617600,
+       "4763683100": 5492031600,
+       "4630979100": 5338713600,
+       "5794330300": 6682775000,
+       "5926806600": 6835830100
+      },
+      "a": 1.15440977,
+      "b": -6793544
+     },
+     "heSoTen": "giá riêng của phương thức vay",
+     "tienDo": "nh",
+     "tom": "Tự có 20% trước bàn giao, 10% khi bàn giao · ngân hàng 70%"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ghi": "gồm 68 triệu đồng đã đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "cùng đợt 1"
+     },
+     {
+      "loai": "moiThang",
+      "soTien": 34000000,
+      "den": "2027-09-30",
+      "ghi": "34 triệu đồng mỗi tháng"
+     },
+     {
+      "loai": "dot",
+      "denDu": 0.2,
+      "ngayCo": "2027-10-31",
+      "ngayTxt": "tháng 10/2027",
+      "ghi": "đóng cho đủ 20%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.75,
+      "ngayCo": "2027-11-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "gian": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ghi": "gồm 68 triệu đồng đã đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "cùng đợt 1"
+     },
+     {
+      "loai": "moiThang",
+      "soTien": 34000000,
+      "den": "2028-09-30",
+      "ghi": "34 triệu đồng mỗi tháng"
+     },
+     {
+      "loai": "dot",
+      "denDu": 0.3,
+      "ngayCo": "2028-10-31",
+      "ngayTxt": "tháng 10/2028",
+      "ghi": "đóng cho đủ 30%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65,
+      "ngayCo": "2028-11-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nh": [
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 1,
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ghi": "gồm 68 triệu đồng đã đặt cọc"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "cùng đợt 1"
+     },
+     {
+      "loai": "moiThang",
+      "soTien": 34000000,
+      "den": "2027-09-30",
+      "ghi": "34 triệu đồng mỗi tháng"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "ngayCo": "2027-08-31",
+      "ngayTxt": "tháng 8/2027"
+     },
+     {
+      "loai": "dot",
+      "denDu": 0.2,
+      "ngayCo": "2027-10-31",
+      "ngayTxt": "tháng 10/2027",
+      "ghi": "đóng cho đủ 20%"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.1,
+      "ngayCo": "2027-11-30"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.45,
+      "theo": "banGiao",
+      "ghi": "khi bàn giao"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "theo": "banGiao",
+      "ngayTxt": "sau bàn giao",
+      "ghi": "khi có sổ"
+     }
+    ]
+   }
+  }
+ }
+}

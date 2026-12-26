@@ -1,0 +1,32 @@
+{
+ "nguon": "Khối tháp dựng từ đường bao từng căn trên mặt bằng tầng của chủ đầu tư, tỷ lệ khóa theo diện tích tim tường. Vị trí khớp theo sàn ba tháp đang xây và ranh khối đế trên ảnh vệ tinh, sai lệch khoảng 2 m. Chiều cao sàn đến sàn 3,2 m (tháp T1, T2; tháp T3 là 3,3 m), tầng 1 lấy 4,5 m (tháp T3 là 6 m).",
+ "khoi": {
+  "t1": {
+   "tam": [
+    492.11,
+    198.76
+   ],
+   "rong": 60.54,
+   "cao": 28.59,
+   "xoay": -136.8
+  },
+  "t2": {
+   "tam": [
+    470.33,
+    262.97
+   ],
+   "rong": 29.51,
+   "cao": 52.69,
+   "xoay": -136.8
+  },
+  "t3": {
+   "tam": [
+    469.53,
+    333.41
+   ],
+   "rong": 30.97,
+   "cao": 74.55,
+   "xoay": -136.8
+  }
+ }
+}

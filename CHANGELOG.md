@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.147.0 · 26/12/2026 — Trang Mizuki Park có sa bàn 3D Trellia Cove, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `mizuki-park-sa-ban/`: đủ 817 căn của ba tháp Trellia Cove theo mặt bằng từng tầng, khớp ba tháp đang xây trên ảnh vệ tinh; 40 căn trong giỏ ngày 26/12/2026 có giá.
+- **Trang mặt bằng và bản tính:** 14 mẫu căn, ba phương thức mỗi tháp. Bản tính thêm ba cách tính: đợt số tiền cố định hằng tháng, đợt đóng cho đủ một tỷ lệ lũy kế, phương thức có bảng giá riêng; kết quả các dự án khác không đổi.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp, giữ liên kết bốn phân khu cũ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.146.0 · 26/12/2026 — Trang MT Eastmark City có sa bàn 3D, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `mt-eastmark-city-sa-ban/`: đủ 1.578 căn hộ, văn phòng, thương mại của năm tháp theo mặt bằng từng tầng, khớp mái tháp trên ảnh vệ tinh; 348 sản phẩm trong giỏ ngày 26/12/2026 có giá.
 - **Trang mặt bằng và bản tính:** tám mẫu căn hộ, ba phương thức thanh toán. Bản tính thêm hai cách tính: phí bảo trì theo m² thông thủy và ưu đãi theo m² có mức trần; kết quả các dự án khác không đổi.
