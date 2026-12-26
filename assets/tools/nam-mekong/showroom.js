@@ -1439,7 +1439,9 @@ const KHU_DAU = DA ? DA.khu[0].key : 'g1';
 const khuMB = () => (state.mb && state.mb.khu) || KHU_DAU;
 const mbTex = { anh: null, id: null, st: null, khu: null };
 function tangMacDinh() { return DA ? DA.tangMacDinh : '12'; }
-function dsTang() { return DA ? TANG_BEACON.slice(DA.dsTang[0], DA.dsTang[1]) : TANG_BEACON.slice(2, 30); }
+// locTang: hai tháp đánh số tầng khác nhau (12, 13, 14 và 12A, 12B, 12C) thì chỉ hiện tầng có thật của tháp đang mở
+const tangCuaKhu = () => DA && DA.locTang && MB && state.mb && MB[state.mb.khu] ? new Set(MB[state.mb.khu].tangDung) : null;
+function dsTang() { const co = tangCuaKhu(); if (co) return TANG_BEACON.filter(t => co.has(t)); return DA ? TANG_BEACON.slice(DA.dsTang[0], DA.dsTang[1]) : TANG_BEACON.slice(2, 30); }
 function hopDeBeacon() { const d = mbDung(); return (d && d.khung) || khungToa(khuMB()); }
 function caoTang(tang) { return donVi(caoM(tangSo(tang))); }
 function catHienTai() { return region?.plane ? region.plane.z + .02 : vtBat() ? vtCao(state.vt.tang) + .02 : state.mb ? caoTang(state.mb.tang) + .02 : state.de ? DE[state.de].cao + .02 : (state.cut || -1); }
@@ -1614,6 +1616,7 @@ function bayToiCan() {
 function dongMatBang() { state.mb = null; state.consignMa = null; $('#tip').hidden = true; const b = hopDeBeacon(); fly({ ...T, tz: 0 }); dirty = true; render(); }
 function buocTang(d) {
   if (!state.mb) return;
+  if (tangCuaKhu()) { const ds = dsTang(), t = ds[ds.indexOf(state.mb.tang) + d]; if (t) moMatBang(t); return; }
   const i = TANG_BEACON.indexOf(state.mb.tang), j = DA ? Math.max(DA.dsTang[0], Math.min(DA.dsTang[1] - 1, i + d)) : Math.max(2, Math.min(dsTang().length + 1, i + d));
   if (j !== i) moMatBang(TANG_BEACON[j]);
 }

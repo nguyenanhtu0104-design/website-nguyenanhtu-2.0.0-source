@@ -1769,5 +1769,118 @@
       "2BR": "2 phòng ngủ",
       "2BRP": "2 phòng ngủ+"
     }
+  },
+  "midori-the-nest": {
+    "title": "Số căn hộ theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "Studio",
+        44
+      ],
+      [
+        "1 phòng ngủ",
+        62
+      ],
+      [
+        "1 phòng ngủ+ · 1 WC",
+        143
+      ],
+      [
+        "1 phòng ngủ+ · 2 WC",
+        471
+      ],
+      [
+        "2 phòng ngủ · 1 WC",
+        38
+      ],
+      [
+        "2 phòng ngủ · 2 WC",
+        47
+      ],
+      [
+        "2 phòng ngủ+",
+        99
+      ],
+      [
+        "3 phòng ngủ",
+        52
+      ],
+      [
+        "Penthouse",
+        16
+      ]
+    ],
+    "note": "Tổng 972 căn hộ: tháp East 583 căn, tháp West 389 căn. Dấu + là căn có thêm một phòng đa năng. Diện tích thông thủy phổ biến: 1 phòng ngủ 38,8–47,2 m², 1 phòng ngủ+ 50–59 m², 3 phòng ngủ 74–76 m².",
+    "price": "101 căn trong giỏ ngày 26/12/2026: 76 căn tháp East và 25 căn tháp West. Giá đã gồm VAT 10%, chưa gồm phí bảo trì, trước ưu đãi.",
+    "period": "2026-12-26",
+    "prices": [
+      [
+        "Studio · 34,2–47,5 m²",
+        2.14,
+        2.65
+      ],
+      [
+        "1 PN · 38,8–47,2 m²",
+        2.36,
+        2.83
+      ],
+      [
+        "2 PN 1 WC · 49,9 m²",
+        2.65,
+        2.85
+      ],
+      [
+        "1 PN+ 1 WC · 50,5–51,3 m²",
+        3.03,
+        3.1
+      ],
+      [
+        "1 PN+ 2 WC · 55,9–86,6 m²",
+        2.91,
+        4.56
+      ],
+      [
+        "2 PN+ · 72,2–78,7 m²",
+        3.92,
+        4.53
+      ],
+      [
+        "3 PN · 74,4–74,5 m²",
+        4.1,
+        4.56
+      ],
+      [
+        "2 PN 2 WC · 74–117,2 m²",
+        4.2,
+        5.97
+      ],
+      [
+        "Penthouse · 87,5–207 m²",
+        5.3,
+        13.03
+      ]
+    ],
+    "mark": "Chưa có văn bản phương thức thanh toán của chủ đầu tư nên chưa đăng lịch đóng tiền. Bảng tính cho nhập tỷ lệ vay và lãi suất để ước tính vốn.",
+    "mode": "manual",
+    "calculator": "midori-the-nest",
+    "plan": true,
+    "scene": "midori-the-nest-sa-ban/index.html",
+    "stock": "midori-the-nest-sa-ban",
+    "stockDate": "2026-12-26",
+    "groupBy": "loai",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "ST": "Studio",
+      "1BR": "1 phòng ngủ",
+      "1BRP": "1 phòng ngủ+ · 1 WC",
+      "1BRQ": "1 phòng ngủ+ · 2 WC",
+      "2BR1": "2 phòng ngủ · 1 WC",
+      "2BR": "2 phòng ngủ · 2 WC",
+      "2BRP": "2 phòng ngủ+",
+      "3BR": "3 phòng ngủ",
+      "PH": "Penthouse"
+    }
   }
 }

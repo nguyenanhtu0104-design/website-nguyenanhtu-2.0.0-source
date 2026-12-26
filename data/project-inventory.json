@@ -43,9 +43,16 @@
     "nenTang": "tp-moi-binh-duong"
   },
   "midori-the-nest": {
-    "saBan": "nam-mekong",
-    "saBanTrang": "nam-mekong.html#da=the-nest",
-    "nenTang": "tp-moi-binh-duong"
+    "saBan": "midori-the-nest-sa-ban",
+    "saBanTrang": "index.html",
+    "nenTang": "tp-moi-binh-duong",
+    "primaryCount": 101,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-26",
+    "snapshotDate": "2026-12-26",
+    "ghiChu": "Sa bàn riêng: đủ 972 căn hai tháp theo mặt bằng từng tầng của chủ đầu tư; 101 căn trong giỏ ngày 26/12/2026 có giá gồm VAT."
   },
   "midori-the-ten": {
     "saBan": "nam-mekong",

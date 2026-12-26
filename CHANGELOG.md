@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.143.0 · 26/12/2026 — Trang Midori Park The Nest có sa bàn 3D, giỏ hàng và layout
+- **Sa bàn 3D** `midori-the-nest-sa-ban/`: đủ 972 căn tháp East và West theo mặt bằng từng tầng, đặt theo móng hai tháp trên ảnh vệ tinh; 101 căn trong giỏ ngày 26/12/2026 có giá gồm VAT.
+- **Trang mặt bằng và ước tính vốn:** 58 mẫu căn. Chưa đăng lịch thanh toán vì chưa có văn bản của chủ đầu tư.
+- **Bộ sa bàn** `nam-mekong/showroom.js`: cờ `locTang`, mỗi tháp chỉ hiện tầng có thật của mình; các dự án cũ không đổi.
+- **Bài:** từ trang trống thành bài đủ mục 01, 02 và hỏi đáp. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.142.0 · 26/12/2026 — Trang The Aspira có sa bàn 3D, layout và bản tính
 - **Sa bàn 3D** `the-aspira-sa-ban/`: đủ 1.204 căn hai tháp Sunara, Moonara, đặt theo mái và chân tháp đang xây trên ảnh vệ tinh. Chưa có giá và tình trạng từng căn nên không thắp sáng.
 - **Trang mặt bằng và bản tính:** 22 mẫu căn, sáu phương thức thanh toán, ưu đãi theo loại căn.

@@ -1,0 +1,23 @@
+{
+ "nguon": "Khối tháp dựng từ đường bao từng căn trên mặt bằng tầng của chủ đầu tư, tỷ lệ khóa theo kích thước ghi trên bản vẽ từng căn. Vị trí khớp móng và tường hai tháp trên ảnh vệ tinh lúc đang xây. Sai lệch ước khoảng 1–2 m. Chiều cao tầng 3,3 m là ước tính từ chiều cao trần, chưa có số công bố.",
+ "khoi": {
+  "e": {
+   "tam": [
+    535.97,
+    255.77
+   ],
+   "rong": 88.48,
+   "cao": 43.67,
+   "xoay": -168.5
+  },
+  "w": {
+   "tam": [
+    437.03,
+    282.76
+   ],
+   "rong": 62.31,
+   "cao": 61.65,
+   "xoay": -168.5
+  }
+ }
+}

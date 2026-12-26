@@ -6346,36 +6346,59 @@
   {
     "id": "midori_the_nest",
     "slug": "midori-the-nest",
-    "status": "stub",
-    "title": "Midori The Nest",
-    "subtitle": "Phân khu Midori Park · Đang triển khai",
+    "status": "published",
+    "title": "Midori Park The Nest",
+    "subtitle": "Becamex Tokyu · Midori Park · 972 căn hộ",
     "icon": "🪺",
     "category": "du-an-chon-loc",
     "parent": "midori-park",
     "tags": [
       "du-an-chon-loc",
       "vung-khcn-cao-tpm-binh-duong",
-      "dang-cap-nhat"
+      "becamex-tokyu",
+      "can-ho"
     ],
-    "description": "Phân tích chi tiết về dự án Midori The Nest đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Midori Park The Nest: 972 căn hộ của Becamex Tokyu ở Thành phố mới Bình Dương, 101 căn có giá, mặt bằng, 58 mẫu layout và sa bàn 3D từng căn.",
+    "thumbnail": "midori-the-nest/01",
+    "heroImage": "midori-the-nest/01",
     "publishedDate": "2026-10-01",
-    "updatedDate": "2026-12-16",
+    "updatedDate": "2026-12-26",
     "author": "nguyen-anh-tu",
     "content": "content/articles/midori-the-nest.html",
-    "relatedArticles": [],
-    "seoTitle": "Midori The Nest — Phân khu Midori Park",
-    "seoDescription": "Phân tích chi tiết về dự án Midori The Nest đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "becamex-tokyu",
+      "thanh-pho-moi-binh-duong",
+      "the-aspira"
+    ],
+    "seoTitle": "Midori Park The Nest: Giá Bán, Mặt Bằng, Layout 2026",
+    "seoDescription": "Midori Park The Nest: 972 căn hộ của Becamex Tokyu ở Thành phố mới Bình Dương, 101 căn có giá, mặt bằng, 58 mẫu layout và sa bàn 3D từng căn.",
     "ogImage": "assets/images/og/midori-the-nest.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Midori The Nest Phân khu Midori Park",
+    "searchKeywords": "Midori Park The Nest The NEST Becamex Tokyu Chung cư H5 H7 Lý Thái Tổ Bùi Thị Xuân Hòa Phú phường Bình Dương Thành phố mới Thủ Dầu Một East West studio 1PN 1PN+ 2PN 3PN penthouse giá bán giỏ hàng layout CENTRAL sa bàn 3D Tokyu Garden City",
     "legacy": {
       "source": "v64",
       "panelId": "midori_the_nest"
     },
-    "stage": "dang"
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "972",
+        "l": "căn hộ · 101 căn đang mở bán"
+      },
+      {
+        "n": "2 tháp",
+        "l": "East 25 tầng · West 16 tầng"
+      },
+      {
+        "n": "từ 2,14 tỷ",
+        "l": "gồm VAT · giỏ 26/12/2026"
+      },
+      {
+        "n": "2027",
+        "l": "dự kiến bàn giao"
+      }
+    ]
   },
   {
     "id": "palm_height",
