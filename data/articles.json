@@ -5194,35 +5194,53 @@
   {
     "id": "metropole",
     "slug": "metropole-thu-thiem",
-    "status": "stub",
+    "status": "published",
     "title": "The Metropole Thủ Thiêm",
-    "subtitle": "Hàng hiệu · Thủ Thiêm · Quận 2",
+    "subtitle": "SonKim Land · Thủ Thiêm · 7,6 ha",
     "icon": "🎭",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
       "du-an-chon-loc",
       "vung-loi-thu-thiem",
-      "dang-cap-nhat"
+      "can-ho"
     ],
-    "description": "Phân tích chi tiết về dự án 🎭 Metropole Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "The Metropole Thủ Thiêm (SonKim Land, 7,6 ha, phường An Khánh): bốn phân khu, 9 căn khối đế The Opera có giá tham khảo, layout, bản tính và sa bàn 3D.",
+    "thumbnail": "metropole-thu-thiem/01",
+    "heroImage": "metropole-thu-thiem/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-27",
     "author": "nguyen-anh-tu",
     "content": "content/articles/metropole-thu-thiem.html",
     "relatedArticles": [],
-    "seoTitle": "The Metropole Thủ Thiêm — Hàng hiệu · Thủ Thiêm · Quận 2",
-    "seoDescription": "Phân tích chi tiết về dự án 🎭 Metropole Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "seoTitle": "The Metropole Thủ Thiêm: Giá, Mặt Bằng The Opera 2026",
+    "seoDescription": "The Metropole Thủ Thiêm (SonKim Land, 7,6 ha, phường An Khánh): bốn phân khu, 9 căn khối đế The Opera có giá tham khảo, layout, bản tính và sa bàn 3D.",
     "ogImage": "assets/images/og/metropole-thu-thiem.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "🎭 Metropole Thủ Thiêm Hàng hiệu · Thủ Thiêm · Quận 2 🎭 Metropole Thủ Thiêm — Hàng hiệu · Thủ Thiêm · Quận 2🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🎭 Metropole Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "The Metropole Thủ Thiêm SonKim Land Sơn Kim Quốc Lộc Phát Sóng Việt The Galleria The Crest The Opera The OpusK 33 Trần Bạch Đằng An Khánh Thủ Đức cầu Ba Son shophouse văn phòng khối đế giá bán giỏ hàng layout thanh toán sa bàn 3D",
     "legacy": {
       "source": "v57",
       "panelId": "metropole"
-    }
+    },
+    "facts": [
+      {
+        "n": "7,6 ha",
+        "l": "bốn phân khu · chân cầu Ba Son"
+      },
+      {
+        "n": "Đã bàn giao",
+        "l": "Galleria, Crest, Opera"
+      },
+      {
+        "n": "từ 24,16 tỷ",
+        "l": "căn tầng 2 The Opera gồm VAT · giá tham khảo 27/12/2026"
+      },
+      {
+        "n": "9 căn",
+        "l": "khối đế The Opera trong giỏ"
+      }
+    ]
   },
   {
     "id": "midori_park",

@@ -1,0 +1,78 @@
+{
+ "capNhat": "2026-12-27",
+ "khu": {
+  "o": {
+   "ten": "The Metropole · The Opera",
+   "ma": "Chính sách bán hàng từ 28/01/2026",
+   "tu": "2026-01-28",
+   "den": "2099-12-31",
+   "tieuDe": "THE METROPOLE · THE OPERA",
+   "banTinh": "/assets/tools/metropole-thu-thiem-bang-tinh/",
+   "ghiGia": "Giá tham khảo theo giỏ hàng ngày 27/12/2026, đã gồm VAT, chưa gồm phí bảo trì 2%.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "giaChuaKpbt": true,
+   "coc": {
+    "*": 500000000,
+    "OF": 2000000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-01-31",
+   "banGiao": "2027-01-31",
+   "nguon": "Lịch thanh toán theo chính sách áp dụng từ 28/01/2026 đến khi có thông báo mới. Ngày trong bản tính tính từ ngày bạn chọn.",
+   "nhan": {
+    "ny": "Giá gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 27/12/2026",
+    "p0": "Giá chưa VAT",
+    "p0Phu": "theo giỏ hàng"
+   },
+   "uuDai": [
+    "Đây là giao dịch nhận chuyển nhượng hợp đồng từ SonKim Land. Chính sách ghi các đợt tính trên giá chuyển nhượng, đã trừ phần SonKim Land chưa thanh toán cho chủ đầu tư Quốc Lộc Phát. Hãy hỏi số còn phải trả của đúng căn, vì bản tính chưa tách được khoản này.",
+    "Tiền thiện chí: 2 tỷ đồng với căn văn phòng tầng 1, 500 triệu đồng với căn hộ tầng 2. Khoản này được trừ vào đợt 1.",
+    "Chính sách không ghi thời gian từ thiện chí đến ký đặt cọc. Bản tính tạm lấy cùng ngày.",
+    "Chính sách không ghi lúc đóng phí bảo trì và ngày nhận căn. Bản tính tạm đặt cùng đợt cuối.",
+    "Một số căn có thể đang thế chấp. Hãy yêu cầu xác nhận bằng văn bản cho đúng căn trước khi chuyển tiền."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "id": "chuan",
+     "ten": "Ba đợt trong 2 tháng",
+     "phu": "30% · 30% · 40%",
+     "ck": [],
+     "tienDo": "chuan",
+     "tom": "30% khi ký đặt cọc · 30% sau 1 tháng · 40% sau 2 tháng, khi công chứng hồ sơ chuyển nhượng"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc",
+      "ten": "Tiền thiện chí"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.3,
+      "ngay": 1,
+      "truCoc": true,
+      "ghi": "Khi ký hợp đồng đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.3,
+      "ngay": 32,
+      "khongCap": true
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2026-01-01",
+      "ngay": 63,
+      "pt": 0.4,
+      "ten": "Công chứng, ký hồ sơ chuyển nhượng"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -37,5 +37,5 @@ for(const d of readdirSync(root))for(const f of ['index.html','blanca.html','nam
   assert(html.includes('nat-bat-trach.js?v='+JSON.parse(readFileSync('site.config.json')).version),p);
   assert(html.indexOf('nat-bat-trach.js')<html.indexOf('showroom.js'),p);
 }
-assert.equal(count,41);
-console.log('PASS Bát trạch · 64 cung và hướng, biên góc, năm âm lịch, hệ tọa độ và 41 sa bàn.');
+assert.equal(count,42);
+console.log('PASS Bát trạch · 64 cung và hướng, biên góc, năm âm lịch, hệ tọa độ và 42 sa bàn.');

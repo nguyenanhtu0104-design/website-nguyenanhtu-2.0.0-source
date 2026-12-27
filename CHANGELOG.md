@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.156.0 · 27/12/2026 — Trang The Metropole Thủ Thiêm có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `metropole-thu-thiem-sa-ban/`: The Opera Residence, 84 mã căn khối đế tầng 1 và 2; 9 căn trong giỏ ngày 27/12/2026 có giá tham khảo. Hai tháp là khối minh họa.
+- **Trang mặt bằng và bản tính:** 19 phiếu layout, lịch ba đợt theo chính sách từ 28/01/2026. Căn chưa có layout riêng (`khongMau`) không mượn hình căn khác.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; cập nhật thẻ ở trang vùng Thủ Thiêm và ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.155.0 · 27/12/2026 — Trang Sunwah Pearl có sa bàn 3D, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `sunwah-pearl-sa-ban/`: ba tháp, 1.337 căn theo mặt bằng tầng điển hình; 29 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
 - **Trang mặt bằng và bản tính:** đủ 33 vị trí căn, hai phương thức theo chính sách 16/8–15/9/2026, ghi rõ cần xác nhận lại. `ban-tinh.js` thêm đợt cấp sổ chưa có ngày, hiện "Theo thông báo".

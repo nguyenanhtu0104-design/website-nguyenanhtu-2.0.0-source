@@ -159,8 +159,15 @@
     "ghiChu": "Sa bàn ba tháp: 1.337 căn theo mặt bằng tầng điển hình; 29 căn trong giỏ ngày 27/12/2026 có giá tham khảo gồm VAT, chưa gồm phí bảo trì."
   },
   "metropole-thu-thiem": {
-    "saBan": "vung-trung-tam",
-    "saBanTrang": "index.html#da=metropole-galleria"
+    "saBan": "metropole-thu-thiem-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 9,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-27",
+    "snapshotDate": "2026-12-27",
+    "ghiChu": "Sa bàn The Opera: 84 mã căn khối đế tầng 1 và 2; 9 căn trong giỏ ngày 27/12/2026 có giá tham khảo gồm VAT, chưa gồm phí bảo trì."
   },
   "sun-thu-thiem-2c": {
     "saBan": "vung-trung-tam",

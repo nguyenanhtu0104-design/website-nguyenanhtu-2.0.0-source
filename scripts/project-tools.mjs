@@ -32,7 +32,7 @@ export function catalog(slug,p,json,rd){
    if(f&&!plans[key])plans[key]={img:img(f.anh),title:f.ten||f.tenTang,w:f.rong||m.rong,h:f.cao||m.cao,
      shapes:f.can.filter(a=>a.poly).map(a=>[a.toa,a.so,a.poly])};
    const exact=ds.find(l=>c.mau&&l.mau?.includes(c.mau))||ds.find(l=>l.truc?.includes(c.toa+'-'+c.can));
-   const lay=exact||ds.filter(l=>l.loai===(c.loai==='Studio'?'STU':c.loai)).sort((a,b)=>Math.abs(a.timTuong-c.timTuong)-Math.abs(b.timTuong-c.timTuong))[0];
+   const lay=exact||(c.khongMau?[]:ds).filter(l=>l.loai===(c.loai==='Studio'?'STU':c.loai)).sort((a,b)=>Math.abs(a.timTuong-c.timTuong)-Math.abs(b.timTuong-c.timTuong))[0];
    rows.push({ma:c.ma,toa:c.toa,tang:c.tang,so:c.can,loai:c.loai,mau:c.mau,huong:c.huong,g:c.timTuong,n:c.thongThuy,
      k,gia:c.gia,pt:c.pt,plan:key,hit:!!f?.can.find(a=>a.toa===c.toa&&a.so===c.can),
      layout:img(lay?.anh),caption:lay?.ten,sample:!!lay&&(!exact||lay.kieu==='minh-hoa')});

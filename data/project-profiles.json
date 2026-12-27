@@ -2911,5 +2911,64 @@
       "2BR": "Căn hộ 2 phòng ngủ",
       "3BR": "Căn hộ 3 phòng ngủ"
     }
+  },
+  "metropole-thu-thiem": {
+    "title": "Số mã căn ở khối đế The Opera, tầng 1 và tầng 2",
+    "unit": "căn",
+    "rows": [
+      [
+        "Căn hộ tầng 2 khối đế",
+        46
+      ],
+      [
+        "Văn phòng, thương mại tầng 1",
+        32
+      ],
+      [
+        "Căn hộ thông hai tầng 1–2",
+        6
+      ]
+    ],
+    "note": "Đếm trên mặt bằng tầng 1 và tầng 2 của The Opera Residence: 84 mã căn. Chưa gồm căn hộ từ tầng 3 trở lên và các phân khu khác.",
+    "price": "9 căn trong giỏ ngày 27/12/2026. Giá tham khảo, đã gồm VAT, chưa gồm phí bảo trì 2%.",
+    "period": "2026-12-27",
+    "prices": [
+      [
+        "Văn phòng, thương mại tầng 1",
+        55.27,
+        141.59
+      ],
+      [
+        "Căn hộ tầng 2 khối đế",
+        24.16,
+        48.55
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá chuyển nhượng. Theo chính sách áp dụng từ 28/01/2026 đến khi có thông báo mới.",
+    "calculator": "metropole-thu-thiem",
+    "scene": "metropole-thu-thiem-sa-ban/index.html",
+    "stock": "metropole-thu-thiem-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-27",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Ba đợt trong 2 tháng",
+        60,
+        40
+      ]
+    ],
+    "paymentSteps": [
+      "Trong tháng đầu, hai đợt",
+      "Sau 2 tháng, khi công chứng"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "OF": "Văn phòng, thương mại tầng 1",
+      "RS": "Căn hộ tầng 2 khối đế",
+      "DX": "Căn hộ thông hai tầng 1–2"
+    }
   }
 }

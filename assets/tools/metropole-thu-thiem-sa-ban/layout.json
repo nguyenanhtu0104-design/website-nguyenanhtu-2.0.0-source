@@ -1,0 +1,254 @@
+{
+ "nguon": "Phiếu layout từng căn của The Opera Residence và The Crest Residence.",
+ "khu": {
+  "o": [
+   {
+    "id": "b-01-03",
+    "loai": "OF",
+    "mau": [
+     "B.01.03"
+    ],
+    "ten": "Văn phòng tầng 1 · B.01.03",
+    "timTuong": 86.1,
+    "thongThuy": 77.5,
+    "anh": "layout/b-01-03.webp?v=2.156.0",
+    "w": 914,
+    "h": 976
+   },
+   {
+    "id": "b-02-03",
+    "loai": "RS",
+    "mau": [
+     "B.02.03"
+    ],
+    "ten": "Căn tầng 2 · B.02.03",
+    "timTuong": 84.7,
+    "thongThuy": 77.5,
+    "anh": "layout/b-02-03.webp?v=2.156.0",
+    "w": 814,
+    "h": 902
+   },
+   {
+    "id": "b-02-02",
+    "loai": "RS",
+    "mau": [
+     "B.02.02"
+    ],
+    "ten": "Căn tầng 2 · B.02.02",
+    "timTuong": 85.9,
+    "thongThuy": 79.9,
+    "anh": "layout/b-02-02.webp?v=2.156.0",
+    "w": 960,
+    "h": 1040
+   },
+   {
+    "id": "b-01-07",
+    "loai": "OF",
+    "mau": [
+     "B.01.07"
+    ],
+    "ten": "Văn phòng tầng 1 · B.01.07",
+    "timTuong": 106,
+    "thongThuy": 97.6,
+    "anh": "layout/b-01-07.webp?v=2.156.0",
+    "w": 822,
+    "h": 1170
+   },
+   {
+    "id": "b-02-08",
+    "loai": "RS",
+    "mau": [
+     "B.02.08"
+    ],
+    "ten": "Căn tầng 2 · B.02.08",
+    "timTuong": 136.6,
+    "thongThuy": 127.1,
+    "anh": "layout/b-02-08.webp?v=2.156.0",
+    "w": 811,
+    "h": 1500
+   },
+   {
+    "id": "b-01-08",
+    "loai": "OF",
+    "mau": [
+     "B.01.08"
+    ],
+    "ten": "Văn phòng tầng 1 · B.01.08",
+    "timTuong": 168.5,
+    "thongThuy": 153.4,
+    "anh": "layout/b-01-08.webp?v=2.156.0",
+    "w": 1270,
+    "h": 1222
+   },
+   {
+    "id": "b-02-10",
+    "loai": "RS",
+    "mau": [
+     "B.02.10"
+    ],
+    "ten": "Căn tầng 2 · B.02.10",
+    "timTuong": 152.2,
+    "thongThuy": 139.0,
+    "anh": "layout/b-02-10.webp?v=2.156.0",
+    "w": 1089,
+    "h": 1500
+   },
+   {
+    "id": "b-02-09",
+    "loai": "RS",
+    "mau": [
+     "B.02.09"
+    ],
+    "ten": "Căn tầng 2 · B.02.09",
+    "timTuong": 138.1,
+    "thongThuy": 128.7,
+    "anh": "layout/b-02-09.webp?v=2.156.0",
+    "w": 798,
+    "h": 1500
+   },
+   {
+    "id": "b-01-12b",
+    "loai": "OF",
+    "mau": [
+     "B.01.12B"
+    ],
+    "ten": "Văn phòng tầng 1 · B.01.12B",
+    "timTuong": 99.8,
+    "thongThuy": 90.7,
+    "anh": "layout/b-01-12b.webp?v=2.156.0",
+    "w": 1134,
+    "h": 798
+   },
+   {
+    "id": "b-02-16",
+    "loai": "RS",
+    "mau": [
+     "B.02.16"
+    ],
+    "ten": "Căn tầng 2 · B.02.16",
+    "timTuong": 131.1,
+    "thongThuy": 122.6,
+    "anh": "layout/b-02-16.webp?v=2.156.0",
+    "w": 1500,
+    "h": 761
+   },
+   {
+    "id": "b-01-18",
+    "loai": "OF",
+    "mau": [
+     "B.01.18"
+    ],
+    "ten": "Văn phòng tầng 1 · B.01.18",
+    "timTuong": 72.1,
+    "thongThuy": 63.2,
+    "anh": "layout/b-01-18.webp?v=2.156.0",
+    "w": 892,
+    "h": 796
+   },
+   {
+    "id": "b-02-21",
+    "loai": "RS",
+    "mau": [
+     "B.02.21"
+    ],
+    "ten": "Căn tầng 2 · B.02.21",
+    "timTuong": 199.2,
+    "thongThuy": 184.1,
+    "anh": "layout/b-02-21.webp?v=2.156.0",
+    "w": 1259,
+    "h": 1500
+   },
+   {
+    "id": "b-03-23",
+    "loai": "SV",
+    "mau": [
+     "B.03.23"
+    ],
+    "ten": "Căn hộ 3 phòng ngủ · B.03.23",
+    "timTuong": 198.8,
+    "thongThuy": 183.2,
+    "anh": "layout/b-03-23.webp?v=2.156.0",
+    "w": 1120,
+    "h": 1500
+   },
+   {
+    "id": "b-03a-16",
+    "loai": "SV",
+    "mau": [
+     "B.03A.16"
+    ],
+    "ten": "Căn hộ 3 phòng ngủ · B.03A.16, có sân thượng riêng",
+    "timTuong": 198.7,
+    "thongThuy": 182.8,
+    "anh": "layout/b-03a-16.webp?v=2.156.0",
+    "w": 1500,
+    "h": 1327
+   },
+   {
+    "id": "a-01-12",
+    "loai": "OF",
+    "mau": [
+     "A.01.12"
+    ],
+    "ten": "Văn phòng tầng 1 · A.01.12",
+    "timTuong": 174.8,
+    "thongThuy": 159.6,
+    "anh": "layout/a-01-12.webp?v=2.156.0",
+    "w": 1270,
+    "h": 1292
+   },
+   {
+    "id": "a-02-12a",
+    "loai": "RS",
+    "mau": [
+     "A.02.12A"
+    ],
+    "ten": "Căn tầng 2 · A.02.12A",
+    "timTuong": 143.5,
+    "thongThuy": 133.1,
+    "anh": "layout/a-02-12a.webp?v=2.156.0",
+    "w": 1057,
+    "h": 1500
+   },
+   {
+    "id": "a-02-12b",
+    "loai": "RS",
+    "mau": [
+     "A.02.12B"
+    ],
+    "ten": "Căn tầng 2 · A.02.12B",
+    "timTuong": 145.9,
+    "thongThuy": 136.4,
+    "anh": "layout/a-02-12b.webp?v=2.156.0",
+    "w": 769,
+    "h": 1500
+   },
+   {
+    "id": "c-1-08",
+    "loai": "CR",
+    "mau": [
+     "C.1.08"
+    ],
+    "ten": "The Crest · căn 1.08, hai tầng",
+    "timTuong": 319.4,
+    "thongThuy": 295.8,
+    "anh": "layout/c-1-08.webp?v=2.156.0",
+    "w": 1500,
+    "h": 1423
+   },
+   {
+    "id": "c-1-09",
+    "loai": "CR",
+    "mau": [
+     "C.1.09"
+    ],
+    "ten": "The Crest · căn 1.09",
+    "timTuong": 109.7,
+    "thongThuy": 101.3,
+    "anh": "layout/c-1-09.webp?v=2.156.0",
+    "w": 1408,
+    "h": 918
+   }
+  ]
+ }
+}

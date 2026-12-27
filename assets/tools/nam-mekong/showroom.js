@@ -1744,6 +1744,7 @@ function layoutCua(o) {
   if (mau) return { l: mau, dung: true };
   const dung = ds.find(l => l.truc && l.truc.includes(o.toa + '-' + o.so));
   if (dung) return { l: dung, dung: true };
+  if (o.k && o.k.khongMau) return null;   // căn chưa có bản vẽ riêng: không mượn hình căn khác (từ 2.156.0)
   const nl = BT.nhomLoai(o.loai), cung = ds.filter(l => BT.nhomLoai(l.loai) === nl);
   if (!cung.length) return null;
   const f = o.timTuong && cung.every(l => l.timTuong) ? 'timTuong' : 'thongThuy';
