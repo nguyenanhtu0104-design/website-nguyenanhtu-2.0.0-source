@@ -1,0 +1,907 @@
+{
+ "capNhat": "2026-12-27",
+ "khu": {
+  "n": {
+   "ten": "Arcadia at Lavila · tháp Bắc",
+   "ma": "Lịch thanh toán tháng 12/2026",
+   "tu": "2026-12-01",
+   "tieuDe": "ARCADIA AT LAVILA",
+   "banTinh": "/assets/tools/acadia-lavila-bang-tinh/",
+   "ghiGia": "Giá tham khảo theo giỏ hàng ngày 27/12/2026, đã gồm VAT 10%, chưa gồm phí bảo trì 2%, trước ưu đãi.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "giaChuaKpbt": true,
+   "hdmbSau": 1,
+   "nhanNha": "2029-06-30",
+   "banGiao": "2029-06-30",
+   "htls": {
+    "tyLeVay": 0.3,
+    "thang": 24,
+    "den": "2029-06-30",
+    "nhieuLan": true
+   },
+   "nguon": "Bốn phương thức theo lịch thanh toán tháng 12/2026 của chủ đầu tư, áp dụng cho quỹ căn giới hạn. Dự án chưa ký hợp đồng mua bán. Hợp đồng dự kiến ký quý I/2027, bản tính lấy ngày 31/03/2027. Bàn giao dự kiến quý II/2029.",
+   "nhan": {
+    "ny": "Giá gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 27/12/2026",
+    "p0": "Giá chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "uuDai": [
+    "Phương thức Chuẩn: chiết khấu 5% trừ vào giá chưa VAT. Bản tính đã trừ.",
+    "Phương thức Nhanh: hoàn tiền 9%. Tài liệu chưa ghi cách tính và ngày trả. Bản tính tạm tính 9% trên giá chưa VAT và trừ vào đợt nhận nhà. Hãy hỏi lại trước khi ký.",
+    "Phương thức Vay: ngân hàng giải ngân 30%, hỗ trợ lãi suất tối đa 11,5% một năm đến khi nhận nhà hoặc 24 tháng, tùy mốc nào đến trước. Bản tính chia 25% sau thành 5 lần, mỗi quý một lần (giả định).",
+    "Các mốc theo quý lấy ngày cuối quý (giả định). Phí bảo trì 2% đóng khi nhận nhà.",
+    "Ưu đãi đăng ký sớm 1% đã hết hạn ngày 02/12/2026, không tính vào đây."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "id": "nhe",
+     "ten": "Siêu nhàn hạ",
+     "phu": "1% mỗi tháng trong 24 tháng, 20% trả sau khi nhận nhà",
+     "ck": [],
+     "tienDo": "nhe",
+     "tom": "5% ký quỹ · 10% khi ký · 1% mỗi tháng trong 24 tháng · 41% khi bàn giao · 15% trong 3 quý sau · 5% khi có sổ"
+    },
+    {
+     "btPt": 1,
+     "id": "vay",
+     "ten": "Vay",
+     "phu": "Tự có 20%, ngân hàng 30% đến khi nhận nhà",
+     "ck": [],
+     "tienDo": "vay",
+     "htls": {
+      "tyLeVay": 0.3,
+      "thang": 24,
+      "den": "2029-06-30",
+      "nhieuLan": true
+     },
+     "tom": "5% ký quỹ · 10% khi ký · 5% sau 6 tháng · ngân hàng 30% · 45% khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "btPt": 2,
+     "id": "chuan",
+     "ten": "Chuẩn",
+     "phu": "5% mỗi quý · giảm 5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương thức Chuẩn",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Giảm 5% · 5% ký quỹ · 15% khi ký · 5% mỗi quý trong 6 quý · 45% khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "btPt": 3,
+     "id": "nhanh",
+     "ten": "Nhanh",
+     "phu": "50% khi ký, dừng đến khi nhận nhà · hoàn tiền 9%",
+     "ck": [],
+     "ckThanhToan": 0.09,
+     "ckThanhToanTen": "Hoàn tiền 9% (cash back)",
+     "tienDo": "nhanh",
+     "tom": "Hoàn tiền 9% · 5% ký quỹ · 45% khi ký · 45% khi bàn giao · 5% khi có sổ"
+    }
+   ],
+   "tienDo": {
+    "nhe": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-12-27",
+      "tenDot": "Ký quỹ · ký thỏa thuận ký quỹ",
+      "ghi": "5% giá gồm VAT"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31",
+      "ghi": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ngayTxt": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-04-30",
+      "ghi": "tháng thứ 1 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-05-30",
+      "ghi": "tháng thứ 2 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-06-30",
+      "ghi": "tháng thứ 3 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-07-30",
+      "ghi": "tháng thứ 4 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-08-30",
+      "ghi": "tháng thứ 5 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-09-30",
+      "ghi": "tháng thứ 6 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-10-30",
+      "ghi": "tháng thứ 7 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-11-30",
+      "ghi": "tháng thứ 8 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-12-30",
+      "ghi": "tháng thứ 9 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-01-30",
+      "ghi": "tháng thứ 10 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-02-28",
+      "ghi": "tháng thứ 11 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-03-30",
+      "ghi": "tháng thứ 12 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-04-30",
+      "ghi": "tháng thứ 13 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-05-30",
+      "ghi": "tháng thứ 14 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-06-30",
+      "ghi": "tháng thứ 15 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-07-30",
+      "ghi": "tháng thứ 16 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-08-30",
+      "ghi": "tháng thứ 17 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-09-30",
+      "ghi": "tháng thứ 18 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-10-30",
+      "ghi": "tháng thứ 19 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-11-30",
+      "ghi": "tháng thứ 20 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-12-30",
+      "ghi": "tháng thứ 21 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2029-01-30",
+      "ghi": "tháng thứ 22 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2029-02-28",
+      "ghi": "tháng thứ 23 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2029-03-30",
+      "ghi": "tháng thứ 24 sau khi ký"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.41,
+      "ngayCo": "2029-06-30"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 91,
+      "ghi": "quý thứ 1 sau khi nhận nhà"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 182,
+      "ghi": "quý thứ 2 sau khi nhận nhà"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 273,
+      "ghi": "quý thứ 3 sau khi nhận nhà"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "sauBanGiao": 300
+     }
+    ],
+    "vay": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-12-27",
+      "tenDot": "Ký quỹ · ký thỏa thuận ký quỹ",
+      "ghi": "5% giá gồm VAT"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31",
+      "ghi": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ngayTxt": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-30",
+      "ngayTxt": "quý III/2027",
+      "ghi": "vốn tự có"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-09-30",
+      "ngayTxt": "quý III/2027"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-12-31",
+      "ngayTxt": "quý IV/2027"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2028-03-31",
+      "ngayTxt": "quý I/2028"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2028-06-30",
+      "ngayTxt": "quý II/2028"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2028-09-30",
+      "ngayTxt": "quý III/2028"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2028-12-31",
+      "ngayTxt": "quý IV/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2029-06-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-12-27",
+      "tenDot": "Ký quỹ · ký thỏa thuận ký quỹ",
+      "ghi": "5% giá gồm VAT"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31",
+      "ghi": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ngayTxt": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-30",
+      "ngayTxt": "quý III/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-31",
+      "ngayTxt": "quý IV/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-03-31",
+      "ngayTxt": "quý I/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-30",
+      "ngayTxt": "quý II/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-09-30",
+      "ngayTxt": "quý III/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-12-31",
+      "ngayTxt": "quý IV/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2029-06-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-12-27",
+      "tenDot": "Ký quỹ · ký thỏa thuận ký quỹ",
+      "ghi": "5% giá gồm VAT"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31",
+      "ghi": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ngayTxt": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2029-06-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  },
+  "s": {
+   "ten": "Arcadia at Lavila · tháp Nam",
+   "ma": "Lịch thanh toán tháng 12/2026",
+   "tu": "2026-12-01",
+   "tieuDe": "ARCADIA AT LAVILA",
+   "banTinh": "/assets/tools/acadia-lavila-bang-tinh/",
+   "ghiGia": "Giá tham khảo theo giỏ hàng ngày 27/12/2026, đã gồm VAT 10%, chưa gồm phí bảo trì 2%, trước ưu đãi.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "giaChuaKpbt": true,
+   "hdmbSau": 1,
+   "nhanNha": "2029-06-30",
+   "banGiao": "2029-06-30",
+   "htls": {
+    "tyLeVay": 0.3,
+    "thang": 24,
+    "den": "2029-06-30",
+    "nhieuLan": true
+   },
+   "nguon": "Bốn phương thức theo lịch thanh toán tháng 12/2026 của chủ đầu tư, áp dụng cho quỹ căn giới hạn. Dự án chưa ký hợp đồng mua bán. Hợp đồng dự kiến ký quý I/2027, bản tính lấy ngày 31/03/2027. Bàn giao dự kiến quý II/2029.",
+   "nhan": {
+    "ny": "Giá gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 27/12/2026",
+    "p0": "Giá chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "uuDai": [
+    "Phương thức Chuẩn: chiết khấu 5% trừ vào giá chưa VAT. Bản tính đã trừ.",
+    "Phương thức Nhanh: hoàn tiền 9%. Tài liệu chưa ghi cách tính và ngày trả. Bản tính tạm tính 9% trên giá chưa VAT và trừ vào đợt nhận nhà. Hãy hỏi lại trước khi ký.",
+    "Phương thức Vay: ngân hàng giải ngân 30%, hỗ trợ lãi suất tối đa 11,5% một năm đến khi nhận nhà hoặc 24 tháng, tùy mốc nào đến trước. Bản tính chia 25% sau thành 5 lần, mỗi quý một lần (giả định).",
+    "Các mốc theo quý lấy ngày cuối quý (giả định). Phí bảo trì 2% đóng khi nhận nhà.",
+    "Ưu đãi đăng ký sớm 1% đã hết hạn ngày 02/12/2026, không tính vào đây."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "id": "nhe",
+     "ten": "Siêu nhàn hạ",
+     "phu": "1% mỗi tháng trong 24 tháng, 20% trả sau khi nhận nhà",
+     "ck": [],
+     "tienDo": "nhe",
+     "tom": "5% ký quỹ · 10% khi ký · 1% mỗi tháng trong 24 tháng · 41% khi bàn giao · 15% trong 3 quý sau · 5% khi có sổ"
+    },
+    {
+     "btPt": 1,
+     "id": "vay",
+     "ten": "Vay",
+     "phu": "Tự có 20%, ngân hàng 30% đến khi nhận nhà",
+     "ck": [],
+     "tienDo": "vay",
+     "htls": {
+      "tyLeVay": 0.3,
+      "thang": 24,
+      "den": "2029-06-30",
+      "nhieuLan": true
+     },
+     "tom": "5% ký quỹ · 10% khi ký · 5% sau 6 tháng · ngân hàng 30% · 45% khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "btPt": 2,
+     "id": "chuan",
+     "ten": "Chuẩn",
+     "phu": "5% mỗi quý · giảm 5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu phương thức Chuẩn",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Giảm 5% · 5% ký quỹ · 15% khi ký · 5% mỗi quý trong 6 quý · 45% khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "btPt": 3,
+     "id": "nhanh",
+     "ten": "Nhanh",
+     "phu": "50% khi ký, dừng đến khi nhận nhà · hoàn tiền 9%",
+     "ck": [],
+     "ckThanhToan": 0.09,
+     "ckThanhToanTen": "Hoàn tiền 9% (cash back)",
+     "tienDo": "nhanh",
+     "tom": "Hoàn tiền 9% · 5% ký quỹ · 45% khi ký · 45% khi bàn giao · 5% khi có sổ"
+    }
+   ],
+   "tienDo": {
+    "nhe": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-12-27",
+      "tenDot": "Ký quỹ · ký thỏa thuận ký quỹ",
+      "ghi": "5% giá gồm VAT"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31",
+      "ghi": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ngayTxt": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-04-30",
+      "ghi": "tháng thứ 1 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-05-30",
+      "ghi": "tháng thứ 2 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-06-30",
+      "ghi": "tháng thứ 3 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-07-30",
+      "ghi": "tháng thứ 4 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-08-30",
+      "ghi": "tháng thứ 5 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-09-30",
+      "ghi": "tháng thứ 6 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-10-30",
+      "ghi": "tháng thứ 7 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-11-30",
+      "ghi": "tháng thứ 8 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2027-12-30",
+      "ghi": "tháng thứ 9 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-01-30",
+      "ghi": "tháng thứ 10 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-02-28",
+      "ghi": "tháng thứ 11 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-03-30",
+      "ghi": "tháng thứ 12 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-04-30",
+      "ghi": "tháng thứ 13 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-05-30",
+      "ghi": "tháng thứ 14 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-06-30",
+      "ghi": "tháng thứ 15 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-07-30",
+      "ghi": "tháng thứ 16 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-08-30",
+      "ghi": "tháng thứ 17 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-09-30",
+      "ghi": "tháng thứ 18 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-10-30",
+      "ghi": "tháng thứ 19 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-11-30",
+      "ghi": "tháng thứ 20 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2028-12-30",
+      "ghi": "tháng thứ 21 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2029-01-30",
+      "ghi": "tháng thứ 22 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2029-02-28",
+      "ghi": "tháng thứ 23 sau khi ký"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.01,
+      "ngayCo": "2029-03-30",
+      "ghi": "tháng thứ 24 sau khi ký"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.41,
+      "ngayCo": "2029-06-30"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 91,
+      "ghi": "quý thứ 1 sau khi nhận nhà"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 182,
+      "ghi": "quý thứ 2 sau khi nhận nhà"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "sauBanGiao": 273,
+      "ghi": "quý thứ 3 sau khi nhận nhà"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "sauBanGiao": 300
+     }
+    ],
+    "vay": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-12-27",
+      "tenDot": "Ký quỹ · ký thỏa thuận ký quỹ",
+      "ghi": "5% giá gồm VAT"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31",
+      "ghi": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ngayTxt": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-30",
+      "ngayTxt": "quý III/2027",
+      "ghi": "vốn tự có"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-09-30",
+      "ngayTxt": "quý III/2027"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2027-12-31",
+      "ngayTxt": "quý IV/2027"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2028-03-31",
+      "ngayTxt": "quý I/2028"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2028-06-30",
+      "ngayTxt": "quý II/2028"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2028-09-30",
+      "ngayTxt": "quý III/2028"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.05,
+      "ngayCo": "2028-12-31",
+      "ngayTxt": "quý IV/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2029-06-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "chuan": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-12-27",
+      "tenDot": "Ký quỹ · ký thỏa thuận ký quỹ",
+      "ghi": "5% giá gồm VAT"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31",
+      "ghi": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ngayTxt": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-09-30",
+      "ngayTxt": "quý III/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2027-12-31",
+      "ngayTxt": "quý IV/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-03-31",
+      "ngayTxt": "quý I/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-06-30",
+      "ngayTxt": "quý II/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-09-30",
+      "ngayTxt": "quý III/2028"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2028-12-31",
+      "ngayTxt": "quý IV/2028"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2029-06-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngayCo": "2026-12-27",
+      "tenDot": "Ký quỹ · ký thỏa thuận ký quỹ",
+      "ghi": "5% giá gồm VAT"
+     },
+     {
+      "loai": "hdmb",
+      "ngayCo": "2027-03-31",
+      "ghi": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngayCo": "2027-03-31",
+      "tenDot": "Đợt 1 · ký hợp đồng mua bán",
+      "ngayTxt": "dự kiến quý I/2027"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "ngayCo": "2029-06-30"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05
+     }
+    ]
+   }
+  }
+ }
+}

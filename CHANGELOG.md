@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.152.0 · 27/12/2026 — Trang Arcadia at Lavila có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `acadia-lavila-sa-ban/`: đủ 957 sản phẩm hai tháp Bắc và Nam theo mặt bằng từng tầng; 31 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
+- **Trang mặt bằng và bản tính:** bản vẽ từng căn, bốn phương thức thanh toán theo lịch tháng 12/2026.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; sửa tên "Acadia Lavila" thành "Arcadia at Lavila", đường dẫn giữ nguyên; cập nhật thẻ ở trang Trục Nguyễn Hữu Thọ và ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.151.0 · 27/12/2026 — SEO ba trang sát trang 1, dữ liệu hỏi đáp, mã bộ đếm PostHog (chưa bật)
 - **Nội dung (Tú duyệt 27/12):** Đảo Đại Phước viết lại cả thân bài theo hai quy hoạch phân khu 1/2.000 năm 2026, cầu Nhơn Trạch, cầu Cát Lái, cao tốc Bến Lức – Long Thành; bỏ số "600ha" không có nguồn, sửa ngày thông xe cầu Nhơn Trạch, sửa ô từ khóa tìm kiếm bị lỗi. Đại Quang Minh sửa chỗ ghi sai (đại lộ Mai Chí Thọ, Metro số 1), thêm mục hạ tầng BT và quỹ đất (Quyết định 7447/QĐ-UBND ngày 5/11/2026) và 5 câu hỏi đáp. Vùng Thủ Thiêm thêm 4 câu hỏi đáp, có câu về Marina Bay Thủ Thiêm. Ba trang đổi tiêu đề và mô tả theo từ khóa Search Console.
 - **Liên kết nội bộ:** Elyse Island → Đảo Đại Phước; Sarene, Savila, Vùng Thủ Thiêm → Đại Quang Minh.

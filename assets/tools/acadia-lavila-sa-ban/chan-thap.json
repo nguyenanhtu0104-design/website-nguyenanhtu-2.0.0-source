@@ -1,0 +1,23 @@
+{
+ "nguon": "Khối tháp dựng từ đường bao từng căn trên mặt bằng tầng của chủ đầu tư, tỷ lệ khóa theo diện tích tim tường. Vị trí khớp theo tổng mặt bằng với con kênh và dãy nhà phố hiện hữu trên ảnh vệ tinh, sai lệch có thể 10–15 m vì công trình đang làm móng. Cao độ sàn tầng 35 là 117,3 m theo bản vẽ.",
+ "khoi": {
+  "n": {
+   "tam": [
+    471.51,
+    226.52
+   ],
+   "rong": 20.21,
+   "cao": 71.86,
+   "xoay": -74.8
+  },
+  "s": {
+   "tam": [
+    489.48,
+    313.22
+   ],
+   "rong": 19.41,
+   "cao": 60.93,
+   "xoay": -74.8
+  }
+ }
+}

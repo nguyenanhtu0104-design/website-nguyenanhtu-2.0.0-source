@@ -2513,5 +2513,119 @@
       "OT2": "Officetel 2 phòng ngủ",
       "SH": "Căn thương mại"
     }
+  },
+  "acadia-lavila": {
+    "title": "Số sản phẩm Arcadia at Lavila theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "Căn hộ 2 phòng ngủ",
+        716
+      ],
+      [
+        "Căn hộ 1 phòng ngủ",
+        60
+      ],
+      [
+        "Căn hộ 3 phòng ngủ",
+        59
+      ],
+      [
+        "Officetel studio",
+        46
+      ],
+      [
+        "Officetel 1 phòng ngủ",
+        46
+      ],
+      [
+        "Shophouse",
+        26
+      ],
+      [
+        "Căn hộ duplex",
+        4
+      ]
+    ],
+    "note": "Tổng 957 sản phẩm: tháp Bắc 561, tháp Nam 396. Diện tích tim tường: 1 phòng ngủ 44–46 m², 2 phòng ngủ 63–71 m², 3 phòng ngủ 76–88 m², officetel 31–65 m².",
+    "price": "31 sản phẩm trong giỏ ngày 27/12/2026, đều ở tháp Bắc. Giá tham khảo, đã gồm VAT 10%, chưa gồm phí bảo trì 2%, trước ưu đãi.",
+    "period": "2026-12-27",
+    "prices": [
+      [
+        "Officetel studio",
+        2.89,
+        3.37
+      ],
+      [
+        "Officetel 1 phòng ngủ",
+        3.66,
+        6.15
+      ],
+      [
+        "Căn hộ 1 phòng ngủ",
+        4.54,
+        4.65
+      ],
+      [
+        "Căn hộ 2 phòng ngủ",
+        6.11,
+        6.72
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Phương thức Vay tính cả tiền ngân hàng. Hợp đồng mua bán dự kiến ký quý I/2027. Theo lịch thanh toán tháng 12/2026 của chủ đầu tư.",
+    "calculator": "acadia-lavila",
+    "scene": "acadia-lavila-sa-ban/index.html",
+    "stock": "acadia-lavila-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-27",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Siêu nhàn hạ · 1% mỗi tháng",
+        15,
+        24,
+        41,
+        20
+      ],
+      [
+        "Vay · tự có 20%",
+        15,
+        35,
+        45,
+        5
+      ],
+      [
+        "Chuẩn · giảm 5%",
+        20,
+        30,
+        45,
+        5
+      ],
+      [
+        "Nhanh · hoàn tiền 9%",
+        50,
+        0,
+        45,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký quỹ và ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Sau khi nhận nhà"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "1BR": "Căn hộ 1 phòng ngủ",
+      "2BR": "Căn hộ 2 phòng ngủ",
+      "3BR": "Căn hộ 3 phòng ngủ",
+      "DL": "Căn hộ duplex",
+      "OTS": "Officetel studio",
+      "OT1": "Officetel 1 phòng ngủ",
+      "SH": "Shophouse"
+    }
   }
 }

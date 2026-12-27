@@ -2552,35 +2552,53 @@
   {
     "id": "acadia_lavila",
     "slug": "acadia-lavila",
-    "status": "stub",
-    "title": "Acadia Lavila",
-    "subtitle": "Thành Phố Phía Nam · Đang cập nhật",
+    "status": "published",
+    "title": "Arcadia at Lavila",
+    "subtitle": "Kiến Á · PierreVal · Nhà Bè · 957 sản phẩm",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
     "tags": [
       "du-an-chon-loc",
       "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
-      "dang-cap-nhat"
+      "can-ho"
     ],
-    "description": "Phân tích chi tiết về dự án Acadia Lavila đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Arcadia at Lavila (Kiến Á, PierreVal, Nhà Bè): 957 căn hộ, officetel và shophouse, 31 căn có giá tham khảo, mặt bằng, layout, bản tính và sa bàn 3D.",
+    "thumbnail": "acadia-lavila/01",
+    "heroImage": "acadia-lavila/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-27",
     "author": "nguyen-anh-tu",
     "content": "content/articles/acadia-lavila.html",
     "relatedArticles": [],
-    "seoTitle": "Acadia Lavila — Thành Phố Phía Nam",
-    "seoDescription": "Phân tích chi tiết về dự án Acadia Lavila đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "seoTitle": "Arcadia at Lavila: Giá Tham Khảo, Mặt Bằng, Layout 2026",
+    "seoDescription": "Arcadia at Lavila (Kiến Á, PierreVal, Nhà Bè): 957 căn hộ, officetel và shophouse, 31 căn có giá tham khảo, mặt bằng, layout, bản tính và sa bàn 3D.",
     "ogImage": "assets/images/og/acadia-lavila.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Acadia Lavila Thành Phố Phía Nam",
+    "searchKeywords": "Arcadia at Lavila Acadia Lavila Kiến Á PierreVal Sài Gòn Nam Phú Lavila Township Nguyễn Hữu Thọ Nhà Bè Phước Kiển officetel shophouse duplex 1PN 2PN 3PN giá bán giỏ hàng layout thanh toán ký quỹ sa bàn 3D",
     "legacy": {
       "source": "v57",
       "panelId": "acadia_lavila"
-    }
+    },
+    "facts": [
+      {
+        "n": "957",
+        "l": "sản phẩm trong hai tháp · 31 căn trong giỏ"
+      },
+      {
+        "n": "36 tầng",
+        "l": "tháp Bắc và tháp Nam"
+      },
+      {
+        "n": "từ 4,54 tỷ",
+        "l": "căn hộ 1PN gồm VAT · giá tham khảo 27/12/2026"
+      },
+      {
+        "n": "Quý II/2029",
+        "l": "dự kiến bàn giao"
+      }
+    ]
   },
   {
     "id": "vin_pmh",

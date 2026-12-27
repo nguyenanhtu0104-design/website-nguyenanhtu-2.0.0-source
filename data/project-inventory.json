@@ -567,5 +567,16 @@
     "updatedAt": "2026-12-27",
     "snapshotDate": "2026-12-27",
     "ghiChu": "Sa bàn hai tháp A và B: đủ 622 sản phẩm theo mặt bằng từng tầng của chủ đầu tư; 43 sản phẩm trong giỏ ngày 27/12/2026 có giá tham khảo gồm VAT, chưa gồm phí bảo trì. Dự án chưa ký hợp đồng mua bán."
+  },
+  "acadia-lavila": {
+    "saBan": "acadia-lavila-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 31,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-27",
+    "snapshotDate": "2026-12-27",
+    "ghiChu": "Sa bàn hai tháp Bắc và Nam: đủ 957 sản phẩm theo mặt bằng từng tầng của chủ đầu tư; 31 sản phẩm trong giỏ ngày 27/12/2026 có giá tham khảo gồm VAT, chưa gồm phí bảo trì. Dự án chưa ký hợp đồng mua bán."
   }
 }
