@@ -1,0 +1,958 @@
+{
+ "nguon": "Bản vẽ từng căn trong tài liệu chủ đầu tư. Nội thất mang tính minh họa.",
+ "khu": {
+  "a": [
+   {
+    "id": "a-ch01",
+    "loai": "1BR",
+    "mau": [
+     "A·CH01"
+    ],
+    "ten": "1 phòng ngủ · căn 01, tầng 11–25",
+    "timTuong": 53.08,
+    "thongThuy": 46.84,
+    "anh": "layout/a-ch01.webp?v=2.150.0",
+    "w": 1078,
+    "h": 379
+   },
+   {
+    "id": "a-ch02",
+    "loai": "3BR",
+    "mau": [
+     "A·CH02"
+    ],
+    "ten": "3 phòng ngủ · căn 02, tầng 11–25",
+    "timTuong": 125.14,
+    "thongThuy": 114.37,
+    "anh": "layout/a-ch02.webp?v=2.150.0",
+    "w": 1018,
+    "h": 911
+   },
+   {
+    "id": "a-ch03",
+    "loai": "2BR",
+    "mau": [
+     "A·CH03"
+    ],
+    "ten": "2 phòng ngủ · căn 03, tầng 11–25",
+    "timTuong": 70.97,
+    "thongThuy": 64.23,
+    "anh": "layout/a-ch03.webp?v=2.150.0",
+    "w": 1062,
+    "h": 683
+   },
+   {
+    "id": "a-ch04",
+    "loai": "2BR",
+    "mau": [
+     "A·CH04"
+    ],
+    "ten": "2 phòng ngủ · căn 04, tầng 11–25",
+    "timTuong": 69.22,
+    "thongThuy": 63.71,
+    "anh": "layout/a-ch04.webp?v=2.150.0",
+    "w": 1068,
+    "h": 696
+   },
+   {
+    "id": "a-ch05",
+    "loai": "2BR",
+    "mau": [
+     "A·CH05"
+    ],
+    "ten": "2 phòng ngủ · căn 05, tầng 11–25",
+    "timTuong": 70.51,
+    "thongThuy": 64.12,
+    "anh": "layout/a-ch05.webp?v=2.150.0",
+    "w": 1077,
+    "h": 694
+   },
+   {
+    "id": "a-ch06",
+    "loai": "2BR",
+    "mau": [
+     "A·CH06"
+    ],
+    "ten": "2 phòng ngủ · căn 06, tầng 11–25",
+    "timTuong": 70.91,
+    "thongThuy": 64.14,
+    "anh": "layout/a-ch06.webp?v=2.150.0",
+    "w": 1069,
+    "h": 689
+   },
+   {
+    "id": "a-ch07",
+    "loai": "2BR",
+    "mau": [
+     "A·CH07"
+    ],
+    "ten": "2 phòng ngủ · căn 07, tầng 11–25",
+    "timTuong": 69.61,
+    "thongThuy": 63.89,
+    "anh": "layout/a-ch07.webp?v=2.150.0",
+    "w": 1074,
+    "h": 694
+   },
+   {
+    "id": "a-ch08",
+    "loai": "2BR",
+    "mau": [
+     "A·CH08"
+    ],
+    "ten": "2 phòng ngủ · căn 08, tầng 11–25",
+    "timTuong": 87.42,
+    "thongThuy": 79.0,
+    "anh": "layout/a-ch08.webp?v=2.150.0",
+    "w": 905,
+    "h": 926
+   },
+   {
+    "id": "a-ch09",
+    "loai": "1BR",
+    "mau": [
+     "A·CH09"
+    ],
+    "ten": "1 phòng ngủ · căn 09, tầng 11–25",
+    "timTuong": 42.02,
+    "thongThuy": 36.97,
+    "anh": "layout/a-ch09.webp?v=2.150.0",
+    "w": 1082,
+    "h": 399
+   },
+   {
+    "id": "a4-ot08",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT08"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 08, tầng 4",
+    "timTuong": 39.56,
+    "thongThuy": 36.42,
+    "anh": "layout/a4-ot08.webp?v=2.150.0",
+    "w": 704,
+    "h": 780
+   },
+   {
+    "id": "a4-ot09",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT09"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 09, tầng 4",
+    "timTuong": 50.14,
+    "thongThuy": 46.62,
+    "anh": "layout/a4-ot09.webp?v=2.150.0",
+    "w": 826,
+    "h": 742
+   },
+   {
+    "id": "a4-ot10",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT10"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 10, tầng 4",
+    "timTuong": 50.94,
+    "thongThuy": 46.72,
+    "anh": "layout/a4-ot10.webp?v=2.150.0",
+    "w": 828,
+    "h": 732
+   },
+   {
+    "id": "a4-ot11",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT11"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 11, tầng 4",
+    "timTuong": 50.26,
+    "thongThuy": 46.37,
+    "anh": "layout/a4-ot11.webp?v=2.150.0",
+    "w": 836,
+    "h": 741
+   },
+   {
+    "id": "a4-ot12",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT12"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 12, tầng 4",
+    "timTuong": 39.75,
+    "thongThuy": 37.05,
+    "anh": "layout/a4-ot12.webp?v=2.150.0",
+    "w": 721,
+    "h": 744
+   },
+   {
+    "id": "a4-ot13",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT13"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 13, tầng 4",
+    "timTuong": 49.65,
+    "thongThuy": 46.58,
+    "anh": "layout/a4-ot13.webp?v=2.150.0",
+    "w": 1003,
+    "h": 844
+   },
+   {
+    "id": "a4-ot14",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT14"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 14, tầng 4",
+    "timTuong": 47.24,
+    "thongThuy": 44.42,
+    "anh": "layout/a4-ot14.webp?v=2.150.0",
+    "w": 790,
+    "h": 687
+   },
+   {
+    "id": "a4-ot15",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT15"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 15, tầng 4",
+    "timTuong": 40.14,
+    "thongThuy": 37.05,
+    "anh": "layout/a4-ot15.webp?v=2.150.0",
+    "w": 883,
+    "h": 542
+   },
+   {
+    "id": "a4-ot16",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT16"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 16, tầng 4",
+    "timTuong": 47.87,
+    "thongThuy": 44.52,
+    "anh": "layout/a4-ot16.webp?v=2.150.0",
+    "w": 986,
+    "h": 516
+   },
+   {
+    "id": "a4-ot17",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT17"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 17, tầng 4",
+    "timTuong": 31.35,
+    "thongThuy": 27.49,
+    "anh": "layout/a4-ot17.webp?v=2.150.0",
+    "w": 998,
+    "h": 426
+   },
+   {
+    "id": "a4-ot18",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT18"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 18, tầng 4",
+    "timTuong": 31.07,
+    "thongThuy": 27.0,
+    "anh": "layout/a4-ot18.webp?v=2.150.0",
+    "w": 993,
+    "h": 422
+   },
+   {
+    "id": "a4-ot19",
+    "loai": "OT1",
+    "mau": [
+     "A4·OT19"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 19, tầng 4",
+    "timTuong": 36.01,
+    "thongThuy": 32.01,
+    "anh": "layout/a4-ot19.webp?v=2.150.0",
+    "w": 847,
+    "h": 365
+   },
+   {
+    "id": "a5-ot08",
+    "loai": "OT1",
+    "mau": [
+     "A5·OT08"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 08, tầng 5",
+    "timTuong": 60.56,
+    "thongThuy": 55.47,
+    "anh": "layout/a5-ot08.webp?v=2.150.0",
+    "w": 960,
+    "h": 733
+   },
+   {
+    "id": "a-ot01",
+    "loai": "OT1",
+    "mau": [
+     "A·OT01"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 01, tầng 4–10",
+    "timTuong": 58.59,
+    "thongThuy": 52.08,
+    "anh": "layout/a-ot01.webp?v=2.150.0",
+    "w": 1063,
+    "h": 347
+   },
+   {
+    "id": "a-ot02",
+    "loai": "OT2",
+    "mau": [
+     "A·OT02"
+    ],
+    "ten": "Officetel 2 phòng ngủ · căn 02, tầng 4–10",
+    "timTuong": 67.18,
+    "thongThuy": 61.12,
+    "anh": "layout/a-ot02.webp?v=2.150.0",
+    "w": 1064,
+    "h": 811
+   },
+   {
+    "id": "a-ot03",
+    "loai": "OT2",
+    "mau": [
+     "A·OT03"
+    ],
+    "ten": "Officetel 2 phòng ngủ · căn 03, tầng 4–10",
+    "timTuong": 69.92,
+    "thongThuy": 62.79,
+    "anh": "layout/a-ot03.webp?v=2.150.0",
+    "w": 1066,
+    "h": 655
+   },
+   {
+    "id": "a-ot04",
+    "loai": "OT1",
+    "mau": [
+     "A·OT04"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 04, tầng 4–10",
+    "timTuong": 60.23,
+    "thongThuy": 54.93,
+    "anh": "layout/a-ot04.webp?v=2.150.0",
+    "w": 1050,
+    "h": 797
+   },
+   {
+    "id": "a-ot05",
+    "loai": "OT1",
+    "mau": [
+     "A·OT05"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 05, tầng 4–10",
+    "timTuong": 39.81,
+    "thongThuy": 35.32,
+    "anh": "layout/a-ot05.webp?v=2.150.0",
+    "w": 774,
+    "h": 857
+   },
+   {
+    "id": "a-ot06",
+    "loai": "OT1",
+    "mau": [
+     "A·OT06"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 06, tầng 4–10",
+    "timTuong": 39.68,
+    "thongThuy": 36.11,
+    "anh": "layout/a-ot06.webp?v=2.150.0",
+    "w": 776,
+    "h": 856
+   },
+   {
+    "id": "a-ot07",
+    "loai": "OT1",
+    "mau": [
+     "A·OT07"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 07, tầng 4–10",
+    "timTuong": 39.58,
+    "thongThuy": 36.02,
+    "anh": "layout/a-ot07.webp?v=2.150.0",
+    "w": 773,
+    "h": 855
+   },
+   {
+    "id": "a-ot08",
+    "loai": "OT1",
+    "mau": [
+     "A·OT08"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 08, tầng 6–10",
+    "timTuong": 39.45,
+    "thongThuy": 36.42,
+    "anh": "layout/a-ot08.webp?v=2.150.0",
+    "w": 776,
+    "h": 857
+   },
+   {
+    "id": "a-ot09",
+    "loai": "OT1",
+    "mau": [
+     "A·OT09"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 09, tầng 6–10",
+    "timTuong": 50.45,
+    "thongThuy": 45.62,
+    "anh": "layout/a-ot09.webp?v=2.150.0",
+    "w": 966,
+    "h": 864
+   },
+   {
+    "id": "a-ot10",
+    "loai": "OT1",
+    "mau": [
+     "A·OT10"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 10, tầng 6–10",
+    "timTuong": 40.6,
+    "thongThuy": 36.79,
+    "anh": "layout/a-ot10.webp?v=2.150.0",
+    "w": 810,
+    "h": 858
+   },
+   {
+    "id": "a-ot11",
+    "loai": "OT1",
+    "mau": [
+     "A·OT11"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 11, tầng 6–10",
+    "timTuong": 58.54,
+    "thongThuy": 52.82,
+    "anh": "layout/a-ot11.webp?v=2.150.0",
+    "w": 1040,
+    "h": 787
+   },
+   {
+    "id": "a-ot12",
+    "loai": "OT1",
+    "mau": [
+     "A·OT12"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 12, tầng 6–10",
+    "timTuong": 43.03,
+    "thongThuy": 38.19,
+    "anh": "layout/a-ot12.webp?v=2.150.0",
+    "w": 1047,
+    "h": 629
+   },
+   {
+    "id": "a-ot13",
+    "loai": "OT1",
+    "mau": [
+     "A·OT13"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 13, tầng 6–10",
+    "timTuong": 36.34,
+    "thongThuy": 32.05,
+    "anh": "layout/a-ot13.webp?v=2.150.0",
+    "w": 1075,
+    "h": 449
+   },
+   {
+    "id": "sh01",
+    "loai": "SH",
+    "mau": [
+     "SH01"
+    ],
+    "ten": "Căn thương mại · SH01, tầng 1",
+    "timTuong": 123.56,
+    "thongThuy": 113.22,
+    "anh": "layout/sh01.webp?v=2.150.0",
+    "w": 905,
+    "h": 662
+   },
+   {
+    "id": "sh02",
+    "loai": "SH",
+    "mau": [
+     "SH02"
+    ],
+    "ten": "Căn thương mại · SH02, tầng 1",
+    "timTuong": 57.02,
+    "thongThuy": 53.47,
+    "anh": "layout/sh02.webp?v=2.150.0",
+    "w": 629,
+    "h": 660
+   },
+   {
+    "id": "sh03",
+    "loai": "SH",
+    "mau": [
+     "SH03"
+    ],
+    "ten": "Căn thương mại · SH03, tầng 1",
+    "timTuong": 52.38,
+    "thongThuy": 49.23,
+    "anh": "layout/sh03.webp?v=2.150.0",
+    "w": 929,
+    "h": 495
+   },
+   {
+    "id": "sh04",
+    "loai": "SH",
+    "mau": [
+     "SH04"
+    ],
+    "ten": "Căn thương mại · SH04, tầng 1",
+    "timTuong": 38.24,
+    "thongThuy": 35.69,
+    "anh": "layout/sh04.webp?v=2.150.0",
+    "w": 806,
+    "h": 565
+   },
+   {
+    "id": "sh05",
+    "loai": "SH",
+    "mau": [
+     "SH05"
+    ],
+    "ten": "Căn thương mại · SH05, tầng 1",
+    "timTuong": 53.38,
+    "thongThuy": 48.36,
+    "anh": "layout/sh05.webp?v=2.150.0",
+    "w": 969,
+    "h": 436
+   }
+  ],
+  "b": [
+   {
+    "id": "b-ch01",
+    "loai": "1BR",
+    "mau": [
+     "B·CH01"
+    ],
+    "ten": "1 phòng ngủ · căn 01, tầng 6–30",
+    "timTuong": 50.98,
+    "thongThuy": 45.59,
+    "anh": "layout/b-ch01.webp?v=2.150.0",
+    "w": 801,
+    "h": 909
+   },
+   {
+    "id": "b-ch02",
+    "loai": "1BR+",
+    "mau": [
+     "B·CH02"
+    ],
+    "ten": "1 phòng ngủ + 1 · căn 02, tầng 6–30",
+    "timTuong": 58.89,
+    "thongThuy": 53.06,
+    "anh": "layout/b-ch02.webp?v=2.150.0",
+    "w": 963,
+    "h": 937
+   },
+   {
+    "id": "b-ch03",
+    "loai": "2BR",
+    "mau": [
+     "B·CH03"
+    ],
+    "ten": "2 phòng ngủ · căn 03, tầng 6–30",
+    "timTuong": 69.63,
+    "thongThuy": 63.26,
+    "anh": "layout/b-ch03.webp?v=2.150.0",
+    "w": 564,
+    "h": 859
+   },
+   {
+    "id": "b-ch04",
+    "loai": "1BR",
+    "mau": [
+     "B·CH04"
+    ],
+    "ten": "1 phòng ngủ · căn 04, tầng 6–30",
+    "timTuong": 51.05,
+    "thongThuy": 46.37,
+    "anh": "layout/b-ch04.webp?v=2.150.0",
+    "w": 862,
+    "h": 962
+   },
+   {
+    "id": "b-ch05",
+    "loai": "2BR",
+    "mau": [
+     "B·CH05"
+    ],
+    "ten": "2 phòng ngủ · căn 05, tầng 6–30",
+    "timTuong": 72.44,
+    "thongThuy": 65.77,
+    "anh": "layout/b-ch05.webp?v=2.150.0",
+    "w": 547,
+    "h": 841
+   },
+   {
+    "id": "b-ch06",
+    "loai": "2BR",
+    "mau": [
+     "B·CH06"
+    ],
+    "ten": "2 phòng ngủ · căn 06, tầng 6–30",
+    "timTuong": 69.55,
+    "thongThuy": 63.76,
+    "anh": "layout/b-ch06.webp?v=2.150.0",
+    "w": 1051,
+    "h": 701
+   },
+   {
+    "id": "b-ch07",
+    "loai": "2BR",
+    "mau": [
+     "B·CH07"
+    ],
+    "ten": "2 phòng ngủ · căn 07, tầng 6–30",
+    "timTuong": 69.33,
+    "thongThuy": 63.61,
+    "anh": "layout/b-ch07.webp?v=2.150.0",
+    "w": 1062,
+    "h": 711
+   },
+   {
+    "id": "b-ch08",
+    "loai": "1BR",
+    "mau": [
+     "B·CH08"
+    ],
+    "ten": "1 phòng ngủ · căn 08, tầng 6–30",
+    "timTuong": 50.02,
+    "thongThuy": 45.61,
+    "anh": "layout/b-ch08.webp?v=2.150.0",
+    "w": 985,
+    "h": 893
+   },
+   {
+    "id": "b-ch09",
+    "loai": "2BR",
+    "mau": [
+     "B·CH09"
+    ],
+    "ten": "2 phòng ngủ · căn 09, tầng 6–30",
+    "timTuong": 72.57,
+    "thongThuy": 65.72,
+    "anh": "layout/b-ch09.webp?v=2.150.0",
+    "w": 548,
+    "h": 845
+   },
+   {
+    "id": "b-ch10",
+    "loai": "1BR",
+    "mau": [
+     "B·CH10"
+    ],
+    "ten": "1 phòng ngủ · căn 10, tầng 6–30",
+    "timTuong": 50.92,
+    "thongThuy": 46.82,
+    "anh": "layout/b-ch10.webp?v=2.150.0",
+    "w": 863,
+    "h": 976
+   },
+   {
+    "id": "b-ch11",
+    "loai": "2BR",
+    "mau": [
+     "B·CH11"
+    ],
+    "ten": "2 phòng ngủ · căn 11, tầng 6–30",
+    "timTuong": 69.63,
+    "thongThuy": 63.28,
+    "anh": "layout/b-ch11.webp?v=2.150.0",
+    "w": 569,
+    "h": 850
+   },
+   {
+    "id": "b-ch12",
+    "loai": "1BR+",
+    "mau": [
+     "B·CH12"
+    ],
+    "ten": "1 phòng ngủ + 1 · căn 12, tầng 6–30",
+    "timTuong": 66.09,
+    "thongThuy": 60.17,
+    "anh": "layout/b-ch12.webp?v=2.150.0",
+    "w": 979,
+    "h": 905
+   },
+   {
+    "id": "b-ch13",
+    "loai": "1BR",
+    "mau": [
+     "B·CH13"
+    ],
+    "ten": "1 phòng ngủ · căn 13, tầng 6–30",
+    "timTuong": 51.97,
+    "thongThuy": 46.74,
+    "anh": "layout/b-ch13.webp?v=2.150.0",
+    "w": 829,
+    "h": 963
+   },
+   {
+    "id": "b-ch14",
+    "loai": "1BR",
+    "mau": [
+     "B·CH14"
+    ],
+    "ten": "1 phòng ngủ · căn 14, tầng 6–30",
+    "timTuong": 51.03,
+    "thongThuy": 46.43,
+    "anh": "layout/b-ch14.webp?v=2.150.0",
+    "w": 969,
+    "h": 862
+   },
+   {
+    "id": "b-ot01",
+    "loai": "OT2",
+    "mau": [
+     "B·OT01"
+    ],
+    "ten": "Officetel 2 phòng ngủ · căn 01, tầng 3–5",
+    "timTuong": 76.85,
+    "thongThuy": 68.59,
+    "anh": "layout/b-ot01.webp?v=2.150.0",
+    "w": 888,
+    "h": 750
+   },
+   {
+    "id": "b-ot02",
+    "loai": "OT1",
+    "mau": [
+     "B·OT02"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 02, tầng 3–5",
+    "timTuong": 50.34,
+    "thongThuy": 45.68,
+    "anh": "layout/b-ot02.webp?v=2.150.0",
+    "w": 700,
+    "h": 821
+   },
+   {
+    "id": "b-ot03",
+    "loai": "OT1",
+    "mau": [
+     "B·OT03"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 03, tầng 3–5",
+    "timTuong": 50.34,
+    "thongThuy": 45.41,
+    "anh": "layout/b-ot03.webp?v=2.150.0",
+    "w": 674,
+    "h": 791
+   },
+   {
+    "id": "b-ot04",
+    "loai": "OT1",
+    "mau": [
+     "B·OT04"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 04, tầng 3–5",
+    "timTuong": 51.21,
+    "thongThuy": 46.29,
+    "anh": "layout/b-ot04.webp?v=2.150.0",
+    "w": 912,
+    "h": 655
+   },
+   {
+    "id": "b-ot05",
+    "loai": "OT2",
+    "mau": [
+     "B·OT05"
+    ],
+    "ten": "Officetel 2 phòng ngủ · căn 05, tầng 3–4",
+    "timTuong": 79.29,
+    "thongThuy": 72.04,
+    "anh": "layout/b-ot05.webp?v=2.150.0",
+    "w": 459,
+    "h": 801
+   },
+   {
+    "id": "b-ot06",
+    "loai": "OT2",
+    "mau": [
+     "B·OT06"
+    ],
+    "ten": "Officetel 2 phòng ngủ · căn 06, tầng 3–4",
+    "timTuong": 92.95,
+    "thongThuy": 87.83,
+    "anh": "layout/b-ot06.webp?v=2.150.0",
+    "w": 534,
+    "h": 812
+   },
+   {
+    "id": "b-ot07",
+    "loai": "OT2",
+    "mau": [
+     "B·OT07"
+    ],
+    "ten": "Officetel 2 phòng ngủ · căn 07, tầng 3–4",
+    "timTuong": 93.47,
+    "thongThuy": 87.83,
+    "anh": "layout/b-ot07.webp?v=2.150.0",
+    "w": 545,
+    "h": 806
+   },
+   {
+    "id": "b-ot08",
+    "loai": "OT2",
+    "mau": [
+     "B·OT08"
+    ],
+    "ten": "Officetel 2 phòng ngủ · căn 08, tầng 4",
+    "timTuong": 79.29,
+    "thongThuy": 72.49,
+    "anh": "layout/b-ot08.webp?v=2.150.0",
+    "w": 454,
+    "h": 793
+   },
+   {
+    "id": "b-ot09",
+    "loai": "OT1",
+    "mau": [
+     "B·OT09"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 09, tầng 4",
+    "timTuong": 41.38,
+    "thongThuy": 37.52,
+    "anh": "layout/b-ot09.webp?v=2.150.0",
+    "w": 873,
+    "h": 539
+   },
+   {
+    "id": "b-ot10",
+    "loai": "OT1",
+    "mau": [
+     "B·OT10"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 10, tầng 4",
+    "timTuong": 62.03,
+    "thongThuy": 56.32,
+    "anh": "layout/b-ot10.webp?v=2.150.0",
+    "w": 740,
+    "h": 780
+   },
+   {
+    "id": "b-ot11",
+    "loai": "OT1",
+    "mau": [
+     "B·OT11"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 08, tầng 3–5",
+    "timTuong": 39.13,
+    "thongThuy": 35.68,
+    "anh": "layout/b-ot11.webp?v=2.150.0",
+    "w": 770,
+    "h": 705
+   },
+   {
+    "id": "b-ot12",
+    "loai": "OT1",
+    "mau": [
+     "B·OT12"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 09, tầng 3–5",
+    "timTuong": 66.18,
+    "thongThuy": 59.57,
+    "anh": "layout/b-ot12.webp?v=2.150.0",
+    "w": 831,
+    "h": 765
+   },
+   {
+    "id": "b-ot13",
+    "loai": "OT1",
+    "mau": [
+     "B·OT13"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 10, tầng 3–5",
+    "timTuong": 40.21,
+    "thongThuy": 36.12,
+    "anh": "layout/b-ot13.webp?v=2.150.0",
+    "w": 677,
+    "h": 735
+   },
+   {
+    "id": "b-ot14",
+    "loai": "OT1",
+    "mau": [
+     "B·OT14"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 11, tầng 3–5",
+    "timTuong": 49.06,
+    "thongThuy": 44.78,
+    "anh": "layout/b-ot14.webp?v=2.150.0",
+    "w": 818,
+    "h": 735
+   },
+   {
+    "id": "b-ot15",
+    "loai": "OT1",
+    "mau": [
+     "B·OT15"
+    ],
+    "ten": "Officetel 1 phòng ngủ · căn 12, tầng 3–5",
+    "timTuong": 49.49,
+    "thongThuy": 44.93,
+    "anh": "layout/b-ot15.webp?v=2.150.0",
+    "w": 835,
+    "h": 750
+   },
+   {
+    "id": "sh06",
+    "loai": "SH",
+    "mau": [
+     "SH06"
+    ],
+    "ten": "Căn thương mại · SH06, tầng 1",
+    "timTuong": 57.65,
+    "thongThuy": 51.55,
+    "anh": "layout/sh06.webp?v=2.150.0",
+    "w": 912,
+    "h": 484
+   },
+   {
+    "id": "sh07",
+    "loai": "SH",
+    "mau": [
+     "SH07"
+    ],
+    "ten": "Căn thương mại · SH07, tầng 1",
+    "timTuong": 66.52,
+    "thongThuy": 60.46,
+    "anh": "layout/sh07.webp?v=2.150.0",
+    "w": 891,
+    "h": 568
+   },
+   {
+    "id": "sh08",
+    "loai": "SH",
+    "mau": [
+     "SH08"
+    ],
+    "ten": "Căn thương mại · SH08, tầng 5",
+    "timTuong": 51.05,
+    "thongThuy": 45.88,
+    "anh": "layout/sh08.webp?v=2.150.0",
+    "w": 751,
+    "h": 682
+   },
+   {
+    "id": "sh09",
+    "loai": "SH",
+    "mau": [
+     "SH09"
+    ],
+    "ten": "Căn thương mại · SH09, tầng 5",
+    "timTuong": 52.13,
+    "thongThuy": 47.52,
+    "anh": "layout/sh09.webp?v=2.150.0",
+    "w": 752,
+    "h": 698
+   }
+  ]
+ }
+}

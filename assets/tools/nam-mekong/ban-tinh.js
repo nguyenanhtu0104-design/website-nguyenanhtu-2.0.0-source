@@ -87,9 +87,9 @@
       if (b.loai === 'coc') { lan++; rows.push({ lan: lan, ten: 'Ký TTĐC · đặt cọc', pt: null, phan: 'Đặt cọc', ngay: ky, so: coc, nguon: 'kh', ptGoc: coc / PV }); }
       else if (b.loai === 'dot') {
         lan++;
-        var ngay = b.sauBanGiao ? ngayThu(bg, b.sauBanGiao + 1) : cap(b.ngayCo ? (b.ngay ? [co(b.ngayCo), ngayThu(ky, b.ngay)].sort().pop() : co(b.ngayCo)) : ngayThu(ky, b.ngay)), so = lamTron(pol, tien(b) - (b.truCoc ? coc : 0) - (b.truTT ? g.TT || 0 : 0));
+        var ngay = b.sauBanGiao ? ngayThu(bg, b.sauBanGiao + 1) : cap(b.ngayCo ? (b.ngay ? [co(b.ngayCo), ngayThu(ky, b.ngay)].sort().pop() : co(b.ngayCo)) : ngayThu(ky, b.ngay)), so = lamTron(pol, tien(b) - (b.truCoc ? coc : 0) - (b.truTT ? g.TT || 0 : 0) - (b.truKyQuy ? R(b.truKyQuy * g.P) : 0));   // truKyQuy: đợt này đã gồm tiền ký quỹ (tỷ lệ trên giá chưa VAT) (từ 2.150.0, Serena Riverside)
         var r = { lan: lan, ten: b.tenDot || 'Đợt ' + (lan - d0), pt: b.pt != null ? b.pt : b.denDu ? so / PV : null, ngay: ngay, so: so, nguon: 'kh', ngayThu: b.ngay, ptGoc: so / PV };
-        if (b.pt != null && !b.chuaVat && !b.vatThem && !b.truTT) r.ptGoc = b.pt - (b.truCoc ? coc / PV : 0);
+        if (b.pt != null && !b.chuaVat && !b.vatThem && !b.truTT && !b.truKyQuy) r.ptGoc = b.pt - (b.truCoc ? coc / PV : 0);
         if (b.ghi) r.ghi = b.ghi;
         if (b.ngayTxt && (!b.ngayCo || ngay === b.ngayCo)) r.ngayTxt = b.ngayTxt;
         if (b.truCoc) { r.ghi = 'đủ ' + Math.round(b.pt * 100) + '%, đã gồm tiền cọc'; lan2 = ngay; }
@@ -200,7 +200,7 @@
 
   /* Gói gọn cả phiếu cho một căn theo một phương thức */
   function phieu(niemYet, loai, pol, p, opt) {
-    var g = tinhGia(niemYet, pol, p, opt && opt.khongVat, loai, opt && opt.dienTich), td = tienDo(g, loai, pol, p, opt), cd = canDoi(td, pol, opt);
+    var g = tinhGia(niemYet, pol, p, opt && opt.khongVat, loai, opt && opt.dienTich), td = tienDo(g, loai, pol, p, opt), cd = canDoi(td, p && p.htls ? Object.assign({}, pol, { htls: p.htls }) : pol, opt);   // p.htls: thời gian hỗ trợ lãi riêng của phương thức
     return { pttt: p, gia: g, tienDo: td, canDoi: cd };
   }
 

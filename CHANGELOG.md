@@ -1,5 +1,15 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.150.0 · 27/12/2026 — Trang Serena Riverside có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `serena-riverside-sa-ban/`: đủ 622 sản phẩm hai tháp A và B theo mặt bằng từng tầng, khớp ranh khu đất trên ảnh vệ tinh; 43 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
+- **Trang mặt bằng và bản tính:** bản vẽ từng căn, mười phương thức thanh toán. Bản tính thêm hai cách tính: trừ tiền ký quỹ vào đợt ký hợp đồng, thời gian hỗ trợ lãi riêng cho từng phương thức; kết quả các dự án khác không đổi.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp, nêu rõ dự án chưa ký hợp đồng mua bán; thêm thẻ vào trang Đại lộ Bình Dương và ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
+## 2.149.0 · 27/12/2026 — Nền bản đồ của sa bàn 3D nét hơn
+- **Vùng quanh dự án:** thêm một vành ảnh vệ tinh mức 17 (khoảng 1,2 m mỗi điểm ảnh) thay cho mức 15 bị nhòe khi nhìn toàn cảnh. Điện thoại dùng mức 16.
+- **Trong dự án:** máy tính bàn dùng ảnh mức 19 (khoảng 0,3 m) ở nơi Esri có ảnh; nơi chưa có thì tự lùi về mức 18.
+- **Cả hai bộ sa bàn** (dùng chung và Blanca City) thêm làm nét nhẹ. Blanca City thêm lọc chống nhòe khi nhìn nghiêng.
+
 ## 2.148.0 · 26/12/2026 — Trang LA Home có sa bàn 3D River Park, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `la-home-sa-ban/`: đủ 699 căn phân khu River Park số hóa từ mặt bằng phân lô, khớp kênh và đại lộ trên ảnh vệ tinh; 60 căn trong giỏ ngày 26/12/2026 có giá gồm VAT.
 - **Trang mặt bằng và bản tính:** sáu bản vẽ mẫu nhà, bốn phương thức thanh toán. Ưu đãi 5% và 10% trả bằng tiền mặt nên trừ vào đợt đóng, giá hợp đồng và VAT giữ nguyên.

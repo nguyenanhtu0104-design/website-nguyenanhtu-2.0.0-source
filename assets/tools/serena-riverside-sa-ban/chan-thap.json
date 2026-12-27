@@ -1,0 +1,23 @@
+{
+ "nguon": "Khối tháp dựng từ đường bao từng căn trên mặt bằng tầng của chủ đầu tư, tỷ lệ khóa theo diện tích tim tường. Vị trí khớp theo ranh khu đất trên ảnh vệ tinh và khoảng lùi trong hồ sơ thẩm định, sai lệch có thể 2–3 m vì công trình chưa xây. Khối đế 5 tầng cao 24,15 m, các tầng trên lấy 3,3 m.",
+ "khoi": {
+  "a": {
+   "tam": [
+    502.1,
+    309.28
+   ],
+   "rong": 73.96,
+   "cao": 12.81,
+   "xoay": -65.0
+  },
+  "b": {
+   "tam": [
+    452.28,
+    218.73
+   ],
+   "rong": 46.5,
+   "cao": 29.75,
+   "xoay": -70.8
+  }
+ }
+}

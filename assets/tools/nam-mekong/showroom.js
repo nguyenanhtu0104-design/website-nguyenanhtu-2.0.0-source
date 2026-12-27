@@ -753,6 +753,7 @@ void main(){
     float nuoc=smoothstep(.015,.06,lo.g-lo.r)*smoothstep(.015,.05,lo.b-lo.r)
               *(1.-smoothstep(.30,.42,dot(lo,vec3(.3,.59,.11))));
     ${sharedRegion ? '' : 'c=mix(c,vec3(.075,.215,.205)+(c-lo)*.35,nuoc);'}
+    ${sharedRegion ? '' : 'c+=clamp((ground.rgb-texture(uTex,uv,1.7).rgb)*.6,-.14,.14);'}
     c=clamp((c-.5)*1.12+.5,0.,1.)*${sharedRegion?'.96':'.82'};
     c=mix(c,c*vec3(1.02,1.0,.95),.5);
   } else {
@@ -1135,11 +1136,12 @@ function drawGround(vp) {
     gl.uniform1i(U_.g_uMask, NEN.kieu === 've-tinh' ? 4 : 2); gl.uniform1f(U_.g_uDim, 0); gl.uniform1f(U_.g_uAlpha, 1);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
-  if (osmOn && osmGiua.tex) {
+  for (const v of osmOn ? [osmGiua, osmGan] : []) {
+    if (!v.tex) continue;
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.bindTexture(gl.TEXTURE_2D, osmGiua.tex);
-    gl.uniform2f(U_.g_uOrigin, osmGiua.cx, osmGiua.cy); gl.uniform2f(U_.g_uSize, osmGiua.w, osmGiua.h);
-    gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, -rad(geo.north)); gl.uniform1f(U_.g_uFeather, osmXa.tex ? .06 : 0);
+    gl.bindTexture(gl.TEXTURE_2D, v.tex);
+    gl.uniform2f(U_.g_uOrigin, v.cx, v.cy); gl.uniform2f(U_.g_uSize, v.w, v.h);
+    gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, -rad(geo.north)); gl.uniform1f(U_.g_uFeather, osmXa.tex || v === osmGan ? .06 : 0);
     gl.uniform1i(U_.g_uMask, NEN.kieu === 've-tinh' ? 4 : 2); gl.uniform1f(U_.g_uDim, 0); gl.uniform1f(U_.g_uAlpha, 1);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.uniform1f(U_.g_uFeather, 0); gl.disable(gl.BLEND);
@@ -1150,7 +1152,7 @@ function drawGround(vp) {
     gl.bindTexture(gl.TEXTURE_2D, osm.tex);
     gl.uniform2f(U_.g_uOrigin, osm.cx, osm.cy); gl.uniform2f(U_.g_uSize, osm.w, osm.h);
     gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, -rad(geo.north));
-    gl.uniform1f(U_.g_uFeather, osmGiua.tex || osmXa.tex ? .07 : 0);
+    gl.uniform1f(U_.g_uFeather, osmGan.tex || osmGiua.tex || osmXa.tex ? .07 : 0);
     gl.uniform1i(U_.g_uMask, NEN.kieu === 've-tinh' ? 4 : 2); gl.uniform1f(U_.g_uDim, 0); gl.uniform1f(U_.g_uAlpha, state.base === 'blend' ? .55 : 1);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.uniform1f(U_.g_uFeather, 0); gl.disable(gl.BLEND);
@@ -1269,6 +1271,8 @@ async function hoiNen() {
   } catch (e) { if(sharedRegion) throw e; NEN.qua = 'osm'; }
   if (NEN.g) { NEN.qua = 'api'; NEN.kieu = 've-tinh'; NEN.ghiNhan = 'Hình ảnh vệ tinh © Google'; NEN.zMax = DA.nen.zMaxGoogle || 19; return; }
   // Dự án chọn một bản chụp Esri Wayback ít mây (DA.nen.wayback): ảnh công khai, không cần khoá.
+  // DA.nen.zMax cũng dùng cho dự án không chọn bản chụp: nơi Esri chưa có ảnh z19 thì dừng ở z18.
+  if (DA && DA.nen && DA.nen.zMax) NEN.zMax = DA.nen.zMax;
   if (WB) { NEN.kieu = 've-tinh'; NEN.ghiNhan = DA.nen.ghiNhan || 'Esri World Imagery Wayback'; NEN.zMax = DA.nen.zMax || 18; }
 }
 const WB = DA && DA.nen && /^\d+$/.test(String(DA.nen.wayback || '')) ? String(DA.nen.wayback) : '';
@@ -1280,6 +1284,7 @@ const urlTile = (z, x, y) => NEN.g ? `/api/nen/${z}/${x}/${y}?g=1` : WB
   : `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 const osm = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };
 const osmXa = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };
+const osmGan = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };   // vành sát dự án (từ 2.149.0): đường, kênh, nhà quanh khu đất nhìn rõ ở góc toàn cảnh
 const osmGiua = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };   // vành giữa: phố, biển quanh dự án
 const tileX = (lon, n) => (lon + 180) / 360 * n;
 const tileY = (lat, n) => { const r = rad(lat); return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n; };
@@ -1297,6 +1302,14 @@ function tai1Tile(url) {
 // Ghép một khảm ảnh nền. "ra" là hệ số nới rộng quanh tâm mặt bằng:
 // 1 là vừa khít khu đất, lớn hơn thì thấy thêm biển, núi và phố xung quanh.
 let KHO_TEX = 4096;
+function oGiongNhau(c, nx, ny) {
+  try {
+    const o = [[0, 0], [nx >> 1, ny >> 1], [nx - 1, ny - 1], [nx - 1, 0]].map(([a, b]) => c.getImageData(a * 256, b * 256 + 100, 256, 40).data);
+    let giong = 0;
+    for (let i = 0; i < o.length; i++) for (let j = i + 1; j < o.length; j++) if (o[i].every((v, k) => v === o[j][k])) giong++;
+    return giong > 0;
+  } catch (e) { return false; }
+}
 async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   if (gl) KHO_TEX = Math.min(8192, gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096);
   // theoRanh: lấy khung theo ranh dự án (KML) thay vì cả tấm ảnh tổng mặt bằng — ảnh nét chỉ cần ở chỗ có căn.
@@ -1336,6 +1349,8 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
     duoc = (await keo()).filter(Boolean).length;
   }
   if (!duoc) throw Error('khong tai duoc tile');
+  // Mức quá sâu: Esri trả ô xám "Map data not yet available", mọi ô giống hệt nhau. Gặp thế thì lùi một mức.
+  if (z >= 19 && !sharedRegion && z > zThap && oGiongNhau(cx2, tx1 - tx0 + 1, ty1 - ty0 + 1)) { NEN.zMax = z - 1; return ghepKham(dich, ra, toiDa, z - 1, zThap, choPhepLui, theoRanh); }
   const lonW = lonOf(tx0, n), lonE = lonOf(tx1 + 1, n), latN = latOf(ty0, n), latS = latOf(ty1 + 1, n);
   const [wx, wy] = geo.world((latN + latS) / 2, (lonW + lonE) / 2);
   dich.cx = wx; dich.cy = wy;
@@ -1390,9 +1405,14 @@ async function loadOsm() {
     // Chỉ làm trên máy có texture đủ lớn; điện thoại yếu giữ z17. Hỏng thì giữ bản z17.
     if (CHUP || (!sharedRegion && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
       const tam = { tex: null };
-      try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, DA && DA.nen && DA.nen.oCao || 196, 19, 18, false, true));
+      // Máy tính bàn: nâng số ô để vào được z19 (0,3 m mỗi điểm ảnh). Điện thoại và máy ít bộ nhớ giữ mức cũ.
+      const manh = !coarseScreen && KHO_TEX >= 8192 && (navigator.deviceMemory || 8) >= 4;
+      const choGan = VUNG ? null : ghepKham(osmGan, 4.5, manh ? 200 : 56, 17, 15, false).then(() => { dirty = true; }, () => {});
+      const oNet = Math.max(DA && DA.nen && DA.nen.oCao || 196, manh ? 360 : 0);
+      try { await (VUNG ? ghepKham(tam, 1.15, 256, 18, 17, false, true) : ghepKham(tam, 1.6, oNet, 19, 18, false, true));
         if (tam.soTile) { if (osm.tex) gl.deleteTexture(osm.tex); Object.assign(osm, tam); dirty = true; updateMapUI(); } }
       catch (e) { if (tam.tex) gl.deleteTexture(tam.tex); }
+      await choGan;
     }
     if (CHUP) {
       state.hideLabels = true;
@@ -3562,7 +3582,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     });
   }
   render(); openHash();
-  window.__blanca = { region, VT, moMetro, METRO: () => METRO, fly, CAN: () => CAN, MB: () => MB, CS: () => CS, LAYOUT: () => LAYOUT, moMatBang, dongMatBang, mbHit, moCan, timCan, layoutCua, chatZalo, linkPhieu, tomTatTxt, dongTomTat, gocDoCao, doCaoMet, state, U, C, T, osmXa, osmGiua, tiaMatDat, phongTai, selectUnit, selectZone, geo, osm, sunNow, SUN: () => SUN, capNhatNang, RANH: () => RANH, NEN, TOWERS: () => TOWERS, VT };
+  window.__blanca = { region, VT, moMetro, METRO: () => METRO, fly, CAN: () => CAN, MB: () => MB, CS: () => CS, LAYOUT: () => LAYOUT, moMatBang, dongMatBang, mbHit, moCan, timCan, layoutCua, chatZalo, linkPhieu, tomTatTxt, dongTomTat, gocDoCao, doCaoMet, state, U, C, T, osmXa, osmGiua, osmGan, osm, tiaMatDat, phongTai, selectUnit, selectZone, geo, osm, sunNow, SUN: () => SUN, capNhatNang, RANH: () => RANH, NEN, TOWERS: () => TOWERS, VT };
 })().catch(err => { console.error(err); $('#pane').innerHTML = '<h2>Chưa tải được dữ liệu sa bàn</h2><p class="mute">Vui lòng tải lại trang hoặc nhắn Zalo ' + ZALO_TXT + '.</p>'; });
 })();
 

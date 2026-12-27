@@ -2389,5 +2389,129 @@
       "BT": "Biệt thự ven kênh",
       "SV": "Biệt thự thương mại"
     }
+  },
+  "serena-riverside": {
+    "title": "Số sản phẩm Serena Riverside theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "Căn hộ 2 phòng ngủ",
+        240
+      ],
+      [
+        "Căn hộ 1 phòng ngủ",
+        180
+      ],
+      [
+        "Officetel 1 phòng ngủ",
+        104
+      ],
+      [
+        "Căn hộ 1 phòng ngủ + 1",
+        50
+      ],
+      [
+        "Officetel 2 phòng ngủ",
+        24
+      ],
+      [
+        "Căn hộ 3 phòng ngủ",
+        15
+      ],
+      [
+        "Căn thương mại",
+        9
+      ]
+    ],
+    "note": "Tổng 622 sản phẩm: tháp A 232, tháp B 390. Diện tích tim tường: 1 phòng ngủ 42–53 m², 1 phòng ngủ + 1 là 59 và 66 m², 2 phòng ngủ 69–87 m², 3 phòng ngủ 125 m², officetel 31–93 m².",
+    "price": "43 sản phẩm trong giỏ ngày 27/12/2026. Giá tham khảo, đã gồm VAT 10%, chưa gồm phí bảo trì 2%, trước ưu đãi.",
+    "period": "2026-12-27",
+    "prices": [
+      [
+        "Officetel 1 phòng ngủ",
+        2.07,
+        3.54
+      ],
+      [
+        "Officetel 2 phòng ngủ",
+        4.0,
+        4.38
+      ],
+      [
+        "Căn hộ 1 phòng ngủ",
+        3.17,
+        3.34
+      ],
+      [
+        "Căn hộ 1 phòng ngủ + 1",
+        3.71,
+        4.2
+      ],
+      [
+        "Căn hộ 2 phòng ngủ",
+        4.45,
+        5.68
+      ],
+      [
+        "Căn hộ 3 phòng ngủ",
+        8.15,
+        8.22
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Phương thức vay và Đặc biệt tính cả tiền ngân hàng. Hợp đồng mua bán dự kiến ký quý II/2027. Theo thông báo của chủ đầu tư ngày 09/9 và 13/10/2026.",
+    "calculator": "serena-riverside",
+    "scene": "serena-riverside-sa-ban/index.html",
+    "stock": "serena-riverside-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-27",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Chuẩn · giảm 4,9%",
+        10,
+        60,
+        25,
+        5
+      ],
+      [
+        "Nhanh 50% · giảm 9%",
+        50,
+        20,
+        25,
+        5
+      ],
+      [
+        "Vay · tự có 20%",
+        10,
+        60,
+        25,
+        5
+      ],
+      [
+        "Đặc biệt 1",
+        10,
+        30,
+        55,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Khi có sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "1BR": "Căn hộ 1 phòng ngủ",
+      "1BR+": "Căn hộ 1 phòng ngủ + 1",
+      "2BR": "Căn hộ 2 phòng ngủ",
+      "3BR": "Căn hộ 3 phòng ngủ",
+      "OT1": "Officetel 1 phòng ngủ",
+      "OT2": "Officetel 2 phòng ngủ",
+      "SH": "Căn thương mại"
+    }
   }
 }

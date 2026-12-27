@@ -578,7 +578,7 @@ void main(){
     }
     o=vec4(mix(c,c*vec3(.55,.62,.86),uNight*.5),1.); return;
   }
-  vec3 c=texture(uTex,uv).rgb;
+  vec3 c=texture(uTex,uv).rgb, goc=c;
   if(uMask==2){
     // Tô lại ô bản đồ OpenStreetMap theo tông của thương hiệu:
     // nền nâu ấm, đường kem, cây xanh ô liu, nước xanh lam sẫm.
@@ -604,6 +604,7 @@ void main(){
     float nuoc=smoothstep(.015,.06,lo.g-lo.r)*smoothstep(.015,.05,lo.b-lo.r)
               *(1.-smoothstep(.30,.42,dot(lo,vec3(.3,.59,.11))));
     c=mix(c,vec3(.075,.215,.205)+(c-lo)*.35,nuoc);
+    c+=clamp((goc-texture(uTex,uv,1.7).rgb)*.6,-.14,.14);
     c=clamp((c-.5)*1.12+.5,0.,1.)*.82;
     c=mix(c,c*vec3(1.02,1.0,.95),.5);
   } else {
@@ -1219,7 +1220,7 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
     n = Math.pow(2, z);
     tx0 = Math.floor(tileX(Math.min(...lons), n)); tx1 = Math.floor(tileX(Math.max(...lons), n));
     ty0 = Math.floor(tileY(Math.max(...lats), n)); ty1 = Math.floor(tileY(Math.min(...lats), n));
-    if ((tx1 - tx0 + 1) * (ty1 - ty0 + 1) <= toiDa) break;
+    if ((tx1 - tx0 + 1) * (ty1 - ty0 + 1) <= toiDa && (z < 19 || Math.max(tx1 - tx0 + 1, ty1 - ty0 + 1) * 256 <= gl.getParameter(gl.MAX_TEXTURE_SIZE))) break;
   }
   const cv = document.createElement('canvas');
   cv.width = (tx1 - tx0 + 1) * 256; cv.height = (ty1 - ty0 + 1) * 256;
@@ -1251,6 +1252,8 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  const anis = gl.getExtension('EXT_texture_filter_anisotropic');
+  if (anis) gl.texParameterf(gl.TEXTURE_2D, anis.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(16, gl.getParameter(anis.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
 }
 async function loadOsm() {
   if (state.osm === 'dang' || state.osm === 'xong') return;
@@ -1262,13 +1265,13 @@ async function loadOsm() {
     state.osm = 'xong'; dirty = true; render();
     // Lớp xa: rộng gấp bốn, để thấy biển, Bãi Sau và phố xung quanh. Hỏng cũng không sao.
     // Hai vành ngoài: vành giữa rộng gấp 4,5 khu đất ở z15, vành xa rộng khoảng 28 km ở z13. Hỏng cũng không sao.
-    try { await ghepKham(osmGiua, 4.5, 48, 15, 12, false); dirty = true; } catch (e) { /* bỏ qua */ }
+    try { await ghepKham(osmGiua, 4.5, coarseScreen ? 48 : 200, 17, 12, false); dirty = true; } catch (e) { /* bỏ qua */ }
     try { await ghepKham(osmXa, 14, 42, 13, 10, false); dirty = true; } catch (e) { /* bỏ qua */ }
     // Nâng lớp gần lên z18 (0,6 m mỗi điểm ảnh) để nhìn rõ từng căn ở độ cao 500–1000 m.
     // Chỉ làm trên máy có texture đủ lớn; điện thoại yếu giữ z17. Hỏng thì giữ bản z17.
     if (CHUP || (gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
       const tam = { tex: null };
-      try { await ghepKham(tam, 1.15, 196, 18, 18, false, true);
+      try { await ghepKham(tam, 1.15, coarseScreen || (navigator.deviceMemory || 8) < 4 ? 196 : 360, 19, 18, false, true);
         if (tam.soTile) { if (osm.tex) gl.deleteTexture(osm.tex); Object.assign(osm, tam); dirty = true; render(); } }
       catch (e) { if (tam.tex) gl.deleteTexture(tam.tex); }
     }

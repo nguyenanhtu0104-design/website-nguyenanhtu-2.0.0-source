@@ -8878,33 +8878,52 @@
   {
     "id": "serena_riverside",
     "slug": "serena-riverside",
-    "status": "stub",
+    "status": "published",
     "title": "Serena Riverside",
-    "subtitle": "Dự án chọn lọc · Đại lộ Bình Dương",
+    "subtitle": "Đạt Phước · Vĩnh Phú 29, Lái Thiêu · 622 sản phẩm",
     "icon": "",
     "category": "du-an-chon-loc",
     "parent": "truc-quoc-lo-13",
     "tags": [
       "du-an-chon-loc",
-      "truc-quoc-lo-13"
+      "truc-quoc-lo-13",
+      "can-ho"
     ],
-    "description": "Serena Riverside là dự án chọn lọc trên trục Đại lộ Bình Dương (QL13), đang được cập nhật thông tin chi tiết.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Serena Riverside (Đạt Phước, Lái Thiêu): 622 căn hộ, officetel và căn thương mại, 43 căn có giá tham khảo, mặt bằng, layout, bản tính và sa bàn 3D.",
+    "thumbnail": "serena-riverside/01",
+    "heroImage": "serena-riverside/01",
     "publishedDate": "2026-11-21",
-    "updatedDate": "2026-11-21",
+    "updatedDate": "2026-12-27",
     "author": "nguyen-anh-tu",
     "content": "content/articles/serena-riverside.html",
     "relatedArticles": [
       "truc-quoc-lo-13"
     ],
-    "seoTitle": "Serena Riverside",
-    "seoDescription": "Serena Riverside là dự án chọn lọc trên trục Đại lộ Bình Dương (QL13), đang được cập nhật thông tin chi tiết.",
+    "seoTitle": "Serena Riverside: Giá Tham Khảo, Mặt Bằng, Layout 2026",
+    "seoDescription": "Serena Riverside (Đạt Phước, Lái Thiêu): 622 căn hộ, officetel và căn thương mại, 43 căn có giá tham khảo, mặt bằng, layout, bản tính và sa bàn 3D.",
     "ogImage": "assets/images/og/serena-riverside.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Serena Riverside, dự án Serena, Đại lộ Bình Dương, QL13, dự án chọn lọc",
-    "legacy": null
+    "searchKeywords": "Serena Riverside Đạt Phước Căn hộ Đạt Phước Ven Sông HKK Vĩnh Phú 29 Lái Thiêu Thuận An Bình Dương Quốc lộ 13 officetel shophouse 1PN 2PN 3PN Ong&Ong giá bán giỏ hàng layout thanh toán ký quỹ sa bàn 3D",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "622",
+        "l": "sản phẩm trong hai tháp · 43 căn trong giỏ"
+      },
+      {
+        "n": "25 và 30 tầng",
+        "l": "tháp A và tháp B"
+      },
+      {
+        "n": "từ 3,17 tỷ",
+        "l": "căn hộ 1PN gồm VAT · giá tham khảo 27/12/2026"
+      },
+      {
+        "n": "Quý IV/2028",
+        "l": "dự kiến bàn giao"
+      }
+    ]
   },
   {
     "id": "luat_kinh_doanh_bat_dong_san_2026",
