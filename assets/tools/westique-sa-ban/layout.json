@@ -1,0 +1,228 @@
+{
+ "nguon": "Bản vẽ trong tờ rơi mặt bằng của đơn vị phát triển. Mẫu B1-A được lật theo vị trí thật trên mặt bằng tầng. Shophouse cắt từ mặt bằng tầng trệt. Nội thất mang tính minh họa.",
+ "khu": {
+  "w": [
+   {
+    "id": "st1",
+    "loai": "STU",
+    "mau": [
+     "ST1"
+    ],
+    "ten": "Studio · mẫu ST1, tầng 5–9",
+    "timTuong": 35.3,
+    "thongThuy": 30.3,
+    "anh": "layout/st1.webp?v=2.153.0",
+    "w": 476,
+    "h": 740
+   },
+   {
+    "id": "st2",
+    "loai": "STU",
+    "mau": [
+     "ST2"
+    ],
+    "ten": "Studio · mẫu ST2, tầng 5–9",
+    "timTuong": 34.6,
+    "thongThuy": 30.3,
+    "anh": "layout/st2.webp?v=2.153.0",
+    "w": 472,
+    "h": 732
+   },
+   {
+    "id": "a1",
+    "loai": "1BR",
+    "mau": [
+     "A1"
+    ],
+    "ten": "1 phòng ngủ · mẫu A1, tầng 5–15",
+    "timTuong": 59.7,
+    "thongThuy": 53.5,
+    "anh": "layout/a1.webp?v=2.153.0",
+    "w": 712,
+    "h": 784
+   },
+   {
+    "id": "a2",
+    "loai": "1BR",
+    "mau": [
+     "A2"
+    ],
+    "ten": "1 phòng ngủ · mẫu A2, tầng 5–6",
+    "timTuong": 55.2,
+    "thongThuy": 48.6,
+    "anh": "layout/a2.webp?v=2.153.0",
+    "w": 708,
+    "h": 864
+   },
+   {
+    "id": "b1-a",
+    "loai": "2BR",
+    "mau": [
+     "B1-A"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1-A, tầng 5–15",
+    "timTuong": 80.2,
+    "thongThuy": 72.4,
+    "anh": "layout/b1-a.webp?v=2.153.0",
+    "w": 832,
+    "h": 668
+   },
+   {
+    "id": "b1-b",
+    "loai": "2BR",
+    "mau": [
+     "B1-B"
+    ],
+    "ten": "2 phòng ngủ · mẫu B1-B, tầng 5–15",
+    "timTuong": 79.7,
+    "thongThuy": 72.7,
+    "anh": "layout/b1-b.webp?v=2.153.0",
+    "w": 832,
+    "h": 672
+   },
+   {
+    "id": "b2",
+    "loai": "2BR",
+    "mau": [
+     "B2"
+    ],
+    "ten": "2 phòng ngủ · mẫu B2, tầng 5–15",
+    "timTuong": 70.2,
+    "thongThuy": 63.3,
+    "anh": "layout/b2.webp?v=2.153.0",
+    "w": 716,
+    "h": 736
+   },
+   {
+    "id": "b3",
+    "loai": "2BR",
+    "mau": [
+     "B3"
+    ],
+    "ten": "2 phòng ngủ · mẫu B3, tầng 5–15",
+    "timTuong": 71.4,
+    "thongThuy": 62.8,
+    "anh": "layout/b3.webp?v=2.153.0",
+    "w": 604,
+    "h": 800
+   },
+   {
+    "id": "b4",
+    "loai": "2BR",
+    "mau": [
+     "B4"
+    ],
+    "ten": "2 phòng ngủ · mẫu B4, tầng 10–15",
+    "timTuong": 83.0,
+    "thongThuy": 75.1,
+    "anh": "layout/b4.webp?v=2.153.0",
+    "w": 700,
+    "h": 704
+   },
+   {
+    "id": "b5",
+    "loai": "2BR",
+    "mau": [
+     "B5"
+    ],
+    "ten": "2 phòng ngủ · mẫu B5, tầng 5–6",
+    "timTuong": 75.7,
+    "thongThuy": 68.7,
+    "anh": "layout/b5.webp?v=2.153.0",
+    "w": 808,
+    "h": 624
+   },
+   {
+    "id": "b6",
+    "loai": "2BR",
+    "mau": [
+     "B6"
+    ],
+    "ten": "2 phòng ngủ · mẫu B6, tầng 5–6",
+    "timTuong": 78.3,
+    "thongThuy": 70.3,
+    "anh": "layout/b6.webp?v=2.153.0",
+    "w": 816,
+    "h": 836
+   },
+   {
+    "id": "c1",
+    "loai": "3BR",
+    "mau": [
+     "C1"
+    ],
+    "ten": "3 phòng ngủ · mẫu C1, tầng 7–15",
+    "timTuong": 108.1,
+    "thongThuy": 99.6,
+    "anh": "layout/c1.webp?v=2.153.0",
+    "w": 808,
+    "h": 816
+   },
+   {
+    "id": "c2",
+    "loai": "3BR",
+    "mau": [
+     "C2"
+    ],
+    "ten": "3 phòng ngủ · mẫu C2, tầng 7–15",
+    "timTuong": 101.0,
+    "thongThuy": 90.9,
+    "anh": "layout/c2.webp?v=2.153.0",
+    "w": 832,
+    "h": 692
+   },
+   {
+    "id": "sh1",
+    "loai": "SH",
+    "mau": [
+     "SH1"
+    ],
+    "ten": "Shophouse · căn 01-01, tầng trệt",
+    "timTuong": 77.2,
+    "thongThuy": 69.9,
+    "anh": "layout/sh1.webp?v=2.153.0",
+    "w": 682,
+    "h": 710
+   },
+   {
+    "id": "sh2",
+    "loai": "SH",
+    "mau": [
+     "SH2"
+    ],
+    "ten": "Shophouse · căn 01-02, tầng trệt",
+    "timTuong": 49.0,
+    "thongThuy": 45.3,
+    "anh": "layout/sh2.webp?v=2.153.0",
+    "w": 485,
+    "h": 634
+   },
+   {
+    "id": "sh3",
+    "loai": "SH",
+    "mau": [
+     "SH3"
+    ],
+    "ten": "Shophouse · căn 01-03, tầng trệt",
+    "timTuong": 46.9,
+    "thongThuy": 43.3,
+    "anh": "layout/sh3.webp?v=2.153.0",
+    "w": 451,
+    "h": 634
+   },
+   {
+    "id": "sh4",
+    "loai": "SH",
+    "mau": [
+     "SH4"
+    ],
+    "ten": "Shophouse · căn 01-04, tầng trệt",
+    "timTuong": 56.2,
+    "thongThuy": 51.1,
+    "anh": "layout/sh4.webp?v=2.153.0",
+    "w": 773,
+    "h": 475
+   }
+  ]
+ }
+}

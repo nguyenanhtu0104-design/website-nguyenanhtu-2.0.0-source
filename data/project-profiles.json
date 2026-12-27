@@ -2627,5 +2627,219 @@
       "OT1": "Officetel 1 phòng ngủ",
       "SH": "Shophouse"
     }
+  },
+  "westique": {
+    "title": "Số sản phẩm The Westique theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "Căn hộ 2 phòng ngủ",
+        54
+      ],
+      [
+        "Căn hộ 3 phòng ngủ",
+        18
+      ],
+      [
+        "Căn hộ 1 phòng ngủ",
+        13
+      ],
+      [
+        "Căn hộ studio",
+        10
+      ],
+      [
+        "Shophouse",
+        4
+      ]
+    ],
+    "note": "Tổng 99 sản phẩm: 95 căn hộ ở tầng 5–15 và 4 shophouse ở tầng trệt. Diện tích tim tường: studio khoảng 35 m², 1 phòng ngủ 55–60 m², 2 phòng ngủ 70–83 m², 3 phòng ngủ 101–108 m².",
+    "price": "5 căn trong giỏ ngày 27/12/2026. Giá tham khảo, đã gồm VAT 10%, chưa gồm phí bảo trì 2%, trước ưu đãi.",
+    "period": "2026-12-27",
+    "prices": [
+      [
+        "Căn hộ studio",
+        3.95,
+        3.96
+      ],
+      [
+        "Căn hộ 1 phòng ngủ",
+        6.45,
+        6.45
+      ],
+      [
+        "Căn hộ 2 phòng ngủ",
+        7.96,
+        7.96
+      ],
+      [
+        "Căn hộ 3 phòng ngủ",
+        11.95,
+        11.95
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Hai phương thức Smart tính cả tiền ngân hàng. Theo phiếu tính giá ngày 23/9/2026, ghi hiệu lực đến 30/9/2026, cần xác nhận lại.",
+    "calculator": "westique",
+    "scene": "westique-sa-ban/index.html",
+    "stock": "westique-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-27",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Flex · giãn 30 tháng",
+        5,
+        20,
+        5,
+        70
+      ],
+      [
+        "Balance · giảm 5,6%",
+        5,
+        25,
+        65,
+        5
+      ],
+      [
+        "Balance + · giảm 7,6%",
+        5,
+        45,
+        45,
+        5
+      ],
+      [
+        "Smart 50 · vay 50%",
+        5,
+        65,
+        25,
+        5
+      ],
+      [
+        "Smart 70 · vay 70%",
+        5,
+        65,
+        25,
+        5
+      ],
+      [
+        "Forward 50 · giảm 10,6%",
+        5,
+        45,
+        45,
+        5
+      ],
+      [
+        "Forward 70 · giảm 13,1%",
+        5,
+        65,
+        25,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Sau khi nhận nhà"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "STU": "Căn hộ studio",
+      "1BR": "Căn hộ 1 phòng ngủ",
+      "2BR": "Căn hộ 2 phòng ngủ",
+      "3BR": "Căn hộ 3 phòng ngủ",
+      "SH": "Shophouse"
+    }
+  },
+  "berkley-residences": {
+    "title": "Số sản phẩm The Berkley theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "Căn hộ 2 phòng ngủ",
+        68
+      ],
+      [
+        "Căn hộ 3 phòng ngủ + 1",
+        15
+      ],
+      [
+        "Căn hộ 1 phòng ngủ",
+        2
+      ],
+      [
+        "Căn thương mại",
+        2
+      ]
+    ],
+    "note": "Tổng 87 sản phẩm: 85 căn hộ ở tầng 3–19 và 2 căn thương mại ở tầng 1. Diện tích tim tường: 1 phòng ngủ 106 m², 2 phòng ngủ 81–144 m², 3 phòng ngủ + 1 là 177 m².",
+    "price": "31 căn trong giỏ ngày 27/12/2026, giá theo phiếu báo giá ngày 20/10/2026. Tổng giá mua bán gồm VAT 10%, chưa gồm phí bảo trì, trước chiết khấu.",
+    "period": "2026-12-27",
+    "prices": [
+      [
+        "Căn hộ 2 phòng ngủ",
+        18.26,
+        42.03
+      ],
+      [
+        "Căn hộ 3 phòng ngủ + 1",
+        34.21,
+        49.04
+      ]
+    ],
+    "mark": "Tỷ lệ trên tổng số tiền của từng phương thức, chưa tính phí bảo trì. Khách nước ngoài chỉ ký hợp đồng thuê dài hạn. Theo chính sách ngày 15/9/2026.",
+    "calculator": "berkley-residences",
+    "scene": "berkley-residences-sa-ban/index.html",
+    "stock": "berkley-residences-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-27",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Chuẩn · khách Việt Nam",
+        22.5,
+        52.5,
+        20,
+        5
+      ],
+      [
+        "Nhanh 50% · khách Việt Nam",
+        37.5,
+        37.5,
+        20,
+        5
+      ],
+      [
+        "Chuẩn · khách nước ngoài",
+        30,
+        70,
+        0,
+        0
+      ],
+      [
+        "Nhanh 50% · khách nước ngoài",
+        50,
+        50,
+        0,
+        0
+      ]
+    ],
+    "paymentSteps": [
+      "Đến khi nhận nhà",
+      "Đủ hợp đồng thuê",
+      "Ký hợp đồng mua bán",
+      "Nhận sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "1BR": "Căn hộ 1 phòng ngủ",
+      "2BR": "Căn hộ 2 phòng ngủ",
+      "3BR": "Căn hộ 3 phòng ngủ + 1",
+      "TM": "Căn thương mại"
+    }
   }
 }

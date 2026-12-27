@@ -1,0 +1,14 @@
+{
+ "nguon": "Khối tháp dựng từ đường bao từng căn trên mặt bằng tầng, tỷ lệ khóa theo diện tích tim tường. Vị trí khớp ranh khu đất trên mặt bằng tầng trệt với khu đất trống thấy trên ảnh vệ tinh, sai lệch khoảng 1–2 m. Căn hộ cao 3,3 m mỗi tầng theo tài liệu. Chiều cao khối đế 4 tầng ước theo phối cảnh.",
+ "khoi": {
+  "w": {
+   "tam": [
+    481.3,
+    271.5
+   ],
+   "rong": 39.83,
+   "cao": 30.71,
+   "xoay": 38.53
+  }
+ }
+}

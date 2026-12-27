@@ -1,5 +1,15 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.154.0 · 27/12/2026 — Trang The Berkley có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `berkley-residences-sa-ban/`: đủ 87 sản phẩm theo mặt bằng từng tầng; 31 căn trong giỏ ngày 27/12/2026 có giá theo phiếu báo giá ngày 20/10/2026.
+- **Trang mặt bằng và bản tính:** 12 mẫu căn hộ, bốn phương thức cho khách Việt Nam và khách nước ngoài. Động cơ `ban-tinh.js` thêm kiểu "thuê dài hạn trước, mua bán sau"; kết quả các dự án cũ không đổi.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; cập nhật thẻ ở trang vùng Thảo Điền và sửa vị trí ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
+## 2.153.0 · 27/12/2026 — Trang The Westique Residences có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `westique-sa-ban/`: đủ 99 sản phẩm theo mặt bằng từng tầng; 5 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
+- **Trang mặt bằng và bản tính:** 13 mẫu căn hộ, bảy phương thức thanh toán theo phiếu tính giá ngày 23/9/2026, ghi rõ chính sách cần xác nhận lại.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; sửa tên "Westique" thành "The Westique Residences", đường dẫn giữ nguyên; cập nhật thẻ ở trang vùng Thành Phố Tây Nam và thêm ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.152.0 · 27/12/2026 — Trang Arcadia at Lavila có sa bàn 3D, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `acadia-lavila-sa-ban/`: đủ 957 sản phẩm hai tháp Bắc và Nam theo mặt bằng từng tầng; 31 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
 - **Trang mặt bằng và bản tính:** bản vẽ từng căn, bốn phương thức thanh toán theo lịch tháng 12/2026.

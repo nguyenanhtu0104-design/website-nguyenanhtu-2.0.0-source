@@ -1,0 +1,14 @@
+{
+ "nguon": "Khối tháp dựng từ mặt bằng từng tầng, tỷ lệ khóa theo diện tích tim tường. Vị trí khớp mái và chân tháp đã xây xong trên ảnh vệ tinh, sai lệch khoảng 1–2 m. Chiều cao tầng theo tài liệu: tầng 1 cao 4,5 m, tầng 2 cao 4 m, tầng 3–18 cao 3,6 m. Sa bàn dùng 3,6 m cho cả tầng 19 (thực tế 5,4 m) và chưa vẽ tầng tiện ích 20–21.",
+ "khoi": {
+  "b": {
+   "tam": [
+    478.43,
+    269.05
+   ],
+   "rong": 36.4,
+   "cao": 31.44,
+   "xoay": 10.8
+  }
+ }
+}

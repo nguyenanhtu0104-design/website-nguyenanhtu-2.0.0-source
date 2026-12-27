@@ -1,0 +1,576 @@
+{
+ "capNhat": "2026-12-27",
+ "khu": {
+  "w": {
+   "ten": "The Westique Residences",
+   "ma": "Phiếu tính giá ngày 23/9/2026",
+   "tu": "2026-09-23",
+   "tieuDe": "THE WESTIQUE RESIDENCES",
+   "banTinh": "/assets/tools/westique-bang-tinh/",
+   "ghiGia": "Giá tham khảo theo giỏ hàng ngày 27/12/2026, đã gồm VAT 10%, chưa gồm phí bảo trì 2%, trước ưu đãi.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "giaChuaKpbt": true,
+   "coc": {
+    "*": 100000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "htls": {
+    "tyLeVay": 0.7,
+    "thang": 18,
+    "den": "2029-12-31",
+    "nhieuLan": true
+   },
+   "nguon": "Bảy phương thức theo phiếu tính giá ngày 23/9/2026. Chính sách này ghi hiệu lực đến 30/9/2026. Văn bản chính sách tháng 12/2026 chưa có, nên mức chiết khấu cần được xác nhận lại trước khi đặt cọc. Bàn giao dự kiến quý IV/2027.",
+   "nhan": {
+    "ny": "Giá gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 27/12/2026",
+    "p0": "Giá chưa VAT",
+    "p0Phu": "cơ sở tính ưu đãi"
+   },
+   "uuDai": [
+    "Bản tính chỉ trừ chiết khấu theo lịch thanh toán (3,2–13,1%), trừ vào giá chưa VAT. Mức này ghi hiệu lực đến 30/9/2026, cần hỏi lại.",
+    "Phương thức Flex không có chiết khấu. Phần 70% trả sau khi nhận nhà không tính thêm VAT vì VAT của phần này đóng một lần khi bàn giao.",
+    "Phương thức vay: hỗ trợ lãi suất 0% trong 18 tháng kể từ lần giải ngân đầu. Lãi suất sau 18 tháng trong bản tính là giả định, bạn có thể chỉnh.",
+    "Quà nội thất, ưu đãi chọn căn sớm và chiết khấu ngày mở bán thuộc đợt đến 30/9/2026, không tính vào đây.",
+    "Ngày bàn giao lấy 31/12/2027 (dự kiến quý IV/2027). Đợt nào đến hạn sau ngày này thì gộp vào lúc bàn giao."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "id": "gian",
+     "ten": "Flex · giãn 30 tháng",
+     "phu": "30% đến khi nhận nhà, phần còn lại trả sau nhận nhà",
+     "ck": [],
+     "tienDo": "gian",
+     "tom": "5% khi ký · 5% sau 30 ngày · 5% mỗi 120 ngày trong 3 đợt · 5% khi nhận nhà · 65% trong 15 tháng sau · 5% khi có sổ"
+    },
+    {
+     "btPt": 1,
+     "id": "chuan",
+     "ten": "Balance",
+     "phu": "30% trước bàn giao, 5% mỗi quý · giảm 5,6%",
+     "ck": [
+      {
+       "ten": "Chiết khấu lịch thanh toán",
+       "tyLe": 0.056,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Giảm 5,6% · 5% khi ký · 5% sau 30 ngày · 5% mỗi quý trong 4 quý · 65% khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "btPt": 2,
+     "id": "chuanp",
+     "ten": "Balance +",
+     "phu": "50% trước bàn giao, 10% mỗi quý · giảm 7,6%",
+     "ck": [
+      {
+       "ten": "Chiết khấu lịch thanh toán",
+       "tyLe": 0.076,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuanp",
+     "tom": "Giảm 7,6% · 5% khi ký · 5% sau 30 ngày · 10% mỗi quý trong 4 quý · 45% khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "btPt": 3,
+     "id": "v50",
+     "ten": "Smart 50 · vay 50%",
+     "phu": "Tự có 20% trước khi nhận nhà, ngân hàng 50% · giảm 3,2%",
+     "ck": [
+      {
+       "ten": "Chiết khấu lịch thanh toán",
+       "tyLe": 0.032,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "v50",
+     "htls": {
+      "tyLeVay": 0.5,
+      "thang": 18,
+      "den": "2029-12-31",
+      "nhieuLan": true
+     },
+     "tom": "Giảm 3,2% · tự có 20% · ngân hàng 50% sau 90 ngày · 25% khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "btPt": 4,
+     "id": "v70",
+     "ten": "Smart 70 · vay 70%",
+     "phu": "Tự có 20% trước khi nhận nhà, ngân hàng 70% ba lần · giảm 3,2%",
+     "ck": [
+      {
+       "ten": "Chiết khấu lịch thanh toán",
+       "tyLe": 0.032,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "v70",
+     "htls": {
+      "tyLeVay": 0.7,
+      "thang": 18,
+      "den": "2029-12-31",
+      "nhieuLan": true
+     },
+     "tom": "Giảm 3,2% · tự có 20% · ngân hàng 35%, 15%, 20% · 5% khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "btPt": 5,
+     "id": "n50",
+     "ten": "Forward 50",
+     "phu": "50% trong khoảng 40 ngày đầu · giảm 10,6%",
+     "ck": [
+      {
+       "ten": "Chiết khấu lịch thanh toán",
+       "tyLe": 0.106,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "n50",
+     "tom": "Giảm 10,6% · 5% khi ký · 45% sau 30 ngày · 45% khi bàn giao · 5% khi có sổ"
+    },
+    {
+     "btPt": 6,
+     "id": "n70",
+     "ten": "Forward 70",
+     "phu": "70% trong khoảng 40 ngày đầu · giảm 13,1%",
+     "ck": [
+      {
+       "ten": "Chiết khấu lịch thanh toán",
+       "tyLe": 0.131,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "n70",
+     "tom": "Giảm 13,1% · 5% khi ký · 65% sau 30 ngày · 25% khi bàn giao · 5% khi có sổ"
+    }
+   ],
+   "tienDo": {
+    "gian": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 8,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 7 ngày kể từ ký phiếu xác nhận chọn căn"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 38
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 158
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 278
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 398
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05,
+      "vatThem": 0.7,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 30,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 60,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 90,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 120,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 150,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 180,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 210,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 240,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 270,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "chuaVat": true,
+      "sauBanGiao": 300,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "sauBanGiao": 330,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "sauBanGiao": 360,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "sauBanGiao": 390,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "sauBanGiao": 420,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "chuaVat": true,
+      "sauBanGiao": 450,
+      "ghi": "chưa VAT, VAT đã đóng khi bàn giao"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true,
+      "sauBanGiao": 480
+     }
+    ],
+    "chuan": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 8,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 7 ngày kể từ ký phiếu xác nhận chọn căn"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 38
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 128
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 218
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 308
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 398
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.65,
+      "vatThem": 0.05,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "chuanp": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 8,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 7 ngày kể từ ký phiếu xác nhận chọn căn"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 38
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 128
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 218
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 308
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 398
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "vatThem": 0.05,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "n50": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 8,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 7 ngày kể từ ký phiếu xác nhận chọn căn"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngay": 38
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "vatThem": 0.05,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "n70": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 8,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 7 ngày kể từ ký phiếu xác nhận chọn căn"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.65,
+      "ngay": 38
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "v50": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 8,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 7 ngày kể từ ký phiếu xác nhận chọn căn"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 38
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 98
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.5,
+      "sauHdmb": 91,
+      "ghi": "trong 60 ngày từ đợt 2"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.25,
+      "vatThem": 0.05,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "v70": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 8,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 7 ngày kể từ ký phiếu xác nhận chọn căn"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 38
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.35,
+      "sauHdmb": 31,
+      "ghi": "trong 30 ngày từ đợt 1"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 218
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.15,
+      "sauHdmb": 211,
+      "ghi": "trong 180 ngày từ đợt 2"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.2,
+      "theo": "banGiao"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05,
+      "vatThem": 0.05,
+      "ngayCo": "2027-12-31"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ]
+   }
+  }
+ }
+}

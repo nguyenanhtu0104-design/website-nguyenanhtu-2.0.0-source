@@ -188,8 +188,15 @@
     "saBanTrang": "index.html#da=thao-dien-green"
   },
   "berkley-residences": {
-    "saBan": "vung-trung-tam",
-    "saBanTrang": "index.html#da=berkley-residences"
+    "saBan": "berkley-residences-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 31,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-27",
+    "snapshotDate": "2026-12-27",
+    "ghiChu": "Sa bàn một tháp 21 tầng: đủ 87 sản phẩm theo mặt bằng từng tầng; 31 căn trong giỏ ngày 27/12/2026 có giá theo phiếu báo giá ngày 20/10/2026."
   },
   "sun-thanh-da": {
     "saBan": "vung-trung-tam",
@@ -578,5 +585,16 @@
     "updatedAt": "2026-12-27",
     "snapshotDate": "2026-12-27",
     "ghiChu": "Sa bàn hai tháp Bắc và Nam: đủ 957 sản phẩm theo mặt bằng từng tầng của chủ đầu tư; 31 sản phẩm trong giỏ ngày 27/12/2026 có giá tham khảo gồm VAT, chưa gồm phí bảo trì. Dự án chưa ký hợp đồng mua bán."
+  },
+  "westique": {
+    "saBan": "westique-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 5,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-27",
+    "snapshotDate": "2026-12-27",
+    "ghiChu": "Sa bàn một tháp 15 tầng: đủ 99 sản phẩm theo mặt bằng từng tầng; 5 căn trong giỏ ngày 27/12/2026 có giá tham khảo gồm VAT, chưa gồm phí bảo trì."
   }
 }

@@ -1,0 +1,189 @@
+{
+ "nguon": "Bản vẽ trong tập mặt bằng căn hộ của chủ đầu tư. Căn thương mại cắt từ mặt bằng tầng 1. Đồ rời trong hình là minh họa.",
+ "khu": {
+  "b": [
+   {
+    "id": "c1",
+    "loai": "2BR",
+    "mau": [
+     "C1"
+    ],
+    "ten": "2 phòng ngủ · mẫu C1, tầng 3–9, 12–19",
+    "timTuong": 141.7,
+    "thongThuy": 129.52,
+    "anh": "layout/c1.webp?v=2.154.0",
+    "w": 1133,
+    "h": 834
+   },
+   {
+    "id": "c2",
+    "loai": "3BR",
+    "mau": [
+     "C2"
+    ],
+    "ten": "3 phòng ngủ + 1 · mẫu C2, tầng 3–9, 12–19",
+    "timTuong": 176.78,
+    "thongThuy": 161.91,
+    "anh": "layout/c2.webp?v=2.154.0",
+    "w": 1642,
+    "h": 759
+   },
+   {
+    "id": "c3",
+    "loai": "2BR",
+    "mau": [
+     "C3"
+    ],
+    "ten": "2 phòng ngủ · mẫu C3, tầng 3, 5–9, 12–19",
+    "timTuong": 93.68,
+    "thongThuy": 84.1,
+    "anh": "layout/c3.webp?v=2.154.0",
+    "w": 900,
+    "h": 663
+   },
+   {
+    "id": "c3a",
+    "loai": "2BR",
+    "mau": [
+     "C3A"
+    ],
+    "ten": "2 phòng ngủ · mẫu C3A, tầng 4",
+    "timTuong": 93.68,
+    "thongThuy": 84.1,
+    "anh": "layout/c3a.webp?v=2.154.0",
+    "w": 900,
+    "h": 663
+   },
+   {
+    "id": "c4",
+    "loai": "2BR",
+    "mau": [
+     "C4"
+    ],
+    "ten": "2 phòng ngủ · mẫu C4, tầng 3, 5–9, 12–19",
+    "timTuong": 143.58,
+    "thongThuy": 128.67,
+    "anh": "layout/c4.webp?v=2.154.0",
+    "w": 1077,
+    "h": 769
+   },
+   {
+    "id": "c4a",
+    "loai": "2BR",
+    "mau": [
+     "C4A"
+    ],
+    "ten": "2 phòng ngủ · mẫu C4A, tầng 4",
+    "timTuong": 143.58,
+    "thongThuy": 128.67,
+    "anh": "layout/c4a.webp?v=2.154.0",
+    "w": 1077,
+    "h": 769
+   },
+   {
+    "id": "c5",
+    "loai": "2BR",
+    "mau": [
+     "C5"
+    ],
+    "ten": "2 phòng ngủ · mẫu C5, tầng 4–19",
+    "timTuong": 81.17,
+    "thongThuy": 72.32,
+    "anh": "layout/c5.webp?v=2.154.0",
+    "w": 820,
+    "h": 583
+   },
+   {
+    "id": "c6",
+    "loai": "2BR",
+    "mau": [
+     "C6"
+    ],
+    "ten": "2 phòng ngủ · mẫu C6, tầng 3, có sân vườn",
+    "timTuong": 81.25,
+    "thongThuy": 72.81,
+    "anh": "layout/c6.webp?v=2.154.0",
+    "w": 1419,
+    "h": 819
+   },
+   {
+    "id": "c7",
+    "loai": "1BR",
+    "mau": [
+     "C7"
+    ],
+    "ten": "1 phòng ngủ · mẫu C7, tầng 10–11",
+    "timTuong": 106.24,
+    "thongThuy": 96.9,
+    "anh": "layout/c7.webp?v=2.154.0",
+    "w": 1107,
+    "h": 689
+   },
+   {
+    "id": "c8",
+    "loai": "2BR",
+    "mau": [
+     "C8"
+    ],
+    "ten": "2 phòng ngủ · mẫu C8, tầng 10–11",
+    "timTuong": 86.74,
+    "thongThuy": 80.2,
+    "anh": "layout/c8.webp?v=2.154.0",
+    "w": 744,
+    "h": 849
+   },
+   {
+    "id": "c9",
+    "loai": "2BR",
+    "mau": [
+     "C9"
+    ],
+    "ten": "2 phòng ngủ · mẫu C9, tầng 10–11",
+    "timTuong": 116.62,
+    "thongThuy": 102.36,
+    "anh": "layout/c9.webp?v=2.154.0",
+    "w": 733,
+    "h": 1093
+   },
+   {
+    "id": "c10",
+    "loai": "2BR",
+    "mau": [
+     "C10"
+    ],
+    "ten": "2 phòng ngủ · mẫu C10, tầng 10–11",
+    "timTuong": 112.53,
+    "thongThuy": 99.89,
+    "anh": "layout/c10.webp?v=2.154.0",
+    "w": 870,
+    "h": 819
+   },
+   {
+    "id": "cm1",
+    "loai": "TM",
+    "mau": [
+     "CM1"
+    ],
+    "ten": "Thương mại · mẫu CM1, tầng 1",
+    "timTuong": 243.81,
+    "thongThuy": 228.65,
+    "anh": "layout/cm1.webp?v=2.154.0",
+    "w": 544,
+    "h": 708
+   },
+   {
+    "id": "cm2",
+    "loai": "TM",
+    "mau": [
+     "CM2"
+    ],
+    "ten": "Thương mại · mẫu CM2, tầng 1",
+    "timTuong": 55.58,
+    "thongThuy": 47.5,
+    "anh": "layout/cm2.webp?v=2.154.0",
+    "w": 264,
+    "h": 313
+   }
+  ]
+ }
+}

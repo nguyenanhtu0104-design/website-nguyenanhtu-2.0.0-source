@@ -1,0 +1,404 @@
+{
+ "capNhat": "2026-12-27",
+ "khu": {
+  "b": {
+   "ten": "The Berkley",
+   "ma": "Chính sách bán hàng ngày 15/9/2026",
+   "tu": "2026-09-15",
+   "tieuDe": "THE BERKLEY",
+   "banTinh": "/assets/tools/berkley-residences-bang-tinh/",
+   "ghiGia": "Giá tham khảo theo phiếu báo giá ngày 20/10/2026: tổng giá mua bán gồm VAT 10%, chưa gồm phí bảo trì, trước chiết khấu.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.022280570142535636,
+   "giaChuaKpbt": true,
+   "coc": {
+    "*": 200000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-12-31",
+   "banGiao": "2027-12-31",
+   "nguon": "Bốn phương thức theo chính sách ngày 15/9/2026 và phiếu báo giá ngày 20/10/2026 của chủ đầu tư. Khách Việt Nam ký hợp đồng thuê dài hạn trước, hợp đồng mua bán dự kiến quý IV/2027, sổ dự kiến quý II/2028. Ngày trong bản tính là dự kiến.",
+   "nhan": {
+    "ny": "Tổng giá mua bán gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo phiếu báo giá ngày 20/10/2026",
+    "p0": "Giá chưa VAT",
+    "p0Phu": "cơ sở tính chiết khấu"
+   },
+   "uuDai": [
+    "Giá hợp đồng thuê bằng khoảng 75% tổng giá mua bán. Phần còn lại đóng khi ký hợp đồng mua bán và khi có sổ.",
+    "Chiết khấu 3% cho mọi khách, với điều kiện đóng đợt 1 đúng hạn. Phương thức Nhanh giảm thêm 5% trên phần còn lại.",
+    "Miễn phí quản lý 2 năm, không quy đổi thành tiền.",
+    "Khách nước ngoài chỉ ký hợp đồng thuê dài hạn, giá bằng 100%, phí bảo trì 2% đóng khi nhận nhà.",
+    "Ký hợp đồng mua bán lấy ngày 31/12/2027, sổ lấy ngày 29/6/2028 (giả định theo quý dự kiến). Theo phương thức Chuẩn, lịch trả tiền thuê kéo tới giữa năm 2028, sau mốc ký mua bán. Hãy hỏi chủ đầu tư cách xử lý khi hai mốc chồng nhau."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "id": "chuan",
+     "ten": "Chuẩn · khách Việt Nam",
+     "phu": "Thuê dài hạn trước, ký mua bán dự kiến quý IV/2027",
+     "ck": [
+      {
+       "ten": "Chiết khấu chung (đóng đợt 1 đúng hạn)",
+       "tyLe": 0.03,
+       "luc": "HĐ thuê"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Giảm 3% · 30% giá thuê trong 6 tháng rồi nhận nhà · 70% trong 12 tháng tiếp theo · 26,6% khi ký mua bán · 6,7% khi có sổ"
+    },
+    {
+     "btPt": 1,
+     "id": "nhanh",
+     "ten": "Nhanh 50% · khách Việt Nam",
+     "phu": "Nhận nhà sau 30 ngày · giảm thêm 5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu chung (đóng đợt 1 đúng hạn)",
+       "tyLe": 0.03,
+       "luc": "HĐ thuê"
+      },
+      {
+       "ten": "Chiết khấu thanh toán nhanh",
+       "tyLe": 0.05,
+       "luc": "HĐ thuê"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Giảm 3% và 5% · 50% giá thuê trong 30 ngày rồi nhận nhà · 50% trong 5 tháng tiếp theo · 26,6% khi ký mua bán · 6,7% khi có sổ"
+    },
+    {
+     "btPt": 2,
+     "id": "nnchuan",
+     "ten": "Chuẩn · khách nước ngoài",
+     "phu": "Chỉ ký hợp đồng thuê dài hạn",
+     "ck": [
+      {
+       "ten": "Chiết khấu chung (đóng đợt 1 đúng hạn)",
+       "tyLe": 0.03,
+       "luc": "HĐ thuê"
+      }
+     ],
+     "heSoGia": 1.000250062515629,
+     "kpbt": 0.02,
+     "tienDo": "nnchuan",
+     "tom": "Giảm 3% · 30% trong 6 tháng rồi nhận nhà · 70% trong 12 tháng tiếp theo · phí bảo trì 2% khi nhận nhà"
+    },
+    {
+     "btPt": 3,
+     "id": "nnnhanh",
+     "ten": "Nhanh 50% · khách nước ngoài",
+     "phu": "Chỉ ký hợp đồng thuê dài hạn · giảm thêm 5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu chung (đóng đợt 1 đúng hạn)",
+       "tyLe": 0.03,
+       "luc": "HĐ thuê"
+      },
+      {
+       "ten": "Chiết khấu thanh toán nhanh",
+       "tyLe": 0.05,
+       "luc": "HĐ thuê"
+      }
+     ],
+     "heSoGia": 1.000250062515629,
+     "kpbt": 0.02,
+     "tienDo": "nnnhanh",
+     "tom": "Giảm 3% và 5% · 50% trong 30 ngày rồi nhận nhà · 50% trong 5 tháng tiếp theo · phí bảo trì 2% khi nhận nhà"
+    }
+   ],
+   "tienDo": {
+    "chuan": [
+     {
+      "loai": "coc",
+      "ten": "Ký phiếu giữ chỗ · đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.037509377344336084,
+      "ngay": 15,
+      "truCoc": true,
+      "ghi": "5% giá thuê, đã gồm tiền cọc"
+     },
+     {
+      "loai": "hdmb",
+      "ten": "Ký hợp đồng thuê dài hạn",
+      "sau": 1,
+      "ghi": "14 ngày kể từ ngày ký phiếu giữ chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.037509377344336084,
+      "ngay": 75,
+      "khongCap": true,
+      "ghi": "5% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.07501875468867217,
+      "ngay": 135,
+      "khongCap": true,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.07501875468867217,
+      "ngay": 195,
+      "khongCap": true,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.07501875468867217,
+      "ngay": 255,
+      "khongCap": true,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.07501875468867217,
+      "ngay": 315,
+      "khongCap": true,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.07501875468867217,
+      "ngay": 375,
+      "khongCap": true,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.07501875468867217,
+      "ngay": 435,
+      "khongCap": true,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.07501875468867217,
+      "ngay": 495,
+      "khongCap": true,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15003750937734434,
+      "ngay": 555,
+      "khongCap": true,
+      "ghi": "20% giá thuê"
+     },
+     {
+      "loai": "nhanNha",
+      "ngay": 195,
+      "ten": "Nhận nhà",
+      "ghi": "dự kiến"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2027-12-31",
+      "pt": 0.19954988747186797,
+      "tenDot": "Ký hợp đồng mua bán",
+      "phan": "26,6% giá thuê + phí bảo trì 2,7%"
+     },
+     {
+      "loai": "gcn",
+      "tenDot": "Nhận sổ",
+      "pt": 0.05026256564141036,
+      "sauBanGiao": 181
+     }
+    ],
+    "nhanh": [
+     {
+      "loai": "coc",
+      "ten": "Ký phiếu giữ chỗ · đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.037509377344336084,
+      "ngay": 15,
+      "truCoc": true,
+      "ghi": "5% giá thuê, đã gồm tiền cọc"
+     },
+     {
+      "loai": "hdmb",
+      "ten": "Ký hợp đồng thuê dài hạn",
+      "sau": 1,
+      "ghi": "14 ngày kể từ ngày ký phiếu giữ chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.3375843960990248,
+      "ngay": 31,
+      "khongCap": true,
+      "ghi": "45% giá thuê"
+     },
+     {
+      "loai": "nhanNha",
+      "ngay": 31,
+      "ten": "Nhận nhà",
+      "ghi": "dự kiến"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.07501875468867217,
+      "ngay": 61,
+      "khongCap": true,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.11252813203300825,
+      "ngay": 121,
+      "khongCap": true,
+      "ghi": "15% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.18754688672168043,
+      "ngay": 181,
+      "khongCap": true,
+      "ghi": "25% giá thuê"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2027-12-31",
+      "pt": 0.19954988747186797,
+      "tenDot": "Ký hợp đồng mua bán",
+      "phan": "26,6% giá thuê + phí bảo trì 2,7%"
+     },
+     {
+      "loai": "gcn",
+      "tenDot": "Nhận sổ",
+      "pt": 0.05026256564141036,
+      "sauBanGiao": 181
+     }
+    ],
+    "nnchuan": [
+     {
+      "loai": "coc",
+      "ten": "Ký phiếu giữ chỗ · đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 15,
+      "truCoc": true,
+      "ghi": "5% giá thuê, đã gồm tiền cọc"
+     },
+     {
+      "loai": "hdmb",
+      "ten": "Ký hợp đồng thuê dài hạn",
+      "sau": 1,
+      "ghi": "14 ngày kể từ ngày ký phiếu giữ chỗ"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 75,
+      "khongCap": true,
+      "ghi": "5% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 135,
+      "khongCap": true,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2026-01-01",
+      "ngay": 195,
+      "pt": 0.1,
+      "ten": "nhận nhà",
+      "phan": "10% giá thuê + phí bảo trì 2%"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "sauBanGiao": 60,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "sauBanGiao": 120,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "sauBanGiao": 180,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "sauBanGiao": 240,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "sauBanGiao": 300,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.2,
+      "sauBanGiao": 360,
+      "ghi": "20% giá thuê"
+     }
+    ],
+    "nnnhanh": [
+     {
+      "loai": "coc",
+      "ten": "Ký phiếu giữ chỗ · đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 15,
+      "truCoc": true,
+      "ghi": "5% giá thuê, đã gồm tiền cọc"
+     },
+     {
+      "loai": "hdmb",
+      "ten": "Ký hợp đồng thuê dài hạn",
+      "sau": 1,
+      "ghi": "14 ngày kể từ ngày ký phiếu giữ chỗ"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2026-01-01",
+      "ngay": 31,
+      "pt": 0.45,
+      "ten": "nhận nhà",
+      "phan": "45% giá thuê + phí bảo trì 2%"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "sauBanGiao": 30,
+      "ghi": "10% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "sauBanGiao": 90,
+      "ghi": "15% giá thuê"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.25,
+      "sauBanGiao": 150,
+      "ghi": "25% giá thuê"
+     }
+    ]
+   }
+  }
+ }
+}
