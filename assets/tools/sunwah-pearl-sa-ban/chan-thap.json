@@ -1,0 +1,32 @@
+{
+ "nguon": "Khối tháp dựng từ mặt bằng tầng điển hình, tỷ lệ khóa theo diện tích tim tường. Vị trí khớp mái ba tháp đã xây xong trên ảnh vệ tinh rồi dời về chân tháp theo chiều cao, sai lệch ước 2–4 m. Chiều cao: White House 164,65 m, Silver House 148,4 m theo tài liệu dự án. Khối đế và tầng 46–50 Golden House là khối minh họa.",
+ "khoi": {
+  "w": {
+   "tam": [
+    446.07,
+    242.05
+   ],
+   "rong": 44.07,
+   "cao": 22.18,
+   "xoay": 24.6
+  },
+  "s": {
+   "tam": [
+    465.62,
+    303.71
+   ],
+   "rong": 54.89,
+   "cao": 25.08,
+   "xoay": -65.4
+  },
+  "g": {
+   "tam": [
+    528.31,
+    264.24
+   ],
+   "rong": 82.97,
+   "cao": 27.29,
+   "xoay": -58.0
+  }
+ }
+}

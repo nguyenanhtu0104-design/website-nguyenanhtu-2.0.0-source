@@ -23,7 +23,8 @@
    - đợt số tiền cố định hằng tháng đến một mốc (loai 'moiThang': soTien, den); đợt đóng cho đủ tỷ lệ lũy kế của khách (denDu);
      phương thức có bảng giá riêng theo giá niêm yết (pttt[].giaGoi: bang, a, b) (từ 2.147.0, Mizuki Park);
    - thuê dài hạn trước, mua bán sau: đợt không gộp vào mốc bàn giao (khongCap), mốc nhận nhà theo số ngày (nhanNha.ngay), tên riêng cho đặt cọc, đợt, bàn giao (ten),
-     ghi chú riêng cho đợt trừ cọc (ghi), phí bảo trì riêng theo phương thức (pttt[].kpbt) (từ 2.154.0, The Berkley). */
+     ghi chú riêng cho đợt trừ cọc (ghi), phí bảo trì riêng theo phương thức (pttt[].kpbt) (từ 2.154.0, The Berkley);
+   - đợt cấp sổ chưa có ngày (chuaNgay): ngày chỉ dùng để xếp thứ tự, hiện "theo thông báo" (từ 2.155.0, Sunwah Pearl). */
 (function (root) {
   'use strict';
   var DAY = 864e5, R = Math.round;
@@ -120,6 +121,7 @@
       else if (b.loai === 'gcn') {
         lan++;
         rows.push({ lan: lan, ten: b.tenDot || 'Đợt ' + (lan - d0) + ' · theo thông báo cấp sổ', pt: b.pt, ngay: b.sauBanGiao ? ngayThu(bg, b.sauBanGiao + 1) : bg, ngayTxt: 'sau bàn giao', so: lamTron(pol, tien(b)), nguon: 'kh', gcn: true, ptGoc: b.pt });
+        if (b.chuaNgay) { rows[rows.length - 1].chuaNgay = true; rows[rows.length - 1].ngayTxt = 'theo thông báo'; }
         if (b.chuaVat) rows[rows.length - 1].phan = 'chưa VAT';
       }
       else if (b.loai === 'kyQuy' && b.pt) { lan++; rows.push({ lan: lan, ten: b.tenDot || 'Ký quỹ', pt: b.pt, phan: 'giá chưa VAT', ghi: b.ghi || '', ngay: b.ngayCo ? cap(co(b.ngayCo)) : ky, so: R(b.pt * g.P), nguon: 'kh', ptGoc: b.pt * g.P / PV }); }

@@ -5668,35 +5668,53 @@
   {
     "id": "sunwah",
     "slug": "sunwah-pearl",
-    "status": "stub",
+    "status": "published",
     "title": "Sunwah Pearl",
-    "subtitle": "Sunwah · Bình Thạnh · Ven sông",
+    "subtitle": "Sunwah Group · Ven sông · 3 tháp",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "old-money",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "dang-cap-nhat"
+      "can-ho"
     ],
-    "description": "Phân tích chi tiết về dự án 🏢 Sunwah Pearl đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Sunwah Pearl (90 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây): ba tháp ven sông đã xây xong, 29 căn chủ đầu tư có giá tham khảo, layout, bản tính và sa bàn 3D.",
+    "thumbnail": "sunwah-pearl/01",
+    "heroImage": "sunwah-pearl/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-27",
     "author": "nguyen-anh-tu",
     "content": "content/articles/sunwah-pearl.html",
     "relatedArticles": [],
-    "seoTitle": "Sunwah Pearl — Sunwah · Bình Thạnh · Ven sông",
-    "seoDescription": "Phân tích chi tiết về dự án 🏢 Sunwah Pearl đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "seoTitle": "Sunwah Pearl: Giá, Mặt Bằng, Layout Ba Tháp 2026",
+    "seoDescription": "Sunwah Pearl (90 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây): ba tháp ven sông đã xây xong, 29 căn chủ đầu tư có giá tham khảo, layout, bản tính và sa bàn 3D.",
     "ogImage": "assets/images/og/sunwah-pearl.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "🏢 Sunwah Pearl Sunwah · Bình Thạnh · Ven sông 🏢 Sunwah Pearl — Sunwah · Bình Thạnh · Ven sông🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🏢 Sunwah Pearl đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "Sunwah Pearl Sunwah Group Bay Water 90 Nguyễn Hữu Cảnh Thạnh Mỹ Tây Bình Thạnh phường 22 cầu Thủ Thiêm White House Silver House Golden House ven sông Sài Gòn 1PN 2PN 3PN giá bán giỏ hàng layout thanh toán sa bàn 3D",
     "legacy": {
       "source": "v57",
       "panelId": "sunwah"
-    }
+    },
+    "facts": [
+      {
+        "n": "3 tháp",
+        "l": "45–50 tầng · 29 căn trong giỏ"
+      },
+      {
+        "n": "Đã bàn giao",
+        "l": "từ tháng 7/2020"
+      },
+      {
+        "n": "từ 20,92 tỷ",
+        "l": "2 phòng ngủ gồm VAT · giá tham khảo 27/12/2026"
+      },
+      {
+        "n": "Ven sông",
+        "l": "cạnh cầu Thủ Thiêm"
+      }
+    ]
   },
   {
     "id": "swan_bay",

@@ -275,6 +275,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-27 — **2.155.0** Dự án đã bàn giao nhưng chủ đầu tư còn bán: bài nêu việc cần kiểm tra trên giấy tờ (sổ, thế chấp) ngay đầu trang. Đợt thanh toán chưa có ngày thì hiện "Theo thông báo", không đặt ngày giả định. Tháp cao trên ảnh vệ tinh: khớp mái trước, rồi dời về chân theo chiều cao (khoảng 0,43 điểm ảnh mức 19 cho mỗi mét, về phía bắc).
 - 2026-12-27 — **2.154.0** Dự án ký hợp đồng thuê dài hạn trước, mua bán sau: giá đại diện trên thẻ, giỏ và biểu đồ là tổng giá mua bán gồm VAT, giá thuê ghi riêng; bài phải nói ngay đầu trang loại hợp đồng khách ký hôm nay. Bản tính tách khách Việt Nam và khách nước ngoài.
 - 2026-12-27 — **2.153.0** Chính sách bán hàng đã quá ngày hiệu lực mà chưa có bản mới thì vẫn dựng được bản tính, nhưng bài, biểu đồ và bản tính đều phải ghi ngày hết hiệu lực và "cần xác nhận lại"; phương thức còn được xác nhận đứng đầu. Tên chủ đầu tư ghi theo văn bản pháp lý, không theo tên nhà phát triển trên hệ thống giỏ hàng (Westique: TD ICONIC, VCRE là nhà phát triển).
 - 2026-12-27 — **2.152.0** Diện tích trên giỏ hàng phải đối chiếu với mặt bằng của chủ đầu tư và đơn giá/m² trước khi đăng (Arcadia: cột diện tích trên hệ thống bị lệch dòng). Tầng 4, 13 ghi theo mã giỏ hàng (3A, 12A), bài nêu rõ tên trong bản vẽ. Hoàn tiền chưa rõ ngày trả thì trừ vào đợt nhận nhà.

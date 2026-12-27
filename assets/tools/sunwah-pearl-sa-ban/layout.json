@@ -1,0 +1,440 @@
+{
+ "nguon": "Bản vẽ từng vị trí căn của chủ đầu tư. Đồ rời trong hình là minh họa.",
+ "khu": {
+  "w": [
+   {
+    "id": "wh-01",
+    "loai": "2BR",
+    "mau": [
+     "WH·01"
+    ],
+    "ten": "2 phòng ngủ · White House căn 01, thông thủy 88,34–92,15 m² tùy tầng",
+    "timTuong": 98.92,
+    "thongThuy": null,
+    "anh": "layout/wh-01.webp?v=2.155.0",
+    "w": 770,
+    "h": 685
+   },
+   {
+    "id": "wh-02",
+    "loai": "1BR",
+    "mau": [
+     "WH·02"
+    ],
+    "ten": "1 phòng ngủ · White House căn 02, thông thủy 46,29–47,95 m² tùy tầng",
+    "timTuong": 53.01,
+    "thongThuy": null,
+    "anh": "layout/wh-02.webp?v=2.155.0",
+    "w": 549,
+    "h": 766
+   },
+   {
+    "id": "wh-03",
+    "loai": "1BR",
+    "mau": [
+     "WH·03"
+    ],
+    "ten": "1 phòng ngủ · White House căn 03, thông thủy 48,88–52,21 m² tùy tầng",
+    "timTuong": 55.73,
+    "thongThuy": null,
+    "anh": "layout/wh-03.webp?v=2.155.0",
+    "w": 763,
+    "h": 770
+   },
+   {
+    "id": "wh-04",
+    "loai": "1BR",
+    "mau": [
+     "WH·04"
+    ],
+    "ten": "1 phòng ngủ · White House căn 04, thông thủy 47,86–50,72 m² tùy tầng",
+    "timTuong": 55.27,
+    "thongThuy": null,
+    "anh": "layout/wh-04.webp?v=2.155.0",
+    "w": 554,
+    "h": 769
+   },
+   {
+    "id": "wh-05",
+    "loai": "2BR",
+    "mau": [
+     "WH·05"
+    ],
+    "ten": "2 phòng ngủ · White House căn 05, thông thủy 88,83–92,25 m² tùy tầng",
+    "timTuong": 98.92,
+    "thongThuy": null,
+    "anh": "layout/wh-05.webp?v=2.155.0",
+    "w": 876,
+    "h": 764
+   },
+   {
+    "id": "wh-10",
+    "loai": "2BR",
+    "mau": [
+     "WH·10"
+    ],
+    "ten": "2 phòng ngủ · White House căn 10, thông thủy 87,52–89,77 m² tùy tầng",
+    "timTuong": 97.18,
+    "thongThuy": null,
+    "anh": "layout/wh-10.webp?v=2.155.0",
+    "w": 886,
+    "h": 770
+   },
+   {
+    "id": "wh-09",
+    "loai": "1BR",
+    "mau": [
+     "WH·09"
+    ],
+    "ten": "1 phòng ngủ · White House căn 09, thông thủy 46,10–47,78 m² tùy tầng",
+    "timTuong": 52.59,
+    "thongThuy": null,
+    "anh": "layout/wh-09.webp?v=2.155.0",
+    "w": 546,
+    "h": 767
+   },
+   {
+    "id": "wh-08",
+    "loai": "1BR",
+    "mau": [
+     "WH·08"
+    ],
+    "ten": "1 phòng ngủ · White House căn 08, thông thủy 47,06–50,40 m² tùy tầng",
+    "timTuong": 53.91,
+    "thongThuy": null,
+    "anh": "layout/wh-08.webp?v=2.155.0",
+    "w": 764,
+    "h": 770
+   },
+   {
+    "id": "wh-07",
+    "loai": "1BR",
+    "mau": [
+     "WH·07"
+    ],
+    "ten": "1 phòng ngủ · White House căn 07, thông thủy 47,86–50,72 m² tùy tầng",
+    "timTuong": 55.27,
+    "thongThuy": null,
+    "anh": "layout/wh-07.webp?v=2.155.0",
+    "w": 557,
+    "h": 770
+   },
+   {
+    "id": "wh-06",
+    "loai": "2BR",
+    "mau": [
+     "WH·06"
+    ],
+    "ten": "2 phòng ngủ · White House căn 06, thông thủy 88,01–89,88 m² tùy tầng",
+    "timTuong": 97.21,
+    "thongThuy": null,
+    "anh": "layout/wh-06.webp?v=2.155.0",
+    "w": 869,
+    "h": 770
+   }
+  ],
+  "s": [
+   {
+    "id": "sh-01",
+    "loai": "3BR",
+    "mau": [
+     "SH·01"
+    ],
+    "ten": "3 phòng ngủ · Silver House căn 01, thông thủy 114,71–118,48 m² tùy tầng",
+    "timTuong": 125.88,
+    "thongThuy": null,
+    "anh": "layout/sh-01.webp?v=2.155.0",
+    "w": 833,
+    "h": 770
+   },
+   {
+    "id": "sh-02",
+    "loai": "2BR",
+    "mau": [
+     "SH·02"
+    ],
+    "ten": "2 phòng ngủ · Silver House căn 02, thông thủy 96,48–97,66 m² tùy tầng",
+    "timTuong": 105.07,
+    "thongThuy": null,
+    "anh": "layout/sh-02.webp?v=2.155.0",
+    "w": 946,
+    "h": 770
+   },
+   {
+    "id": "sh-03",
+    "loai": "1BR",
+    "mau": [
+     "SH·03"
+    ],
+    "ten": "1 phòng ngủ · Silver House căn 03, thông thủy 49,08–50,18 m² tùy tầng",
+    "timTuong": 56.49,
+    "thongThuy": null,
+    "anh": "layout/sh-03.webp?v=2.155.0",
+    "w": 659,
+    "h": 770
+   },
+   {
+    "id": "sh-04",
+    "loai": "2BR",
+    "mau": [
+     "SH·04"
+    ],
+    "ten": "2 phòng ngủ · Silver House căn 04, thông thủy 97,11–98,09 m² tùy tầng",
+    "timTuong": 106.11,
+    "thongThuy": null,
+    "anh": "layout/sh-04.webp?v=2.155.0",
+    "w": 948,
+    "h": 770
+   },
+   {
+    "id": "sh-05",
+    "loai": "3BR",
+    "mau": [
+     "SH·05"
+    ],
+    "ten": "3 phòng ngủ · Silver House căn 05, thông thủy 113,69–118,06 m² tùy tầng",
+    "timTuong": 124.78,
+    "thongThuy": null,
+    "anh": "layout/sh-05.webp?v=2.155.0",
+    "w": 827,
+    "h": 770
+   },
+   {
+    "id": "sh-06",
+    "loai": "3BR",
+    "mau": [
+     "SH·06"
+    ],
+    "ten": "3 phòng ngủ · Silver House căn 06, thông thủy 110,65–114,55 m² tùy tầng",
+    "timTuong": 122.26,
+    "thongThuy": null,
+    "anh": "layout/sh-06.webp?v=2.155.0",
+    "w": 820,
+    "h": 770
+   },
+   {
+    "id": "sh-07",
+    "loai": "2BR",
+    "mau": [
+     "SH·07"
+    ],
+    "ten": "2 phòng ngủ · Silver House căn 07, thông thủy 91,49–96,47 m² tùy tầng",
+    "timTuong": 104.97,
+    "thongThuy": null,
+    "anh": "layout/sh-07.webp?v=2.155.0",
+    "w": 1190,
+    "h": 763
+   },
+   {
+    "id": "sh-08",
+    "loai": "2BR",
+    "mau": [
+     "SH·08"
+    ],
+    "ten": "2 phòng ngủ · Silver House căn 08, thông thủy 97,09–101,91 m² tùy tầng",
+    "timTuong": 110.38,
+    "thongThuy": null,
+    "anh": "layout/sh-08.webp?v=2.155.0",
+    "w": 1114,
+    "h": 729
+   },
+   {
+    "id": "sh-09",
+    "loai": "3BR",
+    "mau": [
+     "SH·09"
+    ],
+    "ten": "3 phòng ngủ · Silver House căn 09, thông thủy 111,15–115,24 m² tùy tầng",
+    "timTuong": 123.28,
+    "thongThuy": null,
+    "anh": "layout/sh-09.webp?v=2.155.0",
+    "w": 816,
+    "h": 770
+   }
+  ],
+  "g": [
+   {
+    "id": "gh-01",
+    "loai": "3BR",
+    "mau": [
+     "GH·01"
+    ],
+    "ten": "3 phòng ngủ · Golden House căn 01, thông thủy 121,32–125,78 m² tùy tầng",
+    "timTuong": 133.28,
+    "thongThuy": null,
+    "anh": "layout/gh-01.webp?v=2.155.0",
+    "w": 764,
+    "h": 770
+   },
+   {
+    "id": "gh-02",
+    "loai": "2BR",
+    "mau": [
+     "GH·02"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 02, thông thủy 90,20–93,41 m² tùy tầng",
+    "timTuong": 101.08,
+    "thongThuy": null,
+    "anh": "layout/gh-02.webp?v=2.155.0",
+    "w": 844,
+    "h": 770
+   },
+   {
+    "id": "gh-03",
+    "loai": "2BR",
+    "mau": [
+     "GH·03"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 03, thông thủy 96,82–99,97 m² tùy tầng",
+    "timTuong": 106.62,
+    "thongThuy": null,
+    "anh": "layout/gh-03.webp?v=2.155.0",
+    "w": 909,
+    "h": 770
+   },
+   {
+    "id": "gh-04",
+    "loai": "2BR",
+    "mau": [
+     "GH·04"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 04, thông thủy 103,94–105,98 m² tùy tầng",
+    "timTuong": 112.78,
+    "thongThuy": null,
+    "anh": "layout/gh-04.webp?v=2.155.0",
+    "w": 1037,
+    "h": 769
+   },
+   {
+    "id": "gh-05",
+    "loai": "2BR",
+    "mau": [
+     "GH·05"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 05, thông thủy 100,16–102,77 m² tùy tầng",
+    "timTuong": 109.36,
+    "thongThuy": null,
+    "anh": "layout/gh-05.webp?v=2.155.0",
+    "w": 858,
+    "h": 725
+   },
+   {
+    "id": "gh-06",
+    "loai": "2BR",
+    "mau": [
+     "GH·06"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 06, thông thủy 92,47–96,67 m² tùy tầng",
+    "timTuong": 103.66,
+    "thongThuy": null,
+    "anh": "layout/gh-06.webp?v=2.155.0",
+    "w": 811,
+    "h": 746
+   },
+   {
+    "id": "gh-07",
+    "loai": "3BR",
+    "mau": [
+     "GH·07"
+    ],
+    "ten": "3 phòng ngủ · Golden House căn 07, thông thủy 117,20–121,54 m² tùy tầng",
+    "timTuong": 129.91,
+    "thongThuy": null,
+    "anh": "layout/gh-07.webp?v=2.155.0",
+    "w": 732,
+    "h": 770
+   },
+   {
+    "id": "gh-08",
+    "loai": "3BR",
+    "mau": [
+     "GH·08"
+    ],
+    "ten": "3 phòng ngủ · Golden House căn 08, thông thủy 115,36–118,95 m² tùy tầng",
+    "timTuong": 128.15,
+    "thongThuy": null,
+    "anh": "layout/gh-08.webp?v=2.155.0",
+    "w": 731,
+    "h": 770
+   },
+   {
+    "id": "gh-09",
+    "loai": "2BR",
+    "mau": [
+     "GH·09"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 09, thông thủy 92,47–96,67 m² tùy tầng",
+    "timTuong": 103.66,
+    "thongThuy": null,
+    "anh": "layout/gh-09.webp?v=2.155.0",
+    "w": 784,
+    "h": 727
+   },
+   {
+    "id": "gh-10",
+    "loai": "2BR",
+    "mau": [
+     "GH·10"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 10, thông thủy 94,48–97,25 m² tùy tầng",
+    "timTuong": 104.72,
+    "thongThuy": null,
+    "anh": "layout/gh-10.webp?v=2.155.0",
+    "w": 879,
+    "h": 749
+   },
+   {
+    "id": "gh-11",
+    "loai": "2BR",
+    "mau": [
+     "GH·11"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 11, thông thủy 77,68–81,26 m² tùy tầng",
+    "timTuong": 87.77,
+    "thongThuy": null,
+    "anh": "layout/gh-11.webp?v=2.155.0",
+    "w": 1042,
+    "h": 767
+   },
+   {
+    "id": "gh-12",
+    "loai": "2BR",
+    "mau": [
+     "GH·12"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 12, thông thủy 96,20–99,53 m² tùy tầng",
+    "timTuong": 106.62,
+    "thongThuy": null,
+    "anh": "layout/gh-12.webp?v=2.155.0",
+    "w": 927,
+    "h": 770
+   },
+   {
+    "id": "gh-12a",
+    "loai": "2BR",
+    "mau": [
+     "GH·12A"
+    ],
+    "ten": "2 phòng ngủ · Golden House căn 12A, thông thủy 95,73–99,67 m² tùy tầng",
+    "timTuong": 106.61,
+    "thongThuy": null,
+    "anh": "layout/gh-12a.webp?v=2.155.0",
+    "w": 844,
+    "h": 770
+   },
+   {
+    "id": "gh-14",
+    "loai": "3BR",
+    "mau": [
+     "GH·14"
+    ],
+    "ten": "3 phòng ngủ · Golden House căn 14, thông thủy 119,75–123,21 m² tùy tầng",
+    "timTuong": 131.63,
+    "thongThuy": null,
+    "anh": "layout/gh-14.webp?v=2.155.0",
+    "w": 752,
+    "h": 770
+   }
+  ]
+ }
+}

@@ -1,0 +1,431 @@
+{
+ "capNhat": "2026-12-27",
+ "khu": {
+  "w": {
+   "ten": "Sunwah Pearl · White House",
+   "ma": "Chính sách bán hàng 16/8–15/9/2026",
+   "tu": "2026-08-16",
+   "den": "2026-09-15",
+   "tieuDe": "SUNWAH PEARL",
+   "banTinh": "/assets/tools/sunwah-pearl-bang-tinh/",
+   "ghiGia": "Giá tham khảo theo giỏ hàng ngày 27/12/2026, đã gồm VAT, chưa gồm phí bảo trì 2%, trước chiết khấu.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "giaChuaKpbt": true,
+   "coc": {
+    "*": 200000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-01-31",
+   "banGiao": "2027-01-31",
+   "nguon": "Hai phương thức theo chính sách ngày 16/8–15/9/2026, đã hết hiệu lực, cần xác nhận lại. Ngày trong bản tính tính từ ngày đặt cọc bạn chọn.",
+   "nhan": {
+    "ny": "Giá gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 27/12/2026",
+    "p0": "Giá chưa VAT",
+    "p0Phu": "theo giỏ hàng"
+   },
+   "uuDai": [
+    "Chính sách này hết hiệu lực ngày 15/9/2026. Chưa có bản mới, hãy xác nhận lại trước khi đặt cọc.",
+    "Tiền đặt cọc 200 triệu đồng không hoàn lại.",
+    "Tặng 4 năm phí quản lý cho cả hai phương thức, không quy đổi thành tiền.",
+    "Silver House được tặng nội thất như căn mẫu SH-3802, chưa gồm thiết bị gia dụng, đồ điện tử và đồ trang trí.",
+    "Có thêm phương thức trả chậm 2–5 năm với bảng giá riêng, cao hơn giá trong bản tính. Bảng giá mới nhất chưa có nên không đưa vào đây.",
+    "Phương thức Nhanh: chính sách không ghi ngày nhận nhà. Bản tính tạm lấy lúc đóng đủ 95%. Phí bảo trì 2% đóng trước khi nhận nhà."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "id": "nhanh",
+     "ten": "Nhanh 45 ngày",
+     "phu": "Giảm 1,5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán nhanh",
+       "tyLe": 0.015,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Giảm 1,5% · 30% trong 5 ngày · đủ 95% trong 45 ngày · 5% khi làm sổ"
+    },
+    {
+     "btPt": 1,
+     "id": "chuan",
+     "ten": "Tiêu chuẩn 6 tháng",
+     "phu": "Nhận nhà khi đóng 30%",
+     "ck": [],
+     "tienDo": "chuan",
+     "tom": "20% khi ký · 10% sau 30 ngày, nhận nhà · 10% và 10% · 45% trong 6 tháng · 5% khi làm sổ"
+    }
+   ],
+   "tienDo": {
+    "nhanh": [
+     {
+      "loai": "coc",
+      "ten": "Đặt cọc không hoàn lại"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.3,
+      "ngay": 6,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 5 ngày kể từ ngày đặt cọc"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2026-01-01",
+      "ngay": 46,
+      "pt": 0.65,
+      "ten": "đủ 95%, nhận nhà"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "tenDot": "Làm thủ tục cấp sổ",
+      "sauBanGiao": 365,
+      "chuaNgay": true
+     }
+    ],
+    "chuan": [
+     {
+      "loai": "coc",
+      "ten": "Đặt cọc không hoàn lại"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.2,
+      "ngay": 4,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 3 ngày làm việc"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2026-01-01",
+      "ngay": 34,
+      "pt": 0.1,
+      "ten": "nhận nhà"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 94,
+      "khongCap": true
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 154,
+      "khongCap": true
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngay": 184,
+      "khongCap": true
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "tenDot": "Làm thủ tục cấp sổ",
+      "sauBanGiao": 365,
+      "chuaNgay": true
+     }
+    ]
+   }
+  },
+  "s": {
+   "ten": "Sunwah Pearl · Silver House",
+   "ma": "Chính sách bán hàng 16/8–15/9/2026",
+   "tu": "2026-08-16",
+   "den": "2026-09-15",
+   "tieuDe": "SUNWAH PEARL",
+   "banTinh": "/assets/tools/sunwah-pearl-bang-tinh/",
+   "ghiGia": "Giá tham khảo theo giỏ hàng ngày 27/12/2026, đã gồm VAT, chưa gồm phí bảo trì 2%, trước chiết khấu.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "giaChuaKpbt": true,
+   "coc": {
+    "*": 200000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-01-31",
+   "banGiao": "2027-01-31",
+   "nguon": "Hai phương thức theo chính sách ngày 16/8–15/9/2026, đã hết hiệu lực, cần xác nhận lại. Ngày trong bản tính tính từ ngày đặt cọc bạn chọn.",
+   "nhan": {
+    "ny": "Giá gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 27/12/2026",
+    "p0": "Giá chưa VAT",
+    "p0Phu": "theo giỏ hàng"
+   },
+   "uuDai": [
+    "Chính sách này hết hiệu lực ngày 15/9/2026. Chưa có bản mới, hãy xác nhận lại trước khi đặt cọc.",
+    "Tiền đặt cọc 200 triệu đồng không hoàn lại.",
+    "Tặng 4 năm phí quản lý cho cả hai phương thức, không quy đổi thành tiền.",
+    "Silver House được tặng nội thất như căn mẫu SH-3802, chưa gồm thiết bị gia dụng, đồ điện tử và đồ trang trí.",
+    "Có thêm phương thức trả chậm 2–5 năm với bảng giá riêng, cao hơn giá trong bản tính. Bảng giá mới nhất chưa có nên không đưa vào đây.",
+    "Phương thức Nhanh: chính sách không ghi ngày nhận nhà. Bản tính tạm lấy lúc đóng đủ 95%. Phí bảo trì 2% đóng trước khi nhận nhà."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "id": "nhanh",
+     "ten": "Nhanh 45 ngày",
+     "phu": "Giảm 1,5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán nhanh",
+       "tyLe": 0.015,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Giảm 1,5% · 30% trong 5 ngày · đủ 95% trong 45 ngày · 5% khi làm sổ"
+    },
+    {
+     "btPt": 1,
+     "id": "chuan",
+     "ten": "Tiêu chuẩn 6 tháng",
+     "phu": "Nhận nhà khi đóng 30%",
+     "ck": [],
+     "tienDo": "chuan",
+     "tom": "20% khi ký · 10% sau 30 ngày, nhận nhà · 10% và 10% · 45% trong 6 tháng · 5% khi làm sổ"
+    }
+   ],
+   "tienDo": {
+    "nhanh": [
+     {
+      "loai": "coc",
+      "ten": "Đặt cọc không hoàn lại"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.3,
+      "ngay": 6,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 5 ngày kể từ ngày đặt cọc"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2026-01-01",
+      "ngay": 46,
+      "pt": 0.65,
+      "ten": "đủ 95%, nhận nhà"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "tenDot": "Làm thủ tục cấp sổ",
+      "sauBanGiao": 365,
+      "chuaNgay": true
+     }
+    ],
+    "chuan": [
+     {
+      "loai": "coc",
+      "ten": "Đặt cọc không hoàn lại"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.2,
+      "ngay": 4,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 3 ngày làm việc"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2026-01-01",
+      "ngay": 34,
+      "pt": 0.1,
+      "ten": "nhận nhà"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 94,
+      "khongCap": true
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 154,
+      "khongCap": true
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngay": 184,
+      "khongCap": true
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "tenDot": "Làm thủ tục cấp sổ",
+      "sauBanGiao": 365,
+      "chuaNgay": true
+     }
+    ]
+   }
+  },
+  "g": {
+   "ten": "Sunwah Pearl · Golden House",
+   "ma": "Chính sách bán hàng 16/8–15/9/2026",
+   "tu": "2026-08-16",
+   "den": "2026-09-15",
+   "tieuDe": "SUNWAH PEARL",
+   "banTinh": "/assets/tools/sunwah-pearl-bang-tinh/",
+   "ghiGia": "Giá tham khảo theo giỏ hàng ngày 27/12/2026, đã gồm VAT, chưa gồm phí bảo trì 2%, trước chiết khấu.",
+   "vatKpbt": 1.1,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "giaChuaKpbt": true,
+   "coc": {
+    "*": 200000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2027-01-31",
+   "banGiao": "2027-01-31",
+   "nguon": "Hai phương thức theo chính sách ngày 16/8–15/9/2026, đã hết hiệu lực, cần xác nhận lại. Ngày trong bản tính tính từ ngày đặt cọc bạn chọn.",
+   "nhan": {
+    "ny": "Giá gồm VAT, chưa gồm phí bảo trì",
+    "nyPhu": "theo giỏ hàng ngày 27/12/2026",
+    "p0": "Giá chưa VAT",
+    "p0Phu": "theo giỏ hàng"
+   },
+   "uuDai": [
+    "Chính sách này hết hiệu lực ngày 15/9/2026. Chưa có bản mới, hãy xác nhận lại trước khi đặt cọc.",
+    "Tiền đặt cọc 200 triệu đồng không hoàn lại.",
+    "Tặng 4 năm phí quản lý cho cả hai phương thức, không quy đổi thành tiền.",
+    "Silver House được tặng nội thất như căn mẫu SH-3802, chưa gồm thiết bị gia dụng, đồ điện tử và đồ trang trí.",
+    "Có thêm phương thức trả chậm 2–5 năm với bảng giá riêng, cao hơn giá trong bản tính. Bảng giá mới nhất chưa có nên không đưa vào đây.",
+    "Phương thức Nhanh: chính sách không ghi ngày nhận nhà. Bản tính tạm lấy lúc đóng đủ 95%. Phí bảo trì 2% đóng trước khi nhận nhà."
+   ],
+   "pttt": [
+    {
+     "btPt": 0,
+     "id": "nhanh",
+     "ten": "Nhanh 45 ngày",
+     "phu": "Giảm 1,5%",
+     "ck": [
+      {
+       "ten": "Chiết khấu thanh toán nhanh",
+       "tyLe": 0.015,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "nhanh",
+     "tom": "Giảm 1,5% · 30% trong 5 ngày · đủ 95% trong 45 ngày · 5% khi làm sổ"
+    },
+    {
+     "btPt": 1,
+     "id": "chuan",
+     "ten": "Tiêu chuẩn 6 tháng",
+     "phu": "Nhận nhà khi đóng 30%",
+     "ck": [],
+     "tienDo": "chuan",
+     "tom": "20% khi ký · 10% sau 30 ngày, nhận nhà · 10% và 10% · 45% trong 6 tháng · 5% khi làm sổ"
+    }
+   ],
+   "tienDo": {
+    "nhanh": [
+     {
+      "loai": "coc",
+      "ten": "Đặt cọc không hoàn lại"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.3,
+      "ngay": 6,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 5 ngày kể từ ngày đặt cọc"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2026-01-01",
+      "ngay": 46,
+      "pt": 0.65,
+      "ten": "đủ 95%, nhận nhà"
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "tenDot": "Làm thủ tục cấp sổ",
+      "sauBanGiao": 365,
+      "chuaNgay": true
+     }
+    ],
+    "chuan": [
+     {
+      "loai": "coc",
+      "ten": "Đặt cọc không hoàn lại"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.2,
+      "ngay": 4,
+      "truCoc": true
+     },
+     {
+      "loai": "hdmb",
+      "sau": 1,
+      "ghi": "trong 3 ngày làm việc"
+     },
+     {
+      "loai": "banGiao",
+      "ngayCo": "2026-01-01",
+      "ngay": 34,
+      "pt": 0.1,
+      "ten": "nhận nhà"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 94,
+      "khongCap": true
+     },
+     {
+      "loai": "dot",
+      "pt": 0.1,
+      "ngay": 154,
+      "khongCap": true
+     },
+     {
+      "loai": "dot",
+      "pt": 0.45,
+      "ngay": 184,
+      "khongCap": true
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "tenDot": "Làm thủ tục cấp sổ",
+      "sauBanGiao": 365,
+      "chuaNgay": true
+     }
+    ]
+   }
+  }
+ }
+}

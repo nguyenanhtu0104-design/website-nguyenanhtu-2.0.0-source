@@ -2841,5 +2841,75 @@
       "3BR": "Căn hộ 3 phòng ngủ + 1",
       "TM": "Căn thương mại"
     }
+  },
+  "sunwah-pearl": {
+    "title": "Số căn hộ Sunwah Pearl theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "Căn hộ 2 phòng ngủ",
+        722
+      ],
+      [
+        "Căn hộ 3 phòng ngủ",
+        312
+      ],
+      [
+        "Căn hộ 1 phòng ngủ",
+        303
+      ]
+    ],
+    "note": "Đếm trên mặt bằng tầng điển hình: 1.337 căn. Chưa gồm 5 căn đặc biệt ở tầng 46–50 Golden House. Diện tích tim tường: 1 phòng ngủ 53–56 m², 2 phòng ngủ 88–113 m², 3 phòng ngủ 122–133 m².",
+    "price": "29 căn trong giỏ ngày 27/12/2026. Giá tham khảo, đã gồm VAT, chưa gồm phí bảo trì 2%, trước chiết khấu.",
+    "period": "2026-12-27",
+    "prices": [
+      [
+        "Căn hộ 2 phòng ngủ",
+        20.92,
+        27.11
+      ],
+      [
+        "Căn hộ 3 phòng ngủ",
+        25.77,
+        29.93
+      ]
+    ],
+    "mark": "Tỷ lệ trên giá gồm VAT. Theo chính sách ngày 16/8–15/9/2026, đã hết hiệu lực, cần xác nhận lại.",
+    "calculator": "sunwah-pearl",
+    "scene": "sunwah-pearl-sa-ban/index.html",
+    "stock": "sunwah-pearl-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-27",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Nhanh 45 ngày · giảm 1,5%",
+        30,
+        65,
+        0,
+        5
+      ],
+      [
+        "Tiêu chuẩn 6 tháng",
+        20,
+        10,
+        65,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Đến khi nhận nhà",
+      "Sau khi nhận nhà",
+      "Khi làm sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "1BR": "Căn hộ 1 phòng ngủ",
+      "2BR": "Căn hộ 2 phòng ngủ",
+      "3BR": "Căn hộ 3 phòng ngủ"
+    }
   }
 }

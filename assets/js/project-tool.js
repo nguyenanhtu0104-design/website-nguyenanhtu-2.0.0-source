@@ -241,7 +241,7 @@ try{
   if(cd.vay?.L)res.append(stats([['Khoản vay',cd.vay.L],['Trả mỗi tháng sau hỗ trợ',cd.vay.traThang],['Tổng lãi ước tính',cd.vay.tongLai]]));
   const table=E('table'),row=(vals,th=false)=>{const tr=E('tr');for(const t of vals)tr.append(E(th?'th':'td',t));table.append(tr)};
   row(['Mốc dự kiến','Nội dung','Số tiền'],true);
-  for(const a of td.rows)row([day(a.ngay)||a.ghi||'—',a.ten+(a.nguon==='nh'?' · Ngân hàng':'')+(a.ngay&&a.ghi?' · '+a.ghi:''),a.banGiao&&pol.kpbtSau&&!a.so?'Theo thông báo':money(a.so)]);
+  for(const a of td.rows)row([a.chuaNgay?'Theo thông báo':day(a.ngay)||a.ghi||'—',a.ten+(a.nguon==='nh'?' · Ngân hàng':'')+(a.ngay&&a.ghi?' · '+a.ghi:''),a.banGiao&&pol.kpbtSau&&!a.so?'Theo thông báo':money(a.so)]);
   res.append(table);note(pol.nguon||'');
  }
  const wanted=params.get('can'),choices=rows.filter(r=>r.ma===wanted);

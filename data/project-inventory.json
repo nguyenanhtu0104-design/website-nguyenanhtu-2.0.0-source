@@ -148,8 +148,15 @@
     "saBanTrang": "index.html#da=lancaster-legacy"
   },
   "sunwah-pearl": {
-    "saBan": "vung-trung-tam",
-    "saBanTrang": "index.html#da=sunwah-pearl"
+    "saBan": "sunwah-pearl-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": 29,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-27",
+    "snapshotDate": "2026-12-27",
+    "ghiChu": "Sa bàn ba tháp: 1.337 căn theo mặt bằng tầng điển hình; 29 căn trong giỏ ngày 27/12/2026 có giá tham khảo gồm VAT, chưa gồm phí bảo trì."
   },
   "metropole-thu-thiem": {
     "saBan": "vung-trung-tam",

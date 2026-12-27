@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.155.0 · 27/12/2026 — Trang Sunwah Pearl có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `sunwah-pearl-sa-ban/`: ba tháp, 1.337 căn theo mặt bằng tầng điển hình; 29 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
+- **Trang mặt bằng và bản tính:** đủ 33 vị trí căn, hai phương thức theo chính sách 16/8–15/9/2026, ghi rõ cần xác nhận lại. `ban-tinh.js` thêm đợt cấp sổ chưa có ngày, hiện "Theo thông báo".
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; cập nhật thẻ ở trang vùng Old Money và ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
 ## 2.154.0 · 27/12/2026 — Trang The Berkley có sa bàn 3D, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `berkley-residences-sa-ban/`: đủ 87 sản phẩm theo mặt bằng từng tầng; 31 căn trong giỏ ngày 27/12/2026 có giá theo phiếu báo giá ngày 20/10/2026.
 - **Trang mặt bằng và bản tính:** 12 mẫu căn hộ, bốn phương thức cho khách Việt Nam và khách nước ngoài. Động cơ `ban-tinh.js` thêm kiểu "thuê dài hạn trước, mua bán sau"; kết quả các dự án cũ không đổi.
