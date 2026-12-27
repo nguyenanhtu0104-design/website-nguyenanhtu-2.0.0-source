@@ -1,8 +1,9 @@
 {
-  "version": "2.150.0",
+  "version": "2.151.0",
   "danhGia": { "congBo": true, "ghiChu": "false = bản xem thử: không có trong menu, không có nút ở bài dự án, gắn noindex; điểm chuyên gia nháp (duyet:false) vẫn hiện để xem thử. Đổi thành true khi công bố — khi đó chỉ điểm chuyên gia duyet:true mới hiện." },
   "timNha": { "congBo": true, "ghiChu": "false = chưa công bố: không có trong menu, không có liên kết từ bài, gắn noindex; trang vẫn tạo để xem thử qua link trực tiếp. Đổi thành true khi muốn công bố." },
   "traSoat": { "congBo": true, "ghiChu": "false = bản xem thử: không có trong menu, gắn noindex, không vào sitemap; trang vẫn mở được qua link trực tiếp /tra-soat-nha-dat/. Đổi thành true khi Tú duyệt công bố (đồng thời đặt data/tra-soat/khung.json > donGia.duyet = true sau khi Tú duyệt đơn giá)." },
+  "doLuong": { "posthogKey": "", "posthogHost": "https://us.i.posthog.com", "ghiChu": "Bộ đếm PostHog (Tú duyệt 27/12/2026). Dán khóa dự án dạng phc_… vào posthogKey; posthogHost là https://us.i.posthog.com (máy chủ Mỹ) hoặc https://eu.i.posthog.com (châu Âu), đúng vùng tài khoản. Để trống posthogKey thì build không chèn gì vào trang." },
   "ctaCategories": [
     "du-an-chon-loc"
   ],

@@ -677,6 +677,15 @@ for (const a of articles) {
       author: { '@id': ENT.person }, publisher: { '@id': ENT.person }, isPartOf: { '@id': ENT.website }, mainEntityOfPage: { '@id': canonical }, articleSection: catById[a.category].title },
     crumbLd(a, canonical),
   ] };
+  // Dữ liệu hỏi đáp (FAQPage) cho bài bật cờ `faqLd`: lấy đúng các câu hỏi đáp đang hiển thị trong thân bài (.faq-item)
+  if (a.faqLd) {
+    const plain = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+    const qa = [...contents.get(a.slug).matchAll(/<div class="faq-q">([\s\S]*?)<\/div>\s*<div class="faq-a">([\s\S]*?)<\/div>\s*<\/div>/g)]
+      .map((m) => ({ q: plain(m[1].replace(/<span class="faq-(num|arr)">[\s\S]*?<\/span>/g, '')), a: plain(m[2]) })).filter((x) => x.q && x.a);
+    if (!qa.length) throw Error(`${a.slug}: bật faqLd nhưng không tìm thấy .faq-item`);
+    ld['@graph'].push({ '@type': 'FAQPage', '@id': canonical + '#faq', isPartOf: { '@id': canonical }, inLanguage: 'vi',
+      mainEntity: qa.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) });
+  }
   const withCta = ctaCats.has(a.category);
   // Màn mở đầu bằng clip (trường `introClip` = {src, poster}); chỉ bài có trường này mới nạp intro.css/intro.js
   const ic = a.introClip && /^assets\/clips\/[\w\/.-]+\.mp4$/.test(a.introClip.src || '') ? a.introClip : null;
@@ -965,6 +974,30 @@ for(const file of linkedTools){
   if(pos<0)throw Error('Thiếu thẻ body ở '+file);
   const bridge=calcTools.has(file)?'<script defer data-slug="'+calcTools.get(file)+'" src="/assets/js/project-calculator.js?v='+cfg.version+'"></script>':'';
   write(file,page.slice(0,pos)+bridge+profileScript+page.slice(pos));
+}
+// ── Đo lường (PostHog, Tú duyệt 27/12/2026): chèn thẻ cấu hình + assets/js/do-luong.js vào mọi trang HTML khi đã có khóa.
+// Bỏ qua trang chuyển hướng (meta refresh). Không có khóa thì không chèn gì.
+{
+  const dl = cfg.doLuong || {};
+  const key = String(dl.posthogKey || '').trim(), host = String(dl.posthogHost || 'https://us.i.posthog.com').trim();
+  if (key) {
+    if (!/^phc_[A-Za-z0-9]+$/.test(key)) throw Error('site.config.json > doLuong.posthogKey phải có dạng phc_…');
+    if (!/^https:\/\/[a-z0-9.-]+\.posthog\.com$/.test(host)) throw Error('site.config.json > doLuong.posthogHost phải là https://us.i.posthog.com hoặc https://eu.i.posthog.com');
+    const tag = `<meta name="do-luong" data-key="${key}" data-host="${host}"><script defer src="${BASE}assets/js/do-luong.js?v=${cfg.version}"></script>\n`;
+    let n = 0;
+    const walk = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) { walk(p); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const html = fs.readFileSync(p, 'utf8');
+      if (/http-equiv="refresh"/i.test(html) || html.includes('name="do-luong"')) continue;
+      const i = html.toLowerCase().indexOf('</head>');
+      if (i < 0) continue;
+      fs.writeFileSync(p, html.slice(0, i) + tag + html.slice(i)); n++;
+    } };
+    walk(DIST);
+    console.log(`✓ Đo lường PostHog: chèn vào ${n} trang`);
+  }
 }
 const sizeOf = (p) => (fs.statSync(path.join(DIST, p)).size / 1024).toFixed(1) + ' KB';
 console.log(`✓ Build xong → dist/  (trang chủ ${sizeOf('index.html')}, search index ${sizeOf('data/search-index.json')}, ${articles.length} trang bài)`);

@@ -202,6 +202,7 @@
     local.set(K_CONSENT, consent);
     var el = document.getElementById('ld-banner');
     if (el) el.remove();
+    try { document.dispatchEvent(new CustomEvent('lead:consent', { detail: { analytics: !!analytics } })); } catch (e) { /* bỏ qua */ }
     var revoked = prev && ((prev.analytics && !analytics) || (prev.marketing && !marketing));
     if (revoked) { location.reload(); return; }
     applyConsent();
@@ -500,6 +501,7 @@
         .then(function (res) {
           if (!res.ok || !res.j.ok) throw new Error((res.j && res.j.error) || 'fail');
           gaEvent('generate_lead', { project: slug, channel: ch });
+          try { document.dispatchEvent(new CustomEvent('lead:submitted', { detail: { project: slug, channel: ch } })); } catch (e) { /* bỏ qua */ }
           if (window.fbq && consent && consent.marketing) window.fbq('track', 'Lead');
           showDone(dlg, ch, res.j.emailed, payload.phone, payload.email, st);
         })

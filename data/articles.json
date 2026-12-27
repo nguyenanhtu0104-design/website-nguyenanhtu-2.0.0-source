@@ -541,7 +541,7 @@
     "thumbnail": "vung-loi-thu-thiem/01",
     "heroImage": "vung-loi-thu-thiem/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-27",
     "author": "nguyen-anh-tu",
     "content": "content/articles/vung-loi-thu-thiem.html",
     "relatedArticles": [
@@ -557,7 +557,7 @@
       "mice-hub-thu-thiem",
       "mo-hinh-tod-hanh-lang-metro"
     ],
-    "seoTitle": "Vùng Thủ Thiêm: Tiềm Năng Đầu Tư Lõi Tài Chính",
+    "seoTitle": "Vùng Thủ Thiêm: Lõi Tài Chính, Hạ Tầng Và Dự Án",
     "seoDescription": "Thủ Thiêm đang chuyển từ một \"khu đô thị đẹp nhưng vắng\" thành lõi biểu tượng của Trung tâm Tài chính Quốc tế (VIFC-HCMC).",
     "ogImage": "assets/images/og/vung-loi-thu-thiem.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
@@ -566,7 +566,8 @@
     "legacy": {
       "source": "v57",
       "panelId": "zone_thu_thiem"
-    }
+    },
+    "faqLd": true
   },
   {
     "id": "zone_thao_dien",
@@ -836,27 +837,28 @@
     "tags": [
       "du-an-chon-loc"
     ],
-    "description": "Đảo sinh thái 600ha tại Nhơn Trạch, Đồng Nai — hưởng lợi trực tiếp từ cầu Nhơn Trạch hoàn thành Q2/2025 rút ngắn kết nối về TP.HCM xuống 15–20 phút.",
+    "description": "Đảo Đại Phước, xã Đại Phước, TP Đồng Nai: quy hoạch phân khu 1/2.000 đã duyệt, cầu Nhơn Trạch, cầu Cát Lái và các dự án trên đảo.",
     "thumbnail": "dao-ty-phu-dai-phuoc/01",
     "heroImage": "dao-ty-phu-dai-phuoc/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-27",
     "author": "nguyen-anh-tu",
     "content": "content/articles/dao-ty-phu-dai-phuoc.html",
     "relatedArticles": [
       "swan-bay",
       "elyse-island"
     ],
-    "seoTitle": "Đảo Đại Phước Nhơn Trạch: 600ha Đô Thị Sinh Thái",
-    "seoDescription": "Đảo sinh thái 600ha tại Nhơn Trạch, Đồng Nai — hưởng lợi trực tiếp từ cầu Nhơn Trạch hoàn thành Q2/2025 rút ngắn kết nối về TP.HCM xuống 15–20 phút.",
+    "seoTitle": "Đảo Đại Phước Nhơn Trạch: Quy Hoạch, Dự Án 2026",
+    "seoDescription": "Đảo Đại Phước, xã Đại Phước, TP Đồng Nai: quy hoạch phân khu 1/2.000 đã duyệt, cầu Nhơn Trạch, cầu Cát Lái và các dự án trên đảo.",
     "ogImage": "assets/images/og/dao-ty-phu-dai-phuoc.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#c89540",
-    "searchKeywords": "<img src=\"",
+    "searchKeywords": "đảo Đại Phước Nhơn Trạch Đồng Nai quy hoạch phân khu Đại Phước 1 Đại Phước 2 1/2000 60 tầng cầu Cát Lái cầu Nhơn Trạch Vành đai 3 Swan Bay Elyse Island Paragon Đại Phước Nam Long biệt thự ven sông",
     "legacy": {
       "source": "v57",
       "panelId": "zone_dai_phuoc"
-    }
+    },
+    "faqLd": true
   },
   {
     "id": "zone_bien_hoa",
@@ -3723,11 +3725,11 @@
     "tags": [
       "nha-phat-trien"
     ],
-    "description": "Đại Quang Minh là chủ đầu tư Việt Nam sở hữu quỹ đất đắc địa nhất Thủ Thiêm — khu đô thị mới trung tâm phía Đông TP.HCM.",
+    "description": "Đại Quang Minh, chủ đầu tư khu đô thị Sala Thủ Thiêm: các dự án đang bán, nhà phố, hợp đồng BT cầu Thủ Thiêm 2, bốn tuyến đường và quỹ đất mới.",
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-15",
+    "updatedDate": "2026-12-27",
     "author": "nguyen-anh-tu",
     "content": "content/articles/dai-quang-minh.html",
     "relatedArticles": [
@@ -3735,17 +3737,18 @@
       "sarene-sala",
       "savila-sala"
     ],
-    "seoTitle": "Đại Quang Minh: Chủ Đầu Tư Sala Thủ Thiêm",
-    "seoDescription": "Đại Quang Minh là chủ đầu tư Việt Nam sở hữu quỹ đất đắc địa nhất Thủ Thiêm — khu đô thị mới trung tâm phía Đông TP.HCM.",
+    "seoTitle": "Đại Quang Minh: Chủ Đầu Tư Sala, Dự Án, Pháp Lý",
+    "seoDescription": "Đại Quang Minh, chủ đầu tư khu đô thị Sala Thủ Thiêm: các dự án đang bán, nhà phố, hợp đồng BT cầu Thủ Thiêm 2, bốn tuyến đường và quỹ đất mới.",
     "ogImage": "assets/images/og/dai-quang-minh.jpg",
     "section": "🏗️ Giá Trị Cốt Lõi CĐT",
     "accent": "#9b72cf",
-    "searchKeywords": "Đại Quang Minh Sala Thủ Thiêm masterplan quy hoạch đô thị sông Sài Gòn CBD 2030 Metro hạ tầng",
+    "searchKeywords": "Đại Quang Minh chủ đầu tư Sala Thủ Thiêm dự án Đại Quang Minh nhà phố townhouse Sari Town Saroma Villa Sarene Savila Sarimi BT cầu Thủ Thiêm 2 cầu Ba Son Trần Bạch Đằng Tố Hữu Nguyễn Thiện Thành Bùi Thiện Ngộ 7447/QĐ-UBND",
     "legacy": {
       "source": "v57",
       "panelId": "dev_dqm"
     },
-    "logo": "assets/images/logos/dai-quang-minh.webp"
+    "logo": "assets/images/logos/dai-quang-minh.webp",
+    "faqLd": true
   },
   {
     "id": "dev_skyworld",

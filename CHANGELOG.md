@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.151.0 · 27/12/2026 — SEO ba trang sát trang 1, dữ liệu hỏi đáp, mã bộ đếm PostHog (chưa bật)
+- **Nội dung (Tú duyệt 27/12):** Đảo Đại Phước viết lại cả thân bài theo hai quy hoạch phân khu 1/2.000 năm 2026, cầu Nhơn Trạch, cầu Cát Lái, cao tốc Bến Lức – Long Thành; bỏ số "600ha" không có nguồn, sửa ngày thông xe cầu Nhơn Trạch, sửa ô từ khóa tìm kiếm bị lỗi. Đại Quang Minh sửa chỗ ghi sai (đại lộ Mai Chí Thọ, Metro số 1), thêm mục hạ tầng BT và quỹ đất (Quyết định 7447/QĐ-UBND ngày 5/11/2026) và 5 câu hỏi đáp. Vùng Thủ Thiêm thêm 4 câu hỏi đáp, có câu về Marina Bay Thủ Thiêm. Ba trang đổi tiêu đề và mô tả theo từ khóa Search Console.
+- **Liên kết nội bộ:** Elyse Island → Đảo Đại Phước; Sarene, Savila, Vùng Thủ Thiêm → Đại Quang Minh.
+- **Dữ liệu hỏi đáp:** bài có `faqLd: true` được build thêm nút `FAQPage` vào JSON-LD, lấy đúng các câu `.faq-item` đang hiển thị. Hiện bật cho ba bài trên.
+- **Bộ đếm PostHog** `assets/js/do-luong.js` (Tú duyệt 27/12, cách A): lượt xem, nguồn khách, sự kiện `bam_goi`, `bam_zalo`, `gui_form_nhan_tai_lieu`; chưa đồng ý cookie thì không lưu gì trên máy khách; không gửi tên, số điện thoại, email. Chỉ chèn vào trang khi `site.config.json > doLuong.posthogKey` có khóa — bản này để trống nên chưa chạy. `lead.js` phát thêm hai sự kiện `lead:consent`, `lead:submitted`.
+
 ## 2.150.0 · 27/12/2026 — Trang Serena Riverside có sa bàn 3D, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `serena-riverside-sa-ban/`: đủ 622 sản phẩm hai tháp A và B theo mặt bằng từng tầng, khớp ranh khu đất trên ảnh vệ tinh; 43 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
 - **Trang mặt bằng và bản tính:** bản vẽ từng căn, mười phương thức thanh toán. Bản tính thêm hai cách tính: trừ tiền ký quỹ vào đợt ký hợp đồng, thời gian hỗ trợ lãi riêng cho từng phương thức; kết quả các dự án khác không đổi.
