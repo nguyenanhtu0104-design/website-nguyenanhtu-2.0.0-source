@@ -6956,7 +6956,7 @@
     "thumbnail": "celesta-gold/07",
     "heroImage": "celesta-gold/07",
     "publishedDate": "2026-10-04",
-    "updatedDate": "2026-12-25",
+    "updatedDate": "2026-12-27",
     "author": "nguyen-anh-tu",
     "content": "content/articles/celesta-gold.html",
     "relatedArticles": [
@@ -8234,22 +8234,22 @@
   {
     "id": "celesta_city",
     "slug": "celesta-city",
-    "status": "stub",
+    "status": "published",
     "title": "Celesta City",
-    "subtitle": "Keppel Land · Phú Long · Nhà Bè · 5 phân khu",
+    "subtitle": "Keppel · Phú Long · Nhà Bè · 5 phân khu",
     "icon": "🌆",
     "category": "du-an-chon-loc",
     "parent": "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
     "tags": [
       "du-an-chon-loc",
       "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
-      "dang-cap-nhat"
+      "celesta-city"
     ],
-    "description": "Celesta City (Keppel Land, Phú Long) trên trục Nguyễn Hữu Thọ, Nhà Bè, gồm Celesta Rise, Heights, Avenue, Gold và Prime.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Celesta City của Keppel và Phú Long, Nguyễn Hữu Thọ, Nhà Bè: so sánh năm phân khu Rise, Heights, Avenue, Gold, Prime, quy hoạch và điều cần hỏi khi mua.",
+    "thumbnail": "celesta-city/01",
+    "heroImage": "celesta-city/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-27",
     "author": "nguyen-anh-tu",
     "content": "content/articles/celesta-city.html",
     "relatedArticles": [
@@ -8259,13 +8259,31 @@
       "celesta-gold",
       "celesta-prime"
     ],
-    "seoTitle": "Celesta City — Keppel Land · Phú Long · Nhà Bè",
-    "seoDescription": "Celesta City (Keppel Land, Phú Long) trên trục Nguyễn Hữu Thọ, Nhà Bè, gồm Celesta Rise, Heights, Avenue, Gold và Prime.",
+    "seoTitle": "Celesta City Nhà Bè: So Sánh 5 Phân Khu 2026",
+    "seoDescription": "Celesta City của Keppel và Phú Long, Nguyễn Hữu Thọ, Nhà Bè: so sánh năm phân khu Rise, Heights, Avenue, Gold, Prime, quy hoạch và điều cần hỏi khi mua.",
     "ogImage": "assets/images/og/celesta-city.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Celesta City Keppel Land Phú Long Nhà Bè Nguyễn Hữu Thọ Celesta Rise Heights Avenue Gold Prime",
-    "legacy": null
+    "searchKeywords": "Celesta City Celesta Rise Celesta Heights Celesta Avenue Celesta Gold Celesta Prime Keppel Phú Long Nomura Địa ốc Nhà Bè Nguyễn Hữu Thọ Phước Kiển Nhà Bè phân khu 11A quy hoạch 1/500 căn hộ nhà phố",
+    "legacy": null,
+    "facts": [
+      {
+        "n": "5",
+        "l": "phân khu dọc Nguyễn Hữu Thọ"
+      },
+      {
+        "n": "2.095",
+        "l": "căn hộ ở Rise, Heights, Gold"
+      },
+      {
+        "n": "Đã bàn giao",
+        "l": "Celesta Rise"
+      },
+      {
+        "n": "12/2027",
+        "l": "Celesta Gold dự kiến bàn giao"
+      }
+    ]
   },
   {
     "id": "dragon_hill_1",

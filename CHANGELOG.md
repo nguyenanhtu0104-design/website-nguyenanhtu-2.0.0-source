@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.157.0 · 27/12/2026 — Trang Celesta City, bổ sung pháp lý cho Celesta Gold
+- **Celesta City:** trang trống thành trang khu đô thị, so sánh năm phân khu, bảng quy hoạch 1/500 và hỏi đáp. Công cụ nằm ở Celesta Gold. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+- **Celesta Gold:** thêm mục pháp lý và tiến độ theo văn bản, mục bàn giao và vận hành; sửa ngày khởi công, mật độ xây dựng.
+
 ## 2.156.0 · 27/12/2026 — Trang The Metropole Thủ Thiêm có sa bàn 3D, giỏ hàng, layout và bản tính
 - **Sa bàn 3D** `metropole-thu-thiem-sa-ban/`: The Opera Residence, 84 mã căn khối đế tầng 1 và 2; 9 căn trong giỏ ngày 27/12/2026 có giá tham khảo. Hai tháp là khối minh họa.
 - **Trang mặt bằng và bản tính:** 19 phiếu layout, lịch ba đợt theo chính sách từ 28/01/2026. Căn chưa có layout riêng (`khongMau`) không mượn hình căn khác.
