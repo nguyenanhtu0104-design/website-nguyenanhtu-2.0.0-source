@@ -2453,53 +2453,35 @@
   {
     "id": "westique",
     "slug": "westique",
-    "status": "published",
-    "title": "The Westique Residences",
-    "subtitle": "VCRE · Kinh Dương Vương · 99 sản phẩm",
+    "status": "stub",
+    "title": "Westique",
+    "subtitle": "Thành Phố Tây Nam · Đang cập nhật",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "vung-san-xuat-xanh-tay-nam",
     "tags": [
       "du-an-chon-loc",
       "vung-san-xuat-xanh-tay-nam",
-      "can-ho"
+      "dang-cap-nhat"
     ],
-    "description": "The Westique Residences (VCRE, 289 Kinh Dương Vương, An Lạc): 99 sản phẩm, 5 căn có giá tham khảo, mặt bằng, layout, bản tính và sa bàn 3D.",
-    "thumbnail": "westique/01",
-    "heroImage": "westique/01",
+    "description": "Phân tích chi tiết về dự án Westique đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-27",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/westique.html",
     "relatedArticles": [],
-    "seoTitle": "The Westique Residences: Giá, Mặt Bằng, Layout 2026",
-    "seoDescription": "The Westique Residences (VCRE, 289 Kinh Dương Vương, An Lạc): 99 sản phẩm, 5 căn có giá tham khảo, mặt bằng, layout, bản tính và sa bàn 3D.",
+    "seoTitle": "Westique — Thành Phố Tây Nam",
+    "seoDescription": "Phân tích chi tiết về dự án Westique đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/westique.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "The Westique Residences Westique VCRE Bản Việt TD Iconic Kingdora 289 Kinh Dương Vương An Lạc Bình Tân Bến xe Miền Tây Phú Lâm studio 1PN 2PN 3PN shophouse giá bán giỏ hàng layout thanh toán sa bàn 3D",
+    "searchKeywords": "Westique Thành Phố Tây Nam",
     "legacy": {
       "source": "v57",
       "panelId": "westique"
-    },
-    "facts": [
-      {
-        "n": "99",
-        "l": "sản phẩm · 5 căn trong giỏ"
-      },
-      {
-        "n": "15 tầng",
-        "l": "một tháp, 8–10 căn mỗi tầng"
-      },
-      {
-        "n": "từ 3,95 tỷ",
-        "l": "studio gồm VAT · giá tham khảo 27/12/2026"
-      },
-      {
-        "n": "Quý IV/2027",
-        "l": "dự kiến bàn giao"
-      }
-    ]
+    }
   },
   {
     "id": "phu_my_hung",
@@ -2570,53 +2552,35 @@
   {
     "id": "acadia_lavila",
     "slug": "acadia-lavila",
-    "status": "published",
-    "title": "Arcadia at Lavila",
-    "subtitle": "Kiến Á · PierreVal · Nhà Bè · 957 sản phẩm",
+    "status": "stub",
+    "title": "Acadia Lavila",
+    "subtitle": "Thành Phố Phía Nam · Đang cập nhật",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
     "tags": [
       "du-an-chon-loc",
       "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
-      "can-ho"
+      "dang-cap-nhat"
     ],
-    "description": "Arcadia at Lavila (Kiến Á, PierreVal, Nhà Bè): 957 căn hộ, officetel và shophouse, 31 căn có giá tham khảo, mặt bằng, layout, bản tính và sa bàn 3D.",
-    "thumbnail": "acadia-lavila/01",
-    "heroImage": "acadia-lavila/01",
+    "description": "Phân tích chi tiết về dự án Acadia Lavila đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-27",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/acadia-lavila.html",
     "relatedArticles": [],
-    "seoTitle": "Arcadia at Lavila: Giá Tham Khảo, Mặt Bằng, Layout 2026",
-    "seoDescription": "Arcadia at Lavila (Kiến Á, PierreVal, Nhà Bè): 957 căn hộ, officetel và shophouse, 31 căn có giá tham khảo, mặt bằng, layout, bản tính và sa bàn 3D.",
+    "seoTitle": "Acadia Lavila — Thành Phố Phía Nam",
+    "seoDescription": "Phân tích chi tiết về dự án Acadia Lavila đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/acadia-lavila.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Arcadia at Lavila Acadia Lavila Kiến Á PierreVal Sài Gòn Nam Phú Lavila Township Nguyễn Hữu Thọ Nhà Bè Phước Kiển officetel shophouse duplex 1PN 2PN 3PN giá bán giỏ hàng layout thanh toán ký quỹ sa bàn 3D",
+    "searchKeywords": "Acadia Lavila Thành Phố Phía Nam",
     "legacy": {
       "source": "v57",
       "panelId": "acadia_lavila"
-    },
-    "facts": [
-      {
-        "n": "957",
-        "l": "sản phẩm trong hai tháp · 31 căn trong giỏ"
-      },
-      {
-        "n": "36 tầng",
-        "l": "tháp Bắc và tháp Nam"
-      },
-      {
-        "n": "từ 4,54 tỷ",
-        "l": "căn hộ 1PN gồm VAT · giá tham khảo 27/12/2026"
-      },
-      {
-        "n": "Quý II/2029",
-        "l": "dự kiến bàn giao"
-      }
-    ]
+    }
   },
   {
     "id": "vin_pmh",
@@ -4490,53 +4454,35 @@
   {
     "id": "berkley",
     "slug": "berkley-residences",
-    "status": "published",
+    "status": "stub",
     "title": "The Berkley",
-    "subtitle": "SonKim Land · Metro An Phú · 85 căn hộ",
-    "icon": "🏢",
+    "subtitle": "Cao cấp · Thảo Điền · Quận 2",
+    "icon": "🏫",
     "category": "du-an-chon-loc",
     "parent": "vung-thuong-luu-thao-dien",
     "tags": [
       "du-an-chon-loc",
       "vung-thuong-luu-thao-dien",
-      "can-ho"
+      "dang-cap-nhat"
     ],
-    "description": "The Berkley (SonKim Land, 177 Võ Nguyên Giáp, An Khánh): 85 căn hộ đã xây xong cạnh metro An Phú, 31 căn có giá tham khảo, layout, bản tính, sa bàn 3D.",
-    "thumbnail": "berkley-residences/01",
-    "heroImage": "berkley-residences/01",
+    "description": "Phân tích chi tiết về dự án 🏫 Berkley Residences đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-27",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/berkley-residences.html",
     "relatedArticles": [],
-    "seoTitle": "The Berkley SonKim Land: Giá, Mặt Bằng, Layout 2026",
-    "seoDescription": "The Berkley (SonKim Land, 177 Võ Nguyên Giáp, An Khánh): 85 căn hộ đã xây xong cạnh metro An Phú, 31 căn có giá tham khảo, layout, bản tính, sa bàn 3D.",
+    "seoTitle": "Berkley Residences — Cao cấp · Thảo Điền · Quận 2",
+    "seoDescription": "Phân tích chi tiết về dự án 🏫 Berkley Residences đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/berkley-residences.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "The Berkley Berkley Residences SonKim Land Sơn Kim 177 Võ Nguyên Giáp Xa lộ Hà Nội An Khánh An Phú Thảo Điền quận 2 metro số 1 1PN 2PN 3PN hợp đồng thuê dài hạn giá bán giỏ hàng layout thanh toán sa bàn 3D",
+    "searchKeywords": "🏫 Berkley Residences Cao cấp · Thảo Điền · Quận 2 🏫 Berkley Residences — Cao cấp · Thảo Điền · Quận 2🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🏫 Berkley Residences đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "berkley"
-    },
-    "facts": [
-      {
-        "n": "85",
-        "l": "căn hộ · 31 căn trong giỏ"
-      },
-      {
-        "n": "Đã xây xong",
-        "l": "nghiệm thu tháng 7/2023"
-      },
-      {
-        "n": "từ 18,26 tỷ",
-        "l": "2 phòng ngủ gồm VAT · giá tham khảo 20/10/2026"
-      },
-      {
-        "n": "Quý IV/2027",
-        "l": "dự kiến ký hợp đồng mua bán"
-      }
-    ]
+    }
   },
   {
     "id": "celadon",
@@ -5194,53 +5140,35 @@
   {
     "id": "metropole",
     "slug": "metropole-thu-thiem",
-    "status": "published",
+    "status": "stub",
     "title": "The Metropole Thủ Thiêm",
-    "subtitle": "SonKim Land · Thủ Thiêm · 7,6 ha",
+    "subtitle": "Hàng hiệu · Thủ Thiêm · Quận 2",
     "icon": "🎭",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
       "du-an-chon-loc",
       "vung-loi-thu-thiem",
-      "can-ho"
+      "dang-cap-nhat"
     ],
-    "description": "The Metropole Thủ Thiêm (SonKim Land, 7,6 ha, phường An Khánh): bốn phân khu, 9 căn khối đế The Opera có giá tham khảo, layout, bản tính và sa bàn 3D.",
-    "thumbnail": "metropole-thu-thiem/01",
-    "heroImage": "metropole-thu-thiem/01",
+    "description": "Phân tích chi tiết về dự án 🎭 Metropole Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-27",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/metropole-thu-thiem.html",
     "relatedArticles": [],
-    "seoTitle": "The Metropole Thủ Thiêm: Giá, Mặt Bằng The Opera 2026",
-    "seoDescription": "The Metropole Thủ Thiêm (SonKim Land, 7,6 ha, phường An Khánh): bốn phân khu, 9 căn khối đế The Opera có giá tham khảo, layout, bản tính và sa bàn 3D.",
+    "seoTitle": "The Metropole Thủ Thiêm — Hàng hiệu · Thủ Thiêm · Quận 2",
+    "seoDescription": "Phân tích chi tiết về dự án 🎭 Metropole Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/metropole-thu-thiem.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "The Metropole Thủ Thiêm SonKim Land Sơn Kim Quốc Lộc Phát Sóng Việt The Galleria The Crest The Opera The OpusK 33 Trần Bạch Đằng An Khánh Thủ Đức cầu Ba Son shophouse văn phòng khối đế giá bán giỏ hàng layout thanh toán sa bàn 3D",
+    "searchKeywords": "🎭 Metropole Thủ Thiêm Hàng hiệu · Thủ Thiêm · Quận 2 🎭 Metropole Thủ Thiêm — Hàng hiệu · Thủ Thiêm · Quận 2🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🎭 Metropole Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "metropole"
-    },
-    "facts": [
-      {
-        "n": "7,6 ha",
-        "l": "bốn phân khu · chân cầu Ba Son"
-      },
-      {
-        "n": "Đã bàn giao",
-        "l": "Galleria, Crest, Opera"
-      },
-      {
-        "n": "từ 24,16 tỷ",
-        "l": "căn tầng 2 The Opera gồm VAT · giá tham khảo 27/12/2026"
-      },
-      {
-        "n": "9 căn",
-        "l": "khối đế The Opera trong giỏ"
-      }
-    ]
+    }
   },
   {
     "id": "midori_park",
@@ -5686,53 +5614,35 @@
   {
     "id": "sunwah",
     "slug": "sunwah-pearl",
-    "status": "published",
+    "status": "stub",
     "title": "Sunwah Pearl",
-    "subtitle": "Sunwah Group · Ven sông · 3 tháp",
+    "subtitle": "Sunwah · Bình Thạnh · Ven sông",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "old-money",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "can-ho"
+      "dang-cap-nhat"
     ],
-    "description": "Sunwah Pearl (90 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây): ba tháp ven sông đã xây xong, 29 căn chủ đầu tư có giá tham khảo, layout, bản tính và sa bàn 3D.",
-    "thumbnail": "sunwah-pearl/01",
-    "heroImage": "sunwah-pearl/01",
+    "description": "Phân tích chi tiết về dự án 🏢 Sunwah Pearl đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-27",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/sunwah-pearl.html",
     "relatedArticles": [],
-    "seoTitle": "Sunwah Pearl: Giá, Mặt Bằng, Layout Ba Tháp 2026",
-    "seoDescription": "Sunwah Pearl (90 Nguyễn Hữu Cảnh, Thạnh Mỹ Tây): ba tháp ven sông đã xây xong, 29 căn chủ đầu tư có giá tham khảo, layout, bản tính và sa bàn 3D.",
+    "seoTitle": "Sunwah Pearl — Sunwah · Bình Thạnh · Ven sông",
+    "seoDescription": "Phân tích chi tiết về dự án 🏢 Sunwah Pearl đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/sunwah-pearl.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Sunwah Pearl Sunwah Group Bay Water 90 Nguyễn Hữu Cảnh Thạnh Mỹ Tây Bình Thạnh phường 22 cầu Thủ Thiêm White House Silver House Golden House ven sông Sài Gòn 1PN 2PN 3PN giá bán giỏ hàng layout thanh toán sa bàn 3D",
+    "searchKeywords": "🏢 Sunwah Pearl Sunwah · Bình Thạnh · Ven sông 🏢 Sunwah Pearl — Sunwah · Bình Thạnh · Ven sông🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🏢 Sunwah Pearl đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "sunwah"
-    },
-    "facts": [
-      {
-        "n": "3 tháp",
-        "l": "45–50 tầng · 29 căn trong giỏ"
-      },
-      {
-        "n": "Đã bàn giao",
-        "l": "từ tháng 7/2020"
-      },
-      {
-        "n": "từ 20,92 tỷ",
-        "l": "2 phòng ngủ gồm VAT · giá tham khảo 27/12/2026"
-      },
-      {
-        "n": "Ven sông",
-        "l": "cạnh cầu Thủ Thiêm"
-      }
-    ]
+    }
   },
   {
     "id": "swan_bay",
@@ -6956,7 +6866,7 @@
     "thumbnail": "celesta-gold/07",
     "heroImage": "celesta-gold/07",
     "publishedDate": "2026-10-04",
-    "updatedDate": "2026-12-27",
+    "updatedDate": "2026-12-25",
     "author": "nguyen-anh-tu",
     "content": "content/articles/celesta-gold.html",
     "relatedArticles": [
@@ -8234,22 +8144,22 @@
   {
     "id": "celesta_city",
     "slug": "celesta-city",
-    "status": "published",
+    "status": "stub",
     "title": "Celesta City",
-    "subtitle": "Keppel · Phú Long · Nhà Bè · 5 phân khu",
+    "subtitle": "Keppel Land · Phú Long · Nhà Bè · 5 phân khu",
     "icon": "🌆",
     "category": "du-an-chon-loc",
     "parent": "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
     "tags": [
       "du-an-chon-loc",
       "truc-nguyen-huu-tho-thuong-cang-hiep-phuoc",
-      "celesta-city"
+      "dang-cap-nhat"
     ],
-    "description": "Celesta City của Keppel và Phú Long, Nguyễn Hữu Thọ, Nhà Bè: so sánh năm phân khu Rise, Heights, Avenue, Gold, Prime, quy hoạch và điều cần hỏi khi mua.",
-    "thumbnail": "celesta-city/01",
-    "heroImage": "celesta-city/01",
+    "description": "Celesta City (Keppel Land, Phú Long) trên trục Nguyễn Hữu Thọ, Nhà Bè, gồm Celesta Rise, Heights, Avenue, Gold và Prime.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-12-27",
+    "updatedDate": "2026-11-03",
     "author": "nguyen-anh-tu",
     "content": "content/articles/celesta-city.html",
     "relatedArticles": [
@@ -8259,31 +8169,13 @@
       "celesta-gold",
       "celesta-prime"
     ],
-    "seoTitle": "Celesta City Nhà Bè: So Sánh 5 Phân Khu 2026",
-    "seoDescription": "Celesta City của Keppel và Phú Long, Nguyễn Hữu Thọ, Nhà Bè: so sánh năm phân khu Rise, Heights, Avenue, Gold, Prime, quy hoạch và điều cần hỏi khi mua.",
+    "seoTitle": "Celesta City — Keppel Land · Phú Long · Nhà Bè",
+    "seoDescription": "Celesta City (Keppel Land, Phú Long) trên trục Nguyễn Hữu Thọ, Nhà Bè, gồm Celesta Rise, Heights, Avenue, Gold và Prime.",
     "ogImage": "assets/images/og/celesta-city.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Celesta City Celesta Rise Celesta Heights Celesta Avenue Celesta Gold Celesta Prime Keppel Phú Long Nomura Địa ốc Nhà Bè Nguyễn Hữu Thọ Phước Kiển Nhà Bè phân khu 11A quy hoạch 1/500 căn hộ nhà phố",
-    "legacy": null,
-    "facts": [
-      {
-        "n": "5",
-        "l": "phân khu dọc Nguyễn Hữu Thọ"
-      },
-      {
-        "n": "2.095",
-        "l": "căn hộ ở Rise, Heights, Gold"
-      },
-      {
-        "n": "Đã bàn giao",
-        "l": "Celesta Rise"
-      },
-      {
-        "n": "12/2027",
-        "l": "Celesta Gold dự kiến bàn giao"
-      }
-    ]
+    "searchKeywords": "Celesta City Keppel Land Phú Long Nhà Bè Nguyễn Hữu Thọ Celesta Rise Heights Avenue Gold Prime",
+    "legacy": null
   },
   {
     "id": "dragon_hill_1",
