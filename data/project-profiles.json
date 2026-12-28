@@ -2970,5 +2970,72 @@
       "RS": "Căn hộ tầng 2 khối đế",
       "DX": "Căn hộ thông hai tầng 1–2"
     }
+  },
+  "eco-retreat": {
+    "title": "Số lô Rừng Hồng theo dòng sản phẩm",
+    "unit": "căn",
+    "rows": [
+      [
+        "Nhà phố trung tâm",
+        151
+      ],
+      [
+        "Nhà phố vườn",
+        52
+      ],
+      [
+        "Biệt thự phố",
+        48
+      ],
+      [
+        "Nhà phố đại lộ",
+        34
+      ],
+      [
+        "Biệt thự quảng trường song lập",
+        14
+      ],
+      [
+        "Biệt thự quảng trường đơn lập",
+        5
+      ]
+    ],
+    "note": "Đếm trên mặt bằng phân khu Rừng Hồng: 304 lô. Chưa gồm căn hộ Forest Onsen và các phân khu khác của Eco Retreat.",
+    "price": "Chưa có giá từng lô. Giá tham khảo khởi điểm từ 5,65 tỷ đồng/căn, tài liệu chưa ghi rõ phần thuế và phí. Khi dùng bản tính, hãy nhập giá đã gồm VAT trên phiếu báo giá của chủ đầu tư.",
+    "period": "2026-12-28",
+    "mark": "Phương án vay: 85% gồm 15% vốn tự có và 70% ngân hàng giải ngân. Phương án theo tiến độ đến tháng 09/2028 chưa có tỷ lệ từng đợt nên chưa đưa vào biểu đồ.",
+    "calculator": "eco-retreat",
+    "scene": "eco-retreat-sa-ban/index.html",
+    "stock": "eco-retreat-sa-ban",
+    "mode": "policy",
+    "stockDate": "2026-12-28",
+    "groupBy": "loai",
+    "payments": [
+      [
+        "Vay ngân hàng",
+        85,
+        15
+      ],
+      [
+        "Thanh toán sớm, chiết khấu 12%",
+        95,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Trước khi nhận nhà",
+      "Khi nhận nhà và khi có sổ"
+    ],
+    "plan": true,
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu nhà và layout",
+    "typeNames": {
+      "NT": "Nhà phố trung tâm",
+      "ND": "Nhà phố đại lộ",
+      "NV": "Nhà phố vườn",
+      "BP": "Biệt thự phố",
+      "BS": "Biệt thự quảng trường song lập",
+      "BD": "Biệt thự quảng trường đơn lập"
+    }
   }
 }

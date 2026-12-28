@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#12100d">
+<title>Eco Retreat · Rừng Hồng · Sa bàn 3D 304 nhà phố và biệt thự | Nguyễn Anh Tú</title>
+<meta name="description" content="Sa bàn 3D phân khu Rừng Hồng, Eco Retreat trên ảnh vệ tinh: đủ 304 lô nhà phố và biệt thự theo mặt bằng của chủ đầu tư, bản vẽ mẫu nhà và bản tính.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eco Retreat · Rừng Hồng · Sa bàn 3D">
+<meta property="og:description" content="Sa bàn 3D phân khu Rừng Hồng, Eco Retreat trên ảnh vệ tinh: đủ 304 lô nhà phố và biệt thự theo mặt bằng của chủ đầu tư, bản vẽ mẫu nhà và bản tính.">
+<meta property="og:image" content="https://nguyenanhtu.vn/assets/tools/eco-retreat-sa-ban/anh-chia-se.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../nam-mekong/showroom.css?v=2.110.0">
+<link rel="stylesheet" href="../shared/nat-camera.css?v=2.110.0">
+</head>
+<body>
+<div id="app">
+  <section id="stage" aria-label="Sa bàn 3D Eco Retreat">
+    <canvas id="gl" tabindex="0" aria-label="Sa bàn 3D Eco Retreat trên nền bản đồ thật. Vuốt một ngón để xoay hoặc nghiêng. Kéo hai ngón để di chuyển, chụm hoặc mở để thu phóng. Chạm để chọn. Chuột trái di chuyển, chuột phải xoay. Có thể dùng danh sách căn bên cạnh thay cho thao tác chạm."></canvas>
+    <div id="labels"></div>
+    <svg id="leaders" aria-hidden="true"></svg>
+    <div id="tip" hidden></div>
+    <p id="touchHint" hidden><b>Một ngón</b> vuốt ngang để xoay, dọc để nghiêng<br><b>Hai ngón</b> kéo để di chuyển, chụm hoặc mở để thu phóng<br><b>Chạm</b> để chọn</p>
+
+    <header class="topbar">
+      <a class="tb back" href="/tim-nha/" target="_top" aria-label="Về Tìm nhà">←</a>
+      <div class="title"><b>Eco Retreat</b><span>Nguyễn Hữu Trí · Bến Lức, Tây Ninh</span></div>
+      <button class="tb" id="bNight" aria-pressed="false">☾ <span>Tối</span></button>
+      <button class="tb" id="bLabels" aria-pressed="false">👁 <span>Ẩn thông số</span></button>
+    </header>
+
+    <nav class="zonebar" id="zoneChips" aria-label="Chọn phân khu"></nav>
+
+    <nav class="rail" id="rail" aria-label="Công cụ">
+      <button class="rb" data-rail="cart"><i><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.6 11.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i><em id="railCart">0</em><span>Rổ giá</span></button>
+      <button class="rb" data-rail="floors"><i><svg viewBox="0 0 24 24"><path d="M3 18h18M3 13h18M3 8h18"/><path d="M8 8V5h8v3"/></svg></i><span>Mặt cắt</span></button>
+      <button class="rb" data-rail="env"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></i><span>Nắng</span></button>
+      <button class="rb" data-rail="metro"><i><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="13" rx="3"/><path d="M6 11h12M9 16l-2 4M15 16l2 4M8.5 13.5h.01M15.5 13.5h.01"/></svg></i><span>Quanh dự án</span></button>
+      <button class="rb" data-rail="blocks"><i><svg viewBox="0 0 24 24"><path d="M4 20V9l5-3 5 3v11"/><path d="M14 20V12l6-2v10"/><path d="M4 20h16"/></svg></i><span>Khối 3D</span></button>
+    </nav>
+
+    <nav class="floors" id="floorRail" hidden aria-label="Chọn cao độ cắt"></nav>
+
+    <div class="tools" role="group" aria-label="Thu phóng">
+      <button type="button" id="bIn" aria-label="Phóng to">＋</button>
+      <button type="button" id="bOut" aria-label="Thu nhỏ">－</button>
+    </div>
+
+    <button type="button" id="compass" aria-label="Đưa Bắc địa lý lên trên" title="Đưa Bắc lên trên">
+      <svg viewBox="-50 -50 100 100" width="74" height="74">
+        <circle r="46" fill="#0b0a08cc" stroke="#3d382d"/>
+        <g id="cRose">
+          <path d="M0-40 8-6 0 2 -8-6Z" fill="#e9c683"/><path d="M0 40 8 6 0-2 -8 6Z" fill="#7b7466"/>
+          <text y="-30" text-anchor="middle" font-size="13" font-weight="700" fill="#12100d">B</text>
+        </g>
+        <g id="cSun" style="display:none"><circle cy="-38" r="5.5" fill="#ffd45e"/><circle cy="-38" r="10" fill="#ffd45e" opacity=".25"/></g>
+      </svg>
+    </button>
+
+    <footer class="bottombar">
+      <button class="bb" id="bNorth">▲ <span>Bắc</span></button>
+      <button class="bb" id="bHome">↻ <span>Toàn cảnh</span></button>
+      <div class="bb docao" role="group" aria-label="Góc nhìn theo độ cao">
+        <span class="mute">Độ cao <b id="doCao">—</b></span>
+        <button type="button" data-docao="500" title="Nhìn từ độ cao 500 m">500 m</button>
+        <button type="button" data-docao="1000" title="Nhìn từ độ cao 1 km">1 km</button>
+      </div>
+      <div class="bb time"><b id="clock">—</b><input id="sunh" type="range" min="0" max="143" step="1" aria-label="Giờ trong ngày để xem hướng nắng"></div>
+      <button class="bb" id="bBase" hidden>🗺 <span id="baseName">Bản đồ</span></button>
+      <button class="bb" id="bRanh" aria-pressed="true" hidden>⬠ <span>Ranh đất</span></button>
+    </footer>
+    <p class="caption" id="caption"></p>
+
+    <div id="nogl" hidden>
+      <b>Trình duyệt chưa bật được đồ họa 3D.</b>
+      <span>Anh/chị vẫn chọn căn, thêm vào giỏ và gửi yêu cầu bằng danh sách bên cạnh.</span>
+    </div>
+  </section>
+
+  <aside id="panel" aria-label="Chọn căn, bản tính và tham vấn">
+    <nav class="tabs" id="tabs" role="tablist"></nav>
+    <div id="pane" role="tabpanel" tabindex="-1"></div>
+    <div id="flow" class="flow" aria-label="Căn đã chọn và chat với tư vấn"></div>
+  </aside>
+</div>
+<div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Xem bản vẽ">
+  <button type="button" id="lbClose" aria-label="Đóng">×</button>
+  <img id="lbImg" alt="">
+</div>
+<noscript><p style="padding:20px;color:#eee">Trang này cần JavaScript để hiện sa bàn và giỏ hàng. Liên hệ Zalo 0978 618 149.</p></noscript>
+<script>window.SB_DA = {"ten": "Eco Retreat · Rừng Hồng", "dc": "Nguyễn Hữu Trí · xã Bến Lức, Tây Ninh", "bai": "/cam-nang/eco-retreat/", "ma": "eco-retreat", "neo": [10.6715136, 106.5081819], "khu": [{"key": "nt", "ten": "Nhà phố trung tâm", "sub": "151 lô", "col": [0.86, 0.5, 0.58], "hex": "#db8094", "so": 151, "nhan": [352.74, 145.73, 24]}, {"key": "nd", "ten": "Nhà phố đại lộ", "sub": "34 lô", "col": [1, 0.7, 0.42], "hex": "#ffb36b", "so": 34, "nhan": [552.0, 117.51, 24]}, {"key": "nv", "ten": "Nhà phố vườn", "sub": "52 lô", "col": [0.47, 0.79, 0.68], "hex": "#78c9ad", "so": 52, "nhan": [585.46, 88.46, 24]}, {"key": "bp", "ten": "Biệt thự phố", "sub": "48 lô", "col": [0.49, 0.71, 0.4], "hex": "#7db566", "so": 48, "nhan": [633.27, 423.74, 24]}, {"key": "bq", "ten": "Biệt thự quảng trường", "sub": "19 lô", "col": [0.66, 0.53, 0.97], "hex": "#a887f7", "so": 19, "nhan": [567.62, 405.1, 24]}], "cao": {"tang": 3.4, "de": 3.9, "soTangDe": 1}, "tang": ["1", "2", "3"], "tangMacDinh": "1", "dsTang": [0, 1], "floors": [3, 2, 1], "home": {"tx": 499, "ty": 287, "tz": 8, "dist": 760, "yaw": -0.6, "pitch": 0.85}, "phuong": 0, "loaiTen": {"NT": "Nhà phố trung tâm", "ND": "Nhà phố đại lộ", "NV": "Nhà phố vườn", "BP": "Biệt thự phố", "BS": "Biệt thự quảng trường song lập", "BD": "Biệt thự quảng trường đơn lập"}, "mauLoai": {"NT": [0.86, 0.5, 0.58], "ND": [1, 0.7, 0.42], "NV": [0.47, 0.79, 0.68], "BP": [0.49, 0.71, 0.4], "BS": [0.77, 0.72, 0.95], "BD": [0.6, 0.45, 0.92]}, "maMau": "{toa}-{so}", "viDu": "QT1-22", "dtGia": "diện tích đất", "banTinh": "/assets/tools/eco-retreat-bang-tinh/", "oDen": false, "thapTang": true, "nhanThe": {"vitri": "lô {so}", "dt1": "Diện tích đất", "dt2": "Diện tích sàn", "gia": "Giá bán", "chuaGia": "Chưa công bố theo lô", "chuaMo": "chưa có giá niêm yết theo lô", "dsCan": "Các lô trong nhóm này", "roGia": "Đủ 304 lô của phân khu Rừng Hồng. Chưa có giá và tình trạng từng lô.", "toa": "Dãy", "vitriTren": "Vị trí trong phân khu"}, "nen": {"wayback": "32246", "zMax": 18, "ghiNhan": "Esri World Imagery Wayback", "khung": [[10.67502, 106.50587], [10.67502, 106.51048], [10.66809, 106.51048], [10.66809, 106.50587]], "oCao": 260}};</script>
+<script src="../nam-mekong/ban-tinh.js?v=2.139.0"></script>
+<script defer src="../shared/nat-touch.js?v=2.110.0"></script>
+<script defer src="../shared/nat-camera.js?v=2.110.0"></script>
+<script defer src="../shared/nat-bat-trach.js?v=2.110.0"></script>
+<script defer src="../nam-mekong/showroom.js?v=2.149.0"></script>
+</body>
+</html>

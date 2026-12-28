@@ -610,5 +610,16 @@
     "updatedAt": "2026-12-27",
     "snapshotDate": "2026-12-27",
     "ghiChu": "Sa bàn một tháp 15 tầng: đủ 99 sản phẩm theo mặt bằng từng tầng; 5 căn trong giỏ ngày 27/12/2026 có giá tham khảo gồm VAT, chưa gồm phí bảo trì."
+  },
+  "eco-retreat": {
+    "saBan": "eco-retreat-sa-ban",
+    "saBanTrang": "index.html",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": null,
+    "snapshotDate": null,
+    "ghiChu": "Sa bàn phân khu Rừng Hồng: đủ 304 lô nhà phố và biệt thự theo mặt bằng của chủ đầu tư. Chưa có giá và tình trạng từng lô nên không thắp sáng."
   }
 }

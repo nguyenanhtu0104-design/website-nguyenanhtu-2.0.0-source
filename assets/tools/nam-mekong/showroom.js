@@ -1905,7 +1905,7 @@ function phieuHtml(o, pol, p, ph) {
 function mbHtml() {
   const m = state.mb, d = mbDung(), ten = TEN_KHU[m.khu];
   const chon = `<label class="small">Tầng <select id="mbTangSel">${dsTang().map(t => `<option value="${t}"${t === m.tang ? ' selected' : ''}>Tầng ${t}</option>`).join('')}</select></label>`;
-  let h = DA && DA.thapTang ? `<p><button class="chip" data-mbdong="1">← Hiện đủ khối</button></p><h2>${ten}</h2><p class="mute small">Mặt bằng lô theo tổng mặt bằng của chủ đầu tư. Căn tô màu là căn đang mở bán.</p>`
+  let h = DA && DA.thapTang ? `<p><button class="chip" data-mbdong="1">← Hiện đủ khối</button></p><h2>${ten}</h2><p class="mute small">Mặt bằng lô theo tổng mặt bằng của chủ đầu tư.${CAN && CAN.can.some(c => c.tinhTrang === 'trong') ? ' Căn tô màu là căn đang mở bán.' : ''}</p>`
     : `<p><button class="chip" data-mbdong="1">← Hiện đủ khối</button></p><h2>${ten} · Tầng ${esc(m.tang)}</h2>${chon}`;
   if (!d) return h + `<div class="note">Tầng ${esc(m.tang)} là tầng tiện ích, không có căn hộ.</div>`;
   if (m.sel >= 0 && d.can[m.sel]) h += canCard(canTuMB(m.khu, m.sel, m.tang));
