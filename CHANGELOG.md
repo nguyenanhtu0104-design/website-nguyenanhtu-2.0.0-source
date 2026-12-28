@@ -1,7 +1,42 @@
 # CHANGELOG — Cẩm Nang BĐS
 
 ## Nội dung · 28/12/2026
-- CH.02 · Thêm bài Bến Lức trong Chiến lược quy hoạch vùng Đông Nam Bộ, hai biểu đồ dân số theo QĐ 24180, ảnh Waterpoint và liên kết ba dự án.
+- CH.02 · Khôi phục dữ liệu 2.158.0 và thêm liên kết trực tiếp tới bài Bến Lức trong Chiến lược quy hoạch vùng Đông Nam Bộ, hai biểu đồ dân số theo QĐ 24180, ảnh Waterpoint và liên kết ba dự án.
+
+## 2.158.0 · 28/12/2026 — Trang Eco Retreat có sa bàn 3D, layout và bản tính
+- **Sa bàn 3D** `eco-retreat-sa-ban/`: phân khu Rừng Hồng, đủ 304 lô theo mặt bằng của chủ đầu tư, khớp với các tuyến đường trên ảnh vệ tinh. Chưa có giá từng lô.
+- **Trang mặt bằng và bản tính:** 6 mẫu nhà, hai phương án thanh toán. Biệt thự đơn lập chưa có bản vẽ nên không mượn hình mẫu khác.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; sửa vị trí từ Bình Chánh thành Bến Lức, Tây Ninh; thêm ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+- **Sa bàn thấp tầng:** khi chưa có căn mở bán, bảng lô không còn ghi “Căn tô màu là căn đang mở bán”.
+
+## 2.157.0 · 27/12/2026 — Trang Celesta City, bổ sung pháp lý cho Celesta Gold
+- **Celesta City:** trang trống thành trang khu đô thị, so sánh năm phân khu, bảng quy hoạch 1/500 và hỏi đáp. Công cụ nằm ở Celesta Gold. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+- **Celesta Gold:** thêm mục pháp lý và tiến độ theo văn bản, mục bàn giao và vận hành; sửa ngày khởi công, mật độ xây dựng.
+
+## 2.156.0 · 27/12/2026 — Trang The Metropole Thủ Thiêm có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `metropole-thu-thiem-sa-ban/`: The Opera Residence, 84 mã căn khối đế tầng 1 và 2; 9 căn trong giỏ ngày 27/12/2026 có giá tham khảo. Hai tháp là khối minh họa.
+- **Trang mặt bằng và bản tính:** 19 phiếu layout, lịch ba đợt theo chính sách từ 28/01/2026. Căn chưa có layout riêng (`khongMau`) không mượn hình căn khác.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; cập nhật thẻ ở trang vùng Thủ Thiêm và ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
+## 2.155.0 · 27/12/2026 — Trang Sunwah Pearl có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `sunwah-pearl-sa-ban/`: ba tháp, 1.337 căn theo mặt bằng tầng điển hình; 29 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
+- **Trang mặt bằng và bản tính:** đủ 33 vị trí căn, hai phương thức theo chính sách 16/8–15/9/2026, ghi rõ cần xác nhận lại. `ban-tinh.js` thêm đợt cấp sổ chưa có ngày, hiện "Theo thông báo".
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; cập nhật thẻ ở trang vùng Old Money và ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
+## 2.154.0 · 27/12/2026 — Trang The Berkley có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `berkley-residences-sa-ban/`: đủ 87 sản phẩm theo mặt bằng từng tầng; 31 căn trong giỏ ngày 27/12/2026 có giá theo phiếu báo giá ngày 20/10/2026.
+- **Trang mặt bằng và bản tính:** 12 mẫu căn hộ, bốn phương thức cho khách Việt Nam và khách nước ngoài. Động cơ `ban-tinh.js` thêm kiểu "thuê dài hạn trước, mua bán sau"; kết quả các dự án cũ không đổi.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; cập nhật thẻ ở trang vùng Thảo Điền và sửa vị trí ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
+## 2.153.0 · 27/12/2026 — Trang The Westique Residences có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `westique-sa-ban/`: đủ 99 sản phẩm theo mặt bằng từng tầng; 5 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
+- **Trang mặt bằng và bản tính:** 13 mẫu căn hộ, bảy phương thức thanh toán theo phiếu tính giá ngày 23/9/2026, ghi rõ chính sách cần xác nhận lại.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; sửa tên "Westique" thành "The Westique Residences", đường dẫn giữ nguyên; cập nhật thẻ ở trang vùng Thành Phố Tây Nam và thêm ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
+
+## 2.152.0 · 27/12/2026 — Trang Arcadia at Lavila có sa bàn 3D, giỏ hàng, layout và bản tính
+- **Sa bàn 3D** `acadia-lavila-sa-ban/`: đủ 957 sản phẩm hai tháp Bắc và Nam theo mặt bằng từng tầng; 31 căn trong giỏ ngày 27/12/2026 có giá tham khảo.
+- **Trang mặt bằng và bản tính:** bản vẽ từng căn, bốn phương thức thanh toán theo lịch tháng 12/2026.
+- **Bài:** trang trống thành trang đủ mục 01, 02 và hỏi đáp; sửa tên "Acadia Lavila" thành "Arcadia at Lavila", đường dẫn giữ nguyên; cập nhật thẻ ở trang Trục Nguyễn Hữu Thọ và ghim bản đồ. Lời mở bài là bản tạm; mục 03, 04 chờ tác giả.
 
 ## 2.151.0 · 27/12/2026 — SEO ba trang sát trang 1, dữ liệu hỏi đáp, mã bộ đếm PostHog (chưa bật)
 - **Nội dung (Tú duyệt 27/12):** Đảo Đại Phước viết lại cả thân bài theo hai quy hoạch phân khu 1/2.000 năm 2026, cầu Nhơn Trạch, cầu Cát Lái, cao tốc Bến Lức – Long Thành; bỏ số "600ha" không có nguồn, sửa ngày thông xe cầu Nhơn Trạch, sửa ô từ khóa tìm kiếm bị lỗi. Đại Quang Minh sửa chỗ ghi sai (đại lộ Mai Chí Thọ, Metro số 1), thêm mục hạ tầng BT và quỹ đất (Quyết định 7447/QĐ-UBND ngày 5/11/2026) và 5 câu hỏi đáp. Vùng Thủ Thiêm thêm 4 câu hỏi đáp, có câu về Marina Bay Thủ Thiêm. Ba trang đổi tiêu đề và mô tả theo từ khóa Search Console.

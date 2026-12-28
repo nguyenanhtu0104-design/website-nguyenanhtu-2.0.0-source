@@ -30,9 +30,12 @@
   "icon": "🧭",
   "title": "Chiến Lược & Quy Hoạch",
   "tagline": "Chiến lược vùng Đông Nam Bộ · Trải nghiệm quy hoạch thế giới · Bài học từ các đô thị hàng đầu",
-  "badge": "5 chủ đề · 26 bài phân tích",
+  "badge": "6 chủ đề · 26 bài phân tích",
   "layout": "list",
   "items": [
+   {
+    "article": "ben-luc-tu-noi-di-ngang-thanh-noi-o-lai"
+   },
    {
     "article": "chien-luoc-quy-hoach"
    },
