@@ -854,7 +854,26 @@ function externalizeBase64(html, outDir, urlBase) {
 }
 for (const sec of pubSections) {
   const secUrl = `${BASE}${sec.path}/`;
-  const showCover = sec.cover !== false; // site.config.json → publications[].cover=false: không hiện ảnh bìa trên web (ảnh vẫn dùng làm ảnh chia sẻ Facebook/Zalo)
+  const journal = sec.path === 'nhat-san';
+  const showCover = journal || sec.cover !== false;
+  function journalCover(issue) {
+    const custom = 'assets/images/nhat-san/' + issue.date + '.jpg';
+    if (fs.existsSync(path.join(ROOT, custom))) return BASE + custom;
+    const image = issue.cover || issue.pages[0];
+    return BASE + (image ? sec.path + '/' + issue.slug + '/' + encodeURI(image) : 'assets/images/og/trang-chu.jpg');
+  }
+  function journalMeta(html, issue, canonical) {
+    const img = SITE + journalCover(issue);
+    const title = esc(issue.title), desc = esc(issue.desc || sec.description);
+    const meta = [
+      ['og:image',img], ['og:image:alt',title], ['og:title',title], ['og:description',desc], ['og:url',canonical],
+      ['twitter:card','summary_large_image'], ['twitter:image',img], ['twitter:image:alt',title]
+    ];
+    if (img.includes('/assets/images/nhat-san/')) meta.push(['og:image:width','1200'],['og:image:height','675'],['og:image:type','image/jpeg']);
+    return html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i, head => head
+      .replace(/<meta\b[^>]*\b(?:name|property)\s*=\s*["'](?:og:(?:image(?::[^"']+)?|url|title|description)|twitter:(?:image(?::[^"']+)?|card))["'][^>]*>/gi,'')
+      .replace(/<\/head>/i, () => meta.map(([k,v]) => `<meta ${k.startsWith('og:')?'property':'name'}="${k}" content="${v}">`).join('\n')+'\n</head>'));
+  }
   const listed = sec.issues.filter((i) => i.published);
   // 2.17.0: mục "trang đơn" (direct:true) — không chia kỳ, không thư viện: địa chỉ mục /<path>/ chính là trang nội dung (file .html duy nhất trong kỳ đầu tiên)
   if (sec.direct) {
@@ -891,37 +910,51 @@ for (const sec of pubSections) {
         docHtml = docHtml.replace(/<\/head>/i, tags + '</head>');
       }
       { const d = fitDesc(is.desc) || fitDesc(sec.description), canon = (docHtml.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)/i) || [])[1] || SITE + url + 'doc/';
-        const img = is.cover ? SITE + url + encodeURI(is.cover) : abs('assets/images/og/trang-chu.jpg');
+        const img = journal ? SITE + journalCover(is) : is.cover ? SITE + url + encodeURI(is.cover) : abs('assets/images/og/trang-chu.jpg');
         docHtml = headSeo(docHtml, { description: d, ld: pubLd({ canonical: canon, name: is.title, description: d, image: img, date: is.date, article: true,
           crumbs: [{ name: 'Trang chủ', url: abs('') }, { name: sec.title, url: SITE + secUrl }, { name: is.title, url: canon }] }) }); }
+      if (journal) {
+        docHtml = journalMeta(docHtml, is, SITE + url + 'doc/');
+        docHtml = docHtml.replace(/<body\b[^>]*>/i, tag => tag + `<a href="${secUrl}" aria-label="Thư viện Nhật san" style="display:block;width:min(90%,420px);margin:22px auto"><img src="${journalCover(is)}" alt="Bìa ${esc(is.title)}" style="display:block;width:100%;height:auto;border-radius:8px"></a>`);
+      }
       fs.writeFileSync(path.join(out, 'doc', 'index.html'), docHtml);
       actions += `<a class="pub-btn" href="${url}doc/">Đọc trực tuyến →</a>`;
     }
     for (const f of is.pdfs) actions += `<a class="pub-btn pub-btn-ghost" href="${url}${encodeURI(f)}" target="_blank" rel="noopener">Tải PDF${is.pdfs.length > 1 ? ' · ' + esc(f) : ''} ↓</a>`;
     const pagesHtml = is.pages.map((f, i) => `<img class="pub-page" src="${url}${encodeURI(f)}" alt="${esc(is.title)} — trang ${i + 1}" loading="${i ? 'lazy' : 'eager'}" decoding="async">`).join('\n');
-    const og = is.cover ? SITE + url + encodeURI(is.cover) : abs('assets/images/og/trang-chu.jpg');
+    const og = journal ? SITE + journalCover(is) : is.cover ? SITE + url + encodeURI(is.cover) : abs('assets/images/og/trang-chu.jpg');
     const desc = is.desc || sec.description;
     write(`${rel}index.html`, fill(tplPubIssue, { ...common, nav: navHtml(sec.navKey), pageTitle: esc(`${is.title} — ${sec.title} | ${cfg.titleSuffix}`),
       description: esc(desc), canonical: SITE + url, ogImage: og, robots: is.published ? '' : '<meta name="robots" content="noindex, nofollow">\n',
       label: esc(sec.label), secTitle: esc(sec.title), secUrl, title: esc(is.title), meta: esc([is.number ? 'Số ' + is.number : '', fmtDate(is.date)].filter(Boolean).join(' · ')),
-      desc: esc(is.teaser || is.desc), cover: is.cover && showCover ? `<img class="pub-cover" src="${url}${encodeURI(is.cover)}" alt="Bìa ${esc(is.title)}" decoding="async">` : '',
+      desc: esc(is.teaser || is.desc), cover: journal ? `<img class="pub-cover" style="width:100%;object-fit:contain" src="${journalCover(is)}" alt="Bìa ${esc(is.title)}">` : is.cover && showCover ? `<img class="pub-cover" src="${url}${encodeURI(is.cover)}" alt="Bìa ${esc(is.title)}" decoding="async">` : '',
       draft: is.published ? '' : '<div class="pub-draft">BẢN NHÁP — chỉ bạn có đường dẫn này mới xem được. Đổi <b>trang-thai: cong-bo</b> trong info.txt để công bố.</div>',
       actions, pages: pagesHtml, footer: pubFooter, jsonld: pubLd({ canonical: SITE + url, name: is.title, description: desc, image: og, date: is.date, article: true,
         crumbs: [{ name: 'Trang chủ', url: abs('') }, { name: sec.title, url: SITE + secUrl }, { name: is.title, url: SITE + url }] }) }));
+    if (journal) {
+      const file = path.join(out, 'index.html');
+      write(rel + 'index.html', journalMeta(fs.readFileSync(file, 'utf8'), is, SITE + url));
+    }
     if (is.published) { pubUrls.push({ loc: SITE + url, lastmod: is.date }); if (is.html) pubUrls.push({ loc: SITE + url + 'doc/', lastmod: is.date }); }
   }
   const metaOf = (is) => esc([is.number ? 'Số ' + is.number : '', fmtDate(is.date)].filter(Boolean).join(' · '));
   // 2.10.0: kỳ chỉ có bản đọc HTML (không PDF, không ảnh trang) → thẻ thư viện mở thẳng bản đọc: menu → thẻ = 2 lần nhấp (trước đây 3). Trang giới thiệu kỳ vẫn giữ nguyên URL để chia sẻ.
   const cardHref = (is) => `${BASE}${sec.path}/${is.slug}/${is.html && !is.pdfs.length && !is.pages.length ? 'doc/' : ''}`;
-  const cards = listed.map((is) => showCover
+  const cards = listed.map((is, i) => journal
+    ? `<a class="pub-card pub-card-text" style="display:flex;align-items:center;flex-wrap:wrap" href="${cardHref(is)}"><img style="flex:1 1 290px;min-width:0;aspect-ratio:16/9;object-fit:contain" src="${journalCover(is)}" alt="Bìa ${esc(is.title)}" loading="${i?'lazy':'eager'}" decoding="async"><div class="pub-card-body" style="flex:1.5 1 355px;min-width:0;font-family:system-ui,sans-serif"><div class="pub-card-meta">${metaOf(is)}</div><h2 class="pub-card-title" style="font:650 22px/1.4 system-ui,sans-serif">${esc(is.title)}</h2><p class="pub-card-excerpt">${esc(is.teaser || is.desc)}</p><span class="pub-card-more">Đọc Nhật san →</span></div></a>`
+    : showCover
     ? `<a class="pub-card" href="${cardHref(is)}">${is.cover ? `<img src="${BASE}${sec.path}/${is.slug}/${encodeURI(is.cover)}" alt="" loading="lazy" decoding="async">` : '<div class="pub-card-nocover">' + esc(sec.title) + '</div>'}<div class="pub-card-body"><div class="pub-card-meta">${metaOf(is)}</div><div class="pub-card-title">${esc(is.title)}</div></div></a>`
     : `<a class="pub-card pub-card-text" href="${cardHref(is)}"><div class="pub-card-body"><div class="pub-card-meta">${metaOf(is)}</div><h2 class="pub-card-title">${esc(is.title)}</h2>${(is.teaser || is.desc) ? `<p class="pub-card-excerpt">${esc(is.teaser || is.desc)}</p>` : ''}<span class="pub-card-more">Đọc ${esc(sec.title.toLowerCase())} →</span></div></a>`).join('\n');
   const library = listed.length
-    ? `<section class="edition-list"><div class="pub-label">THƯ VIỆN ẤN PHẨM</div><div class="pub-grid${showCover ? '' : ' pub-list'}">${cards}</div></section>`
+    ? `<section class="edition-list"><div class="pub-label">THƯ VIỆN ẤN PHẨM</div><div class="pub-grid${showCover && !journal ? '' : ' pub-list'}">${cards}</div></section>`
     : `<section class="edition-empty"><div class="pub-label">THƯ VIỆN ẤN PHẨM</div><h2>Chưa có ấn phẩm được công bố</h2><p>Các kỳ phát hành sẽ xuất hiện tại đây cùng ảnh bìa, ngày phát hành và đường dẫn đọc hoặc tải về.</p></section>`;
   write(`${sec.path}/index.html`, fill(tplPubIndex, { ...common, nav: navHtml(sec.navKey), pageTitle: esc(sec.pageTitle), description: esc(sec.description),
     canonical: SITE + secUrl, ogImage: abs('assets/images/og/trang-chu.jpg'), label: esc(sec.label), title: esc(sec.title), intro: esc(sec.description), library, footer: pubFooter,
     jsonld: pubLd({ canonical: SITE + secUrl, name: sec.pageTitle, description: sec.description, pageType: 'CollectionPage', crumbs: [{ name: 'Trang chủ', url: abs('') }, { name: sec.title, url: SITE + secUrl }] }) }));
+  if (journal && listed.length) {
+    const file = sec.path + '/index.html';
+    write(file, journalMeta(fs.readFileSync(path.join(DIST, file),'utf8'), { ...listed[0], title: sec.pageTitle, desc: sec.description }, SITE + secUrl));
+  }
   pubUrls.push({ loc: SITE + secUrl });
 }
 
