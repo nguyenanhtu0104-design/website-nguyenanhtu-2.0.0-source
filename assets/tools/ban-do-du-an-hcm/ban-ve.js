@@ -87,7 +87,7 @@
      if(s.tick){if(!tick.checked)tick.click()}else s.layer.addTo(map);
      if(move)fit(s);
     }
-    map.getContainer().classList.toggle('sheetOn',!!s);
+    map.getContainer().classList.toggle('sheetOn',!!s);window.natChuGiai?.(s);
    }
    const boxes=['HCM','DN','TN'].filter(p=>el(p,'on')),cur=p=>by(el(p,'pick').value);
    for(const p of boxes){
