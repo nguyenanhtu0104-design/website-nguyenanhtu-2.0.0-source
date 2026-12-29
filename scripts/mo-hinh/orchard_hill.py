@@ -8,8 +8,8 @@ s1=lambda x,y:((x-904)*.11185,(y-333)*.11185)       # tong mat bang tang 1
 hill=lambda k:(lambda x,y:(-90.4+(x*.3-196)*.0797,21.6+(y*.3-857)*.0797)) if k=='h1' else (lambda x,y:(12.3+(x*.3-168)*.0704,-24.3+(y*.3-333)*.0704))
 def dung():
     M=MoHinh((-647,W(1893))); caycoi(M); vl=M.vl; S=M.p('than'); rng=np.random.default_rng(12); B=BanVe(M,TAM,G); F,PF,g=B.F,B.P,B.g; U=ops.unary_union
-    KEM=vl('kem','#ddd5c6'); XAM=vl('xam','#8f8b87'); NAU=vl('nau','#54463d'); DEN=vl('nauDen','#352e2a'); XANH=vl('xanh','#6f8f2f'); LAMD=vl('lamDe','#6a5546'); KINH=vl('kinh','#43525d',8); KHUNG=vl('khung','#4a4a4b'); LAN=vl('lanCan','#5e564f',1); LAM=vl('lam','#3f3a37'); SAN=vl('san','#cfc7ba'); MAI=vl('sanMai','#9d968c'); KA=vl('kinhAm','#c2a878',8); SHOP=vl('shop','#ffffff',5); HANG=vl('hang','#56772e',6); CO=vl('co','#5f8a3c',6); NUOC=vl('nuoc','#2590bb',3); NUOC2=vl('nuocNhat','#5fb9d6',3); DA=vl('da','#cbc3b8',4); DAN=vl('daNau','#8f7a68',4); DO=vl('doGach','#93452c'); NHUA=vl('nhua','#6d6c69',4); GO=vl('go','#6e4c38',7); KC=vl('kinhCa','#9fb3b5',1)
-    mo_cua(M,'cs',.55,2.75,KINH,KHUNG); mo_cua(M,'csNho',1.35,2.2,KINH,KHUNG,False); mo_ban(M,'ban',H,KINH,NAU,SAN,LAN,LAM); mo_ban(M,'banX',H,KINH,XAM,XANH,LAN,LAM)
+    KEM=vl('kem','#e6dfd1'); XAM=vl('xam','#77726e'); NAU=vl('nau','#4d4038'); DEN=vl('nauDen','#2a2421'); XANH=vl('xanh','#7da52b'); LAMD=vl('lamDe','#6a5546'); KINH=vl('kinh','#43525d',8); KHUNG=vl('khung','#4a4a4b'); LAN=vl('lanCan','#6b5a4e'); LAM=vl('lam','#3f3a37'); SAN=vl('san','#cfc7ba'); MAI=vl('sanMai','#9d968c'); KA=vl('kinhAm','#c2a878',8); SHOP=vl('shop','#ffffff',5); HANG=vl('hang','#56772e',6); CO=vl('co','#5f8a3c',6); NUOC=vl('nuoc','#2590bb',3); NUOC2=vl('nuocNhat','#5fb9d6',3); DA=vl('da','#cbc3b8',4); DAN=vl('daNau','#8f7a68',4); DO=vl('doGach','#93452c'); NHUA=vl('nhua','#6d6c69',4); GO=vl('go','#6e4c38',7); KC=vl('kinhCa','#9fb3b5',1)
+    mo_cua(M,'cs',.55,2.75,KINH,KHUNG); mo_cua(M,'csNho',1.35,2.2,KINH,KHUNG,False); mo_ban(M,'ban',H,KINH,NAU,SAN,LAN,LAM); mo_ban(M,'banX',H,KINH,XAM,XANH,LAN,LAM); M.p('banX').hop(0,-.96,-.5,1.02,.1,.62,XANH,day=True)      # nep xanh day duoi ban cong cum giua
     J=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'orchard-hill.json'))); thp={}
     for k in('h1','h2'):
         r=J[k]; h=hill(k); L=[h(x+r['x0'],y+r['y0']) for x,y in r['v']]; V=[F(p) for p in L]; n=len(V); P=orient(Polygon(V).buffer(0)); KK=.0797*.3 if k=='h1' else .0704*.3; print(k,'dien tich tang',round(P.area),[round(q,1) for q in np.ptp(np.array(L),0)])
@@ -24,13 +24,18 @@ def dung():
             m,w,an=tren(i,a,b); d*=KK; nx,ny=math.sin(an),-math.cos(an); tx,ty=math.cos(an),math.sin(an); at=lambda t,o:(m[0]+tx*t+nx*o,m[1]+ty*t+ny*o); w2=w/2-.12; ho_.append(Polygon([at(-w2,.6),at(w2,.6),at(w2,-d),at(-w2,-d)])); bn.append((at(0,-d),w2*2,d,an,m,w))
         T=P.difference(U(ho_).buffer(.02)); T=orient(max(getattr(T,'geoms',[T]),key=lambda q:q.area))
         cu=[tren(*c) for c in r['cua']]; ngoai=lambda f,m:f in nho and nho[f].buffer(.7).contains(Point(m))
+        # phoi canh: dau hoi kem sang; mat dai xam dam o 16 m hai dau, giua xen mang kem
+        Lx=[p[0] for p in L]; xa,xb=min(Lx),max(Lx)
+        def tuong(m,a,d):
+            if abs(math.cos(a-g))<.5: return KEM if d>2.2 else XAM
+            u=B.nguoc(m)[0]; return XAM if min(u-xa,xb-u)<16 or d<1.4 else KEM
         # tuong theo doan tang
         doan=[(Z5,Z(13),T),(Z(13),Z(14),T.difference(kh)),(Z(14),ZT,T)] if k=='h1' else [(Z5,Z(24),T),(Z(24),ZT,T.difference(kh))]
         for za,zb,Q in doan:
             for q in(getattr(Q,'geoms',None) or [Q]):
                 if q.area<4: continue
                 for A,b,d,a in canh(orient(q),.02):
-                    m=((A[0]+b[0])/2,(A[1]+b[1])/2); nx,ny=math.sin(a),-math.cos(a); khe=P.contains(Point(m[0]+nx*3.6,m[1]+ny*3.6)) or P.contains(Point(m[0]+nx*1.8,m[1]+ny*1.8)); S.tu((*A,za),(*b,za),(*b,zb),(*A,zb),NAU if khe else XAM if d<2.6 else KEM,.86 if khe else 1)
+                    m=((A[0]+b[0])/2,(A[1]+b[1])/2); nx,ny=math.sin(a),-math.cos(a); khe=P.contains(Point(m[0]+nx*3.6,m[1]+ny*3.6)) or P.contains(Point(m[0]+nx*1.8,m[1]+ny*1.8)); S.tu((*A,za),(*b,za),(*b,zb),(*A,zb),NAU if khe else tuong(m,a,d),.86 if khe else 1)
         for f in range(5,25):
             for m,w,an in cu:
                 if ngoai(f,m): continue
@@ -41,10 +46,10 @@ def dung():
         for j,(p,w,d,an,m,w0) in enumerate(bn):
             tx,ty=math.cos(an),math.sin(an); nx,ny=ty,-tx
             for s in(-1,1):
-                cao=ZT+(3.4 if (j+(s>0))%2 else 1.9); q=(m[0]+tx*(w0/2+.05)*s+nx*.05,m[1]+ty*(w0/2+.05)*s+ny*.05); zz=[(Z5,cao)]
+                cao=ZT+(4.6 if (j+(s>0))%2 else 2.4); q=(m[0]+tx*(w0/2+.05)*s+nx*.05,m[1]+ty*(w0/2+.05)*s+ny*.05); zz=[(Z5,cao)]
                 if k=='h1' and ngoai(13,m): zz=[(Z5,Z(13)),(Z(14)-.3,cao)]
                 if k=='h2' and ngoai(24,m): zz=[(Z5,Z(24)+1.2)]
-                for z0,z1 in zz: S.hop(*q,z0,.32,1.0,z1-z0,DEN if (j+(s>0))%2 else NAU,an)
+                for z0,z1 in zz: S.hop(*q,z0,.5,1.5,z1-z0,DEN if (j+(s>0))%2 else NAU,an)
             if w0>5.4 and not(k=='h2' and ngoai(24,m)): S.hop(m[0]-nx*1.2,m[1]-ny*1.2,ZT+1.7,w0+.6,3.2,.35,DEN,an,day=True); [S.hop(m[0]+tx*t-nx*.2,m[1]+ty*t-ny*.2,Z5,.14,.3,ZT-Z5,NAU,an) for t in(-w0*.16,-w0*.08)]
         for f in range(6,25,1):        # net ngang mong moi tang tren mang tuong lon
             if f%4==1: S.vach(P.buffer(.05,join_style=2).difference(nho.get(f,Polygon()).buffer(1)),Z(f)-.06,Z(f)+.06,XAM)

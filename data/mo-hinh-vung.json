@@ -13,7 +13,7 @@
       {"id": "sy-heights", "ten": "Orchard Heights", "tep": "sy-heights.bin", "tam": [-753, 2041], "R": 95, "xa": 2300, "da": ["orchard-heights"], "boQua": ["orchard-heights"]},
       {"id": "sy-cao", "ten": "Orchard Hill", "tep": "sy-cao.bin", "tam": [-647, 1893], "R": 115, "xa": 2300, "da": ["orchard-hill"], "boQua": ["orchard-hill"]},
       {"id": "sy-grand", "ten": "Orchard Grand", "tep": "sy-grand.bin", "tam": [-544, 1744], "R": 100, "xa": 2300, "da": ["orchard-grand"], "boQua": ["orchard-grand"]},
-      {"id": "sy-oc", "ten": "Orchard Collection", "tep": "sy-oc.bin", "tam": [-1000, 2170], "R": 230, "xa": 2300, "da": ["orchard-collection"], "boQua": ["orchard-collection"]},
+      {"id": "sy-oc", "ten": "Orchard Collection", "tep": "sy-oc.bin", "tam": [-990, 2200], "R": 245, "xa": 2300, "da": ["orchard-collection"], "boQua": ["orchard-collection"]},
       {"id": "sy-thap", "ten": "The Orchard và Orchard Mansion", "tep": "sy-thap.bin", "tam": [-880, 1910], "R": 420, "xa": 2300, "da": ["the-orchard", "orchard-mansion"], "boQua": ["the-orchard", "orchard-mansion"]},
       {"id": "sora", "ten": "SORA gardens I, II, III", "tep": "sora.bin", "tam": [-475, 1925], "R": 185, "xa": 2300, "da": ["sora-1", "sora-2", "sora-3"], "boQua": ["sora-1", "sora-2", "sora-3"]},
       {"id": "sora-sc", "ten": "Trung tâm thương mại SORA gardens SC", "tep": "sora-sc.bin", "tam": [-565, 2160], "R": 130, "xa": 2300, "ct": ["aeon-sora"], "boQua": ["aeon-sora"]},

@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.170.0 · 29/12/2026 · Thành phố mới Bình Dương: Orchard Collection, Orchard Hill, vòng xoay A1
+
+- **Orchard Collection:** dựng lại 8 khối theo sơ đồ vị trí 108 căn mỗi tầng; cửa sổ, ban công theo bản vẽ từng mẫu căn. Có sân mây tầng 7 khối D, khung đỉnh mái lam gỗ, hai hồ bơi, ba vòng xoay đón khách, công viên phía Hùng Vương theo mặt bằng 50 tiện ích. Khối nhận chạm và tọa độ dự án sửa theo.
+- **Orchard Hill:** chỉnh mặt đứng theo phối cảnh: đầu hồi kem, hai đầu mặt dài xám đậm, thanh đứng vượt mái, nẹp xanh dưới ban công. Vị trí giữ nguyên, giữa Heights và Grand.
+- **Vòng xoay A1:** đặt lại theo sơ đồ công năng có thước tỷ lệ: trung tâm thương mại, nhà đa năng, hai nhà dịch vụ, 8 kiosk, cầu nối, hai nhánh đường nội bộ. Bỏ hai bể nước không có trong phối cảnh.
+- **Tuyến metro số 1:** đoạn qua A1 đi lệch đông nam tâm ga 18,5–25,6 m theo sơ đồ, chuyển dần về trục đường trong khoảng 430 m mỗi đầu (đoạn chuyển là ước tính).
+
 ## 2.169.0 · 29/12/2026 · Thành phố mới Bình Dương: The Nest, Nam Mekong Grand Plaza
 
 - **The Nest:** cửa sổ, ban công đặt theo bản vẽ từng mẫu căn, đủ 61 căn hai tháp ở tầng điển hình. Ống trắng, vòm đỉnh, hồ bơi tầng 25, sân vườn tầng 5, hai sân bóng rổ, công viên ven Bùi Thị Xuân theo phối cảnh và tổng mặt bằng.

@@ -1,57 +1,10 @@
-"""Sycamore: Orchard Collection, The Orchard va Orchard Mansion (Orchard Hill, Heights, Grand co tep rieng).
+"""Sycamore: The Orchard va Orchard Mansion (Orchard Collection, Hill, Heights, Grand co tep rieng).
 Hinh khoi theo phoi canh va tong mat bang cua chu dau tu, khop duong noi khu tren anh ve tinh.
-Cach dung: python3 sycamore.py oc|thap tep.bin"""
+Cach dung: python3 sycamore.py thap tep.bin"""
 from nha import *
 import sys,os
 HERE=os.path.dirname(os.path.abspath(__file__)); AI=sys.argv[1]; ra=sys.argv[2]; XO=52.9; g0=rad(XO)
 def mo(tam): M=MoHinh(tam); caycoi(M); return M,M.vl
-def oc():
-    """Orchard Collection: hai dai cong om vuon ho, theo mat bang trong tai lieu gioi thieu"""
-    M,vl=mo((-1000,W(2170))); rng=np.random.default_rng(3); H=3.4
-    # doi diem anh mat bang sang the gioi: hai moc (960,835)->(790,765), (88,1180)->(175,985) tren anh ve tinh 0,6 m
-    a=complex(960,835); b=complex(88,1180); A=complex(-1280+786*.6,1640+772*.6); B=complex(-1280+178*.6,1640+986*.6); k=(B-A)/(b-a); f=lambda p:(lambda z:(z.real,W(z.imag)))(A+k*(complex(*p)-a)); print('ty le',abs(k))
-    NAU=vl('nau','#5b4840'); NAUS=vl('nauSang','#8a6f60'); DONG=vl('dong','#b07a55'); KINH=vl('kinh','#3a464c',8); KS=vl('kinhSang','#b6b7af',8); LAN=vl('lanCan','#59605f',1); XT=vl('xamTrang','#cbbfae'); MAI=vl('maiDam','#46423f'); SAN=vl('sanMai','#6d6761'); HANG=vl('hang','#3f5a2a',6); CO=vl('co','#64803f',6); NUOC=vl('nuoc','#2a93a5',3); DA=vl('da','#b9ac9a',4); SHOP=vl('shop','#ffffff',5); TRANG=vl('trang','#ece7dc'); GACH=vl('gach','#9a6b50',4); CAT=vl('cat','#d9bd83',4)
-    o_ban(M,'cBan',3.4,H,NAU,KINH,XT,LAN,1.35,NAUS); o_ban(M,'cBanCay',3.4,H,NAU,KINH,XT,LAN,1.35,NAUS,HANG); o_cua(M,'cNau',3.4,H,NAU,KINH,NAUS,.55,gom=NAUS); o_cua(M,'cSang',3.4,H,XT,KINH,DONG,.55,gom=NAUS); o_kinh(M,'cSanh',3.4,H+.6,KS,DONG)
-    S=M.p('than')
-    dai=[[(893,882),(840,874),(780,872),(720,879),(660,892),(600,907),(552,923)],[(456,962),(400,1008),(350,1054),(300,1104),(255,1158),(218,1200)],[(842,1014),(780,1006),(720,1009),(660,1021),(600,1040),(545,1062),(492,1090),(441,1138),(395,1196),(365,1246),(340,1300)],[(150,1203),(150,1318),(262,1318)],[(892,860),(892,910)]]
-    W2=9.6; nhaa=[]
-    for i,d in enumerate(dai):
-        L=LineString([f(p) for p in d]); n=max(1,round(L.length/27)); 
-        if i==3: ph=[orient(L.buffer(W2-1,cap_style=2,join_style=2))]
-        elif i==4: continue
-        else:                                   # cat thanh tung khoi 27 m, xe nhip lui ra vao nhu mat bang
-            ph=[]
-            for j in range(n):
-                e0,e1=L.interpolate(j*L.length/n),L.interpolate((j+1)*L.length/n); dx,dy=e1.x-e0.x,e1.y-e0.y; q=math.hypot(dx,dy); nx,ny=-dy/q,dx/q; ch=(.9 if j%2 else -.9); ph.append(orient(Polygon([(e0.x+nx*(W2+ch),e0.y+ny*(W2+ch)),(e0.x-nx*(W2-ch),e0.y-ny*(W2-ch)),(e1.x-nx*(W2-ch),e1.y-ny*(W2-ch)),(e1.x+nx*(W2+ch),e1.y+ny*(W2+ch))])))
-        U=ops.unary_union(ph)
-        for j,p in enumerate(ph):
-            F=10; che=U.difference(p).buffer(-.4)
-            thap(M,p,0,1,4.0,lambda *a:'cSanh',3.4,che=che); 
-            thap(M,p,4.0,F-1,H,lambda i_,k,nk,ff,N,a,j=j:'cSang' if (k%4==0 and j%3==1) else 'cNau' if k%4==3 or k==0 else 'cBanCay' if (ff*3+k*5+j)%7==0 else 'cBan',3.4,SAN,NAU,che=che,vien_cao=1.3,goc=NAUS)
-            zt=4+(F-1)*H; r=p.minimum_rotated_rectangle.buffer(-2.6,join_style=2); 
-            if i==3: r=p.buffer(-3,join_style=2)
-            S.khoi(r,zt,zt+3.2,NAUS if j%2 else NAU,MAI); 
-            for A0,B0,q,an in canh(p,12): 
-                if not che.contains(Point((A0[0]+B0[0])/2+math.sin(an),(A0[1]+B0[1])/2-math.cos(an))): S.hop((A0[0]+B0[0])/2,(A0[1]+B0[1])/2,zt+3.4,q*.55,2.6,.4,DONG,an,day=True); [S.hop(A0[0]+(B0[0]-A0[0])*t,A0[1]+(B0[1]-A0[1])*t,zt,.4,.4,3.4,DONG,an) for t in(.24,.41,.59,.76)]
-            nhaa.append(p)
-    U=ops.unary_union(nhaa)
-    lo=Polygon([f(p) for p in((88,1178),(130,1168),(190,1140),(300,1005),(430,905),(560,845),(700,812),(800,812),(958,836),(808,1056),(700,1062),(610,1085),(520,1135),(455,1200),(405,1310),(385,1332),(105,1366))]); 
-    S.phang(lo.difference(U),.08,GACH); trong=Polygon([f(p) for p in((880,905),(780,905),(660,925),(560,960),(470,1005),(380,1080),(300,1160),(250,1230),(330,1240),(400,1150),(470,1085),(560,1030),(660,990),(780,975),(860,985))]).difference(U.buffer(1.5)); S.phang(trong,.12,CO)
-    for ps in([(610,955),(660,940),(720,925),(790,915),(800,935),(730,950),(660,970),(615,975)],[(320,1150),(360,1100),(420,1060),(450,1050),(440,1080),(380,1130),(340,1175)]): ho(M,Polygon([f(p) for p in ps]).buffer(3).buffer(-1.5).difference(U.buffer(3)),.12,TRANG,NUOC)
-    for p,r in(((524,997),9.5),((752,934),5),((845,950),8),((292,1240),12)): 
-        c=Point(f(p)); S.phang(c.buffer(r),.16,DA); S.khoi(c.buffer(r*.45),.1,.6,TRANG,HANG); M.dat('cay',c.x,c.y,.6,1,7)
-    rai_cay(M,trong,150,rng,(5,8.5),.1); hang_cay(M,LineString(lo.buffer(-2.5).exterior.coords),8,rng,(7,10),tranh=U.buffer(3))
-    c=f((500,940)); an=math.atan2(f((500,940))[1]-f((524,997))[1],f((500,940))[0]-f((524,997))[0]); S.hop(*c,0,21,11,5.5,KS,an); S.hop(*c,5.5,23,13,.7,DONG,an,day=True)
-    # cong vien phia Hung Vuong
-    vien=Polygon([(-838,W(2095)),(-800,W(2118)),(-905,W(2262)),(-985,W(2290)),(-1130,W(2305)),(-1168,W(2282)),(-1085,W(2260)),(-1040,W(2210)),(-985,W(2150)),(-905,W(2115))]).difference(lo.buffer(2)); S.phang(vien,.09,CO)
-    for ps in([(-850,2110),(-930,2160),(-1000,2215),(-1060,2280)],[(-930,2160),(-880,2215)],[(-1000,2215),(-960,2275)]):
-        l=LineString([(x,W(y)) for x,y in ps]); s=l.buffer(26).buffer(-24.2); S.phang(l.buffer(1.6).intersection(vien),.13,DA)
-    for x,y,r,m in((-905,2185,15,CAT),(-880,2160,8,GACH),(-965,2240,17,CO)): S.phang(Point(x,W(y)).buffer(r),.14,m)
-    ho(M,Point(-1010,W(2235)).buffer(11).union(Point(-1022,W(2243)).buffer(9)),.12,TRANG,NUOC)
-    G=[[(-868+u*9*math.cos(v*2)*1.0,W(2140)+u*8*math.sin(v*2),4.5-3.2*u+1.8*math.cos(v*6)*u) for v in np.linspace(0,math.pi,19)] for u in np.linspace(.05,1,6)]; S.luoi(G,TRANG)
-    rai_cay(M,vien.buffer(-2),190,rng,(5,9),.1,tranh=ops.unary_union([Point(x,W(y)).buffer(r+1) for x,y,r in((-905,2185,15),(-880,2160,8),(-965,2240,17),(-1012,2238,19),(-868,2140,9))]))
-    for k in range(40): p=lo.exterior.interpolate(rng.random(),normalized=True); M.dat('nguoi',p.x,p.y,.1,k,1,int(rng.integers(1,9)))
-    return M
 def thap_tang():
     """The Orchard (368 can) va Orchard Mansion: vi tri tung nen theo tong mat bang"""
     M,vl=mo((-880,W(1910))); rng=np.random.default_rng(3); D=json.load(open(os.path.join(HERE,'sycamore-lo.json')))
@@ -104,4 +57,4 @@ def thap_tang():
         p=vuon.geoms[j%len(vuon.geoms)].buffer(3).exterior.interpolate(rng.random(),normalized=True) if hasattr(vuon,'geoms') else Point(0,0)
         if lo1.contains(p) or lo2.contains(p): M.dat('xe',p.x,p.y,.1,g0+(0 if j%2 else math.pi/2),1,int(rng.integers(1,9)))
     return M
-{'oc':oc,'thap':thap_tang}[AI]().xuat(ra)
+{'thap':thap_tang}[AI]().xuat(ra)
