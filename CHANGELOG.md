@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.163.0 · 29/12/2026 · Thành phố mới Bình Dương: mô hình chi tiết theo phối cảnh, đợt 2
+
+- **Công trình mốc:** WTC Tower, WTC EXPO, tháp đôi Trung tâm hành chính và ga S2 (mô phỏng, chưa có thiết kế duyệt).
+- **Midori Park:** The Nest theo mặt bằng từng nhóm tầng, The Glory theo công trình thực tế, The Ten theo phối cảnh.
+- **Sycamore:** Orchard Heights, Orchard Hill, Orchard Grand, Orchard Collection, The Orchard và Orchard Mansion theo tổng mặt bằng và phối cảnh của chủ đầu tư. Ba cụm tháp xoay lại song song đường Hùng Vương.
+- **Metro:** cầu cạn phía tây nam ga S1 dời 6–8 m trong sai số số hóa để không đè lên lô đất.
+- **Khung vùng:** thêm bộ dựng nhà dùng chung `scripts/mo-hinh/nha.py`. Trình duyệt vẽ cụm gần trước, điện thoại tối đa 4 cụm cùng lúc.
+
 ## 2.162.0 · 29/12/2026 · Thành phố mới Bình Dương: mô hình chi tiết theo phối cảnh, đợt 1
 
 - **Nam Mekong Grand Plaza:** dựng lại hai tháp, vườn bậc thang, cầu nối tầng 20, khối đế thương mại và quảng trường nhạc nước theo phối cảnh và bảng màu của chủ đầu tư. Hai tháp dời khoảng 5 m cho khớp mặt bằng tiện ích tầng 2.

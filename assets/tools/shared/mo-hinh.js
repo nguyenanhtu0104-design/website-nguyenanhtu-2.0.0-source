@@ -87,7 +87,7 @@ window.natMoHinh = (() => {
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)r[j*4+i]=a[i][4+j];return r;};
   function tao({gl,W,mk,cum,duong,rev='',invalidate}){
     if(!window.DecompressionStream)return null;
-    const ds=cum.map(c=>({...c,x:c.tam[0],y:W(c.tam[1]),st:0})); let P,Pb,U={},Ub={},atlas,sm,fb,tex,khoa='',hoat=[];
+    const ds=cum.map(c=>({...c,x:c.tam[0],y:W(c.tam[1]),st:0})); let P,Pb,U={},Ub={},atlas,sm,fb,tex,khoa='',hoat=[],bongCum=[];
     const N=2048;
     function chuanBi(){
       P=mk(vs,fs);Pb=mk(vs,fsBong); for(const n of['vp','sm','goc','ti','ti0','vl','atlas','bong','sun','eye','dem','coBong','nhat']){U[n]=gl.getUniformLocation(P,n);Ub[n]=gl.getUniformLocation(Pb,n);}
@@ -113,7 +113,7 @@ window.natMoHinh = (() => {
             [[3,3,0],[4,1,6],[5,3,8],[6,1,14]].forEach(([i,n,f])=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.SHORT,false,16,f);gl.vertexAttribDivisor(i,1);});}
           gl.bindVertexArray(null); return {...p,vao,kieu:p.w===4?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT};
         });
-        c.st=2;khoa='';invalidate();
+        c.tg=h.phan.reduce((s,p)=>s+p.ni/3*(p.nt||1),0);c.st=2;khoa='';invalidate();
       }catch(e){c.st=3;console.warn('Mô hình',c.id,e.message);}
     }
     function ve(u,list,gan,trong,vua=true){
@@ -142,19 +142,29 @@ window.natMoHinh = (() => {
       // Danh sách phần khối cũ cần ẩn vì mô hình chi tiết đã sẵn sàng
       hien(C,cho){
         hoat=[]; if(!cho)return hoat;
+        // Gần tâm nhìn trước. Giới hạn số cụm và số tam giác để máy nhỏ không phải vẽ cả vùng cùng lúc.
+        const nho=matchMedia('(pointer:coarse)').matches||innerWidth<820,tran=nho?6e5:16e5,gan=[]; let tg=0;
         for(const c of ds){
           const d=Math.hypot(C.tx-c.x,C.ty-c.y);
           if(d>C.dist*1.1+c.R+120 || C.dist>c.xa)continue;
-          if(c.st===0){if(!P)chuanBi();nap(c);}
-          if(c.st===2)hoat.push(c);
+          gan.push([Math.max(0,d-c.R)+d*.01,c]);
         }
+        gan.sort((p,q)=>p[0]-q[0]); if(nho)gan.length=Math.min(gan.length,4);
+        for(const [,c] of gan){
+          if(c.st===0){if(!P)chuanBi();nap(c);}
+          if(c.st!==2)continue;
+          tg+=c.tg; if(hoat.length&&tg>tran)break;
+          hoat.push(c);
+        }
+        // Bóng đổ chỉ tính cho các cụm quanh tâm nhìn, để bóng vẫn nét khi vùng có nhiều cụm.
+        bongCum=hoat.filter((c,i)=>!i||Math.hypot(C.tx-c.x,C.ty-c.y)-c.R<Math.max(120,Math.min(C.dist*.7,520)));
         return hoat;
       },
       xong:id=>hoat.some(c=>c.id===id),
       draw(vp,eye,sun,dem,C,nhe){
         if(!hoat.length)return;
         const s=[...sun];if(s[2]<.2)s[2]=.2;const q=Math.hypot(...s);s.forEach((v,i)=>s[i]=v/q);
-        const ids=hoat.map(c=>c.id).join(),k=ids+s.map(v=>v.toFixed(2)); if(k!==khoa && dem<.95 && (!nhe||!khoa.startsWith(ids))){veBong(hoat,s);khoa=k;}
+        const k=bongCum.map(c=>c.id).join()+s.map(v=>v.toFixed(2)); if(k!==khoa && dem<.95 && (!nhe||!khoa)){veBong(bongCum,s);khoa=k;}
         gl.useProgram(P);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas);
         gl.uniform1i(U.atlas,0);gl.uniform1i(U.bong,1);gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform3fv(U.eye,eye);gl.uniform3fv(U.sun,s);gl.uniform1f(U.dem,dem);gl.uniform1f(U.coBong,sm?1:0);if(sm)gl.uniformMatrix4fv(U.sm,false,sm);
         gl.uniform1f(U.nhat,1);ve(U,hoat,C.dist<620&&!nhe,false,C.dist<1000&&!nhe);

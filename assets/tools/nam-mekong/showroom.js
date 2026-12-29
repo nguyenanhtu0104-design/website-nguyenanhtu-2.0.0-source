@@ -976,6 +976,7 @@ function inCart(k) { return state.cart.some(c => c.k === k); }
 // Mô hình chi tiết của vùng (shared/mo-hinh.js). Khối đơn giản vẫn giữ để chọn căn, cắt tầng và đổ bóng lên nền.
 let moHinh = null, moHinhDang = [], moHinhKhoa = '';
 const moHinhThay = (c, t) => c.zone?.includes(t.zone) && !t.can && !t.loMH ||
+  t.ct && c.ct?.includes(t.ct) || t.da && c.da?.includes(t.da) ||
   c.ga && t.zone === 'metro' && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.ga;
 function capNhatMoHinh() {
   if (!window.SB_MO_HINH || !window.natMoHinh) return;

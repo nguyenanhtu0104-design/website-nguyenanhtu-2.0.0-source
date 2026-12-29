@@ -275,6 +275,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-29 — **2.163.0** Đợt 2 vùng chuẩn. Tổng mặt bằng của chủ đầu tư được nắn lên ảnh vệ tinh bằng đường nội khu hiện hữu, sai số ghi lại; bản vẽ môi giới và phối cảnh chủ đầu tư vênh nhau thì theo phối cảnh chủ đầu tư (thứ tự ba cụm tháp Sycamore). Tài liệu đào tạo nội bộ chỉ dùng để xem hình khối, không đăng ảnh, giá, tỷ lệ bán.
 - 2026-12-29 — **2.162.0** Tú chốt: từ nay làm sa bàn theo **vùng** gồm nhiều dự án; Thành phố mới Bình Dương là chuẩn. Nền giữ ảnh vệ tinh; dự án và công trình Tú chỉ định phải đúng phối cảnh về kiến trúc và cảnh quan. Xem §19.1.
 - 2026-12-28 — **2.158.0** Khu đô thị bán theo từng phân khu: sa bàn chỉ dựng phân khu có mặt bằng phân lô. Văn bản đủ điều kiện bán phải đối chiếu đúng phân khu, không lấy văn bản của phân khu khác. Phương án thanh toán chưa có tỷ lệ từng đợt thì ghi trong bài, không đưa vào bản tính.
 - 2026-12-27 — **2.157.0** Hồ sơ “Celesta” trên MY ERA là Celesta Gold, không dựng hai lần. Trang khu đô thị dẫn sang công cụ của phân khu đang bán.
@@ -583,6 +584,8 @@ Blanca City là bản mẫu. Dự án sau sao chép khung `assets/tools/casa-bla
 - **Định vị trước, trang trí sau:** chân công trình khớp ranh thửa hoặc ảnh vệ tinh, tầng cao theo mặt bằng tầng.
 - Không chép mô hình của trang khác. Phần chưa có thiết kế được duyệt ghi rõ là phương án hoặc mô phỏng.
 - Lớp chi tiết không được làm mất chọn căn, bóc tầng, nắng, bát trạch. Máy yếu phải còn khối đơn giản.
+- Dời khối chi tiết thì sửa cả khối đơn giản (`kienTruc` trong `du-an-nen.json`), vì khối đơn giản nhận lượt chạm và hiện trên máy yếu.
+- Cả vùng không quá 1,6 triệu tam giác cùng lúc, điện thoại 600 nghìn và 4 cụm (`mo-hinh.js` tự lo).
 - Cách dựng và giới hạn dung lượng: `scripts/mo-hinh/README.md`.
 
 ## 20. Tra soát nhà đất (Tú giao 01/12/2026, khung RELI tinh gọn)

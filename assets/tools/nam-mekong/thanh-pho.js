@@ -28,7 +28,8 @@ window.natCity = (() => {
         dinh.map(([u,v])=>[cx+u-480,540-cy+v-270]),
         {...item,z0:height(tu-1),z:height(den),col:tu<5?stone:wall,name:ten}));
     }
-    const out=d.kienTruc.map(([x,y,w,h,a,z0,z])=>({...item,x,y,w,h,z0,z,rot:rad(a),col:z0===0&&z<20?stone:wall}));
+    const out=d.kienTruc.map(([x,y,w,h,a,z0,z],index)=>({...item,x,y,w,h,z0,z,rot:rad(a),
+      ...(d.nhaThap?{col:d.id==='orchard-mansion'?bronze:cream,house:true,index}:{col:z0===0&&z<20?stone:wall})}));
     if (d.day) {
       const villa=d.id==='orchard-mansion', orchard=d.id==='the-orchard';
       for(const [x,y,len,angle] of d.day) {
@@ -309,9 +310,9 @@ window.natCity = (() => {
         }
         return;
       }
-      if(d.day){
+      if(d.day||d.nhaThap){
         for(const t of items)house(atBox(t),t.w,t.h,t.z,k,t.index);
-        for(const [x,y,w,a] of d.day){
+        for(const [x,y,w,a] of d.day||[]){
           const row=frame(x,W(y),rad(a));row(0,-8,.06,w,2,.1,stone);
           row.line(Math.floor(w/14),-w/2+6,-9,14,0,.1,2.1);
         }
@@ -591,7 +592,7 @@ window.natCity = (() => {
     function add(id,x,y,range,create){
       chunks.push({id,x,y:W(y),range,create});
     }
-    for(const d of projects)add(d.id,...d.tam,d.day?600:720,()=>project(d,groups.get(d.id)||[]));
+    for(const d of projects)add(d.id,...d.tam,d.day||d.nhaThap?600:720,()=>project(d,groups.get(d.id)||[]));
     for(const d of landmarks)add(d.id,...d.tam,d.id==='aeon-canary'?940:800,()=>landmark(d,groups.get(d.id)||[]));
     for(const id of ['g1','g2'])add(id,...sites[id].tam,745,()=>mekong(id));
     if(metro?.vongXoay)add('a1',...metro.vongXoay.tam,1050,station);

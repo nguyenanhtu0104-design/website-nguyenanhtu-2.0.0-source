@@ -1,9 +1,18 @@
 {
-  "ghiChu": "Mô hình chi tiết theo vùng. Khóa là thư mục sa bàn. tam: tọa độ sa bàn (x Đông, y Nam, mét); R: bán kính cụm; xa: độ xa tối đa còn hiện; zone, ga, boQua: khối đơn giản được thay khi mô hình đã tải. Tệp .bin dựng bằng scripts/mo-hinh/.",
+  "ghiChu": "Mô hình chi tiết theo vùng. Khóa là thư mục sa bàn. tam: tọa độ sa bàn (x Đông, y Nam, mét); R: bán kính cụm; xa: độ xa tối đa còn hiện; zone, ga, ct, da, boQua: khối đơn giản được thay khi mô hình đã tải (ct là mã công trình, da là mã dự án). Tệp .bin dựng bằng scripts/mo-hinh/.",
   "nam-mekong": {
     "cum": [
       {"id": "nmk", "ten": "Nam Mekong Grand Plaza", "tep": "nmk.bin", "tam": [478, 275], "R": 80, "xa": 2300, "zone": ["g1", "g2"], "boQua": ["g1", "g2"]},
-      {"id": "a1", "ten": "Vòng xoay A1 và ga S1", "tep": "a1.bin", "tam": [434.11, 499.36], "R": 165, "xa": 2300, "ga": 212, "boQua": ["a1"]}
+      {"id": "a1", "ten": "Vòng xoay A1 và ga S1", "tep": "a1.bin", "tam": [434.11, 499.36], "R": 165, "xa": 2300, "ga": 212, "boQua": ["a1"]},
+      {"id": "wtc", "ten": "WTC Tower và WTC EXPO", "tep": "wtc.bin", "tam": [345, 790], "R": 175, "xa": 2300, "ct": ["wtc", "expo"], "boQua": ["wtc", "expo"]},
+      {"id": "hanh-chinh", "ten": "Tháp đôi Trung tâm hành chính", "tep": "hanh-chinh.bin", "tam": [-178, 890], "R": 125, "xa": 2300, "ct": ["hanh-chinh"], "boQua": ["hanh-chinh"]},
+      {"id": "ga-s2", "ten": "Ga S2", "tep": "ga-s2.bin", "tam": [-391.73, 1608.72], "R": 95, "xa": 2000, "ga": 80},
+      {"id": "nest", "ten": "Midori Park The Nest", "tep": "nest.bin", "tam": [-281.6, -501.6], "R": 95, "xa": 2300, "da": ["the-nest"], "boQua": ["the-nest"]},
+      {"id": "glory", "ten": "Midori Park The Glory", "tep": "glory.bin", "tam": [-252.3, -667.2], "R": 105, "xa": 2300, "da": ["the-glory"], "boQua": ["the-glory"]},
+      {"id": "ten", "ten": "Midori Park The Ten", "tep": "ten.bin", "tam": [-485.6, -439.1], "R": 120, "xa": 2300, "da": ["the-ten"], "boQua": ["the-ten"]},
+      {"id": "sy-cao", "ten": "Orchard Heights, Orchard Hill, Orchard Grand", "tep": "sy-cao.bin", "tam": [-645, 1897], "R": 250, "xa": 2300, "da": ["orchard-heights", "orchard-hill", "orchard-grand"], "boQua": ["orchard-heights", "orchard-hill", "orchard-grand"]},
+      {"id": "sy-oc", "ten": "Orchard Collection", "tep": "sy-oc.bin", "tam": [-1000, 2170], "R": 230, "xa": 2300, "da": ["orchard-collection"], "boQua": ["orchard-collection"]},
+      {"id": "sy-thap", "ten": "The Orchard và Orchard Mansion", "tep": "sy-thap.bin", "tam": [-880, 1910], "R": 420, "xa": 2300, "da": ["the-orchard", "orchard-mansion"], "boQua": ["the-orchard", "orchard-mansion"]}
     ]
   }
 }
