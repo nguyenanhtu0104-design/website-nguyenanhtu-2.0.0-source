@@ -25,7 +25,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  const pane=map.createPane('natRegions');pane.style.zIndex=355;
  const pen=L.svg({pane:'natRegions'});
  let cards={},points=[],active=[],regions,loading;
- const read=async file=>{const r=await fetch(file+'.json?v=2.135.0');if(!r.ok)throw Error(file);return r.json()};
+ const read=async file=>{const r=await fetch(file+'.json?v=2.164.0');if(!r.ok)throw Error(file);return r.json()};
  function cover(id){
   const c=cards[id];return c?'<a href="/cam-nang/'+esc(id)+'/"><img class="nat-cover" src="'+esc(c.image)+'" alt="'+esc(c.caption+' · '+c.name)+'"></a><small>'+esc(c.caption)+'</small>':'';
  }

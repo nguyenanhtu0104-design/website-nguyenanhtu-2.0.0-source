@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.164.0 · 29/12/2026 · Bài Khu Kinh Tế Đặc Biệt Long Thành, bổ sung Đại Phước 2
+
+- **Bài mới CH.02** `khu-kinh-te-dac-biet-long-thanh` (Tú giao đăng 29/12/2026): khung Ranh – Quyền – Nhịp, bốn phân khu đã duyệt, bốn mảng chức năng, hỏi đáp, nút mở lớp ranh trên Maps. Ranh ghi là dự kiến, chờ quyết định công nhận.
+- **Maps, Đại Phước 2 (QĐ 4410):** thêm năm tiểu khu, cơ cấu đất, kết nối. Giữ tờ sử dụng đất xã đăng ngày 20/11/2026. Bản lấy ý kiến tháng 10/2026 chia lô khác nên không dùng.
+- **Đảo Đại Phước:** thêm cơ cấu đất ở, liên kết bản vẽ và bài đặc khu.
+
 ## 2.163.0 · 29/12/2026 · Thành phố mới Bình Dương: mô hình chi tiết theo phối cảnh, đợt 2
 
 - **Công trình mốc:** WTC Tower, WTC EXPO, tháp đôi Trung tâm hành chính và ga S2 (mô phỏng, chưa có thiết kế duyệt).

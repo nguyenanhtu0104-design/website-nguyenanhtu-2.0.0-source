@@ -841,12 +841,13 @@
     "thumbnail": "dao-ty-phu-dai-phuoc/01",
     "heroImage": "dao-ty-phu-dai-phuoc/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-27",
+    "updatedDate": "2026-12-29",
     "author": "nguyen-anh-tu",
     "content": "content/articles/dao-ty-phu-dai-phuoc.html",
     "relatedArticles": [
       "swan-bay",
-      "elyse-island"
+      "elyse-island",
+      "khu-kinh-te-dac-biet-long-thanh"
     ],
     "seoTitle": "Đảo Đại Phước Nhơn Trạch: Quy Hoạch, Dự Án 2026",
     "seoDescription": "Đảo Đại Phước, xã Đại Phước, TP Đồng Nai: quy hoạch phân khu 1/2.000 đã duyệt, cầu Nhơn Trạch, cầu Cát Lái và các dự án trên đảo.",
@@ -3868,7 +3869,7 @@
     "thumbnail": null,
     "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-12",
+    "updatedDate": "2026-12-29",
     "author": "nguyen-anh-tu",
     "content": "content/articles/chien-luoc-quy-hoach.html",
     "relatedArticles": [
@@ -9750,5 +9751,41 @@
     "accent": "#4aaa7f",
     "searchKeywords": "Bến Lức Tây Ninh Long An Mỹ Yên Bình Đức Thạnh Lợi Lương Hòa Waterpoint Nam Long Thanh Phú Centre Point BIM Land Eco Retreat Ecopark sông Vàm Cỏ Đông Vành đai 3 4",
     "legacy": null
+  },
+  {
+    "id": "khu_kinh_te_dac_biet_long_thanh",
+    "slug": "khu-kinh-te-dac-biet-long-thanh",
+    "status": "published",
+    "title": "Khu Kinh Tế Đặc Biệt Long Thành",
+    "subtitle": "Ranh · Quyền · Nhịp · hơn 918 km² quanh sân bay",
+    "icon": "✈️",
+    "category": "chien-luoc-quy-hoach",
+    "parent": "chien-luoc-quy-hoach",
+    "tags": [
+      "chien-luoc-quy-hoach",
+      "chien-luoc-quy-hoach"
+    ],
+    "description": "Khu kinh tế đặc biệt Long Thành hơn 918 km² gồm những xã nào, ai được ưu đãi, lộ trình ra sao và cách đọc một lô đất trong hay ngoài ranh.",
+    "thumbnail": "khu-kinh-te-dac-biet-long-thanh/01",
+    "heroImage": "khu-kinh-te-dac-biet-long-thanh/01",
+    "publishedDate": "2026-12-29",
+    "updatedDate": "2026-12-29",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/khu-kinh-te-dac-biet-long-thanh.html",
+    "relatedArticles": [
+      "luat-phat-trien-do-thi-2026",
+      "dao-ty-phu-dai-phuoc",
+      "vung-ve-tinh-san-bay-long-thanh",
+      "quy-hoach-100-nam-tp-hcm",
+      "chien-luoc-quy-hoach"
+    ],
+    "seoTitle": "Khu Kinh Tế Đặc Biệt Long Thành: Ranh, Ưu Đãi, Lộ Trình",
+    "seoDescription": "Khu kinh tế đặc biệt Long Thành hơn 918 km² gồm những xã nào, ai được ưu đãi, lộ trình ra sao và cách đọc một lô đất trong hay ngoài ranh.",
+    "ogImage": "assets/images/og/khu-kinh-te-dac-biet-long-thanh.jpg",
+    "section": "🗺️ Chiến Lược & Quy Hoạch",
+    "accent": "#4aaa7f",
+    "searchKeywords": "khu kinh tế đặc biệt Long Thành đặc khu Đồng Nai phường Long Thành mới Nhơn Trạch mới Đại Phước 2 Phước An 1 Long Phước Phước Thái Xuân Quế Xuân Đường An Phước sân bay Long Thành khu thương mại tự do logistics tài chính hàng không Kết luận 138 Nghị quyết 79 Luật Phát triển đô thị 2026",
+    "legacy": null,
+    "faqLd": true
   }
 ]
