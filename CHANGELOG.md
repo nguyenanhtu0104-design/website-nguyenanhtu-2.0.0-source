@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.166.0 · 29/12/2026 · Maps: lớp Kinh tế tầm thấp TP.HCM
+
+- **Tú giao:** đưa sơ đồ vùng kinh tế tầm thấp vào Maps, có nút mở và ghi chú.
+- Nút "Kinh tế tầm thấp" trong tab Quy hoạch, TP.HCM: 17 vùng, 5 nhóm (logistics; giải trí, du lịch; an ninh, dịch vụ đô thị; vận chuyển hành khách; y tế, cứu trợ), bật tắt từng nhóm, nhấn vùng xem ghi chú, có trong ô tìm kiếm, liên kết riêng `#k=A1` và `#k=tat-ca`.
+- Ranh số hóa từ sơ đồ Tú gửi, căn theo tờ 16, lệch khoảng 100–200 m. Công việc, mức ưu tiên, độ cao theo tờ 25 (QĐ 7308). Tờ 25 không vẽ vị trí vùng nên lớp ghi rõ ranh chưa đối chiếu được với văn bản kèm số.
+- Dữ liệu `kinh-te-tam-thap.json`, mã `kinh-te-tam-thap.js`.
+
 ## 2.165.0 · 29/12/2026 · Chú giải loại đất cho bản vẽ quy hoạch
 
 - **Tú giao:** cần ghi chú cho các quỹ đất quy hoạch.

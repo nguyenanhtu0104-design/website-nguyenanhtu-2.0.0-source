@@ -16,7 +16,7 @@ window.natLayers=function({map,esc,PO,closeSide,showTab,nearHtml,linkBtn,measuri
  book('HCM');
  for(const b of places)b.onclick=()=>{
   if(b.getAttribute('aria-pressed')==='true')return;
-  for(const id of ['t-on','h-on']){
+  for(const id of ['t-on','h-on','k-on']){
    const box=document.getElementById(id);if(box.checked)box.click();
   }
   natSheets.off();

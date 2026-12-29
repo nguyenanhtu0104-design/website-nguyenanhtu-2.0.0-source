@@ -35,14 +35,20 @@ window.NAT_CHU_GIAI={"dai-phuoc-2":{"mau":"dai-phuoc-2","nhom":[["Để ở",[[0
  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const o=(m,i)=>typeof i==='string'?'<i style="background:'+i+'"></i>':'<i style="background:url(quy-hoach/ky-hieu/mau-'+m+'.webp) 0 -'+i*22+'px/44px auto"></i>';
  // s: bản vẽ đang bật (danh mục BAN_VE) hoặc null
+ let to=null,phu=null;
+ // Lớp chuyên đề (kinh tế tầm thấp) dùng chung khung khi không có bản vẽ nào bật: {ten, html}
+ window.natChuGiaiLop=p=>{phu=p;if(!to)window.natChuGiai(null)};
+ const khung=(ten,than)=>{
+  box.innerHTML='<details><summary>'+ten+'</summary><div class="cgB">'+than+'</div></details>';
+  const d=box.firstChild;d.open=mo??!nho();d.ontoggle=()=>{mo=d.open};
+  if(window.L)L.DomEvent.disableScrollPropagation(box);
+ };
  window.natChuGiai=s=>{
-  box.hidden=!s;if(!s)return;
+  to=s;box.hidden=!s&&!phu;if(!s){if(phu)khung(phu.ten,phu.html);return}
   const c=NAT_CHU_GIAI[s.id],cu=document.querySelector('[data-bv-note][data-id="'+s.id+'"] .qhleg');
   const than=c?c.nhom.map(([t,L])=>'<h4>'+t+'</h4>'+L.map(([i,ten,ha,g])=>'<div class="cgR">'+o(c.mau,i)+'<span>'+esc(ten)+(ha?' <b>'+esc(ha)+'</b>':'')+(g?'<small>'+esc(g)+'</small>':'')+'</span></div>').join('')).join('')+'<p>Đơn vị ở: phục vụ cư dân trong khu. Đô thị: phục vụ cả khu vực.</p>'
    :cu?cu.outerHTML:s.key?'<img loading="lazy" src="quy-hoach/ky-hieu/'+s.key+'.webp" alt="Bảng ký hiệu của bản vẽ '+esc(s.name)+'">':'';
   if(!than){box.hidden=true;return}
-  box.innerHTML='<details><summary>'+(c?'Chú giải loại đất':'Chú giải bản vẽ')+'</summary><div class="cgB">'+than+'</div></details>';
-  const d=box.firstChild;d.open=mo??!nho();d.ontoggle=()=>{mo=d.open};
-  if(window.L)L.DomEvent.disableScrollPropagation(box);
+  khung(c?'Chú giải loại đất':'Chú giải bản vẽ',than);
  };
 })();
