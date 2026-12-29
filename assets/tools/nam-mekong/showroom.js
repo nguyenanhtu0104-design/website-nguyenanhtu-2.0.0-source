@@ -585,10 +585,10 @@ const VS = `#version 300 es
 precision highp float; precision highp int;
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm;
 layout(location=2) in vec4 iBox; layout(location=3) in vec4 iZ; layout(location=4) in vec4 iCol; layout(location=5) in vec2 iSt;
-uniform mat4 uVP; uniform int uPass; uniform vec2 uShadow; uniform float uUnits; uniform float uCut; uniform float uCutNhom; uniform int uBao;
+uniform mat4 uVP; uniform int uPass; uniform vec2 uShadow; uniform float uUnits; uniform float uCut; uniform float uCutNhom; uniform float uAn; uniform int uBao;
 out vec2 vFront; out vec2 vStorey; out vec3 vN; out vec3 vCol; out float vH; out float vSt; out float vId; out vec3 vW; out float vMau;
 void main(){
-  if(iSt.x<-.5){gl_Position=vec4(2.,2.,2.,1.);return;}
+  if(iSt.x<-.5 && (iSt.x>-1.5 || uAn>.5 && uPass!=2)){gl_Position=vec4(2.,2.,2.,1.);return;}
   vStorey=iBox.zw;
   vFront=vec2(.5+dot(aPos.xy,vec2(-aNrm.y,aNrm.x)),abs(aNrm.y)*iBox.z+abs(aNrm.x)*iBox.w);
   // Negative width marks custom footprints. Only draw them in the polygon pass.
@@ -923,7 +923,7 @@ function initGL(plan) {
   gl.samplerParameteri(movingMapSampler,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
   gl.samplerParameteri(movingMapSampler,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   if (clad) bindFacade=window.natProject.surfaces(gl,prog,donVi,()=>{dirty=true;});
-  for (const k of ['uVP', 'uPass', 'uShadow', 'uPick', 'uEye', 'uFog', 'uUnits', 'uSun', 'uNight', 'uCut', 'uCutNhom', 'uTang', 'uBao']) U_[k] = gl.getUniformLocation(prog, k);
+  for (const k of ['uVP', 'uPass', 'uShadow', 'uPick', 'uEye', 'uFog', 'uUnits', 'uSun', 'uNight', 'uCut', 'uCutNhom', 'uAn', 'uTang', 'uBao']) U_[k] = gl.getUniformLocation(prog, k);
   for (const k of ['uVP', 'uFog', 'uTex', 'uOrigin', 'uSize', 'uPad', 'uRot', 'uMask', 'uDim', 'uAlpha', 'uNight', 'uFeather', 'uZ', 'uId', 'uSt']) U_['g_' + k] = gl.getUniformLocation(gprog, k);
   nInst = U.length + TOWERS.length;
   stat = gl.createBuffer(); dyn = gl.createBuffer();
@@ -973,6 +973,17 @@ function uploadStatic() {
   pickDirty = true; dirty = true;
 }
 function inCart(k) { return state.cart.some(c => c.k === k); }
+// Mô hình chi tiết của vùng (shared/mo-hinh.js). Khối đơn giản vẫn giữ để chọn căn, cắt tầng và đổ bóng lên nền.
+let moHinh = null, moHinhDang = [], moHinhKhoa = '';
+const moHinhThay = (c, t) => c.zone?.includes(t.zone) && !t.can && !t.loMH ||
+  c.ga && t.zone === 'metro' && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.ga;
+function capNhatMoHinh() {
+  if (!window.SB_MO_HINH || !window.natMoHinh) return;
+  moHinh ||= window.natMoHinh.tao({ gl, W, mk, cum: window.SB_MO_HINH.cum, duong: window.SB_MO_HINH.duong, rev: window.SB_MO_HINH.rev, invalidate: () => { dirty = true; } }) || { hien: () => [], xong: () => false, draw() {} };
+  const cho = state.blocks && !state.mb && !state.de && !state.cut && !vtBat() && !region?.plane && state.base !== 'plan' && state.mode !== 'status' && natQuality !== 'low' && !navigator.connection?.saveData;
+  const ds = moHinh.hien(C, cho), khoa = ds.map(c => c.id).join();
+  if (khoa !== moHinhKhoa) { moHinhKhoa = khoa; moHinhDang = ds.slice(); refreshStates(); }
+}
 function refreshStates() {
   if (!gl || !dyn) return;
   const a = new Float32Array(nInst * 2);
@@ -986,6 +997,7 @@ function refreshStates() {
         (z==='duan' && state.daSel && item.da!==state.daSel && !item.step))) {
       a[i*2]=-1; a[i*2+1]=i+1; continue;
     }
+    if (item && moHinhDang.some(c => moHinhThay(c, item))) { a[i*2]=-2; a[i*2+1]=i+1; continue; }
     const out = state.zone !== 'all' && z !== state.zone && z !== 'metro' && z !== 'congtrinh' && z !== 'duan' || (z === 'casa' && state.type >= 0 && U[i].t !== state.type);
     let lech = false;
     if (state.market !== 'all' && i < U.length && hasInv()) {
@@ -1038,13 +1050,22 @@ function viewProj() {
 }
 let lastVP = null;
 const FOG = [.086, .106, .094];
+let veTroi = null;
 function drawScene(pick) {
+  if (!pick) capNhatMoHinh();
+  if (window.SB_MO_HINH) { // Sương xa sáng màu trời khi nhìn ngang, giữ tối khi nhìn toàn vùng từ trên cao để khối không ngả xanh.
+    const k = (1 - nightLevel()) * Math.min(1, Math.max(0, (.95 - C.pitch) / .15, (3000 - C.dist) / 800)); [.086 + .60 * k, .106 + .65 * k, .114 + .69 * k].forEach((v, i) => { FOG[i] = v; }); }
   const { vp, eye } = viewProj(); lastVP = vp;
   gl.viewport(0, 0, canvas.width, canvas.height);
   gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
   if (pick) { gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); }
   else {
     gl.clearColor(...FOG, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    if (window.SB_MO_HINH && window.natMoHinh && state.base !== 'plan' && C.pitch < .9) {
+      const sn = previewLight() ? {az:142,el:48} : SUN || { az: 135, el: 50 }, hz = geo.dir(sn.az), e = rad(sn.el);
+      veTroi ||= window.natMoHinh.troi(gl, mk);
+      veTroi(window.natMoHinh.nghich(vp), FOG, nightLevel(), [hz[0]*Math.cos(e), hz[1]*Math.cos(e), Math.sin(e)]);
+    }
     const fastMap=natDragging && !sharedRegion && natQuality!=='high';
     if(fastMap)gl.bindSampler(0,movingMapSampler);
     drawGround(vp);
@@ -1056,7 +1077,7 @@ function drawScene(pick) {
     natQuality!=='low' && (window.natProject.slots<=10 || C.dist<1250));
   gl.uniformMatrix4fv(U_.uVP, false, vp); gl.uniform3fv(U_.uEye, eye); gl.uniform3fv(U_.uFog, FOG);
   gl.uniform1f(U_.uUnits, U.length + .5); gl.uniform1f(U_.uCut, catHienTai()); gl.uniform1f(U_.uCutNhom, region?.plane ? region.plane.group : vtBat() ? NHOM['vtb:' + VTB.da] : state.mb ? NHOM[state.mb.khu] : state.de ? 3 : 0);
-  gl.uniform2f(U_.uTang, donVi(CAO_TANG), donVi(SO_TANG_DE * CAO_DE)); gl.uniform1i(U_.uPick, pick ? 1 : 0);
+  gl.uniform2f(U_.uTang, donVi(CAO_TANG), donVi(SO_TANG_DE * CAO_DE)); gl.uniform1i(U_.uPick, pick ? 1 : 0); gl.uniform1f(U_.uAn, pick ? 0 : 1);
   const sun = previewLight() ? {az:142,el:48} : SUN || { az: 135, el: 50 };
   const hz = geo.dir(sun.az), el = Math.max(sun.el, 4), tan = Math.tan(rad(el));
   const len = Math.min(2.6, 1 / tan);
@@ -1088,12 +1109,13 @@ function drawScene(pick) {
     veBao(false);
     gl.uniform1i(U_.uPass, 1); gl.bindVertexArray(roofVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, roofVAO.n, U.length);
   }
+  if (moHinhDang.length && !pick) moHinh.draw(vp, eye, [hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))], nightLevel(), C, natBusy || natDragging);
   if (cityRenderer && !pick && !natBusy && !(coarseScreen && natDragging) && state.blocks && !state.mb && !state.de && !state.cut &&
       state.base!=='plan' && state.mode!=='status') {
     cityRenderer.draw(vp,eye,[hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))],nightLevel(),C,
-      ['g1','g2'].includes(state.zone)?state.zone:null,natDragging||natBusy,natQuality==='low');
+      ['g1','g2'].includes(state.zone)?state.zone:null,natDragging||natBusy,natQuality==='low',id=>moHinhDang.some(c=>c.boQua?.includes(id)));
   }
-  if (!pick && window.natPlaza && !DA && !VUNG && METRO && !state.mb && !state.de &&
+  if (!pick && window.natPlaza && !moHinh?.xong('a1') && !DA && !VUNG && METRO && !state.mb && !state.de &&
       state.blocks && !state.cut && !natBusy && natQuality!=='low' && C.dist<1500 && state.base!=='plan' &&
       Math.hypot(C.tx-461,C.ty-W(365)) < C.dist+250) {
     drawPlaza ||= window.natPlaza(gl,mk,METRO,W);
@@ -1338,7 +1360,7 @@ function buildRanh() {
   gl.bindVertexArray(null); dirty = true;
 }
 function drawRanh(vp) {
-  if (!ranhVAO || !state.ranh) return;
+  if (!ranhVAO || !state.ranh || moHinhDang.some(c => c.zone)) return;
   gl.useProgram(lprog); gl.uniformMatrix4fv(U_.l_uVP, false, vp);
   gl.uniform4f(U_.l_uCol, .93, .78, .36, .95);
   gl.bindVertexArray(ranhVAO); gl.disable(gl.DEPTH_TEST);

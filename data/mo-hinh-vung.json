@@ -1,0 +1,9 @@
+{
+  "ghiChu": "Mô hình chi tiết theo vùng. Khóa là thư mục sa bàn. tam: tọa độ sa bàn (x Đông, y Nam, mét); R: bán kính cụm; xa: độ xa tối đa còn hiện; zone, ga, boQua: khối đơn giản được thay khi mô hình đã tải. Tệp .bin dựng bằng scripts/mo-hinh/.",
+  "nam-mekong": {
+    "cum": [
+      {"id": "nmk", "ten": "Nam Mekong Grand Plaza", "tep": "nmk.bin", "tam": [478, 275], "R": 80, "xa": 2300, "zone": ["g1", "g2"], "boQua": ["g1", "g2"]},
+      {"id": "a1", "ten": "Vòng xoay A1 và ga S1", "tep": "a1.bin", "tam": [434.11, 499.36], "R": 165, "xa": 2300, "ga": 212, "boQua": ["a1"]}
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+# Mô hình chi tiết cho sa bàn vùng
+
+Chuẩn đầu tiên: Thành phố mới Bình Dương (2.162.0). Nền luôn là ảnh vệ tinh; chỉ công trình Tú chỉ định mới dựng chi tiết.
+
+- `bo.py`: bộ dựng chung. Vật liệu, khối, mái, ống, tường kính, cây, dừa, người, xe, đèn, dù. Vùng nào cũng dùng lại.
+- `atlas.py`: bảng hình chung `assets/tools/shared/mo-hinh/vat-lieu.webp`, tự vẽ, không dùng nhãn hiệu thật.
+- `nmk.py`, `a1.py`: Nam Mekong và vòng xoay A1. Làm mẫu cho tháp cao tầng và quảng trường, nhà ga.
+- Kết quả là tệp `.bin` nén trong `assets/tools/shared/mo-hinh/`, khai trong `data/mo-hinh-vung.json`.
+- `assets/tools/shared/mo-hinh.js` tải tệp khi máy ảnh tới gần, tự đổ bóng theo giờ nắng, sáng đèn ban đêm.
+
+## Thêm một công trình
+1. Gom phối cảnh, mặt bằng, bảng màu của chủ đầu tư. Lấy chân công trình trên ảnh vệ tinh hoặc ranh thửa.
+2. Viết `<ma>.py` theo mẫu gần nhất. Trục X hướng Đông, Y hướng Bắc, đơn vị mét. Mặt đứng dựng theo mô-đun một gian, một tầng rồi đặt lặp lại.
+3. Xuất `.bin`, giữ dưới 500 KB mỗi cụm và dưới 450 nghìn tam giác. Chi tiết nhỏ gắn `nho=1` hoặc `vua=1` để tự ẩn khi nhìn xa.
+4. Khai cụm trong `data/mo-hinh-vung.json`: `zone`, `ga`, `boQua` là khối cũ được thay.
+5. Chụp cùng góc với phối cảnh gốc rồi so từng phần: dáng khối, nhịp mặt đứng, màu, mái, cảnh quan.
+
+Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo tên thư mục sa bàn là chạy.

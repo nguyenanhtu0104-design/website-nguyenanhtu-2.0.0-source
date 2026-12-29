@@ -472,6 +472,7 @@ function headSeo(html, { description, ld }) {
 function write(rel, data) { const p = path.join(DIST, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); }
 const versionScene=html=>html.replace(/<script defer src="(?:[.\w-]+\/)*showroom\.js\?v=/,
   `<script defer src="../shared/nat-project.js?v=${cfg.version}"></script>\n$&`).replace(/((?:src|href)="(?:[.\w-]+\/)*(?:nat-(?:touch|camera|bat-trach)|showroom)\.(?:js|css)\?v=)[\d.]+"/g,(_,prefix)=>prefix+cfg.version+'"');
+const moHinhVung=json('data/mo-hinh-vung.json');
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
   for (const e of fs.readdirSync(src, { withFileTypes: true })) {
@@ -482,6 +483,12 @@ function copyDir(src, dst) {
       let html=versionScene(fs.readFileSync(s,'utf8'));
       if (s===path.join(ROOT,'assets/tools/nam-mekong/nam-mekong.html')) {
         html=html.replace('<script defer src="showroom.js', `<script defer src="quang-truong.js?v=${cfg.version}"></script>\n<script defer src="thanh-pho.js?v=${cfg.version}"></script>\n$&`);
+      }
+      // Vùng có mô hình chi tiết: nạp lớp dựng hình và danh mục cụm công trình trước showroom.
+      const moHinh=moHinhVung[path.basename(path.dirname(s))];
+      if (moHinh) {
+        for (const c of moHinh.cum) if (!fs.existsSync(path.join(ROOT,'assets/tools/shared/mo-hinh',c.tep))) throw Error('Thiếu mô hình '+c.tep);
+        html=html.replace(/<script defer src="(?:[.\w-]+\/)*showroom\.js\?v=/, `<script>window.SB_MO_HINH=${JSON.stringify({cum:moHinh.cum,duong:'../shared/mo-hinh/',rev:'?v='+cfg.version})}</script>\n<script defer src="../shared/mo-hinh.js?v=${cfg.version}"></script>\n$&`);
       }
       fs.writeFileSync(d,html);
     } else fs.copyFileSync(s,d);

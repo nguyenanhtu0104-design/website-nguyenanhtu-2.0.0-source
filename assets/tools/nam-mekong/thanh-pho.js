@@ -617,12 +617,13 @@ window.natCity = (() => {
         });
       }
     }
-    function draw(vp,eye,sun,night,C,focus,moving,low) {
+    function draw(vp,eye,sun,night,C,focus,moving,low,bo) {
       stats.visible=stats.calls=0;
       if(C.dist>1750||low)return;
       let bound=false;
       const active=new Set();
       for(const ch of chunks){
+        if(bo?.(ch.id))continue;
         const dist=hypot(C.tx-ch.x,C.ty-ch.y);
         const landmark=ch.id==='hanh-chinh'||ch.id==='wtc';
         if((dist>C.dist*.87+215 && !(landmark && dist<995))||dist>(landmark?1010:ch.range)||C.dist>ch.range*1.89)continue;

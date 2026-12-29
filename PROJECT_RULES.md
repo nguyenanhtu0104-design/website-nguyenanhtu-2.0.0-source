@@ -275,6 +275,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-29 — **2.162.0** Tú chốt: từ nay làm sa bàn theo **vùng** gồm nhiều dự án; Thành phố mới Bình Dương là chuẩn. Nền giữ ảnh vệ tinh; dự án và công trình Tú chỉ định phải đúng phối cảnh về kiến trúc và cảnh quan. Xem §19.1.
 - 2026-12-28 — **2.158.0** Khu đô thị bán theo từng phân khu: sa bàn chỉ dựng phân khu có mặt bằng phân lô. Văn bản đủ điều kiện bán phải đối chiếu đúng phân khu, không lấy văn bản của phân khu khác. Phương án thanh toán chưa có tỷ lệ từng đợt thì ghi trong bài, không đưa vào bản tính.
 - 2026-12-27 — **2.157.0** Hồ sơ “Celesta” trên MY ERA là Celesta Gold, không dựng hai lần. Trang khu đô thị dẫn sang công cụ của phân khu đang bán.
 - 2026-12-27 — **2.156.0** Khu nhiều phân khu mà giỏ chỉ có một phần: sa bàn chỉ dựng căn cho phần có mặt bằng, phần còn lại vẽ khối và ghi rõ minh họa. Căn chưa có diện tích và layout thì gắn `khongMau`, không mượn hình căn gần giống. Hàng chuyển nhượng: bài nêu rõ ai là bên bán, số còn phải trả chủ đầu tư và tình trạng thế chấp.
@@ -573,6 +574,16 @@ Blanca City là bản mẫu. Dự án sau sao chép khung `assets/tools/casa-bla
 - **Rổ hàng sống (từ 2.62.0):** dự án có Google Sheets giỏ hàng xem được bằng link thì khai `SB_DA.roHang: "/api/ro-hang?da=<du-an>"` và đặt biến môi trường `RO_HANG_<DU_AN>` = link sheet trên Cloudflare (link không vào kho). Hàm đọc khối "Mã căn / NFA / Giá bán" và màu chú thích "Đang lock", "Đã bán"; `/api/ro-hang?da=<du-an>&xem=1` để soi khi sheet đổi mẫu. Không đọc được thì sa bàn dùng `can-ho.json` lưu sẵn và ghi ngày rổ.
 - **Giỏ hàng định kỳ (từ 2.60.0):** dự án có giỏ hàng của đại lý (Google Sheets) thì link lưu ở tài liệu Project `nguon-gio-hang.md` (không ghi vào kho mã vì kho công khai). Mỗi kỳ: lấy rổ căn mới (bản xuất hoặc đọc trực tiếp khi sheet đã chia sẻ cho tài khoản Google đang kết nối), cập nhật `gioHang` + `gioNgay` trong `<vùng>/<dự án>-can.json` và bảng giá `LISTED` + `LIST_DATE` trong bản tính; khi có CSBH mới thì đối chiếu chiết khấu và tiến độ với sheet PTTT bằng một căn mẫu (khớp tới đồng) trước khi giao.
 - **Công trình mốc trên sa bàn vùng:** `SB_VUNG.congTrinh` trỏ tới `cong-trinh.json`; mỗi công trình khai `ll` và `khoiM` ([Đông, Bắc, dài, rộng, góc, z0, z, màu, 1] mét). Công trình quy hoạch chưa có kích thước (ga metro…) ghi rõ là khối minh hoạ, kèm nguồn và ngày báo cáo.
+
+### 19.1 Chuẩn vùng chi tiết (Tú chốt 29/12/2026, từ 2.162.0)
+
+- **Đơn vị làm việc là vùng**, không phải từng dự án lẻ. Hoàn chỉnh Thành phố mới Bình Dương rồi mới nhân sang vùng khác.
+- **Nền là ảnh vệ tinh.** Không thay bằng nền vẽ. Đường, sông, cây hiện hữu để nguyên trên ảnh.
+- **Chỉ dựng chi tiết công trình Tú chỉ định.** Phải khớp phối cảnh gốc: dáng khối, nhịp mặt đứng, màu, mái, tiện ích, cây xanh, lối đi. Công trình còn lại giữ khối đơn giản.
+- **Định vị trước, trang trí sau:** chân công trình khớp ranh thửa hoặc ảnh vệ tinh, tầng cao theo mặt bằng tầng.
+- Không chép mô hình của trang khác. Phần chưa có thiết kế được duyệt ghi rõ là phương án hoặc mô phỏng.
+- Lớp chi tiết không được làm mất chọn căn, bóc tầng, nắng, bát trạch. Máy yếu phải còn khối đơn giản.
+- Cách dựng và giới hạn dung lượng: `scripts/mo-hinh/README.md`.
 
 ## 20. Tra soát nhà đất (Tú giao 01/12/2026, khung RELI tinh gọn)
 

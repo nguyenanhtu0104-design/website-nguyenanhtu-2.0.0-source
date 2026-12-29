@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.162.0 · 29/12/2026 · Thành phố mới Bình Dương: mô hình chi tiết theo phối cảnh, đợt 1
+
+- **Nam Mekong Grand Plaza:** dựng lại hai tháp, vườn bậc thang, cầu nối tầng 20, khối đế thương mại và quảng trường nhạc nước theo phối cảnh và bảng màu của chủ đầu tư. Hai tháp dời khoảng 5 m cho khớp mặt bằng tiện ích tầng 2.
+- **Vòng xoay A1 và ga S1:** lam tím vặn, mái vườn, ống kính dẫn ray, quảng trường bậc tròn, hai khối thương mại mái xanh. Mở rộng cho khớp đảo vòng xoay trên ảnh vệ tinh, bán kính 157 m. Vẫn là phương án tham vấn.
+- **Khung dùng chung:** `shared/mo-hinh.js`, `scripts/mo-hinh/`, `data/mo-hinh-vung.json`. Tải khi nhìn gần, có bóng đổ theo giờ nắng và đèn đêm. Nền vẫn là ảnh vệ tinh, thêm bầu trời.
+- Chọn căn, bóc tầng, giá, bản tính giữ nguyên. Máy yếu hoặc bật tiết kiệm dữ liệu vẫn dùng khối đơn giản.
+
 ## 2.161.0 · 29/12/2026 · Bản đồ Thành phố mới Bình Dương
 
 - Gộp 15 dự án và phân khu đã định vị vào một nền vệ tinh, giữ đường vào giỏ chi tiết của The Nest. Tách góc nhìn SORA I và II, giữ liên kết cũ. Habitat Grand đang chờ xác nhận lô và hồ sơ.
