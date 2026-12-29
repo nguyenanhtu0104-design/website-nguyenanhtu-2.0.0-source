@@ -18,7 +18,7 @@
       {"id": "sora", "ten": "SORA gardens I, II, III", "tep": "sora.bin", "tam": [-475, 1925], "R": 185, "xa": 2300, "da": ["sora-1", "sora-2", "sora-3"], "boQua": ["sora-1", "sora-2", "sora-3"]},
       {"id": "sora-sc", "ten": "Trung tâm thương mại SORA gardens SC", "tep": "sora-sc.bin", "tam": [-565, 2160], "R": 130, "xa": 2300, "ct": ["aeon-sora"], "boQua": ["aeon-sora"]},
       {"id": "haruka", "ten": "Midori Park Haruka", "tep": "haruka.bin", "tam": [-534, -640], "R": 175, "xa": 2000, "da": ["haruka"], "boQua": ["haruka"]},
-      {"id": "artisan", "ten": "Artisan Park", "tep": "artisan.bin", "tam": [132, -51], "R": 175, "xa": 2000, "ap": true, "boQua": ["ap-0", "ap-6", "ap-12", "ap-18", "ap-24"]}
+      {"id": "artisan", "ten": "Artisan Park", "tep": "artisan.bin", "tam": [185, -70], "R": 230, "xa": 2000, "ap": true, "boQua": ["ap-0", "ap-6", "ap-12", "ap-18", "ap-24"]}
     ]
   }
 }

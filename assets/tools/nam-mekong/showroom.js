@@ -251,6 +251,8 @@ function dungArtisan() {
     const ten = `${l.ma} · ${AP_TEN[l.loai]}` + (q ? (con ? ' · còn trong quỹ' : q.tt === 'daban' ? ' · đã bán' : ' · đang khoá') : '');
     t.push({ x: l.tam[0], y: l.tam[1], w, h, rot: goc, z0: 0, z: cao, khoi: 'artisan', zone: 'artisan', ap: l.ma, con, col: con ? AP_MAU[l.loai] : [.80, .78, .74], mau: con ? 1 : 0, name: ten });
     t.push({ x: l.tam[0], y: l.tam[1], w: w - .4, h: h - .4, rot: goc, z0: cao, z: cao + .35, khoi: 'artisan', zone: 'artisan', ap: l.ma, con, col: con ? AP_MAU[l.loai].map(v => v * .55 + .42) : MAU_MAI, mau: 1, name: ten });
+    // dấu màu trên nóc lô còn trong quỹ: giữ lại khi mô hình chi tiết đã tải, không che kiểu mái
+    if (con) t.push({ x: l.tam[0], y: l.tam[1], w: 1.5, h: 1.5, rot: goc, z0: cao + 2.4, z: cao + 3.7, khoi: 'artisan', zone: 'artisan', ap: l.ma, con, dau: true, col: AP_MAU[l.loai], mau: 1, name: ten });
   }
   return t;
 }
@@ -977,7 +979,7 @@ function inCart(k) { return state.cart.some(c => c.k === k); }
 let moHinh = null, moHinhDang = [], moHinhKhoa = '';
 const moHinhThay = (c, t) => c.zone?.includes(t.zone) && !t.can && !t.loMH ||
   t.ct && c.ct?.includes(t.ct) || t.da && c.da?.includes(t.da) ||
-  c.ap && t.ap && !(t.z0 > 0 && (t.con || t.ap === state.apMa)) ||   // Artisan: giữ mái màu của lô còn trong quỹ và lô đang chọn
+  c.ap && t.ap && !(t.dau || t.z0 > 0 && t.ap === state.apMa) ||   // Artisan: giữ dấu màu của lô còn trong quỹ và mái lô đang chọn
   c.ga && t.zone === 'metro' && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.ga;
 function capNhatMoHinh() {
   if (!window.SB_MO_HINH || !window.natMoHinh) return;
@@ -2890,7 +2892,7 @@ function apDsHtml() {
     .sort((a, b) => (apCon(b.q) - apCon(a.q)) || a.q.gia - b.q.gia);
   const gMin = con.length ? Math.min(...con.map(l => apGiaVAT(l.q))) : null;
   return `<p><button class="chip" data-zone="all">← Toàn cảnh Thành phố mới</button></p><h2>Artisan Park</h2>
-  <p class="mute small">Gamuda Land · đường Lê Hoàn · 349 căn nhà phố 3 tầng và shophouse 4 tầng · đã bàn giao. Trên sa bàn: ${nf.format(ART.lo.length)} lô theo mặt bằng phân lô; căn còn trong quỹ đại lý tô màu, căn đã bán để trống.</p>
+  <p class="mute small">Gamuda Land · đường Lê Hoàn · 349 căn nhà phố 3 tầng và shophouse 4 tầng · đã bàn giao. Trên sa bàn: ${nf.format(ART.lo.length)} lô theo mặt bằng phân lô; căn còn trong quỹ đại lý có dấu màu trên nóc; cụm K5 (57 căn) dựng hình, chưa chọn được.</p>
   <div class="zones"><div class="zone"><span class="dot" style="background:${rgb(AP_MAU.TH)}"></span><b>Nhà phố 3 tầng</b><span>${con.filter(l => l.loai === 'TH').length} căn còn trong quỹ</span></div><div class="zone"><span class="dot" style="background:${rgb(AP_MAU.SH)}"></span><b>Shophouse 4 tầng</b><span>${con.filter(l => l.loai === 'SH').length} căn còn trong quỹ</span></div></div>
   <form class="timcan" data-aptim="1" role="search"><label class="sr" for="apTim">Nhập mã căn Artisan</label><input id="apTim" name="ma" placeholder="Mã căn, ví dụ G9C1.215" autocomplete="off" maxlength="12"><button class="btn" type="submit">Mở căn</button></form>
   <h3 id="roGia">Rổ giá Artisan Park</h3>

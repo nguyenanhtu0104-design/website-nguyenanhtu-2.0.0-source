@@ -275,6 +275,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-29 — **2.171.0** Artisan Park: SH là shophouse, TH là townhouse có sân đậu xe (Tú chốt). Số sau mã là kiểu mái: 1 nhọn, 2 ngang, 3 nghiêng. Mã từng lô ở `MA` trong `scripts/mo-hinh/artisan.py`, không tự chia xen kẽ.
 - 2026-12-29 — **2.170.0** Thứ tự Sycamore trên bản đồ: Heights, Hill (hai tháp ở giữa), Grand. Khu có tổng mặt bằng và sơ đồ căn: khớp ranh lô vào mép đường vệ tinh trước, rồi đặt từng căn. Sửa `tuyen` trong `metro.json` thì sửa `lech(s)` trong `a1.py` cùng lúc.
 - 2026-12-29 — **2.169.0** Tú chốt số The Ten theo chủ đầu tư: 300 căn, đất 13.654 m². Có bản vẽ từng mẫu căn thì khai cửa theo mẫu căn rồi lặp theo mặt bằng tầng (`the_nest.py`).
 - 2026-12-29 — **2.168.0** Mặt bằng tầng chỉ có dạng ảnh vẫn đọc được: khóa tỷ lệ theo diện tích căn hoặc khoảng cách ghi trên bản vẽ, đặt theo tổng mặt bằng, rồi chiếu lại lên ảnh vệ tinh. Công trình đã xây thì ảnh thực tế là chuẩn mặt đứng.

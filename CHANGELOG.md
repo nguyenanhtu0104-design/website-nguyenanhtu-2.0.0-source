@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.171.0 · 29/12/2026 · Thành phố mới Bình Dương: Artisan Park đúng mẫu nhà
+
+- **Mẫu nhà theo mã lô** (Tú chỉ ra kiến trúc sai): mẫu 1 mái nhọn khung nâu, mẫu 2 mái ngang tường chắn trắng, mẫu 3 mái nghiêng xám. Xếp xen kẽ đúng mã trên mặt bằng tổng thể của chủ đầu tư.
+- **TH, townhouse 3 tầng:** sân đậu xe, mái đón, hàng rào phía trước; hai dãy đối lưng qua công viên cộng đồng. **SH, shophouse 4 tầng:** cửa hàng hai mặt tiền, hiên trước và sau.
+- Dựng thêm cụm K5 (57 căn TH, lô 293–349), đủ 349 căn. Lô K5 chưa có dữ liệu bán hàng nên chưa chọn được.
+- Lô còn trong quỹ: thay mái tô màu bằng dấu màu nhỏ trên nóc để không che kiểu mái.
+
 ## 2.170.0 · 29/12/2026 · Thành phố mới Bình Dương: Orchard Collection, Orchard Hill, vòng xoay A1
 
 - **Orchard Collection:** dựng lại 8 khối theo sơ đồ vị trí 108 căn mỗi tầng; cửa sổ, ban công theo bản vẽ từng mẫu căn. Có sân mây tầng 7 khối D, khung đỉnh mái lam gỗ, hai hồ bơi, ba vòng xoay đón khách, công viên phía Hùng Vương theo mặt bằng 50 tiện ích. Khối nhận chạm và tọa độ dự án sửa theo.

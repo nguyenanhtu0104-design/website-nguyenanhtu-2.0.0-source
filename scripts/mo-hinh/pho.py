@@ -1,5 +1,5 @@
-"""Nha pho va biet thu pho: Haruka (vi tri tung day theo anh ve tinh), Artisan Park (tung lo theo artisan.json).
-Cach dung: python3 pho.py haruka|artisan tep.bin"""
+"""Nha pho: Haruka (vi tri tung day theo anh ve tinh). Artisan Park co tep rieng artisan.py.
+Cach dung: python3 pho.py haruka tep.bin"""
 from nha import *
 import sys,os
 HERE=os.path.dirname(os.path.abspath(__file__)); AI,ra=sys.argv[1:3]
@@ -44,37 +44,4 @@ def haruka():
             hang_cay(M,LineString(p.buffer(4.2,join_style=2).exterior.coords),9,rng,(3.2,5),tranh=U.buffer(1.5))
     for k in range(40): p=nha_[k%len(nha_)].buffer(6).exterior.interpolate(rng.random(),normalized=True); M.dat('xe' if k%2 else 'nguoi',p.x,p.y,.08,rad(12.2)+(k%4>1)*math.pi/2,1,int(rng.integers(1,9)))
     return M
-def artisan():
-    A=json.load(open(os.path.join(HERE,'../../assets/tools/nam-mekong/artisan.json'))); xs=[l['tam'] for l in A['lo']]; tam=(sum(x for x,_ in xs)/len(xs),W(sum(y for _,y in xs)/len(xs)))
-    M=MoHinh(tam); caycoi(M); vl=M.vl; rng=np.random.default_rng(3)
-    TR=vl('trang','#efece4'); XAM=vl('xam','#a3a6a6'); GACH=vl('gach','#8d4a34'); NAU=vl('nau','#a5683f'); NGOI=vl('ngoi','#7c5a48'); KINH=vl('kinh','#35444c',8); DEN=vl('den','#2b2d2e'); HANG=vl('hang','#4f722d',6); SHOP=vl('shop','#ffffff',5); SAN=vl('sanMai','#aaa79f'); TUM=vl('tum','#d5d0c6'); GO=vl('go','#a9794f',7); CO=vl('co','#6b8a45',6)
-    h=3.6
-    def can(ten,t,kieu,sh):
-        """kieu 0: mai doc nau, tuong gach; 1: khung trang mai bang; 2: khung trang vien nau"""
-        L=M.p(ten); than=(GACH,TR,XAM)[kieu]; zt=t*h; L.hop(0,0,0,1,.93,zt-(1.6 if kieu==0 else 0),than)
-        for s in(-1,1):
-            if sh: u0,v0,u1,v1=shop(kieu*3+(s>0)*2); yy=s*.469; P=[(-.44,yy,.2),(.44,yy,.2),(.44,yy,3.1),(-.44,yy,3.1)]; uv=[(u0,v1),(u1,v1),(u1,v0),(u0,v0)]; L.tu(*(P if s<0 else [P[1],P[0],P[3],P[2]]),SHOP,1,uv); L.hop(0,s*.52,3.2,.98,.1,.22,DEN,day=True)
-            else: mat(L,s,[(-.18,.5,.1,2.8)],0,KINH,.85,.465); mat(L,s,[(.32,.2,.1,2.5)],0,GO,.95,.465)
-            for f in range(1,t):
-                mat(L,s,[(-.05,.68,.15,2.8)],f*h,KINH,.8,.465); L.hop(0,s*.5,f*h-.14,1,.075,.26,TR,day=True); L.hop(0,s*.532,f*h+.12,.86,.006,.95,DEN)
-                if (f+kieu)%2: L.hop(.2,s*.525,f*h+.1,.46,.03,.7,HANG)
-            for x in(-.485,.485): L.hop(x,s*.485,h if sh else 0,.03,.09,zt-(h if sh else 0)-(1.5 if kieu==0 else 0),(NAU,TR,TR)[kieu])
-        if kieu==0:                              # dau hoi hai mat pho
-            e=zt-1.6; r=zt+.75; L.luoi([[(-.53,-.54,e),(-.53,.54,e)],[(0,-.54,r),(0,.54,r)],[(.53,-.54,e),(.53,.54,e)]],NGOI)
-            for s in(-1,1):
-                P=[(-.5,s*.47,e-.1),(.5,s*.47,e-.1),(0,s*.47,r-.2)]; o=L.dinh(P,XAM,.95); L.i+=[o,o+1,o+2] if s<0 else [o+1,o,o+2]
-                for x in(-1,1): L.tu((x*.53,s*.542,e-.25),(x*.53,s*.542,e+.12),(0,s*.542,r+.1),(0,s*.542,r-.3),NAU)
-        else:
-            L.hop(0,0,zt-.05,1,.99,.3,(0,TR,NAU)[kieu]); L.hop(0,0,zt+.2,.94,.95,.07,SAN); L.hop(0,.05,zt+.25,.5,.3,.45,TUM); L.hop(-.2,-.3,zt+.25,.4,.16,.4,HANG)
-    for t,ten,sh in((3,'T',0),(4,'S',1)):
-        for k in range(3): can(f'{ten}{k}',t,k,sh)
-    rows=[r['tam'] for r in A['day']]; N=[]
-    for l in A['lo']:
-        x,y=l['tam']; w=l['rong']; s=l['sau']-1.2; kd=(0,1,0,2)[(l['so']//2)%4] if l['loai']=='TH' else (0,1,2,1,0)[(l['so']//2)%5]
-        M.dat(('T' if l['loai']=='TH' else 'S')+str(kd),x,W(y),.05,rad(l['xoay']),(w*.99,s,1)); N.append(nha(x,y,w,l['sau'],l['xoay']))
-    U=ops.unary_union([p.buffer(.4) for p in N]); r=rad(11.0623736); mx=111412.84*math.cos(r)-93.5*math.cos(3*r); my=111132.92-559.82*math.cos(2*r)+1.175*math.cos(4*r)
-    lo=orient(Polygon([(480+(b-106.6883557)*mx,270+(a-11.0623736)*my) for a,b in A['ranh']]))
-    for g in getattr(U,'geoms',[U]): hang_cay(M,LineString(g.buffer(3.0,join_style=2).exterior.coords),9.5,rng,(4,6.5),tranh=U.buffer(2.2))
-    for k in range(70): g=N[int(rng.integers(len(N)))]; p=g.buffer(6).exterior.interpolate(rng.random(),normalized=True); (not U.buffer(1.5).contains(p)) and M.dat('xe' if k%3==0 else 'nguoi',p.x,p.y,.08,rad(11.5),1,int(rng.integers(1,9)))
-    print('tam',tam[0],540-tam[1],'R',max(math.hypot(x-tam[0],W(y)-tam[1]) for x,y in xs)); return M
-{'haruka':haruka,'artisan':artisan}[AI]().xuat(ra)
+{'haruka':haruka}[AI]().xuat(ra)

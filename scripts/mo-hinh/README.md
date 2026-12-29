@@ -7,10 +7,11 @@ Chuẩn đầu tiên: Thành phố mới Bình Dương (2.162.0). Nền luôn l�
 - `nmk.py`, `a1.py`: Nam Mekong và vòng xoay A1. Làm mẫu cho tháp cao tầng và quảng trường, nhà ga.
 - `nha.py`: bộ dựng nhà dùng chung. `o_cua`, `o_ban`, `o_kinh` tạo mô-đun mặt đứng; `thap` phủ mô-đun lên đa giác bất kỳ; `de_shop`, `ho`, `rai_cay`, `hang_cay`, `tum` cho đế, hồ, cây, mái.
 - `hanh_chinh.py`, `wtc.py`, `ga_s2.py`, `midori.py` (glory), `sycamore.py` (thap). Mẫu cho công sở, trung tâm triển lãm, nhà ga, căn hộ cao tầng, chung cư thấp tầng dạng cong, khu nhà phố và biệt thự.
-- `sora.py` (sora, sc), `pho.py` (haruka, artisan): tháp mái lượn sóng, trung tâm thương mại, nhà phố theo dãy và theo từng lô có mã.
+- `sora.py` (sora, sc), `pho.py` (haruka): tháp mái lượn sóng, trung tâm thương mại, nhà phố theo dãy và theo từng lô có mã.
 - `banve.py`: dựng tháp thẳng từ mặt bằng tầng. `BanVe` đặt bản vẽ vào vị trí thật, `khoet` khoét ban công, `cua` đặt từng cửa sổ, `vom` làm vòm mái. Mẫu: `orchard_heights.py` (số đo ghi trong tệp), `orchard_grand.py` (số đo trong `orchard-grand.json`, đọc từ bản vẽ véc-tơ), `orchard_hill.py` (số đo trong `orchard-hill.json`, đọc từ ảnh mặt bằng 5.000 px, có cánh xiên), `the_ten.py` (đường bao riêng cho từng tầng, giật cấp), `the_nest.py` (cửa sổ, ban công khai theo từng mẫu căn), `nmk.py` (số đo cửa trong `nmk-tang.json`, giật cấp theo ô).
 - `orchard_collection.py` + `orchard-collection.json`: 108 căn mỗi tầng đọc từ sơ đồ véc-tơ, cửa và ban công khai theo mẫu căn (`MAU`), tự nhận bản soi gương từ hình căn. Mẫu cho chung cư thấp tầng dạng cong.
 - `a1.py`: vị trí các khối ghi theo bán kính và góc so với trục đông bắc, đo từ sơ đồ công năng; `lech(s)` là độ lệch tim ray, phải khớp `tuyen` trong `metro.json`.
+- `artisan.py`: 349 căn, sáu mẫu (T, S × kiểu mái 1, 2, 3), bản soi gương và căn đầu hồi. Mẫu cho khu nhà phố có mã lô. `pho.py` chỉ còn Haruka.
 - `nest.json`, `sycamore-lo.json`: đường bao tầng The Nest và vị trí nền nhà Sycamore đã nắn lên ảnh vệ tinh.
 - Kết quả là tệp `.bin` nén trong `assets/tools/shared/mo-hinh/`, khai trong `data/mo-hinh-vung.json`.
 - `assets/tools/shared/mo-hinh.js` tải tệp khi máy ảnh tới gần, tự đổ bóng theo giờ nắng, sáng đèn ban đêm.
