@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.168.0 · 29/12/2026 · Thành phố mới Bình Dương: The Ten, Orchard Hill, tháp đôi hành chính
+
+- **Tú gửi:** bộ tài liệu The Ten, Sycamore, The Nest và 4 ảnh thực tế tháp đôi hành chính.
+- **The Ten:** dựng lại theo mặt bằng tầng 1 đến 10. Giật cấp đúng tầng, hai tòa cách nhau 18,5 m, hồ 50 m và 22 m ở tầng 3, công viên phía bắc, quảng trường giữa; mái đua trần gỗ theo phối cảnh.
+- **Orchard Hill I và II:** tường, cửa sổ, ban công đọc từ mặt bằng tầng điển hình; hai tháp đặt theo tổng mặt bằng. Có hồ bơi và vườn tầng 5, tầng 13 thông thoáng của Hill I, vườn tầng 24 của Hill II.
+- **Tháp đôi hành chính:** dựng lại theo ảnh thực tế: cột kem, kính xanh, cầu nối, mái vát có lỗ thông, cổng trắng.
+- Khối nhận chạm và ghi chú dự án sửa theo. Đã chiếu lên ảnh vệ tinh: khớp ranh lô và mép đường.
+
 ## 2.167.0 · 29/12/2026 · Thành phố mới Bình Dương: dựng theo bản vẽ, đặt đúng vị trí
 
 - **Tú giao:** kiến trúc theo phối cảnh thật chi tiết, đúng vị trí và khoảng cách các tòa; làm mọi dự án đủ dữ liệu.

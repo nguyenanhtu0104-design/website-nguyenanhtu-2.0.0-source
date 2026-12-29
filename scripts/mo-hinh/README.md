@@ -6,9 +6,9 @@ Chuẩn đầu tiên: Thành phố mới Bình Dương (2.162.0). Nền luôn l�
 - `atlas.py`: bảng hình chung `assets/tools/shared/mo-hinh/vat-lieu.webp`, tự vẽ, không dùng nhãn hiệu thật.
 - `nmk.py`, `a1.py`: Nam Mekong và vòng xoay A1. Làm mẫu cho tháp cao tầng và quảng trường, nhà ga.
 - `nha.py`: bộ dựng nhà dùng chung. `o_cua`, `o_ban`, `o_kinh` tạo mô-đun mặt đứng; `thap` phủ mô-đun lên đa giác bất kỳ; `de_shop`, `ho`, `rai_cay`, `hang_cay`, `tum` cho đế, hồ, cây, mái.
-- `hanh_chinh.py`, `wtc.py`, `ga_s2.py`, `midori.py` (nest, glory, ten), `sycamore.py` (cao là Orchard Hill, oc, thap). Mẫu cho công sở, trung tâm triển lãm, nhà ga, căn hộ cao tầng, chung cư thấp tầng dạng cong, khu nhà phố và biệt thự.
+- `hanh_chinh.py`, `wtc.py`, `ga_s2.py`, `midori.py` (nest, glory), `sycamore.py` (oc, thap). Mẫu cho công sở, trung tâm triển lãm, nhà ga, căn hộ cao tầng, chung cư thấp tầng dạng cong, khu nhà phố và biệt thự.
 - `sora.py` (sora, sc), `pho.py` (haruka, artisan): tháp mái lượn sóng, trung tâm thương mại, nhà phố theo dãy và theo từng lô có mã.
-- `banve.py`: dựng tháp thẳng từ mặt bằng tầng. `BanVe` đặt bản vẽ vào vị trí thật, `khoet` khoét ban công, `cua` đặt từng cửa sổ, `vom` làm vòm mái. Mẫu: `orchard_heights.py` (số đo ghi trong tệp), `orchard_grand.py` (số đo trong `orchard-grand.json`, đọc từ bản vẽ véc-tơ).
+- `banve.py`: dựng tháp thẳng từ mặt bằng tầng. `BanVe` đặt bản vẽ vào vị trí thật, `khoet` khoét ban công, `cua` đặt từng cửa sổ, `vom` làm vòm mái. Mẫu: `orchard_heights.py` (số đo ghi trong tệp), `orchard_grand.py` (số đo trong `orchard-grand.json`, đọc từ bản vẽ véc-tơ), `orchard_hill.py` (số đo trong `orchard-hill.json`, đọc từ ảnh mặt bằng 5.000 px, có cánh xiên), `the_ten.py` (đường bao riêng cho từng tầng, giật cấp).
 - `nest.json`, `sycamore-lo.json`: đường bao tầng The Nest và vị trí nền nhà Sycamore đã nắn lên ảnh vệ tinh.
 - Kết quả là tệp `.bin` nén trong `assets/tools/shared/mo-hinh/`, khai trong `data/mo-hinh-vung.json`.
 - `assets/tools/shared/mo-hinh.js` tải tệp khi máy ảnh tới gần, tự đổ bóng theo giờ nắng, sáng đèn ban đêm.

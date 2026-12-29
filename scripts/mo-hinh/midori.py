@@ -1,5 +1,5 @@
-"""Midori Park: The Nest (duong bao theo mat bang tung tang), The Glory (theo anh ve tinh hien trang), The Ten (theo phoi canh).
-Cach dung: python3 midori.py nest|glory|ten tep.bin"""
+"""Midori Park: The Nest (duong bao theo mat bang tung tang), The Glory (theo anh ve tinh hien trang). The Ten o the_ten.py.
+Cach dung: python3 midori.py nest|glory tep.bin"""
 from nha import *
 import sys
 AI=sys.argv[1]; ra=sys.argv[2]
@@ -97,35 +97,6 @@ def glory():
     S.hop(*(m+nn*1.0),.3,np.hypot(*(Bq-A)),1.0,z0+.2,vl('tuongDa','#6e7672'),g); S.hop(*(m+nn*1.6),7,4,.2,2.6,VANG,g); S.hop(*(m+nn*3.4),.0,np.hypot(*(Bq-A))+2,4,.5,TR,g); S.hop(*(m+nn*3.4),.4,np.hypot(*(Bq-A))+1,3.4,.15,NUOC,g)
     ngo=de.buffer(9,join_style=2); hang_cay(M,LineString(ngo.buffer(-3).exterior.coords),7,rng,(5,8))
     return M
-def ten():
-    M,vl=chung((-485.6,W(-439.1))); rng=np.random.default_rng(3); XO=12.2; T=truc(-492,-446,XO); R=lambda a,b,c,d:orient(Polygon([T(a,b),T(c,b),T(c,d),T(a,d)]))
-    NAU=vl('nau','#9a6a4c'); KEM=vl('kem','#e2d6c4'); KINH=vl('kinh','#6d7d80',8); KA=vl('kinhAm','#d8bf8e',8); LAN=vl('lanCan','#93a5a4',1); XAM=vl('xam','#8f8377'); SAN=vl('sanMai','#a49a8c'); CO=vl('co','#5b7a3c',6); HANG=vl('hang','#3f5a2a',6); NUOC=vl('nuoc','#1fa3b8',3); DA=vl('da','#c3b8a6',4); SHOP=vl('shop','#ffffff',5); TOI=vl('toi','#40362e'); HOA=vl('hoa','#b05a7a',6)
-    H=3.35; o_ban(M,'oB',4.0,H,KEM,KINH,KEM,LAN,1.5,KEM); o_ban(M,'oBA',4.0,H,KEM,KA,KEM,LAN,1.5,None,HANG); o_cua(M,'oC',4.0,H,KEM,KINH,XAM,.6,.4); L=o_kinh(M,'oK',4.0,H,KINH,XAM)
-    S=M.p('than'); de_p=[]
-    for s in(-1,1):                          # hai toa doi xung, giua la loi di va dai phun
-        q=lambda a,b,c,d:R(*( (s*a,b,s*c,d) if s>0 else (s*c,b,s*a,d))); de=q(11,-34,84,30); de_p.append(de)
-        de_shop(M,de,0,8,XAM,rng,SHOP,6,DA,NAU,NAU); S.vach(de.buffer(1.6,join_style=2),4.5,5,NAU); S.phang(de.buffer(1.6,join_style=2),5,NAU); S.phang(de.buffer(1.6,join_style=2),4.5,NAU,.6)
-        # chu U mo ve bac, giat cap dau ngoai
-        for f in range(8):
-            g=0 if f<4 else 7*(f-3) if f<6 else 14; x1=80-g; u=ops.unary_union([q(14,-31,x1,-14),q(14,-31,30,25),q(x1-18,-31,x1,25 if f<6 else 14)]); z=8+f*H
-            tren=None if f==7 else ops.unary_union([q(14,-31,80-(0 if f+1<4 else 7*(f-2) if f+1<6 else 14),-14),q(14,-31,30,25),q((80-(0 if f+1<4 else 7*(f-2) if f+1<6 else 14))-18,-31,(80-(0 if f+1<4 else 7*(f-2) if f+1<6 else 14)),25 if f+1<6 else 14)])
-            thap(M,u,z,1,H,lambda i,k,nk,ff,n,a,f=f:'oK' if f==7 else 'oBA' if (k*5+f*3)%6==0 else 'oC' if (k+2*i)%4==3 else 'oB',4.0,DA)
-            v=u.buffer(1.9,join_style=2); S.vach(v,z-.2,z+.22,NAU if f in(0,2,4,6,7) else KEM); S.phang(v.difference(u.buffer(-.2)),z+.22,KEM); S.phang(v,z-.2,NAU,.6)
-            if tren is not None:
-                b=u.difference(tren.buffer(1.5)).buffer(-.4); 
-                if b.area>20: S.phang(b,z+H+.05,CO); rai_cay(M,b,int(b.area/16),rng,(2.2,3.6),z+H); [M.dat('buiCay',*p.exterior.interpolate(k/12,normalized=True).coords[0],z+H,k,1.2) for p in getattr(b,'geoms',[b]) if p.area>10 for k in range(12)]
-        z=8+8*H; v=u.buffer(2.6,join_style=2); S.vach(v,z,z+.9,NAU); S.phang(v,z+.9,SAN); S.phang(v,z,NAU,.6); tum(M,q(20,-29,52,-17),z+.9,XAM,.4,2.6); 
-        for k in range(12): S.hop(*T(s*(24+k*3),-23),z+4.2,.3,11,.4,NAU,rad(XO))
-        w=q(38,-8,56,12); ho(M,w,8.05,KEM,NUOC); san=de.buffer(-1).difference(u.buffer(6)).difference(w.buffer(2)); S.phang(san,8.03,CO); rai_cay(M,san,14,rng,(3,5),8)
-    hien=ops.unary_union(de_p); lo=R(-97,-51,97,39); S.phang(lo.difference(hien),.08,vl('coNen','#6d8a4a',6)); loi=ops.unary_union([R(-8,-51,8,39),R(-97,31.5,97,35),R(-97,-42,97,-36)]).difference(hien); S.phang(loi,.12,DA)
-    ho(M,Point(T(0,-40)).buffer(4.5),.12,KEM,NUOC); 
-    vuon=lo.difference(hien.buffer(2)).difference(loi.buffer(.5)); rai_cay(M,vuon,110,rng,(4.5,7.5)); 
-    for k in range(60): q=vuon.representative_point(); u=rng.uniform(-94,94); v=rng.choice([rng.uniform(-51,-43),rng.uniform(36,38.5)]); p=T(u,v); M.dat('buiCay',*p,.1,k,rng.uniform(1,2)); 
-    for k in range(10):
-        a=R(-90+k*18,-50,-78+k*18,-45).difference(loi); S.khoi(a,.08,.6,HOA if k%2 else HANG,HOA if k%2 else HANG)
-    hang_cay(M,LineString(lo.buffer(-1).exterior.coords),9,rng,(6,8))
-    for k in range(50): M.dat('nguoi',*T(rng.uniform(-90,90),rng.uniform(31.5,35)) if k%2 else T(rng.uniform(-7,7),rng.uniform(-50,38)),.12,k,1,int(rng.integers(1,9)))
-    return M
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
-{'nest':nest,'glory':glory,'ten':ten}[AI]().xuat(ra)
+{'nest':nest,'glory':glory}[AI]().xuat(ra)

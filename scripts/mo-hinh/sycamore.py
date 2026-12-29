@@ -1,39 +1,10 @@
-"""Sycamore: Orchard Hill (Orchard Heights, Orchard Grand co tep rieng), Orchard Collection, The Orchard va Orchard Mansion.
+"""Sycamore: Orchard Collection, The Orchard va Orchard Mansion (Orchard Hill, Heights, Grand co tep rieng).
 Hinh khoi theo phoi canh va tong mat bang cua chu dau tu, khop duong noi khu tren anh ve tinh.
-Cach dung: python3 sycamore.py cao|oc|thap tep.bin"""
+Cach dung: python3 sycamore.py oc|thap tep.bin"""
 from nha import *
 import sys,os
 HERE=os.path.dirname(os.path.abspath(__file__)); AI=sys.argv[1]; ra=sys.argv[2]; XO=52.9; g0=rad(XO)
 def mo(tam): M=MoHinh(tam); caycoi(M); return M,M.vl
-def cao():
-    M,vl=mo((-647,W(1893))); rng=np.random.default_rng(3); H=3.3
-    XT=vl('xamTrang','#d8d3c9'); DO=vl('doDat','#a5492e'); KINH=vl('kinh','#37454e',8); KS=vl('kinhSang','#b9c2c3',8); XAM=vl('xam','#8b8883'); XD=vl('xamDam','#4b4a49'); KEM=vl('kem','#e4dcc8'); XANH=vl('xanhLa','#8fa04a'); LAN=vl('lanCan','#5b666a',1); NAU=vl('nau','#4c3d36'); NAUS=vl('nauSang','#7d6456'); DONG=vl('dong','#b8623a'); SAN=vl('sanMai','#a19c92'); HANG=vl('hang','#3f5a2a',6); CO=vl('co','#5b7a3c',6); NUOC=vl('nuoc','#1fa3b8',3); DA=vl('da','#c3bbad',4); SHOP=vl('shop','#ffffff',5); GO=vl('go','#a9794f',7); TRANG=vl('trang','#f0ece2')
-    S=M.p('than'); de_all=[]
-    # mo-dun
-    o_cua(M,'iKem',3.3,H,KEM,KINH,TRANG,.58,gom=TRANG); o_ban(M,'iBan',3.3,H,XAM,KINH,KEM,LAN,1.3,KEM); L=o_ban(M,'iXanh',3.3,H,XANH,KINH,KEM,LAN,1.3,XANH); o_cua(M,'iTim',3.3,H,XD,KINH,XAM,.6)
-    def khu(x,y,L,B): # L doc duong, B sau; v duong = phia tay bac (duong noi khu)
-        T=truc(x,y,XO); return T,lambda a,b,c,d:orient(Polygon([T(a,b),T(c,b),T(c,d),T(a,d)]))
-    def nen(T,R,L,B,de):
-        lo=R(-L/2,-B/2,L/2,B/2); S.phang(lo.difference(de),.1,DA); hang_cay(M,[T(-L/2+3,B/2-1.5),T(L/2-3,B/2-1.5)],9,rng,(5,7)); de_all.append(lo)
-        for k in range(16): M.dat('nguoi',*T(rng.uniform(-L/2,L/2),-B/2+rng.uniform(0,3)),.12,k,1,int(rng.integers(1,9)))
-    # === Orchard Hill: hai toa kem, diem xanh la, san ho giua
-    T,R=khu(-647.4,1893.2,0,0); de=R(-80,-22,80,23); nen(T,R,182,54,de); z0=11
-    de_shop(M,de,0,5,NAUS,rng,SHOP,6); 
-    for A,B,d,a in canh(de.buffer(-.3,join_style=2)):
-        n=int(d/1.5); S.tu((*A,5),(*B,5),(*B,z0),(*A,z0),XD,.8); [S.hop(A[0]+math.cos(a)*(k+.5)*d/n,A[1]+math.sin(a)*(k+.5)*d/n,5.4,.28,.5,z0-6,GO if k%7<4 else XAM,a) for k in range(n)]
-    S.vach(de.buffer(.9,join_style=2),z0-.6,z0+1.0,KEM); S.phang(de.buffer(.9,join_style=2),z0,DA); S.vach(de.buffer(.9,join_style=2),4.8,5.5,GO)
-    tat=[]
-    for s in(-1,1):
-        q=lambda a,b,c,d:R(*((s*a,b,s*c,d) if s>0 else (s*c,b,s*a,d)))
-        p=orient(ops.unary_union([q(22,-6,78,10),q(24,-20,42,10),q(58,-20,76,10),q(30,8,48,21),q(56,8,74,21)]).buffer(.05,join_style=2).buffer(-.05,join_style=2)); tat.append(p); n=24
-        def ch(i,k,nk,f,N,a,s=s):
-            if (i*3+k)%5==0: return 'iXanh' if (f//3+i)%2==0 else 'iBan'
-            if (i+k)%4==1: return 'iTim'
-            return 'iBan' if k%2 else 'iKem'
-        thap(M,p,z0,n,H,ch,3.3,SAN,KEM,vien_cao=1.6,goc=KEM); zt=z0+n*H; tum(M,affinity.scale(p,.8,.6),zt,XT,.35,3.6)
-        for a,b in((28,-14),(66,-14),(39,15),(65,15)): S.hop(*T(s*a,b),zt+.2,13,9,3.4,KEM,g0); S.hop(*T(s*a,b),zt+3.6,14.5,10.5,.4,TRANG,g0,day=True)
-    t2=ops.unary_union(tat); w=R(-17,-17,17,-4).buffer(-2).buffer(2); ho(M,w,z0+.05,TRANG,NUOC); v=de.buffer(-1).difference(t2.buffer(1.2)).difference(w.buffer(1.2)); S.phang(v,z0+.04,CO); rai_cay(M,v,70,rng,(3,6),z0)
-    return M
 def oc():
     """Orchard Collection: hai dai cong om vuon ho, theo mat bang trong tai lieu gioi thieu"""
     M,vl=mo((-1000,W(2170))); rng=np.random.default_rng(3); H=3.4
@@ -133,4 +104,4 @@ def thap_tang():
         p=vuon.geoms[j%len(vuon.geoms)].buffer(3).exterior.interpolate(rng.random(),normalized=True) if hasattr(vuon,'geoms') else Point(0,0)
         if lo1.contains(p) or lo2.contains(p): M.dat('xe',p.x,p.y,.1,g0+(0 if j%2 else math.pi/2),1,int(rng.integers(1,9)))
     return M
-{'cao':cao,'oc':oc,'thap':thap_tang}[AI]().xuat(ra)
+{'oc':oc,'thap':thap_tang}[AI]().xuat(ra)

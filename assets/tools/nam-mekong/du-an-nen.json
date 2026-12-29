@@ -14,16 +14,9 @@
       "tam": [-485.6, -439.1],
       "xoay": 12.2,
       "ll": [11.068784509239718, 106.67951849116156],
-      "kienTruc": [
-        [-485.6, -439.1, 157, 82, 12.2, 0, 4],
-        [-529.13, -451.17, 68, 15, 12.2, 4, 37],
-        [-450.94, -468.08, 68, 15, 12.2, 4, 37],
-        [-549.26, -421.24, 16, 38, 12.2, 4, 37],
-        [-472.05, -437.94, 15, 39, 12.2, 4, 37],
-        [-420.25, -449.14, 16, 38, 12.2, 4, 37]
-      ],
+      "kienTruc": [[-547.98, -420.05, 83.39, 50.94, 12.2, 0, 8.6], [-445.48, -442.21, 88.8, 50.94, 12.2, 0, 8.6], [-546.9, -436.59, 74.28, 19.07, 12.2, 8.6, 36], [-565.36, -406.83, 19.35, 31.31, 12.2, 8.6, 36], [-580.2, -397.36, 13.66, 19.07, 12.2, 8.6, 26], [-450.79, -457.37, 84.81, 19.07, 12.2, 8.6, 36], [-477.46, -425.84, 19.35, 31.31, 12.2, 8.6, 36], [-409.59, -440.51, 19.35, 31.31, 12.2, 8.6, 36]],
       "goc": [303, 0.65, -0.08],
-      "ghiKhoi": "Hai khối giật cấp trên đế thương mại, mặt đứng, mái đua và vườn bậc theo phối cảnh The Ten. Vị trí trong lô ước theo ảnh vệ tinh. Mô hình tham khảo, cao độ và chi tiết mặt đứng ước tính.",
+      "ghiKhoi": "Hình khối và giật cấp từng tầng, hồ bơi, sân vườn dựng theo mặt bằng tầng 1 đến 10 của chủ đầu tư; mặt đứng theo phối cảnh, đặt theo ranh lô trên ảnh vệ tinh. Mô hình tham khảo, cao độ và chi tiết mặt đứng ước tính.",
       "nguon": "https://tokyugardencity.com/en/news/becamex-tokyu-mo-dau-nam-moi-voi-le-dong-tho-du-an-midori-park-the-ten-tai-thanh-pho-moi-binh-duong/"
     },
     {
@@ -176,9 +169,9 @@
       "tam": [-647.4, 1893.2],
       "xoay": -35.2,
       "ll": [11.0476993, 106.67803761],
-      "kienTruc": [[-647.8, 1892.9, 160, 45, 52.9, 0, 11], [-617.18, 1852.12, 54, 41, 52.9, 11, 90], [-678.42, 1933.68, 54, 41, 52.9, 11, 90]],
-      "goc": [322, 0.48, -0.52],
-      "ghiKhoi": "Vị trí lô theo mép đường trên ảnh vệ tinh, mặt đứng theo phối cảnh của chủ đầu tư. Chưa có mặt bằng tầng nên vị trí tháp trong lô là ước tính. Mô hình tham khảo, cao độ và chi tiết mặt đứng ước tính.",
+      "kienTruc": [[-676.39, 1929.13, 88.3, 46.3, 52.9, 0, 17], [-617.61, 1851.66, 77.8, 46.6, 52.9, 0, 17], [-666.95, 1936.1, 88.79, 22.63, 52.9, 17, 85], [-703.96, 1947.38, 22, 27, 61.7, 17, 85], [-666.17, 1897.41, 22, 27, 44.0, 17, 85], [-627.24, 1845.05, 76.52, 22.67, 52.9, 17, 85], [-592.79, 1836.38, 22, 25, 67.4, 17, 81]],
+      "goc": [255, 0.55, 0.78],
+      "ghiKhoi": "Tường, cửa sổ, ban công theo mặt bằng tầng điển hình; hồ bơi, sân vườn tầng 13 và 24 theo mặt bằng tiện ích; vị trí hai tháp theo tổng mặt bằng của chủ đầu tư, đặt vào mép đường trên ảnh vệ tinh. Mô hình tham khảo, cao độ và chi tiết mặt đứng ước tính.",
       "nguon": "https://www.capitaland.com/vn/vi/about-capitaland/newsroom/2026/capitaland-development-khoi-dong-ban-giao-orchard-hill-va-orchard-mansion.html"
     },
     {
