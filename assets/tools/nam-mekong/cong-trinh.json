@@ -1,1 +1,555 @@
-{"nguon":"Vị trí và hướng số hoá trên ảnh vệ tinh Esri World Imagery z19 (gần đúng, sai lệch có thể 10–20 m do ảnh chụp xiên). Khối dựng theo số tầng công bố, hình khối giản lược theo phối cảnh.","congTrinh":[{"id":"wtc","ten":"WTC Tower","phu":"World Trade Center Bình Dương New City · 30 tầng","moTa":"Tổ hợp văn phòng, thương mại, hội nghị cao 30 tầng của Becamex IDC, lô A9 cạnh vòng xoay Thành phố mới, mặt tiền đường Hùng Vương.","tam":[393.8,725.9],"cao":128,"khoi":[[342.6,766.7,78,56,53.1,0,24,[0.72,0.72,0.7],1],[393.8,725.9,40,29,53.1,0,122,[0.42,0.55,0.66],1],[393.8,725.9,36,25,53.1,122,128,[0.3,0.42,0.52],1]]},{"id":"hanh-chinh","ten":"Trung tâm Hành chính tập trung","phu":"Hai tháp A, B nối mái chung · 22 tầng","moTa":"Tòa tháp đôi gồm tháp A, B có tầng hầm và mái chung, cao 22 tầng; công trình biểu tượng của Thành phố mới Bình Dương.","tam":[-190.0,896.0],"cao":97,"khoi":[[-213.2,860.4,44,34,-56.9,0,88,[0.86,0.84,0.78],1],[-166.8,931.6,44,34,-56.9,0,88,[0.86,0.84,0.78],1],[-190.0,896.0,129,34,-56.9,88,97,[0.92,0.9,0.85],1],[-190.0,896.0,43,24,-56.9,0,14,[0.55,0.62,0.68],1]]}]}
+{
+  "nguon": "Tâm và phương vị đọc trên nền vệ tinh Esri của sa bàn, sai số có thể 10–20 m. Đường bao, cao độ và nhịp mặt đứng ngoại suy từ ảnh. Không dùng để đo đạc.",
+  "congTrinh": [
+    {
+      "id": "wtc",
+      "ten": "WTC Tower",
+      "phu": "Becamex · 01 Hùng Vương · 30 tầng",
+      "moTa": "Tòa nhà đặt trụ sở Becamex tại Thành phố mới. Hai khối kính lệch cao độ, phía dưới là đế thương mại và sảnh đón.",
+      "tam": [
+        373.0,
+        725.29
+      ],
+      "cao": 128,
+      "khoi": [
+        [
+          360.59,
+          743.48,
+          105,
+          49,
+          53.1,
+          0,
+          17,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ],
+        [
+          373.0,
+          725.29,
+          46,
+          36,
+          53.1,
+          17,
+          122,
+          [
+            0.14,
+            0.23,
+            0.29
+          ],
+          1
+        ],
+        [
+          403.4,
+          723.11,
+          35,
+          15,
+          53.1,
+          17,
+          66,
+          [
+            0.17,
+            0.33,
+            0.42
+          ],
+          1
+        ],
+        [
+          373.0,
+          725.29,
+          42,
+          32,
+          53.1,
+          122,
+          125,
+          [
+            0.14,
+            0.23,
+            0.29
+          ],
+          1
+        ]
+      ],
+      "goc": [
+        338,
+        0.31,
+        1.85
+      ],
+      "nguon": [
+        "https://becamex.com.vn/co-dong-tin-tuc/tin-tuc-hoat-dong/toa-nha-xanh-wtc-tower-diem-nhan-giao-thuong-kinh-te-tai-binh-duong/",
+        "https://www.qdnd.vn/kinh-te/cac-van-de/toa-nha-xanh-wtc-tower-diem-nhan-giao-thuong-kinh-te-tai-binh-duong-721077"
+      ],
+      "ll": [
+        11.058258,
+        106.687376
+      ]
+    },
+    {
+      "id": "hanh-chinh",
+      "ten": "Tháp đôi hành chính",
+      "phu": "Hai tháp A và B · mái chung",
+      "moTa": "Hai tháp đối xứng qua sảnh thông tầng, cột đứng sáng màu, khối đế và mái vượt nhịp. Trục quảng trường nằm phía tây nam.",
+      "tam": [
+        -190,
+        896
+      ],
+      "cao": 97,
+      "khoi": [
+        [
+          -190.0,
+          896.0,
+          137,
+          45,
+          -56.9,
+          0,
+          15,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ],
+        [
+          -213.21,
+          860.4,
+          42,
+          34,
+          -56.9,
+          15,
+          89,
+          [
+            0.17,
+            0.33,
+            0.42
+          ],
+          1
+        ],
+        [
+          -166.79,
+          931.6,
+          42,
+          34,
+          -56.9,
+          15,
+          89,
+          [
+            0.17,
+            0.33,
+            0.42
+          ],
+          1
+        ],
+        [
+          -188.32,
+          894.91,
+          43,
+          19,
+          -56.9,
+          15,
+          74,
+          [
+            0.14,
+            0.23,
+            0.29
+          ],
+          1
+        ],
+        [
+          -190.0,
+          896.0,
+          132,
+          38,
+          -56.9,
+          89,
+          96,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ]
+      ],
+      "goc": [
+        363,
+        0.37,
+        -0.47
+      ],
+      "nguon": [
+        "https://thanhnien.vn/den-nam-2030-binh-duong-se-tro-thanh-thanh-pho-truc-thuoc-tu-18524081014465096.htm"
+      ],
+      "ll": [
+        11.056714,
+        106.682224
+      ]
+    },
+    {
+      "id": "expo",
+      "ten": "WTC EXPO",
+      "phu": "Hai nhà triển lãm · sau WTC Tower",
+      "moTa": "Hai sảnh triển lãm kéo dài theo trục Hùng Vương. Mái chia ô pin mặt trời, nối nhau bằng sảnh trung gian.",
+      "tam": [
+        326,
+        845
+      ],
+      "cao": 16,
+      "khoi": [
+        [
+          400,
+          795,
+          118,
+          64,
+          53.1,
+          0,
+          15,
+          [
+            0.82,
+            0.84,
+            0.83
+          ],
+          1
+        ],
+        [
+          260,
+          901,
+          112,
+          63,
+          53.1,
+          0,
+          15,
+          [
+            0.82,
+            0.84,
+            0.83
+          ],
+          1
+        ],
+        [
+          330,
+          846,
+          68,
+          35,
+          53.1,
+          0,
+          11,
+          [
+            0.82,
+            0.84,
+            0.83
+          ],
+          1
+        ]
+      ],
+      "goc": [
+        493,
+        0.72,
+        1.55
+      ],
+      "nguon": [
+        "https://wtcbinhduong.vn/"
+      ],
+      "ll": [
+        11.057175,
+        106.686946
+      ]
+    },
+    {
+      "id": "aeon-sora",
+      "ten": "AEON Bình Dương New City",
+      "phu": "SORA gardens SC · Lô C19",
+      "moTa": "Siêu thị AEON ở tầng 1 trung tâm mua sắm SORA gardens SC. Sân đón và bãi xe ở phía tây nam. Cụm này nằm cạnh SORA gardens I và II.",
+      "tam": [
+        -571,
+        2164
+      ],
+      "cao": 20,
+      "khoi": [
+        [
+          -573.69,
+          2160.88,
+          110,
+          87,
+          -35.2,
+          0,
+          11,
+          [
+            0.82,
+            0.84,
+            0.83
+          ],
+          1
+        ],
+        [
+          -554.71,
+          2166.93,
+          74,
+          56,
+          -35.2,
+          11,
+          16,
+          [
+            0.82,
+            0.84,
+            0.83
+          ],
+          1
+        ],
+        [
+          -603.74,
+          2132.34,
+          35,
+          67,
+          -35.2,
+          11,
+          14,
+          [
+            0.82,
+            0.84,
+            0.83
+          ],
+          1
+        ],
+        [
+          -562.39,
+          2205.57,
+          46,
+          41,
+          -35.2,
+          11,
+          19,
+          [
+            0.82,
+            0.84,
+            0.83
+          ],
+          1
+        ]
+      ],
+      "goc": [
+        271,
+        0.31,
+        -1.88
+      ],
+      "nguon": [
+        "https://www.aeon.com.vn/aeon-binhduong-newcity",
+        "https://tokyugardencity.com/en/area/sora/"
+      ],
+      "ll": [
+        11.045251,
+        106.678737
+      ]
+    },
+    {
+      "id": "becamex",
+      "ten": "Becamex Tower",
+      "phu": "230 Đại lộ Bình Dương · ngoài Thành phố mới",
+      "moTa": "Tòa văn phòng tại khu trung tâm Thủ Dầu Một. Mặt kính xanh, sườn đứng bê tông và khối đế thương mại. Vị trí này tách biệt với WTC Tower.",
+      "tam": [
+        -1478.64,
+        9812.06
+      ],
+      "cao": 90,
+      "khoi": [
+        [
+          -1478.64,
+          9812.06,
+          63,
+          53,
+          -65.5,
+          0,
+          14,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ],
+        [
+          -1476.74,
+          9809.0,
+          33,
+          47,
+          -65.5,
+          14,
+          86,
+          [
+            0.17,
+            0.33,
+            0.42
+          ],
+          1
+        ],
+        [
+          -1475.83,
+          9808.58,
+          28,
+          37,
+          -65.5,
+          86,
+          89,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ]
+      ],
+      "goc": [
+        240,
+        0.3,
+        -2.19
+      ],
+      "nguon": [
+        "https://mapcarta.com/W263795576",
+        "https://hdservice.com.vn/du-an/833/"
+      ],
+      "ngoaiVung": true,
+      "ll": [
+        10.97611,
+        106.67043
+      ]
+    },
+    {
+      "id": "aeon-canary",
+      "ten": "AEON Mall Bình Dương Canary",
+      "phu": "Đại lộ Bình Dương · ngoài Thành phố mới",
+      "moTa": "Trung tâm thương mại ở Thuận Giao. Hình khối uốn theo mặt tiền Quốc lộ 13, cụm sảnh đầu hồi và bãi đỗ xe trên mái.",
+      "tam": [
+        3045.97,
+        14604.84
+      ],
+      "cao": 21,
+      "khoi": [
+        [
+          3032.83,
+          14658.29,
+          30.55,
+          324.64,
+          0.8,
+          0,
+          18,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ],
+        [
+          3072.9,
+          14524.02,
+          99.3,
+          72.57,
+          0.8,
+          0,
+          18,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ],
+        [
+          3051.52,
+          14761.16,
+          57.29,
+          126.04,
+          0.8,
+          0,
+          18,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ],
+        [
+          3035.91,
+          14616.75,
+          45.83,
+          190.97,
+          13.3,
+          0,
+          18,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ],
+        [
+          3004.74,
+          14565.12,
+          22.92,
+          91.66,
+          0.8,
+          0,
+          18,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ],
+        [
+          3015.07,
+          14618.45,
+          3.82,
+          244.44,
+          0.8,
+          0,
+          18,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ],
+        [
+          3063.49,
+          14533.71,
+          126.04,
+          53.47,
+          0.8,
+          0,
+          18,
+          [
+            0.74,
+            0.72,
+            0.65
+          ],
+          1
+        ]
+      ],
+      "goc": [
+        630,
+        0.39,
+        -1.9
+      ],
+      "nguon": [
+        "https://obayashivn.com/projects/completed-projects/shopping-center/aeon-shopping-center-binh-duong-canary-project",
+        "https://wtcbinhduong.vn/ke-hoach-tham-quan/aeon-mall-binh-duong-canary/"
+      ],
+      "ngoaiVung": true,
+      "lienKet": [
+        "/assets/tools/vung-binh-duong/index.html",
+        "Xem vùng Thuận Giao"
+      ],
+      "ll": [
+        10.932782,
+        106.71184
+      ]
+    }
+  ]
+}

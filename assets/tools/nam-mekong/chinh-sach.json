@@ -1,12 +1,12 @@
 {
- "capNhat": "2026-11-20",
- "nguon": "Chính sách bán hàng họp đại lý ngày 20/11/2026, theo bảng tính Nam Mekong trên nguyenanhtu.vn.",
+ "capNhat": "2026-12-28",
+ "nguon": "Chính sách bán hàng họp đại lý ngày 20/11/2026, theo bảng tính Nam Mekong trên nguyenanhtu.vn. Chiết khấu trên giá chưa VAT và KPBT theo thứ tự chuẩn, trả sớm 70%, trả sớm 95%. Khách Việt Nam được 5%, 8,8%, 12,6%. Từng khoản giảm tính trên số tiền còn lại sau khoản trước. Khách nước ngoài được 1%, 4%, 8%. Không cộng ưu đãi này cho phương thức vay.",
  "khu": {
   "g1": {
    "ten": "Nam Mekong Grand Plaza",
    "ma": "Chính sách họp đại lý 20/11/2026",
    "tu": "2026-11-20",
-   "nguon": "Chính sách bán hàng họp đại lý ngày 20/11/2026, theo bảng tính Nam Mekong trên nguyenanhtu.vn.",
+   "nguon": "Chính sách bán hàng họp đại lý ngày 20/11/2026, theo bảng tính Nam Mekong trên nguyenanhtu.vn. Chiết khấu trên giá chưa VAT và KPBT theo thứ tự chuẩn, trả sớm 70%, trả sớm 95%. Khách Việt Nam được 5%, 8,8%, 12,6%. Từng khoản giảm tính trên số tiền còn lại sau khoản trước. Khách nước ngoài được 1%, 4%, 8%. Không cộng ưu đãi này cho phương thức vay.",
    "vatKpbt": 1.12,
    "vat": 0.1,
    "kpbt": 0.02,
@@ -22,6 +22,7 @@
     "den": "2028-12-31"
    },
    "uuDai": [
+    "Chiết khấu trên giá chưa VAT và KPBT theo thứ tự chuẩn, trả sớm 70%, trả sớm 95%. Khách Việt Nam được 5%, 8,8%, 12,6%. Từng khoản giảm tính trên số tiền còn lại sau khoản trước. Khách nước ngoài được 1%, 4%, 8%. Không cộng ưu đãi này cho phương thức vay.",
     "Mua sỉ: chiết khấu 0,5% cho 2–3 căn, 1% từ 4 căn.",
     "Chiết khấu 1% cho khách cư trú, làm việc tại phường Bình Dương hoặc đã mua bất động sản tại Thành phố mới Bình Dương.",
     "Chiết khấu 1% cho khách từ chối nhận bảo lãnh nhà ở hình thành trong tương lai.",
@@ -30,10 +31,30 @@
    "pttt": [
     {
      "id": "khong-vay",
-     "ten": "Thanh toán chuẩn",
+     "ten": "Chuẩn · Việt Nam · CK 5%",
      "phu": "23 đợt, giãn đến khi nhận sổ",
-     "ck": [],
+     "ck": [
+      {
+       "ten": "Chiết khấu tiến độ chuẩn · Việt Nam",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
      "tienDo": "chuan"
+    },
+    {
+     "id": "chuan-nn",
+     "ten": "Chuẩn · Nước ngoài · CK 1%",
+     "phu": "23 đợt, giãn đến khi nhận sổ",
+     "ck": [
+      {
+       "ten": "Chiết khấu tiến độ chuẩn · Nước ngoài",
+       "tyLe": 0.01,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Khách nước ngoài giảm 1% trên giá chưa VAT và KPBT. Thanh toán theo 23 đợt chuẩn."
     },
     {
      "id": "vay",
@@ -44,7 +65,45 @@
     },
     {
      "id": "tts70",
-     "ten": "Thanh toán sớm 70%",
+     "ten": "Thanh toán sớm 70% · Việt Nam · CK 8,8%",
+     "phu": "Đóng đủ 70% trong 30 ngày từ ký HĐMB",
+     "ck": [
+      {
+       "ten": "Khách Việt Nam 5%",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu thanh toán sớm 70%",
+       "tyLe": 0.04,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "som70",
+     "mucSom": 0.7
+    },
+    {
+     "id": "tts95",
+     "ten": "Thanh toán sớm 95% · Việt Nam · CK 12,6%",
+     "phu": "Đóng đủ 95% trong 30 ngày từ ký HĐMB",
+     "ck": [
+      {
+       "ten": "Khách Việt Nam 5%",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu thanh toán sớm 95%",
+       "tyLe": 0.08,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "som95",
+     "mucSom": 0.95
+    },
+    {
+     "id": "tts70-nn",
+     "ten": "Thanh toán sớm 70% · Nước ngoài · CK 4%",
      "phu": "Đóng đủ 70% trong 30 ngày từ ký HĐMB",
      "ck": [
       {
@@ -57,8 +116,8 @@
      "mucSom": 0.7
     },
     {
-     "id": "tts95",
-     "ten": "Thanh toán sớm 95%",
+     "id": "tts95-nn",
+     "ten": "Thanh toán sớm 95% · Nước ngoài · CK 8%",
      "phu": "Đóng đủ 95% trong 30 ngày từ ký HĐMB",
      "ck": [
       {
@@ -288,7 +347,7 @@
    "ten": "Nam Mekong Grand Plaza",
    "ma": "Chính sách họp đại lý 20/11/2026",
    "tu": "2026-11-20",
-   "nguon": "Chính sách bán hàng họp đại lý ngày 20/11/2026, theo bảng tính Nam Mekong trên nguyenanhtu.vn.",
+   "nguon": "Chính sách bán hàng họp đại lý ngày 20/11/2026, theo bảng tính Nam Mekong trên nguyenanhtu.vn. Chiết khấu trên giá chưa VAT và KPBT theo thứ tự chuẩn, trả sớm 70%, trả sớm 95%. Khách Việt Nam được 5%, 8,8%, 12,6%. Từng khoản giảm tính trên số tiền còn lại sau khoản trước. Khách nước ngoài được 1%, 4%, 8%. Không cộng ưu đãi này cho phương thức vay.",
    "vatKpbt": 1.12,
    "vat": 0.1,
    "kpbt": 0.02,
@@ -304,6 +363,7 @@
     "den": "2028-12-31"
    },
    "uuDai": [
+    "Chiết khấu trên giá chưa VAT và KPBT theo thứ tự chuẩn, trả sớm 70%, trả sớm 95%. Khách Việt Nam được 5%, 8,8%, 12,6%. Từng khoản giảm tính trên số tiền còn lại sau khoản trước. Khách nước ngoài được 1%, 4%, 8%. Không cộng ưu đãi này cho phương thức vay.",
     "Mua sỉ: chiết khấu 0,5% cho 2–3 căn, 1% từ 4 căn.",
     "Chiết khấu 1% cho khách cư trú, làm việc tại phường Bình Dương hoặc đã mua bất động sản tại Thành phố mới Bình Dương.",
     "Chiết khấu 1% cho khách từ chối nhận bảo lãnh nhà ở hình thành trong tương lai.",
@@ -312,10 +372,30 @@
    "pttt": [
     {
      "id": "khong-vay",
-     "ten": "Thanh toán chuẩn",
+     "ten": "Chuẩn · Việt Nam · CK 5%",
      "phu": "23 đợt, giãn đến khi nhận sổ",
-     "ck": [],
+     "ck": [
+      {
+       "ten": "Chiết khấu tiến độ chuẩn · Việt Nam",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      }
+     ],
      "tienDo": "chuan"
+    },
+    {
+     "id": "chuan-nn",
+     "ten": "Chuẩn · Nước ngoài · CK 1%",
+     "phu": "23 đợt, giãn đến khi nhận sổ",
+     "ck": [
+      {
+       "ten": "Chiết khấu tiến độ chuẩn · Nước ngoài",
+       "tyLe": 0.01,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "chuan",
+     "tom": "Khách nước ngoài giảm 1% trên giá chưa VAT và KPBT. Thanh toán theo 23 đợt chuẩn."
     },
     {
      "id": "vay",
@@ -326,7 +406,45 @@
     },
     {
      "id": "tts70",
-     "ten": "Thanh toán sớm 70%",
+     "ten": "Thanh toán sớm 70% · Việt Nam · CK 8,8%",
+     "phu": "Đóng đủ 70% trong 30 ngày từ ký HĐMB",
+     "ck": [
+      {
+       "ten": "Khách Việt Nam 5%",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu thanh toán sớm 70%",
+       "tyLe": 0.04,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "som70",
+     "mucSom": 0.7
+    },
+    {
+     "id": "tts95",
+     "ten": "Thanh toán sớm 95% · Việt Nam · CK 12,6%",
+     "phu": "Đóng đủ 95% trong 30 ngày từ ký HĐMB",
+     "ck": [
+      {
+       "ten": "Khách Việt Nam 5%",
+       "tyLe": 0.05,
+       "luc": "HĐMB"
+      },
+      {
+       "ten": "Chiết khấu thanh toán sớm 95%",
+       "tyLe": 0.08,
+       "luc": "HĐMB"
+      }
+     ],
+     "tienDo": "som95",
+     "mucSom": 0.95
+    },
+    {
+     "id": "tts70-nn",
+     "ten": "Thanh toán sớm 70% · Nước ngoài · CK 4%",
      "phu": "Đóng đủ 70% trong 30 ngày từ ký HĐMB",
      "ck": [
       {
@@ -339,8 +457,8 @@
      "mucSom": 0.7
     },
     {
-     "id": "tts95",
-     "ten": "Thanh toán sớm 95%",
+     "id": "tts95-nn",
+     "ten": "Thanh toán sớm 95% · Nước ngoài · CK 8%",
      "phu": "Đóng đủ 95% trong 30 ngày từ ký HĐMB",
      "ck": [
       {

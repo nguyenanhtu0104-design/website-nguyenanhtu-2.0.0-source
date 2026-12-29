@@ -1063,7 +1063,7 @@ function drawScene(pick) {
   gl.uniformMatrix4fv(loc.uVP, false, vp); gl.uniform3fv(loc.uEye, eye); gl.uniform3fv(loc.uFog, FOG);
   gl.uniform1f(loc.uUnits, U.length + .5); gl.uniform1f(loc.uCut, catHienTai()); gl.uniform1f(loc.uCutNhom, state.mb ? NHOM[state.mb.khu] : 0);
   gl.uniform2f(loc.uTang, donVi(CAO_TANG), donVi(SO_TANG_DE * CAO_DE)); gl.uniform1i(loc.uPick, pick ? 1 : 0);
-  const sun = SUN || { az: 135, el: 50 };
+  const sun = previewLight() ? {az:142,el:48} : SUN || { az: 135, el: 50 };
   const hz = geo.dir(sun.az), el = Math.max(sun.el, 4), tan = Math.tan(rad(el));
   const len = Math.min(2.6, 1 / tan);
   const lighting=[hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))];
@@ -1071,7 +1071,7 @@ function drawScene(pick) {
   gl.uniform1f(loc.uNight, nightLevel());
   gl.uniform2f(loc.uShadow, -hz[0] * len, -hz[1] * len);
   // Preserve shadows for the sun tool. Restore the full render after release.
-  if (!pick && (!natDragging || state.tab==='env' || state.rail==='env')) {
+  if (!pick && nightLevel()<.99 && (!natDragging || state.tab==='env' || state.rail==='env')) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     if (state.blocks) { gl.uniform1i(loc.uPass, 2); gl.bindVertexArray(boxVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, nInst); }
     gl.depthMask(true); gl.disable(gl.BLEND);
@@ -1087,7 +1087,10 @@ function drawScene(pick) {
   }
   if (!pick) { veMatBang(vp); drawRanh(vp); }
 }
-function nightLevel() { if (state.night) return 1; const e = (SUN || { el: 45 }).el; return e > 2 ? 0 : e < -6 ? 1 : (2 - e) / 8; }
+function previewLight() {
+  return !CHUP && !state.night && state.sunT==null && (SUN?.el??45)<2 && state.tab!=='env' && state.rail!=='env';
+}
+function nightLevel() { if (state.night) return 1; if (previewLight()) return 0; const e = (SUN || { el: 45 }).el; return e > 2 ? 0 : e < -6 ? 1 : (2 - e) / 8; }
 function drawGround(vp) {
   const night = nightLevel();
   const osmOn = osm.tex && (state.base === 'osm' || state.base === 'blend');
@@ -1118,12 +1121,13 @@ function drawGround(vp) {
     gl.uniform1f(U_.g_uFeather, 0); gl.disable(gl.BLEND);
   }
   // lớp 3: khảm gần, đúng khu đất, phân giải cao
-  if (osmOn) {
+  if (osmOn) for (const near of [osm,osmDetail]) {
+    if (!near.tex || (near === osmDetail && (natDragging || natBusy || natQuality==='low'))) continue;
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.bindTexture(gl.TEXTURE_2D, osm.tex);
-    gl.uniform2f(U_.g_uOrigin, osm.cx, osm.cy); gl.uniform2f(U_.g_uSize, osm.w, osm.h);
+    gl.bindTexture(gl.TEXTURE_2D, near.tex);
+    gl.uniform2f(U_.g_uOrigin, near.cx, near.cy); gl.uniform2f(U_.g_uSize, near.w, near.h);
     gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, -rad(geo.north));
-    gl.uniform1f(U_.g_uFeather, osmGiua.tex || osmXa.tex ? .07 : 0);
+    gl.uniform1f(U_.g_uFeather, near === osmDetail ? .14 : osmGiua.tex || osmXa.tex ? .07 : 0);
     gl.uniform1i(U_.g_uMask, NEN.kieu === 've-tinh' ? 4 : 2); gl.uniform1f(U_.g_uDim, 0); gl.uniform1f(U_.g_uAlpha, state.base === 'blend' ? .55 : 1);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.uniform1f(U_.g_uFeather, 0); gl.disable(gl.BLEND);
@@ -1191,6 +1195,10 @@ const urlTile = (z, x, y) => NEN.qua === 'api'
   ? `/api/nen/${z}/${x}/${y}`
   : `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 const osm = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };
+const osmDetail = { tex: null };
+const focusMap = !CHUP && window.natProject?.focus({
+  gl, camera:C, geo, base:osm, detail:osmDetail, state, quality:()=>natQuality, load:ghepKham, invalidate:()=>{dirty=true;}
+});
 const osmXa = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };
 const osmGiua = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };   // vành giữa: phố, biển quanh dự án
 const tileX = (lon, n) => (lon + 180) / 360 * n;
@@ -1208,7 +1216,7 @@ function tai1Tile(url) {
 // 1 là vừa khít khu đất, lớn hơn thì thấy thêm biển, núi và phố xung quanh.
 async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   // theoRanh: lấy khung theo ranh dự án (KML) thay vì cả tấm ảnh tổng mặt bằng — ảnh nét chỉ cần ở chỗ có căn.
-  const dinh = theoRanh && RANH && (RANH.dinh || RANH.diem || RANH.toaDo);
+  const dinh = Array.isArray(theoRanh) ? theoRanh : theoRanh && RANH && (RANH.dinh || RANH.diem || RANH.toaDo);
   const goc = dinh && dinh.length > 2 ? dinh.map(p => [p[0], p[1]])
     : [[0, 0], [PLAN_W, 0], [PLAN_W, PLAN_H], [0, PLAN_H]].map(([px, py]) => geo.latLon(px, PLAN_H - py));
   const la = goc.map(g => g[0]), lo = goc.map(g => g[1]);
@@ -1243,7 +1251,7 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   dich.cx = wx; dich.cy = wy;
   dich.w = (lonE - lonW) * geo.mLon / geo.mpu;
   dich.h = (latN - latS) * geo.mLat / geo.mpu;
-  dich.zoom = z; dich.soTile = duoc;
+  dich.zoom = z; dich.soTile = duoc; dich.partial = duoc < (tx1-tx0+1)*(ty1-ty0+1);
   if (!dich.tex) dich.tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, dich.tex);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -1265,11 +1273,10 @@ async function loadOsm() {
     state.osm = 'xong'; dirty = true; render();
     // Lớp xa: rộng gấp bốn, để thấy biển, Bãi Sau và phố xung quanh. Hỏng cũng không sao.
     // Hai vành ngoài: vành giữa rộng gấp 4,5 khu đất ở z15, vành xa rộng khoảng 28 km ở z13. Hỏng cũng không sao.
-    try { await ghepKham(osmGiua, 4.5, coarseScreen ? 48 : 200, 17, 12, false); dirty = true; } catch (e) { /* bỏ qua */ }
-    try { await ghepKham(osmXa, 14, 42, 13, 10, false); dirty = true; } catch (e) { /* bỏ qua */ }
-    // Nâng lớp gần lên z18 (0,6 m mỗi điểm ảnh) để nhìn rõ từng căn ở độ cao 500–1000 m.
-    // Chỉ làm trên máy có texture đủ lớn; điện thoại yếu giữ z17. Hỏng thì giữ bản z17.
-    if (CHUP || (gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
+    try { await ghepKham(osmGiua, 4.5, CHUP && !coarseScreen ? 200 : 40, 17, 12, false); dirty = true; } catch (e) { /* bỏ qua */ }
+    try { await ghepKham(osmXa, 14, CHUP ? 42 : 28, 13, 10, false); dirty = true; } catch (e) { /* bỏ qua */ }
+    // Chế độ chụp cần toàn bộ khu đất ở độ nét cao. Khi tương tác chỉ ghép vùng camera.
+    if (CHUP) {
       const tam = { tex: null };
       try { await ghepKham(tam, 1.15, coarseScreen || (navigator.deviceMemory || 8) < 4 ? 196 : 360, 19, 18, false, true);
         if (tam.soTile) { if (osm.tex) gl.deleteTexture(osm.tex); Object.assign(osm, tam); dirty = true; render(); } }
@@ -1821,7 +1828,7 @@ function frame(t) {
   const now=performance.now();
   gestures.step(now);
   if (gestures.rotating) natMovingUntil = now + 130;
-  const dragging = !CHUP && natQuality!=='high' && (gestures.rotating || (coarseScreen && moving) || (natDragging && now<natMovingUntil));
+  const dragging = !CHUP && natQuality!=='high' && (gestures.rotating || moving || now<natMovingUntil);
   if (dragging!==natDragging) {
     natDragging=dragging;
     canvas.parentElement.classList.toggle('nat-moving',dragging);
@@ -1834,6 +1841,7 @@ function frame(t) {
     if(natSlow>=4&&!natBusy){natBusy=true;dirty=true}
   }
   if(!interacting){natSlow=0;natLastDraw=0;if(natBusy){natBusy=false;dirty=true}}
+  if (focusMap && (moving || dirty)) focusMap(interacting);
   if (moving || dirty) { natLastDraw=interacting?t:0;resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); batTrach?.update(); hienDoCao(); dirty = false; }
 }
 function doHover(x, y) {
@@ -2107,7 +2115,10 @@ function renderChrome() {
 function capNhatDongHo() {
   const c = $('#clock'), r = $('#sunh');
   const s = SUN || sunNow();
-  if (c) c.textContent = gioPhut(s.ms);
+  if (c) {
+    c.textContent = previewLight() ? 'Ban ngày' : gioPhut(s.ms);
+    c.title = previewLight() ? 'Ánh sáng tham quan. Mở Nắng để xem theo thời gian thực.' : 'Giờ Việt Nam';
+  }
   if (r && document.activeElement !== r) {
     const d = new Date(s.ms).toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false });
     const [hh, mm] = d.split(':').map(Number);
@@ -2123,6 +2134,7 @@ function legendHtml() {  // dùng trong tab Nắng
   return seg + items + info + (state.base !== 'plan' && state.osm === 'xong' ? `<small>Nền bản đồ ${esc(NEN.ghiNhan)}.</small>` : '');
 }
 function render() {
+  dirty = true;  // chuyển giữa ánh sáng tham quan và công cụ nắng
   batTrach?.refresh();
   renderTabs(); $('#zoneChips').innerHTML = chipsHtml(); renderChrome();
   const pane = $('#pane'); pane.setAttribute('aria-labelledby', 'tab-' + state.tab);
@@ -2697,11 +2709,11 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     });
   }
   render(); openHash();
-  window.__blanca = { fly, CAN: () => CAN, MB: () => MB, CS: () => CS, LAYOUT: () => LAYOUT, moMatBang, dongMatBang, mbHit, moCan, timCan, layoutCua, chatZalo, linkPhieu, tomTatTxt, dongTomTat, gocDoCao, doCaoMet, state, U, C, T, osmXa, osmGiua, tiaMatDat, phongTai, selectUnit, selectZone, geo, osm, sunNow, SUN: () => SUN, capNhatNang, RANH: () => RANH, NEN, TOWERS: () => TOWERS, VT };
+  window.__blanca = { fly, CAN: () => CAN, MB: () => MB, CS: () => CS, LAYOUT: () => LAYOUT, moMatBang, dongMatBang, mbHit, moCan, timCan, layoutCua, chatZalo, linkPhieu, tomTatTxt, dongTomTat, gocDoCao, doCaoMet, state, U, C, T, osmDetail, osmXa, osmGiua, tiaMatDat, phongTai, selectUnit, selectZone, geo, osm, sunNow, SUN: () => SUN, capNhatNang, RANH: () => RANH, NEN, TOWERS: () => TOWERS, VT };
 })().catch(err => { console.error(err); $('#pane').innerHTML = '<h2>Chưa tải được dữ liệu sa bàn</h2><p class="mute">Vui lòng tải lại trang hoặc nhắn Zalo ' + ZALO_TXT + '.</p>'; });
 })();
 
-// Gợi ý thao tác cho màn hình cảm ứng: hiện một lần, chạm bất kỳ đâu hoặc sau 9 giây thì ẩn.
+// Gợi ý thao tác cho màn hình cảm ứng: hiện một lần, chạm bất kỳ đâu hoặc sau 4 giây thì ẩn.
 (() => {
   const h = document.getElementById('touchHint'); if (!h || !matchMedia('(pointer:coarse)').matches) return;
   let seen = false; try { seen = localStorage.getItem('sb.hint.orbit1') === '1'; } catch {}
@@ -2709,5 +2721,5 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   h.hidden = false;
   const off = () => { h.hidden = true; try { localStorage.setItem('sb.hint.orbit1', '1'); } catch {} };
   document.getElementById('gl').addEventListener('pointerdown', off, { once: true });
-  setTimeout(off, 9000);
+  setTimeout(off, 4000);
 })();

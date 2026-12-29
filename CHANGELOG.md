@@ -1,5 +1,22 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.161.0 · 29/12/2026 · Bản đồ Thành phố mới Bình Dương
+
+- Gộp 15 dự án và phân khu đã định vị vào một nền vệ tinh, giữ đường vào giỏ chi tiết của The Nest. Tách góc nhìn SORA I và II, giữ liên kết cũ. Habitat Grand đang chờ xác nhận lô và hồ sơ.
+- Dựng hình học mặt đứng và cảnh quan theo nhóm công trình. WTC Tower, WTC EXPO, tháp đôi, vòng xoay A1 theo phương án tham vấn, AEON SORA, Becamex Tower và AEON Canary có góc nhìn riêng. Hai địa điểm ngoài vùng giữ đúng vị trí.
+- Tái sử dụng đường bao tầng The Nest, khung sàn G1/G2 và ranh dãy Artisan Park. Công trình chưa có bản vẽ được ghi nhận là mô phỏng. Không thay chính sách, giỏ căn và phép đo hướng.
+- Khung 3D thành phố không tải vật liệu ảnh mặt đứng. Chỉ dựng chi tiết gần máy ảnh. Tắt chi tiết khi cắt tầng hoặc thiết bị chọn chế độ nhẹ.
+
+## 2.160.0 · 29/12/2026 · Tìm nhà 3D
+
+- Dùng ảnh vệ tinh cho bối cảnh. Tải ảnh chi tiết theo vùng quan sát khi camera dừng. Giữ chế độ chụp, mặt cắt, hiển thị quỹ, la bàn, Bát trạch và công cụ nắng.
+- Vật liệu WebP riêng theo dự án, phân khu hoặc mã thiết kế. Nút Phối cảnh mở từng ảnh đối chiếu. Blanca City giữ mô hình riêng. Lô thiếu tư liệu giữ khối hiện có.
+- Nam Mekong có sân chung G1–G2, ga S1 và quảng trường A1 mô phỏng theo mặt bằng và phương án tham vấn. Thêm cách tra mã rút gọn trong rổ căn. Waterpoint mở đúng phân khu từ Tìm nhà.
+- Kế thừa nguyên vẹn bản tính và chính sách 2.159.0. Chưa xác nhận các mô hình là hồ sơ hoàn công.
+
+## 2.159.0 · 28/12/2026 · Nam Mekong Grand Plaza
+- Bảng tính và sa bàn G1, G2 áp dụng chiết khấu tiến độ chuẩn 5% cho khách Việt Nam, 1% cho khách nước ngoài trên giá chưa VAT và KPBT. Mọi ưu đãi tính lần lượt trên số tiền còn lại. Khách Việt Nam trả sớm 70% giảm tương đương 8,8% và trả sớm 95% giảm tương đương 12,6%. Giữ nguyên phương thức vay. Bảng tính làm tròn theo lũy kế đến đồng.
+
 ## Nội dung · 28/12/2026
 - CH.02 · Khôi phục dữ liệu 2.158.0 và thêm liên kết trực tiếp tới bài Bến Lức trong Chiến lược quy hoạch vùng Đông Nam Bộ, hai biểu đồ dân số theo QĐ 24180, ảnh Waterpoint và liên kết ba dự án.
 

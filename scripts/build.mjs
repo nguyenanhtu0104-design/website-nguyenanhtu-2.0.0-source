@@ -470,7 +470,8 @@ function headSeo(html, { description, ld }) {
   return add ? html.replace(/<\/head>/i, add + '</head>') : html;
 }
 function write(rel, data) { const p = path.join(DIST, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); }
-const versionScene=html=>html.replace(/((?:src|href)="(?:[.\w-]+\/)*(?:nat-(?:touch|camera|bat-trach)|showroom)\.(?:js|css)\?v=)[\d.]+"/g,(_,prefix)=>prefix+cfg.version+'"');
+const versionScene=html=>html.replace(/<script defer src="(?:[.\w-]+\/)*showroom\.js\?v=/,
+  `<script defer src="../shared/nat-project.js?v=${cfg.version}"></script>\n$&`).replace(/((?:src|href)="(?:[.\w-]+\/)*(?:nat-(?:touch|camera|bat-trach)|showroom)\.(?:js|css)\?v=)[\d.]+"/g,(_,prefix)=>prefix+cfg.version+'"');
 function copyDir(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
   for (const e of fs.readdirSync(src, { withFileTypes: true })) {
@@ -478,13 +479,44 @@ function copyDir(src, dst) {
     if (e.isDirectory()) copyDir(s,d);
     else if (s.endsWith('.html') && s.startsWith(path.join(ROOT,'assets/tools')+path.sep)) {
       // Gắn đúng phiên bản tài nguyên sa bàn, giữ nguyên thứ tự nạp trước showroom.
-      const html=versionScene(fs.readFileSync(s,'utf8'));
+      let html=versionScene(fs.readFileSync(s,'utf8'));
+      if (s===path.join(ROOT,'assets/tools/nam-mekong/nam-mekong.html')) {
+        html=html.replace('<script defer src="showroom.js', `<script defer src="quang-truong.js?v=${cfg.version}"></script>\n<script defer src="thanh-pho.js?v=${cfg.version}"></script>\n$&`);
+      }
       fs.writeFileSync(d,html);
     } else fs.copyFileSync(s,d);
   }
 }
 rmrf(DIST); fs.mkdirSync(DIST, { recursive: true });
 copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
+// City overview reuses only the level outlines, never the unit records or their prices.
+const cityRoot='assets/tools/nam-mekong/';
+const nestRoot='assets/tools/midori-the-nest-sa-ban/';
+const nestInfo=JSON.parse(rd(nestRoot+'index.html').match(/window\.SB_DA\s*=\s*([^\n]*?);\s*<\/script>/)[1]);
+const nestFloors=json(nestRoot+'mat-bang.json');
+const nest={neo:nestInfo.neo,cao:nestInfo.cao,floors:nestInfo.khu.flatMap(k=>nestFloors[k.key].bao.map(({tu,den,ten,dinh})=>({tu,den,ten,dinh})))};
+if(!nest.floors.length||nest.floors.some(b=>b.dinh.length<3||b.tu>b.den))throw Error('Đường bao The Nest không hợp lệ');
+write(cityRoot+'thanh-pho.js','window.natNest='+JSON.stringify(nest)+';\n'+rd(cityRoot+'thanh-pho.js'));
+// One cached script for the viewers. Photos and texture atlases stay separate.
+const scenes = json('data/scene-appearance.json');
+const titles = new Map(json('data/articles.json').map(a=>[a.slug,a.title]));
+const sceneTitles = {};
+for (const [key,scene] of Object.entries(scenes)) {
+  const materials = scene.materials || [];
+  if (materials.length > 32 || materials.length*(scene.size||192)>4096 || (materials.length>0) !== !!scene.texture) throw Error('Vật liệu không hợp lệ '+key);
+  for (const src of [...materials.map(m=>m.source), ...scene.gallery||[], ...Object.values(scene.groups||{}).flatMap(g=>g.images), scene.texture].filter(Boolean)) {
+    if (!src.startsWith('/assets/') || src.includes('..') || !fs.existsSync(path.join(ROOT,src))) throw Error('Thiếu ảnh '+src);
+    const slug=src.match(/^\/assets\/images\/articles\/([^/]+)/)?.[1];
+    if (slug) sceneTitles[slug]=titles.get(slug);
+  }
+}
+const credits=json('data/scene-credits.json');
+for(const [src,entry] of Object.entries(credits)){
+  if(!src.startsWith('/assets/') || !fs.existsSync(path.join(ROOT,src)) || !entry.title || !entry.url.startsWith('https://'))
+    throw Error('Tư liệu thiếu nguồn '+src);
+}
+const appearanceScript='assets/tools/shared/nat-project.js';
+write(appearanceScript, 'window.natAppearance='+JSON.stringify(scenes)+';\nwindow.natPhotoTitles='+JSON.stringify(sceneTitles)+';\nwindow.natCredits='+JSON.stringify(credits)+';\n'+rd(appearanceScript));
 
 const mapData = JSON.parse(rd('assets/tools/ban-do-du-an-hcm/index.html').match(/<script id="data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
 // Reference distance only. Do not infer travel time or measure from estimated project positions.

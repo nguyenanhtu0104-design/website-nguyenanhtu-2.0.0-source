@@ -39,12 +39,13 @@
   },
   "midori-park": {
     "saBan": "nam-mekong",
-    "saBanTrang": "nam-mekong.html#tatca",
+    "saBanTrang": "nam-mekong.html#cum=midori",
     "nenTang": "tp-moi-binh-duong"
   },
   "midori-the-nest": {
-    "saBan": "midori-the-nest-sa-ban",
-    "saBanTrang": "index.html",
+    "saBan": "nam-mekong",
+    "saBanTrang": "nam-mekong.html#da=the-nest",
+    "anhSaBan": "midori-the-nest-sa-ban",
     "nenTang": "tp-moi-binh-duong",
     "primaryCount": 101,
     "secondaryCount": null,
@@ -66,22 +67,22 @@
   },
   "sycamore": {
     "saBan": "nam-mekong",
-    "saBanTrang": "nam-mekong.html#da=the-orchard",
+    "saBanTrang": "nam-mekong.html#cum=sycamore",
     "nenTang": "tp-moi-binh-duong"
   },
   "sora-gardens": {
     "saBan": "nam-mekong",
-    "saBanTrang": "nam-mekong.html#da=sora-1-2",
+    "saBanTrang": "nam-mekong.html#cum=sora",
     "nenTang": "tp-moi-binh-duong"
   },
   "sora-gardens-1": {
     "saBan": "nam-mekong",
-    "saBanTrang": "nam-mekong.html#da=sora-1-2",
+    "saBanTrang": "nam-mekong.html#da=sora-1",
     "nenTang": "tp-moi-binh-duong"
   },
   "sora-gardens-2": {
     "saBan": "nam-mekong",
-    "saBanTrang": "nam-mekong.html#da=sora-1-2",
+    "saBanTrang": "nam-mekong.html#da=sora-2",
     "nenTang": "tp-moi-binh-duong"
   },
   "sora-gardens-3": {
@@ -409,7 +410,7 @@
     "updatedAt": null,
     "snapshotDate": "2026-12-04",
     "saBan": "waterpoint-sa-ban",
-    "saBanTrang": "index.html",
+    "saBanTrang": "index.html#rn",
     "ghiChu": "Sa bàn chung Waterpoint. Số căn đã được tính trong dự án mẹ."
   },
   "park-village": {
@@ -422,7 +423,7 @@
     "updatedAt": null,
     "snapshotDate": "2026-12-04",
     "saBan": "waterpoint-sa-ban",
-    "saBanTrang": "index.html",
+    "saBanTrang": "index.html#pv",
     "ghiChu": "Sa bàn chung Waterpoint. Số căn đã được tính trong dự án mẹ."
   },
   "the-aqua": {
@@ -435,7 +436,7 @@
     "updatedAt": null,
     "snapshotDate": "2026-12-24",
     "saBan": "waterpoint-sa-ban",
-    "saBanTrang": "index.html",
+    "saBanTrang": "index.html#aqua",
     "ghiChu": "Sa bàn chung Waterpoint. Số căn đã được tính trong dự án mẹ."
   },
   "the-alto": {

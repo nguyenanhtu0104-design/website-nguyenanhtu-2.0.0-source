@@ -9,6 +9,8 @@ const sharedRegion = !!VUNG?.shared;
 // Sa bàn riêng một dự án theo khung Nam Mekong (PROJECT_RULES §17): trang dự án đặt window.SB_DA trước khi nạp file này,
 // dữ liệu cùng cấu trúc Nam Mekong (chan-thap, mat-bang, can-ho, layout, chinh-sach) nằm cạnh trang. Không có SB_DA: giá trị Nam Mekong.
 const DA = (!VUNG && window.SB_DA) || null;
+const city = !VUNG && !DA && window.natCity;
+let cityRenderer;
 const PROJECT = DA ? DA.ten : VUNG ? VUNG.ten : 'Nam Mekong Grand Plaza', ZALO = '0978618149', ZALO_TXT = '0978 618 149';
 const PLAN_W = 960, PLAN_H = 540, FLOOR_H = 1.45, UNIT = .44;
 const TYPES = [
@@ -137,7 +139,7 @@ function dungThap() {
             if (!LO_MA.has(ma)) LO_MA.set(ma, []);
             LO_MA.get(ma).push(loMH);
           }
-          t.push({ x, y, w, h, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col, mau: 1, name, loMH });
+          t.push({ x, y, w, h, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col, mau: 1, name, loMH, design: !suy && loai });
           caps.push({ x, y, w: w * .9, h: h * .9, rot: rad(g), z0: zt, z: zt + donVi(1), khoi: k.zone, zone: k.zone, col: col.map(v => v * .8), mau: 1, name, loMH });
           continue;
         }
@@ -157,7 +159,7 @@ function dungThap() {
     for (const [u0, v0, u1, v1, tc] of mbk.lat) {
       const [x, y] = uvSaBan(f, (u0 + u1) / 2, (v0 + v1) / 2), w = (u1 - u0) * f.w + .06, h = (v1 - v0) * f.h, zt = donVi(caoM(tc));
       t.push({ x, y, w, h, rot: f.rot, z0: 0, z: zt, khoi: k.zone, zone: k.zone, col: k.col, name: `${k.ten} · ${tc} tầng` });
-      t.push({ x, y, w, h, rot: f.rot, z0: zt, z: zt + donVi(CAO_TANG * .8), khoi: k.zone, zone: k.zone, col: MAU_MAI, name: `${k.ten} · mái` });
+      t.push({ x, y, w, h, rot: f.rot, z0: zt, z: zt + donVi(CAO_TANG * .8), khoi: k.zone, zone: k.zone, col: !DA && tc < mbk.tangCuoi ? [.51,.65,.36] : MAU_MAI, mau:!DA && tc < mbk.tangCuoi, name: `${k.ten} · mái` });
     }
   }
   // khối đế tầng 1–2 theo mặt bằng tiện ích, mái là vườn
@@ -182,6 +184,7 @@ function daCao(tang) { return tang * 3.3 + 4; }
 function dungDuAnNen() {
   const t = []; if (!DAN) return t;
   for (const d of DAN.duAn) {
+    if(city && d.kienTruc){ t.push(...city.masses(d,geo,khoiBao)); continue; }
     if (d.loai === 'chua') continue; // chưa có số tầng công bố: chỉ ghim, không dựng khối
     if (d.toa) {
       // hình khối theo mặt bằng tổng thể của chủ đầu tư: mỗi toà là vài hộp ghép theo đường bao (m, Đông/Bắc so với ll, góc từ hướng Đông)
@@ -275,9 +278,11 @@ function dungMetro() {
   }
   for (const g of m.ga) {
     const [x, y] = g.tam, goc = rad(g.xoay);
-    t.push({ x, y, w: g.dai, h: g.rong, rot: goc, z0: 6, z: ray + 4.5, khoi: 'metro', zone: 'metro', col: [.84, .86, .88], mau: 1, name: g.ten + ' · nhà ga trên cao' });
-    t.push({ x, y, w: g.dai + 4, h: g.rong + 2, rot: goc, z0: ray + 4.5, z: ray + 6, khoi: 'metro', zone: 'metro', col: [.55, .60, .66], mau: 1, name: g.ten + ' · mái ga' });
-    for (const d of [-1, 1]) t.push({ x: x + d * g.dai * .3 * Math.cos(goc), y: y - d * g.dai * .3 * Math.sin(goc), w: 6, h: g.rong - 4, rot: goc, z0: 0, z: 6, khoi: 'metro', zone: 'metro', col: tru, mau: 1, name: g.ten + ' · lối lên xuống' });
+    // S1 có mái tròn độc lập. Phần sân ga nối tiếp cầu cạn nằm trong lõi kính.
+    const dai = g.loai==='trung-tam' ? Math.min(g.dai,62) : g.dai;
+    t.push({ x, y, w: dai, h: g.rong, rot: goc, z0: 6, z: ray + 4.5, khoi: 'metro', zone: 'metro', col: [.84, .86, .88], mau: 1, name: g.ten + ' · nhà ga trên cao' });
+    t.push({ x, y, w: dai + 4, h: g.rong + 2, rot: goc, z0: ray + 4.5, z: ray + 6, khoi: 'metro', zone: 'metro', col: [.55, .60, .66], mau: 1, name: g.ten + ' · mái ga' });
+    for (const d of [-1, 1]) t.push({ x: x + d * dai * .3 * Math.cos(goc), y: y - d * dai * .3 * Math.sin(goc), w: 6, h: g.rong - 4, rot: goc, z0: 0, z: 6, khoi: 'metro', zone: 'metro', col: tru, mau: 1, name: g.ten + ' · lối lên xuống' });
     if (g.loai !== 'trung-tam') continue;
     // Ga trung tâm theo phối cảnh (báo cáo tham vấn và phối cảnh chủ đầu tư): lõi kính trên hàng cột, vành lam tím xoắn,
     // mái vườn có giếng trời hình phễu trắng ở giữa, ống kính dẫn khách sang phía dự án.
@@ -286,10 +291,10 @@ function dungMetro() {
     for (let k = 0; k < 18; k++) { const a = k / 18 * 2 * Math.PI; t.push({ x: x + (R - 9) * Math.cos(a), y: y - (R - 9) * Math.sin(a), w: 1.8, h: 1.8, rot: a, z0: 0, z: chan, khoi: 'metro', zone: 'metro', col: [.86, .85, .82], mau: 1, name: ten }); }
     vong(R - 7, .8, chan, cao - 1, [.34, .47, .58], 48);                       // lõi kính
     vong(R - 9, 2, chan - .6, chan, [.80, .80, .78], 40);                      // sàn ga
-    const NL = 168;
+    const NL = 148;
     for (let k = 0; k < NL; k++) {                                             // lam tím xoắn
       const a = k / NL * 2 * Math.PI, m = .5 + .5 * Math.sin(a * 2 + 1);
-      t.push({ x: x + R * Math.cos(a), y: y - R * Math.sin(a), w: 5.5, h: .5, rot: a + .62, z0: chan - 1.5, z: cao + 2.2, khoi: 'metro', zone: 'metro', col: [.46 + .14 * m, .28 + .1 * (1 - m), .86 - .06 * m], mau: 1, name: ten });
+      t.push({ x: x + R * Math.cos(a), y: y - R * Math.sin(a), fin:true, w: 4.6, h: .28, rot: a + .62, z0: chan - .5, z: cao + 3.4, khoi: 'metro', zone: 'metro', col: [.57 + .15 * m, .37 + .15 * (1 - m), .91 - .09 * m], mau: 1, name: ten });
     }
     vong((R - 2.6 + 15) / 2, R - 2.6 - 15, cao - .6, cao + .4, [.44, .62, .30], 56, g.ten + ' · mái vườn');
     vong(R - 1.8, 1.8, cao - .6, cao + 1.2, [.94, .94, .92], 56);              // mép mái trắng
@@ -353,7 +358,7 @@ const rgb = c => '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '
 /* ---------- dữ liệu ---------- */
 const U = [];            // căn Casa Villa mô phỏng
 let inv = { updatedAt: null, source: null, units: {} };
-const state = { pcMo: DA && DA.phoiCanh ? (DA.phoiCanh.mo ?? .7) : 0, loSel: null, zone: 'all', type: -1, sel: -1, hover: -1, tab: 'chon', mode: 'type', cart: [], q: '', sheet: 0, base: 'osm', sunT: null, osm: 'chua', night: false, hideLabels: matchMedia('(pointer:coarse)').matches && innerWidth < 860, blocks: true, cut: 0, market: 'all', rail: null, ranh: true, canToa: '', canTT: '', canLoai: '', canKhu: '', qcan: '',
+const state = { pcMo: 0, loSel: null, zone: 'all', type: -1, sel: -1, hover: -1, tab: 'chon', mode: 'type', cart: [], q: '', sheet: 0, base: 'osm', sunT: null, osm: 'chua', night: false, hideLabels: matchMedia('(pointer:coarse)').matches && innerWidth < 860, blocks: true, cut: 0, market: 'all', rail: null, ranh: true, canToa: '', canTT: '', canLoai: '', canKhu: '', qcan: '',
   canMa: null, apMa: null, apLoai: '', apTT: 'con', pttt: null, bt: { ngayKy: null, tyLeVay: .7, laiSau: 10.5, namVay: 25 }, phieu: null, daChat: null, tvTen: '', tvNhan: '', chiTrong: !!(DA && DA.chiTrongMacDinh) };
 let GEO = null, SUN = null;
 // Danh sách căn tham vấn: chỉ giữ căn cụ thể (căn hộ theo mã, căn Casa trên sa bàn); bỏ mục "quan tâm phân khu" của bản cũ.
@@ -501,6 +506,7 @@ function sunNow() {
 const XA_NHAT = (DA && DA.xaNhat) || 7900;
 // Toàn cảnh: khung cả Nam Mekong (vòng xoay A1) và Artisan Park (Lê Hoàn), cách nhau khoảng 470 m.
 const HOME = { tx: 318, ty: PLAN_H - 115, tz: 20, dist: 980, yaw: .62, pitch: .8 };
+if (!DA && !VUNG) Object.assign(HOME,{tx:461,ty:PLAN_H-365,tz:16,dist:665,pitch:.59});
 if (DA && DA.home) Object.assign(HOME, DA.home);
 // Góc nhìn tư vấn view: đứng trên dự án nhìn ra biển, ở độ cao camera cho trước (mét so với mặt đất).
 // Hướng ra biển: bờ Bãi Sau đoạn này chạy theo phương vị khoảng 60° (đo trên ảnh vệ tinh), nên pháp tuyến
@@ -526,7 +532,7 @@ function doCaoMet() {
   const mpu = (GEO && GEO.tyLe && GEO.tyLe.metTrenDonVi) || 2.1536;
   return Math.max(0, (C.tz + C.dist * Math.sin(C.pitch)) * mpu);
 }
-function homeView() { return { ...HOME, yaw:mapFrame?.yawN ?? HOME.yaw, dist: HOME.dist * (innerWidth < 860 ? 1.1 : Math.min(1.3, Math.max(.9, 950 / Math.max(620, canvas.clientWidth)))) }; }
+function homeView() { return { ...HOME, yaw:city ? .53 : mapFrame?.yawN ?? HOME.yaw, dist: HOME.dist * (innerWidth < 860 ? 1.1 : Math.min(1.3, Math.max(.9, 950 / Math.max(620, canvas.clientWidth)))) }; }
 const C = { ...HOME }, T = { ...HOME };
 const W = y => PLAN_H - y; // y ảnh → Y thế giới
 let gestures;
@@ -552,12 +558,12 @@ function zoneView(key, type = -1) {
     const span = Math.max(x1 - x0, (y1 - y0) * 1.8) + 60;
     return { tx: (x0 + x1) / 2, ty: W((y0 + y1) / 2), tz: 6, dist: Math.min(900, span * .95), pitch: .85, yaw: T.yaw };
   }
-  if (key === 'artisan') { const [x, y] = apTam(); return { tx: x, ty: W(y), tz: 6, dist: innerWidth < 860 ? 470 : 400, pitch: .78, yaw: T.yaw }; }
+  if (key === 'artisan') { const [x, y] = apTam(); return { tx: x, ty: W(y), tz: 6, dist: innerWidth < 860 ? 470 : 400, pitch: .62, yaw: city ? .32 : T.yaw }; }
   if (DA && DA.khuView && DA.khuView[key]) return { ...DA.khuView[key], yaw: T.yaw };
   const t = TOWERS.filter(o => o.zone === key);
   if (!t.length) return homeView();
   const x = t.reduce((s, o) => s + o.x, 0) / t.length, y = t.reduce((s, o) => s + o.y, 0) / t.length;
-  return { tx: x, ty: W(y), tz: 48, dist: 330, pitch: .6, yaw: T.yaw };
+  return { tx: x, ty: W(y), tz: 48, dist: 330, pitch: .6, yaw: city && key==='g1' ? -.86 : city && key==='g2' ? .53 : T.yaw };
 }
 
 /* ---------- WebGL ---------- */
@@ -573,14 +579,18 @@ let dirty = true, pickDirty = true, nInst = 0, prog, gprog, lprog, ranhVAO = nul
 const dynArr = [];
 const U_ = {};
 
+let bindFacade, drawPlaza, movingMapSampler;
+const clad = !city && !!window.natProject?.hasTexture;
 const VS = `#version 300 es
 precision highp float; precision highp int;
 layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNrm;
 layout(location=2) in vec4 iBox; layout(location=3) in vec4 iZ; layout(location=4) in vec4 iCol; layout(location=5) in vec2 iSt;
 uniform mat4 uVP; uniform int uPass; uniform vec2 uShadow; uniform float uUnits; uniform float uCut; uniform float uCutNhom; uniform int uBao;
-out vec2 vStorey; out vec3 vN; out vec3 vCol; out float vH; out float vSt; out float vId; out vec3 vW; out float vMau;
+out vec2 vFront; out vec2 vStorey; out vec3 vN; out vec3 vCol; out float vH; out float vSt; out float vId; out vec3 vW; out float vMau;
 void main(){
+  if(iSt.x<-.5){gl_Position=vec4(2.,2.,2.,1.);return;}
   vStorey=iBox.zw;
+  vFront=vec2(.5+dot(aPos.xy,vec2(-aNrm.y,aNrm.x)),abs(aNrm.y)*iBox.z+abs(aNrm.x)*iBox.w);
   // Negative width marks custom footprints. Only draw them in the polygon pass.
   if(iBox.z<0. && uBao!=1){gl_Position=vec4(2.,2.,2.,1.);return;}
   vec3 p; vec3 n=aNrm; vH=aPos.z; vMau=iCol.a;
@@ -590,7 +600,15 @@ void main(){
     if(uCut>0.&&iSt.y>uUnits&&(uCutNhom<.5||abs(iZ.z-uCutNhom)<.5||(uCutNhom>2.5&&iZ.z>.5&&iZ.z<2.5))){ top=min(top,uCut); if(top<=iZ.x+.001){ gl_Position=vec4(2.,2.,2.,1.); return; } }
     if(uBao==1) p=vec3(iBox.xy+aPos.xy, iZ.x+aPos.z*(top-iZ.x)), vH=p.z/max(iZ.w,.001);   // khối theo đường bao: lưới đã đúng kích thước, iZ.w = cao độ đỉnh toà
     else { float cr=cos(iZ.w), sr=sin(iZ.w); vec2 q=aPos.xy*iBox.zw; n.xy=vec2(cr*aNrm.x-sr*aNrm.y, sr*aNrm.x+cr*aNrm.y);
-    p=vec3(iBox.xy+vec2(cr*q.x-sr*q.y, sr*q.x+cr*q.y), iZ.x+aPos.z*(top-iZ.x)); }
+    p=vec3(iBox.xy+vec2(cr*q.x-sr*q.y, sr*q.x+cr*q.y), iZ.x+aPos.z*(top-iZ.x));
+    if(iCol.a<0.) {
+      // Lam ga S1 loe và vặn theo chu vi mái, cùng hình học cho thao tác chọn.
+      vec2 r=vec2(cos(iZ.w-.62),sin(iZ.w-.62));
+      vec2 tangent=vec2(-r.y,r.x);
+      p.xy+=(aPos.z-1.)*(6.1*r+10.2*tangent) + aPos.z*2.9*r;
+      // Mỗi lam mở dần về phía mép mái, để hở lõi kính bên trong.
+      p.xy+=aPos.x*(aPos.z*2.-1.)*(1.6*r-2.5*tangent);
+    } }
   }
   else if(uPass==1){
     bool ax=iZ.z>.5; vec2 q=ax?vec2(aPos.y,aPos.x):aPos.xy; n.xy=ax?aNrm.yx:aNrm.xy;
@@ -602,6 +620,8 @@ void main(){
 }`;
 const FS = `#version 300 es
 precision highp float; precision highp int;
+in vec2 vFront;
+${clad ? `uniform sampler2D uClad; uniform vec2 uPattern[${window.natProject.slots}]; uniform float uCladN;` : ''}
 in vec2 vStorey; in vec3 vN; in vec3 vCol; in float vH; in float vSt; in float vId; in vec3 vW; in float vMau;
 uniform int uPass; uniform int uPick; uniform vec3 uEye; uniform vec3 uFog; uniform float uUnits;
 uniform vec3 uSun; uniform float uNight; uniform vec2 uTang;
@@ -633,7 +653,7 @@ void main(){
     // Keep the original floor spacing. Fade bands smaller than a few pixels.
     float phase=max(vW.z-uTang.y,0.)/max(.01,uTang.x);
     float px=max(.001,fwidth(phase));
-    ${sharedRegion ? `if(n.z<.5 && vW.z>0.){
+    ${sharedRegion ? `if(n.z<.5 && vW.z>0. && vStorey.x<0.){
       bool traced=vStorey.x<0.;
       float podium=traced?vStorey.y:0.;
       float bay=dot(vW.xy,vec2(-n.y,n.x))*.31;
@@ -668,6 +688,42 @@ void main(){
       }
     }
   }
+  ${city ? `
+  // A coarse distant facade preserves floor rhythm while geometry is culled.
+  if(uPass==0 && vMau>1.18 && n.z<.1 && s!=4){
+    float bay=dot(vW.xy,vec2(-n.y,n.x))/3.9;
+    float f=vW.z/3.5;
+    float blend=1.-smoothstep(.22,.85,max(fwidth(f),fwidth(bay)));
+    float panel=smoothstep(.05,.13,fract(f))*(1.-smoothstep(.82,.95,fract(f)))*
+      smoothstep(.03,.1,fract(bay))*(1.-smoothstep(.87,.96,fract(bay)));
+    c=mix(c,mix(vec3(.66,.66,.60),vec3(.20,.30,.34),panel)*(.76+.22*d),blend*.68);
+  }` : ''}
+  ${clad ? `
+  // Photographic finish only on walls. Leave the roof, cut planes and lot states legible.
+  if(uPass==0 && uCladN>0. && vMau>1.5 && n.z<.5 && (s==0||s==3)){
+    int id=int(vMau+.5)-2;
+    vec2 repeatSize=uPattern[id];
+    float podium=vStorey.x<0.?vStorey.y:uTang.y;
+    float stepH=vStorey.x<0.?-vStorey.x:uTang.x;
+    bool house=repeatSize.x<.01;
+    vec2 uv=house ? vec2(vFront.x,vH) :
+        vec2(dot(vW.xy,vec2(-n.y,n.x))/repeatSize.x,(vW.z-podium)/(stepH*repeatSize.y));
+    vec2 scale=vec2(.94,-.94/uCladN);
+    vec2 tc=vec2(.03,(float(id)+.97)/uCladN)+fract(uv)*scale;
+    vec3 tex=textureGrad(uClad,tc,dFdx(uv)*scale,dFdy(uv)*scale).rgb;
+    float detail=1.-smoothstep(.08,.34,max(fwidth(uv.x),fwidth(uv.y)));
+    if(house && vFront.y>min(vStorey.x,vStorey.y)*1.12) detail=0.;
+    if(!house && vW.z<podium) detail=0.;
+    float edge=pow(1.-clamp(abs(dot(normalize(uEye-vW),n)),0.,1.),3.);
+    vec3 wall=tex*(.79+.38*d+.08*vH)+vec3(.05,.09,.12)*edge;
+    wall*=mix(vec3(1.),vec3(.26,.32,.45),uNight);
+    ${!DA&&!VUNG ? `if(id==0){
+      float rib=1.-smoothstep(.025,.051,abs(fract(uv.x*3.)-.5));
+      wall=mix(wall,vec3(.86,.63,.38)*(.76+.24*d),.42*rib*(1.-smoothstep(.025,.1,fwidth(uv.x)))*(1.-uNight));
+      if(vW.z<podium){wall=mix(vec3(.23,.29,.33),vec3(.74,.55,.35),rib)*(1.-.61*uNight);detail=.86;}
+    }` : ''}
+    c=mix(c,wall,detail*(s==3 ? .42 : .92));
+  }` : ''}
   if(s==1||s==3) c+=vec3(.12,.1,.04);
   float fog=smoothstep(2200.,7000.,length(uEye-vW)); c=mix(c,uFog,fog);
   o=vec4(c,1.);
@@ -861,6 +917,12 @@ function veBao(bong) {
 
 function initGL(plan) {
   prog = mk(VS, FS); gprog = mk(GVS, GFS);
+  movingMapSampler=gl.createSampler();
+  gl.samplerParameteri(movingMapSampler,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_NEAREST);
+  gl.samplerParameteri(movingMapSampler,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.samplerParameteri(movingMapSampler,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.samplerParameteri(movingMapSampler,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  if (clad) bindFacade=window.natProject.surfaces(gl,prog,donVi,()=>{dirty=true;});
   for (const k of ['uVP', 'uPass', 'uShadow', 'uPick', 'uEye', 'uFog', 'uUnits', 'uSun', 'uNight', 'uCut', 'uCutNhom', 'uTang', 'uBao']) U_[k] = gl.getUniformLocation(prog, k);
   for (const k of ['uVP', 'uFog', 'uTex', 'uOrigin', 'uSize', 'uPad', 'uRot', 'uMask', 'uDim', 'uAlpha', 'uNight', 'uFeather', 'uZ', 'uId', 'uSt']) U_['g_' + k] = gl.getUniformLocation(gprog, k);
   nInst = U.length + TOWERS.length;
@@ -878,6 +940,10 @@ function initGL(plan) {
   };
   lprog = mk(LVS, LFS); U_.l_uVP = gl.getUniformLocation(lprog, 'uVP'); U_.l_uCol = gl.getUniformLocation(lprog, 'uCol');
   const bm = boxMesh(), rm = roofMesh();
+  if(city && CHAN && MB && ART && CT && DAN && METRO) {
+    cityRenderer=city.renderer({gl,mk,mesh:bm,W,towers:TOWERS,projects:DAN.duAn,landmarks:CT.congTrinh,
+      art:ART,plans:MB,sites:CHAN.khoi,metro:METRO});
+  }
   boxVAO = mkVAO(bm); roofVAO = mkVAO(rm); boxVAO.n = bm.length / 6; roofVAO.n = rm.length / 6;
   gVAO = gl.createVertexArray(); gl.bindVertexArray(gVAO);
   const gb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1]), gl.STATIC_DRAW);
@@ -902,7 +968,7 @@ function uploadStatic() {
     const ty = TYPES[u.t], c = colorOf(u), o = i * 12;
     a.set([u.x, W(u.y), u.bw, u.bh, 0, ty.floors * FLOOR_H, u.bw < u.bh ? 1 : 0, ty.roof, c[0], c[1], c[2], 1], o);
   });
-  TOWERS.forEach((t, j) => { const o = (U.length + j) * 12; a.set([t.x, W(t.y), t.step ? -t.step : t.w, t.base || t.h, t.z0 || 0, t.z, NHOM[t.khoi] || 0, t.rot || 0, ...t.col, t.mau ? .5 : 1], o); });
+  TOWERS.forEach((t, j) => { const o = (U.length + j) * 12; a.set([t.x, W(t.y), t.step ? -t.step : t.w, t.base || t.h, t.z0 || 0, t.z, NHOM[t.khoi] || 0, t.rot || 0, ...t.col, t.fin ? -1 : city && (t.da || t.ct || (['g1','g2'].includes(t.zone) && t.z-t.z0>11)) && t.z-t.z0>8 ? 1.25 : (clad && window.natProject.material(t)) || (t.mau ? .5 : 1)], o); });
   gl.bindBuffer(gl.ARRAY_BUFFER, stat); gl.bufferData(gl.ARRAY_BUFFER, a, gl.DYNAMIC_DRAW);
   pickDirty = true; dirty = true;
 }
@@ -913,6 +979,13 @@ function refreshStates() {
   const zoneOf = i => i < U.length ? 'casa' : TOWERS[i - U.length].zone;
   for (let i = 0; i < nInst; i++) {
     let s = 0; const z = zoneOf(i);
+    // Giữ ghim để tra cứu. Không dựng khối lân cận che ảnh vệ tinh khi đang xem dự án.
+    const item=i>=U.length ? TOWERS[i-U.length] : null;
+    if (!city && !CHUP && item && ((z==='congtrinh' && item.ct!==state.ctSel) ||
+        (z==='duan' && !state.tatCa && item.da!==state.daSel && !VUNG) ||
+        (z==='duan' && state.daSel && item.da!==state.daSel && !item.step))) {
+      a[i*2]=-1; a[i*2+1]=i+1; continue;
+    }
     const out = state.zone !== 'all' && z !== state.zone && z !== 'metro' && z !== 'congtrinh' && z !== 'duan' || (z === 'casa' && state.type >= 0 && U[i].t !== state.type);
     let lech = false;
     if (state.market !== 'all' && i < U.length && hasInv()) {
@@ -953,7 +1026,7 @@ let natQuality='auto',natBusy=false,natSlow=0,natLastDraw=0;
 let natDragging=false;
 function resize() {
   const normal=sharedRegion?2:coarseScreen?1.5:2;
-  const cap=CHUP?2:natQuality==='low' ? .8:natQuality==='high'?(sharedRegion?2.5:2):natBusy ? (sharedRegion?1:.75):natDragging ? (sharedRegion?1.25:1):normal;
+  const cap=CHUP?2:natQuality==='low' ? .8:natQuality==='high'?(sharedRegion?2.5:2):natBusy ? (coarseScreen ? .66 : .72) : natDragging ? (coarseScreen ? .92 : 1):normal;
   const budget=CHUP?16000000:natQuality==='low'?1300000:natQuality==='high'?8000000:coarseScreen?2400000:5000000;
   const dpr=Math.min(devicePixelRatio||1,cap,Math.sqrt(budget/Math.max(1,canvas.clientWidth*canvas.clientHeight))), w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
   if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; dirty = pickDirty = true; }
@@ -972,20 +1045,26 @@ function drawScene(pick) {
   if (pick) { gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND); }
   else {
     gl.clearColor(...FOG, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const fastMap=natDragging && !sharedRegion && natQuality!=='high';
+    if(fastMap)gl.bindSampler(0,movingMapSampler);
     drawGround(vp);
+    if(fastMap)gl.bindSampler(0,null);
   }
   gl.useProgram(prog);
+  bindFacade?.(!pick && !natDragging && !natBusy && natQuality!=='low' && state.blocks && state.mode!=='status' &&
+    !state.mb && !state.de && !region?.plane && !vtBat(),
+    natQuality!=='low' && (window.natProject.slots<=10 || C.dist<1250));
   gl.uniformMatrix4fv(U_.uVP, false, vp); gl.uniform3fv(U_.uEye, eye); gl.uniform3fv(U_.uFog, FOG);
   gl.uniform1f(U_.uUnits, U.length + .5); gl.uniform1f(U_.uCut, catHienTai()); gl.uniform1f(U_.uCutNhom, region?.plane ? region.plane.group : vtBat() ? NHOM['vtb:' + VTB.da] : state.mb ? NHOM[state.mb.khu] : state.de ? 3 : 0);
   gl.uniform2f(U_.uTang, donVi(CAO_TANG), donVi(SO_TANG_DE * CAO_DE)); gl.uniform1i(U_.uPick, pick ? 1 : 0);
-  const sun = SUN || { az: 135, el: 50 };
+  const sun = previewLight() ? {az:142,el:48} : SUN || { az: 135, el: 50 };
   const hz = geo.dir(sun.az), el = Math.max(sun.el, 4), tan = Math.tan(rad(el));
   const len = Math.min(2.6, 1 / tan);
   gl.uniform3f(U_.uSun, hz[0] * Math.cos(rad(el)), hz[1] * Math.cos(rad(el)), Math.sin(rad(el)));
   gl.uniform1f(U_.uNight, nightLevel());
   gl.uniform2f(U_.uShadow, -hz[0] * len, -hz[1] * len);
   // Preserve shadows for the sun tool. Restore the full render after release.
-  if (!pick && (!natDragging || state.tab==='env' || state.rail==='env')) {
+  if (!pick && nightLevel()<.99 && (!natDragging || state.tab==='env' || state.rail==='env')) {
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     if (state.blocks) {
       gl.uniform1i(U_.uPass, 2);
@@ -1009,9 +1088,23 @@ function drawScene(pick) {
     veBao(false);
     gl.uniform1i(U_.uPass, 1); gl.bindVertexArray(roofVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, roofVAO.n, U.length);
   }
+  if (cityRenderer && !pick && !natBusy && !(coarseScreen && natDragging) && state.blocks && !state.mb && !state.de && !state.cut &&
+      state.base!=='plan' && state.mode!=='status') {
+    cityRenderer.draw(vp,eye,[hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))],nightLevel(),C,
+      ['g1','g2'].includes(state.zone)?state.zone:null,natDragging||natBusy,natQuality==='low');
+  }
+  if (!pick && window.natPlaza && !DA && !VUNG && METRO && !state.mb && !state.de &&
+      state.blocks && !state.cut && !natBusy && natQuality!=='low' && C.dist<1500 && state.base!=='plan' &&
+      Math.hypot(C.tx-461,C.ty-W(365)) < C.dist+250) {
+    drawPlaza ||= window.natPlaza(gl,mk,METRO,W);
+    drawPlaza?.(vp,nightLevel());
+  }
   if (!pick) { veMatBang(vp); veDe(vp); veTangVung(vp); if (state.blocks) region?.draw(vp); drawRanh(vp); }
 }
-function nightLevel() { if (state.night) return 1; const e = (SUN || { el: 45 }).el; return e > 2 ? 0 : e < -6 ? 1 : (2 - e) / 8; }
+function previewLight() {
+  return !CHUP && !state.night && state.sunT==null && (SUN?.el??45)<2 && state.tab!=='env' && state.rail!=='env';
+}
+function nightLevel() { if (state.night) return 1; if (previewLight()) return 0; const e = (SUN || { el: 45 }).el; return e > 2 ? 0 : e < -6 ? 1 : (2 - e) / 8; }
 // Local diagram stays usable when external map tiles are unavailable.
 const regionSpan = 4096;
 let drawRegionMap=null;
@@ -1147,12 +1240,13 @@ function drawGround(vp) {
     gl.uniform1f(U_.g_uFeather, 0); gl.disable(gl.BLEND);
   }
   // lớp 3: khảm gần, đúng khu đất, phân giải cao
-  if (osmOn) {
+  if (osmOn) for (const near of [osm,osmDetail]) {
+    if (!near.tex || (near === osmDetail && (natDragging || natBusy || natQuality==='low'))) continue;
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    gl.bindTexture(gl.TEXTURE_2D, osm.tex);
-    gl.uniform2f(U_.g_uOrigin, osm.cx, osm.cy); gl.uniform2f(U_.g_uSize, osm.w, osm.h);
+    gl.bindTexture(gl.TEXTURE_2D, near.tex);
+    gl.uniform2f(U_.g_uOrigin, near.cx, near.cy); gl.uniform2f(U_.g_uSize, near.w, near.h);
     gl.uniform2f(U_.g_uPad, 1, 1); gl.uniform1f(U_.g_uRot, -rad(geo.north));
-    gl.uniform1f(U_.g_uFeather, osmGan.tex || osmGiua.tex || osmXa.tex ? .07 : 0);
+    gl.uniform1f(U_.g_uFeather, near === osmDetail ? .14 : osmGan.tex || osmGiua.tex || osmXa.tex ? .07 : 0);
     gl.uniform1i(U_.g_uMask, NEN.kieu === 've-tinh' ? 4 : 2); gl.uniform1f(U_.g_uDim, 0); gl.uniform1f(U_.g_uAlpha, state.base === 'blend' ? .55 : 1);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
     gl.uniform1f(U_.g_uFeather, 0); gl.disable(gl.BLEND);
@@ -1170,8 +1264,10 @@ function drawGround(vp) {
   }
   gl.depthMask(true);
 }
+let loadingPlan = false;
 function napPhoiCanh() {
-  if (!DA || !DA.phoiCanh || !gl) return;
+  if (!DA || !DA.phoiCanh || !gl || !state.pcMo || pcTex || loadingPlan) return;
+  loadingPlan = true;
   const im = new Image(); im.decoding = 'async';
   im.onload = () => {
     pcTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, pcTex);
@@ -1183,6 +1279,7 @@ function napPhoiCanh() {
     const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 8);
     dirty = true;
   };
+  im.onerror=()=>{loadingPlan=false;};
   im.src = DA.phoiCanh.anh;
 }
 function thanhPhoiCanh() {
@@ -1191,7 +1288,7 @@ function thanhPhoiCanh() {
   const d = document.createElement('div'); d.className = 'bb pcmo'; d.title = DA.phoiCanh.ghi || '';
   d.innerHTML = `<label for="pcMo" class="mute"><span class="dai">${esc(DA.phoiCanh.ten || 'Nền tổng mặt bằng')}</span><span class="ngan">Nền</span></label><input id="pcMo" type="range" min="0" max="100" step="5" value="${Math.round(state.pcMo * 100)}" aria-label="Độ đậm nền tổng mặt bằng">`;
   ranh.parentNode.insertBefore(d, ranh);
-  d.querySelector('input').addEventListener('input', e => { state.pcMo = +e.target.value / 100; dirty = true; });
+  d.querySelector('input').addEventListener('input', e => { state.pcMo = +e.target.value / 100; napPhoiCanh(); dirty = true; });
 }
 function ensureFbo() {
   if (fbo && fboW === canvas.width && fboH === canvas.height) return;
@@ -1283,6 +1380,10 @@ const urlTile = (z, x, y) => NEN.g ? `/api/nen/${z}/${x}/${y}?g=1` : WB
   ? `/api/nen/${z}/${x}/${y}`
   : `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
 const osm = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };
+const osmDetail = { tex: null };
+const focusMap = !CHUP && !sharedRegion && window.natProject?.focus({
+  gl, camera:C, geo, base:osm, detail:osmDetail, state, quality:()=>natQuality, load:ghepKham, invalidate:()=>{dirty=true;}
+});
 const osmXa = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };
 const osmGan = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };   // vành sát dự án (từ 2.149.0): đường, kênh, nhà quanh khu đất nhìn rõ ở góc toàn cảnh
 const osmGiua = { tex: null, cx: 0, cy: 0, w: 0, h: 0, zoom: 0, soTile: 0 };   // vành giữa: phố, biển quanh dự án
@@ -1316,7 +1417,7 @@ async function ghepKham(dich, ra, toiDa, zCao, zThap, choPhepLui, theoRanh) {
   // sa bàn vùng: lớp gần phủ các dự án có khối (cách tâm vùng vài km), không chỉ quanh tâm vùng
   const vungDinh = theoRanh && VUNG && DAN ? DAN.duAn.filter(d => d.loai !== 'chua' && d.ll).flatMap(d => [-1, 1].flatMap(a => [-1, 1].map(b => [d.ll[0] + a * .0025, d.ll[1] + b * .0025]))) : null;
   // DA.nen.khung: khung ảnh nền nét [[lat, lon], ...] cho dự án nhiều phân khu chưa có ranh (không vẽ đường ranh)
-  const dinh = vungDinh && vungDinh.length ? vungDinh : theoRanh && (RANH ? [...(RANH.dinh || RANH.diem || RANH.toaDo), ...(ART && ART.ranh ? ART.ranh : [])] : DA && DA.nen && DA.nen.khung);
+  const dinh = Array.isArray(theoRanh) ? theoRanh : vungDinh && vungDinh.length ? vungDinh : theoRanh && (RANH ? [...(RANH.dinh || RANH.diem || RANH.toaDo), ...(ART && ART.ranh ? ART.ranh : [])] : DA && DA.nen && DA.nen.khung);
   const goc = dinh && dinh.length > 2 ? dinh.map(p => [p[0], p[1]])
     : [[0, 0], [PLAN_W, 0], [PLAN_W, PLAN_H], [0, PLAN_H]].map(([px, py]) => geo.latLon(px, PLAN_H - py));
   const la = goc.map(g => g[0]), lo = goc.map(g => g[1]);
@@ -1391,7 +1492,7 @@ async function loadOsm() {
   try {
     if (sharedRegion) await hoiNen();
     // Lớp gần: trong ranh dự án, nạp z17 trước cho nhanh.
-    await ghepKham(osm, 1.15, sharedRegion ? 24 : DA && DA.nenToiDa || 48, 17, 13, true, true);
+    await ghepKham(osm, 1.15, sharedRegion ? 24 : CHUP ? (DA && DA.nenToiDa || 48) : Math.min(48, DA?.nenToiDa || 48), 17, 13, true, true);
     state.osm = 'xong'; dirty = true; updateMapUI();
     if (sharedRegion) {
       if(CHUP) requestAnimationFrame(()=>requestAnimationFrame(()=>{window.__sanSangChup=true;}));
@@ -1399,11 +1500,10 @@ async function loadOsm() {
     }
     // Lớp xa: rộng gấp bốn, để thấy biển, Bãi Sau và phố xung quanh. Hỏng cũng không sao.
     // Hai vành ngoài: vành giữa rộng gấp 4,5 khu đất ở z15, vành xa rộng khoảng 28 km ở z13. Hỏng cũng không sao.
-    try { await ghepKham(osmGiua, 9, 48, 16, 12, false); dirty = true; } catch (e) { /* bỏ qua */ }
-    try { await ghepKham(osmXa, 40, 42, 14, 10, false); dirty = true; } catch (e) { /* bỏ qua */ }
-    // Nâng lớp gần lên z18 (0,6 m mỗi điểm ảnh) để nhìn rõ từng căn ở độ cao 500–1000 m.
-    // Chỉ làm trên máy có texture đủ lớn; điện thoại yếu giữ z17. Hỏng thì giữ bản z17.
-    if (CHUP || (!sharedRegion && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 && !(navigator.connection && navigator.connection.saveData))) {
+    try { await ghepKham(osmGiua, 9, CHUP ? 48 : 36, 16, 12, false); dirty = true; } catch (e) { /* bỏ qua */ }
+    try { await ghepKham(osmXa, 40, CHUP ? 42 : 28, 14, 10, false); dirty = true; } catch (e) { /* bỏ qua */ }
+    // Chế độ chụp cần toàn bộ khu đất ở độ nét cao. Khi tương tác chỉ ghép vùng camera.
+    if (CHUP) {
       const tam = { tex: null };
       // Máy tính bàn: nâng số ô để vào được z19 (0,3 m mỗi điểm ảnh). Điện thoại và máy ít bộ nhớ giữ mức cũ.
       const manh = !coarseScreen && KHO_TEX >= 8192 && (navigator.deviceMemory || 8) >= 4;
@@ -1611,6 +1711,7 @@ function moMatBang(tang, maMB, khu) {
   if (!MB || !MB[khu]) return;
   tang = tangNhan(tang);
   const moi = !state.mb || state.mb.khu !== khu;
+  if(city){state.cluster=null;state.ctSel=null;}
   state.mb = { khu, tang, sel: -1, hover: -1 };
   state.de = null; state.daSel = null; state.tatCa = false; state.zone = khu; state.sel = -1; state.tab = 'can'; state.consignMa = null; state.canMa = null; state.apMa = null;
   const d = mbDung();
@@ -1961,12 +2062,14 @@ function buildLabels() {
   if (ART) { const [ax, ay] = apTam(); defs.push(['artisan', 'Artisan Park', ax, ay, 34]); }
   if (CT) CT.congTrinh.forEach(c => defs.push(['ct:' + c.id, c.ten, c.tam[0], c.tam[1], c.cao + 6]));
   if (DAN) DAN.duAn.forEach(d => defs.push(['da:' + d.id, d.nhan || d.ten.replace(/^Sycamore · |^Midori Park |^The Metropole · /, ''), d.tam[0], d.tam[1], (d.loai === 'thap' ? daCao(Math.max(...d.tang)) : 14) + 6]));
+  if(city && METRO?.vongXoay)defs.unshift(['ga:Ga S1','Ga S1 · Vòng xoay WTC',...METRO.vongXoay.tam,41]);
+  if(city)for(const [id,[name,x,y]] of Object.entries(areas))defs.unshift(['cum:'+id,name,x,y,80]);
   const lead = $('#leaders'); if (lead) lead.innerHTML = '';
-  if (METRO) METRO.ga.forEach(g => defs.push(['ga:' + g.ten, g.ten + (g.loai === 'trung-tam' ? ' · Metro số 1' : ''), g.tam[0], g.tam[1], g.loai === 'trung-tam' ? 40 : 26]));
+  if (METRO) METRO.ga.filter(g=>!city||g.loai!=='trung-tam').forEach(g => defs.push(['ga:' + g.ten, g.ten + (g.loai === 'trung-tam' ? ' · Metro số 1' : ''), g.tam[0], g.tam[1], g.loai === 'trung-tam' ? 40 : 26]));
   defs.forEach(([key, text, x, y, z]) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'lbl' + (/^(ga|ct|da):/.test(key) ? ' ga' : ''); b.dataset.zone = key; b.dataset.p = [x, W(y), z].join(',');
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'lbl' + (/^(ga|ct|da|cum):/.test(key) ? ' ga' : ''); b.dataset.zone = key; b.dataset.p = [x, W(y), z].join(',');
     b.innerHTML = `<span>${esc(text)}</span><span class="pr"></span>`;
-    b.onclick = () => key.startsWith('ga:') ? moMetro(key.slice(3)) : key.startsWith('ct:') ? moCongTrinh(key.slice(3)) : key.startsWith('da:') ? moDuAn(key.slice(3)) : selectZone(key); box.append(b);
+    b.onclick = () => key.startsWith('cum:') ? cityArea(key.slice(4)) : key.startsWith('ga:') ? moMetro(key.slice(3)) : key.startsWith('ct:') ? moCongTrinh(key.slice(3)) : key.startsWith('da:') ? moDuAn(key.slice(3)) : selectZone(key); box.append(b);
     if (lead) { const l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.dataset.zone = key; lead.append(l); }
   });
   capNhatGiaNhan(); if (U.length && U[0].px != null) capNhatNhanViTri();
@@ -1986,7 +2089,7 @@ function capNhatGiaNhan() {
   }
 }
 function placeLabels() {
-  const used=sharedRegion?[]:null;
+  const used=sharedRegion||city?[]:null;
   if (!lastVP) return;
   const w = canvas.clientWidth, h = canvas.clientHeight, m = lastVP;
   const proj = (x, y, z) => { const cw = m[3] * x + m[7] * y + m[11] * z + m[15]; return cw <= 0 ? null : [((m[0] * x + m[4] * y + m[8] * z + m[12]) / cw * .5 + .5) * w, (1 - ((m[1] * x + m[5] * y + m[9] * z + m[13]) / cw * .5 + .5)) * h]; };
@@ -2008,10 +2111,21 @@ function placeLabels() {
     const key = b.dataset.zone, [x, y, z] = b.dataset.p.split(',').map(Number);
     const p = proj(x, y, z);
     // nhìn xa trên 4–5 km thì nhãn phân khu chồng lên nhau: ẩn đi, chỉ còn ranh dự án
-    const ga = /^(ga|ct|da):/.test(key); let show = !region?.plane && !!p && p[0]>-100 && p[0]<w+100 && p[1]>-20 && p[1]<h+60 && !state.hideLabels && !state.de && (ga ? C.dist < (VUNG ? 16000 : 6000) && !state.mb && (key === 'ga:Ga S1' || key.startsWith('ct:') || key.startsWith('da:') || C.dist > 700) && !(key.startsWith('da:') && C.dist > 2500 && (daCua(key.slice(3)) || {}).nhanXa === false) : C.dist < (key === 'artisan' ? 3000 : 2200) && (state.zone === 'all' || state.zone === key || (key === 'artisan') !== (duAnCua(state.zone) === 'artisan')));
-    if (sharedRegion && show && key.startsWith('da:')) {
+    const ga = /^(ga|ct|da|cum):/.test(key); let show = !region?.plane && !!p && p[0]>-100 && p[0]<w+100 && p[1]>-20 && p[1]<h+60 && !state.hideLabels && !state.de && (ga ? C.dist < (VUNG ? 16000 : 6000) && !state.mb && (key === 'ga:Ga S1' || key.startsWith('ct:') || key.startsWith('da:') || C.dist > 700) && !(key.startsWith('da:') && C.dist > 2500 && (daCua(key.slice(3)) || {}).nhanXa === false) : C.dist < (city ? 6000 : key === 'artisan' ? 3000 : 2200) && (state.zone === 'all' || state.zone === key || (key === 'artisan') !== (duAnCua(state.zone) === 'artisan')));
+    if(city && p && !state.hideLabels && !state.de && !state.mb && C.dist>2150){
+      show=key.startsWith('cum:') || ['ct:wtc','ct:hanh-chinh','artisan','g1','ga:Ga S1'].includes(key);
+    }else if(city && key.startsWith('cum:'))show=false;
+    if(city && state.ctSel && key==='ct:'+state.ctSel && p && !state.hideLabels) show=true;
+    let lx=p?.[0], ly=(p?.[1]||0)-26;
+    if(show && city && C.dist>2150 && key.startsWith('cum:')){
+      // SORA and Sycamore sit side by side. Separate the buttons, not the map pins.
+      const side=key==='cum:sora'?1:key==='cum:sycamore'?-1:0;
+      lx=Math.max(67,Math.min(w-67,lx+side*(w<500?47:52)));
+      ly=Math.max(132,Math.min(h-62,ly));
+    }
+    if (show && (city || sharedRegion && key.startsWith('da:'))) {
       const half=Math.min(125,14+b.textContent.length*3.6);
-      const x=p[0],y=p[1]-26;
+      const x=lx,y=ly;
       show=x>half && x<w-half && y>104 && y<h-50 &&
         !used.some(q=>Math.abs(y-q.y)<36 && Math.abs(x-q.x)<half+q.half);
       if(show)used.push({x,y,half});
@@ -2020,10 +2134,10 @@ function placeLabels() {
     b.style.opacity = show ? 1 : 0; b.style.pointerEvents = show ? 'auto' : 'none';
     b.setAttribute('aria-pressed', String(state.zone === key));
     const l = lead && $(`line[data-zone="${key}"]`, lead);
-    if (show) { b.style.left = p[0] + 'px'; b.style.top = (p[1] - 26) + 'px'; }
+    if (show) { b.style.left = lx + 'px'; b.style.top = ly + 'px'; }
     if (l) {
       const g = p ? proj(x, y, 0) : null;
-      if (show && g) { l.setAttribute('x1', p[0]); l.setAttribute('y1', p[1] - 24); l.setAttribute('x2', g[0]); l.setAttribute('y2', g[1]); l.style.display = ''; }
+      if (show && g) { l.setAttribute('x1', lx); l.setAttribute('y1', ly + 2); l.setAttribute('x2', g[0]); l.setAttribute('y2', g[1]); l.style.display = ''; }
       else l.style.display = 'none';
     }
   }
@@ -2060,7 +2174,7 @@ function frame(t) {
   const now=performance.now();
   gestures.step(now);
   if (gestures.rotating) natMovingUntil = now + 130;
-  const dragging = !CHUP && natQuality!=='high' && (gestures.rotating || (coarseScreen && moving) || (natDragging && now<natMovingUntil));
+  const dragging = !CHUP && natQuality!=='high' && (gestures.rotating || moving || now<natMovingUntil);
   if (dragging!==natDragging) {
     natDragging=dragging;
     canvas.parentElement.classList.toggle('nat-moving',dragging);
@@ -2073,6 +2187,7 @@ function frame(t) {
     if(natSlow>=4&&!natBusy){natBusy=true;dirty=true}
   }
   if(!interacting){natSlow=0;natLastDraw=0;if(natBusy){natBusy=false;dirty=true}}
+  if (focusMap && (moving || dirty)) focusMap(interacting);
   if (moving || dirty) { natLastDraw=interacting?t:0;resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); batTrach?.update(); hienDoCao(); dirty = false; }
 }
 function doHover(x, y) {
@@ -2226,6 +2341,9 @@ function tatCaView() {
       tz:35,yaw:mapFrame.yawN,pitch:1.16,dist:Math.min(XA_NHAT,Math.max((spanX+340)/aspect,spanY+450)*1.98)};
   }
   const P = [...(VUNG ? [] : [[480, 270], apTam()]), ...(DAN ? DAN.duAn.map(d => d.tam) : [])];
+  if(city && P.length) {
+    return {tx:-301,ty:W(730),tz:20,dist:Math.min(7600,Math.max(5940,3100/Math.max(.42,canvas.clientWidth/canvas.clientHeight))),pitch:1.18,yaw:0};
+  }
   if (!P.length) return homeView();
   const xs = P.map(p => p[0]), ys = P.map(p => p[1]);
   const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
@@ -2234,7 +2352,8 @@ function tatCaView() {
 function selectZone(key, o = {}) {
   region?.clear();
   const tatCa = key === 'tatca'; if (tatCa) key = 'all';
-  state.tatCa = tatCa; state.daSel = null;
+  state.tatCa = tatCa; state.daSel = null; state.ctSel=null; state.cluster=null;
+  if(city){state.cut=0;state.keepScroll=false;cityLabels(tatCa);}
   if (!ZONES.some(z => z.key === key)) key = 'all';
   if (state.mb && key !== state.mb.khu) { state.mb = null; state.consignMa = null; }
   state.de = null; state.zone = key; state.type = o.type ?? -1; state.sel = -1; state.canMa = null; state.apMa = null; state.sheet = state.sheet || 0;
@@ -2253,6 +2372,7 @@ function selectUnit(i, o = {}) {
 // Mở thẻ căn theo mã: căn trên tầng đã số hoá thì bóc đúng tầng đó, căn khác mở thẻ ở tab Căn.
 function moCan(ma, o = {}) {
   const c = timCan(ma); if (!c) return false;
+  if(city){state.cluster=null;state.ctSel=null;}
   if (o.pttt !== undefined) state.pttt = o.pttt;
   if (MB && MB[c.khu] && MB[c.khu].tangDung.includes(c.tang) && c.mbIdx >= 0) { moMatBang(c.tang, c.toa + c.so, c.khu); syncHash(); }
   else {
@@ -2272,7 +2392,8 @@ function canDangXem() {
 function syncHash() {
   if (state.phieu) return;
   const c = canDangXem();
-  try { history.replaceState(null, '', c ? '#can=' + c.ma : vtBat() && state.vt.sel ? '#vt=' + state.vt.sel : state.apMa ? '#ap=' + state.apMa : state.daSel ? '#da=' + state.daSel + (region?.suffix() || '') : state.tatCa ? '#tatca' : state.de ? '#de=' + state.de : state.sel >= 0 ? '#unit=' + U[state.sel].code : '#' + state.zone); } catch {}
+  try { history.replaceState(null, '', city && state.tab==='metro' && state.ctSel ? '#ct='+state.ctSel :
+    city && state.cluster && state.tatCa ? '#cum='+state.cluster : c ? '#can=' + c.ma : vtBat() && state.vt.sel ? '#vt=' + state.vt.sel : state.apMa ? '#ap=' + state.apMa : state.daSel ? '#da=' + state.daSel + (region?.suffix() || '') : state.tatCa ? '#tatca' : state.de ? '#de=' + state.de : state.sel >= 0 ? '#unit=' + U[state.sel].code : '#' + state.zone); } catch {}
 }
 function openHash() {
   const h = location.hash.slice(1);
@@ -2284,6 +2405,20 @@ function openHash() {
   }
   if (region && !['tatca','all'].includes(h) && (h || state.daSel)) { selectZone('tatca'); return; }
   if (h.startsWith('can=')) { if (moCan(decodeURIComponent(h.slice(4)))) return; }
+  if (h==='aqua' && window.natProject?.key==='waterpoint') {
+    const lots=TOWERS.filter(t=>t.zone==='aqua1'||t.zone==='aqua2');
+    if(lots.length){
+      const xs=lots.map(t=>t.x), ys=lots.map(t=>t.y);
+      const span=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+      fly({tx:(Math.max(...xs)+Math.min(...xs))/2, ty:W((Math.max(...ys)+Math.min(...ys))/2),
+        tz:8, pitch:.88, dist:(span+70)*(coarseScreen?2.2:1.65)});
+      return;
+    }
+  }
+  if(city && h.startsWith('ct=') && CT?.congTrinh.some(c=>c.id===h.slice(3))){moCongTrinh(h.slice(3));return}
+  if(city && h==='ct=a1'){moMetro();return}
+  if(city && h==='da=sora-1-2'){cityArea('sora');return}
+  if(city && h.startsWith('cum=') && Object.hasOwn(areas,h.slice(4))){cityArea(h.slice(4));return}
   if (h === 'tatca') { selectZone('tatca'); return; }
   if (h.startsWith('vt=')) { const ma = decodeURIComponent(h.slice(3)); for (const v of Object.values(VTBS)) { const m = vtTach(ma, v); if (m) { vtDung(v.da); moTangVung(m.tang, m.ma); return; } } }
   if (h.startsWith('da=')) { if (moDuAn(h.slice(3))) return; }
@@ -2345,7 +2480,8 @@ function envHtml() {
 /* ---------- panel ---------- */
 const tabsDef = sharedRegion ? [['chon','Các dự án'], ['thamvan','Tham vấn']] : [['chon', 'Chọn căn'], ['can', 'Căn'], ['thamvan', 'Tham vấn']];
 function renderTabs() {
-  const ds = state.tab === 'env' ? [...tabsDef, ['env', 'Nắng']] : state.tab === 'metro' ? [...tabsDef, ['metro', VUNG || DA ? 'Quanh dự án' : 'Metro']] : (state.tab === 'duan' || (region && state.daSel)) ? [...tabsDef, ['duan', sharedRegion?'Chi tiết':'Dự án']] : tabsDef;
+  const photos=$('#natPhotos');if(city && photos)photos.hidden=!!state.ctSel || !!state.tatCa || (state.daSel && !window.natAppearance?.['nam-mekong']?.groups?.[state.daSel]);
+  const ds = state.tab === 'env' ? [...tabsDef, ['env', 'Nắng']] : state.tab === 'metro' ? [...tabsDef, ['metro', city && state.ctSel ? 'Mốc' : VUNG || DA ? 'Quanh dự án' : 'Metro']] : (state.tab === 'duan' || (region && state.daSel)) ? [...tabsDef, ['duan', sharedRegion?'Chi tiết':'Dự án']] : tabsDef;
   $('#tabs').innerHTML = ds.map(([k, n]) => `<button class="tab" role="tab" id="tab-${k}" data-tab="${k}" aria-selected="${state.tab === k}">${n}${k === 'thamvan' && state.cart.length ? `<span class="n">${state.cart.length}</span>` : ''}</button>`).join('');
 }
 function chipsHtml() {
@@ -2355,7 +2491,13 @@ function chipsHtml() {
       DAN.duAn.filter(d=>d.featured).map(d=>chip(d.id,d.ten,state.daSel===d.id)).join('') +
       `<button class="chip" type="button" data-regional-base>Bản đồ</button>`;
   }
-  const tc = DAN && !VUNG ? `<button class="chip" type="button" data-zone="tatca" aria-pressed="${!!state.tatCa}"><i class="dot" style="background:#9fc4a8"></i>Tất cả dự án<span class="n">${DAN.duAn.length + 2}</span></button>` : '';
+  if(city && (state.tatCa||state.daSel||state.ctSel||state.tab==='metro')){
+    return `<button class="chip" data-zone="tatca" aria-pressed="${!!state.tatCa&&!state.cluster}">Toàn vùng</button>
+      <button class="chip" data-zone="all">Nam Mekong</button><button class="chip" data-ga="Ga S1">Vòng xoay WTC</button>
+      ${Object.entries(areas).map(([id,a])=>`<button class="chip" data-cum="${id}" aria-pressed="${id===state.cluster||a[4].includes(state.daSel)}">${a[0]}</button>`).join('')}
+      <button class="chip" data-zone="artisan">Artisan Park</button>`;
+  }
+  const tc = DAN && !VUNG ? `<button class="chip" type="button" data-zone="tatca" aria-pressed="${!!state.tatCa}"><i class="dot" style="background:#9fc4a8"></i>Bản đồ vùng<span class="n">${DAN.duAn.length + 2}</span></button>` : '';
   return tc + ZONES.map(z => {
     const n = z.key === 'all' ? null : ZCOUNT[z.key];
     return `<button class="chip" type="button" data-zone="${z.key}" aria-pressed="${state.zone === z.key && !state.tatCa}"><i class="dot" style="background:${z.col}"></i>${esc(z.name)}${n ? `<span class="n">${nf.format(n)}</span>` : z.key === 'all' ? '' : '<span class="n">—</span>'}</button>`;
@@ -2395,6 +2537,12 @@ function renderChrome() {
   const rm = $('[data-rail=metro]'); if (rm) rm.hidden = !METRO;
   if (VUNG) for (const q of ['[data-rail=cart]', '[data-rail=floors]', '#bRanh']) { const el = $(q); if (el) el.hidden = true; }
   const da = VUNG ? { ten: VUNG.ten, dc: VUNG.phu || '', bai: VUNG.bai || '/tim-nha/' } : state.zone === 'all' && ART ? { ten: 'Thành phố mới Bình Dương', dc: 'Nam Mekong Grand Plaza · Artisan Park', bai: '/cam-nang/thanh-pho-moi-binh-duong/' } : DU_AN[duAnCua(state.zone)], tb = $('.topbar .title');
+  if(city && state.zone==='all' && ART){
+    const ct=CT?.congTrinh.find(c=>c.id===state.ctSel);
+    const label=ct?.ten || daCua(state.daSel)?.ten || areas[state.cluster]?.[0] || (state.tatCa?'15 dự án và phân khu':state.tab==='metro'?'Vòng xoay WTC · Phương án tham vấn':'Nam Mekong Grand Plaza · Artisan Park');
+    da.dc=label;
+    if(tb && tb.querySelector('span')?.textContent!==label)tb.dataset.da='';
+  }
   if (tb && tb.dataset.da !== da.ten) { tb.dataset.da = da.ten; tb.innerHTML = `<b>${esc(da.ten)}</b><span>${esc(da.dc)}</span>`; const bk = $('.topbar .back'); if (bk) { bk.href = da.bai; bk.setAttribute('aria-label', 'Về hồ sơ ' + da.ten); } }
   const cap = $('#caption');
   if (cap) cap.textContent = state.base !== 'plan' && state.osm === 'xong' ? 'Ảnh nền: ' + NEN.ghiNhan : '';
@@ -2411,7 +2559,10 @@ function renderChrome() {
 function capNhatDongHo() {
   const c = $('#clock'), r = $('#sunh');
   const s = SUN || sunNow();
-  if (c) c.textContent = gioPhut(s.ms);
+  if (c) {
+    c.textContent = previewLight() ? 'Ban ngày' : gioPhut(s.ms);
+    c.title = previewLight() ? 'Ánh sáng tham quan. Mở Nắng để xem theo thời gian thực.' : 'Giờ Việt Nam';
+  }
   if (r && document.activeElement !== r) {
     const d = new Date(s.ms).toLocaleString('en-US', { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false });
     const [hh, mm] = d.split(':').map(Number);
@@ -2422,6 +2573,7 @@ function legendHtml() {
   return KHOI.map(k => `<span><i style="background:${rgb(k.col)}"></i>${k.ten}</span>`).join('');
 }
 function render() {
+  dirty = true;  // chuyển giữa ánh sáng tham quan và công cụ nắng
   batTrach?.refresh();
   renderTabs(); $('#zoneChips').innerHTML = chipsHtml(); renderChrome();
   const pane = $('#pane'); pane.setAttribute('aria-labelledby', 'tab-' + state.tab);
@@ -2453,6 +2605,7 @@ function chonHtml() {
   if(sharedRegion && !DAN) return '<h2>Thủ Thiêm</h2><p>Chưa tải được danh mục vùng. Vui lòng tải lại trang.</p>';
   if (sharedRegion) return `<h2>Thủ Thiêm</h2><p class="small mute">Chạm tên dự án để đổi góc nhìn. Vị trí và khối nhà chỉ mang tính minh họa.</p>${dsDuAnHtml()}`;
   if (VUNG) return `<h2>${esc(VUNG.ten)}</h2><p class="mute small">Chạm vào khối hoặc tên dự án để mở hồ sơ, giỏ hàng.</p>${dsDuAnHtml()}`;
+  if(city && state.tatCa)return cityDirectory();
   if (state.tatCa) return `<h2>Thành phố mới Bình Dương</h2><p class="mute small">Chạm vào khối hoặc tên dự án để mở hồ sơ, giỏ hàng.</p>${dsDuAnHtml()}`;
   if (KHOI.some(k => k.zone === state.zone)) return toaHtml(state.zone);
   if (state.zone === 'artisan') return apDsHtml();
@@ -2470,8 +2623,9 @@ function moMetro(ten = 'Ga S1') {
   const g = METRO && METRO.ga.find(x => x.ten === ten); if (!g) return;
   if (state.mb) { state.mb = null; dirty = true; }
   state.tab = 'metro'; state.zone = 'all'; state.keepScroll = false; state.ctSel = null; state.de = null; state.daSel = null; state.tatCa = false;
-  const goc = rad(g.xoay);
-  fly({ tx: g.tam[0], ty: W(g.tam[1]), tz: 14, dist: g.loai === 'trung-tam' ? 430 : 300, pitch: .6, yaw: T.yaw });
+  if(city){cityLabels(false);state.apMa=null;state.canMa=null;state.cluster=null;state.cut=0;state.sel=-1;
+    history.replaceState(null,'',g.loai==='trung-tam'?'#ct=a1':'#all')}
+  fly({ tx: g.tam[0], ty: W(g.tam[1]), tz: 14, dist: g.loai === 'trung-tam' ? (city ? 613 : 430) : 300, pitch: city ? .54 : .6, yaw: city && g.loai==='trung-tam' ? 1.42 : T.yaw });
   refreshStates(); render();
 }
 // Phối cảnh khu vực vòng xoay A1 (tham quan 360° của chủ đầu tư Nam Mekong), Tú gửi 21/11/2026.
@@ -2483,6 +2637,10 @@ function moCongTrinh(id) {
   if (state.mb) { state.mb = null; dirty = true; }
   state.de = null; state.daSel = null; state.tatCa = false; state.tab = 'metro'; state.zone = 'all'; state.ctSel = id; state.keepScroll = false;
   if (VUNG || DA) { fly({ tx: c.tam[0], ty: W(c.tam[1]), tz: c.cao * .4, dist: Math.max(520, c.cao * 9), pitch: .8, yaw: T.yaw }); refreshStates(); render(); return; }
+  if(city && c.goc){
+    state.apMa=null;state.canMa=null;state.sel=-1;state.cut=0;state.cluster=null;
+    cityView(c,c.cao);syncHash();refreshStates();render();return;
+  }
   // nhìn từ phía ga S1 (vòng xoay A1) về công trình
   const s1 = METRO && METRO.ga.find(g => g.loai === 'trung-tam'), nx = c.tam[0] - (s1 ? s1.tam[0] : 480), ny = -(c.tam[1] - (s1 ? s1.tam[1] : 270)), L = Math.hypot(nx, ny) || 1;
   fly({ tx: c.tam[0], ty: W(c.tam[1]), tz: c.cao * .4, dist: Math.max(420, c.cao * 4.2), pitch: .32, yaw: sharedRegion ? T.yaw : Math.atan2(-nx / L, ny / L) });
@@ -2592,7 +2750,13 @@ function metroHtml() {
     return `<h2>Quanh dự án</h2>${ds}${vt}`;
   }
   const ct = state.ctSel && CT && CT.congTrinh.find(x => x.id === state.ctSel);
-  const dsCT = CT ? `<h3>Công trình quanh vòng xoay A1</h3><div class="zones">${CT.congTrinh.map(c => `<button class="zone" type="button" data-ct="${esc(c.id)}" aria-pressed="${state.ctSel === c.id}"><span class="dot" style="background:#9fb3c4"></span><b>${esc(c.ten)}</b><span>${esc(c.phu)}</span></button>`).join('')}</div>` : '';
+  if(city && ct) return `<p><button class="chip" data-zone="tatca">← Bản đồ vùng</button></p>
+    <h2>${esc(ct.ten)}</h2><p class="small mute">${esc(ct.phu)}</p><p>${esc(ct.moTa)}</p>
+    <p class="small mute">Tâm trên bản đồ có thể lệch 10–20 m. Kích thước và mặt đứng ước theo ảnh.</p>
+    <p><a class="chip" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=${ct.ll.join(',')}">Xem vị trí trên Google Maps ↗</a></p>
+    ${ctAnhHtml(ct)}<p>${ct.nguon.map((url,i)=>`<a class="chip" target="_blank" rel="noopener noreferrer" href="${esc(url)}">Nguồn ${i+1}</a>`).join(' ')}</p>
+    ${cityLandmarks()}${cityLandmarks(true)}`;
+  const dsCT = city ? cityLandmarks() : CT ? `<h3>Công trình quanh vòng xoay A1</h3><div class="zones">${CT.congTrinh.map(c => `<button class="zone" type="button" data-ct="${esc(c.id)}" aria-pressed="${state.ctSel === c.id}"><span class="dot" style="background:#9fb3c4"></span><b>${esc(c.ten)}</b><span>${esc(c.phu)}</span></button>`).join('')}</div>` : '';
   if (ct) return `<p><button class="chip" data-ga="Ga S1">← Khu vực vòng xoay A1</button></p><h2>${esc(ct.ten)}</h2><p class="mute small">${esc(ct.phu)}</p><p>${esc(ct.moTa)}</p>
     <p class="mute small">Vị trí theo ảnh vệ tinh, khối 3D giản lược theo số tầng công bố.</p>${dsCT}
     <h3>Phối cảnh khu vực</h3>${phoiCanhHtml(PHOI_CANH_A1, 'phối cảnh chủ đầu tư')}`;
@@ -2653,6 +2817,7 @@ const apBT = (ma, pt) => `/assets/tools/artisan-park-bang-tinh/?can=${encodeURIC
 function moArtisan(ma, o = {}) {
   const l = apLo(String(ma || '').toUpperCase().trim()); if (!l) return false;
   if (state.mb) { state.mb = null; dirty = true; }
+  if(city){state.cluster=null;state.ctSel=null;}
   state.de = null; state.daSel = null; state.tatCa = false; state.sel = -1; state.canMa = null; state.apMa = l.ma; state.zone = 'artisan'; state.tab = 'can'; state.keepScroll = false; state.cuon = 'theCan';
   if (o.fly !== false) fly({ tx: l.tam[0], ty: W(l.tam[1]), tz: 6, dist: innerWidth < 860 ? 190 : 165, pitch: .86, yaw: T.yaw });
   refreshStates(); render(); syncHash();
@@ -2732,6 +2897,49 @@ function deHtml() {
   ${t === '1' ? shopHtml() : ''}
   <p><button class="btn block" data-mbtang="3" data-mbkhu="g1">Lên tầng 3 · căn hộ toà G1</button></p>`;
 }
+// Shared city camera. The outside links never enter the bounds of the New City overview.
+const areas={
+  midori:['Midori Park',-441,-577,995,['the-ten','the-nest','the-glory','haruka']],
+  sora:['SORA gardens',-495,2010,963,['sora-1','sora-2','sora-3']],
+  sycamore:['Sycamore',-835,1961,1480,['the-orchard','orchard-hill','orchard-heights','orchard-grand','orchard-mansion','orchard-collection']]
+};
+// Show the overview links on small screens without overriding a manual choice.
+function cityLabels(overview){
+  if(!state.manualLabels && coarseScreen && innerWidth<860)state.hideLabels=!overview;
+}
+function cityView(d,height) {
+  cityLabels(false);
+  const [distance,pitch,yaw]=d.goc,aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
+  fly({tx:d.tam[0],ty:W(d.tam[1]),tz:height*.43,dist:distance*Math.max(1,.88/Math.max(.5,aspect)),yaw,pitch});
+}
+function cityArea(key){
+  cityLabels(true);
+  const [,x,y,dist]=areas[key];
+  Object.assign(state,{cluster:key,ctSel:null,daSel:null,apMa:null,canMa:null,tatCa:true,
+    zone:'all',mb:null,de:null,tab:'chon',cut:0,sel:-1,keepScroll:false});
+  fly({tx:x,ty:W(y),tz:25,dist:dist*Math.max(1,.91*canvas.clientHeight/canvas.clientWidth),pitch:.98,yaw:0});
+  syncHash();refreshStates();render();
+}
+function cityLandmarks(outside=false){
+  const list=(CT?.congTrinh||[]).filter(c=>!!c.ngoaiVung===outside);
+  return `<h3>${outside?'Ngoài Thành phố mới':'Công trình mốc'}</h3><div class="zones">
+    ${outside?'':'<button type="button" class="zone" data-ga="Ga S1"><span class="dot" style="background:#9871ce"></span><b>Vòng xoay WTC · A1</b><span>Ga S1 · phương án tham vấn</span></button>'}
+    ${list.map(c=>`<button class="zone" type="button" data-ct="${c.id}" aria-pressed="${state.ctSel===c.id}"><span class="dot" style="background:#99bbba"></span><b>${esc(c.ten)}</b><span>${esc(c.phu)}</span></button>`).join('')}</div>`;
+}
+function cityDirectory(){
+  const key=state.cluster, area=areas[key];
+  return `<h2>${area?area[0]:'Thành phố mới Bình Dương'}</h2>
+    ${area?'<p><button class="chip" data-zone="tatca">← Bản đồ vùng</button></p>':''}
+    <p class="mute small">Chọn công trình để xem gần. Mặt đứng và cảnh quan được mô phỏng theo tư liệu từng dự án.</p>
+    ${area?'':cityLandmarks()}
+    ${key==='sora'?'<p><button class="chip" data-ct="aeon-sora">AEON · SORA gardens SC</button></p>':''}
+    <h3>Dự án và phân khu</h3>${dsDuAnHtml()}
+    ${area?'':cityLandmarks(true)+'<p class="mute small">Habitat Grand đang chờ xác nhận vị trí và hồ sơ thiết kế.</p>'}`;
+}
+if(city)document.addEventListener('click',e=>{
+  const key=e.target.closest('[data-cum]')?.dataset.cum;
+  if(key && Object.hasOwn(areas,key))cityArea(key);
+});
 function moDuAn(id, toa, code, floor) {
   const d = daCua(id); if (!d) return false;
   region?.clear();
@@ -2739,10 +2947,11 @@ function moDuAn(id, toa, code, floor) {
   if (state.mb) { state.mb = null; dirty = true; }
   state.de = null; state.apMa = null; state.canMa = null; state.sel = -1; state.ctSel = null; state.zone = 'all'; state.daSel = id; state.tab = 'duan'; state.keepScroll = false;
   const cao = d.loai === 'thap' ? daCao(Math.max(...d.tang)) : 12;
-  fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: cao * .3, dist: d.detail ? Math.max(265,340/Math.max(.45,canvas.clientWidth/canvas.clientHeight)) : Math.max(300, cao * 4 + 160), pitch: d.detail ? .47 : .62, yaw: T.yaw });
+  if(city && d.goc){state.cluster=null;state.tatCa=false;state.cut=0;cityView(d,cao)}
+  else fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: cao * .3, dist: d.detail ? Math.max(265,340/Math.max(.45,canvas.clientWidth/canvas.clientHeight)) : Math.max(300, cao * 4 + 160), pitch: d.detail ? .47 : .62, yaw: T.yaw });
   syncHash(); refreshStates(); render();
   if (d.detail && (toa || code)) region?.load(d,toa,code,floor);
-  if (!sharedRegion && innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
+  if (!city && !sharedRegion && innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
   return true;
 }
 function dsDuAnHtml() {
@@ -2752,6 +2961,8 @@ function dsDuAnHtml() {
   }
   if (DA) return `<div class="zones">${ZONES.filter(z => z.key !== 'all').map(z => `<button class="zone" type="button" data-zone="${z.key}"><span class="dot" style="background:${z.col}"></span><b>${esc(z.name)}</b><span>${esc(z.sub)}</span></button>`).join('')}</div>`;
   if (VUNG) return `<div class="zones">${(DAN ? DAN.duAn : []).map(d => `<button class="zone" type="button" data-da="${esc(d.id)}" aria-pressed="${state.daSel === d.id}"><span class="dot" style="background:${rgb(DA_MAU[d.cdt] || [.8, .8, .8])}"></span><b>${esc(d.ten)}</b><span>${esc([d.cdt, d.tt].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`;
+  const area=city && areas[state.cluster];
+  if(area)return `<div class="zones">${DAN.duAn.filter(d=>area[4].includes(d.id)).map(d=>`<button type="button" class="zone" data-da="${d.id}"><span class="dot" style="background:#adc7bc"></span><b>${esc(d.ten)}</b><span>${esc(d.cdt)}</span></button>`).join('')}</div>`;
   return `<div class="zones"><button class="zone" type="button" data-zone="g1"><span class="dot" style="background:#d39a5b"></span><b>Nam Mekong Grand Plaza</b><span>Có giỏ hàng · chọn căn, giá, bản tính</span></button>
     <button class="zone" type="button" data-zone="artisan"><span class="dot" style="background:#7fb08c"></span><b>Artisan Park</b><span>Có giỏ hàng · chọn căn, giá, bản tính</span></button>
     ${(DAN ? DAN.duAn : []).map(d => `<button class="zone" type="button" data-da="${esc(d.id)}" aria-pressed="${state.daSel === d.id}"><span class="dot" style="background:${rgb(DA_MAU[d.cdt] || [.8, .8, .8])}"></span><b>${esc(d.ten)}</b><span>${esc(d.cdt)} · ${esc(d.tt)}</span></button>`).join('')}</div>`;
@@ -2997,7 +3208,8 @@ function canHtml() {
 const tien = (n) => n == null ? '—' : (n / 1e9).toFixed(2).replace('.', ',') + ' tỷ';
 const canPK = (pk) => (CAN && CAN.can ? CAN.can.filter(c => !pk || c.phanKhu === pk) : []);
 function canLoc(ds) {
-  const q = state.qcan.trim().toUpperCase().replace(/[\s.\-]/g, '');
+  const exact = !DA && !VUNG && /^G[12][. -]/i.test(state.qcan.trim()) ? timCan(state.qcan)?.ma : null;
+  const q = (exact || state.qcan).trim().toUpperCase().replace(/[\s.\-]/g, '');
   return ds.filter(c =>
     (!state.canToa || c.toa === state.canToa) &&
     (!state.canTang || tangNhan(c.tang) === state.canTang) &&
@@ -3397,7 +3609,7 @@ $('#bHome').onclick = () => { selectUnit(-1); selectZone('all'); fly(homeView())
 })();
 $('#bRanh').onclick = () => { state.ranh = !state.ranh; dirty = true; render(); };
 $('#bNight').onclick = () => { state.night = !state.night; dirty = true; render(); };
-$('#bLabels').onclick = () => { state.hideLabels = !state.hideLabels; dirty = true; render(); };
+$('#bLabels').onclick = () => { state.manualLabels=true; state.hideLabels = !state.hideLabels; dirty = true; render(); };
 if (sharedRegion) $('#zoneChips').addEventListener('click',e=>{
   if(e.target.closest('[data-regional-base]')) $('#bBase').click();
 });
@@ -3506,8 +3718,8 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     layChiTiet('layout.json'),
     layNM('metro.json'),
     layNM('artisan.json?v=2.56.0'),
-    VUNG || DA ? ((VUNG || DA).congTrinh ? fetch((VUNG || DA).congTrinh).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)) : lay('cong-trinh.json?v=2.56.0'),
-    DA ? Promise.resolve(null) : fetch(VUNG ? VUNG.duAn : 'du-an-nen.json?v=2.56.0').then(r => r.ok ? r.json() : null).catch(() => null),
+    VUNG || DA ? ((VUNG || DA).congTrinh ? fetch((VUNG || DA).congTrinh).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)) : lay('cong-trinh.json?v=2.161.0'),
+    DA ? Promise.resolve(null) : fetch(VUNG ? VUNG.duAn : 'du-an-nen.json?v=2.161.0').then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
   if (invData && invData.units) inv = invData;
   if (gref) { GEO = gref; geo.init(gref); }
@@ -3560,7 +3772,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   buildUnits(geoRaw);
   datThucDia(); VT.dich = viTriDich(); datViTri(VT.dich);
   if (gl) {
-    try { initGL(sharedRegion ? regionDiagram() : plan); napPhoiCanh(); thanhPhoiCanh(); capNhatGioiHan(); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: Math.min(XA_NHAT, h.dist * 1.6), pitch: 1.3 }); fly(h, coarseScreen); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
+    try { initGL(sharedRegion ? regionDiagram() : plan); if (CHUP && DA?.phoiCanh) state.pcMo=DA.phoiCanh.mo ?? .7; napPhoiCanh(); thanhPhoiCanh(); capNhatGioiHan(); resize(); buildRanh(); const h = homeView(); Object.assign(C, { ...h, dist: Math.min(XA_NHAT, h.dist * 1.6), pitch: 1.3 }); fly(h, coarseScreen); requestAnimationFrame(frame); if (state.base !== 'plan') loadOsm(); }
     catch (err) { console.error(err); $('#nogl').hidden = false; }
   } else if(sharedRegion && DAN && window.mountRegionMap){
     drawRegionMap=window.mountRegionMap({stage:canvas.parentElement,plan:regionDiagram(),span:regionSpan,
@@ -3583,11 +3795,11 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     });
   }
   render(); openHash();
-  window.__blanca = { region, VT, moMetro, METRO: () => METRO, fly, CAN: () => CAN, MB: () => MB, CS: () => CS, LAYOUT: () => LAYOUT, moMatBang, dongMatBang, mbHit, moCan, timCan, layoutCua, chatZalo, linkPhieu, tomTatTxt, dongTomTat, gocDoCao, doCaoMet, state, U, C, T, osmXa, osmGiua, osmGan, osm, tiaMatDat, phongTai, selectUnit, selectZone, geo, osm, sunNow, SUN: () => SUN, capNhatNang, RANH: () => RANH, NEN, TOWERS: () => TOWERS, VT };
+  window.__blanca = { region, VT, cityStats:()=>cityRenderer?.stats, moCongTrinh, moDuAn, moMetro, METRO: () => METRO, fly, CAN: () => CAN, MB: () => MB, CS: () => CS, LAYOUT: () => LAYOUT, moMatBang, dongMatBang, mbHit, moCan, timCan, layoutCua, chatZalo, linkPhieu, tomTatTxt, dongTomTat, gocDoCao, doCaoMet, state, U, C, T, osmDetail, osmXa, osmGiua, osmGan, osm, tiaMatDat, phongTai, selectUnit, selectZone, geo, osm, sunNow, SUN: () => SUN, capNhatNang, RANH: () => RANH, NEN, TOWERS: () => TOWERS, VT };
 })().catch(err => { console.error(err); $('#pane').innerHTML = '<h2>Chưa tải được dữ liệu sa bàn</h2><p class="mute">Vui lòng tải lại trang hoặc nhắn Zalo ' + ZALO_TXT + '.</p>'; });
 })();
 
-// Gợi ý thao tác cho màn hình cảm ứng: hiện một lần, chạm bất kỳ đâu hoặc sau 9 giây thì ẩn.
+// Gợi ý thao tác cho màn hình cảm ứng: hiện một lần, chạm bất kỳ đâu hoặc sau 4 giây thì ẩn.
 (() => {
   const h = document.getElementById('touchHint'); if (!h || !matchMedia('(pointer:coarse)').matches) return;
   let seen = false; try { seen = localStorage.getItem('sb.hint.orbit1') === '1'; } catch {}
@@ -3595,5 +3807,5 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
   h.hidden = false;
   const off = () => { h.hidden = true; try { localStorage.setItem('sb.hint.orbit1', '1'); } catch {} };
   document.getElementById('gl').addEventListener('pointerdown', off, { once: true });
-  setTimeout(off, 9000);
+  setTimeout(off, 4000);
 })();

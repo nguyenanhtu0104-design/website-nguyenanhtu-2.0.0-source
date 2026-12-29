@@ -1,0 +1,2370 @@
+{
+  "nam-mekong": {
+    "materials": [
+      {
+        "groups": [
+          "g1",
+          "g2"
+        ],
+        "span": 15,
+        "levels": 9,
+        "source": "/assets/tools/nam-mekong/phoi-canh/hai-toa-va-ga.webp",
+        "uv": [
+          59,
+          61,
+          96,
+          56,
+          96,
+          84,
+          59,
+          88
+        ]
+      },
+      {
+        "groups": [
+          "artisan"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/artisan-park/03-1200.webp",
+        "uv": [
+          167,
+          84,
+          201,
+          84,
+          201,
+          156,
+          167,
+          156
+        ]
+      },
+      {
+        "groups": [
+          "the-nest"
+        ],
+        "span": 14,
+        "levels": 12,
+        "source": "/assets/images/articles/midori-the-nest/02-1280.webp",
+        "uv": [
+          133,
+          41,
+          160,
+          53,
+          160,
+          116,
+          133,
+          112
+        ]
+      },
+      {
+        "groups": [
+          "the-ten"
+        ],
+        "span": 17,
+        "levels": 6,
+        "source": "/assets/tools/shared/architecture/ten-reference.webp",
+        "uv": [
+          116,
+          100,
+          172,
+          101,
+          175,
+          147,
+          116,
+          147
+        ]
+      },
+      {
+        "groups": [
+          "the-glory"
+        ],
+        "span": 15,
+        "levels": 9,
+        "source": "/assets/tools/shared/architecture/glory-reference.webp",
+        "uv": [
+          41,
+          50,
+          87,
+          50,
+          87,
+          101,
+          41,
+          101
+        ]
+      },
+      {
+        "groups": [
+          "sora-3"
+        ],
+        "span": 16,
+        "levels": 12,
+        "source": "/assets/tools/shared/architecture/sora3-reference.webp",
+        "uv": [
+          107,
+          68,
+          126,
+          72,
+          126,
+          105,
+          107,
+          105
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/tools/nam-mekong/phoi-canh/ga-s1-bao-cao.webp",
+      "/assets/tools/nam-mekong/phoi-canh/a1-toan-canh.webp",
+      "/assets/tools/nam-mekong/phoi-canh/a1-quang-truong-ga.webp",
+      "/assets/tools/nam-mekong/phoi-canh/a1-ga-va-hai-toa.webp",
+      "/assets/tools/nam-mekong/phoi-canh/tien-ich-tang-1.webp",
+      "/assets/tools/nam-mekong/phoi-canh/tien-ich-tang-2.webp",
+      "/assets/images/articles/nam-mekong-grand-plaza/01-1280.webp",
+      "/assets/images/articles/nam-mekong-grand-plaza/05-1280.webp",
+      "/assets/images/articles/artisan-park/09-1200.webp",
+      "/assets/images/articles/artisan-park/10-1200.webp"
+    ],
+    "groups": {
+      "the-ten": {
+        "title": "The Ten",
+        "images": [
+          "/assets/tools/shared/architecture/ten-reference.webp",
+          "/assets/tools/shared/architecture/ten-terrace-reference.webp"
+        ]
+      },
+      "the-glory": {
+        "title": "The Glory",
+        "images": [
+          "/assets/tools/shared/architecture/glory-reference.webp",
+          "/assets/tools/shared/architecture/glory-garden-reference.webp"
+        ]
+      },
+      "the-nest": {
+        "title": "The Nest",
+        "images": [
+          "/assets/tools/shared/architecture/nest-reference.webp",
+          "/assets/images/articles/midori-the-nest/05-1280.webp"
+        ]
+      },
+      "sora-3": {
+        "title": "Sora Gardens III",
+        "images": [
+          "/assets/tools/shared/architecture/sora3-reference.webp",
+          "/assets/tools/shared/architecture/sora3-garden-reference.webp"
+        ]
+      },
+      "sora-1-2": {
+        "title": "Sora Gardens I và II",
+        "images": [
+          "/assets/tools/shared/architecture/sora1-reference.webp",
+          "/assets/tools/shared/architecture/sora2-reference.webp"
+        ]
+      },
+      "the-orchard": {
+        "title": "Sycamore · The Orchard",
+        "images": [
+          "/assets/tools/shared/architecture/orchard-reference.webp"
+        ]
+      },
+      "artisan": {
+        "title": "Artisan Park",
+        "images": [
+          "/assets/images/articles/artisan-park/03-1200.webp",
+          "/assets/images/articles/artisan-park/09-1200.webp",
+          "/assets/images/articles/artisan-park/10-1200.webp"
+        ]
+      },
+      "metro": {
+        "title": "Ga S1 · Phương án tham vấn",
+        "images": [
+          "/assets/tools/nam-mekong/phoi-canh/ga-s1-bao-cao.webp",
+          "/assets/tools/nam-mekong/phoi-canh/a1-toan-canh.webp",
+          "/assets/tools/nam-mekong/phoi-canh/a1-quang-truong-ga.webp",
+          "/assets/tools/nam-mekong/phoi-canh/a1-ga-va-hai-toa.webp"
+        ]
+      },
+      "sora-1": {
+        "title": "SORA gardens I",
+        "images": [
+          "/assets/tools/shared/architecture/sora1-reference.webp"
+        ]
+      },
+      "sora-2": {
+        "title": "SORA gardens II",
+        "images": [
+          "/assets/tools/shared/architecture/sora2-reference.webp"
+        ]
+      }
+    },
+    "texture": "/assets/tools/shared/architecture/nam-mekong.webp"
+  },
+  "midori-the-nest": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 14,
+        "levels": 12,
+        "source": "/assets/images/articles/midori-the-nest/02-1280.webp",
+        "uv": [
+          133,
+          41,
+          160,
+          53,
+          160,
+          116,
+          133,
+          112
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/midori-the-nest/01-1280.webp",
+      "/assets/images/articles/midori-the-nest/05-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/midori-the-nest.webp"
+  },
+  "sunwah-pearl": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 17,
+        "levels": 7,
+        "source": "/assets/images/articles/sunwah-pearl/12-1112.webp",
+        "uv": [
+          245,
+          92,
+          298,
+          84,
+          298,
+          159,
+          245,
+          148
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/sunwah-pearl/01-1396.webp",
+      "/assets/images/articles/sunwah-pearl/02-1269.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/sunwah-pearl.webp"
+  },
+  "metropole-thu-thiem": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 14,
+        "levels": 5,
+        "source": "/assets/images/articles/metropole-thu-thiem/02-1319.webp",
+        "uv": [
+          167,
+          76,
+          218,
+          76,
+          218,
+          126,
+          167,
+          126
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/metropole-thu-thiem/01-1190.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/metropole-thu-thiem.webp"
+  },
+  "berkley-residences": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 15,
+        "levels": 5,
+        "source": "/assets/images/articles/berkley-residences/01-1137.webp",
+        "uv": [
+          153,
+          65,
+          224,
+          65,
+          218,
+          108,
+          164,
+          108
+        ]
+      }
+    ],
+    "texture": "/assets/tools/shared/architecture/berkley-residences.webp"
+  },
+  "norton-park": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 18,
+        "levels": 7,
+        "source": "/assets/images/articles/norton-park/01-1280.webp",
+        "uv": [
+          64,
+          61,
+          89,
+          70,
+          89,
+          131,
+          64,
+          128
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/norton-park/04-1280.webp",
+      "/assets/images/articles/norton-park/07-1280.webp",
+      "/assets/images/articles/norton-park/06-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/norton-park.webp"
+  },
+  "skysolis": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 17,
+        "levels": 10,
+        "source": "/assets/images/articles/skysolis/01-1280.webp",
+        "uv": [
+          151,
+          50,
+          186,
+          50,
+          186,
+          105,
+          151,
+          105
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/skysolis/06-1280.webp",
+      "/assets/images/articles/skysolis/09-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/skysolis.webp"
+  },
+  "setia-edenia": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 14,
+        "levels": 13,
+        "source": "/assets/images/articles/setia-edenia/01-1280.webp",
+        "uv": [
+          72,
+          57,
+          98,
+          61,
+          98,
+          112,
+          72,
+          112
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/setia-edenia/03-1280.webp",
+      "/assets/images/articles/setia-edenia/10-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/setia-edenia.webp"
+  },
+  "habitat": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 12,
+        "levels": 7,
+        "source": "/assets/images/articles/habitat/01-1280.webp",
+        "uv": [
+          196,
+          34,
+          224,
+          25,
+          224,
+          94,
+          196,
+          98
+        ]
+      }
+    ],
+    "texture": "/assets/tools/shared/architecture/habitat.webp"
+  },
+  "salacia-villas": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/salasia-phu-my/01-1280.webp",
+        "uv": [
+          167,
+          63,
+          230,
+          85,
+          230,
+          156,
+          167,
+          158
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/salasia-phu-my/02-1280.webp",
+      "/assets/images/articles/salasia-phu-my/06-1280.webp",
+      "/assets/images/articles/salasia-phu-my/08-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/salacia-villas.webp"
+  },
+  "the-gio": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 20,
+        "levels": 14,
+        "source": "/assets/images/articles/the-gio-riverside/01-1280.webp",
+        "uv": [
+          238,
+          74,
+          269,
+          74,
+          269,
+          105,
+          238,
+          105
+        ]
+      }
+    ],
+    "texture": "/assets/tools/shared/architecture/the-gio.webp"
+  },
+  "sarene": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 18,
+        "levels": 6,
+        "source": "/assets/images/articles/sarene-sala/05-1280.webp",
+        "uv": [
+          178,
+          22,
+          212,
+          22,
+          212,
+          56,
+          178,
+          56
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/sarene-sala/03-1360.webp",
+      "/assets/images/articles/sarene-sala/06-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/sarene.webp"
+  },
+  "vung-thu-thiem": {
+    "materials": [
+      {
+        "groups": [
+          "sarene-sala"
+        ],
+        "span": 18,
+        "levels": 6,
+        "source": "/assets/images/articles/sarene-sala/05-1280.webp",
+        "uv": [
+          178,
+          22,
+          212,
+          22,
+          212,
+          56,
+          178,
+          56
+        ]
+      },
+      {
+        "groups": [
+          "savila-sala"
+        ],
+        "span": 22,
+        "levels": 5,
+        "source": "/assets/images/articles/savila-sala/01-1280.webp",
+        "uv": [
+          21,
+          83,
+          78,
+          83,
+          78,
+          114,
+          21,
+          114
+        ]
+      },
+      {
+        "groups": [
+          "the-orbis"
+        ],
+        "span": 21,
+        "levels": 11,
+        "source": "/assets/images/articles/the-orbis/01-1800.webp",
+        "uv": [
+          205,
+          33,
+          236,
+          38,
+          236,
+          81,
+          205,
+          78
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/sarene-sala/03-1360.webp",
+      "/assets/images/articles/sarene-sala/05-1280.webp",
+      "/assets/images/articles/savila-sala/01-1280.webp",
+      "/assets/images/articles/savila-sala/02-1280.webp",
+      "/assets/images/articles/sala-dai-quang-minh/02-1103.webp"
+    ],
+    "groups": {
+      "the-river-thu-thiem": {
+        "title": "The River Thủ Thiêm",
+        "images": [
+          "/assets/tools/shared/architecture/river-reference.webp",
+          "/assets/tools/shared/architecture/river-pool-reference.webp"
+        ]
+      },
+      "the-empire-city": {
+        "title": "Empire City",
+        "images": [
+          "/assets/tools/shared/architecture/empire-reference.webp"
+        ]
+      },
+      "suro-collection-saigon": {
+        "title": "Suro Collection Saigon",
+        "images": [
+          "/assets/tools/shared/architecture/suro-reference.webp"
+        ]
+      },
+      "sala-dai-quang-minh": {
+        "title": "Sala Đại Quang Minh",
+        "images": [
+          "/assets/images/articles/sala-dai-quang-minh/02-1103.webp"
+        ]
+      }
+    },
+    "texture": "/assets/tools/shared/architecture/vung-thu-thiem.webp"
+  },
+  "savila": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 22,
+        "levels": 5,
+        "source": "/assets/images/articles/savila-sala/01-1280.webp",
+        "uv": [
+          21,
+          83,
+          78,
+          83,
+          78,
+          114,
+          21,
+          114
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/savila-sala/02-1280.webp",
+      "/assets/images/articles/savila-sala/05-1215.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/savila.webp"
+  },
+  "the-orbis": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 21,
+        "levels": 11,
+        "source": "/assets/images/articles/the-orbis/01-1800.webp",
+        "uv": [
+          205,
+          33,
+          236,
+          38,
+          236,
+          81,
+          205,
+          78
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/the-orbis/01-1800.webp",
+      "/assets/images/articles/the-orbis/02-1800.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/the-orbis.webp"
+  },
+  "palm-river": {
+    "materials": [
+      {
+        "groups": [
+          "t3",
+          "t4"
+        ],
+        "span": 18,
+        "levels": 3,
+        "source": "/assets/images/articles/palm-river/07-1280.webp",
+        "uv": [
+          88,
+          6,
+          143,
+          12,
+          143,
+          39,
+          88,
+          36
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/palm-river/01-1280.webp",
+      "/assets/images/articles/palm-river/12-1280.webp",
+      "/assets/images/articles/palm-river/07-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/palm-river.webp"
+  },
+  "celesta-gold": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 18,
+        "levels": 8,
+        "source": "/assets/images/articles/celesta-gold/07-1280.webp",
+        "uv": [
+          198,
+          64,
+          236,
+          38,
+          236,
+          87,
+          198,
+          102
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/celesta-gold/01-1400.webp",
+      "/assets/images/articles/celesta-gold/09-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/celesta-gold.webp"
+  },
+  "global-city-ct2": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 17,
+        "levels": 12,
+        "source": "/assets/images/articles/global-city-ct2/02-960.webp",
+        "uv": [
+          116,
+          63,
+          154,
+          57,
+          154,
+          121,
+          116,
+          124
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/tools/global-city-sa-ban/phoi-canh/ct2-khoi-de.webp",
+      "/assets/tools/global-city-sa-ban/phoi-canh/ct2-tren-cao.webp",
+      "/assets/tools/global-city-sa-ban/phoi-canh/ct2-mat-dung.webp",
+      "/assets/images/articles/global-city-ct2/01-1280.webp",
+      "/assets/images/articles/global-city-ct2/06-1448.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/global-city-ct2.webp"
+  },
+  "waterpoint": {
+    "materials": [
+      {
+        "groups": [
+          "rn"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/rivera-nagomi/01-1280.webp",
+        "uv": [
+          43,
+          37,
+          108,
+          52,
+          108,
+          138,
+          43,
+          138
+        ]
+      },
+      {
+        "groups": [
+          "pv"
+        ],
+        "span": 0,
+        "levels": 2,
+        "source": "/assets/images/articles/park-village/01-850.webp",
+        "uv": [
+          128,
+          92,
+          181,
+          97,
+          181,
+          155,
+          128,
+          155
+        ]
+      },
+      {
+        "groups": [
+          "aqua1",
+          "aqua2"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/the-aqua/02-1280.webp",
+        "uv": [
+          184,
+          42,
+          243,
+          61,
+          243,
+          132,
+          184,
+          131
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/rivera-nagomi/03-1280.webp",
+      "/assets/images/articles/park-village/03-850.webp",
+      "/assets/images/articles/the-aqua/01-1280.webp"
+    ],
+    "groups": {
+      "rn": {
+        "title": "Rivera Nagomi",
+        "images": [
+          "/assets/images/articles/rivera-nagomi/01-1280.webp",
+          "/assets/images/articles/rivera-nagomi/03-1280.webp"
+        ]
+      },
+      "pv": {
+        "title": "Park Village",
+        "images": [
+          "/assets/images/articles/park-village/01-850.webp",
+          "/assets/images/articles/park-village/03-850.webp"
+        ]
+      },
+      "aqua1": {
+        "title": "The Aqua",
+        "images": [
+          "/assets/images/articles/the-aqua/02-1280.webp",
+          "/assets/images/articles/the-aqua/01-1280.webp"
+        ]
+      },
+      "aqua2": {
+        "title": "The Aqua",
+        "images": [
+          "/assets/images/articles/the-aqua/02-1280.webp",
+          "/assets/images/articles/the-aqua/01-1280.webp"
+        ]
+      }
+    },
+    "texture": "/assets/tools/shared/architecture/waterpoint.webp"
+  },
+  "imperia-sensa-park": {
+    "materials": [
+      {
+        "groups": [
+          "a",
+          "b"
+        ],
+        "span": 14,
+        "levels": 15,
+        "source": "/assets/images/articles/imperia-sensa-park/01-1280.webp",
+        "uv": [
+          169,
+          81,
+          188,
+          79,
+          188,
+          119,
+          169,
+          119
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/imperia-sensa-park/02-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/imperia-sensa-park.webp"
+  },
+  "solaria-rise": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 13,
+        "levels": 5,
+        "source": "/assets/images/articles/solaria-rise/05-1280.webp",
+        "uv": [
+          242,
+          40,
+          274,
+          61,
+          274,
+          107,
+          242,
+          93
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/solaria-rise/01-1280.webp",
+      "/assets/images/articles/solaria-rise/03-1280.webp",
+      "/assets/images/articles/solaria-rise/10-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/solaria-rise.webp"
+  },
+  "metronas": {
+    "materials": [
+      {
+        "groups": [
+          "can",
+          "hon",
+          "bieu"
+        ],
+        "span": 18,
+        "levels": 9,
+        "source": "/assets/images/articles/the-metropolis/01-1500.webp",
+        "uv": [
+          231,
+          86,
+          245,
+          85,
+          245,
+          123,
+          231,
+          124
+        ]
+      },
+      {
+        "groups": [
+          "t1",
+          "t2"
+        ],
+        "span": 21,
+        "levels": 11,
+        "source": "/assets/images/articles/the-orbis/01-1800.webp",
+        "uv": [
+          205,
+          33,
+          236,
+          38,
+          236,
+          81,
+          205,
+          78
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/the-metropolis/05-1500.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/metronas.webp"
+  },
+  "elyse-island": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/elyse-island/05-1280.webp",
+        "uv": [
+          144,
+          63,
+          206,
+          74,
+          206,
+          127,
+          144,
+          126
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/elyse-island/01-1280.webp",
+      "/assets/images/articles/elyse-island/06-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/elyse-island.webp"
+  },
+  "the-aspira": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 17,
+        "levels": 5,
+        "source": "/assets/images/articles/the-aspira/07-1280.webp",
+        "uv": [
+          255,
+          4,
+          304,
+          4,
+          304,
+          51,
+          255,
+          44
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/the-aspira/01-1280.webp",
+      "/assets/images/articles/the-aspira/04-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/the-aspira.webp"
+  },
+  "gladia-heights": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 15,
+        "levels": 6,
+        "source": "/assets/images/articles/gladia-khang-dien-keppel-land/02-1280.webp",
+        "uv": [
+          119,
+          57,
+          148,
+          69,
+          148,
+          108,
+          119,
+          102
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/gladia-khang-dien-keppel-land/01-1280.webp",
+      "/assets/images/articles/gladia-khang-dien-keppel-land/04-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/gladia-heights.webp"
+  },
+  "gladia-by-the-waters": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/gladia-by-the-waters/01-1461.webp",
+        "uv": [
+          198,
+          62,
+          234,
+          61,
+          234,
+          90,
+          198,
+          90
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/gladia-by-the-waters/02-1461.webp",
+      "/assets/images/articles/gladia-by-the-waters/04-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/gladia-by-the-waters.webp"
+  },
+  "mt-eastmark-city": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 16,
+        "levels": 10,
+        "source": "/assets/images/articles/mt-eastmark-city/03-1187.webp",
+        "uv": [
+          167,
+          41,
+          209,
+          41,
+          209,
+          94,
+          167,
+          94
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/mt-eastmark-city/06-1339.webp",
+      "/assets/images/articles/mt-eastmark-city/07-1330.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/mt-eastmark-city.webp"
+  },
+  "mizuki-park": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 18,
+        "levels": 9,
+        "source": "/assets/images/articles/mizuki-park/01-1280.webp",
+        "uv": [
+          153,
+          83,
+          177,
+          83,
+          177,
+          116,
+          153,
+          116
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/mizuki-park/02-1280.webp",
+      "/assets/images/articles/mizuki-park/03-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/mizuki-park.webp"
+  },
+  "la-home": {
+    "materials": [
+      {
+        "groups": [
+          "tm",
+          "th"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/la-home/06-1390.webp",
+        "uv": [
+          294,
+          72,
+          327,
+          61,
+          327,
+          145,
+          294,
+          144
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/la-home/03-1280.webp",
+      "/assets/images/articles/la-home/05-1390.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/la-home.webp"
+  },
+  "serena-riverside": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 14,
+        "levels": 10,
+        "source": "/assets/images/articles/serena-riverside/01-1389.webp",
+        "uv": [
+          262,
+          25,
+          288,
+          22,
+          288,
+          59,
+          262,
+          60
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/serena-riverside/04-1354.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/serena-riverside.webp"
+  },
+  "acadia-lavila": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 15,
+        "levels": 4,
+        "source": "/assets/images/articles/acadia-lavila/01-1393.webp",
+        "uv": [
+          160,
+          133,
+          197,
+          124,
+          197,
+          188,
+          160,
+          191
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/acadia-lavila/02-1032.webp",
+      "/assets/images/articles/acadia-lavila/03-1501.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/acadia-lavila.webp"
+  },
+  "westique": {
+    "materials": [
+      {
+        "groups": [
+          "*"
+        ],
+        "span": 13,
+        "levels": 8,
+        "source": "/assets/images/articles/westique/01-1600.webp",
+        "uv": [
+          140,
+          63,
+          161,
+          63,
+          161,
+          94,
+          140,
+          94
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/westique/03-1084.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/westique.webp"
+  },
+  "eco-retreat": {
+    "materials": [
+      {
+        "groups": [
+          "nt",
+          "nd",
+          "nv",
+          "bp",
+          "bq"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/eco-retreat/09-1383.webp",
+        "uv": [
+          187,
+          75,
+          245,
+          75,
+          245,
+          150,
+          187,
+          150
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/eco-retreat/03-1600.webp",
+      "/assets/images/articles/eco-retreat/07-1383.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/eco-retreat.webp"
+  },
+  "altus-city": {
+    "materials": [
+      {
+        "groups": [
+          "RH"
+        ],
+        "span": 0,
+        "levels": 4,
+        "source": "/assets/images/articles/altus-city/03-800.webp",
+        "uv": [
+          151,
+          39,
+          232,
+          39,
+          232,
+          171,
+          151,
+          171
+        ]
+      },
+      {
+        "groups": [
+          "GH"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/altus-city/04-800.webp",
+        "uv": [
+          135,
+          34,
+          228,
+          34,
+          228,
+          156,
+          135,
+          156
+        ]
+      },
+      {
+        "groups": [
+          "TV"
+        ],
+        "span": 0,
+        "levels": 3,
+        "source": "/assets/images/articles/altus-city/05-800.webp",
+        "uv": [
+          133,
+          43,
+          193,
+          43,
+          193,
+          151,
+          133,
+          151
+        ]
+      },
+      {
+        "groups": [
+          "OV"
+        ],
+        "span": 0,
+        "levels": 4,
+        "source": "/assets/images/articles/altus-city/06-800.webp",
+        "uv": [
+          151,
+          35,
+          218,
+          35,
+          218,
+          155,
+          151,
+          155
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/altus-city/04-800.webp",
+      "/assets/images/articles/altus-city/05-800.webp",
+      "/assets/images/articles/altus-city/07-1280.webp",
+      "/assets/images/articles/altus-city/08-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/altus-city.webp"
+  },
+  "global-city": {
+    "materials": [
+      {
+        "groups": [
+          "mcca",
+          "mccb"
+        ],
+        "span": 18,
+        "levels": 9,
+        "source": "/assets/images/articles/masteri-cosmo-central/01-1280.webp",
+        "uv": [
+          132,
+          67,
+          157,
+          83,
+          157,
+          124,
+          132,
+          116
+        ]
+      },
+      {
+        "groups": [
+          "mgv"
+        ],
+        "span": 17,
+        "levels": 8,
+        "source": "/assets/images/articles/masteri-grand-view/02-1280.webp",
+        "uv": [
+          137,
+          43,
+          170,
+          43,
+          170,
+          86,
+          137,
+          86
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/global-city/01-1280.webp",
+      "/assets/images/articles/global-city/05-1280.webp",
+      "/assets/images/articles/masteri-park-place/01-1280.webp",
+      "/assets/images/articles/lumiere-midtown/01-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/global-city.webp"
+  },
+  "eaton-park": {
+    "materials": [
+      {
+        "groups": [
+          "a1",
+          "a2",
+          "a3",
+          "a4",
+          "a5",
+          "a6"
+        ],
+        "span": 13,
+        "levels": 2,
+        "source": "/assets/tools/shared/architecture/eaton-reference.webp",
+        "uv": [
+          46,
+          149,
+          104,
+          139,
+          104,
+          186,
+          46,
+          199
+        ]
+      }
+    ],
+    "texture": "/assets/tools/shared/architecture/eaton-park.webp"
+  },
+  "grand-marina": {
+    "materials": [
+      {
+        "groups": [
+          "l5"
+        ],
+        "span": 16,
+        "levels": 12,
+        "source": "/assets/tools/shared/architecture/grand-reference.webp",
+        "uv": [
+          316,
+          85,
+          339,
+          90,
+          339,
+          131,
+          316,
+          128
+        ]
+      },
+      {
+        "groups": [
+          "l4a"
+        ],
+        "span": 15,
+        "levels": 10,
+        "source": "/assets/tools/shared/architecture/grand-reference.webp",
+        "uv": [
+          274,
+          94,
+          298,
+          82,
+          298,
+          121,
+          274,
+          128
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/grand-marina-saigon/01-1280.webp",
+      "/assets/images/articles/grand-marina-saigon/05-1240.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/grand-marina.webp"
+  },
+  "one-central": {
+    "materials": [
+      {
+        "groups": [
+          "dong"
+        ],
+        "span": 16,
+        "levels": 11,
+        "source": "/assets/tools/shared/architecture/one-reference.webp",
+        "uv": [
+          173,
+          95,
+          188,
+          96,
+          188,
+          133,
+          173,
+          131
+        ]
+      },
+      {
+        "groups": [
+          "tay"
+        ],
+        "span": 16,
+        "levels": 10,
+        "source": "/assets/tools/shared/architecture/one-reference.webp",
+        "uv": [
+          216,
+          40,
+          230,
+          41,
+          230,
+          72,
+          216,
+          71
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/one-central-saigon/01-1200.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/one-central.webp"
+  },
+  "the-marq": {
+    "materials": [
+      {
+        "groups": [
+          "a",
+          "b"
+        ],
+        "span": 15,
+        "levels": 5,
+        "source": "/assets/tools/shared/architecture/marq-reference.webp",
+        "uv": [
+          175,
+          123,
+          203,
+          151,
+          204,
+          183,
+          166,
+          155
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/the-marq/06-1104.webp",
+      "/assets/images/articles/the-marq/07-1141.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/the-marq.webp"
+  },
+  "vung-trung-tam": {
+    "materials": [
+      {
+        "groups": [
+          "thao-dien-green"
+        ],
+        "span": 14,
+        "levels": 7,
+        "source": "/assets/tools/shared/architecture/tdg-reference.webp",
+        "uv": [
+          271,
+          48,
+          295,
+          52,
+          295,
+          94,
+          271,
+          93
+        ]
+      },
+      {
+        "groups": [
+          "lancaster-legacy"
+        ],
+        "span": 17,
+        "levels": 10,
+        "source": "/assets/tools/shared/architecture/legacy-reference.webp",
+        "uv": [
+          193,
+          53,
+          225,
+          65,
+          225,
+          102,
+          193,
+          86
+        ]
+      },
+      {
+        "groups": [
+          "the-grand-manhattan"
+        ],
+        "span": 14,
+        "levels": 10,
+        "source": "/assets/tools/shared/architecture/manhattan-reference.webp",
+        "uv": [
+          150,
+          50,
+          181,
+          50,
+          181,
+          76,
+          150,
+          76
+        ]
+      },
+      {
+        "groups": [
+          "sunwah-pearl"
+        ],
+        "span": 17,
+        "levels": 7,
+        "source": "/assets/images/articles/sunwah-pearl/12-1112.webp",
+        "uv": [
+          245,
+          92,
+          298,
+          84,
+          298,
+          159,
+          245,
+          148
+        ]
+      },
+      {
+        "groups": [
+          "the-orbis"
+        ],
+        "span": 21,
+        "levels": 11,
+        "source": "/assets/images/articles/the-orbis/01-1800.webp",
+        "uv": [
+          205,
+          33,
+          236,
+          38,
+          236,
+          81,
+          205,
+          78
+        ]
+      },
+      {
+        "groups": [
+          "berkley-residences"
+        ],
+        "span": 15,
+        "levels": 5,
+        "source": "/assets/images/articles/berkley-residences/01-1137.webp",
+        "uv": [
+          153,
+          65,
+          224,
+          65,
+          218,
+          108,
+          164,
+          108
+        ]
+      },
+      {
+        "groups": [
+          "the-marq"
+        ],
+        "span": 15,
+        "levels": 5,
+        "source": "/assets/tools/shared/architecture/marq-reference.webp",
+        "uv": [
+          175,
+          123,
+          203,
+          151,
+          204,
+          183,
+          166,
+          155
+        ]
+      },
+      {
+        "groups": [
+          "grand-marina-saigon"
+        ],
+        "span": 16,
+        "levels": 12,
+        "source": "/assets/tools/shared/architecture/grand-reference.webp",
+        "uv": [
+          316,
+          85,
+          339,
+          90,
+          339,
+          131,
+          316,
+          128
+        ]
+      },
+      {
+        "groups": [
+          "one-central-saigon"
+        ],
+        "span": 16,
+        "levels": 11,
+        "source": "/assets/tools/shared/architecture/one-reference.webp",
+        "uv": [
+          173,
+          95,
+          188,
+          96,
+          188,
+          133,
+          173,
+          131
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/the-marq/06-1104.webp",
+      "/assets/images/articles/grand-marina-saigon/01-1280.webp",
+      "/assets/images/articles/grand-marina-saigon/05-1240.webp",
+      "/assets/images/articles/sala-dai-quang-minh/02-1103.webp",
+      "/assets/images/articles/metropole-thu-thiem/01-1190.webp"
+    ],
+    "groups": {
+      "the-river-thu-thiem": {
+        "title": "The River Thủ Thiêm",
+        "images": [
+          "/assets/tools/shared/architecture/river-reference.webp",
+          "/assets/tools/shared/architecture/river-pool-reference.webp"
+        ]
+      },
+      "the-empire-city": {
+        "title": "Empire City",
+        "images": [
+          "/assets/tools/shared/architecture/empire-reference.webp"
+        ]
+      },
+      "suro-collection-saigon": {
+        "title": "Suro Collection Saigon",
+        "images": [
+          "/assets/tools/shared/architecture/suro-reference.webp"
+        ]
+      },
+      "sala-dai-quang-minh": {
+        "title": "Sala Đại Quang Minh",
+        "images": [
+          "/assets/images/articles/sala-dai-quang-minh/02-1103.webp"
+        ]
+      },
+      "thao-dien-green": {
+        "title": "Thảo Điền Green",
+        "images": [
+          "/assets/tools/shared/architecture/tdg-reference.webp"
+        ]
+      },
+      "lancaster-legacy": {
+        "title": "Lancaster Legacy",
+        "images": [
+          "/assets/tools/shared/architecture/legacy-reference.webp"
+        ]
+      },
+      "the-grand-manhattan": {
+        "title": "The Grand Manhattan",
+        "images": [
+          "/assets/tools/shared/architecture/manhattan-reference.webp"
+        ]
+      }
+    },
+    "texture": "/assets/tools/shared/architecture/vung-trung-tam.webp"
+  },
+  "green-paradise": {
+    "materials": [
+      {
+        "groups": [
+          "CH28"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch28-29.webp",
+        "uv": [
+          201,
+          90,
+          237,
+          90,
+          237,
+          147,
+          201,
+          147
+        ]
+      },
+      {
+        "groups": [
+          "CH25"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch25-08.webp",
+        "uv": [
+          218,
+          38,
+          266,
+          38,
+          266,
+          164,
+          218,
+          164
+        ]
+      },
+      {
+        "groups": [
+          "CH34"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch34-16.webp",
+        "uv": [
+          193,
+          73,
+          229,
+          82,
+          230,
+          151,
+          194,
+          156
+        ]
+      },
+      {
+        "groups": [
+          "CH29"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch29-33.webp",
+        "uv": [
+          113,
+          47,
+          162,
+          58,
+          162,
+          143,
+          113,
+          143
+        ]
+      },
+      {
+        "groups": [
+          "CH42"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch42-43.webp",
+        "uv": [
+          146,
+          60,
+          177,
+          60,
+          177,
+          135,
+          146,
+          135
+        ]
+      },
+      {
+        "groups": [
+          "CH26"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch26-12.webp",
+        "uv": [
+          86,
+          48,
+          131,
+          48,
+          131,
+          157,
+          86,
+          157
+        ]
+      },
+      {
+        "groups": [
+          "VT-BT-CH01"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-bt-ch01-10.webp",
+        "uv": [
+          122,
+          65,
+          160,
+          66,
+          160,
+          104,
+          122,
+          104
+        ]
+      },
+      {
+        "groups": [
+          "VT-BT-CH03"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-bt-ch03-22.webp",
+        "uv": [
+          142,
+          72,
+          189,
+          70,
+          189,
+          114,
+          142,
+          114
+        ]
+      },
+      {
+        "groups": [
+          "VT-BT-CH02"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-bt-ch02-23.webp",
+        "uv": [
+          143,
+          85,
+          190,
+          93,
+          190,
+          148,
+          143,
+          148
+        ]
+      },
+      {
+        "groups": [
+          "VT-BT-CH08"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-bt-ch08-15.webp",
+        "uv": [
+          232,
+          62,
+          286,
+          49,
+          286,
+          155,
+          232,
+          154
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH06",
+          "VT-LK-CH06b"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch06-06.webp",
+        "uv": [
+          232,
+          34,
+          283,
+          33,
+          282,
+          160,
+          232,
+          160
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH02"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch02-19.webp",
+        "uv": [
+          229,
+          35,
+          269,
+          36,
+          269,
+          163,
+          229,
+          163
+        ]
+      },
+      {
+        "groups": [
+          "CH24"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch24-07.webp",
+        "uv": [
+          217,
+          48,
+          253,
+          48,
+          253,
+          165,
+          217,
+          165
+        ]
+      },
+      {
+        "groups": [
+          "CH56"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch56-50.webp",
+        "uv": [
+          198,
+          42,
+          247,
+          27,
+          248,
+          152,
+          198,
+          152
+        ]
+      },
+      {
+        "groups": [
+          "CH20"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch20-25.webp",
+        "uv": [
+          221,
+          66,
+          263,
+          60,
+          263,
+          170,
+          221,
+          170
+        ]
+      },
+      {
+        "groups": [
+          "CH21"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch21-26.webp",
+        "uv": [
+          213,
+          55,
+          255,
+          47,
+          255,
+          149,
+          213,
+          149
+        ]
+      },
+      {
+        "groups": [
+          "CH30"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch30-39.webp",
+        "uv": [
+          179,
+          75,
+          235,
+          51,
+          235,
+          160,
+          179,
+          158
+        ]
+      },
+      {
+        "groups": [
+          "CH31"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch31-41.webp",
+        "uv": [
+          106,
+          48,
+          159,
+          59,
+          159,
+          154,
+          106,
+          155
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH03"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch03-21.webp",
+        "uv": [
+          216,
+          39,
+          250,
+          38,
+          250,
+          165,
+          216,
+          165
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH04"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch04-20.webp",
+        "uv": [
+          226,
+          33,
+          282,
+          33,
+          282,
+          159,
+          226,
+          159
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH08"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch08-08.webp",
+        "uv": [
+          134,
+          29,
+          173,
+          43,
+          173,
+          163,
+          134,
+          163
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH07"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch07-32.webp",
+        "uv": [
+          114,
+          48,
+          163,
+          49,
+          163,
+          165,
+          114,
+          165
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH22"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch22-34.webp",
+        "uv": [
+          190,
+          36,
+          254,
+          15,
+          254,
+          162,
+          190,
+          162
+        ]
+      },
+      {
+        "groups": [
+          "VT-BT-CH27"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-bt-ch27-41.webp",
+        "uv": [
+          160,
+          80,
+          204,
+          89,
+          204,
+          154,
+          160,
+          154
+        ]
+      },
+      {
+        "groups": [
+          "VT-BT-CH22"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-bt-ch22-37.webp",
+        "uv": [
+          155,
+          74,
+          205,
+          84,
+          205,
+          150,
+          155,
+          150
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH27"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch27-36.webp",
+        "uv": [
+          87,
+          30,
+          139,
+          32,
+          139,
+          154,
+          87,
+          154
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH31"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch31-44.webp",
+        "uv": [
+          204,
+          56,
+          246,
+          56,
+          246,
+          151,
+          204,
+          151
+        ]
+      },
+      {
+        "groups": [
+          "CH19"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch19-24.webp",
+        "uv": [
+          260,
+          44,
+          308,
+          51,
+          308,
+          150,
+          260,
+          150
+        ]
+      },
+      {
+        "groups": [
+          "CH05"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch05-06.webp",
+        "uv": [
+          171,
+          56,
+          208,
+          56,
+          208,
+          154,
+          171,
+          154
+        ]
+      },
+      {
+        "groups": [
+          "VT-LK-CH01",
+          "VT-LK-CH01b"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vt-lk-ch01-05.webp",
+        "uv": [
+          236,
+          63,
+          273,
+          54,
+          273,
+          161,
+          236,
+          161
+        ]
+      },
+      {
+        "groups": [
+          "CH14"
+        ],
+        "span": 0,
+        "levels": 1,
+        "source": "/assets/tools/green-paradise-sa-ban/mau/vn-ch14-22.webp",
+        "uv": [
+          141,
+          57,
+          166,
+          60,
+          166,
+          142,
+          141,
+          142
+        ]
+      }
+    ],
+    "size": 128,
+    "gallery": [
+      "/assets/tools/green-paradise-sa-ban/phoi-canh.webp",
+      "/assets/images/articles/vinhome-green-paradise/02-722.webp",
+      "/assets/images/articles/vinhome-green-paradise/04-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/green-paradise.webp"
+  },
+  "vung-binh-duong": {
+    "materials": [
+      {
+        "groups": [
+          "norton-park"
+        ],
+        "span": 18,
+        "levels": 7,
+        "source": "/assets/images/articles/norton-park/01-1280.webp",
+        "uv": [
+          64,
+          61,
+          89,
+          70,
+          89,
+          131,
+          64,
+          128
+        ]
+      },
+      {
+        "groups": [
+          "habitat"
+        ],
+        "span": 12,
+        "levels": 7,
+        "source": "/assets/images/articles/habitat/01-1280.webp",
+        "uv": [
+          196,
+          34,
+          224,
+          25,
+          224,
+          94,
+          196,
+          98
+        ]
+      },
+      {
+        "groups": [
+          "setia-edenia"
+        ],
+        "span": 14,
+        "levels": 13,
+        "source": "/assets/images/articles/setia-edenia/01-1280.webp",
+        "uv": [
+          72,
+          57,
+          98,
+          61,
+          98,
+          112,
+          72,
+          112
+        ]
+      },
+      {
+        "groups": [
+          "skysolis"
+        ],
+        "span": 17,
+        "levels": 10,
+        "source": "/assets/images/articles/skysolis/01-1280.webp",
+        "uv": [
+          151,
+          50,
+          186,
+          50,
+          186,
+          105,
+          151,
+          105
+        ]
+      }
+    ],
+    "gallery": [
+      "/assets/images/articles/norton-park/04-1280.webp",
+      "/assets/images/articles/skysolis/06-1280.webp",
+      "/assets/images/articles/setia-edenia/03-1280.webp"
+    ],
+    "texture": "/assets/tools/shared/architecture/vung-binh-duong.webp"
+  },
+  "casa-blanca": {
+    "gallery": [
+      "/assets/images/articles/blanca-city/02-1280.webp",
+      "/assets/images/articles/blanca-city/06-1280.webp"
+    ]
+  }
+}
