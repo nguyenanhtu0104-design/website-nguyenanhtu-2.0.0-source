@@ -57,9 +57,9 @@ def glory():
     M,vl=chung((-252.3,W(-667.2))); rng=np.random.default_rng(3); c=lambda px,py:(-360+px/4.5,W(-780+py/4.5)); q=lambda ps,d=(0,0):orient(Polygon([c(x+d[0],y+d[1]) for x,y in ps]))
     TR=vl('trang','#edf1f0'); XG=vl('xanhGhi','#5e7f82'); KINH=vl('kinh','#294b50',8); LAN=vl('lanCan','#3c5557',1); SAN=vl('sanMai','#c5c2b6'); CO=vl('co','#5b7a3c',6); HANG=vl('hang','#3f5a2a',6); NUOC=vl('nuoc','#35b6cc',3); DA=vl('da','#c4bfb4',4); TOI=vl('toi','#2c3c40'); SHOP=vl('shop','#ffffff',5); CAM=vl('camNhat','#d98a6b'); XAM=vl('xam','#8b9494'); VANG=vl('vang','#d9a441')
     H=3.35; o_cua(M,'oC',3.3,H,TR,KINH,XG,.6,.5,gom=TR); L=o_ban(M,'oB',3.3,H,XG,KINH,TR,LAN,1.1,TR); L.hop(1.5,-.55,.1,.3,1.1,H-.2,TR)
-    d=(90,-85)
+    d=(107,-105); e_=(14,-14)   # anh nghieng (0,278 tay; 0,267 nam) met tren met cao: mai cao 86 m va san de cao 11 m, tra ve vi tri chan
     B=[[(90,245),(185,235),(195,315),(455,315),(490,510),(400,530),(385,405),(135,400)],[(415,590),(505,570),(555,768),(342,852),(358,960),(262,985),(230,830),(446,752)]]
-    de=q([(172,165),(516,66),(688,806),(368,905)]); S=M.p('than'); z0=11.2
+    de=q([(172,165),(516,66),(688,806),(368,905)],e_); S=M.p('than'); z0=11.2
     S.phang(de,z0,DA); de_shop(M,de.buffer(-1.4,join_style=2),0,5,TOI,rng,SHOP,6)
     S.vach(de.buffer(-1.6,join_style=2),5,z0,TOI,.8)
     for k in range(6):                       # nan song ngang trang
@@ -86,10 +86,10 @@ def glory():
     for s in(-1,1): S.hop(*(m+nn*s*2.4),zc+.2,l+2,.1,1.2,LAN,g); S.hop(*(m+nn*s*1.6),zc+.2,l,.9,.7,HANG,g)
     che=ops.unary_union(ths)
     # ho boi, san the thao tren de
-    w=orient(q([(262,400),(300,395),(330,470),(420,540),(400,600),(330,640),(312,630)])).buffer(3).buffer(-1).difference(che.buffer(2)); ho(M,w,z0,TR,NUOC)
-    for k in range(5): S.ong([(*c(300+20*math.cos(t)+k*3,480+34*math.sin(t)),z0+4*abs(math.sin(t*1.0+k*.1))) for t in np.linspace(0,math.pi,7)],.14,TR,4)
-    v=q([(300,165),(505,105),(535,215),(330,232)]).buffer(-3); S.phang(v.difference(che.buffer(1)),z0+.06,vl('sanTT','#4c6b4c')); S.phang(q([(430,125),(505,105),(530,205),(460,215)]).buffer(-3).difference(che),z0+.08,CAM)
-    t=q([(560,700),(650,670),(680,790),(590,815)]).buffer(-3).difference(che.buffer(2)); S.phang(t,z0+.06,CO)
+    w=orient(q([(262,400),(300,395),(330,470),(420,540),(400,600),(330,640),(312,630)],e_)).buffer(3).buffer(-1).difference(che.buffer(2)); ho(M,w,z0,TR,NUOC)
+    for k in range(5): S.ong([(*c(314+20*math.cos(t)+k*3,466+34*math.sin(t)),z0+4*abs(math.sin(t*1.0+k*.1))) for t in np.linspace(0,math.pi,7)],.14,TR,4)
+    v=q([(300,165),(505,105),(535,215),(330,232)],e_).buffer(-3); S.phang(v.difference(che.buffer(1)),z0+.06,vl('sanTT','#4c6b4c')); S.phang(q([(430,125),(505,105),(530,205),(460,215)],e_).buffer(-3).difference(che),z0+.08,CAM)
+    t=q([(560,700),(650,670),(680,790),(590,815)],e_).buffer(-3).difference(che.buffer(2)); S.phang(t,z0+.06,CO)
     vt=de.buffer(-2).difference(che.buffer(2)).difference(w.buffer(2)).difference(v); rai_cay(M,vt,46,rng,(3,5.5),z0)
     for k in range(12): p=w.exterior.interpolate(k/12,normalized=True) if w.geom_type=='Polygon' else w.geoms[0].exterior.interpolate(k/12,normalized=True); M.dat('du',p.x,p.y,z0,k,1,128)
     # tuong nuoc mat tay

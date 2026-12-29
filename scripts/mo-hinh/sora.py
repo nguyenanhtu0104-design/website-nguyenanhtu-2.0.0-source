@@ -3,6 +3,9 @@ Cach dung: python3 sora.py sora|sc tep.bin"""
 from nha import *
 import sys
 AI,ra=sys.argv[1:3]; c=lambda px,py,d=0:(-635+(px+d)*.2,W(1875+py*.2)); q=lambda ps,d=0:orient(Polygon([c(x,y,d) for x,y in ps]))
+NG=.378                                         # anh ve tinh nghieng: diem cao z bi day ve tay NG*z met, cong lai de ra vi tri chan
+v8=lambda ps,ox,oy,z:orient(Polygon([(ox+x/8+NG*z,W(oy+y/8)) for x,y in ps]))   # diem do tren anh phong 8 px/m, goc (ox,oy), o cao do z
+DE=22.5                                         # san de cao 12 m: dich 4,5 m
 def sora():
     M=MoHinh((-475,W(1925))); caycoi(M); vl=M.vl; rng=np.random.default_rng(3); S=M.p('than'); H=3.35
     TR=vl('trang','#eef0ee'); XN=vl('xamNhat','#cfd3d3'); XA=vl('xamXanh','#8f9ca3'); KINH=vl('kinh','#43586a',8); LAN=vl('lanCan','#6d7d86',1); SAN=vl('sanMai','#b3a893'); CO=vl('co','#64833f',6); HANG=vl('hang','#56782f',6); NUOC=vl('nuoc','#2aa5c0',3); DA=vl('da','#c6bfb2',4); SHOP=vl('shop','#ffffff',5); TOI=vl('toi','#394349'); KEM=vl('kem','#ded7c9'); BE=vl('be','#c5bba9'); NAUD=vl('nauDam','#5a5048'); VANG=vl('vang','#c9a566'); CAM=vl('cam','#d9762f'); XTT=vl('sanXanh','#3f78b5')
@@ -17,19 +20,20 @@ def sora():
     def lam_ngang(p,z0,z1,m=6):
         S.vach(p.buffer(-.6,join_style=2),z0,z1,TOI,.8)
         for k in range(m): z=z0+(z1-z0)*k/m; v=p.buffer(.45+.35*math.sin(k*1.3),join_style=2); S.vach(v,z,z+(z1-z0)/m*.55,TR); w=v.difference(p.buffer(-.6,join_style=2)); S.phang(w,z+(z1-z0)/m*.55,TR); S.phang(w,z,TR,.6)
-    def toa(ps,z0,n,d,xanh=.45):
-        p=q(ps,d); body=p.buffer(-1.4,join_style=2)
-        thap(M,body,z0,n,H,lambda i,k,nk,f,N,a:'oG' if k in(0,nk-1) or f>=N-2 else 'oB' if ((k+1)//2+i)%2 else 'oC',3.3,SAN,TR,vien_cao=1.2,goc=TR); z=z0+n*H; vien_song(body,z+3.2); r=body.minimum_rotated_rectangle; tum(M,body,z,XN,.34,3.4); return body
+    def toa(ps,ox,oy,z0,n):
+        p=v8(ps,ox,oy,z0+n*H+2.4); body=p.buffer(-1.4,join_style=2)
+        thap(M,body,z0,n,H,lambda i,k,nk,f,N,a:'oG' if k in(0,nk-1) or f>=N-2 else 'oB' if ((k+1)//2+i)%2 else 'oC',3.3,SAN,TR,vien_cao=1.2,goc=TR); z=z0+n*H; vien_song(body,z+1.6); r=body.minimum_rotated_rectangle; tum(M,body,z,XN,.34,3.4); return body
     # --- SORA I
-    de1=q([(300,650),(480,535),(760,730),(605,962),(400,884),(262,908),(235,862)]); z=11.2
+    de1=q([(300,650),(480,535),(760,730),(605,962),(400,884),(262,908),(235,862)],DE); z=11.2
     de_shop(M,de1.buffer(-2,join_style=2),0,4.8,TOI,rng,SHOP,6); S.phang(de1,z,DA); lam_ngang(de1,5,z,5); S.vach(de1.buffer(.5,join_style=2),z-.2,z+1,TR)
-    t1=toa([(120,715),(255,700),(280,845),(135,865)],z,21,140); t2=toa([(515,670),(615,740),(465,940),(370,875)],z,22,140); che=t1.union(t2)
-    ho1=q([(400,690),(480,640),(505,665),(425,745)]).buffer(1).difference(che.buffer(2)); ho(M,ho1,z+.05,TR,NUOC); v=de1.buffer(-1.5).difference(che.buffer(1.5)).difference(ho1.buffer(1.5)); S.phang(v,z+.05,CO); rai_cay(M,v,40,rng,(3,5.5),z)
+    t1=toa([(88,297),(325,270),(345,330),(378,520),(125,550)],-625,1980,z,20); t2=toa([(740,217),(800,245),(905,330),(680,660),(650,675),(500,570),(590,420),(650,300)],-625,1980,z,22); che=t1.union(t2)
+    ho1=q([(400,690),(480,640),(505,665),(425,745)],DE).buffer(1).difference(che.buffer(2)); ho(M,ho1,z+.05,TR,NUOC); v=de1.buffer(-1.5).difference(che.buffer(1.5)).difference(ho1.buffer(1.5)); S.phang(v,z+.05,CO); rai_cay(M,v,40,rng,(3,5.5),z)
     # --- SORA II
-    de2=q([(650,85),(745,100),(772,215),(1000,285),(1045,330),(955,450),(835,622),(770,625),(520,428),(500,360),(620,300),(625,130)])
+    de2=q([(650,85),(745,100),(772,215),(1000,285),(1045,330),(955,450),(835,622),(770,625),(520,428),(500,360),(620,300),(625,130)],DE)
     de_shop(M,de2.buffer(-2,join_style=2),0,4.8,TOI,rng,SHOP,6); S.phang(de2,z,DA); lam_ngang(de2,5,z,5); S.vach(de2.buffer(.5,join_style=2),z-.2,z+1,TR)
-    a=toa([(510,135),(550,88),(600,98),(606,200),(610,335),(585,400),(390,420),(347,367),(365,322),(490,300),(484,165)],z,22,145); b=toa([(680,336),(880,298),(900,330),(866,385),(722,420),(728,520),(745,560),(720,610),(680,622),(647,585),(622,440),(652,372)],z,22,145); che=a.union(b)
-    ho2=q([(735,440),(770,455),(790,525),(775,585),(745,560),(728,490)],-10).buffer(1).difference(che.buffer(1.5)); ho(M,ho2,z+.05,TR,NUOC); v=de2.buffer(-1.5).difference(che.buffer(1.5)).difference(ho2.buffer(1.5)); S.phang(v,z+.05,CO); rai_cay(M,v,46,rng,(3,5.5),z)
+    a=toa([(462,175),(520,168),(562,205),(568,330),(555,560),(545,660),(490,690),(215,712),(147,640),(158,590),(197,547),(300,532),(398,512),(378,410),(378,340),(360,300),(385,262),(420,255),(420,215)],-585,1870,z,22)
+    b=toa([(155,168),(310,145),(475,112),(520,145),(522,180),(470,280),(300,300),(235,318),(225,360),(235,450),(245,490),(290,520),(215,635),(165,645),(112,610),(92,480),(65,320),(110,260),(110,235)],-520,1920,z,22); che=a.union(b)
+    ho2=q([(735,440),(770,455),(790,525),(775,585),(745,560),(728,490)],DE-10).buffer(1).difference(che.buffer(1.5)); ho(M,ho2,z+.05,TR,NUOC); v=de2.buffer(-1.5).difference(che.buffer(1.5)).difference(ho2.buffer(1.5)); S.phang(v,z+.05,CO); rai_cay(M,v,46,rng,(3,5.5),z)
     for p,m in((de1,1),(de2,2)):                 # xanh phu mat de
         for A,B,d,g in canh(p,14):
             nx,ny=math.sin(g),-math.cos(g); S.hop((A[0]+B[0])/2+nx*.9,(A[1]+B[1])/2+ny*.9,z-.9,d*.55,.8,1.4,HANG,g); [M.dat('buiCay',A[0]+(B[0]-A[0])*t+nx*.8,A[1]+(B[1]-A[1])*t+ny*.8,z-.2,t*9,1.8) for t in np.linspace(.2,.8,int(d/6))]

@@ -23,7 +23,8 @@ def haruka():
     for x in(-.5,.5): L.dinh([(x,-.36,h*3.9),(x,.06,h*3.9+1.9),(x,.3,h*3.9+.4)],TR,.9); L.i+=[L.n-3,L.n-2,L.n-1]
     L=M.p('hP'); khung(L,4,TR); L.hop(0,.1,h*3.92,1,.76,.9,TR); L.hop(-.2,.1,h*3.92+.9,.4,.4,1.2,SAN); L.hop(.28,-.42,h*3,.34,.1,.8,HANG)
     L=M.p('hR'); khung(L,4,BE); L.hop(0,.1,h*3.92,.92,.7,.4,TR); L.hop(-.38,0,h*3.92,.05,.8,1.1,TR); L.hop(.38,0,h*3.92,.05,.8,1.1,TR); L.hop(0,.1,h*3.92+.4,.5,.4,.5,XAM)
-    c=lambda px,py:(-700+px/2,-800+py/2); N=M.p('nen'); nha_=[]; kt=[]
+    # +3,7 / -3,5 m: tru do nghieng cua anh ve tinh o cao mai 13,4 m
+    c=lambda px,py:(-700+px/2+3.7,-800+py/2-3.5); N=M.p('nen'); nha_=[]; kt=[]
     def day(ten,a,b,rong,sau,n=None,lat=False):
         A,B=c(*a),c(*b); L=math.hypot(B[0]-A[0],B[1]-A[1]); n=n or max(1,round(L/rong)); g=math.atan2(-(B[1]-A[1]),B[0]-A[0])
         for k in range(n): t=(k+.5)/n; M.dat(ten,A[0]+(B[0]-A[0])*t,W(A[1]+(B[1]-A[1])*t),.06,g+(math.pi if lat else 0),(L/n*.995,sau,1))

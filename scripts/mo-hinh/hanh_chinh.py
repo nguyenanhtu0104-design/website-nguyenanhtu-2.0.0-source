@@ -11,6 +11,7 @@ thap(M,de,0,1,12,lambda *a:'oDe',5.4,SAN,KEMN,vien_cao=1)
 S.phang(R(-104,58,104,66),12.1,CO); 
 for k in range(8): S.hop(*T(-92+k*26.3,46),12,5,5,1.6,TOI,g); S.hop(*T(-92+k*26.3,46),13.6,5.4,5.4,.3,KEMN,g)
 o_kinh(M,'oK',3.5,H,KINH,KD)
+T0,T=T,truc(-175,898.75,XO)                      # thap: mai do tren anh 139,5 x 38,3 m, tru do nghieng 0,33 m moi met cao
 for s in(-1,1):
     p=R(*sorted((s*24.5,s*66)),-17,17) if 0 else Polygon([T(s*24.5,-17),T(s*66,-17),T(s*66,17),T(s*24.5,17)]); p=orient(p)
     thap(M,p,12,18,H,lambda *a:'oK',3.5,SAN,KD,vien_cao=.6)
@@ -22,15 +23,18 @@ for s in(-1,1):
         for v in(-14.5,14.5): S.hop(*T(s*(29+k*7),v),84,1.3,1.3,9,KEM,g)
 # khoi noi hai thap, sanh
 cau=R(-25,-10,25,10); thap(M,cau,44,8,H,lambda i,k,n,f,F,a:'oK' if n>8 else None,3.5,SAN,KD,vien_cao=.6); S.phang(cau,44,KD,.6)
+T_,T=T,T0
 S.hop(*T(0,-24),0,34,9,15,TRANG,g); S.hop(*T(0,-28.8),0,25,1,11,SHOP,g); S.hop(*T(0,-31),11.4,38,15,1.5,TRANG,g,day=True)
 for u in(-17,17): S.hop(*T(u,-37),0,1.6,1.6,11.4,TRANG,g)
 # mai lon mau kem, hai dau vat
-m0=R(-72,-19.5,72,19.5); m1=R(-77,-23,77,23)
+T=T_
+m0=R(-67,-17.3,67,17.3); m1=R(-69.75,-19.15,69.75,19.15)
 S.phang(m0,92.6,KEM,.55); a=np.array(orient(m0).exterior.coords); b=np.array(orient(m1).exterior.coords)
 S.luoi([np.c_[a,np.full(5,92.6)],np.c_[b,np.full(5,95.4)],np.c_[b,np.full(5,97.2)]],KEM); S.phang(m1,97.2,KEMN)
 S.phang(R(-8,-9,8,9),97.25,TOI,.6); S.phang(Point(T(46,2)).buffer(11,32).difference(Point(T(46,2)).buffer(10.4,32)),97.28,TRANG); 
-for u in(-70,70): 
-    for k in range(14): S.hop(*T(u+np.sign(u)*3,-20+k*3),97.2,4,.5,.5,TOI,g)
+for u in(-63.5,63.5): 
+    for k in range(14): S.hop(*T(u+np.sign(u)*3,-17+k*2.6),97.2,4,.5,.5,TOI,g)
+T=T0
 # san truoc: bac cap, bon hoa, cot co
 for k in range(8): S.hop(*T(0,-42-k*1.3),0,30,1.35,2.4-.3*k,DA,g)
 for s in(-1,1):

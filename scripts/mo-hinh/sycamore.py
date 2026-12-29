@@ -1,52 +1,23 @@
-"""Sycamore: ba cum cao tang doc Hung Vuong, Orchard Collection, The Orchard va Orchard Mansion.
+"""Sycamore: Orchard Hill (Orchard Heights, Orchard Grand co tep rieng), Orchard Collection, The Orchard va Orchard Mansion.
 Hinh khoi theo phoi canh va tong mat bang cua chu dau tu, khop duong noi khu tren anh ve tinh.
 Cach dung: python3 sycamore.py cao|oc|thap tep.bin"""
 from nha import *
 import sys,os
-HERE=os.path.dirname(os.path.abspath(__file__)); AI=sys.argv[1]; ra=sys.argv[2]; XO=53.1; g0=rad(XO)
+HERE=os.path.dirname(os.path.abspath(__file__)); AI=sys.argv[1]; ra=sys.argv[2]; XO=52.9; g0=rad(XO)
 def mo(tam): M=MoHinh(tam); caycoi(M); return M,M.vl
 def cao():
-    M,vl=mo((-645,W(1897))); rng=np.random.default_rng(3); H=3.3
+    M,vl=mo((-647,W(1893))); rng=np.random.default_rng(3); H=3.3
     XT=vl('xamTrang','#d8d3c9'); DO=vl('doDat','#a5492e'); KINH=vl('kinh','#37454e',8); KS=vl('kinhSang','#b9c2c3',8); XAM=vl('xam','#8b8883'); XD=vl('xamDam','#4b4a49'); KEM=vl('kem','#e4dcc8'); XANH=vl('xanhLa','#8fa04a'); LAN=vl('lanCan','#5b666a',1); NAU=vl('nau','#4c3d36'); NAUS=vl('nauSang','#7d6456'); DONG=vl('dong','#b8623a'); SAN=vl('sanMai','#a19c92'); HANG=vl('hang','#3f5a2a',6); CO=vl('co','#5b7a3c',6); NUOC=vl('nuoc','#1fa3b8',3); DA=vl('da','#c3bbad',4); SHOP=vl('shop','#ffffff',5); GO=vl('go','#a9794f',7); TRANG=vl('trang','#f0ece2')
     S=M.p('than'); de_all=[]
     # mo-dun
-    o_cua(M,'hTrang',3.3,H,XT,KINH,XT,.7,.35,H-.35,gom=TRANG); o_cua(M,'hXam',3.3,H,XAM,KS,XT,.6,gom=XT); L=o_ban(M,'hCay',3.6,H,DO,KINH,XT,LAN,1.6,None,HANG); o_cua(M,'hDo',3.3,H,DO,KINH,DO,.42)
     o_cua(M,'iKem',3.3,H,KEM,KINH,TRANG,.58,gom=TRANG); o_ban(M,'iBan',3.3,H,XAM,KINH,KEM,LAN,1.3,KEM); L=o_ban(M,'iXanh',3.3,H,XANH,KINH,KEM,LAN,1.3,XANH); o_cua(M,'iTim',3.3,H,XD,KINH,XAM,.6)
-    o_cua(M,'gDam',3.3,H,NAU,KINH,NAUS,.62,gom=NAUS); o_cua(M,'gSang',3.3,H,NAUS,KS,XT,.55,gom=NAU); o_ban(M,'gBan',3.3,H,NAU,KINH,NAUS,LAN,1.2,NAUS)
     def khu(x,y,L,B): # L doc duong, B sau; v duong = phia tay bac (duong noi khu)
         T=truc(x,y,XO); return T,lambda a,b,c,d:orient(Polygon([T(a,b),T(c,b),T(c,d),T(a,d)]))
     def nen(T,R,L,B,de):
         lo=R(-L/2,-B/2,L/2,B/2); S.phang(lo.difference(de),.1,DA); hang_cay(M,[T(-L/2+3,B/2-1.5),T(L/2-3,B/2-1.5)],9,rng,(5,7)); de_all.append(lo)
         for k in range(16): M.dat('nguoi',*T(rng.uniform(-L/2,L/2),-B/2+rng.uniform(0,3)),.12,k,1,int(rng.integers(1,9)))
-    # === Orchard Heights: chu U mo ra Hung Vuong, ho boi 50 m tren de
-    T,R=khu(-755,2044.5,0,0); de=R(-49,-23,49,23); z0=11; nen(T,R,128,54,de)
-    de_shop(M,de,0,z0,DO,rng,SHOP,6,DA,TRANG,TRANG)
-    for k in range(3): S.vach(de.buffer(1.1-.25*k,join_style=2),4.8+k*2.6,5.3+k*2.6,TRANG if k%2 else DO); S.vach(de.buffer(.9,join_style=2),5.3+k*2.6,6.2+k*2.6,HANG)
-    canhL,canhR=R(-48,-13.5,-31.5,22),R(31.5,-13.5,48,22); giua=R(-20.5,2,20.5,22); b1,b2=R(-31.5,3.5,-20.5,20),R(20.5,3.5,31.5,20)
-    tat=ops.unary_union([canhL,canhR,giua,b1,b2])
-    def ch(i,k,n,f,N,a):
-        w=(a-XO)%360
-        if 250<w<290: return 'hTrang'
-        if n>9 and k in(n//2-1,n//2) : return ['hDo']
-        return 'hCay' if (f%4==0 and k%2==0) else 'hDo' if k in(0,n-1) else 'hTrang' if k%3 else 'hXam'
-    for p,n in((canhL,24),(canhR,24),(giua,20),(b1,18),(b2,18)):
-        thap(M,p,z0,n,H,(lambda i,k,nk,f,N,a:'hDo' if nk>8 and k in(3,nk-4) else 'hXam' if k%2 else 'hTrang') if p in(giua,b1,b2) else ch,3.3,SAN,DO,che=tat.buffer(-.3),vien_cao=1.5,goc=DO)
-        zt=z0+n*H; tum(M,p,zt,XT,.4,3); b=p.buffer(-1.5); rai_cay(M,b,int(b.area/22),rng,(2.5,4.5),zt)
-    for p,n in((canhL,24),(canhR,24),(giua,20)):          # vom dat nung tren mai
-        zt=z0+n*H+1.4; x0,y0=-1,1
-        for A,B,d,a in canh(p,14):
-            m=max(2,int(d/7)); 
-            for k in range(m):
-                c=(k+.5)*d/m; G=[]
-                for t in np.linspace(0,math.pi,9): e=c-math.cos(t)*2.9; zc=zt+3.6*math.sin(t)**.7; G.append([(A[0]+math.cos(a)*e,A[1]+math.sin(a)*e,zc),(A[0]+math.cos(a)*e,A[1]+math.sin(a)*e,zt+5)])
-                S.luoi(G,DO); P0=(A[0]+math.cos(a)*c,A[1]+math.sin(a)*c); S.hop(*P0,zt+4.9,d/m,.7,.6,DO,a,day=True); [S.hop(P0[0]+math.cos(a)*e,P0[1]+math.sin(a)*e,zt,.7,.7,5,DO,a) for e in(-d/m/2+.3,d/m/2-.3)]
-    for s in(-1,1):                                         # ban cong vuon o hai dau hoi
-        for f in range(0,24,4):
-            for v in(-6,4,14): S.hop(*T(s*49.6,v),z0+f*H+1,3.4,6.5,.35,TRANG,g0,day=True); S.hop(*T(s*50.9,v),z0+f*H+1.3,.6,6.2,.8,HANG,g0); M.dat('cay',*T(s*50.2,v),z0+f*H+1.3,f+v,rng.uniform(5,7))
-    w=orient(Polygon([T(*q) for q in((-24,-7),(-26,0),(24,0),(26,-6),(20,-10),(6,-9),(-8,-10.5),(-18,-10))])).buffer(1.5); ho(M,w,z0+.05,TRANG,NUOC)
-    v=de.buffer(-1.5).difference(tat.buffer(1)).difference(w.buffer(1.5)); S.phang(v,z0+.04,CO); rai_cay(M,v,60,rng,(3,6),z0); [M.dat('du',*T(-22+k*5,-12.3),z0,k,1,1 if k%2 else 128) for k in range(9)]
     # === Orchard Hill: hai toa kem, diem xanh la, san ho giua
-    T,R=khu(-642,1897.5,0,0); de=R(-80,-22,80,23); nen(T,R,182,54,de); z0=11
+    T,R=khu(-647.4,1893.2,0,0); de=R(-80,-22,80,23); nen(T,R,182,54,de); z0=11
     de_shop(M,de,0,5,NAUS,rng,SHOP,6); 
     for A,B,d,a in canh(de.buffer(-.3,join_style=2)):
         n=int(d/1.5); S.tu((*A,5),(*B,5),(*B,z0),(*A,z0),XD,.8); [S.hop(A[0]+math.cos(a)*(k+.5)*d/n,A[1]+math.sin(a)*(k+.5)*d/n,5.4,.28,.5,z0-6,GO if k%7<4 else XAM,a) for k in range(n)]
@@ -62,19 +33,6 @@ def cao():
         thap(M,p,z0,n,H,ch,3.3,SAN,KEM,vien_cao=1.6,goc=KEM); zt=z0+n*H; tum(M,affinity.scale(p,.8,.6),zt,XT,.35,3.6)
         for a,b in((28,-14),(66,-14),(39,15),(65,15)): S.hop(*T(s*a,b),zt+.2,13,9,3.4,KEM,g0); S.hop(*T(s*a,b),zt+3.6,14.5,10.5,.4,TRANG,g0,day=True)
     t2=ops.unary_union(tat); w=R(-17,-17,17,-4).buffer(-2).buffer(2); ho(M,w,z0+.05,TRANG,NUOC); v=de.buffer(-1).difference(t2.buffer(1.2)).difference(w.buffer(1.2)); S.phang(v,z0+.04,CO); rai_cay(M,v,70,rng,(3,6),z0)
-    # === Orchard Grand: hai toa nau, vien dong
-    T,R=khu(-546,1744.5,0,0); de=R(-52,-22,52,23); nen(T,R,116,54,de); z0=12
-    de_shop(M,de,0,z0,NAU,rng,SHOP,5.5,DA,DONG,DONG)
-    for A,B,d,a in canh(de): n=int(d/2.2); [S.hop(A[0]+math.cos(a)*(k+.5)*d/n+math.sin(a)*.2,A[1]+math.sin(a)*(k+.5)*d/n-math.cos(a)*.2,5.6,.35,.5,z0-6,DONG if k%5==0 else NAUS,a) for k in range(n)]
-    tat=[]
-    for s in(-1,1):
-        q=lambda a,b,c,d:R(*((s*a,b,s*c,d) if s>0 else (s*c,b,s*a,d))); p=orient(ops.unary_union([q(12,-8,50,9),q(32,-20,50,9),q(12,-3,28,21)])); tat.append(p); n=23
-        thap(M,p,z0,n,H,lambda i,k,nk,f,N,a:('gBan' if (k+i)%3==1 else 'gDam') if f<9+(i%3)*2 else('gBan' if (k+i)%3==1 else 'gSang' if k%2 else 'gDam'),3.3,SAN,NAU,vien_cao=2.8,goc=NAUS); zt=z0+n*H; tum(M,p,zt,NAUS,.35,3.8)
-        for A,B,d,a in canh(p,7):
-            nx,ny=math.sin(a),-math.cos(a); z1=z0+(11 if d>15 else 8)*H; S.hop((A[0]+B[0])/2+nx*.7,(A[1]+B[1])/2+ny*.7,z1,d+.8,1.2,.7,DONG,a,day=True)
-            for t in(0,d): S.hop(A[0]+math.cos(a)*t+nx*.5,A[1]+math.sin(a)*t+ny*.5,z0,.6,.8,z1-z0,DONG,a)
-            for t in np.arange(0,d,3.3): S.hop(A[0]+math.cos(a)*t+nx*.05,A[1]+math.sin(a)*t+ny*.05,zt,.35,.35,2.8,NAUS,a)
-    t2=ops.unary_union(tat); w=R(-10,-18,28,-10).difference(t2.buffer(2)).buffer(-1).buffer(1); ho(M,w,z0+.05,TRANG,NUOC); v=de.buffer(-1).difference(t2.buffer(1.2)).difference(w.buffer(1)); S.phang(v,z0+.04,CO); rai_cay(M,v,50,rng,(3,5.5),z0)
     return M
 def oc():
     """Orchard Collection: hai dai cong om vuon ho, theo mat bang trong tai lieu gioi thieu"""

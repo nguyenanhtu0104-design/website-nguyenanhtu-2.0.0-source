@@ -1,5 +1,14 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.167.0 · 29/12/2026 · Thành phố mới Bình Dương: dựng theo bản vẽ, đặt đúng vị trí
+
+- **Tú giao:** kiến trúc theo phối cảnh thật chi tiết, đúng vị trí và khoảng cách các tòa; làm mọi dự án đủ dữ liệu.
+- **Orchard Grand:** dựng lại từ mặt bằng từng tầng của chủ đầu tư. Tường, cửa sổ, ban công, sân trên không tầng 13 và 14, penthouse, sân tiện ích tầng 4 đặt đúng chỗ; viền đồng, khung nâu, khối đế dây leo và màn đất nung theo phối cảnh.
+- **Orchard Heights:** dựng lại từ mặt bằng tầng điển hình và tiện ích tầng 4; vòm mái, vườn trên không 4 tầng một lần, khối đế theo phối cảnh chính diện.
+- **Sửa vị trí:** WTC Tower (dựng lại đúng khối), WTC EXPO, tháp đôi hành chính, SORA gardens I và II, The Glory, Haruka, Orchard Hill. Nguyên nhân cũ là chưa trừ hết độ nghiêng của ảnh vệ tinh. Khối nhận chạm dời theo.
+- **Bộ dựng:** thêm `banve.py`, dựng tháp thẳng từ mặt bằng tầng.
+- Chưa sửa: SORA III, The Ten, Orchard Hill chưa có mặt bằng có tỷ lệ nên vị trí tháp trong lô vẫn là ước tính.
+
 ## 2.166.0 · 29/12/2026 · Maps: lớp Kinh tế tầm thấp TP.HCM
 
 - **Tú giao:** đưa sơ đồ vùng kinh tế tầm thấp vào Maps, có nút mở và ghi chú.
