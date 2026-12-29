@@ -1,5 +1,5 @@
 """Nam Mekong Grand Plaza: khoi theo mat bang tang, mat dung theo phoi canh va bang mau cua chu dau tu."""
-from bo import *
+from banve import *
 import sys
 import os
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../assets/tools/nam-mekong/'); J=lambda f:json.load(open(R+f)); W=lambda y:540-y
@@ -7,84 +7,65 @@ ct=J('chan-thap.json'); M=MoHinh((478,265)); vl=M.vl; caycoi(M); rng=np.random.d
 KEM=vl('kem','#d9bb97'); NAU=vl('nau','#97765f'); NAUD=vl('nauDam','#6f5446'); HONG=vl('hong','#d6aa8b'); TOI=vl('toi','#241d1a'); KINH=vl('kinh','#2c3a40',8); REM=vl('rem','#cfc6b8',8); TRANG=vl('trang','#ece7dd'); LAN=vl('lanCan','#5e8287',1); KLT=vl('kinhTrang','#d5dbdc',1); CO=vl('hang','#3f5a2a',6); DA=vl('da','#a3a099',4); DAD=vl('daDam','#5b5a5a',4); SAN=vl('sanMai','#8a857c'); NUOC=vl('nuoc','#1c9db0',3); TIM=vl('hongSan','#c886b0'); SHOP=vl('shop','#ffffff',5); DEN=vl('bienDen','#17130f'); VANG=vl('mai','#c58a3e'); COI=vl('co','#58743a',6); GO=vl('go','#a9794f',7)
 H=3.6; Z=lambda f:10+(f-3)*H
 # ---- mo-dun mat dung: rong 3.3, cao 3.6, mat ngoai o y=0, huong ra ngoai la -y
-def oN():
-    L=M.p('oNau'); 
-    L.tu((-1.05,.55,0),(.1,.55,0),(.1,.55,H),(-1.05,.55,H),TOI,.6)               # lo gia lui
-    L.tu((-.95,.5,.1),(.0,.5,.1),(.0,.5,2.5),(-.95,.5,2.5),KINH,.8)
-    L.hop(-.48,.2,0,1.16,.75,.16,NAU,ao=.8); L.hop(-.48,-.1,.16,1.12,.05,.95,LAN); L.hop(-.5,-.12,1.1,1.14,.09,.06,NAUD)
-    L.tu((.28,.0,0),(1.46,.0,0),(1.46,.0,H),(.28,.0,H),NAUD,.95)
-    L.tu((.42,-.03,.75),(1.3,-.03,.75),(1.3,-.03,2.75),(.42,-.03,2.75),REM); L.hop(.86,-.03,.6,1.04,.2,.12,NAU)
-    return L
-oN(); L=M.p('oNauCay',vua=1); L.hop(-.5,-.25,0,1.25,.5,.75,NAUD); L.hop(-.5,-.3,.7,1.2,.6,.45,CO)
-L=M.p('cotNau'); L.hop(0,.0,0,.44,1.0,1,NAU); L=M.p('cotManh'); L.hop(0,.05,0,.22,.62,1,NAU)
-L=M.p('oKem'); L.tu((-1.65,0,0),(1.65,0,0),(1.65,0,H),(-1.65,0,H),KEM); L.tu((-.75,-.02,0),(-.02,-.02,0),(-.02,-.02,H),(-.75,-.02,H),NAU,.95); L.tu((.0,-.04,.55),(.78,-.04,.55),(.78,-.04,2.85),(.0,-.04,2.85),KINH); L.hop(.4,-.1,.35,.95,.3,.2,HONG); L.hop(-.4,-.03,1.4,.6,.06,1.2,REM)
-L=M.p('oKemCay',vua=1); L.hop(.4,-.32,0,.9,.55,.5,HONG); L.hop(.4,-.32,.5,.85,.55,.45,CO)
-L=M.p('oBan'); L.tu((-1.65,.1,0),(1.65,.1,0),(1.65,.1,H),(-1.65,.1,H),NAUD,.65); L.tu((-1.3,.07,.12),(1.2,.07,.12),(1.2,.07,2.7),(-1.3,.07,2.7),KINH,.85)
-L.hop(0,-.75,-.2,3.3,1.7,.62,TRANG,day=True); L.hop(0,-1.55,.42,3.3,.05,.62,LAN); L.hop(0,-1.55,1.02,3.3,.09,.06,TRANG)
-L=M.p('oBanCay',vua=1); L.hop(0,-1.35,.4,2.6,.6,.85,CO); L.hop(.3,-1.66,.05,1.7,.16,.9,CO)
-L=M.p('oKinh'); L.tu((-1.65,-.05,0),(1.65,-.05,0),(1.65,-.05,H),(-1.65,-.05,H),KLT); L.hop(0,-.1,0,3.3,.2,.3,KEM)
-def bo_mat(khung,B,kieu):
+mo_cua(M,'cs',.65,2.75,KINH,HONG); mo_cua(M,'csNho',1.3,2.4,KINH,HONG,False)
+L=M.p('cs'); L.hop(0,-.08,.38,1.12,.24,.22,HONG); L.tu((-.12,-.07,.7),(.2,-.07,.7),(.2,-.07,2.7),(-.12,-.07,2.7),REM)
+L=M.p('ban'); L.tu((-.5,0,0),(.5,0,0),(.5,0,H),(-.5,0,H),TOI,.8); L.tu((-.42,-.03,.1),(.3,-.03,.1),(.3,-.03,2.65),(-.42,-.03,2.65),KINH); L.hop(0,-.5,-.12,1,1,.2,NAU,day=True); L.hop(0,-.96,.08,1,.05,1.0,LAN); L.hop(0,-.97,1.08,1,.08,.07,NAUD)
+L=M.p('banT'); L.tu((-.5,0,0),(.5,0,0),(.5,0,H),(-.5,0,H),NAUD,.7); L.tu((-.45,-.03,.1),(.42,-.03,.1),(.42,-.03,2.7),(-.45,-.03,2.7),KINH); L.hop(0,-.56,-.2,1.02,1.16,.55,TRANG,day=True); L.hop(0,-1.1,.35,1.02,.05,.7,LAN); L.hop(0,-1.1,1.05,1.02,.08,.06,TRANG)
+L=M.p('cayBan',vua=1); L.hop(0,0,0,1,.5,.75,CO); L.hop(.1,-.28,-.45,.7,.14,.7,CO)
+def bo_mat(khung,B,kieu,loi):
+    """khung: g1|g2; B: o giat cap (x0,y0,x1,y1,tang cuoi); loi: o loi thang (px,tang cuoi). Duong bao va cua doc tu mat bang tang dien hinh (nmk-tang.json)."""
     t,r,c,xo=ct['khoi'][khung]['tam'],ct['khoi'][khung]['rong'],ct['khoi'][khung]['cao'],rad(ct['khoi'][khung]['xoay'])
     tr=lambda x,y:(t[0]+(x-.5)*r*math.cos(xo)-(.5-y)*c*math.sin(xo),W(t[1])+(x-.5)*r*math.sin(xo)+(.5-y)*c*math.cos(xo))
-    S=M.p('than'); cao=lambda x,y:max([b[4] for b in B if b[0]<x<b[2] and b[1]<y<b[3]] or [0])
-    for bi,(x0,y0,x1,y1,F) in enumerate(B):
-        poly=Polygon([tr(x0,y1),tr(x1,y1),tr(x1,y0),tr(x0,y0)])
-        S.phang(poly,Z(F+1)+.02,SAN,.9)
-        for ca in range(4):   # 0 nam,1 dong,2 bac,3 tay
-            ngang=ca%2==0; a0,a1=(x0,x1) if ngang else (y0,y1); co={0:y1,1:x1,2:y0,3:x0}[ca]; dv=(.4/c if ngang else .4/r)*(1 if ca<2 else -1)
-            cut=sorted({a0,a1,*(q for b in B for q in((b[0],b[2]) if ngang else (b[1],b[3])) if a0<q<a1)}); sp=[]
-            for p,q in zip(cut,cut[1:]):
-                m=(p+q)/2; h=cao(m,co+dv) if ngang else cao(co+dv,m)
-                if sp and sp[-1][2]==h: sp[-1][1]=q
-                else: sp.append([p,q,h])
-            for p,q,h in sp:
-                if h>=F: continue
-                f0=max(3,h+1); A,Bq=(tr(p,co),tr(q,co)) if ngang else (tr(co,p),tr(co,q))
-                if ca in(1,2): A,Bq=Bq,A
-                if ca==1: pass
-                dx,dy=Bq[0]-A[0],Bq[1]-A[1]; Lm=math.hypot(dx,dy); g=math.atan2(dy,dx)
-                n=max(1,round(Lm/3.3)); s=Lm/n/3.3; ux,uy=dx/Lm,dy/Lm; nx,ny=uy,-ux
-                # chac chan phap tuyen huong ra ngoai
-                mid=((A[0]+Bq[0])/2+nx*.5,(A[1]+Bq[1])/2+ny*.5)
-                if poly.contains(Point(mid)): A,Bq=Bq,A; g+=math.pi; ux,uy=-ux,-uy; nx,ny=-nx,-ny
-                st0=kieu(bi,ca,(p+q)/2,F)
-                for k in range(n):
-                    d=(k+.5)*Lm/n; X,Y=A[0]+ux*d,A[1]+uy*d; st=st0
-                    if st0=='N' and kieu(bi,ca,None,F)=='goc' and Lm-d<4.5: st='K'
-                    if st0=='N' and kieu(bi,ca,None,F)=='goc2' and d<4.5: st='K'
-                    for f in range(f0,F+1):
-                        z=Z(f); t3=(s,1,1)
-                        if st=='N':
-                            M.dat('oNau',X,Y,z,g,t3)
-                            hang=f in(8,15,22) and F==30 and n>9 and n*.18<k<n*.72
-                            if hang: 
-                                M.dat('oNauCay',X,Y,z,g,(2.4*s,1.5,1.5))
-                            elif rng.random()<.16: M.dat('oNauCay',X,Y,z,g,t3)
-                        elif st=='K':
-                            M.dat('oKinh' if f>F-3 and F==30 else 'oKem',X,Y,z,g,t3)
-                            if f<=F-3 and rng.random()<.4: M.dat('oKemCay',X,Y,z,g,t3)
-                        else:
-                            M.dat('oBan',X,Y,z,g,t3)
-                            if rng.random()<.62: M.dat('oBanCay',X,Y,z,g,(s*rng.uniform(.5,1),1,rng.uniform(.7,1.4)))
-                    if st=='N':
-                        e=(k+.5)*Lm/n; zz=(1,1,(F-f0+1)*H)
-                        for o,ten in((-1.4*s,'cotNau'),(.2*s,'cotManh')): M.dat(ten,X+ux*o,Y+uy*o,Z(f0),g,(1,1,1) if 0 else (1,1,zz[2]))
-                # goc, diem mai
-                for E in(A,Bq): S.hop(E[0],E[1],Z(f0),.7,.7,(F-f0+1)*H+1.0,KEM if st0=='K' else NAU,g)
-                S.hop((A[0]+Bq[0])/2+nx*.1,(A[1]+Bq[1])/2+ny*.1,Z(F+1)-.35,Lm+.6,.9,1.35,KEM if F==30 or st0=='K' else NAU,g)
-                if F<30 and Lm>5:   # vuon bac thang
-                    S.hop((A[0]+Bq[0])/2-nx*1.2,(A[1]+Bq[1])/2-ny*1.2,Z(F+1),Lm-1.6,1.4,1.0,NAUD,g); S.hop((A[0]+Bq[0])/2-nx*1.2,(A[1]+Bq[1])/2-ny*1.2,Z(F+1)+1,Lm-1.8,1.3,.6,CO,g)
-                    for k in range(int(Lm/4)): d=2+k*4+rng.uniform(-.8,.8); M.dat('cay2' if k%2 else 'cay',A[0]+ux*d-nx*1.4,A[1]+uy*d-ny*1.4,Z(F+1)+.8,rng.uniform(0,6),rng.uniform(3,5))
-        if F==30 and (x1-x0)*r>8 and (y1-y0)*c>14:   # khung gian mai
-            z=Z(31)+.9; mx,my=(x0+x1)/2,(y0+y1)/2; a,b=(x1-x0)*r,(y1-y0)*c; O=tr(mx,my); cc,ss=math.cos(xo),math.sin(xo)
-            q=lambda u,v:(O[0]+u*cc-v*ss,O[1]+u*ss+v*cc)
-            for v in np.arange(-b/2+.5,b/2,2.4):
-                for u in(-a/2+.3,): 
-                    if kieu(bi,3,None,F)=='san': S.hop(*q(u,v),z,.22,.3,4.4,TRANG,xo)
-            for v in np.arange(-b/2+3,b/2-2,5):
-                M.dat('cay',*q(rng.uniform(-a/4,a/4),v),z-.6,rng.uniform(0,6),rng.uniform(3.5,5))
-            S.phang(Polygon([q(-a/2+1.5,-b/2+1.5),q(a/2-1.5,-b/2+1.5),q(a/2-1.5,b/2-1.5),q(-a/2+1.5,b/2-1.5)]),z-.55,COI,.9)
-    return tr,xo
+    D=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'nmk-tang.json')))[khung]; ww,hh=D['ww'],D['hh']; q=lambda x,y:tr(x/ww,y/hh); S=M.p('than'); U=ops.unary_union
+    P0=Polygon([q(*p) for p in D['v']]).buffer(0); o=lambda x0,y0,x1,y1:Polygon([tr(x0,y1),tr(x1,y1),tr(x1,y0),tr(x0,y0)]); OB=[(o(*b[:4]).buffer(.35,join_style=2),b[4]) for b in B]+[(o(b[0]/ww,b[1]/hh,b[2]/ww,b[3]/hh),b[4]) for b in loi]
+    VE={'T':(0,-1),'D':(0,1),'L':(-1,0),'R':(1,0)}; vec=lambda v:np.array((v[0]*math.cos(xo)+v[1]*math.sin(xo),v[0]*math.sin(xo)-v[1]*math.cos(xo))); mo=[]
+    for k,s in D['mo'].items():
+        for e in s.split(','): l,a,b=e.split(); a,b,z=float(a),float(b),float(k[1:]); n=vec(VE[k[0]]); mo.append((l,np.array(q(a,z) if k[0] in'TD' else q(z,a)),np.array(q(b,z) if k[0] in'TD' else q(z,b)),n))
+    moc=sorted({x[1] for x in OB}); tu=3; dem=0
+    for F in moc:
+        P=P0.intersection(U([p for p,f in OB if f>=F])).buffer(-.4,join_style=2).buffer(.4,join_style=2); tren=P0.intersection(U([p for p,f in OB if f>F]+[Polygon()])).buffer(-.4,join_style=2).buffer(.4,join_style=2); za,zb=Z(tu),Z(F+1); ho_=[]; dat=[]; da=[]
+        for l,a,b,n in mo:
+            m=(a+b)/2; vo=P.boundary; g_=vo.interpolate(vo.project(Point(m))); lech=np.array((g_.x,g_.y))-m; u=(b-a)/np.hypot(*(b-a))
+            if np.hypot(*lech)>1.9 or abs(lech@u)>.25 or P.contains(Point(m+lech+n*.4)) or not P.contains(Point(m+lech-n*.8)): continue
+            m=m+n*(lech@n); w=float(np.hypot(*(b-a))); an=math.atan2(n[0],-n[1]); tx=np.array((math.cos(an),math.sin(an))); da.append((m,w,tx)); dem+=1; st=kieu(m,n,F,P)
+            if l in'BT': 
+                e=lambda s_,o_:tuple(m+tx*s_+n*o_); sau=1.25; ho_.append(Polygon([e(-w/2,.4),e(w/2,.4),e(w/2,-sau),e(-w/2,-sau)])); bac=l=='T' or st=='B'; dat.append(('banT' if bac else 'ban',m-n*sau,an,(w,sau,1),m,n,tx,w,st))
+            else: dat.append(('cs' if l=='W' else 'csNho',m,an,(max(.8,w-.7) if l=='W' else .75,1,1),m,n,tx,w,st))
+        T=P.difference(U(ho_)) if ho_ else P
+        for T1 in getattr(T,'geoms',None) or [T]:
+            if T1.area<6: continue
+            for A,b,d,a in canh(orient(T1),.02):
+                n=np.array((math.sin(a),-math.cos(a))); m=(np.array(A)+b)/2; khe=P.contains(Point(m+n*3)); st=kieu(m,n,F,P); S.tu((*A,za),(*b,za),(*b,zb),(*A,zb),NAUD if khe else KEM if st=='K' else NAU,.8 if khe else 1)
+                trong=U(ho_).distance(Point(m))>.6 if ho_ else True      # canh moi lo ra o tang giat: chia cua deu
+                if d>3.2 and trong and not khe and min((np.hypot(*(m-x[0]))-x[1]/2-d/2 for x in da),default=9)>-.6:
+                    k=max(1,round(d/3.6)); tx=np.array((math.cos(a),math.sin(a))); [dat.append(('cs',np.array(A)+tx*d*(j+.5)/k,a,(1.6,1,1),np.array(A)+tx*d*(j+.5)/k,n,tx,1.6,st)) for j in range(k)]
+        for ten,p,an,s3,m,n,tx,w,st in dat:
+            for f in range(tu,F+1):
+                M.dat('kinhK' if st=='K' and f>27 and ten=='cs' else ten,*p,Z(f),an,s3)
+                if ten in('ban','banT'):
+                    hang=ten=='ban' and f in(8,15,22) and st=='N' and khung=='g1'
+                    if hang or rng.random()<(.5 if ten=='banT' else .16): e=m+n*(-.35 if ten=='ban' else .05); M.dat('cayBan',*e,Z(f)+(.35 if ten=='ban' else .3),an,(w*(1 if hang else rng.uniform(.45,.95)),1.3 if hang else 1,1.5 if hang else rng.uniform(.8,1.3)))
+            if st!='B': [S.hop(*(m+tx*(w/2+.12)*s_+n*.12),za,.26,.62,zb-za+(.9 if F==30 else .3),KEM if st=='K' else NAU if ten=='ban' else NAUD,an) for s_ in(-1,1)]
+        # mai, vuon bac thang
+        ro=P.difference(tren.buffer(.05)); 
+        for g_ in getattr(ro,'geoms',None) or [ro]:
+            if g_.is_empty or g_.area<5: continue
+            S.phang(g_,zb+.02,SAN); trong=g_.buffer(-.5); 
+            for A,b,d,a in [e for p_ in (getattr(P,'geoms',None) or [P]) for e in canh(orient(p_),.6)]:
+                m=((A[0]+b[0])/2,(A[1]+b[1])/2)
+                if g_.distance(Point(m))<.3: S.hop(m[0]-math.sin(a)*.1,m[1]+math.cos(a)*.1,zb-.35,d+.3,.75,1.4,KEM if F==30 else NAU,a)
+            if F<30 and not trong.is_empty:
+                v=trong.intersection(P.boundary.buffer(2.6)); S.khoi(v.buffer(-.1),zb,zb+.7,NAUD,CO); rai_cay(M,trong,int(trong.area/16)+1,rng,(2.6,5),zb+.5,ten=('cay','cay2','buiCay'))
+            elif F==30 and not trong.is_empty: S.phang(trong,zb+.05,COI,.9); rai_cay(M,trong.buffer(-1),int(trong.area/45)+1,rng,(3,5),zb+.1,ten=('cay','buiCay'))
+        if F==30:
+            for A,b,d,a in canh(orient(max(getattr(P,'geoms',[P]),key=lambda g_:g_.area)),14):     # gian lam trang tren mai canh dai
+                n=np.array((math.sin(a),-math.cos(a)))
+                if abs(n@vec((1,0)))>.9 and (n@vec((1,0))<0)==(khung=='g1'):
+                    ux=np.array((math.cos(a),math.sin(a))); [S.hop(*(np.array(A)+ux*s_-n*.3),zb+.9,.22,.3,4.4,TRANG,a) for s_ in np.arange(.5,d,1.9)]; S.hop(*((np.array(A)+b)/2-n*.3),zb+5.2,d,.35,.3,TRANG,a,day=True)
+        tu=F+1
+    for x0,y0,x1,y1,F in loi: S.khoi(orient(o((x0+30)/ww,(y0+30)/hh,(x1-30)/ww,(y1-30)/hh)),Z(F+1),Z(F+1)+3.6,NAUD,SAN)
+    print(khung,'tang dien hinh',round(P0.area),'m2, mo',dem); return tr,xo
+L=M.p('kinhK'); L.hop(0,-.06,.1,1.5,.2,H-.2,KLT); L.hop(0,-.12,0,1.55,.3,.25,KEM)
 def khung_kem(tr,xo,x0,y0,x1,y1,r,c):
     """Khung goc mau kem tren mai canh nam"""
     S=M.p('than'); mx,my=(x0+x1)/2,(y0+y1)/2; O=tr(mx,my); a,b=(x1-x0)*r,(y1-y0)*c; cc,ss=math.cos(xo),math.sin(xo); q=lambda u,v:(O[0]+u*cc-v*ss,O[1]+u*ss+v*cc); z=Z(31)
@@ -95,18 +76,16 @@ def khung_kem(tr,xo,x0,y0,x1,y1,r,c):
     for u in np.linspace(-a/2+1,a/2-1,9): S.hop(*q(u,0),z+6.7,.2,b,.35,KEM,xo,day=True)
 g1=[(-.004,.05,.155,.39,30),(-.004,.37,.155,.86,30),(-.004,.86,.155,1.003,30),(.155,.36,.30,.49,24),(.155,.49,.305,.86,30),(.155,.86,.315,1.003,30),(.155,.05,.27,.18,29),(.27,.05,.39,.333,29),(.39,.05,.50,.333,28),(.50,.05,.69,.19,26),(.50,.19,.69,.333,28),(.69,.05,.845,.19,26),(.845,.05,.985,.30,25),(.845,.30,.985,.585,23),(.69,.365,.845,.615,23)]
 g2=[(-.003,-.003,.53,.187,27),(.53,-.003,.655,.187,28),(.655,-.003,.815,.175,29),(.815,-.003,.972,.42,30),(.815,.42,.985,.80,30),(.815,.80,.985,.98,30),(.67,.415,.815,.80,30),(.655,.80,.815,.98,30),(.325,.187,.45,.37,28),(.45,.187,.55,.37,29),(.55,.187,.66,.36,30),(-.003,.187,.155,.335,26),(-.003,.335,.155,.56,23),(.155,.41,.33,.56,23),(-.003,.56,.345,.715,24),(.165,.715,.345,.785,24)]
-def k1(b,ca,m,F):
-    if m is None: return 'goc' if b in(2,) and ca==3 else 'goc' if b==5 and ca==1 else 'san' if b in(0,1,2) and ca==3 else ''
-    if b in(2,5) and ca==0: return 'K'
-    if F<=26: return 'B' if not(b in(9,11) and ca==2) else 'N'
-    return 'N'
-def k2(b,ca,m,F):
-    if m is None: return 'san' if b in(3,4) and ca==1 else ''
-    if b in(5,7): return 'K' if ca in(0,1,3) else 'N'
-    if F<=27: return 'B' if not(b==0 and ca==2) else 'N'
-    return 'N'
-# k mat 'san': gian lam tren mai canh tay G1; doi voi G2 dung canh dong
-tr1,x1=bo_mat('g1',g1,k1); tr2,x2=bo_mat('g2',g2,k2); K=ct['khoi']
+def kieu(khung,B):
+    """K: dau canh nam mau kem; B: canh giat cap, ban cong trang; N: mat nau"""
+    t,r,c,xo=ct['khoi'][khung]['tam'],ct['khoi'][khung]['rong'],ct['khoi'][khung]['cao'],rad(ct['khoi'][khung]['xoay'])
+    def k(m,n,F,P):
+        dx,dy=m[0]-t[0],m[1]-W(t[1]); x=(dx*math.cos(xo)+dy*math.sin(xo))/r+.5; y=.5-(-dx*math.sin(xo)+dy*math.cos(xo))/c; ny=-(-n[0]*math.sin(xo)+n[1]*math.cos(xo))
+        dai=x<.32 if khung=='g1' else x>.64
+        if dai and (y>.955 or ny>.7 and y>.8): return 'K'
+        return 'N' if dai or ny<-.7 and y<.1 else 'B'
+    return k
+tr1,x1=bo_mat('g1',g1,kieu('g1',g1),[(250,320,515,680,30),(1195,320,1460,680,25),(246,1560,320,1800,30)]); tr2,x2=bo_mat('g2',g2,kieu('g2',g2),[(320,335,655,790,26),(1330,335,1667,790,30),(1600,1455,1672,1610,30)]); K=ct['khoi']
 khung_kem(tr1,x1,.0,.87,.31,1.0,K['g1']['rong'],K['g1']['cao']); khung_kem(tr2,x2,.66,.82,.98,.975,K['g2']['rong'],K['g2']['cao'])
 S=M.p('than')
 # ---- cau noi tang 20

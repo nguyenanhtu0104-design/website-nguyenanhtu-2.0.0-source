@@ -275,6 +275,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-29 — **2.169.0** Tú chốt số The Ten theo chủ đầu tư: 300 căn, đất 13.654 m². Có bản vẽ từng mẫu căn thì khai cửa theo mẫu căn rồi lặp theo mặt bằng tầng (`the_nest.py`).
 - 2026-12-29 — **2.168.0** Mặt bằng tầng chỉ có dạng ảnh vẫn đọc được: khóa tỷ lệ theo diện tích căn hoặc khoảng cách ghi trên bản vẽ, đặt theo tổng mặt bằng, rồi chiếu lại lên ảnh vệ tinh. Công trình đã xây thì ảnh thực tế là chuẩn mặt đứng.
 - 2026-12-29 — **2.167.0** Tú yêu cầu đúng vị trí và khoảng cách các tòa; dự án nào đủ dữ liệu thì dựng chính xác. Có mặt bằng tầng thì đọc tường, cửa sổ, ban công thẳng từ bản vẽ, không chia đều. Ngưỡng sai số ở §19.1.
 - 2026-12-29 — **2.165.0** Khu có giỏ hàng từng lô: dựng nhà chi tiết nhưng phải giữ dấu màu của lô còn trong quỹ và lô đang chọn (`ap` trong `mo-hinh-vung.json`). Tú xác nhận thứ tự tháp Sycamore từ phía công viên: Heights, Hill, Grand.

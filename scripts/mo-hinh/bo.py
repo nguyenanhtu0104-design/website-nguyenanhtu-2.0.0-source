@@ -63,7 +63,7 @@ class MoHinh:
     def xuat(s,tep):
         buf=b''; ds=[]; tg=0; ox,oy=s.tam
         for ten,(L,kw) in s.phan.items():
-            if not L.n or (not s.th[ten] and max(np.abs(q).max() for q in L.p)<30): continue
+            if not L.n or (not s.th[ten] and max(np.abs(q).max() for q in L.p if q.size)<30): continue
             P=np.concatenate(L.p); th=s.th[ten]
             if not th: P=P-[ox,oy,0]; ti=s.ti
             else: ti=min(s.ti,max(1e-4,np.abs(P).max()/32000))

@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.169.0 · 29/12/2026 · Thành phố mới Bình Dương: The Nest, Nam Mekong Grand Plaza
+
+- **The Nest:** cửa sổ, ban công đặt theo bản vẽ từng mẫu căn, đủ 61 căn hai tháp ở tầng điển hình. Ống trắng, vòm đỉnh, hồ bơi tầng 25, sân vườn tầng 5, hai sân bóng rổ, công viên ven Bùi Thị Xuân theo phối cảnh và tổng mặt bằng.
+- **Nam Mekong Grand Plaza:** đường bao, cửa sổ, ban công G1 và G2 đọc từ mặt bằng tầng điển hình. Mặt chính nâu, đầu cánh kem, cánh giật cấp ban công trắng, vườn mái từng bậc theo phối cảnh. Bóc tầng và chọn căn giữ nguyên.
+- **The Ten:** 300 căn, đất 13.654 m² theo tài liệu chủ đầu tư (Tú chốt).
+- Tầng 24 đến 30 của Nam Mekong giật cấp theo mặt bằng, cột cửa sổ lấy theo tầng điển hình.
+
 ## 2.168.0 · 29/12/2026 · Thành phố mới Bình Dương: The Ten, Orchard Hill, tháp đôi hành chính
 
 - **Tú gửi:** bộ tài liệu The Ten, Sycamore, The Nest và 4 ảnh thực tế tháp đôi hành chính.

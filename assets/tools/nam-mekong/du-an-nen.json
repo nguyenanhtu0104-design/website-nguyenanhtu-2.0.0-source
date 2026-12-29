@@ -10,7 +10,7 @@
       "thap": 2,
       "tang": [10, 10],
       "tt": "Đang thi công, giao nhà 2026",
-      "quyMo": "Tháp đôi cao 10 tầng, 287 căn hộ, đất khoảng 13.500 m²",
+      "quyMo": "Tháp đôi cao 10 tầng, 300 căn, đất 13.654 m²",
       "tam": [-485.6, -439.1],
       "xoay": 12.2,
       "ll": [11.068784509239718, 106.67951849116156],
@@ -34,7 +34,7 @@
       "ll": [11.069348791387192, 106.68138517507442],
       "kienTruc": [],
       "goc": [342, 0.38, 0.06],
-      "ghiKhoi": "Đường bao của 9 nhóm tầng trích từ mặt bằng hai tháp East và West. Chọn sa bàn chi tiết để tra từng căn. Mô hình tham khảo, cao độ và chi tiết mặt đứng ước tính.",
+      "ghiKhoi": "Tường theo mặt bằng từng nhóm tầng; cửa sổ, ban công theo bản vẽ từng mẫu căn; ống trắng, vòm đỉnh, sân vườn theo phối cảnh và tổng mặt bằng của chủ đầu tư. Chọn sa bàn chi tiết để tra từng căn. Mô hình tham khảo, cao độ và chi tiết mặt đứng ước tính.",
       "nguon": "/assets/tools/midori-the-nest-sa-ban/chan-thap.json",
       "saBan": "/assets/tools/midori-the-nest-sa-ban/index.html"
     },

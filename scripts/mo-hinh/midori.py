@@ -1,58 +1,10 @@
-"""Midori Park: The Nest (duong bao theo mat bang tung tang), The Glory (theo anh ve tinh hien trang). The Ten o the_ten.py.
-Cach dung: python3 midori.py nest|glory tep.bin"""
+"""Midori Park The Glory (theo anh ve tinh hien trang). The Nest o the_nest.py, The Ten o the_ten.py.
+Cach dung: python3 midori.py glory tep.bin"""
 from nha import *
 import sys
 AI=sys.argv[1]; ra=sys.argv[2]
 def chung(tam):
     M=MoHinh(tam); caycoi(M); vl=M.vl; return M,vl
-def nest():
-    M,vl=chung((-281.6,W(-501.6))); rng=np.random.default_rng(3); F={f['ten']:f for f in json.load(open(os.path.join(HERE,'nest.json')))['floors']}; P=lambda t:orient(Polygon(F[t]['p']).buffer(0).simplify(.35)); H=3.3; Z0=3.6*3
-    XN=vl('xamNhat','#b9b7b0'); XD=vl('xamDam','#4a4846'); TRANG=vl('trang','#f0efeb'); KINH=vl('kinh','#39444a',8); KS=vl('kinhSang','#c9cdc9',8); LAN=vl('lanCan','#5b666a',1); CAM=vl('cam','#c4511f'); SAN=vl('sanMai','#8d8a84'); HANG=vl('hang','#3f5a2a',6); CO=vl('co','#5b7a3c',6); NUOC=vl('nuoc','#1fa3b8',3); DA=vl('da','#bdb8ae',4); SHOP=vl('shop','#ffffff',5)
-    o_cua(M,'oS',3.2,H,XN,KINH,TRANG,.62,gom=TRANG); o_cua(M,'oS2',3.2,H,XN,KS,TRANG,.62,gom=TRANG); o_ban(M,'oD',3.2,H,XD,KINH,XN,LAN,1.2,XD); o_cua(M,'oD2',3.2,H,XD,KINH,XN,.55,gom=XN); o_ban(M,'oC',3.2,H,XD,KINH,XN,LAN,1.2,XD,HANG)
-    S=M.p('than'); ong=M.p('ong'); de_p=[]
-    def chon(i,k,n,f,N,a):
-        bac=120<a<240
-        if bac and n<9: return 'oS2' if (k*5+f*3)%7==0 else 'oS'
-        if k in(0,) and (a<60 or a>300) or bac: return 'oD2'
-        return ('oC' if (f*3+k*7)%13==0 else 'oD') if (k+i)%3 else 'oD2'
-    def bo_ong(A,B,d,a,z0,z1,n):                 # bo ong trang chay doc, uon tren dinh
-        ux,uy=math.cos(a),math.sin(a); nx,ny=uy,-ux; at=lambda t,o,z:(A[0]+ux*t+nx*o,A[1]+uy*t+ny*o,z)
-        for b,(c0,s) in enumerate(((d*.22,-1),(d*.74,1))):
-            for j in range(3):
-                t=c0+s*j*1.15; r=1.6+j*1.1; dinh=z1+5.2-j*1.5; P=[at(t,.55,z0+3+j*.8),at(t,.55,dinh-r)]+[at(t-s*(r*(1-math.cos(q))),.55-(3.2*math.sin(q)*.4),dinh-r+r*math.sin(q)) for q in np.linspace(.2,math.pi/2,5)]+[at(t-s*(r+2.4),-.6,dinh)]
-                ong.ong(P,.3,TRANG,5)
-                q=[at(t,.55,z0+3+j*.8),at(t+s*.4,.7,z0+1.6+j*.5),at(t+s*(1.6+j*.4),.9,z0-.6+j*.4),at(t+s*(1.9+j*.4),.9,z0-6+j*.7),at(t+s*(3+j*.5),.9,z0-8.2+j*.7),at(t+s*(d*.22),.9,z0-8.6+j*.7)]; ong.ong(q,.3,TRANG,5)
-    for th,cao in(('East',(('tầng 5',4,1),('tầng 6–24',5,19),('tầng 25',24,1))),('West',(('tầng 4',3,1),('tầng 5',4,1),('tầng 6–15',5,10),('tầng 16',15,1)))):
-        de=P(f'Tháp {th} · khối đế'); fd=F[f'Tháp {th} · khối đế']['den']; zd=Z0 if fd==3 else Z0+H
-        de_shop(M,de,0,zd,XD,rng,SHOP,5.5,DA,TRANG,TRANG); de_p.append(de)
-        for z in(5.2,7.4,9.4): S.vach(de.buffer(.5,join_style=2),z,z+.45,TRANG)
-        for t,f0,n in cao:
-            p=P(f'Tháp {th} · {t}'); z=Z0+(f0-3)*H; last=t==cao[-1][0]
-            thap(M,p,z,n,H,chon,3.2,SAN if last else DA,TRANG if last else None,vien_cao=1.6,goc=XN)
-        zt=Z0+(cao[-1][1]+1-3)*H; p=P(f'Tháp {th} · {cao[-1][0]}'); main=P(f'Tháp {th} · '+('tầng 6–24' if th=='East' else 'tầng 6–15'))
-        for A,B,d,a in canh(main,6):
-            if 120<math.degrees(a)%360<240 and d<22: bo_ong(A,B,d,a,Z0+1.5*H,zt,3)
-        sau=affinity.scale(p,.5,.32); tum(M,sau,zt,XD,.3,3.4)
-        # gian la tren mai: thanh ngang
-        for A,B,d,a in canh(p,9):
-            nx,ny=math.sin(a),-math.cos(a); S.hop((A[0]+B[0])/2-nx*1.6,(A[1]+B[1])/2-ny*1.6,zt+3.2,d-1,3.2,.25,XD,a,day=True)
-            for k in range(int(d/4)): S.hop(A[0]+math.cos(a)*(2+k*4)-nx*.4,A[1]+math.sin(a)*(2+k*4)-ny*.4,zt+1.4,.25,.25,1.9,XD,a)
-        # san vuon va ho boi tren de
-        san=de.difference(P(f'Tháp {th} · '+cao[0][0]).buffer(1.5)).buffer(-1); g=max(getattr(san,'geoms',[san]),key=lambda q:q.area); r=affinity.scale(g.minimum_rotated_rectangle,.62,.34); 
-        S.phang(g,zd+.05,CO); ho(M,r.intersection(g),zd+.1,TRANG,NUOC); rai_cay(M,g,16,rng,(3,5),zd,r.buffer(1)); 
-        for k in range(8): 
-            q=g.exterior.interpolate(k/8,normalized=True); M.dat('du',q.x*.8+g.centroid.x*.2,q.y*.8+g.centroid.y*.2,zd,k,1,1)
-        # diem nhan cam: hoc san vuon
-        for A,B,d,a in canh(main,9):
-            if 120<math.degrees(a)%360<240 and d>=9:
-                nx,ny=math.sin(a),-math.cos(a); mx,my=(A[0]+B[0])/2,(A[1]+B[1])/2
-                S.hop(mx+nx*1.0,my+ny*1.0,zd+3.2,d*.96,2.2,.4,CAM,a,day=True); [S.hop(A[0]+math.cos(a)*t+nx*.9,A[1]+math.sin(a)*t+ny*.9,zd,.3,2,3.3,CAM,a) for t in np.linspace(.6,d-.6,4)]
-                if th=='East': S.hop(mx+nx*.9,my+ny*.9,zt-.4,d,2,1.1,CAM,a,day=True)
-    lo=ops.unary_union(de_p).convex_hull.buffer(7,join_style=2); hien=ops.unary_union(de_p); S.phang(lo.difference(hien),.08,DA); 
-    hang_cay(M,LineString(lo.buffer(-1.5).exterior.coords),8,rng,(6,8.5),tranh=hien.buffer(2.5))
-    for k in range(50):
-        q=lo.exterior.interpolate(rng.random(),normalized=True); M.dat('nguoi',q.x*.98+lo.centroid.x*.02,q.y*.98+lo.centroid.y*.02,.1,k,1,int(rng.integers(1,9)))
-    return M
 def glory():
     M,vl=chung((-252.3,W(-667.2))); rng=np.random.default_rng(3); c=lambda px,py:(-360+px/4.5,W(-780+py/4.5)); q=lambda ps,d=(0,0):orient(Polygon([c(x+d[0],y+d[1]) for x,y in ps]))
     TR=vl('trang','#edf1f0'); XG=vl('xanhGhi','#5e7f82'); KINH=vl('kinh','#294b50',8); LAN=vl('lanCan','#3c5557',1); SAN=vl('sanMai','#c5c2b6'); CO=vl('co','#5b7a3c',6); HANG=vl('hang','#3f5a2a',6); NUOC=vl('nuoc','#35b6cc',3); DA=vl('da','#c4bfb4',4); TOI=vl('toi','#2c3c40'); SHOP=vl('shop','#ffffff',5); CAM=vl('camNhat','#d98a6b'); XAM=vl('xam','#8b9494'); VANG=vl('vang','#d9a441')
@@ -99,4 +51,4 @@ def glory():
     return M
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
-{'nest':nest,'glory':glory}[AI]().xuat(ra)
+{'glory':glory}[AI]().xuat(ra)
