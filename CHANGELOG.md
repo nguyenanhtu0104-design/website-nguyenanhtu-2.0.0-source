@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.165.0 · 29/12/2026 · Thành phố mới Bình Dương: mô hình chi tiết theo phối cảnh, đợt 3
+
+- **SORA gardens:** SORA I và II theo ảnh vệ tinh và ảnh công trình, SORA III theo phối cảnh (vị trí từng tháp trong lô còn ước tính). Trung tâm thương mại SORA gardens SC có mái đua, quảng trường sự kiện, bãi xe.
+- **Haruka:** từng dãy nhà phố và biệt thự đặt theo ảnh vệ tinh.
+- **Artisan Park:** dựng đủ 292 lô có trên mặt bằng phân lô. Lô còn trong quỹ giữ mái màu, lô đang chọn sáng lên; chọn căn và giá giữ nguyên.
+- Vùng Thành phố mới có 15 cụm chi tiết, tổng khoảng 1,3 MB, chỉ tải cụm gần tầm nhìn.
+
 ## 2.164.0 · 29/12/2026 · Bài Khu Kinh Tế Đặc Biệt Long Thành, bổ sung Đại Phước 2
 
 - **Bài mới CH.02** `khu-kinh-te-dac-biet-long-thanh` (Tú giao đăng 29/12/2026): khung Ranh – Quyền – Nhịp, bốn phân khu đã duyệt, bốn mảng chức năng, hỏi đáp, nút mở lớp ranh trên Maps. Ranh ghi là dự kiến, chờ quyết định công nhận.

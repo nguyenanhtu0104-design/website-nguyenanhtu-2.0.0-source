@@ -1,5 +1,5 @@
 {
-  "ghiChu": "Mô hình chi tiết theo vùng. Khóa là thư mục sa bàn. tam: tọa độ sa bàn (x Đông, y Nam, mét); R: bán kính cụm; xa: độ xa tối đa còn hiện; zone, ga, ct, da, boQua: khối đơn giản được thay khi mô hình đã tải (ct là mã công trình, da là mã dự án). Tệp .bin dựng bằng scripts/mo-hinh/.",
+  "ghiChu": "Mô hình chi tiết theo vùng. Khóa là thư mục sa bàn. tam: tọa độ sa bàn (x Đông, y Nam, mét); R: bán kính cụm; xa: độ xa tối đa còn hiện; zone, ga, ct, da, ap, boQua: khối đơn giản được thay khi mô hình đã tải (ct là mã công trình, da là mã dự án, ap là khối từng lô Artisan Park). Tệp .bin dựng bằng scripts/mo-hinh/.",
   "nam-mekong": {
     "cum": [
       {"id": "nmk", "ten": "Nam Mekong Grand Plaza", "tep": "nmk.bin", "tam": [478, 275], "R": 80, "xa": 2300, "zone": ["g1", "g2"], "boQua": ["g1", "g2"]},
@@ -12,7 +12,11 @@
       {"id": "ten", "ten": "Midori Park The Ten", "tep": "ten.bin", "tam": [-485.6, -439.1], "R": 120, "xa": 2300, "da": ["the-ten"], "boQua": ["the-ten"]},
       {"id": "sy-cao", "ten": "Orchard Heights, Orchard Hill, Orchard Grand", "tep": "sy-cao.bin", "tam": [-645, 1897], "R": 250, "xa": 2300, "da": ["orchard-heights", "orchard-hill", "orchard-grand"], "boQua": ["orchard-heights", "orchard-hill", "orchard-grand"]},
       {"id": "sy-oc", "ten": "Orchard Collection", "tep": "sy-oc.bin", "tam": [-1000, 2170], "R": 230, "xa": 2300, "da": ["orchard-collection"], "boQua": ["orchard-collection"]},
-      {"id": "sy-thap", "ten": "The Orchard và Orchard Mansion", "tep": "sy-thap.bin", "tam": [-880, 1910], "R": 420, "xa": 2300, "da": ["the-orchard", "orchard-mansion"], "boQua": ["the-orchard", "orchard-mansion"]}
+      {"id": "sy-thap", "ten": "The Orchard và Orchard Mansion", "tep": "sy-thap.bin", "tam": [-880, 1910], "R": 420, "xa": 2300, "da": ["the-orchard", "orchard-mansion"], "boQua": ["the-orchard", "orchard-mansion"]},
+      {"id": "sora", "ten": "SORA gardens I, II, III", "tep": "sora.bin", "tam": [-475, 1925], "R": 185, "xa": 2300, "da": ["sora-1", "sora-2", "sora-3"], "boQua": ["sora-1", "sora-2", "sora-3"]},
+      {"id": "sora-sc", "ten": "Trung tâm thương mại SORA gardens SC", "tep": "sora-sc.bin", "tam": [-565, 2160], "R": 130, "xa": 2300, "ct": ["aeon-sora"], "boQua": ["aeon-sora"]},
+      {"id": "haruka", "ten": "Midori Park Haruka", "tep": "haruka.bin", "tam": [-534, -640], "R": 175, "xa": 2000, "da": ["haruka"], "boQua": ["haruka"]},
+      {"id": "artisan", "ten": "Artisan Park", "tep": "artisan.bin", "tam": [132, -51], "R": 175, "xa": 2000, "ap": true, "boQua": ["ap-0", "ap-6", "ap-12", "ap-18", "ap-24"]}
     ]
   }
 }

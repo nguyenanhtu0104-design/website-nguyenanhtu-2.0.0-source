@@ -249,8 +249,8 @@ function dungArtisan() {
     const q = l.q, tang = (q && q.tang) || (l.loai === 'SH' ? 4 : 3), cao = tang * AP_TANG + AP_MAI, con = apCon(q);
     const goc = rad(l.xoay), w = l.rong - .35, h = l.sau;
     const ten = `${l.ma} · ${AP_TEN[l.loai]}` + (q ? (con ? ' · còn trong quỹ' : q.tt === 'daban' ? ' · đã bán' : ' · đang khoá') : '');
-    t.push({ x: l.tam[0], y: l.tam[1], w, h, rot: goc, z0: 0, z: cao, khoi: 'artisan', zone: 'artisan', ap: l.ma, col: con ? AP_MAU[l.loai] : [.80, .78, .74], mau: con ? 1 : 0, name: ten });
-    t.push({ x: l.tam[0], y: l.tam[1], w: w - .4, h: h - .4, rot: goc, z0: cao, z: cao + .35, khoi: 'artisan', zone: 'artisan', ap: l.ma, col: con ? AP_MAU[l.loai].map(v => v * .55 + .42) : MAU_MAI, mau: 1, name: ten });
+    t.push({ x: l.tam[0], y: l.tam[1], w, h, rot: goc, z0: 0, z: cao, khoi: 'artisan', zone: 'artisan', ap: l.ma, con, col: con ? AP_MAU[l.loai] : [.80, .78, .74], mau: con ? 1 : 0, name: ten });
+    t.push({ x: l.tam[0], y: l.tam[1], w: w - .4, h: h - .4, rot: goc, z0: cao, z: cao + .35, khoi: 'artisan', zone: 'artisan', ap: l.ma, con, col: con ? AP_MAU[l.loai].map(v => v * .55 + .42) : MAU_MAI, mau: 1, name: ten });
   }
   return t;
 }
@@ -977,6 +977,7 @@ function inCart(k) { return state.cart.some(c => c.k === k); }
 let moHinh = null, moHinhDang = [], moHinhKhoa = '';
 const moHinhThay = (c, t) => c.zone?.includes(t.zone) && !t.can && !t.loMH ||
   t.ct && c.ct?.includes(t.ct) || t.da && c.da?.includes(t.da) ||
+  c.ap && t.ap && !(t.z0 > 0 && (t.con || t.ap === state.apMa)) ||   // Artisan: giữ mái màu của lô còn trong quỹ và lô đang chọn
   c.ga && t.zone === 'metro' && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.ga;
 function capNhatMoHinh() {
   if (!window.SB_MO_HINH || !window.natMoHinh) return;

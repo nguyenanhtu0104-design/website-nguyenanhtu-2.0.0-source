@@ -275,6 +275,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-29 — **2.165.0** Khu có giỏ hàng từng lô: dựng nhà chi tiết nhưng phải giữ dấu màu của lô còn trong quỹ và lô đang chọn (`ap` trong `mo-hinh-vung.json`). Tú xác nhận thứ tự tháp Sycamore từ phía công viên: Heights, Hill, Grand.
 - 2026-12-29 — **2.164.0** Một đồ án có thể có nhiều bản vẽ sử dụng đất (lấy ý kiến, trình duyệt). Trước khi thay bản vẽ trên Maps phải so cách chia lô, bảng ký hiệu và ngày đăng; chỉ dùng tờ gần quyết định duyệt nhất.
 - 2026-12-29 — **2.163.0** Đợt 2 vùng chuẩn. Tổng mặt bằng của chủ đầu tư được nắn lên ảnh vệ tinh bằng đường nội khu hiện hữu, sai số ghi lại; bản vẽ môi giới và phối cảnh chủ đầu tư vênh nhau thì theo phối cảnh chủ đầu tư (thứ tự ba cụm tháp Sycamore). Tài liệu đào tạo nội bộ chỉ dùng để xem hình khối, không đăng ảnh, giá, tỷ lệ bán.
 - 2026-12-29 — **2.162.0** Tú chốt: từ nay làm sa bàn theo **vùng** gồm nhiều dự án; Thành phố mới Bình Dương là chuẩn. Nền giữ ảnh vệ tinh; dự án và công trình Tú chỉ định phải đúng phối cảnh về kiến trúc và cảnh quan. Xem §19.1.

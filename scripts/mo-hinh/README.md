@@ -7,6 +7,7 @@ Chuẩn đầu tiên: Thành phố mới Bình Dương (2.162.0). Nền luôn l�
 - `nmk.py`, `a1.py`: Nam Mekong và vòng xoay A1. Làm mẫu cho tháp cao tầng và quảng trường, nhà ga.
 - `nha.py`: bộ dựng nhà dùng chung. `o_cua`, `o_ban`, `o_kinh` tạo mô-đun mặt đứng; `thap` phủ mô-đun lên đa giác bất kỳ; `de_shop`, `ho`, `rai_cay`, `hang_cay`, `tum` cho đế, hồ, cây, mái.
 - `hanh_chinh.py`, `wtc.py`, `ga_s2.py`, `midori.py` (nest, glory, ten), `sycamore.py` (cao, oc, thap). Mẫu cho công sở, trung tâm triển lãm, nhà ga, căn hộ cao tầng, chung cư thấp tầng dạng cong, khu nhà phố và biệt thự.
+- `sora.py` (sora, sc), `pho.py` (haruka, artisan): tháp mái lượn sóng, trung tâm thương mại, nhà phố theo dãy và theo từng lô có mã.
 - `nest.json`, `sycamore-lo.json`: đường bao tầng The Nest và vị trí nền nhà Sycamore đã nắn lên ảnh vệ tinh.
 - Kết quả là tệp `.bin` nén trong `assets/tools/shared/mo-hinh/`, khai trong `data/mo-hinh-vung.json`.
 - `assets/tools/shared/mo-hinh.js` tải tệp khi máy ảnh tới gần, tự đổ bóng theo giờ nắng, sáng đèn ban đêm.
@@ -15,7 +16,7 @@ Chuẩn đầu tiên: Thành phố mới Bình Dương (2.162.0). Nền luôn l�
 1. Gom phối cảnh, mặt bằng, bảng màu của chủ đầu tư. Lấy chân công trình trên ảnh vệ tinh hoặc ranh thửa.
 2. Viết `<ma>.py` theo mẫu gần nhất. Trục X hướng Đông, Y hướng Bắc, đơn vị mét. Mặt đứng dựng theo mô-đun một gian, một tầng rồi đặt lặp lại.
 3. Xuất `.bin`, giữ dưới 500 KB mỗi cụm và dưới 450 nghìn tam giác. Chi tiết nhỏ gắn `nho=1` hoặc `vua=1` để tự ẩn khi nhìn xa.
-4. Khai cụm trong `data/mo-hinh-vung.json`: `zone`, `ga`, `ct`, `da`, `boQua` là khối cũ được thay.
+4. Khai cụm trong `data/mo-hinh-vung.json`: `zone`, `ga`, `ct`, `da`, `ap`, `boQua` là khối cũ được thay.
 5. Chụp cùng góc với phối cảnh gốc rồi so từng phần: dáng khối, nhịp mặt đứng, màu, mái, cảnh quan.
 
 Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo tên thư mục sa bàn là chạy.
