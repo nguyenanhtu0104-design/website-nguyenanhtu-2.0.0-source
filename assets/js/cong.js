@@ -103,7 +103,7 @@
     if (nhieu) {
       var xet = function () {
         var h = location.hash.slice(1), m = h.match(muc === 'ban-do-du-an-hcm' ? /^[pcqgd]=([^&]+)/ : /^da=([^&]+)/), id = m && m[1];
-        if (!id && muc === 'nam-mekong') id = /^ap=/.test(h) ? 'artisan' : /^can=/.test(h) ? 'nam-mekong' : '';
+        if (!id && muc === 'nam-mekong') id = /^ap=/.test(h) ? 'artisan' : /^can=/.test(h) ? 'nam-mekong' : /^vt=[EW]\d/.test(h) ? 'the-nest' : (h.match(/^vt=([a-z0-9-]+)(?::|%3A)/) || [])[1] || '';
         if (!id || id === gan || daHet) return; gan = id;
         try { id = decodeURIComponent(id); } catch (e) {}
         goi('da', { da: id }).then(function (d) {

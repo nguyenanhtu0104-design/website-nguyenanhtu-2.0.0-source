@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.173.0 · 30/12/2026 · Thành phố mới Bình Dương: mặt bằng từng tầng ngay trên sa bàn
+
+- **Mặt bằng từng tầng** cho The Nest, The Ten, Orchard Heights, Orchard Hill, Orchard Grand, Orchard Collection: chọn dự án, chọn tầng, mô hình cắt đúng tầng đó và hiện bản vẽ thật với số từng căn; chạm căn xem loại, diện tích, mẫu căn. Căn The Nest dẫn sang giỏ hàng có giá.
+- **Nam Mekong Grand Plaza:** bóc tầng nay cắt trên mô hình chi tiết. Sửa giật cấp đỉnh tháp theo mặt bằng tầng 21–30; khối đế có khung gạch cao 4 tầng ở mặt tây, bắc G1 và mặt đông G2; thêm khung mái, mái đón vàng, giàn cầu nối tầng 20, giàn dầm lối vào phía bắc.
+- **Vòng xoay A1** theo hai phối cảnh Tú gửi: nhà thương mại mái cong lưới ô thoi, nhà đa năng vỏ lam mái kính, sảnh mái kính ô chéo, vỏ ga nhiều màu, hai hồ nước (bản 2.170.0 bỏ nhầm, nay trả lại).
+- **Artisan Park:** lô G9B.209 đúng mẫu SH3a, 348,5 m² sàn; ghi cụm K5 đang xây.
+- Kỹ thuật: `mo-hinh.js` thêm mặt cắt theo tầng; dữ liệu tầng ở `assets/tools/nam-mekong/tang/`, dựng bằng `scripts/mat-bang/`.
+
 ## 2.172.0 · 29/12/2026 · Cổng vào Maps và sa bàn 3D
 
 - **Form ở cửa vào** 46 trang Maps, bản đồ quy hoạch và sa bàn 3D: tên, số Zalo, vai trò, khu vực. Mỗi ngày một lượt 10 phút hoặc 5 dự án. Lượt xem ghi vào Google Sheet.

@@ -184,7 +184,7 @@ function daCao(tang) { return tang * 3.3 + 4; }
 function dungDuAnNen() {
   const t = []; if (!DAN) return t;
   for (const d of DAN.duAn) {
-    if(city && d.kienTruc){ t.push(...city.masses(d,geo,khoiBao)); continue; }
+    if(city && d.kienTruc){ const m=city.masses(d,geo,khoiBao); if(VTBS[d.id]) for(const x of m) x.khoi='vtb:'+d.id; t.push(...m); continue; }
     if (d.loai === 'chua') continue; // chưa có số tầng công bố: chỉ ghim, không dựng khối
     if (d.toa) {
       // hình khối theo mặt bằng tổng thể của chủ đầu tư: mỗi toà là vài hộp ghép theo đường bao (m, Đông/Bắc so với ll, góc từ hướng Đông)
@@ -984,7 +984,7 @@ const moHinhThay = (c, t) => c.zone?.includes(t.zone) && !t.can && !t.loMH ||
 function capNhatMoHinh() {
   if (!window.SB_MO_HINH || !window.natMoHinh) return;
   moHinh ||= window.natMoHinh.tao({ gl, W, mk, cum: window.SB_MO_HINH.cum, duong: window.SB_MO_HINH.duong, rev: window.SB_MO_HINH.rev, invalidate: () => { dirty = true; } }) || { hien: () => [], xong: () => false, draw() {} };
-  const cho = state.blocks && !state.mb && !state.de && !state.cut && !vtBat() && !region?.plane && state.base !== 'plan' && state.mode !== 'status' && natQuality !== 'low' && !navigator.connection?.saveData;
+  const cho = state.blocks && (city || !state.mb && !vtBat()) && !state.de && !state.cut && !region?.plane && state.base !== 'plan' && state.mode !== 'status' && natQuality !== 'low' && !navigator.connection?.saveData;
   const ds = moHinh.hien(C, cho), khoa = ds.map(c => c.id).join();
   if (khoa !== moHinhKhoa) { moHinhKhoa = khoa; moHinhDang = ds.slice(); refreshStates(); }
 }
@@ -1113,11 +1113,11 @@ function drawScene(pick) {
     veBao(false);
     gl.uniform1i(U_.uPass, 1); gl.bindVertexArray(roofVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, roofVAO.n, U.length);
   }
-  if (moHinhDang.length && !pick) moHinh.draw(vp, eye, [hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))], nightLevel(), C, natBusy || natDragging);
+  if (moHinhDang.length && !pick) { moHinh.catTang?.(catMoHinh()); moHinh.draw(vp, eye, [hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))], nightLevel(), C, natBusy || natDragging); }
   if (cityRenderer && !pick && !natBusy && !(coarseScreen && natDragging) && state.blocks && !state.mb && !state.de && !state.cut &&
       state.base!=='plan' && state.mode!=='status') {
     cityRenderer.draw(vp,eye,[hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))],nightLevel(),C,
-      ['g1','g2'].includes(state.zone)?state.zone:null,natDragging||natBusy,natQuality==='low',id=>moHinhDang.some(c=>c.boQua?.includes(id)));
+      ['g1','g2'].includes(state.zone)?state.zone:null,natDragging||natBusy,natQuality==='low',id=>vtBat() && id===VTB.da || moHinhDang.some(c=>c.boQua?.includes(id)));
   }
   if (!pick && window.natPlaza && !moHinh?.xong('a1') && !DA && !VUNG && METRO && !state.mb && !state.de &&
       state.blocks && !state.cut && !natBusy && natQuality!=='low' && C.dist<1500 && state.base!=='plan' &&
@@ -1590,6 +1590,13 @@ const tangCuaKhu = () => DA && DA.locTang && MB && state.mb && MB[state.mb.khu] 
 function dsTang() { const co = tangCuaKhu(); if (co) return TANG_BEACON.filter(t => co.has(t)); return DA ? TANG_BEACON.slice(DA.dsTang[0], DA.dsTang[1]) : TANG_BEACON.slice(2, 30); }
 function hopDeBeacon() { const d = mbDung(); return (d && d.khung) || khungToa(khuMB()); }
 function caoTang(tang) { return donVi(caoM(tangSo(tang))); }
+// Mặt cắt trên mô hình chi tiết: ẩn phần cao hơn tầng đang xem, chỉ trong khung mặt bằng của toà đó.
+function catMoHinh() {
+  if (!city) return null;
+  if (vtBat()) { const b = vtKhung(vtNhom()); return { da: VTB.da, x: b.x, y: b.y, rot: b.rot, w: b.w + 5, h: b.h + 5, z: vtCao(state.vt.tang) + .04 }; }
+  if (state.mb) { const b = hopDeBeacon(); return b && { zone: state.mb.khu, x: b.x, y: W(b.y), rot: b.rot, w: b.w + 5, h: b.h + 5, z: caoTang(state.mb.tang) + .04 }; }
+  return null;
+}
 function catHienTai() { return region?.plane ? region.plane.z + .02 : vtBat() ? vtCao(state.vt.tang) + .02 : state.mb ? caoTang(state.mb.tang) + .02 : state.de ? DE[state.de].cao + .02 : (state.cut || -1); }
 // Mặt bằng khối đế tầng 1 (thương mại dịch vụ) và tầng 2 (văn phòng, sinh hoạt cộng đồng, nhà trẻ) của chủ đầu tư,
 // khớp vào đường bao khối đế (chan-thap.json > khoiDe) bằng phép đồng dạng, khung ảnh theo toạ độ sa bàn (m).
@@ -2222,7 +2229,7 @@ function doHover(x, y) {
     if (ma !== state.vt.hover) { state.vt.hover = ma; dirty = true; }
     if (ma) {
       const tip = $('#tip'), r = $('#stage').getBoundingClientRect(), c = vtCan(ma);
-      if (!matchMedia('(hover:none)').matches && c) { tip.hidden = false; tip.textContent = ma + ' · ' + c.loai; tip.style.left = (x - r.left) + 'px'; tip.style.top = (y - r.top) + 'px'; }
+      if (!matchMedia('(hover:none)').matches && c) { tip.hidden = false; tip.textContent = vtHien(ma) + ' · ' + c.loai; tip.style.left = (x - r.left) + 'px'; tip.style.top = (y - r.top) + 'px'; }
       canvas.classList.add('hit'); return;
     }
   }
@@ -2332,6 +2339,7 @@ function clickAt(x, y, touch) {
   if (vtBat()) { const m = vtHit(x, y); if (m && m.ma) { chonCanVung(m.ma, touch); return; } if (m) return; }
   const id = pickAt(x, y, touch ? 12 : 0);
   if (id < 0) { if (dbl) phongTai(x, y, .5); else if (state.loSel) { state.loSel = null; refreshStates(); loNho(); state.keepScroll = true; render(); } return; }
+  if (vtBat() && TOWERS[id - U.length]?.da === VTB.da) return;   // chạm vào thân toà đang bóc tầng: giữ nguyên mặt bằng
   if (id < U.length) { selectUnit(id, { fly: true }); if (dbl) fly({ ...T, dist: 55, pitch: 1.05 }); }
   else if (TOWERS[id - U.length].da) moDuAn(TOWERS[id - U.length].da, TOWERS[id - U.length].toa);
   else if (TOWERS[id - U.length].ct) moCongTrinh(TOWERS[id - U.length].ct);
@@ -2609,7 +2617,7 @@ function render() {
   // Trên điện thoại khung dưới thấp: chọn căn xong thì cuộn thẳng tới thẻ căn.
   if (state.cuon) { const el = $('#' + state.cuon); if (el && innerWidth < 860) pane.scrollTop = el.getBoundingClientRect().top - pane.getBoundingClientRect().top + pane.scrollTop - 8; state.cuon = null; }
   const unit = mbDung()?.can[state.mb.sel];
-  if (vtBat() && state.vt.sel) window.natUnitBadge(state.vt.sel, $('#theVT'), reduce);
+  if (vtBat() && state.vt.sel) window.natUnitBadge(vtHien(state.vt.sel), $('#theVT'), reduce);
   else window.natUnitBadge(unit && maDayDu(unit,state.mb.tang), $('#theCan'), reduce);
   renderFlow();
 }
@@ -2892,7 +2900,7 @@ function apDsHtml() {
     .sort((a, b) => (apCon(b.q) - apCon(a.q)) || a.q.gia - b.q.gia);
   const gMin = con.length ? Math.min(...con.map(l => apGiaVAT(l.q))) : null;
   return `<p><button class="chip" data-zone="all">← Toàn cảnh Thành phố mới</button></p><h2>Artisan Park</h2>
-  <p class="mute small">Gamuda Land · đường Lê Hoàn · 349 căn nhà phố 3 tầng và shophouse 4 tầng · đã bàn giao. Trên sa bàn: ${nf.format(ART.lo.length)} lô theo mặt bằng phân lô; căn còn trong quỹ đại lý có dấu màu trên nóc; cụm K5 (57 căn) dựng hình, chưa chọn được.</p>
+  <p class="mute small">Gamuda Land · đường Lê Hoàn · 349 căn nhà phố 3 tầng và shophouse 4 tầng · cụm K5 đang xây, các cụm khác đã bàn giao. Trên sa bàn: ${nf.format(ART.lo.length)} lô theo mặt bằng phân lô; căn còn trong quỹ đại lý có dấu màu trên nóc; cụm K5 (57 căn) dựng hình theo mặt bằng, chưa chọn được.</p>
   <div class="zones"><div class="zone"><span class="dot" style="background:${rgb(AP_MAU.TH)}"></span><b>Nhà phố 3 tầng</b><span>${con.filter(l => l.loai === 'TH').length} căn còn trong quỹ</span></div><div class="zone"><span class="dot" style="background:${rgb(AP_MAU.SH)}"></span><b>Shophouse 4 tầng</b><span>${con.filter(l => l.loai === 'SH').length} căn còn trong quỹ</span></div></div>
   <form class="timcan" data-aptim="1" role="search"><label class="sr" for="apTim">Nhập mã căn Artisan</label><input id="apTim" name="ma" placeholder="Mã căn, ví dụ G9C1.215" autocomplete="off" maxlength="12"><button class="btn" type="submit">Mở căn</button></form>
   <h3 id="roGia">Rổ giá Artisan Park</h3>
@@ -3011,7 +3019,7 @@ let VTB = null;
 const vtTex = { tex: null, key: null, anh: {} };
 const vtBat = () => !!(VTB && state.vt && state.daSel === VTB.da);
 function vtDung(id) { const v = VTBS[id]; if (v) VTB = v; return v || null; }
-function vtCao(t) { return t <= 1 ? 0 : daCao(t - 1); }   // mặt sàn tầng t (m)
+function vtCao(t) { return VTB?.cao?.[t] ?? (t <= 1 ? 0 : daCao(t - 1)); }   // mặt sàn tầng t (m)
 const vtTenTang = (t) => VTB && VTB.tenTang && VTB.tenTang[t] ? `${t} (${VTB.tenTang[t]})` : String(t);
 function vtChuanBi(v) {
   const d = v.d, ds = [];
@@ -3019,14 +3027,17 @@ function vtChuanBi(v) {
   v.tam = ds.length ? [ds.reduce((a, p) => a + p[0], 0) / ds.length, ds.reduce((a, p) => a + p[1], 0) / ds.length] : [d.tam[0], W(d.tam[1])];
   v.dsTang = [...new Set(v.nhom.flatMap(g => g.tang))].sort((a, b) => a - b);
   v.maMau = v.maMau || '{toa}.{tang}.{so}';
+  v.tra = new Map(); for (const g of v.nhom) for (const t of g.tang) for (const toa in g.can) for (const so in g.can[toa]) v.tra.set(vtMa(toa, t, so, v).toUpperCase(), { toa, tang: t, so });
 }
 const vtXY = (r) => Array.isArray(r) ? [r[3], r[4]] : [r.x, r.y];
 const vtSoSort = (a, b) => a.localeCompare(b, 'en', { numeric: true });
-function vtMa(t, tang, so, v = VTB) { return v.maMau.replace('{toa}', t).replace('{tang2}', String(tang).padStart(2, '0')).replace('{tang}', tang).replace('{so}', so); }
+const vtHien = (ma) => String(ma).split(':').pop();   // bỏ tiền tố dự án khi hiển thị
+function vtMa(t, tang, so, v = VTB) { tang = v.nhanTang?.[t]?.[tang] ?? tang; return v.maMau.replace('{toa}', t).replace('{tang2}', String(tang).padStart(2, '0')).replace('{tang}', tang).replace('{so}', so); }
 function vtNhomV(v, t) { return v && t ? v.nhom.find(g => g.tang.includes(+t)) : null; }
 function vtNhom(t) { return vtNhomV(VTB, t || (state.vt && state.vt.tang)); }
 function vtTach(ma, v = VTB) {
   if (!v) return null;
+  const co = v.tra?.get(String(ma).toUpperCase()); if (co) return { ...co, ma: vtMa(co.toa, co.tang, co.so, v) };
   const p = String(ma).toUpperCase().split('.'); if (p.length !== 3) return null;
   const toa = p[0], tang = parseInt(p[1], 10), g = vtNhomV(v, tang); if (!g || !g.can[toa]) return null;
   const so = Object.keys(g.can[toa]).find(k => k.toUpperCase() === p[2] || (/^\d+$/.test(p[2]) && /^\d+$/.test(k) && +k === +p[2]));
@@ -3058,7 +3069,7 @@ function vtCan(ma) {
     return { ...m, mauMa: r[0], loai: vtLoai(r[0]), san, sd, dup: dup ? [r[1], r[5]] : null, mau, gia: vtGia(m.toa, r[0], san) };
   }
   const gh = VTB.gioHang && VTB.gioHang[m.ma], t = gh ? gh.t : r.t;
-  return { ...m, mauMa: r.m, loai: (VTB.loai && VTB.loai[t]) || t, san: gh ? gh.s : r.s, sd: gh ? gh.d : r.d, pes: r.pes || null, mau: {}, gio: gh || null, gia: null };
+  return { ...m, mauMa: r.m, loai: (VTB.loai && VTB.loai[t]) || t, san: gh ? gh.s : r.s, sd: gh ? gh.d : r.d, pes: r.pes || null, ghi: r.ghi, mau: (VTB.mau || {})[r.m] || {}, gio: gh || null, gia: null };
 }
 const vtTy = (v) => (v / 1e9).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const vtTy2 = (v) => (v / 1e9).toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -3072,7 +3083,7 @@ function vtDungTex(g) {
   const st = state.vt, key = [VTB.da, g.id, st.tang, st.sel, st.hover, state.cart.map(c => c.k).join()].join('|');
   if (vtTex.key === key && vtTex.tex) return true;
   const im = vtAnh(g); if (!im) return false;
-  const k = 1.5, cw = Math.round(g.rong * k), ch = Math.round(g.cao * k);
+  const k = Math.min(1.5, Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)) / Math.max(g.rong, g.cao)), cw = Math.round(g.rong * k), ch = Math.round(g.cao * k);
   const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const x = cv.getContext('2d');
   x.drawImage(im, 0, 0, cw, ch);
   const mk = document.createElement('canvas'); mk.width = cw; mk.height = ch; const m = mk.getContext('2d');
@@ -3085,9 +3096,9 @@ function vtDungTex(g) {
     const chon = st.sel === ma, rua = st.hover === ma, tv = inCart('vt:' + ma), ban = !!(VTB.gioHang && VTB.gioHang[ma]);
     if (chon || rua || tv) { x.beginPath(); x.arc(px, py, 34 * k, 0, 7); x.fillStyle = chon ? 'rgba(255,128,46,.45)' : tv ? 'rgba(60,190,110,.38)' : 'rgba(255,230,150,.4)'; x.fill(); }
     const fs = 15 * k; x.font = `700 ${fs}px system-ui, sans-serif`;
-    const w = x.measureText(ma).width + 8 * k;
+    const nhan = VTB.cao ? (VTB.toa.length > 1 ? t + '.' : '') + n : ma, w = x.measureText(nhan).width + 8 * k;
     x.fillStyle = chon ? '#ff8a3d' : ban ? '#1f8f5a' : 'rgba(255,255,255,.9)'; x.fillRect(px - w / 2, py - fs * .72, w, fs * 1.44);
-    x.fillStyle = chon || ban ? '#fff' : '#1d1a14'; x.fillText(ma, px, py + 1);
+    x.fillStyle = chon || ban ? '#fff' : '#1d1a14'; x.fillText(nhan, px, py + 1);
   }
   if (!vtTex.tex) vtTex.tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, vtTex.tex); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -3118,7 +3129,7 @@ function vtHit(cx, cy) {
   const b = vtKhung(g), dx = p[0] - b.x, dy = p[1] - b.y, c = Math.cos(b.rot), s = Math.sin(b.rot);
   const lx = c * dx + s * dy, ly = -s * dx + c * dy, px = (lx / b.w + .5) * g.rong, py = (.5 - ly / b.h) * g.cao;
   if (!Object.values(g.vien).some(v => trongDaGiac(px, py, v))) return null;
-  let ma = null, bd = 70;
+  let ma = null, bd = VTB.cao ? 160 : 70;
   for (const t in g.can) for (const n in g.can[t]) { const [xp, yp] = vtXY(g.can[t][n]), d = Math.hypot(xp / 100 * g.rong - px, yp / 100 * g.cao - py); if (d < bd) { bd = d; ma = vtMa(t, state.vt.tang, n); } }
   return { ma };
 }
@@ -3134,7 +3145,9 @@ function moTangVung(tang, sel) {
   state.vt = { tang, sel: m ? m.ma : null, hover: null };
   state.keepScroll = !moi && !sel; if (state.vt.sel) state.cuon = 'theVT';
   const h = vtCao(tang);
-  if (moi) fly({ tx: VTB.tam[0], ty: VTB.tam[1], tz: h, dist: innerWidth < 860 ? 240 : 195, pitch: 1.12, yaw: T.yaw }); else fly({ ...T, tz: h });
+  const k0 = VTB.cao && vtKhung(vtNhom(tang));
+  if (moi && k0) fly({ tx: k0.x, ty: k0.y, tz: h, dist: Math.max(110, Math.max(k0.w, k0.h) * (innerWidth < 860 ? 1.9 : 1.4)), pitch: 1.05, yaw: T.yaw });
+  else if (moi) fly({ tx: VTB.tam[0], ty: VTB.tam[1], tz: h, dist: innerWidth < 860 ? 240 : 195, pitch: 1.12, yaw: T.yaw }); else fly({ ...T, tz: h });
   syncHash(); refreshStates(); render();
 }
 function buocTangVung(d) { const ds = VTB.dsTang, i = ds.indexOf(state.vt.tang) + d; if (i >= 0 && i < ds.length) moTangVung(ds[i], null); }
@@ -3154,25 +3167,26 @@ function chonCanVung(ma, touch = false) {
   }
   if (innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
 }
-const vtTenToa = (t) => VTB.tenToa && VTB.tenToa[t] ? `Tháp ${VTB.tenToa[t]}` : `Tháp ${t}`;
+const vtTenToa = (t) => { const n = VTB.tenToa?.[t]; return n ? (/^(Tháp|Block|Orchard|Aura|Bliss)/.test(n) ? n : `Tháp ${n}`) : `${VTB.cao ? 'Khối' : 'Tháp'} ${t}`; };
 function vtCardHtml(o) {
   const nf2 = (v) => v.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const k = 'vt:' + o.ma, mau = o.mau, gh = o.gio;
   const giaTxt = gh ? `${vtTy2(gh.p)} tỷ (niêm yết)` : o.gia ? `${vtTy(o.gia[0])}${o.gia[1] !== o.gia[0] ? `–${vtTy(o.gia[1])}` : ''} tỷ` : '';
-  const sub = `${o.loai} · ${nf2(o.san)} m²${giaTxt ? ' · ' + giaTxt : ''}`;
+  const sub = `${o.loai}${o.san || o.sd ? ` · ${nf2(o.san || o.sd)} m²` : ''}${giaTxt ? ' · ' + giaTxt : ''}`;
   const giaRows = gh ? `
     <tr><td>Giá niêm yết (chưa VAT, KPBT)</td><td class="r"><b>${vtTy2(gh.p)} tỷ</b></td></tr>
     <tr><td>Đơn giá</td><td class="r">${(gh.dg / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr/m²</td></tr>
     <tr><td>Tổng gồm VAT và KPBT</td><td class="r">${vtTy2(gh.tong)} tỷ</td></tr>`
-    : `<tr><td>Giá tham khảo</td><td class="r"><b>${o.gia ? `${vtTy(o.gia[0])}${o.gia[1] !== o.gia[0] ? ` – ${vtTy(o.gia[1])}` : ''} tỷ` : 'tư vấn báo giá'}</b></td></tr>`;
-  return `<div class="card" id="theVT"><h3 style="margin-top:0">Căn ${esc(o.ma)}</h3>
+    : `<tr><td>Giá tham khảo</td><td class="r"><b>${o.gia ? `${vtTy(o.gia[0])}${o.gia[1] !== o.gia[0] ? ` – ${vtTy(o.gia[1])}` : ''} tỷ` : VTB.moCan ? 'xem trong giỏ hàng dự án' : 'tư vấn báo giá'}</b></td></tr>`;
+  return `<div class="card" id="theVT"><h3 style="margin-top:0">Căn ${esc(vtHien(o.ma))}</h3>
   <p class="mute small">${esc(vtTenToa(o.toa))} · tầng ${esc(vtTenTang(o.tang))} · mẫu ${esc(o.mauMa)}</p>
   ${gh ? `<p class="small"><span class="chip" aria-pressed="true">Đang mở bán · rổ hàng ${esc(VTB.gioNgay)}</span></p>` : ''}
   <table class="kv"><tbody>
     <tr><td>Loại căn</td><td class="r">${esc(mau.ten || o.loai)}</td></tr>
     ${mau.phong ? `<tr><td>Phòng</td><td class="r">${esc(mau.phong)}</td></tr>` : ''}
-    <tr><td>Diện tích tim tường</td><td class="r">${nf2(o.san)} m²</td></tr>
-    <tr><td>Diện tích thông thuỷ</td><td class="r">${nf2(o.sd)} m²</td></tr>
+    ${o.san ? `<tr><td>Diện tích tim tường</td><td class="r">${nf2(o.san)} m²</td></tr>` : ''}
+    ${o.sd ? `<tr><td>Diện tích thông thuỷ</td><td class="r">${nf2(o.sd)} m²</td></tr>` : ''}
+    ${o.ghi ? `<tr><td>Ghi chú</td><td class="r">${esc(o.ghi)}</td></tr>` : ''}
     ${o.dup ? `<tr><td>Duplex</td><td class="r">tầng dưới ${nf2(o.dup[0])} m² · tầng trên ${nf2(o.dup[1])} m²</td></tr>` : ''}
     ${mau.vuon || o.pes ? `<tr><td>Sân vườn</td><td class="r">${nf2(mau.vuon || o.pes)} m²</td></tr>` : ''}
     ${gh && gh.huong ? `<tr><td>Hướng</td><td class="r">${esc(gh.huong)}</td></tr>` : ''}
@@ -3181,14 +3195,15 @@ function vtCardHtml(o) {
   </tbody></table>
   ${gh || o.gia ? `<p class="mute small">${esc(VTB.giaGhi)}</p>` : ''}
   ${mau.anh ? `<figure style="margin:8px 0"><img src="${esc(mau.anh)}" alt="Layout mẫu ${esc(o.mauMa)}" loading="lazy" data-zoom="${esc(mau.anh)}" style="width:100%;border-radius:8px;background:#fff"><figcaption class="mute small">Layout mẫu ${esc(mau.tuongDuong || o.mauMa)}${mau.tuongDuong ? ' (mẫu tương đương)' : ''}</figcaption></figure>` : ''}
-  <p><a class="btn primary block" href="${esc(VTB.banTinh)}?can=${encodeURIComponent(o.ma)}" target="_top">Bản tính căn ${esc(o.ma)} theo phương thức thanh toán →</a></p>
+  ${VTB.moCan ? `<p><a class="btn primary block" href="${esc(VTB.moCan.replace('{ma}', encodeURIComponent(vtHien(o.ma))))}" target="_top">Giá, layout và bản tính căn ${esc(vtHien(o.ma))} →</a></p>` : ''}
+  ${VTB.banTinh ? `<p><a class="btn primary block" href="${esc(VTB.banTinh)}?can=${encodeURIComponent(o.ma)}" target="_top">Bản tính căn ${esc(o.ma)} theo phương thức thanh toán →</a></p>` : ''}
   <div class="row"><button class="btn ${inCart(k) ? '' : 'primary'}" data-vtchon="${esc(o.ma)}" data-vtsub="${esc(sub)}">${inCart(k) ? '✓ Đã chọn để tham vấn · bỏ chọn' : 'Chọn căn này để tham vấn'}</button></div></div>`;
 }
 function vtHtml() {
   const tangs = VTB.dsTang, nGio = VTB.gioHang ? Object.keys(VTB.gioHang).length : 0;
   const tenDs = VTB.toa.map(t => VTB.tenToa && VTB.tenToa[t] ? VTB.tenToa[t] : t).join(', ');
   if (!vtBat()) return `<div class="card"><b>Bóc tầng · chọn căn ${esc(tenDs)}</b>
-    <p class="mute small">${nf.format(VTB.tongCan)} căn theo mặt bằng tầng của chủ đầu tư${nGio ? `; ${nGio} căn đang mở bán (rổ hàng ${esc(VTB.gioNgay)}) tô xanh trên mặt bằng` : ''}. Chọn tầng để xem mặt bằng và mã căn ngay trên sa bàn.</p>
+    <p class="mute small">${VTB.tongCan ? nf.format(VTB.tongCan) + ' căn' : 'Từng căn'} theo mặt bằng tầng của chủ đầu tư${nGio ? `; ${nGio} căn đang mở bán (rổ hàng ${esc(VTB.gioNgay)}) tô xanh trên mặt bằng` : ''}. Chọn tầng để xem mặt bằng và mã căn ngay trên sa bàn.</p>${VTB.cao && VTB.nguon ? `<p class="mute small">${esc(VTB.nguon)}</p>` : ''}
     <p class="small">${tangs.map(t => `<button class="chip" data-vttang="${t}">${esc(vtTenTang(t))}</button>`).join(' ')}</p></div>`;
   const t = state.vt.tang, g = vtNhom(), o = state.vt.sel && vtCan(state.vt.sel), i = tangs.indexOf(t);
   const ds = VTB.toa.map(tw => g.can[tw] ? `<p class="small"><b>${esc(VTB.tenToa && VTB.tenToa[tw] ? VTB.tenToa[tw] : tw)}</b> ${Object.keys(g.can[tw]).sort(vtSoSort).map(n => { const ma = vtMa(tw, t, n); return `<button class="chip" data-vtcan="${esc(ma)}" aria-pressed="${state.vt.sel === ma}">${esc(n)}${VTB.gioHang && VTB.gioHang[ma] ? ' ●' : ''}${inCart('vt:' + ma) ? ' ✓' : ''}</button>`; }).join(' ')}</p>` : '').join('');
@@ -3203,7 +3218,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.vtcan) chonCanVung(b.dataset.vtcan);
   else if (b.dataset.vtbuoc) { if (vtBat()) buocTangVung(+b.dataset.vtbuoc); }
   else if (b.dataset.vtdong) dongTangVung();
-  else { state.keepScroll = true; toggleCart('vt:' + b.dataset.vtchon, `${VTB.d.ten} · ${b.dataset.vtchon}`, b.dataset.vtsub); vtTex.key = null; }
+  else { state.keepScroll = true; toggleCart('vt:' + b.dataset.vtchon, `${VTB.d.ten} · ${vtHien(b.dataset.vtchon)}`, b.dataset.vtsub); vtTex.key = null; }
 });
 document.addEventListener('change', e => { if (e.target.id === 'vtTangSel') moTangVung(e.target.value); });
 function duAnHtml() {
@@ -3743,9 +3758,9 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     layChiTiet('chinh-sach.json', { cache: 'no-cache' }),
     layChiTiet('layout.json'),
     layNM('metro.json'),
-    layNM('artisan.json?v=2.56.0'),
+    layNM('artisan.json?v=2.173.0'),
     VUNG || DA ? ((VUNG || DA).congTrinh ? fetch((VUNG || DA).congTrinh).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)) : lay('cong-trinh.json?v=2.161.0'),
-    DA ? Promise.resolve(null) : fetch(VUNG ? VUNG.duAn : 'du-an-nen.json?v=2.161.0').then(r => r.ok ? r.json() : null).catch(() => null),
+    DA ? Promise.resolve(null) : fetch(VUNG ? VUNG.duAn : 'du-an-nen.json?v=2.173.0').then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
   if (invData && invData.units) inv = invData;
   if (gref) { GEO = gref; geo.init(gref); }
@@ -3759,7 +3774,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     c.khoi = c.khoiM.map(([e, n, w, h, g, z0, z, col, mau]) => [c.tam[0] + e, c.tam[1] - n, w, h, g, z0, z, col, mau]);
   }
   // bóc tầng dự án vùng: mặt bằng tầng và mã căn theo bản tính (du-an.json > canBoc)
-  if (VUNG && DAN) {
+  if ((VUNG || city) && DAN) {
     const ds = DAN.duAn.filter(d => d.canBoc && d.tam);
     const kq = await Promise.all(ds.map(d => fetch(d.canBoc).then(r => r.ok ? r.json() : null).catch(() => null)));
     ds.forEach((d, i) => { const v = kq[i]; if (!v) return; v.d = d; VTBS[d.id] = v; NHOM['vtb:' + d.id] = 4 + i; vtChuanBi(v); });

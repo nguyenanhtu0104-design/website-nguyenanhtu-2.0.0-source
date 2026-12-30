@@ -276,6 +276,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-30 — **2.173.0** Mặt bằng từng tầng trên sa bàn vùng: dự án khai `canBoc` trong `du-an-nen.json`, dữ liệu dựng bằng `scripts/mat-bang/` (dùng lại phép đặt bản vẽ của `scripts/mo-hinh/`). Chỉ làm dự án có mặt bằng của chủ đầu tư; tầng chưa có bản vẽ thì không hiện, không suy ra từ tầng khác. Tú báo: Artisan Park cụm K5 đang xây; lô G9B.209 là SH3a. Tầng giật cấp Nam Mekong lấy theo mặt bằng tầng 21–30.
 - 2026-12-29 — **2.171.0** Artisan Park: SH là shophouse, TH là townhouse có sân đậu xe (Tú chốt). Số sau mã là kiểu mái: 1 nhọn, 2 ngang, 3 nghiêng. Mã từng lô ở `MA` trong `scripts/mo-hinh/artisan.py`, không tự chia xen kẽ.
 - 2026-12-29 — **2.170.0** Thứ tự Sycamore trên bản đồ: Heights, Hill (hai tháp ở giữa), Grand. Khu có tổng mặt bằng và sơ đồ căn: khớp ranh lô vào mép đường vệ tinh trước, rồi đặt từng căn. Sửa `tuyen` trong `metro.json` thì sửa `lech(s)` trong `a1.py` cùng lúc.
 - 2026-12-29 — **2.169.0** Tú chốt số The Ten theo chủ đầu tư: 300 căn, đất 13.654 m². Có bản vẽ từng mẫu căn thì khai cửa theo mẫu căn rồi lặp theo mặt bằng tầng (`the_nest.py`).

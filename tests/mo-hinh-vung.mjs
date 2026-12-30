@@ -26,4 +26,16 @@ for(const [vung,v] of Object.entries(ds)){
     assert(tg<450000,c.id+' quá nhiều tam giác'); so++; tong+=z.length;
   }
 }
+// Mặt bằng từng tầng: ảnh có thật, mã không trùng, vị trí căn nằm trong đường bao
+let soCan=0; const ma=new Set();
+for(const d of JSON.parse(readFileSync('assets/tools/nam-mekong/du-an-nen.json')).duAn.filter(d=>d.canBoc)){
+  const goc='assets/tools/nam-mekong/', v=JSON.parse(readFileSync(goc+d.canBoc.split('?')[0])); assert.equal(v.da,d.id);
+  const trong=(x,y,P)=>{let o=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [a,b]=P[i],[c,e]=P[j];if((b>y)!==(e>y)&&x<(c-a)*(y-b)/(e-b)+a)o=!o;}return o;};
+  for(const m of Object.values(v.mau||{}))assert(readFileSync(goc+m.anh.split('?')[0]).length>1000);
+  for(const g of v.nhom){ assert(readFileSync(goc+g.anh.split('?')[0]).length<900*1024,g.anh);
+    for(const t of g.tang){ assert(v.cao[t]>0,d.id+' thiếu cao độ tầng '+t);
+      for(const toa in g.can)for(const so in g.can[toa]){ const c=g.can[toa][so], k=v.maMau.replace('{toa}',toa).replace('{tang2}',String(t).padStart(2,'0')).replace('{tang}',v.nhanTang?.[toa]?.[t]??t).replace('{so}',so);
+        assert(!ma.has(k),'trùng mã '+k); ma.add(k); soCan++; assert(Object.values(g.vien).some(P=>trong(c.x/100*g.rong,c.y/100*g.cao,P)),k+' ngoài đường bao'); } } }
+}
+console.log('PASS mặt bằng tầng',soCan,'vị trí căn');
 console.log('PASS',so,'mô hình,',Math.round(tong/1024),'KB');

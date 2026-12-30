@@ -21,8 +21,10 @@ window.natMoHinh = (() => {
   const chung=`#version 300 es
   precision highp float; precision highp sampler2DShadow;
   in vec3 w; in vec3 kh; in vec2 tc; in float ao; flat in vec4 v; flat in float cay;
-  uniform sampler2D atlas;`;
-  const fsBong=chung+`out vec4 o; void main(){ if(v.w>1.5&&v.w<2.5&&texture(atlas,tc).a<.45)discard; o=vec4(1.); }`;
+  uniform sampler2D atlas; uniform vec4 ca; uniform vec3 cb;
+  // Mặt cắt theo tầng: bỏ phần cao hơn cb.z trong khung (tâm ca.xy, hướng ca.zw, nửa cạnh cb.xy)
+  void cat(){ if(cb.z>0. && w.z>cb.z){ vec2 q=w.xy-ca.xy; if(abs(dot(q,ca.zw))<cb.x && abs(dot(q,vec2(-ca.w,ca.z)))<cb.y)discard; } }`;
+  const fsBong=chung+`out vec4 o; void main(){ cat(); if(v.w>1.5&&v.w<2.5&&texture(atlas,tc).a<.45)discard; o=vec4(1.); }`;
   const fs=chung+`
   uniform sampler2DShadow bong; uniform mat4 sm; uniform vec3 sun,eye; uniform float dem,coBong,nhat;
   out vec4 o;
@@ -36,6 +38,7 @@ window.natMoHinh = (() => {
     return t/9.;
   }
   void main(){
+    cat();
     vec3 n=normalize(cross(dFdx(w),dFdy(w))),mat=normalize(eye-w); if(dot(n,mat)<0.)n=-n;
     vec3 c=v.rgb; float k=v.w,a=1.,bongLoang=0.; vec3 phat=vec3(0.);
     float px=length(fwidth(w));
@@ -87,10 +90,11 @@ window.natMoHinh = (() => {
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)r[j*4+i]=a[i][4+j];return r;};
   function tao({gl,W,mk,cum,duong,rev='',invalidate}){
     if(!window.DecompressionStream)return null;
-    const ds=cum.map(c=>({...c,x:c.tam[0],y:W(c.tam[1]),st:0})); let P,Pb,U={},Ub={},atlas,sm,fb,tex,khoa='',hoat=[],bongCum=[];
+    const ds=cum.map(c=>({...c,x:c.tam[0],y:W(c.tam[1]),st:0})); let P,Pb,U={},Ub={},atlas,sm,fb,tex,khoa='',hoat=[],bongCum=[],cat=null;
+    const catDung=c=>cat&&(cat.da?c.da?.includes(cat.da):c.zone?.includes(cat.zone))?cat:null;
     const N=2048;
     function chuanBi(){
-      P=mk(vs,fs);Pb=mk(vs,fsBong); for(const n of['vp','sm','goc','ti','ti0','vl','atlas','bong','sun','eye','dem','coBong','nhat']){U[n]=gl.getUniformLocation(P,n);Ub[n]=gl.getUniformLocation(Pb,n);}
+      P=mk(vs,fs);Pb=mk(vs,fsBong); for(const n of['vp','sm','goc','ti','ti0','vl','atlas','bong','sun','eye','dem','coBong','nhat','ca','cb']){U[n]=gl.getUniformLocation(P,n);Ub[n]=gl.getUniformLocation(Pb,n);}
       atlas=gl.createTexture(); gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([120,140,70,255]));
       const im=new Image(); im.onload=()=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);khoa='';invalidate();}; im.src=duong+'vat-lieu.webp'+rev;
       tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,N,N,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
@@ -118,6 +122,7 @@ window.natMoHinh = (() => {
     }
     function ve(u,list,gan,trong,vua=true){
       for(const c of list){
+        const k=catDung(c); if(k)gl.uniform4f(u.ca,k.x,k.y,Math.cos(k.rot),Math.sin(k.rot)); gl.uniform3f(u.cb,k?k.w/2:0,k?k.h/2:0,k?k.z:-1);
         gl.uniform3fv(u.goc,c.goc);gl.uniform1f(u.ti0,c.ti);gl.uniform4fv(u.vl,c.vl);
         for(const p of c.phan){
           if(!!p.trong!==trong || p.nho&&!gan || p.vua&&!vua)continue;
@@ -160,11 +165,12 @@ window.natMoHinh = (() => {
         bongCum=hoat.filter((c,i)=>!i||Math.hypot(C.tx-c.x,C.ty-c.y)-c.R<Math.max(120,Math.min(C.dist*.7,520)));
         return hoat;
       },
+      catTang(c){cat=c;},
       xong:id=>hoat.some(c=>c.id===id),
       draw(vp,eye,sun,dem,C,nhe){
         if(!hoat.length)return;
         const s=[...sun];if(s[2]<.2)s[2]=.2;const q=Math.hypot(...s);s.forEach((v,i)=>s[i]=v/q);
-        const k=bongCum.map(c=>c.id).join()+s.map(v=>v.toFixed(2)); if(k!==khoa && dem<.95 && (!nhe||!khoa)){veBong(bongCum,s);khoa=k;}
+        const k=bongCum.map(c=>c.id).join()+s.map(v=>v.toFixed(2))+(cat?[cat.da||cat.zone,cat.z,cat.x]:''); if(k!==khoa && dem<.95 && (!nhe||!khoa)){veBong(bongCum,s);khoa=k;}
         gl.useProgram(P);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas);
         gl.uniform1i(U.atlas,0);gl.uniform1i(U.bong,1);gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform3fv(U.eye,eye);gl.uniform3fv(U.sun,s);gl.uniform1f(U.dem,dem);gl.uniform1f(U.coBong,sm?1:0);if(sm)gl.uniformMatrix4fv(U.sm,false,sm);
         gl.uniform1f(U.nhat,1);ve(U,hoat,C.dist<620&&!nhe,false,C.dist<1000&&!nhe);

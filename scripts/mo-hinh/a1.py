@@ -21,6 +21,7 @@ for s in(-1,1):
     a=s*NH
     for r in np.arange(76,150,7): L=M.p('nen'); P=[pt(r,a-.0016),pt(r+3.4,a-.0012),pt(r+3.4,a+.0012),pt(r,a+.0016)]; N.phang(Polygon(P),.19,VACH)
     for k in range(9): N.phang(q_(146,149.5,a-.055+k*.0125,a-.049+k*.0125),.19,VACH)
+COTV=[]
 for s in(-1,1):
     a0,a1=(.17,1.515) if s>0 else (-.21,-1.545); lo,hi=min(a0,a1),max(a0,a1)
     cung=lambda R_,a,b:[pt(R_,t) for t in np.linspace(a,b,max(3,int(abs(b-a)*R_/3.5)))]
@@ -28,8 +29,6 @@ for s in(-1,1):
     else: g=Polygon(cung(140,-.215,-.565)+[pt(124.2,-.603),pt(122,-.70),pt(124.4,-.79)]+cung(140,-.835,-1.54)+cung(80,-1.44,-.82)+cung(94.5,-.79,-.612)+cung(80,-.575,-.357)+[pt(84,-.318),pt(102.2,-.297),pt(106.2,-.237),pt(127.2,-.229)])   # nha da nang, hai khuyet
     g=orient(g.buffer(0)).buffer(-2).buffer(2,join_style=1); print('khoi',round(g.area)); N.phang(q_(72,157,lo-.05,hi+.05).difference(duong),.14,DAS)
     T=M.p('thuongMai'); T.phang(g,5.6,DA)
-    # mai: co ria ngoai, loi dao trong
-    T.phang(g.intersection(q_(126,150,lo,hi)).buffer(-1.4),5.75,CO); T.phang(g.intersection(q_(96,100,lo+.1,hi-.1)),5.72,DAD)
     T.vach(g,0.1,5.6,KTOI,.9,.6); T.vach(g.buffer(1.3),4.9,6.3,TRANG); T.phang(g.buffer(1.3).difference(g.buffer(-.3)),6.3,TRANG); T.phang(g.buffer(1.3),4.9,TRANG,.7)
     B=np.array(g.exterior.coords); Ls=LineString(B); n=int(Ls.length/5.5)
     for k in range(n):
@@ -38,12 +37,48 @@ for s in(-1,1):
         u0,v0,u1,v1=shop(int(rng.integers(0,16))); uv=[(u0,v1),(u1,v1),(u1,v0),(u0,v0)]
         if dx*ny-dy*nx>0: uv=[uv[1],uv[0],uv[3],uv[2]]
         T.tu((A.x+nx*.12,A.y+ny*.12,.3),(Q.x+nx*.12,Q.y+ny*.12,.3),(Q.x+nx*.12,Q.y+ny*.12,4.7),(A.x+nx*.12,A.y+ny*.12,4.7),SHOP,1,uv); T.hop(A.x+nx*.3,A.y+ny*.3,.1,.35,.35,5,TRANG)
-    for b0,b1,r0,r1 in((.36,.68,102,119),(.88,1.26,98,119)) if s>0 else ((.30,.52,103,122),(.93,1.33,97,119)):
-        p=q_(r0,r1,*sorted((s*b0,s*b1))); T.khoi(p,5.6,9.2,KTOI); T.khoi(p.buffer(1.5,join_style=2),9.2,10.1,TRANG,TRANG); T.phang(p.buffer(.6,join_style=2),10.2,COM); T.phang(p.buffer(-3,join_style=2),10.24,GO if b0>.8 else COM)
-    for k in range(34):
-        a=rng.uniform(lo+.06,hi-.06); r=rng.choice([rng.uniform(127,137),rng.uniform(85,91)]); g.buffer(-2).contains(Point(pt(r,a))) and M.dat('cay' if k%2 else 'cay2',*pt(r,a),5.6,k,rng.uniform(3.2,5.5) if r<100 else rng.uniform(4.5,7))
-    for k in range(40): a=lo+.05+(hi-lo-.1)*k/39; g.contains(Point(pt(84.6,a))) and M.dat('buiCay',*pt(84.6,a),5.7,k,1.7)
-    for k in range(26): q=pt(rng.uniform(90,121),rng.uniform(lo+.08,hi-.08)); g.contains(Point(q)) and M.dat('nguoi',*q,5.7,k,1,int(rng.integers(1,9)))
+    if s>0:                               # tay bac: nha lon mai cong trang, lam ngang (hai phoi canh Tu gui 30/12/2026)
+        T.vach(g.buffer(-2.2),5.6,19.2,KTOI)
+        for z in np.arange(6.4,18.9,1.25): T.vach(g.buffer(.15),z,z+.42,XAM); T.phang(g.buffer(.15).difference(g.buffer(-.9)),z+.42,XAM,.9)
+        for z in(9.9,14.4): T.vach(g.buffer(-.3),z-.3,z+.3,TRANG)
+        Ng=140.4
+        for k in range(9):                # man hinh, bien quang cao mat ngoai
+            a=.30+k*.135; u0,v0,u1,v1=shop((k*5)%16); P,Q=pt(Ng,a),pt(Ng,a+.075); T.tu((*P,7.6),(*Q,7.6),(*Q,14),(*P,14),SHOP,1,[(u0,v1),(u1,v1),(u1,v0),(u0,v0)])
+        m_,n_=20,5; G=[]
+        for i_ in range(m_+1):
+            t=i_/m_; a=.12+1.47*t; e=abs(2*t-1)**2.6; ri,ro=78+27*e,145-12*e; G.append([(*pt(ri+(ro-ri)*j_/n_,a),19.6+3.0*math.sin(j_/n_*H)*(1-.6*e)) for j_ in range(n_+1)])
+        G=np.array(G); T.luoi(G,TRANG); T.luoi(G-np.array([0,0,.9]),XAM,.8)
+        for b in(G[:,0],G[:,-1],G[0],G[-1]): T.luoi(np.array([b,b-np.array([0,0,.9])]),TRANG)
+        L=M.p('maiLuoi')
+        for i_ in range(0,m_): 
+            for j_ in range(n_): L.ong([G[i_][j_]+[0,0,.06],G[i_+1][j_+1]+[0,0,.06]],.09,XAM,3); L.ong([G[i_+1][j_]+[0,0,.06],G[i_][j_+1]+[0,0,.06]],.09,XAM,3)
+        T.phang(g.buffer(-3),19.2,XAM)
+    else:                                 # dong nam: nha vo lam xam mai kinh doc, sanh mai kinh o cheo, bac thang o giua
+        LAMX=vl('lamXam','#8a8782'); KM=vl('kinhMai','#a9c4dc'); a_=(-.87,-1.17,-1.47); P=[pt(86,x) for x in a_]+[pt(136,x) for x in a_[::-1]]; hz=[25,26,24.5,20,21,20]; m=len(P); C_=np.mean(P,0)
+        for k in range(m):
+            A,B_=np.array(P[k]),np.array(P[(k+1)%m]); za,zb=hz[k],hz[(k+1)%m]; d=np.hypot(*(B_-A)); an=math.atan2(*(B_-A)[::-1]); no=np.array([math.sin(an),-math.cos(an)]); no=no if no@(A-C_)>0 else -no
+            T.tu((*A,5.6),(*B_,5.6),(*B_,za*0+9.2),(*A,9.2),KTOI); T.tu((*A,9.2),(*B_,9.2),(*B_,zb),(*A,za),DAD,.95); nk=max(2,round(d/1.25))
+            for q in range(nk): t=(q+.5)/nk; T.hop(*(A+(B_-A)*t+no*.35),9.0,.3,.75,za+(zb-za)*t-8.6,LAMX,an)
+            if k in(0,5):                 # bien quang cao lon mat phia sanh va mat duong noi bo
+                u0,v0,u1,v1=shop(3 if k else 9); e=[A+(B_-A)*t+no*.8 for t in(.3,.72)]; T.tu((*e[0],11),(*e[1],11),(*e[1],17.5),(*e[0],17.5),SHOP,1,[(u0,v1),(u1,v1),(u1,v0),(u0,v0)])
+        o=T.dinh([(*p,h) for p,h in zip(P,hz)],LAMX); T.i+=[o,o+1,o+4,o,o+4,o+5,o+1,o+2,o+3,o+1,o+3,o+4]
+        for x0,x1,ha,hb in((0,1,(25,26),(20,21)),(1,2,(26,24.5),(21,20))):       # mai kinh chia o
+            q=lambda u,v:(*((np.array(P[x0])*(1-u)+np.array(P[x1])*u)*(1-v)+(np.array(P[5-x0])*(1-u)+np.array(P[5-x1])*u)*v),(ha[0]*(1-u)+ha[1]*u)*(1-v)+(hb[0]*(1-u)+hb[1]*u)*v+.12); G=np.array([[q(.1+.8*i_/7,.12+.74*j_/7) for j_ in range(8)] for i_ in range(8)]); T.luoi(G,KM); L=M.p('maiLuoi'); [L.ong(G[i_]+[0,0,.05],.08,TRANG,3) for i_ in range(8)]; [L.ong(G[:,j_]+[0,0,.05],.08,TRANG,3) for j_ in range(8)]
+        for k in range(46):               # man lam cong om phia ngoai, cao dan
+            t=k/45; x,y=pt(140.5+1.5*math.sin(t*H),-.92-.60*t); T.hop(x,y,5.6,.3,.9,7+12*t**.8,LAMX,-.92-.60*t+AX+H/2)
+        pv=Polygon([pt(91,-.36),pt(108,-.30),pt(130,-.275),pt(131,-.40),pt(129,-.53),pt(96,-.545)]); T.vach(pv.buffer(-1.2),5.6,8.0,KTOI); c=pv.centroid; uu=np.array([math.cos(AX-.4),math.sin(AX-.4)]); vv=np.array([-uu[1],uu[0]]); L=M.p('maiLuoi'); cz=lambda p:8.0+1.5*min(1,max(0,pv.exterior.distance(Point(*p))/9)); b_=4.2
+        for i_ in range(-9,10):
+            for j_ in range(-9,10):       # o kinh cheo hinh thoi, chua lo cho cay o giua
+                e=np.array((c.x,c.y))+(uu+vv)*b_/1.414*i_*.5+(uu-vv)*b_/1.414*j_*.5; h_=b_*.5/1.414; o4=[e+uu*h_*2*0+(uu+vv)*h_*.5*sx+(uu-vv)*h_*.5*sy for sx,sy in((-1,-1),(1,-1),(1,1),(-1,1))]
+                o4=[e+((uu+vv)*sx+(uu-vv)*sy)*b_/1.414*.25 for sx,sy in((-1,-1),(1,-1),(1,1),(-1,1))]
+                if not pv.contains(Polygon(o4)) or Point(e).distance(c)<4.2: continue
+                q4=[(*p,cz(p)) for p in o4]; T.tu(*q4,KM); [L.ong([q4[z_],q4[(z_+1)%4]],.07,TRANG,3) for z_ in range(4)]
+        T.phang(pv,7.98,KM); M.p('maiLuoi').ong([(*p,8.05) for p in pv.exterior.coords],.22,TRANG,4); T.vach(pv,7.6,8.05,TRANG); M.dat('cay',c.x,c.y,5.6,1,6.5)
+        for k in range(10): T.khoi(q_(122+k*2,124.2+k*2,-.785,-.612),.1,5.4-k*.55,DAS,DAS)                    # bac thang xuong duong
+        for k in range(7): COTV.append(pt(100+(k%3)*8,-.60-.036*k))
+        for k in range(14): M.dat('cay' if k%2 else 'cay2',*pt(134+(k%2)*3,-.24-.022*k),5.6,k,rng.uniform(3.5,5))
+        for k in range(26): q=pt(rng.uniform(97,121),rng.uniform(-.84,-.58)); g.contains(Point(q)) and M.dat('nguoi',*q,5.7,k,1,int(rng.integers(1,9)))
+        for k in range(8): M.dat('du',*pt(112+(k%4)*3,-.83+.03*k),5.7,k,1.1,1 if k%2 else 128)
     # mai luoi trang vat qua duong
     G=[];nn=15
     for i in range(nn):
@@ -75,16 +110,18 @@ for k in range(48): S.hop(*pt(34.8,k*TAU/48),.1,.3,.5,28,TRANG,k*TAU/48+AX)
 vg([(46,6.2),(46,7.0),(35,7.0)],vl('sanGo','#8f7355',7)); vg([(35,6.2),(46,6.2)],TRANG,.7)
 for k in range(20): x,y=pt(43.5,k*TAU/20); S.hop(x,y,.1,.8,.8,6.2,BT)
 vg([(36.3,28),(39.2,28.6),(39.2,29.6),(37.6,29.9)],TRANG); vg([(37.6,29.9),(26,30.6),(15.6,30.9)],COM); vg([(15.6,30.9),(15.4,32.1),(14,32.2),(12.6,31.4),(9.6,29.2),(8.4,24)],TRANG); vg([(8.4,24),(.1,24)],KINH)
-LAM=[vl(f'lam{i}',tuple(np.interp(i/9,[0,.45,.75,1],c) for c in zip((.46,.12,.74),(.56,.20,.86),(.54,.42,.93),(.50,.66,.97)))) for i in range(10)]
+# mau vo ga theo phoi canh ban ngay: tren xanh non, giua xanh ngoc va tim, duoi hong do; doi sac dan quanh vong
+SAC=[((.50,.16,.34),(.30,.36,.46),(.36,.52,.30)),((.56,.14,.20),(.50,.24,.30),(.42,.50,.22)),((.36,.18,.42),(.16,.42,.44),(.30,.50,.34)),((.20,.30,.42),(.12,.46,.40),(.34,.52,.26))]
+LAM=[[vl(f'lam{q}{i}',tuple(np.interp(i/4,[0,.5,1],c) for c in zip(*SAC[q]))) for i in range(5)] for q in range(4)]
 nl=132; L=M.p('lam')
 for k in range(nl):
-    a=k*TAU/nl; m=11; T=np.linspace(0,1,m); R0=37.6+6.6*T**2.2-1.0*np.sin(T*H); z=6.4+28.8*T; da=.07*T**1.5
-    for e in range(10):
+    a=k*TAU/nl; m=6; T=np.linspace(0,1,m); R0=37.6+6.6*T**2.2-1.0*np.sin(T*H); z=6.4+28.8*T; da=.07*T**1.5
+    for e in range(5):
         i0,i1=e,e+2; G=[]
         for i in range(i0,i1):
             aa=a+da[i]; d=1.05+.5*T[i]; c,s_=math.cos(aa+AX+.5),math.sin(aa+AX+.5); x,y=pt(R0[i],aa); tx,ty=-s_*.14,c*.14
             G.append([(x+tx,y+ty,z[i]),(x+tx+c*d,y+ty+s_*d,z[i]),(x-tx+c*d,y-ty+s_*d,z[i]),(x-tx,y-ty,z[i])])
-        L.luoi(G,LAM[e],1,kin=True)
+        L.luoi(G,LAM[int((a/TAU*8+.7*math.sin(k*2.4)*.35)%8)//2%4][e],1,kin=True)
 u0,v0,u1,v1=UV['chu']
 for a0 in(-1.12+H,1.12+.0+H-0,1.02,-1.02):
     G=[];U=[]
@@ -127,6 +164,8 @@ for sgn in(-1,1):                         # vanh cho go cong
     a0,a1=sorted((sgn*.40,sgn*1.06)); K=M.p('gian')
     for k in range(61):
         a=H+a0+(a1-a0)*k/60; x,y=pt(103.2,a); K.hop(x,y,4.1,6.6,.22,.28,GO,a+AX,day=True)
+    for k in range(56):                   # day leo phu gian theo phoi canh Tu gui
+        a=H+a0+(a1-a0)*(k+.5)/56; [M.dat('buiCay',*pt(r_,a),4.2,k,1.9) for j_,r_ in enumerate((101.5,103.9)) if (k*7+j_*3)%5]
     for r in(100.6,105.8): K.luoi([[(*pt(r+d,H+a),z) for a in np.linspace(a0,a1,40)] for d,z in((-.15,3.8),(.15,3.8),(.15,4.1),(-.15,4.1),(-.15,3.8))],GO)
     for k in range(11):
         for r in(100.6,105.8): K.hop(*pt(r,H+a0+(a1-a0)*k/10),.1,.28,.28,3.8,GO)
@@ -143,6 +182,9 @@ for k in range(15):                       # lat nen truc giua: vach cheo toi nhu
     for e in(-1,1): a=H+(-.30+k*.043); N.phang(Polygon([pt(100,a),pt(100,a+.005),pt(131,a+e*.10+.004),pt(131,a+e*.10)]),.17,DAD)
 for k in range(38): a=H-w+2*w*k/37; abs(a-H)>.32 and N.phang(q_(107,131,a,a+.006),.165,DAD)
 for r in(107,115,123,131): V(r,r+.5,-w,w,.165,DAD)
+for a0,a1 in((-.33,-.03),(.27,.42)):       # hai ho nuoc truoc truc giua, hang dua mep ngoai (phoi canh Tu gui 30/12/2026)
+    p=q_(118,127,H+a0,H+a1); N.khoi(p.buffer(.6,join_style=2),.1,.5,TRANG,TRANG); N.phang(p,.55,NUOC)
+    for k in range(max(2,round((a1-a0)*124/7))): M.dat('dua',*pt(129.6,H+a0+(a1-a0)*(k+.5)/max(2,round((a1-a0)*124/7))),.2,k*2,9)
 for a0,a1 in((-.62,-.2),(.2,.62)): N.khoi(q_(46.6,49.4,H+a0,H+a1),.1,2.2,TRANG,NUOC)
 for k in range(30):                       # o lat vanh ngoai
     a=-w+2*w*k/30; V(134,151,a+.006,a+2*w/30-.006,.16,(GACH,DAD,DAS)[k%3]); V(129.5,133,a+.01,a+2*w/30-.01,.16,(DAD,GACH)[k%2])
@@ -159,6 +201,7 @@ for k in range(10):
     a=k*TAU/10; r=3.6; 
     for j in range(8): b=j*TAU/8; Y.ong([(r*math.cos(a),r*math.sin(a),8.5),(r*math.cos(a)+1.3*math.cos(b),r*math.sin(a)+1.3*math.sin(b),8.75)],.06,VANG,3)
     Y.ong([(r*math.cos(a)+1.3*math.cos(j*TAU/10),r*math.sin(a)+1.3*math.sin(j*TAU/10),8.75) for j in range(11)],.08,VANG,3)
+for p in COTV: M.dat('cotHoa',*p,5.7,p[0],(.9,.9,.8))
 for a in(-1.0,-.72,-.12,.26,.62,1.0): M.dat('cotHoa',*pt(51.5,H+a),.1,a*3,(1.15,1.15,1.1))
 # ---- cay vien, nguoi, xe, den
 for k in range(74):
