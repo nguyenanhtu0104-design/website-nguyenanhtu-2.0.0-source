@@ -1,7 +1,9 @@
 """Midori Park The Glory (theo anh ve tinh hien trang). The Nest o the_nest.py, The Ten o the_ten.py.
 Cach dung: python3 midori.py glory tep.bin"""
 from nha import *
-import sys
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../mat-bang'))
+from tokyu import vien_map,canh4
+vm=lambda k,t:orient(Polygon([(x,W(y)) for x,y in vien_map(k,t)]))   # duong bao thap theo mat bang tang, khop anh ve tinh
 AI=sys.argv[1]; ra=sys.argv[2]
 def chung(tam):
     M=MoHinh(tam); caycoi(M); vl=M.vl; return M,vl
@@ -21,10 +23,10 @@ def glory():
         G=np.array(pts); ctr=np.array([de.centroid.x,de.centroid.y]); r=G[:,:2]-ctr; r/=np.linalg.norm(r,axis=1)[:,None]; e=.5+.35*np.sin(np.arange(n+1)*.5+k*.8)
         O=np.c_[G[:,:2]+r*e[:,None],G[:,2]]; I=np.c_[G[:,:2]-r*.6,G[:,2]]; S.luoi([I,O,O+[0,0,.5],I+[0,0,.5]],TR)
     S.vach(de,z0-.2,z0+1.1,TR); 
-    n=22
+    n=21                                     # tang 4 den tang 24
     ths=[]
     for ps in B:
-        p=q(ps,d); ths.append(p)
+        p=vm('gl','N' if ps is B[0] else 'S'); ths.append(p)
         thap(M,p,z0,n,H,lambda i,k,nk,f,N,a:'oB' if (k+i)%2 else 'oC',3.3,SAN,TR,vien_cao=2.6,goc=TR)
         zt=z0+n*H
         for f in range(1,n+1): S.vach(p.buffer(.42,join_style=2),z0+f*H-.28,z0+f*H,TR,.95); 
@@ -33,17 +35,24 @@ def glory():
         v=p.buffer(.9,join_style=1); S.vach(v,zt+4.4,zt+5.5,TR); S.phang(v.difference(p.buffer(-1.7,join_style=2)),zt+5.5,TR); S.phang(v.difference(p.buffer(-1.7,join_style=2)),zt+4.4,TR,.6)
         for x,y in((150,300),(420,360),(445,480)) if ps is B[0] else ((290,900),(480,650),(500,760)): e=c(x+d[0],y+d[1]); S.hop(*e,zt,7,5,3.6,XAM,rad(12))
     # cau noi tren cao giua hai thap
-    a,b=np.array(c(448+d[0],515+d[1])),np.array(c(462+d[0],590+d[1])); m=(a+b)/2; l=np.hypot(*(b-a)); g=math.atan2(*(b-a)[::-1]); zc=z0+18*H
-    S.hop(*m,zc-1.2,l+3,5,1.4,XG,g,day=True); nn=np.array([-math.sin(g),math.cos(g)])
-    for s in(-1,1): S.hop(*(m+nn*s*2.4),zc+.2,l+2,.1,1.2,LAN,g); S.hop(*(m+nn*s*1.6),zc+.2,l,.9,.7,HANG,g)
-    che=ops.unary_union(ths)
+    # vuon tren cao noi hai thap o tang 22; phong tap noi hai thap o tang 4 (theo mat bang tang)
+    u=vm('gl','cau'); S.khoi(u.buffer(-.1),z0+18*H-1.1,z0+18*H,TR,DA); S.vach(u,z0+18*H-1.1,z0+18*H+1.15,TR,.9); S.phang(u.buffer(-.8).difference(u.buffer(-2.6)),z0+18*H+.35,HANG); rai_cay(M,u.buffer(-1.2),5,rng,(2,3.2),z0+18*H)
+    o_kinh(M,'gym',3.3,H,KINH,TR); thap(M,u,z0,1,H,lambda *a:'gym',3.3,SAN,TR,vien_cao=1.1,goc=TR)
+    che=ops.unary_union(ths+[u])
     # ho boi, san the thao tren de
-    w=orient(q([(262,400),(300,395),(330,470),(420,540),(400,600),(330,640),(312,630)],e_)).buffer(3).buffer(-1).difference(che.buffer(2)); ho(M,w,z0,TR,NUOC)
-    for k in range(5): S.ong([(*c(314+20*math.cos(t)+k*3,466+34*math.sin(t)),z0+4*abs(math.sin(t*1.0+k*.1))) for t in np.linspace(0,math.pi,7)],.14,TR,4)
-    v=q([(300,165),(505,105),(535,215),(330,232)],e_).buffer(-3); S.phang(v.difference(che.buffer(1)),z0+.06,vl('sanTT','#4c6b4c')); S.phang(q([(430,125),(505,105),(530,205),(460,215)],e_).buffer(-3).difference(che),z0+.08,CAM)
-    t=q([(560,700),(650,670),(680,790),(590,815)],e_).buffer(-3).difference(che.buffer(2)); S.phang(t,z0+.06,CO)
-    vt=de.buffer(-2).difference(che.buffer(2)).difference(w.buffer(2)).difference(v); rai_cay(M,vt,46,rng,(3,5.5),z0)
-    for k in range(12): p=w.exterior.interpolate(k/12,normalized=True) if w.geom_type=='Polygon' else w.geoms[0].exterior.interpolate(k/12,normalized=True); M.dat('du',p.x,p.y,z0,k,1,128)
+    q4=lambda t:orient(Polygon([(x,W(y)) for x,y in canh4(t)])); tr=de.buffer(-1.2).difference(che.buffer(1)); cat=lambda t,b=0:q4(t).buffer(b).intersection(tr)
+    dao=q4('dao'); w=q4('ho').buffer(2).buffer(-2).intersection(tr).difference(dao.buffer(.6)); hs=[w,cat('be',1.5),cat('nuoc1'),cat('nuoc2')]; GO=vl('sanGo','#8a6a4c',7)
+    for h in hs:
+        for g in getattr(h,'geoms',[h]):
+            if g.area>8: ho(M,orient(g),z0,TR,NUOC)
+    S.khoi(orient(dao),z0,z0+.35,GO,GO); S.phang(cat('tennis'),z0+.06,CAM); S.phang(cat('san'),z0+.09,vl('sanTT','#4c8a52')); vuon=[]
+    for k in range(1,7):
+        g=cat(f'co{k}').difference(ops.unary_union(hs).buffer(1.2)); S.phang(g,z0+.06,CO); vuon.append(g)
+    rai_cay(M,ops.unary_union(vuon).buffer(-.8),70,rng,(3,5.5),z0)
+    bo=q4('ho').buffer(1.6).exterior
+    for k in range(26):
+        p=bo.interpolate(k/26,normalized=True)
+        if tr.contains(p) and not any(h.contains(p) for h in hs): M.dat('du',p.x,p.y,z0,k,1,128)
     # tuong nuoc mat tay
     A,Bq=np.array(c(225,360)),np.array(c(292,615)); m=(A+Bq)/2; g=math.atan2(*(Bq-A)[::-1]); nn=np.array([math.sin(g),-math.cos(g)]); nn=nn if np.dot(nn,m-[de.centroid.x,de.centroid.y])>0 else -nn
     S.hop(*(m+nn*1.0),.3,np.hypot(*(Bq-A)),1.0,z0+.2,vl('tuongDa','#6e7672'),g); S.hop(*(m+nn*1.6),7,4,.2,2.6,VANG,g); S.hop(*(m+nn*3.4),.0,np.hypot(*(Bq-A))+2,4,.5,TR,g); S.hop(*(m+nn*3.4),.4,np.hypot(*(Bq-A))+1,3.4,.15,NUOC,g)

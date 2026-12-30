@@ -32,3 +32,5 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 - `scripts/mat-bang/chung.py`: lớp `DuAn` ghép ảnh bản vẽ vào hệ mét của dự án, xuất ảnh `.webp` và `<dự án>.json` vào `assets/tools/nam-mekong/tang/`. Mẫu: `sycamore.py` (Hill, Heights, Grand), `collection.py` (đặt bản vẽ từng mẫu căn), `ten.py`, `nest.py`. `hill24.py` ghép tầng penthouse Orchard Hill II từ bản vẽ từng căn (chạy trước `sycamore.py`).
 - Mỗi tệp khai `cao` (cao độ sàn từng tầng, trùng mô hình), `nhom` (nhóm tầng, ảnh, khung, đường bao, vị trí căn), `maMau`. Sửa cao độ trong `scripts/mo-hinh/` thì sửa `cao` theo.
 - Bản vẽ gốc không để trong kho. Hàm `soat` xuất ảnh chồng mã căn để kiểm bằng mắt trước khi đóng gói.
+- `tokyu.py`: The Glory, SORA gardens I, II; giữ đường bao tháp (`vien_map`) mà `scripts/mo-hinh/midori.py`, `sora.py` dùng chung, phép khớp ở `tokyu-khop.json`.
+- `thap_tang.py`: chọn lô The Orchard, Orchard Mansion từ `scripts/mo-hinh/sycamore-thap.json` (sinh bằng `scripts/mat-bang/sycamore-thap/`: tach, orch, loai, man, dl). Mô hình: `python3 sycamore.py orchard|mansion tep.bin`.

@@ -1,7 +1,9 @@
 """SORA gardens I, II (chan va mai theo anh ve tinh, mat dung theo anh chup), SORA III (theo phoi canh, vi tri thap uoc trong lo), trung tam thuong mai SORA gardens SC.
 Cach dung: python3 sora.py sora|sc tep.bin"""
 from nha import *
-import sys
+import sys,os; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../mat-bang'))
+from tokyu import vien_map
+vm=lambda k,t:orient(Polygon([(x,W(y)) for x,y in vien_map(k,t)]))   # duong bao thap theo mat bang tang, khop anh ve tinh
 AI,ra=sys.argv[1:3]; c=lambda px,py,d=0:(-635+(px+d)*.2,W(1875+py*.2)); q=lambda ps,d=0:orient(Polygon([c(x,y,d) for x,y in ps]))
 NG=.378                                         # anh ve tinh nghieng: diem cao z bi day ve tay NG*z met, cong lai de ra vi tri chan
 v8=lambda ps,ox,oy,z:orient(Polygon([(ox+x/8+NG*z,W(oy+y/8)) for x,y in ps]))   # diem do tren anh phong 8 px/m, goc (ox,oy), o cao do z
@@ -20,19 +22,25 @@ def sora():
     def lam_ngang(p,z0,z1,m=6):
         S.vach(p.buffer(-.6,join_style=2),z0,z1,TOI,.8)
         for k in range(m): z=z0+(z1-z0)*k/m; v=p.buffer(.45+.35*math.sin(k*1.3),join_style=2); S.vach(v,z,z+(z1-z0)/m*.55,TR); w=v.difference(p.buffer(-.6,join_style=2)); S.phang(w,z+(z1-z0)/m*.55,TR); S.phang(w,z,TR,.6)
-    def toa(ps,ox,oy,z0,n):
-        p=v8(ps,ox,oy,z0+n*H+2.4); body=p.buffer(-1.4,join_style=2)
-        thap(M,body,z0,n,H,lambda i,k,nk,f,N,a:'oG' if k in(0,nk-1) or f>=N-2 else 'oB' if ((k+1)//2+i)%2 else 'oC',3.3,SAN,TR,vien_cao=1.2,goc=TR); z=z0+n*H; vien_song(body,z+1.6); r=body.minimum_rotated_rectangle; tum(M,body,z,XN,.34,3.4); return body
+    def toa(body,z0,n,ph=0):                    # ph: so tang penthouse lui vao sau san thuong
+        G=lambda i,k,nk,f,N,a:'oG' if (nk>2 and k in(0,nk-1)) or f>=N-2 else 'oB' if ((k+1)//2+i)%2 else 'oC'
+        thap(M,body,z0,n-ph,H,G,3.3,SAN,TR,vien_cao=1.1 if ph else 1.2,goc=TR); z=z0+(n-ph)*H; che=body.buffer(-1.2,join_style=2).buffer(1.2,join_style=2)
+        if ph:
+            t=body.buffer(2,join_style=2).buffer(-3.9,join_style=2); thap(M,t,z,ph,H,lambda i,k,nk,f,N,a:'oK',3.3,SAN,TR,vien_cao=.6,goc=TR)
+            for A,B,d,g in canh(body,3): [S.hop(A[0]+(B[0]-A[0])*e-math.sin(g)*.5,A[1]+(B[1]-A[1])*e+math.cos(g)*.5,z,.45,.45,ph*H+1.4,TR,g) for e in(.04,.96)]
+            z+=ph*H
+        v=body.buffer(3,join_style=2).buffer(-3,join_style=2); v=max(v.geoms,key=lambda q:q.area) if v.geom_type!='Polygon' else v; vien_song(orient(v.simplify(.6)),z+1.6); tum(M,body,z,XN,.34,3.4); return body
     # --- SORA I
     de1=q([(300,650),(480,535),(760,730),(605,962),(400,884),(262,908),(235,862)],DE); z=11.2
     de_shop(M,de1.buffer(-2,join_style=2),0,4.8,TOI,rng,SHOP,6); S.phang(de1,z,DA); lam_ngang(de1,5,z,5); S.vach(de1.buffer(.5,join_style=2),z-.2,z+1,TR)
-    t1=toa([(88,297),(325,270),(345,330),(378,520),(125,550)],-625,1980,z,20); t2=toa([(740,217),(800,245),(905,330),(680,660),(650,675),(500,570),(590,420),(650,300)],-625,1980,z,22); che=t1.union(t2)
+    o_kinh(M,'oK',3.3,H,KINH,TR); t1=toa(vm('s1','A'),z,21,2); t2=toa(vm('s1','B'),z,21,2); che=t1.union(t2)
     ho1=q([(400,690),(480,640),(505,665),(425,745)],DE).buffer(1).difference(che.buffer(2)); ho(M,ho1,z+.05,TR,NUOC); v=de1.buffer(-1.5).difference(che.buffer(1.5)).difference(ho1.buffer(1.5)); S.phang(v,z+.05,CO); rai_cay(M,v,40,rng,(3,5.5),z)
     # --- SORA II
     de2=q([(650,85),(745,100),(772,215),(1000,285),(1045,330),(955,450),(835,622),(770,625),(520,428),(500,360),(620,300),(625,130)],DE)
     de_shop(M,de2.buffer(-2,join_style=2),0,4.8,TOI,rng,SHOP,6); S.phang(de2,z,DA); lam_ngang(de2,5,z,5); S.vach(de2.buffer(.5,join_style=2),z-.2,z+1,TR)
-    a=toa([(462,175),(520,168),(562,205),(568,330),(555,560),(545,660),(490,690),(215,712),(147,640),(158,590),(197,547),(300,532),(398,512),(378,410),(378,340),(360,300),(385,262),(420,255),(420,215)],-585,1870,z,22)
-    b=toa([(155,168),(310,145),(475,112),(520,145),(522,180),(470,280),(300,300),(235,318),(225,360),(235,450),(245,490),(290,520),(215,635),(165,645),(112,610),(92,480),(65,320),(110,260),(110,235)],-520,1920,z,22); che=a.union(b)
+    a=toa(vm('s2','A'),z,21); b=toa(vm('s2','B'),z,21); cau=vm('s2','cau').buffer(0).difference(a.union(b)); cau=orient(max(getattr(cau,'geoms',[cau]),key=lambda q:q.area))
+    thap(M,cau,z,2,H,lambda i,k,nk,f,N,a:'oG',3.3,SAN,TR,vien_cao=1.1,goc=TR)   # nha sinh hoat cong dong tang 4, phong tap tang 5 noi hai thap
+    che=a.union(b).union(cau)
     ho2=q([(735,440),(770,455),(790,525),(775,585),(745,560),(728,490)],DE-10).buffer(1).difference(che.buffer(1.5)); ho(M,ho2,z+.05,TR,NUOC); v=de2.buffer(-1.5).difference(che.buffer(1.5)).difference(ho2.buffer(1.5)); S.phang(v,z+.05,CO); rai_cay(M,v,46,rng,(3,5.5),z)
     for p,m in((de1,1),(de2,2)):                 # xanh phu mat de
         for A,B,d,g in canh(p,14):

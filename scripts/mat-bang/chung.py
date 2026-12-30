@@ -26,7 +26,7 @@ class DuAn:
             for so,v in ds.items():
                 a=q(v[0],v[1]); r[t][so]={'m':v[2],'t':v[3],'s':v[4],'d':v[5],'x':round(a[0]/W*100,2),'y':round(a[1]/H*100,2)}
                 if len(v)>6: r[t][so]['ghi']=v[6]
-        s.nhom.append({'id':id,'ten':ten,'tang':tang,'anh':'tang/'+ten_+'?v=2.174.0','rong':W,'cao':H,'khung':[round(c[0]-T[0],2),round(T[1]-c[1],2),round(W/s.ppm,2),round(H/s.ppm,2),round(s.g,4)],'vien':{k:[[round(c,1) for c in q(*p)] for p in v] for k,v in vien.items()},'can':r}); s.anh=anh
+        s.nhom.append({'id':id,'ten':ten,'tang':tang,'anh':'tang/'+ten_+'?v=2.175.0','rong':W,'cao':H,'khung':[round(c[0]-T[0],2),round(T[1]-c[1],2),round(W/s.ppm,2),round(H/s.ppm,2),round(s.g,4)],'vien':{k:[[round(c,1) for c in q(*p)] for p in v] for k,v in vien.items()},'can':r}); s.anh=anh
         print(ten_,W,H,os.path.getsize(os.path.join(RA,ten_))//1024,'KB',{t:len(v) for t,v in r.items()})
     def luu(s,**k):
         if ':' not in k['maMau'] and s.ma!='the-nest': k['maMau']=s.ma+':'+k['maMau']      # tien to du an de ma khong trung giua cac du an

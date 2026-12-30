@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.175.0 · 30/12/2026 · Thành phố mới Bình Dương: chọn từng lô The Orchard, Orchard Mansion; mặt bằng tầng The Glory, SORA gardens I, II
+
+- **The Orchard 368 lô, Orchard Mansion 94 lô:** chạm vào nhà hoặc chọn mã lô để xem mẫu, diện tích đất, diện tích sàn, bản vẽ mẫu. Hai cách xem: Nhà 3D có mã lô, Sơ đồ phân lô.
+- **Dựng lại toàn bộ 462 căn** đúng lô, đúng mẫu nhà, thân nhà theo mặt bằng từng tầng; thêm clubhouse, công viên, hồ bơi của hai khu.
+- **The Glory** đủ 992 căn từ tầng 4 đến tầng 24. Dựng lại hai tháp theo mặt bằng tầng, thêm phòng tập nối tầng 4, vườn nối tầng 22, hồ bơi, sân tennis.
+- **SORA gardens I** tầng 4–24 (405 căn theo bản vẽ, gồm 11 penthouse thông tầng). **SORA gardens II** tầng 4–22 (530 căn); chưa có mặt bằng tầng 23, 24. Tháp dựng lại theo mặt bằng tầng.
+
 ## 2.174.1 · 30/12/2026 · Miễn giới hạn Maps và 3D theo IP của Tú
 
 - IP đặt ở biến `CONG_IP_CHU` trên Cloudflare, không ghi trong kho mã. Mở `/may-cua-toi/` khi đang ở mạng này thì máy được miễn luôn, không cần email.
