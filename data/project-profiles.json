@@ -3038,6 +3038,59 @@
       "BD": "Biệt thự quảng trường đơn lập"
     }
   },
+  "the-empire-city": {
+    "title": "Số căn hộ theo phân khu",
+    "unit": "căn",
+    "rows": [
+      [
+        "Linden",
+        510
+      ],
+      [
+        "Tilia",
+        472
+      ],
+      [
+        "Cove",
+        136
+      ],
+      [
+        "Narra",
+        278
+      ],
+      [
+        "MU5 – MU6 (dự kiến)",
+        539
+      ]
+    ],
+    "note": "Chưa gồm hai lô phía sông chưa xây và cụm tháp biểu tượng.",
+    "price": "Mức chào chuyển nhượng toàn khu tháng 12/2026, không phải giá chủ đầu tư và không phải giá phân khu MU5 – MU6. Penthouse được chào riêng.",
+    "period": "2026-12-30",
+    "prices": [
+      [
+        "1 phòng ngủ",
+        11,
+        19
+      ],
+      [
+        "2 phòng ngủ",
+        17,
+        38
+      ],
+      [
+        "3 phòng ngủ",
+        26,
+        72
+      ],
+      [
+        "4 phòng ngủ",
+        48.5,
+        115
+      ]
+    ],
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Xem phân khu và loại căn"
+  },
   "the-harmonie": {
     "title": "Số căn hộ theo loại",
     "unit": "căn",

@@ -1,5 +1,5 @@
 // GET /kho/... : trang sa bàn, Maps và file dữ liệu. Chỉ trả khi người xem còn lượt (PROJECT_RULES §21).
-import { coKhoa, nguoiXem, themDuAn, tomTat, veCookie, maDuAn, TRANG_NHIEU, MO_CHUNG, MO_CHUNG_MOI_GIO, mang, nho, ghi, giay, json } from '../_cong.js';
+import { coKhoa, nguoiXem, luotMoi, themDuAn, tomTat, veCookie, maDuAn, TRANG_NHIEU, MO_CHUNG, MO_CHUNG_MOI_GIO, mang, nho, ghi, giay, json } from '../_cong.js';
 
 export async function onRequestGet({ request, env }) {
   const u = new URL(request.url), m = u.pathname.match(/^\/kho\/assets\/tools\/([a-z0-9-]+)\/([A-Za-z0-9._\/-]+)$/);
@@ -7,7 +7,9 @@ export async function onRequestGet({ request, env }) {
   const tuDau = request.headers.get('sec-fetch-site');
   if (tuDau && tuDau !== 'same-origin') return json({ error: 'nguon' }, 403);
   const [, muc, tep] = m, trang = tep.endsWith('.html.txt'), nhieu = TRANG_NHIEU.test(muc), da = maDuAn(muc);
-  const nx = await nguoiXem(request, env), conLuot = nx.chu || (nx.ve && !nx.het);
+  let nx = await nguoiXem(request, env);
+  if (trang && nx.cu) nx = await luotMoi(env, nx.cu) || {};
+  const conLuot = nx.chu || (nx.ve && !nx.het);
   if (!nx.chu && !coKhoa(env)) return json({ error: 'chua-cau-hinh' }, 503);
 
   if (trang) {

@@ -5,7 +5,10 @@
 //   CONG_DOT  (tuỳ chọn) đổi giá trị này để huỷ mọi lượt xem, link mở thêm và máy đã miễn.
 
 export const LUOT_GIAY = 600, LUOT_DU_AN = 5;          // một lượt: 10 phút hoặc 5 dự án
-export const MO_GIAY = 86400, MO_DU_AN = 20, MO_MAY = 2; // mở thêm: 24 giờ, 20 dự án, tối đa 2 máy
+export const MO_GIAY = 86400, MO_DU_AN = 20, MO_MAY = 3; // link Tú gửi: 24 giờ, 20 dự án, tối đa 3 máy
+export const TIEP_GIAY = 3600, TIEP_DU_AN = 15;        // khách bấm nhắn Zalo: xem tiếp ngay 60 phút, tổng 15 dự án, mỗi ngày một lần
+export const SO_MAY_NGAY = 2;                          // một số Zalo mở lượt trên tối đa 2 máy mỗi ngày
+export const NHO_GIAY = 90 * 86400;                    // nhớ khách 90 ngày, ngày sau quay lại không phải điền form
 export const LINK_GIAY = 7 * 86400;                    // link mở thêm phải dùng trong 7 ngày
 export const FORM_MOI_GIO = 10;                        // số lượt cấp cho một mạng trong một giờ
 export const MO_CHUNG_MOI_GIO = 20;                    // số dự án một mạng được đọc cho bản tính, bài viết trong một giờ
@@ -63,10 +66,10 @@ export function cookie(request, ten) {
   return '';
 }
 export const datCookie = (ten, v, tuoi) => `${ten}=${v}; Path=/; Max-Age=${tuoi}; HttpOnly; Secure; SameSite=Lax`;
-export const veCookie = async (env, ve) => datCookie('cong', await ky(env, 've', ve), 2 * 86400);
+export const veCookie = async (env, ve) => datCookie('cong', await ky(env, 've', ve), NHO_GIAY);
 
 export async function mang(request, env) { return bam(env, 'ip|' + (request.headers.get('cf-connecting-ip') || 'x')); }
-export const toiDa = (ve) => ve.m ? MO_DU_AN : LUOT_DU_AN;
+export const toiDa = (ve) => ve.m ? MO_DU_AN : ve.t ? TIEP_DU_AN : LUOT_DU_AN;
 
 // IPv4 so đúng địa chỉ; IPv6 so 4 nhóm đầu (mạng /64) vì đuôi địa chỉ của máy tự đổi
 const mangIP = (s) => {
@@ -84,23 +87,39 @@ export function ipChu(request, env) {
 export async function nguoiXem(request, env) {
   if (ipChu(request, env)) return { chu: true };
   if (!coKhoa(env)) return {};
-  if (await doc(env, 'chu', cookie(request, 'cong_chu'))) return { chu: true };
+  const kMang = 'ipchu:' + await bam(env, 'ip|' + mangIP(request.headers.get('cf-connecting-ip') || 'x'));
+  if (await doc(env, 'chu', cookie(request, 'cong_chu'))) {
+    if (!await nho(env, kMang)) await ghi(env, kMang, 1, 7 * 86400);   // máy đã miễn đang ở mạng nào thì mạng đó được miễn 7 ngày
+    return { chu: true };
+  }
+  if (await nho(env, kMang)) return { chu: true, mang: true };
   const ve = await doc(env, 've', cookie(request, 'cong'));
   if (!ve || !ve.s) return {};
+  if (ve.x <= giay() && ve.g !== ngayVN()) return { cu: ve };  // khách cũ sang ngày mới
   const luu = await nho(env, 've:' + ve.s);               // chặn dùng lại cookie cũ để đếm lại từ đầu
   if (Array.isArray(luu)) ve.d = [...new Set([...luu, ...ve.d])];
   const con = ve.x - giay();
   return con > 0 ? { ve, con } : { ve, con: 0, het: 'gio' };
+}
+// Khách cũ sang ngày mới: cấp lượt mới, không hỏi lại form. Trả về null nếu số này đã đủ máy trong ngày.
+export async function luotMoi(env, cu) {
+  if (!cu.p || !await demNgay(env, cu.p)) return null;
+  return { ve: { ...cu, s: maNgau(), x: giay() + LUOT_GIAY, g: ngayVN(), d: [], m: 0, t: 0 }, con: LUOT_GIAY, doi: true, moi: true };
+}
+export async function demNgay(env, p) {
+  const k = 'ngay:' + p + ':' + ngayVN(), n = Number(await nho(env, k)) || 0;
+  if (n >= SO_MAY_NGAY) return false;
+  await ghi(env, k, n + 1, 86400); return true;
 }
 // Ghi nhận một dự án vào lượt. Trả về false khi đã đủ số dự án.
 export async function themDuAn(env, nx, da) {
   if (nx.chu || nx.ve.d.includes(da)) return true;
   if (nx.ve.d.length >= toiDa(nx.ve)) return false;
   nx.ve.d.push(da); nx.doi = true;
-  await ghi(env, 've:' + nx.ve.s, nx.ve.d, Math.max(60, nx.con + 60));
+  await ghi(env, 've:' + nx.ve.s, nx.ve.d, 86400);
   return true;
 }
-export const tomTat = (nx) => nx.chu ? { chu: true } : nx.ve ? { con: nx.con, n: nx.ve.d.length, toiDa: toiDa(nx.ve), mo: !!nx.ve.m, ten: nx.ve.n || '', ma: nx.ve.s.slice(0, 6).toUpperCase(), het: nx.het || null } : { het: 'chua' };
+export const tomTat = (nx) => nx.chu ? { chu: true } : nx.ve ? { con: nx.con, n: nx.ve.d.length, toiDa: toiDa(nx.ve), mo: !!nx.ve.m, tiep: !!nx.ve.t, ten: nx.ve.n || '', ma: nx.ve.s.slice(0, 6).toUpperCase(), het: nx.het || null } : { het: 'chua' };
 
 // Tên dự án chung cho sa bàn, bản đồ và mặt bằng
 const CUNG = { 'casa-blanca': 'blanca-city', 'norton-park-3d': 'norton-park', 'nam-mekong': 'nam-mekong-grand-plaza', 'grand-marina-saigon': 'grand-marina', 'salasia-phu-my': 'salacia-villas', 'gladia-khang-dien-keppel-land': 'gladia-heights', 'vinhome-green-paradise': 'green-paradise', 'the-gio-riverside': 'the-gio', 'water-point': 'waterpoint', 'habitat-binh-duong': 'habitat', artisan: 'artisan-park' };

@@ -34,23 +34,36 @@ a.c.cong = dau; assert.equal((await a.lay(T('the-marq'))).status, 403, 'cookie c
 assert.equal((await a.goi('da', { da: 'metronas' })).s, 403);
 assert.equal((await a.lay('ban-do-du-an-hcm/index.html.txt')).status, 200, 'Maps vẫn mở trong 10 phút');
 a.c.cong = dau.slice(0, -2) + 'xx'; assert.equal((await a.lay(T('skysolis'))).status, 401, 'vé giả'); a.c.cong = dau;
-// hết 10 phút; cùng máy, cùng số đều không mở lại trong ngày
+// hết 10 phút; cùng máy không mở lại trong ngày; cùng số mở được trên 2 máy
 Date.now = () => gio() + 601000;
 assert.equal((await a.lay(T('skysolis'))).status, 401);
 assert.equal((await a.goi('vao', phieu('0912345679'))).error, 'da-dung');
-assert.equal((await new May('2.2.2.2').goi('vao', phieu('0912345678'))).error, 'da-dung');
+assert.equal((await new May('2.2.2.2').goi('vao', phieu('0912345678'))).ok, true); assert.equal((await new May('2.2.2.3').goi('vao', phieu('0912345678'))).error, 'da-dung');
+mang = mang.slice(0, 1);
 await a.goi('ket'); await a.goi('ket'); assert.equal(mang.filter((x) => /Hết lượt, đã xem: skysolis/.test(x.b.doc || '')).length, 1);
-// xin mở thêm → email cho Tú → khách dùng link
-mang = []; assert.equal((await a.goi('xin')).ok, true); assert.equal((await a.goi('xin')).ok, true); assert.equal(mang.length, 1); assert.equal(mang[0].b.to[0], 'tu@test');
+// nhắn Zalo → mở tiếp ngay 60 phút, tổng 15 dự án, một lần mỗi ngày; Tú nhận email; khách tiềm năng dùng link 24 giờ
+mang = []; const cuXin = a.c.cong; let x = await a.goi('xin'); assert.deepEqual([x.ok, x.con, x.toiDa, x.tiep], [true, 3600, 15, true]);
+assert.equal((await a.lay(T('the-marq'))).status, 200, 'xem tiếp ngay'); const tiepC = a.c.cong; a.c.cong = cuXin; x = await a.goi('xin'); assert.equal(x.con, undefined, 'dùng lại cookie cũ không được mở lần hai'); a.c.cong = tiepC;
+Date.now = () => gio() + 601000 + 3601000; assert.equal((await a.lay(T('skysolis'))).status, 401); x = await a.goi('xin'); assert.equal(x.con, undefined); assert.equal(mang[0].b.to[0], 'tu@test');
 const v = mang[0].b.text.match(/#v=(\S+)/)[1];
 assert.equal((await a.goi('mo', { v })).ok, true); for (const d of [...ds, 'the-marq', 'the-orbis']) assert.equal((await a.lay(T(d))).status, 200, d);
-assert.equal((await new May('3').goi('mo', { v })).ok, true); assert.equal((await new May('4').goi('mo', { v })).error, 'qua-may');
+assert.equal((await new May('3').goi('mo', { v })).ok, true); assert.equal((await new May('4').goi('mo', { v })).ok, true); assert.equal((await new May('5').goi('mo', { v })).error, 'qua-may');
 assert.equal((await a.goi('mo', { v: v + 'x' })).ok, false);
-Date.now = () => gio() + 90000000; assert.equal((await a.lay(T('skysolis'))).status, 401); assert.equal((await a.goi('mo', { v })).ok, false); Date.now = gio;
+Date.now = () => gio() + 100000000; assert.equal((await a.lay('skysolis-sa-ban/mat-bang.json')).status, 401); assert.equal((await a.goi('mo', { v })).ok, false); Date.now = gio;
 // máy của Tú
 const tu = new May('9.9.9.9'); mang = []; assert.equal((await tu.goi('chu-gui')).ok, true); assert.equal(mang[0].b.to[0], 'tu@test');
 const k = mang[0].b.text.match(/#k=(\S+)/)[1]; assert.equal((await new May('8').goi('chu', { k: v })).ok, false);
 assert.equal((await tu.goi('chu', { k })).ok, true); for (let i = 0; i < 2; i++) for (const d of [...ds, 'the-marq', 'the-orbis', 'metronas']) assert.equal((await tu.lay(T(d))).status, 200);
+// ngày sau khách cũ vào thẳng, không hỏi form
+{ const c = new May('3.1.1.1'); await c.goi('vao', phieu('0977111222')); const z = c.c.cong; Date.now = () => gio() + 26 * 3600000; dem = new Map();
+  assert.equal((await c.lay(T('skysolis'))).status, 200); assert.equal((await c.lay(T('habitat'))).status, 200); assert.notEqual(c.c.cong, z); Date.now = gio; }
+// Tú nhập số của mình ở form → mã 6 số qua email, nhập ngay trên máy; mã sai và thử nhiều lần bị chặn
+{ const d = new May('8.1.1.1'); mang = []; let r = await d.goi('vao', phieu('0978618149', { vai: '' })); assert.equal(r.error, 'chu'); assert.equal(d.c.cong, undefined);
+  const ma = mang[0].b.subject.slice(0, 6); assert.match(ma, /^\d{6}$/); assert.ok(!JSON.stringify(r).includes(ma));
+  assert.equal((await d.goi('chu-ma', { phieu: r.phieu, ma: ma === '111111' ? '222222' : '111111' })).error, 'ma-sai'); assert.equal((await d.goi('chu-ma', { phieu: r.phieu, ma })).ok, true); assert.equal((await d.lay(T('habitat'))).status, 200);
+  const e = new May('8.2.2.2'); for (let i = 0; i < 5; i++) await e.goi('chu-ma', { phieu: r.phieu, ma: '00000' + i }); assert.equal((await e.goi('chu-ma', { phieu: r.phieu, ma })).error, 'qua-nhieu');
+  // máy khác cùng mạng được xem, nhưng không tự thành máy của Tú
+  const cung = new May('8.1.1.1'); assert.equal((await cung.lay(T('habitat'))).status, 200); assert.equal((await cung.goi('chu-ip')).ok, false); cung.ip = '8.3.3.3'; assert.equal((await cung.lay(T('habitat'))).status, 401); }
 // IP của Tú: miễn cả khi thiếu khoá ký; IPv6 theo mạng /64
 { const e2 = { ASSETS: env.ASSETS, CONG_IP_CHU: '5.5.5.5, 2001:ee0:1:2::9' };
   const thu = async (ip) => (await kho.onRequestGet({ request: new Request(HOST + '/kho/assets/tools/' + T('skysolis'), { headers: { 'cf-connecting-ip': ip } }), env: e2 })).status;

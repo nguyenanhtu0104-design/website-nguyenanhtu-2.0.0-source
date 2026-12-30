@@ -18,7 +18,7 @@
       u.pathname = '/kho' + u.pathname;
       return goc(u.href, Object.assign({ credentials: 'same-origin' }, o || {})).then(function (r) {
         if (r.status === 429) baoMang();
-        else if ((r.status === 401 || r.status === 403) && window.__cong) r.clone().json().then(function (d) { hetLuot(d.het || 'gio'); }).catch(function () {});
+        else if ((r.status === 401 || r.status === 403) && window.__cong) r.clone().json().then(function (d) { hetLuot(d.het || 'gio', true); }).catch(function () {});
         return r;
       });
     };
@@ -49,17 +49,22 @@
   }
 
   /* ---------- hết lượt ---------- */
-  var daHet = false;
+  var daHet = false, moTiep = null;               // moTiep: chạy khi máy chủ cho xem tiếp
+  function tin(ma) { return 'Chào anh Tú, tôi đang xem Maps/3D trên nguyenanhtu.vn, nhờ anh tư vấn thêm.' + (ma ? ' Mã ' + ma + '.' : ''); }
+  function chepTin(ma) { try { navigator.clipboard.writeText(tin(ma)).catch(function () {}); } catch (e) {} }
+  function nutLink(t, h, f) { var a = E('a', 'cg-b', t); a.href = h; a.target = '_blank'; a.rel = 'noopener'; a.onclick = function () { setTimeout(f, 300); }; return a; }
+  function thongBao(t) { san(function () { css(); var p = E('div', 'cg-p', t); p.setAttribute('role', 'status'); p.style.cssText = 'top:auto;bottom:88px;white-space:normal;width:max-content;max-width:88vw;border-radius:14px;text-align:center'; D.body.appendChild(p); setTimeout(function () { p.remove(); }, 7000); }); }
   function manHet(w, het, chinhSua) {
-    var mo = window.__cong && window.__cong.mo;
+    var tt = chinhSua ? {} : window.__cong || window.__congHet || {}, conTiep = !tt.mo && !tt.tiep && !chinhSua;
     w.appendChild(E('h1', '', chinhSua || (het === 'da' ? 'Anh/chị đã xem đủ số dự án của lượt này' : 'Lượt xem hôm nay đã hết')));
-    w.appendChild(E('p', '', mo ? 'Anh/chị nhắn Tú nếu cần xem tiếp.' : 'Mỗi ngày có một lượt xem 10 phút hoặc 5 dự án. Anh/chị cần xem kỹ hơn thì nhắn Zalo, Tú gửi link mở thêm 24 giờ.'));
-    var b = E('button', 'cg-b', 'Nhắn Zalo cho Tú để xem tiếp'), n = E('p', 'cg-n'); b.type = 'button'; n.setAttribute('role', 'status');
+    w.appendChild(E('p', '', conTiep ? 'Anh/chị nhắn Tú một tin Zalo, trang mở tiếp 60 phút ngay, không phải chờ.' : 'Anh/chị nhắn Zalo, Tú gửi link xem thêm 24 giờ.'));
+    var b = E('button', 'cg-b', conTiep ? 'Nhắn Zalo và xem tiếp' : 'Nhắn Zalo cho Tú'), n = E('p', 'cg-n'); b.type = 'button'; n.setAttribute('role', 'status');
     b.onclick = function () {
       var cua = window.open('https://zalo.me/' + ZALO, '_blank'); if (cua) try { cua.opener = null; } catch (e) {}
       b.disabled = true;
       goi('xin').then(function (d) {
-        var t = 'Chào anh Tú, tôi muốn xem thêm Maps/3D trên nguyenanhtu.vn.' + (d.ma ? ' Mã ' + d.ma + '.' : '');
+        if (d.con) { chepTin(d.ma); if (cua || !moTiep) { if (moTiep) moTiep(d); } else { n.textContent = 'Đã mở tiếp.'; b.replaceWith(nutLink('Mở Zalo rồi quay lại xem tiếp', 'https://zalo.me/' + ZALO, function () { moTiep(d); })); } return; }
+        var t = tin(d.ma);
         var xong = function () { n.textContent = 'Đã sao chép tin nhắn: “' + t + '”. Anh/chị dán vào Zalo ' + ZALO.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') + '.'; };
         var ch = function () { n.textContent = 'Anh/chị nhắn Zalo ' + ZALO.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3') + ' nội dung: “' + t + '”'; };
         try { navigator.clipboard.writeText(t).then(xong, ch); } catch (e) { ch(); }
@@ -68,13 +73,18 @@
     w.appendChild(b); w.appendChild(n);
     var a = E('a', 'cg-b phu', 'Đọc hồ sơ và bản tính dự án'); a.href = '/tim-nha/'; a.target = '_top'; w.appendChild(a);
   }
-  function hetLuot(het) {
+  function hetLuot(het, taiLai) {
     if (daHet || (window.__cong && window.__cong.chu)) return; daHet = true;
     goi('ket').catch(function () {});
     san(function () {
-      var p = D.querySelector('.cg-p'); if (p) p.remove();
+      var p = D.querySelector('.cg-p'), tat = []; if (p) p.classList.add('an');
       Array.prototype.forEach.call(D.querySelectorAll('dialog[open]'), function (d) { try { d.close(); } catch (e) {} });
-      Array.prototype.forEach.call(D.body.children, function (x) { if ('inert' in x) x.inert = true; });
+      Array.prototype.forEach.call(D.body.children, function (x) { if ('inert' in x && !x.inert) { x.inert = true; tat.push(x); } });
+      moTiep = function (d) {
+        if (taiLai) { location.reload(); return; }
+        var o = D.querySelector('.cg'); if (o) o.remove(); tat.forEach(function (x) { x.inert = false; });
+        daHet = false; if (window.__congTiep) window.__congTiep(d); thongBao('Đã mở tiếp 60 phút. Tin nhắn đã sao chép, dán vào Zalo cho Tú.');
+      };
       var w = nen(); manHet(w, het); var b = w.querySelector('button'); if (b) b.focus();
     });
   }
@@ -98,10 +108,11 @@
       if (c <= 120) { v.classList.add('gap'); hien(0); }
     };
     if (!khung) san(function () { css(); v = E('div', 'cg-p'); D.body.appendChild(v); ve(); hien(6000); });
-    var nhip = setInterval(function () { if (daHet) clearInterval(nhip); else ve(); }, 1000);
+    var nhip = setInterval(function () { if (!daHet) ve(); }, 1000), xet = null;
+    window.__congTiep = function (d) { trong.con = d.con; trong.n = d.n; trong.toiDa = d.toiDa; trong.tiep = true; het = Date.now() + d.con * 1000; gan = ''; if (v) v.classList.remove('gap'); ve(); if (xet) xet(); };
     D.addEventListener('visibilitychange', function () { if (!D.hidden && !daHet) ve(); });
     if (nhieu) {
-      var xet = function () {
+      xet = function () {
         var h = location.hash.slice(1), m = h.match(muc === 'ban-do-du-an-hcm' ? /^[pcqgd]=([^&]+)/ : /^da=([^&]+)/), id = m && m[1];
         if (!id && muc === 'nam-mekong') id = /^ap=/.test(h) ? 'artisan' : /^can=/.test(h) ? 'nam-mekong' : /^vt=[EW]\d/.test(h) ? 'the-nest' : (h.match(/^vt=([a-z0-9-]+)(?::|%3A)/) || [])[1] || '';
         if (!id || id === gan || daHet) return; gan = id;
@@ -136,12 +147,12 @@
       if (d.ok) return;
       if (d.status === 401 && d.het === 'chua') {
         if (sauForm) { form(); D.querySelector('.cg-e').textContent = 'Trình duyệt đang chặn cookie cần thiết. Anh/chị cho phép cookie hoặc mở bằng Chrome, Safari.'; } else form();
-      } else if (d.het) { var w = nen(D.getElementById('cong')); manHet(w, d.het); } else loiTai();
+      } else if (d.het) { window.__congHet = d; moTiep = function () { batDau(false); }; var w = nen(D.getElementById('cong')); manHet(w, d.het); } else loiTai();
     }).catch(loiTai);
   }
   function form() {
     var w = nen(D.getElementById('cong')), luc = Date.now(), L = {}; try { L = JSON.parse(localStorage.getItem('cong_ho_so')) || {}; } catch (e) {}
-    w.insertAdjacentHTML('beforeend', '<h1></h1><p>Điền thông tin một lần để mở lượt xem hôm nay: 10 phút hoặc 5 dự án.</p><form novalidate>' +
+    w.insertAdjacentHTML('beforeend', '<h1></h1><p>Điền một lần, những lần sau vào thẳng. Mỗi ngày xem 10 phút hoặc 5 dự án, cần thêm thì nhắn Zalo cho Tú.</p><form novalidate>' +
       '<div class="cg-f"><label for="cg-ten">Họ tên</label><input id="cg-ten" name="ten" type="text" autocomplete="name" maxlength="60" required></div>' +
       '<div class="cg-f"><label for="cg-zalo">Số Zalo</label><input id="cg-zalo" name="zalo" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" required></div>' +
       '<fieldset class="cg-f"><legend>Anh/chị là</legend><div class="cg-r"><label><input type="radio" name="vai" value="o"> Mua ở</label><label><input type="radio" name="vai" value="dautu"> Đầu tư</label><label><input type="radio" name="vai" value="moigioi"> Môi giới</label><label><input type="radio" name="vai" value="khac"> Khác</label></div></fieldset>' +
@@ -154,14 +165,14 @@
     w.querySelector('h1').textContent = 'Mở ' + ten;
     var f = w.querySelector('form'), er = w.querySelector('.cg-e'), nut = w.querySelector('button[type=submit]');
     if (L.ten) f.ten.value = L.ten; if (L.zalo) f.zalo.value = L.zalo; if (L.vai) f.vai.value = L.vai; if (L.kv) f.kv.value = L.kv;
-    var LOI = { ten: ['Anh/chị nhập họ tên.', 'ten'], zalo: ['Số Zalo chưa đúng, cần 10 số di động Việt Nam.', 'zalo'], vai: ['Anh/chị chọn vai trò của mình.'], 'dong-y': ['Anh/chị cần đồng ý mục đầu tiên để mở lượt xem.', 'dongY'], 'thu-lai': ['Anh/chị bấm lại lần nữa.'], 'qua-nhieu': ['Mạng này đã mở nhiều lượt. Anh/chị thử lại sau 1 giờ hoặc nhắn Zalo ' + ZALO + '.'] };
+    var LOI = { ten: ['Anh/chị nhập họ tên.', 'ten'], zalo: ['Số Zalo chưa đúng, cần 10 số di động Việt Nam.', 'zalo'], vai: ['Anh/chị chọn vai trò của mình.'], 'dong-y': ['Anh/chị cần đồng ý mục đầu tiên để mở lượt xem.', 'dongY'], 'thu-lai': ['Anh/chị bấm lại lần nữa.'], email: ['Chưa gửi được email mã. Thử lại sau ít phút.'], 'qua-nhieu': ['Mạng này đã mở nhiều lượt. Anh/chị thử lại sau 1 giờ hoặc nhắn Zalo ' + ZALO + '.'] };
     var loi = function (k) { var l = LOI[k] || ['Chưa mở được lượt xem. Anh/chị thử lại hoặc nhắn Zalo ' + ZALO + '.']; er.textContent = l[0]; if (l[1]) f[l[1]].focus(); };
     f.onsubmit = function (e) {
       e.preventDefault(); er.textContent = '';
       var d = { ten: f.ten.value.trim(), zalo: f.zalo.value.trim(), vai: f.vai.value, khuVuc: f.kv.value, dongY: f.dongY.checked, lienHe: f.lienHe.checked, website: f.website.value, t: Date.now() - luc, trang: ten, duong: location.pathname };
       if (d.ten.length < 2) return loi('ten');
       if (d.zalo.replace(/\D/g, '').length < 9) return loi('zalo');
-      if (!d.vai) return loi('vai');
+      if (!d.vai && d.zalo.replace(/\D/g, '').slice(-9) !== '978618149') return loi('vai');
       if (!d.dongY) return loi('dong-y');
       nut.disabled = true; nut.textContent = 'Đang mở…';
       goi('vao', d).then(function (r) {
@@ -173,10 +184,26 @@
           } catch (e2) {}
           batDau(true); return;
         }
-        if (r.error === 'da-dung') { var w2 = nen(D.getElementById('cong')); manHet(w2, 'gio', 'Số Zalo hoặc máy này đã dùng lượt hôm nay'); return; }
+        if (r.error === 'chu') { nhapMa(nen(D.getElementById('cong')), r.phieu, function () { location.reload(); }); return; }
+        if (r.error === 'da-dung') { var w2 = nen(D.getElementById('cong')); manHet(w2, 'gio', 'Số Zalo này đã mở đủ lượt hôm nay'); return; }
         nut.disabled = false; nut.textContent = 'Mở lượt xem'; loi(r.error);
       }).catch(function () { nut.disabled = false; nut.textContent = 'Mở lượt xem'; loi(''); });
     };
+  }
+
+  /* ---------- mã miễn giới hạn cho máy của Tú ---------- */
+  function nhapMa(w, phieu, xong) {
+    w.appendChild(E('h1', '', 'Nhập mã vừa gửi vào email của Tú'));
+    var f = E('form'), i = E('input'), n = E('p', 'cg-e'), b = E('button', 'cg-b', 'Miễn giới hạn máy này'); f.noValidate = true;
+    i.type = 'text'; i.inputMode = 'numeric'; i.autocomplete = 'one-time-code'; i.maxLength = 6; i.setAttribute('aria-label', 'Mã 6 số'); n.setAttribute('role', 'alert');
+    var gui = function () {
+      b.disabled = true; goi('chu-ma', { phieu: phieu, ma: i.value }).then(function (d) {
+        if (d.ok) return xong(); b.disabled = false; i.value = ''; i.focus();
+        n.textContent = d.error === 'ma-sai' ? 'Mã chưa đúng.' : 'Mã đã hết hạn hoặc nhập sai nhiều lần. Tải lại trang để lấy mã mới.';
+      }).catch(function () { b.disabled = false; n.textContent = 'Mạng đang lỗi, thử lại.'; });
+    };
+    i.oninput = function () { if (/^\d{6}$/.test(i.value) && !b.disabled) gui(); }; f.onsubmit = function (e) { e.preventDefault(); if (!b.disabled) gui(); };
+    var o = E('div', 'cg-f'); o.appendChild(i); f.appendChild(o); f.appendChild(n); f.appendChild(b); w.appendChild(f); i.focus();
   }
 
   /* ---------- hai trang phụ: /xem-them/ và /may-cua-toi/ ---------- */
@@ -186,20 +213,21 @@
     var link = function (t, h) { var a = E('a', 'cg-b phu', t); a.href = h; w.appendChild(a); };
     if (cua === 'xem-them') {
       w.appendChild(E('h1', '', 'Xem thêm Maps và 3D trong 24 giờ')); w.appendChild(E('p', '', 'Link này dùng cho máy đang mở. Trang dùng cookie cần thiết để giữ lượt xem của anh/chị.'));
+      if (p.get('v')) setTimeout(function () { b.click(); }, 0);
       if (!p.get('v')) { n.textContent = 'Link chưa đủ. Anh/chị mở lại đúng link Tú gửi.'; w.appendChild(n); return; }
       var b = nut('Bắt đầu xem', function () { return goi('mo', { v: p.get('v') }).then(function (d) {
         if (d.ok) { b.remove(); history.replaceState(null, '', location.pathname); n.textContent = 'Đã mở. Anh/chị xem trong 24 giờ, tối đa 20 dự án.'; link('Tìm nhà và sa bàn 3D', '/tim-nha/'); link('Maps quy hoạch, metro', '/assets/tools/ban-do-du-an-hcm/'); }
-        else n.textContent = d.error === 'qua-may' ? 'Link đã dùng trên đủ 2 máy. Anh/chị nhắn Tú để lấy link mới.' : 'Link đã hết hạn. Anh/chị nhắn Zalo ' + ZALO + ' để lấy link mới.';
+        else n.textContent = d.error === 'qua-may' ? 'Link đã dùng trên đủ 3 máy. Anh/chị nhắn Tú để lấy link mới.' : 'Link đã hết hạn. Anh/chị nhắn Zalo ' + ZALO + ' để lấy link mới.';
       }); });
     } else {
       w.appendChild(E('h1', '', 'Miễn giới hạn cho máy của Tú'));
       if (p.get('k')) {
         w.appendChild(E('p', '', 'Bấm nút dưới đây trên máy và trình duyệt anh muốn miễn giới hạn.'));
-        var c = nut('Miễn giới hạn máy này', function () { return goi('chu', { k: p.get('k') }).then(function (d) { if (d.ok) { c.remove(); history.replaceState(null, '', location.pathname); n.textContent = 'Xong. Máy này xem Maps và 3D không giới hạn.'; link('Mở Maps', '/assets/tools/ban-do-du-an-hcm/'); } else n.textContent = 'Link đã hết hạn. Anh mở lại trang này và lấy link mới.'; }); });
+        var c = nut('Miễn giới hạn máy này', function () { return goi('chu', { k: p.get('k') }).then(function (d) { if (d.ok) { c.remove(); history.replaceState(null, '', location.pathname); n.textContent = 'Xong. Máy này xem Maps và 3D không giới hạn.'; link('Mở Maps', '/assets/tools/ban-do-du-an-hcm/'); } else n.textContent = 'Link đã hết hạn. Anh mở lại trang này và lấy mã mới.'; }); }); c.click();
       } else {
-        w.appendChild(E('p', '', 'Link sẽ gửi tới email nhận khách của anh. Mở link đó trên từng máy cần miễn.'));
+        w.appendChild(E('p', '', 'Bấm nút, lấy mã 6 số trong email rồi nhập vào đây. Mỗi máy làm một lần.'));
         goi('chu-ip').then(function (d) { if (d.ok) { w.querySelectorAll('button,p').forEach(function (x) { if (x !== n) x.remove(); }); n.textContent = 'Xong. Máy này xem Maps và 3D không giới hạn, kể cả khi đổi mạng.'; link('Mở Maps', '/assets/tools/ban-do-du-an-hcm/'); } }).catch(function () {});
-        nut('Gửi link vào email của tôi', function () { return goi('chu-gui').then(function (d) { n.textContent = d.ok ? 'Đã gửi. Link có hiệu lực 30 phút.' : d.error === 'qua-nhieu' ? 'Đã gửi nhiều lần. Thử lại sau 1 giờ.' : 'Chưa gửi được email.'; }); });
+        nut('Gửi mã vào email của tôi', function () { return goi('chu-gui').then(function (d) { if (d.ok) { var w3 = nen(D.getElementById('cong')); nhapMa(w3, d.phieu, function () { var w4 = nen(D.getElementById('cong')); w4.appendChild(E('h1', '', 'Xong. Máy này xem không giới hạn')); w = w4; link('Mở Maps', '/assets/tools/ban-do-du-an-hcm/'); link('Mở Tìm nhà', '/tim-nha/'); }); return; } n.textContent = d.error === 'qua-nhieu' ? 'Đã gửi nhiều lần. Thử lại sau 1 giờ.' : 'Chưa gửi được email.'; }); });
       }
     }
     w.appendChild(n);
