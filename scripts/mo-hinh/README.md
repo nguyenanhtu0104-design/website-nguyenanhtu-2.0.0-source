@@ -56,3 +56,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.182.0 Nền nướng bằng Blender
 `bo_song.nuong` gom mọi mặt phẳng dưới 0,45 m (trừ nước) và gọi `nen_blender.py` (Cycles, `pip install bpy`) chụp từ trên xuống. Ánh sáng trời đều, tán cây chỉ để đổ bóng mềm; nắng và bóng mặt trời vẫn tính trực tiếp trên web. Bảng `NEN` ghi số mét mỗi điểm ảnh và độ đậm của cỏ từng cụm. Đầu tệp `.bin` có khóa `anh`, lưới có phần `nen`; `mo-hinh.js` vẽ phần này trước và không ghi độ sâu.
+
+## 2.184.0 Empire City theo mặt bằng
+`khop(S0,D0,k,g)` đổi điểm ảnh trên bản vẽ sang hệ sa bàn; bảng `LT`, `COV` ghi hình chữ nhật từng cánh. Độ nghiêng đúng của khu Empire: chân = mái + cao x (0,018 đông; 0,14 bắc), thay số cũ (0,032; 0,078). Bốn thấp tầng Tilia lệch bản vẽ 3,5 m, chỉnh bằng `F_T2`. Nướng nền: `python3 bo_song.py lt,cn,mu`; `bt` chạy bằng `empire.py bt`.

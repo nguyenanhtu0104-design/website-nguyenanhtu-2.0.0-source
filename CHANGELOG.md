@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.184.0 · 30/12/2026 · Empire City dựng lại theo mặt bằng và ảnh thực tế
+
+- **Linden, Tilia:** mỗi tháp là bốn cánh xếp chong chóng quanh lõi, có khe sâu, ban công lõm, đầu hồi xám, giàn mái; bốn khối 7 tầng, hồ bơi, sân tennis theo mặt bằng tổng thể. Bỏ khối đế không có thật. Chân tháp dời khoảng 7 m về phía bắc vì trước tính thiếu độ nghiêng ảnh.
+- **Cove:** đế 4 tầng giật cấp phía hồ bơi, 11 tầng căn hộ nẹp màu đồng, tầng penthouse cao.
+- **MU1–MU3 (minh họa):** vị trí ba tháp, đế uốn quanh sân trong, vườn treo theo phối cảnh toàn khu.
+- Sân vườn Linden, Tilia, Cove, Narra, MU5 – MU6 nướng bằng Blender.
+
 ## 2.183.0 · 30/12/2026 · The Harmonie: chính sách, lịch thanh toán, bàn giao và cao độ theo hồ sơ chủ đầu tư
 
 - **Trang The Harmonie:** thêm lịch thanh toán, vay và chiết khấu, vật liệu bàn giao, 317 chỗ đậu ô tô, tiện ích ba cao độ, 9 ảnh mới từ flyer và brochure.
