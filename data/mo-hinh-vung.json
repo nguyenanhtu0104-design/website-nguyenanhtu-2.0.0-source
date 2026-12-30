@@ -62,5 +62,13 @@
       {"id": "om-lli", "ten": "Lancaster Lincoln", "tep": "om-lli.bin", "tam": [-368.5, 2087.8], "R": 65, "xa": 1800, "da": ["lancaster-lincoln"]},
       {"id": "om-lle", "ten": "Lancaster Legacy", "tep": "om-lle.bin", "tam": [-3258.4, 1401.6], "R": 74, "xa": 1800, "da": ["lancaster-legacy"]}
     ]
+  },
+  "altus-city-sa-ban": {
+    "cum": [
+      {"id": "al-alto", "ten": "The Alto", "tep": "al-alto.bin", "tam": [316.04, -458.72], "R": 330, "xa": 2600, "da": ["the-alto"], "ct": ["clubhouse-alto", "zen-garden", "forum-garden", "altus-boulevard", "duong-dao"], "boQua": ["the-alto", "clubhouse-alto", "zen-garden", "forum-garden", "altus-boulevard", "duong-dao"]},
+      {"id": "al-q3", "ten": "Phía bắc Quận Ba", "tep": "al-q3.bin", "tam": [330, -290], "R": 620, "xa": 3600, "da": ["quan-ba"], "ct": ["truong-bac", "trung-tam-247", "light-garden", "can-ho-bac"], "boQua": ["quan-ba", "truong-bac", "trung-tam-247", "light-garden", "can-ho-bac"]},
+      {"id": "al-q2", "ten": "Quận Hai", "tep": "al-q2.bin", "tam": [600, 690], "R": 790, "xa": 3600, "da": ["quan-hai"], "ct": ["linear-park", "clubhouse-quan-hai", "breeze-garden", "y-te"], "boQua": ["quan-hai", "linear-park", "clubhouse-quan-hai", "breeze-garden", "y-te"]},
+      {"id": "al-q1", "ten": "Quận Một", "tep": "al-q1.bin", "tam": [400, 1100], "R": 560, "xa": 3600, "da": ["quan-mot"], "ct": ["mega-mall", "truong-nam", "mam-non", "clubhouse-quan-mot", "can-ho-nam"], "boQua": ["quan-mot", "mega-mall", "truong-nam", "mam-non", "clubhouse-quan-mot", "can-ho-nam"]}
+    ]
   }
 }

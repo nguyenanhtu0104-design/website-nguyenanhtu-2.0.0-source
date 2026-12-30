@@ -69,7 +69,7 @@ class MoHinh:
         for ten,(L,kw) in s.phan.items():
             if not L.n or (not s.th[ten] and max(np.abs(q).max() for q in L.p if q.size)<30): continue
             P=np.concatenate(L.p); th=s.th[ten]
-            if not th: P=P-[ox,oy,0]; ti=s.ti
+            if not th: P=P-[ox,oy,0]; ti=max(s.ti,np.abs(P).max()/32000)
             else: ti=min(s.ti,max(1e-4,np.abs(P).max()/32000))
             Q=np.round(P/ti); assert np.abs(Q).max()<32767,(ten,np.abs(P).max())
             V=np.zeros(len(P),dtype=[('p','<i2',3),('m','u1'),('a','u1'),('u','<i2',2)]); V['p']=Q; V['m']=np.concatenate(L.m); V['a']=np.clip(np.concatenate(L.a)*255,0,255); V['u']=np.clip(np.concatenate(L.u),-1,1)*32767
@@ -80,7 +80,7 @@ class MoHinh:
             d=dict(ten=ten,v=len(buf),nv=len(V),ti=ti,**kw); buf+=V.tobytes(); buf+=b'\0'*(-len(buf)%4)
             d['i']=len(buf); d['ni']=len(I); d['w']=4 if len(V)>65535 else 2; buf+=I.astype('<u4' if d['w']==4 else '<u2').tobytes(); buf+=b'\0'*(-len(buf)%4)
             if th:
-                A=np.array(th,float); K=np.zeros(len(A),dtype=[('p','<i2',3),('r','<i2'),('s','<i2',3),('c','<i2')]); K['p']=np.round((A[:,:3]-[ox,oy,0])/s.ti); K['r']=np.round(A[:,3]*1e4); assert np.abs(A[:,4:7]).max()<127,ten; K['s']=np.round(A[:,4:7]*256); K['c']=A[:,7]
+                A=np.array(th,float); assert np.abs(A[:,:2]-[ox,oy]).max()/s.ti<32767,(ten,'vi tri vuot khung, tang ti'); K=np.zeros(len(A),dtype=[('p','<i2',3),('r','<i2'),('s','<i2',3),('c','<i2')]); K['p']=np.round((A[:,:3]-[ox,oy,0])/s.ti); K['r']=np.round(A[:,3]*1e4); assert np.abs(A[:,4:7]).max()<127,ten; K['s']=np.round(A[:,4:7]*256); K['c']=A[:,7]
                 d['t']=len(buf); d['nt']=len(A); buf+=K.tobytes()
             tg+=len(T)*max(1,len(th)); ds.append(d); print(f"  {ten:16s} {len(T):7d} tg x {len(th) or 1:5d}")
         H=json.dumps(dict(**({'anh':anh} if anh else {}),tam=[round(ox,3),round(oy,3)],ti=s.ti,vl=s.vl.ds,phan=ds),separators=(',',':')).encode(); H+=b' '*(-len(H)%4)

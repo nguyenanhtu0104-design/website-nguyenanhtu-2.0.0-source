@@ -984,7 +984,7 @@ const moHinhThay = (c, t) => c.zone?.includes(t.zone) && !t.can && !t.loMH ||
 function capNhatMoHinh() {
   if (!window.SB_MO_HINH || !window.natMoHinh) return;
   moHinh ||= window.natMoHinh.tao({ gl, W, mk, cum: window.SB_MO_HINH.cum, duong: window.SB_MO_HINH.duong, rev: window.SB_MO_HINH.rev, invalidate: () => { dirty = true; } }) || { hien: () => [], xong: () => false, draw() {} };
-  const cho = state.blocks && (city || !state.mb && !vtBat()) && !state.de && !state.cut && !region?.plane && state.base !== 'plan' && state.mode !== 'status' && natQuality !== 'low' && !navigator.connection?.saveData;
+  const cho = state.blocks && (city || !state.mb && (!vtBat() || VTB.lo)) && !state.de && !state.cut && !region?.plane && state.base !== 'plan' && state.mode !== 'status' && natQuality !== 'low' && !navigator.connection?.saveData;
   const ds = moHinh.hien(C, cho), khoa = ds.map(c => c.id).join();
   if (khoa !== moHinhKhoa) { moHinhKhoa = khoa; moHinhDang = ds.slice(); refreshStates(); }
 }
@@ -998,7 +998,7 @@ function refreshStates() {
     const item=i>=U.length ? TOWERS[i-U.length] : null;
     if (!city && !CHUP && item && ((z==='congtrinh' && item.ct!==state.ctSel) ||
         (z==='duan' && !state.tatCa && item.da!==state.daSel && !VUNG) ||
-        (z==='duan' && state.daSel && item.da!==state.daSel && !item.step && !(VUNG?.shared && window.SB_MO_HINH?.cum.some(c => moHinhThay(c, item)))))) {
+        (z==='duan' && state.daSel && item.da!==state.daSel && !item.step && !(VUNG && window.SB_MO_HINH?.cum.some(c => moHinhThay(c, item)))))) {
       a[i*2]=-1; a[i*2+1]=i+1; continue;
     }
     if (item && moHinhDang.some(c => moHinhThay(c, item))) { a[i*2]=-2; a[i*2+1]=i+1; continue; }
@@ -1592,7 +1592,7 @@ function hopDeBeacon() { const d = mbDung(); return (d && d.khung) || khungToa(k
 function caoTang(tang) { return donVi(caoM(tangSo(tang))); }
 // Mặt cắt trên mô hình chi tiết: ẩn phần cao hơn tầng đang xem, chỉ trong khung mặt bằng của toà đó.
 function catMoHinh() {
-  if (!city) return null;
+  if (!city && !(vtBat() && VTB.lo)) return null;
   if (vtBat()) { if (vtNha()) return null; const b = vtKhung(vtNhom()); return { da: VTB.da, x: b.x, y: b.y, rot: b.rot, w: b.w + 5, h: b.h + 5, z: vtCao(state.vt.tang) + .04 }; }
   if (state.mb) { const b = hopDeBeacon(); return b && { zone: state.mb.khu, x: b.x, y: W(b.y), rot: b.rot, w: b.w + 5, h: b.h + 5, z: caoTang(state.mb.tang) + .04 }; }
   return null;
@@ -2101,9 +2101,9 @@ function buildLabels() {
   const defs = VUNG ? [] : DA ? DA.khu.filter(k => k.nhan).map(k => [k.key, k.ten, ...k.nhan]) : [['g1', 'Toà G1', 453, 260, 122], ['g2', 'Toà G2', 514, 285, 122]];
   if (ART) { const [ax, ay] = apTam(); defs.push(['artisan', 'Artisan Park', ax, ay, 34]); }
   const nhanCT = () => { if (CT) CT.congTrinh.forEach(c => defs.push(['ct:' + c.id, c.nhan || c.ten, c.tam[0], c.tam[1], c.cao + 6])); };
-  if (!sharedRegion) nhanCT();
+  if (!sharedRegion && !VUNG?.gonNhan) nhanCT();
   if (DAN) DAN.duAn.forEach(d => defs.push(['da:' + d.id, d.nhan || d.ten.replace(/^Sycamore · |^Midori Park |^The Metropole · /, ''), d.tam[0], d.tam[1], (d.loai === 'thap' ? daCao(Math.max(...d.tang)) : 14) + 6]));
-  if (sharedRegion) nhanCT();   // nhãn dự án giữ chỗ trước, công trình công cộng lấp chỗ trống
+  if (sharedRegion || VUNG?.gonNhan) nhanCT();   // nhãn dự án giữ chỗ trước, công trình công cộng lấp chỗ trống
   if(city && METRO?.vongXoay)defs.unshift(['ga:Ga S1','Ga S1 · Vòng xoay WTC',...METRO.vongXoay.tam,41]);
   if(city)for(const [id,[name,x,y]] of Object.entries(areas))defs.unshift(['cum:'+id,name,x,y,80]);
   const lead = $('#leaders'); if (lead) lead.innerHTML = '';
@@ -2131,7 +2131,7 @@ function capNhatGiaNhan() {
   }
 }
 function placeLabels() {
-  const used=sharedRegion||city?[]:null;
+  const gon = sharedRegion || !!VUNG?.gonNhan, used = gon || city ? [] : null;   // gonNhan: vùng có nhiều công trình, nhãn không chồng nhau
   if (!lastVP) return;
   const w = canvas.clientWidth, h = canvas.clientHeight, m = lastVP;
   const proj = (x, y, z) => { const cw = m[3] * x + m[7] * y + m[11] * z + m[15]; return cw <= 0 ? null : [((m[0] * x + m[4] * y + m[8] * z + m[12]) / cw * .5 + .5) * w, (1 - ((m[1] * x + m[5] * y + m[9] * z + m[13]) / cw * .5 + .5)) * h]; };
@@ -2165,7 +2165,7 @@ function placeLabels() {
       lx=Math.max(67,Math.min(w-67,lx+side*(w<500?47:52)));
       ly=Math.max(132,Math.min(h-62,ly));
     }
-    if (show && (city || sharedRegion && /^(da|ct):/.test(key))) {
+    if (show && (city || gon && /^(da|ct):/.test(key))) {
       const half=Math.min(125,14+b.textContent.length*3.6);
       const x=lx,y=ly;
       show=x>half && x<w-half && y>104 && y<h-50 &&
@@ -2376,6 +2376,7 @@ canvas.addEventListener('keydown', e => {
 
 /* ---------- chọn / lọc ---------- */
 function tatCaView() {
+  if (VUNG?.home && !sharedRegion) return homeView();
   if (sharedRegion && DAN) {
     const xs=DAN.duAn.map(d=>d.tam[0]), ys=DAN.duAn.map(d=>d.tam[1]);
     const spanX=Math.max(...xs)-Math.min(...xs), spanY=Math.max(...ys)-Math.min(...ys);
@@ -2435,7 +2436,7 @@ function canDangXem() {
 function syncHash() {
   if (state.phieu) return;
   const c = canDangXem();
-  try { history.replaceState(null, '', (city || sharedRegion) && state.tab==='metro' && state.ctSel ? '#ct='+state.ctSel :
+  try { history.replaceState(null, '', (city || VUNG) && state.tab==='metro' && state.ctSel ? '#ct='+state.ctSel :
     city && state.cluster && state.tatCa ? '#cum='+state.cluster : c ? '#can=' + c.ma : vtBat() && state.vt.sel ? '#vt=' + state.vt.sel : state.apMa ? '#ap=' + state.apMa : state.daSel ? '#da=' + state.daSel + (region?.suffix() || '') : state.tatCa ? '#tatca' : state.de ? '#de=' + state.de : state.sel >= 0 ? '#unit=' + U[state.sel].code : '#' + state.zone); } catch {}
 }
 function openHash() {
@@ -2459,13 +2460,14 @@ function openHash() {
       return;
     }
   }
-  if((city || sharedRegion) && h.startsWith('ct=') && CT?.congTrinh.some(c=>c.id===h.slice(3))){moCongTrinh(h.slice(3));return}
+  if((city || VUNG) && h.startsWith('ct=') && CT?.congTrinh.some(c=>c.id===h.slice(3))){moCongTrinh(h.slice(3));return}
   if(city && h==='ct=a1'){moMetro();return}
   if(city && h==='da=sora-1-2'){cityArea('sora');return}
   if(city && h.startsWith('cum=') && Object.hasOwn(areas,h.slice(4))){cityArea(h.slice(4));return}
   if (h === 'tatca') { selectZone('tatca'); return; }
   if (h.startsWith('vt=')) { const ma = decodeURIComponent(h.slice(3)); for (const v of Object.values(VTBS)) { const m = vtTach(ma, v); if (m) { vtDung(v.da); moTangVung(m.tang, m.ma); return; } } }
   if (h.startsWith('da=')) { if (moDuAn(h.slice(3))) return; }
+  if (VUNG && h && daCua(h)) { moDuAn(h); return; }   // link cũ dạng #the-alto
   if (h.startsWith('de=') && DE[h.slice(3)]) { moTangDe(h.slice(3)); return; }
   if (h.startsWith('ap=')) { if (moArtisan(decodeURIComponent(h.slice(3)))) return; }
   if (h.startsWith('unit=')) { const i = U.findIndex(u => u.code === h.slice(5)); if (i >= 0) { selectUnit(i); return; } }
@@ -2998,6 +3000,7 @@ function moDuAn(id, toa, code, floor) {
   state.de = null; state.apMa = null; state.canMa = null; state.sel = -1; state.ctSel = null; state.zone = 'all'; state.daSel = id; state.tab = 'duan'; state.keepScroll = false;
   const cao = d.loai === 'thap' ? daCao(Math.max(...d.tang)) : 12;
   if(city && d.goc){state.cluster=null;state.tatCa=false;state.cut=0;cityView(d,cao)}
+  else if (VUNG && d.goc) { state.tatCa = false; fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: 0, dist: d.goc[0] * Math.max(1, 1.15 / Math.max(.45, canvas.clientWidth / Math.max(1, canvas.clientHeight))), pitch: d.goc[1], yaw: d.goc[2] }); }
   else fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: cao * .3, dist: d.detail ? Math.max(265,340/Math.max(.45,canvas.clientWidth/canvas.clientHeight)) : Math.max(300, cao * 4 + 160), pitch: d.detail ? .47 : .62, yaw: T.yaw });
   syncHash(); refreshStates(); render();
   if (d.detail && (toa || code)) region?.load(d,toa,code,floor);
@@ -3010,7 +3013,7 @@ function dsDuAnHtml() {
     return `<div class="zones">${rows(true)}</div><details><summary>Dự án và phân khu lân cận</summary><div class="zones">${rows(false)}</div></details>`;
   }
   if (DA) return `<div class="zones">${ZONES.filter(z => z.key !== 'all').map(z => `<button class="zone" type="button" data-zone="${z.key}"><span class="dot" style="background:${z.col}"></span><b>${esc(z.name)}</b><span>${esc(z.sub)}</span></button>`).join('')}</div>`;
-  if (VUNG) return `<div class="zones">${(DAN ? DAN.duAn : []).map(d => `<button class="zone" type="button" data-da="${esc(d.id)}" aria-pressed="${state.daSel === d.id}"><span class="dot" style="background:${rgb(DA_MAU[d.cdt] || [.8, .8, .8])}"></span><b>${esc(d.ten)}</b><span>${esc([d.cdt, d.tt].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`;
+  if (VUNG) return `<div class="zones">${(DAN ? DAN.duAn : []).map(d => `<button class="zone" type="button" data-da="${esc(d.id)}" aria-pressed="${state.daSel === d.id}"><span class="dot" style="background:${rgb(d.mau || DA_MAU[d.cdt] || [.8, .8, .8])}"></span><b>${esc(d.ten)}</b><span>${esc([d.cdt, d.tt].filter(Boolean).join(' · '))}</span></button>`).join('')}</div>`;
   const area=city && areas[state.cluster];
   if(area)return `<div class="zones">${DAN.duAn.filter(d=>area[4].includes(d.id)).map(d=>`<button type="button" class="zone" data-da="${d.id}"><span class="dot" style="background:#adc7bc"></span><b>${esc(d.ten)}</b><span>${esc(d.cdt)}</span></button>`).join('')}</div>`;
   return `<div class="zones"><button class="zone" type="button" data-zone="g1"><span class="dot" style="background:#d39a5b"></span><b>Nam Mekong Grand Plaza</b><span>Có giỏ hàng · chọn căn, giá, bản tính</span></button>
@@ -3905,7 +3908,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     const kq = await Promise.all(ds.map(d => fetch(d.canBoc).then(r => r.ok ? r.json() : null).catch(() => null)));
     ds.forEach((d, i) => { const v = kq[i]; if (!v) return; v.d = d; VTBS[d.id] = v; NHOM['vtb:' + d.id] = 4 + i; vtChuanBi(v); });
   }
-  if (VUNG) { Object.assign(HOME, tatCaView()); state.tatCa = true; }
+  if (VUNG) { Object.assign(HOME, tatCaView()); if (VUNG.home && !sharedRegion) Object.assign(HOME, { tx: VUNG.home.tam[0], ty: W(VUNG.home.tam[1]), tz: VUNG.home.tz || 0, yaw: VUNG.home.yaw, pitch: VUNG.home.pitch, dist: VUNG.home.dist }); state.tatCa = true; }
   if (sharedRegion) {
     prepareRegion();
     if (DAN && window.createRegionUnits) {

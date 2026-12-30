@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.186.0 · 30/12/2026 · Altus City: sa bàn ba quận, chọn 191 lô The Alto
+
+- **Sa bàn Altus City** chuyển sang kiểu vùng như Thủ Thiêm và Thành phố mới, bốn cụm mô hình chi tiết (The Alto, phía bắc Quận Ba, Quận Hai, Quận Một), nền nướng bằng Blender. The Alto dựng từng nhà theo bản phân lô 27/12/2026; các quận khác minh hoạ theo phối cảnh. Vị trí nắn lại, Quốc lộ 51 và cao tốc trùng đường thật khoảng 3 m (trước lệch 4–35 m).
+- **Chọn lô:** 191 lô đợt ưu tiên (A6, B3, B5) trên nhà 3D hoặc sơ đồ phân lô, có layout, hướng, ghi chú dãy, nối sang bản tính.
+- **Bản tính, mặt bằng:** nhập mã lô, ưu đãi 4% hoặc 1%, vay 70% theo gói BIDV, layout Garden Home và Premium tên phòng tiếng Việt. Lịch thanh toán cập nhật theo bản 26/12/2026.
+- **Bài viết:** Altus City (ba quận, lộ trình 2027–2031), The Alto (đăng ký ưu tiên, ba dãy, vay), Frasers Property (bộ giá trị cốt lõi, 100 năm). 10 ảnh mới.
+- `showroom.js`: vùng nhận `home`, `goc` của dự án, `gonNhan`, liên kết `#ct=` và `#<mã dự án>`; mô hình chi tiết hiện cả khi chọn lô.
+
 ## 2.185.0 · 30/12/2026 · Sarene, Savila dựng lại theo mặt bằng và sa bàn thật
 
 - **Savila:** theo sa bàn thật của chủ đầu tư: bốn mũ cột loe, trụ đồng hồ đầu hồi, ban công bo cong, hồ bơi giữa hai lõi thang, vườn mái có giàn gỗ uốn, đế ba tầng khung đá trắng, hồ cong tầng 4, sân dạo giữa hai tháp.

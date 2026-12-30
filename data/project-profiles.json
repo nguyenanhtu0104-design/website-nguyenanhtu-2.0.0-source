@@ -309,25 +309,21 @@
   "altus-city": {
     "staticPlan": true,
     "calculator": "altus-city",
-    "title": "Ba hạng mục trong khu đô thị 113 ha",
-    "unit": "ha",
+    "title": "Khoảng 7.000 sản phẩm trên 113 ha",
+    "unit": "căn",
     "rows": [
       [
-        "Mảng xanh",
-        25.0
+        "Căn hộ, từ 2031",
+        4000
       ],
       [
-        "Trung tâm thương mại",
-        5.0
-      ],
-      [
-        "Dịch vụ khu ở",
-        2.0
+        "Nhà thấp tầng, 2027–2030",
+        3000
       ]
     ],
-    "note": "Ba hạng mục này chỉ chiếm một phần quỹ đất của dự án.",
-    "price": "Giá công bố theo từng phân khu. The Alto đi trước, đã có lịch thanh toán 11 đợt và bảng tính. Chưa có bảng giá theo căn.",
-    "period": "2026-12-24",
+    "note": "Con số làm tròn theo lộ trình dự kiến.",
+    "price": "The Alto đi trước với 191 lô, nhận đăng ký từ 09/01/2027. Ưu đãi 4% cho đăng ký độc quyền có giới hạn hoặc 1% cho đăng ký chính thức. Chưa có bảng giá theo căn.",
+    "period": "2026-12-26",
     "jump": "ho-so-san-pham",
     "scene": "altus-city-sa-ban/index.html"
   },
@@ -1499,23 +1495,38 @@
   "the-alto": {
     "staticPlan": "altus-city",
     "calculator": "altus-city",
-    "title": "Diện tích đất hai loại đã công bố",
-    "unit": "m²",
+    "title": "191 lô đợt ưu tiên trong 561 sản phẩm",
+    "unit": "lô",
     "rows": [
       [
-        "Garden Home",
-        102
+        "Garden Home, đất 102 m²",
+        127
       ],
       [
-        "Premium Garden Home",
-        123
+        "Premium Garden Home, đất 123 m²",
+        64
       ]
     ],
     "note": "Cả hai loại có 229 m² sàn. Ba loại còn lại chưa công bố diện tích.",
-    "price": "Lịch chuẩn 11 đợt: 30% trước bàn giao, 30% khi bàn giao, 35% trong 12 tháng tiếp theo và 5% khi nhận sổ. Chưa có bảng giá theo căn.",
-    "period": "2026-12-24",
+    "price": "Đăng ký từ 09/01/2027, 100 triệu đồng một suất, có hoàn lại. Ưu đãi 4% cho đăng ký độc quyền có giới hạn hoặc 1% cho đăng ký chính thức. Chưa có bảng giá theo căn.",
+    "period": "2026-12-26",
     "jump": "ho-so-san-pham",
-    "scene": "altus-city-sa-ban/index.html#the-alto"
+    "scene": "altus-city-sa-ban/index.html#the-alto",
+    "payments": [
+      [
+        "Lịch chuẩn dự kiến, 11 đợt",
+        30,
+        30,
+        35,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Trước nhận nhà",
+      "Nhận nhà 06/2028",
+      "12 tháng tiếp theo",
+      "Nhận sổ"
+    ]
   },
   "solaria-rise": {
     "title": "Diện tích thông thủy",
