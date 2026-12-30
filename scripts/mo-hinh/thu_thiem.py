@@ -88,41 +88,8 @@ def _c(ten,x,y): return px((ANH[ten][0]-417548)*256+x,(ANH[ten][1]-246360)*256+y
 def nguoc(X,Y): return round(NEO[0]+(Y-270)/MLAT,7),round(NEO[1]+(X-480)/MLON,7)
 NSR=nguoc(*_c('sarene',735,527)); NSV=nguoc(*_c('savila2',699,912))
 NSD=(25,25,22,22)   # Sadora: hai tháp 25 tầng, hai tháp 22 tầng; thứ tự tháp là ước
-def sarene():
-    B=[bao('sarene',NSR,k) for k in 'abcd']; Th=[b[0][0] for b,_ in B]; de=[(P,t) for _,h in B for P,t in h]
-    SD=[g('sadora',V,72,1.05) for V in([(535,410),(560,408),(640,440),(735,475),(725,500),(700,515),(755,510),(740,565),(690,545),(665,535),(590,505),(550,505),(530,505)],[(690,560),(740,565),(775,575),(755,680),(720,765),(615,735),(640,635),(675,640)],[(385,515),(440,525),(425,600),(400,680),(380,730),(310,720),(350,580)],[(345,740),(405,765),(430,745),(530,770),(500,880),(320,830)])]
-    M,T,S,rng=moi(*Th,*SD,seed=33); vl=M.vl; X=vl('kinhXanh','#4f7f9f',8); TR=vl('trang','#e9e7e1'); AM=vl('kinhAm','#d3a765',8); DO=vl('dong2','#8a6443'); BE=vl('beSadora','#cdbfa6'); w=3.4
-    o_mat(M,'sK',w,3.5,X,T['DAM'],TR); o_mat(M,'sB',w,3.5,X,T['DAM'],TR,T['LAN'],sau=1.3); o_mat(M,'sX',w,5,AM,DO,DO,lam=1,LAM=T['SANG']); o_mat(M,'dK',w,3.4,T['KINH'],BE,BE,lam=1,LAM=BE); o_mat(M,'dB',w,3.4,T['KINH'],BE,TR,T['LAN'])
-    L=M.p('sX'); xanh=M.p('sG'); a=w/2; xanh.tu((-a,.5,0),(a,.5,0),(a,.5,3.5),(-a,.5,3.5),vl('xanhDung','#6f8f55')); xanh.hop(0,-.1,3.1,w,.8,.4,TR)
-    D=U([P for P,t in de if 'Pavilion' not in t[7]]); CAO=U(Th)
-    D=U([D]+[P.buffer(1) for P in Th]); dat_de(M,D,3,5,'sX',T,DO,rng,110,CAO)
-    for q in ds(D): S.phang(q.buffer(1.6,join_style=2),14.4,DO); S.phang(q.buffer(1.6,join_style=2).difference(q),14.8,DO); S.vach(q.buffer(1.6,join_style=2),14.4,14.8,DO)
-    for P,t in de:
-        if 'Pavilion' in t[7]: P=orient(P); thap(M,P,0,3,4.4,lambda i,k,nk,f,nn,a:'sX',w,None); mai_xanh(M,P,14.6,T,rng,12)
-    for P in Th:
-        thap(M,P,15,22,3.5,lambda i,k,nk,f,nn,a:'sG' if nk>=9 and k==nk//2 else 'sB' if (k+i)%3 else 'sK',w,T['MAI'],TR); z=15+22*3.5; dinh(M,P,z,5,TR,1.7); [S.khoi(q,z,z+4,T['XAM'],T['MAI']) for q in ds(P.buffer(-6,join_style=2))]
-    # ho boi tren de A-B, E1, E2
-    c=ll(*NSR); R=lambda u,v:(c[0]+u*math.cos(rad(27.9))-v*math.sin(rad(27.9)),c[1]+u*math.sin(rad(27.9))+v*math.cos(rad(27.9)))
-    for V in([(-46,-22),(-37,-22),(-35,12),(-44,16),(-48,4)],[(-14,-48),(6,-48),(6,-41),(-14,-41)]):
-        [ho(M,q,15.05,TR,T['NUOC']) for q in ds(Polygon([R(*p) for p in V]).intersection(D.buffer(-2)).difference(CAO.buffer(1.2)))]
-    for q in ds(D.buffer(5,join_style=2)): viahe(M,LineString(q.exterior.coords),7.5,rng,D.buffer(2))
-    for P,n in zip(SD,NSD):
-        thap(M,P,0,n,3.4,lambda i,k,nk,f,nn,a:'dB' if (k+i)%3==1 and f else 'dK',w,TR,TR,goc=BE); tum(M,P,n*3.4,BE)
-    hbo=g('sadora',[(525,520),(575,530),(530,690),(470,675)],1,1.05); S.phang(hbo.buffer(9).difference(U(SD)),.08,T['DA']); ho(M,hbo,.15,TR,T['NUOC']); rai_cay(M,U(SD).convex_hull.difference(U(SD).buffer(3)).difference(hbo.buffer(4)),46,rng,(4,8)); viahe(M,LineString(U(SD).convex_hull.buffer(7).exterior.coords),8,rng,U(SD).buffer(3))
-    return M,dict(sr=Th,sd=SD,z=(15+77,))
-def savila():
-    B=[bao('savila',NSV,k) for k in 'ab']; Th=[b[0][0] for b,_ in B]; D=[orient(P.minimum_rotated_rectangle.buffer(2.2,join_style=2)) for P in Th]
-    M,T,S,rng=moi(*Th,seed=34); vl=M.vl; X=vl('kinhXanh','#5b7f8d',8); BE=vl('beSV','#c9b295'); NA=vl('nauSV','#7a5540'); AM=vl('kinhAm','#e0b06c',8); TR=vl('trang','#ebe6db'); w=3.4
-    o_mat(M,'vB',w,3.6,X,NA,BE,T['LAN'],sau=1.3); o_mat(M,'vK',w,3.6,X,NA,BE,lam=1,LAM=BE); o_mat(M,'vX',w,4.5,AM,NA,NA,lam=2,LAM=BE); L=M.p('vN'); a=w/2; L.tu((-a,0,0),(a,0,0),(a,0,3.6),(-a,0,3.6),BE); [L.hop(-1.2+t*.8,-.15,0,.18,.3,3.6,NA) for t in range(4)]
-    for P,d in zip(Th,D):
-        q=orient(em(d,3)); thap(M,q,0,3,4.5,lambda i,k,nk,f,nn,a:'vX',w,None); S.phang(q.buffer(1.5),13.1,NA); S.vach(q.buffer(1.5),13.1,13.6,NA); S.phang(q.buffer(1.5),13.6,T['DA']); S.vach(q.buffer(1.3),13.6,14.6,T['LAN']); rai_cay(M,q.buffer(1).difference(P.buffer(.5)),50,rng,(1.2,2.6),13.6,ten=('buiCay','cay'))
-        thap(M,P,13.6,8,3.6,lambda i,k,nk,f,nn,a:'vN' if nk>=6 and k in(nk//2,) else 'vB' if k%4!=3 else 'vK',w,T['DA'],BE); z=13.6+8*3.6
-        r=orient(P.minimum_rotated_rectangle); e=max(canh(r),key=lambda t:t[2]); c=r.centroid; F=lambda u,v:(c.x+u*math.cos(e[3])-v*math.sin(e[3]),c.y+u*math.sin(e[3])+v*math.cos(e[3])); h=lambda u,v,l,b_:orient(Polygon([F(u+a*l/2,v+b*b_/2) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))]))
-        for u in(-e[2]*.27,e[2]*.27):
-            S.khoi(h(u,0,9,8),z,z+4.2,NA); q=h(u,0,15,13); S.phang(q,z+4.2,TR); S.vach(q,z+4.2,z+4.7,TR); S.phang(q,z+4.7,TR); S.khoi(h(u,0,8.5,7.5),z+4.7,z+7,NA)
-        ho(M,h(0,0,e[2]*.32,7.5).intersection(P.buffer(-1)),z+.2,TR,T['NUOC']) if h(0,0,e[2]*.32,7.5).intersection(P.buffer(-1)).geom_type=='Polygon' else None
-        for u in(-e[2]*.42,e[2]*.42): rai_cay(M,h(u,0,12,10).intersection(P.buffer(-1)),14,rng,(2,4.5),z,ten=('cay','buiCay','dua'))
-    viahe(M,LineString(orient(U(D).minimum_rotated_rectangle).buffer(4.5,join_style=2).exterior.coords),7.5,rng,U(D).buffer(1.5)); return M,dict(sv=Th,z=(13.6+28.8,))
+def sarene(): import sala_moi; return sala_moi.sarene()      # dung theo mat bang va phoi canh
+def savila(): import sala_moi; return sala_moi.savila()      # dung theo sa ban that
 # ---------------------------------------------------------------- Sala da co cu dan
 NP=[('sala',(2240,965),(2515,845)),('sala',(2236,1095),(2560,950)),('sala',(2255,1215),(2610,1045)),('sala',(2290,1310),(2655,1130)),('sala',(2575,815),(2745,725)),('sala',(2760,720),(2960,615)),('sala',(2965,610),(3150,520)),('sala',(2605,905),(2790,810)),('sala',(2800,805),(2995,705)),('sala',(3005,690),(3195,590)),('sala',(2690,985),(3010,835)),('sala',(2715,1085),(3040,935)),('sala',(3052,925),(3115,775)),('savila2',(411,1230),(590,1150)),('savila2',(598,1160),(764,1070)),('savila2',(783,1044),(930,960)),('savila2',(930,966),(1067,903))]
 NT=[((1215,1321),(1364,1531)),((1366,1553),(1471,1774)),((1508,1863),(1639,2084)),((1645,2105),(1760,2331)),((1808,2410),(1924,2632)),((1934,2663),(2187,3142)),((2208,3182),(2328,3432)),((2018,2295),(2140,2542)),((2140,2563),(2260,2790)),((2276,2810),(2403,3034))]
@@ -276,7 +243,7 @@ def khoi_():
     muc('the-river-thu-thiem',[('Seine',12,d['river']['se'],d['river']['z'][0])]+[('Thames',18,[d['river']['ht'][0]],d['river']['z'][1]),('Hudson',18,hudson_khoi(),d['river']['z'][1])],[.45,.42,.41])
     muc('the-orbis',[(f'The Orbis {i+1}',n,[p],z) for i,(n,(p,z)) in enumerate(zip((53,60),d['metronas']['o']))],[.66,.74,.80])
     s,e=d['sarene'],d['salad']; muc('sala-dai-quang-minh',[('Thiso Mall',4,[e['ma']],24),('Sofic Tower',20,[e['vp']],84)]+[(f'Sarimi {i+1}',12,[p],42.4) for i,p in enumerate(e['si'])]+[(f'Sarica {i+1}',8,[p],28) for i,p in enumerate(e['sc'])]+[(f'Sarina {i+1}',10,[p],35.2) for i,p in enumerate(e['sn'])]+[(f'Sadora {i+1}',NSD[i],[p],NSD[i]*3.4) for i,p in enumerate(s['sd'])],[.80,.73,.63])
-    muc('sarene',[('Residence A',25,[s['sr'][0]],92),('Residence B',25,[s['sr'][1]],92),('Edition E2',25,[s['sr'][2]],92),('Edition E1',25,[s['sr'][3]],92)],X); muc('savila',[('Savila A',11,[d['savila']['sv'][0]],42.4),('Savila B',11,[d['savila']['sv'][1]],42.4)],[.79,.70,.58])
+    muc('sarene',[('Residence A',25,[s['sr'][0]],s['z'][0]),('Residence B',25,[s['sr'][1]],s['z'][0]),('Edition E2',25,[s['sr'][2]],s['z'][0]),('Edition E1',25,[s['sr'][3]],s['z'][0])],X); muc('savila',[('Savila A',11,[d['savila']['sv'][0]],42.4),('Savila B',11,[d['savila']['sv'][1]],42.4)],[.79,.70,.58])
     muc('eco-smart-city',[(f'Lô {t[0]}',t[5],[p],19.2+(t[5]-4)*t[6] if t[7]=='L' else 9.6+(t[5]-2)*t[6]) for t,p in d['lotte']['l']],TRG); muc('sun-thu-thiem-2c',[(t[0],t[4],[p],18.4+(t[4]-4)*t[5]) for t,p in d['sun']['l']],[.74,.80,.82])
     print(json.dumps(dict(khoi=out,tam=tam,neoSarene=NSR,neoSavila=NSV),ensure_ascii=False))
 if __name__=='__main__':

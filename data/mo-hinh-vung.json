@@ -32,7 +32,7 @@
       {"id": "tt-meta", "ten": "The Metropole: Galleria, Crest, Mett, Hallmark", "tep": "tt-meta.bin", "tam": [-315.0, -141.0], "R": 121, "xa": 2600, "da": ["metropole-galleria", "metropole-crest", "metropole-mett", "metropole-hallmark"]},
       {"id": "tt-metb", "ten": "The Metropole: The Opera, OpusK", "tep": "tt-metb.bin", "tam": [-410.8, 24.2], "R": 105, "xa": 2600, "da": ["metropole-opera", "metropole-opusk"]},
       {"id": "tt-sarene", "ten": "Sala: Sarene và Sadora", "tep": "tt-sarene.bin", "tam": [947.9, 67.4], "R": 152, "xa": 2600, "da": ["sarene-sala", "sala-dai-quang-minh"], "toa": ["a", "b", "c", "d", "Sadora 1", "Sadora 2", "Sadora 3", "Sadora 4"]},
-      {"id": "tt-savila", "ten": "Sala: Savila", "tep": "tt-savila.bin", "tam": [1380.0, 279.6], "R": 90, "xa": 2600, "da": ["savila-sala"]},
+      {"id": "tt-savila", "ten": "Sala: Savila", "tep": "tt-savila.bin", "tam": [1380.0, 279.6], "R": 118, "xa": 2600, "da": ["savila-sala"]},
       {"id": "tt-salat", "ten": "Sala: biệt thự và nhà phố phía tây", "tep": "tt-salat.bin", "tam": [750.7, 940.5], "R": 396, "xa": 2600, "da": []},
       {"id": "tt-salad", "ten": "Sala: Thiso, Sarimi, Sarica, Sarina, nhà phố", "tep": "tt-salad.bin", "tam": [943.0, 695.3], "R": 676, "xa": 2600, "da": ["sala-dai-quang-minh"], "toa": ["Thiso Mall", "Sofic Tower", "Sarimi 1", "Sarimi 2", "Sarimi 3", "Sarimi 4", "Sarica 1", "Sarica 2", "Sarica 3", "Sarica 4", "Sarica 5", "Sarina 1", "Sarina 2", "Sarina 3"]},
       {"id": "tt-suro", "ten": "Suro Collection Saigon", "tep": "tt-suro.bin", "tam": [396.0, -406.3], "R": 62, "xa": 2600, "da": ["suro-collection-saigon"]},

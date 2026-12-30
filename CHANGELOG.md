@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.185.0 · 30/12/2026 · Sarene, Savila dựng lại theo mặt bằng và sa bàn thật
+
+- **Savila:** theo sa bàn thật của chủ đầu tư: bốn mũ cột loe, trụ đồng hồ đầu hồi, ban công bo cong, hồ bơi giữa hai lõi thang, vườn mái có giàn gỗ uốn, đế ba tầng khung đá trắng, hồ cong tầng 4, sân dạo giữa hai tháp.
+- **Sarene:** bốn tháp theo mặt bằng tầng 5 (28/09/2026) và mặt cắt: khe vườn đứng giữa các căn, băng sàn bo góc, tầng tiện ích thoáng, penthouse, vương miện lam trắng; ba khối đế, hồ bơi, sàn gỗ theo bản vẽ tầng 4, Central Pavilion ba tầng.
+- Sân vườn, vỉa hè hai dự án nướng bằng Blender. Vị trí, chọn căn, sa bàn riêng giữ nguyên.
+
 ## 2.184.0 · 30/12/2026 · Empire City dựng lại theo mặt bằng và ảnh thực tế
 
 - **Linden, Tilia:** mỗi tháp là bốn cánh xếp chong chóng quanh lõi, có khe sâu, ban công lõm, đầu hồi xám, giàn mái; bốn khối 7 tầng, hồ bơi, sân tennis theo mặt bằng tổng thể. Bỏ khối đế không có thật. Chân tháp dời khoảng 7 m về phía bắc vì trước tính thiếu độ nghiêng ảnh.

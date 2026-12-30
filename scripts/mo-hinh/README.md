@@ -59,3 +59,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.184.0 Empire City theo mặt bằng
 `khop(S0,D0,k,g)` đổi điểm ảnh trên bản vẽ sang hệ sa bàn; bảng `LT`, `COV` ghi hình chữ nhật từng cánh. Độ nghiêng đúng của khu Empire: chân = mái + cao x (0,018 đông; 0,14 bắc), thay số cũ (0,032; 0,078). Bốn thấp tầng Tilia lệch bản vẽ 3,5 m, chỉnh bằng `F_T2`. Nướng nền: `python3 bo_song.py lt,cn,mu`; `bt` chạy bằng `empire.py bt`.
+
+## 2.185.0 Sarene, Savila
+`sala_moi.py` (gọi từ `thu_thiem.py`). Xuất và nướng nền: `python3 bo_song.py savila` và `python3 bo_song.py sarene` (thêm thư mục đích). Savila: hệ riêng từng tháp, +u là đầu ngoài có đồng hồ; đế 13,6 m, tầng căn 3,6 m, sàn mái 42,4 m, đỉnh mũ cột 51,6 m (ước theo tỷ lệ sa bàn). Sarene: `KHE` là khe vườn đọc từ mặt bằng tầng 5; đế 12,7 m, tầng 4 cao 7,4 m, tầng căn 3,5 m, đỉnh vương miện khoảng 100,7 m (đọc từ mặt cắt).

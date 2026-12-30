@@ -354,13 +354,14 @@ def ds_(q): return [orient(t) for t in(getattr(q,'geoms',None) or [q]) if t.geom
 CUM=dict(ttt1=(cau_tt1,'song-tt1'),bs=(cau_bs,'song-bs'),db=(cau_db,'song-db'),tt4=(cau_tt4,'song-tt4'),dong=(cv_dong,'song-dong'),st=(cv_st,'song-st'),qt=(qt,'song-qt'),hc=(hc,'song-hc'),bd=(cv_bd,'song-bd'),nr=(cv_nr,'song-nr'),kh=(cv_kh,'song-kh'))
 NUONG=False
 # Cum co mat nen nuong bang Blender: met moi diem anh, do dam cua co (1 che het, nho hon thi thay anh ve tinh o duoi)
-NEN=dict(dong=(.36,.9),st=(.35,.5),qt=(.25,1),hc=(.32,.95),bd=(.3,.95),nr=(.2,.95),kh=(.4,.92),lt=(.14,.97),cn=(.13,.97),mu=(.13,.97))
-CUM.update(lt=(lt,'emp-lt'),cn=(cn,'emp-cn'),mu=(mu_,'emp-mu'))
+NEN=dict(dong=(.36,.9),st=(.35,.5),qt=(.25,1),hc=(.32,.95),bd=(.3,.95),nr=(.2,.95),kh=(.4,.92),lt=(.14,.97),cn=(.13,.97),mu=(.13,.97),sarene=(.16,.97),savila=(.14,.97))
+def _tt(k): import thu_thiem; return thu_thiem.CUM[k]()[0]
+CUM.update(lt=(lt,'emp-lt'),cn=(cn,'emp-cn'),mu=(mu_,'emp-mu'),sarene=(lambda:_tt('sarene'),'tt-sarene'),savila=(lambda:_tt('savila'),'tt-savila'))
 def nuong(k,ra):
     """Dung cum k: mat phang sat dat thanh mot anh nen, phan con lai thanh luoi. Can Blender (pip install bpy) o bien BPY"""
     global NUONG
     import pickle,tempfile
-    import bo; bo.NUONG[0]=k in('lt','cn','mu'); NUONG=not bo.NUONG[0]; M=CUM[k][0](); NUONG=bo.NUONG[0]=False; S=M.p('than'); ten=CUM[k][1]; mp,co=NEN[k]; loai={}
+    import bo; bo.NUONG[0]=not CUM[k][1].startswith('song'); NUONG=not bo.NUONG[0]; M=CUM[k][0](); NUONG=bo.NUONG[0]=False; S=M.p('than'); ten=CUM[k][1]; mp,co=NEN[k]; loai={}
     for a,i in M.vl.ten.items(): loai[i]=(a,M.vl.ds[i])
     S_=[(g,z,m,j) for j,(g,z,m) in enumerate(S.nen)]; S_.sort(key=lambda q:(round(q[1],3),q[3])); U_=U([g.buffer(0) for g,*_ in S_ if g.area>0])
     x0,y0,x1,y1=U_.bounds; x0-=2;y0-=2;x1+=2;y1+=2; W_=round((x1-x0)/mp); H_=round((y1-y0)/mp); lop=[]

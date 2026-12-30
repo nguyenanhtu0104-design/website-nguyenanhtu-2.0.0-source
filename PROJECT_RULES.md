@@ -276,6 +276,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2026-12-30 — **2.185.0** Sarene, Savila dựng ở `scripts/mo-hinh/sala_moi.py`. Có sa bàn thật thì theo sa bàn thật, phối cảnh chỉ bổ sung chỗ khuất. Tầng lặp lại dựng thành một phần rồi đặt nhiều lần cho nhẹ.
 - 2026-12-30 — **2.184.0** Chuẩn dựng tòa nhà: (1) đường bao từng cánh lấy từ mặt bằng tầng hoặc tổng mặt bằng; (2) khớp lên ảnh vệ tinh, đo độ nghiêng theo sống dọc của tháp; (3) mặt đứng, mái theo ảnh thực tế; (4) so lại cùng góc với ảnh thật trước khi giao. Mẫu: `lt()`, `cn()` trong `scripts/mo-hinh/empire.py`.
 - 2026-12-30 — **2.183.0** The Harmonie: chính sách sửa ở `scripts/mat-bang/harmonie_cs.py`, không sửa tay `chinh-sach.json`. Có bản vẽ mặt đứng thì cao độ tầng lấy theo bản vẽ. Tệp tầng đã có `p`, `mau` thì chỉ thay phần cần đổi, không ghi đè cả tệp bằng kết quả `harmonie.py`.
 - 2026-12-30 — **2.182.0** Mặt sát đất của cụm `song-*` (cỏ, lối, quảng trường) nướng bằng Blender thành `song-*-nen.webp`, không xếp nhiều mặt phẳng chồng nhau. Dựng lại bằng `BPY=<python có bpy> python3 bo_song.py <cụm>`. Ảnh nền tối đa 4096 điểm mỗi cạnh. Ranh vẽ phải bám mép lô trên ảnh vệ tinh.
