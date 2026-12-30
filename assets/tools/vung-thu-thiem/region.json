@@ -22,9 +22,14 @@
     "sun-thu-thiem-2c",
     "suro-collection-saigon",
     "the-empire-city",
+    "empire-city-mu5-mu6",
     "the-river-thu-thiem",
     "eco-smart-city",
     "sala-dai-quang-minh",
     "the-orbis"
+  ],
+  "noiBat": [
+    "empire-city-mu5-mu6",
+    "the-empire-city"
   ]
 }

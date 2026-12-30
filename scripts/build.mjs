@@ -640,7 +640,7 @@ for (const art of articles) {
   dgDuAnBan[art.slug] = { ten: art.title.replace(/\s*[—–:|].*$/, ''), khuVuc: '', url: `/cam-nang/${art.slug}/` };
 }
 for(const [slug,project] of Object.entries(directory)) project.assess=!!(DANHGIA_CONGBO&&(dgDuAn[slug]||dgDuAnBan[slug]));
-buildThuThiem({read:file=>versionScene(rd(file)),json,write,inventory,leads:dgLead.projects,directory,articles:handbookArticles,version:cfg.version});
+buildThuThiem({read:file=>versionScene(rd(file)),json,write,inventory,leads:dgLead.projects,directory,articles:handbookArticles,version:cfg.version,moHinh:moHinhVung['vung-thu-thiem']});
 // Generate only public map fields. Keep unlocated catalogue entries searchable.
 const mapCards = {};
 for (const [slug,entry] of Object.entries(directory)) {

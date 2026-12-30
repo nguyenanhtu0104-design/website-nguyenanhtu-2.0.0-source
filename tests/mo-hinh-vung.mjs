@@ -5,10 +5,10 @@ import {gunzipSync} from 'node:zlib';
 const ds=JSON.parse(readFileSync('data/mo-hinh-vung.json','utf8')); let so=0,tong=0;
 for(const [vung,v] of Object.entries(ds)){
   if(!v.cum)continue;
-  const trang=readFileSync(`dist/assets/tools/${vung}/${vung}.html`,'utf8');
+  const trang=readFileSync(`dist/assets/tools/${vung}/${vung==='nam-mekong'?vung:'index'}.html`,'utf8');
   assert(trang.indexOf('shared/mo-hinh.js?')>0 && trang.indexOf('shared/mo-hinh.js?')<trang.indexOf('showroom.js?'));
   const goc='dist/assets/tools/'+vung+'/',ma=(f,k)=>existsSync(goc+f)?new Set(JSON.parse(readFileSync(goc+f,'utf8'))[k].map(d=>d.id)):new Set();
-  const DA=ma('du-an-nen.json','duAn'),CT=ma('cong-trinh.json','congTrinh');
+  const DA=ma(vung==='nam-mekong'?'du-an-nen.json':'du-an.json','duAn'),CT=ma('cong-trinh.json','congTrinh');
   for(const c of v.cum){
     for(const x of c.da||[])assert(DA.has(x),c.id+' sai mã dự án '+x); for(const x of c.ct||[])assert(CT.has(x),c.id+' sai mã công trình '+x);
     const f='dist/assets/tools/shared/mo-hinh/'+c.tep; assert(existsSync(f),f);

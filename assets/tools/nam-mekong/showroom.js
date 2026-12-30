@@ -978,7 +978,7 @@ function inCart(k) { return state.cart.some(c => c.k === k); }
 // Mô hình chi tiết của vùng (shared/mo-hinh.js). Khối đơn giản vẫn giữ để chọn căn, cắt tầng và đổ bóng lên nền.
 let moHinh = null, moHinhDang = [], moHinhKhoa = '';
 const moHinhThay = (c, t) => c.zone?.includes(t.zone) && !t.can && !t.loMH ||
-  t.ct && c.ct?.includes(t.ct) || t.da && c.da?.includes(t.da) ||
+  t.ct && c.ct?.includes(t.ct) || t.da && c.da?.includes(t.da) && (!c.toa || c.toa.includes(t.toa)) ||
   c.ap && t.ap && !(t.dau || t.z0 > 0 && t.ap === state.apMa) ||   // Artisan: giữ dấu màu của lô còn trong quỹ và mái lô đang chọn
   c.ga && t.zone === 'metro' && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.ga;
 function capNhatMoHinh() {
@@ -998,7 +998,7 @@ function refreshStates() {
     const item=i>=U.length ? TOWERS[i-U.length] : null;
     if (!city && !CHUP && item && ((z==='congtrinh' && item.ct!==state.ctSel) ||
         (z==='duan' && !state.tatCa && item.da!==state.daSel && !VUNG) ||
-        (z==='duan' && state.daSel && item.da!==state.daSel && !item.step))) {
+        (z==='duan' && state.daSel && item.da!==state.daSel && !item.step && !(VUNG?.shared && window.SB_MO_HINH?.cum.some(c => moHinhThay(c, item)))))) {
       a[i*2]=-1; a[i*2+1]=i+1; continue;
     }
     if (item && moHinhDang.some(c => moHinhThay(c, item))) { a[i*2]=-2; a[i*2+1]=i+1; continue; }
@@ -1222,7 +1222,7 @@ function drawRegionGround(vp,online){
       for(const i of [0,1]){
         for(const sign of [-1,1]){
           const a=vp[3]+sign*vp[i],b=vp[7]+sign*vp[4+i];
-          if(a*t.cx+b*t.cy+vp[15]+sign*vp[12]+(Math.abs(a)*t.w+Math.abs(b)*t.h)/2<0)return false;
+          if(a*t.cx+b*t.cy+vp[15]+sign*vp[12+i]+(Math.abs(a)*t.w+Math.abs(b)*t.h)/2<0)return false;
         }
       }
       return true;

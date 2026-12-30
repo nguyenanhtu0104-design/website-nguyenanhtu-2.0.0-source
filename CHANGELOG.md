@@ -1,5 +1,34 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.177.0 · 30/12/2026 · Vùng Thủ Thiêm, đợt 2: đủ các dự án còn lại
+
+- **Dựng theo ảnh vệ tinh và phối cảnh:** The Metropole (Galleria, Crest, Mett, Hallmark, The Opera, OpusK), Sala (Sarene, Savila, Sadora, Sarimi, Sarica, Sarina, Thiso, nhà phố, 175 biệt thự mái ngói, dãy biệt thự phía đông), Suro Collection, The River, The Orbis.
+- **Minh họa:** Metronas (trừ The Orbis), Lotte Eco Smart City, Sun Thủ Thiêm 2C.
+- **Sửa vị trí:** Sarene dời khoảng 80 m, Savila dời khoảng 105 m về đúng công trường; ghim The River và Lotte Eco Smart City trên bản đồ dự án.
+- **Sửa dữ liệu:** The River do City Garden và CII phát triển (trước ghi Novaland); Lotte Eco Smart City trước ghi nhầm Ecopark; Galleria 12 tầng, Hallmark 30 tầng, OpusK hai tháp 28 và 36 tầng.
+- Khi nhìn xa, dự án chưa tải mô hình chi tiết hiện khối đơn giản thay vì để trống.
+
+## 2.176.0 · 30/12/2026 · Vùng Thủ Thiêm theo chuẩn Thành phố mới, đợt 1: Empire City
+
+- Sa bàn Thủ Thiêm dùng lớp mô hình chi tiết như Thành phố mới Bình Dương. Bốn cụm: Linden và Tilia; Cove và Narra; MU5 – MU6; cụm tháp biểu tượng.
+- Linden, Tilia, Cove đo trên ảnh vệ tinh đã trừ độ nghiêng; Narra theo mặt bằng tầng 4–17 và 21–27; MU5 – MU6 theo phối cảnh, đặt đúng ranh lô, vị trí từng tháp là ước tính; tháp biểu tượng là khối minh họa.
+- Sửa lỗi nền vệ tinh Thủ Thiêm bị mờ khi nghiêng góc nhìn (ô ảnh nét bị loại nhầm khỏi khung).
+- Nút mở sa bàn 3D trong bài Empire City và bài MU5 – MU6.
+
+## Nội dung · 30/12/2026 · Empire City và phân khu MU5 – MU6
+
+- **Empire City:** từ trang trống thành bài đủ mục 01, 02, hỏi đáp; bảng 11 lô, biểu đồ số căn, khoảng giá chuyển nhượng, cơ cấu vốn sau khi Keppel rời liên doanh.
+- **Empire City MU5 – MU6:** trang mới (`empire-city-mu5-mu6`), nằm trong menu Phân khu. Chưa có tên thương mại, mặt bằng căn, giá.
+- Sửa chủ đầu tư ở dữ liệu sa bàn vùng, bài Keppel Land, thẻ dự án ở bài Vùng Thủ Thiêm và bản đồ dự án.
+- Mục 03, SWOT, chấm điểm của cả hai bài chờ tác giả.
+
+## 2.175.0 · 30/12/2026 · Thành phố mới Bình Dương: chọn từng lô The Orchard, Orchard Mansion; mặt bằng tầng The Glory, SORA gardens I, II
+
+- **The Orchard 368 lô, Orchard Mansion 94 lô:** chạm vào nhà hoặc chọn mã lô để xem mẫu, diện tích đất, diện tích sàn, bản vẽ mẫu. Hai cách xem: Nhà 3D có mã lô, Sơ đồ phân lô.
+- **Dựng lại toàn bộ 462 căn** đúng lô, đúng mẫu nhà, thân nhà theo mặt bằng từng tầng; thêm clubhouse, công viên, hồ bơi của hai khu.
+- **The Glory** đủ 992 căn từ tầng 4 đến tầng 24. Dựng lại hai tháp theo mặt bằng tầng, thêm phòng tập nối tầng 4, vườn nối tầng 22, hồ bơi, sân tennis.
+- **SORA gardens I** tầng 4–24 (405 căn theo bản vẽ, gồm 11 penthouse thông tầng). **SORA gardens II** tầng 4–22 (530 căn); chưa có mặt bằng tầng 23, 24. Tháp dựng lại theo mặt bằng tầng.
+
 ## 2.174.1 · 30/12/2026 · Miễn giới hạn Maps và 3D theo IP của Tú
 
 - IP đặt ở biến `CONG_IP_CHU` trên Cloudflare, không ghi trong kho mã. Mở `/may-cua-toi/` khi đang ở mạng này thì máy được miễn luôn, không cần email.

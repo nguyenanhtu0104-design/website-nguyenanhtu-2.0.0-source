@@ -42,7 +42,7 @@ function floorDirectory({json,write,folder,src,slug,model,footprints}) {
   return {detail,index};
 }
 
-export function buildThuThiem({read,json,write,inventory,leads,directory,articles,version}) {
+export function buildThuThiem({read,json,write,inventory,leads,directory,articles,version,moHinh}) {
   const root='assets/tools/', folder=root+'vung-thu-thiem/';
   const config=json(folder+'region.json');
   const central=json(root+'vung-trung-tam/du-an.json').duAn;
@@ -78,11 +78,12 @@ export function buildThuThiem({read,json,write,inventory,leads,directory,article
       ...floorDirectory({json,write,folder,src,slug,model,footprints}),
       toa,cao:model.cao,quyMo:model.dc,featured:true,saBan:'/'+src+inv.saBanTrang,
       lienKet:inv.inventoryUrl?[{ten:'Bảng tính '+model.ten,href:inv.inventoryUrl}]:[],
-      ghiKhoi:'Khối minh họa theo đường bao tầng điển hình. Vị trí ước tính từ hai mốc, có thể lệch vài chục mét. Chưa xác nhận giỏ hàng hiện tại.'});
+      ghiKhoi:'Khối minh họa theo đường bao tầng điển hình. Vị trí đặt theo ranh công trường trên ảnh vệ tinh. Chưa xác nhận giỏ hàng hiện tại.'});
   }
   for(const d of central){
     if(!config.context.includes(d.bai)||seen.has(d.id))continue;
-    add({...d,featured:ready.has(d.bai)});
+    const chinh=config.noiBat?.includes(d.id);
+    add({...d,featured:ready.has(d.bai)||!!chinh,...(chinh?{ghiKhoi:d.uocLuong}:{})});
     const p=directory[d.bai];
     if(p?.saBan==='vung-trung-tam' && p.saBanTrang.endsWith('#da='+d.id))p.saBan='vung-thu-thiem';
   }
@@ -91,7 +92,7 @@ export function buildThuThiem({read,json,write,inventory,leads,directory,article
   write(folder+'du-an.json',JSON.stringify({vung:config.ten,neo:config.neo,duAn:projects}));
   const shell=read(root+'vung-trung-tam/index.html')
     .replace('</head>',`<link rel="stylesheet" href="region.css?v=${version}">\n</head>`)
-    .replace('<script defer src="../nam-mekong/showroom.js',`<script defer src="region-tiles.js?v=${version}"></script>\n<script defer src="region-map.js?v=${version}"></script>\n<script defer src="region.js?v=${version}"></script>\n<script defer src="../nam-mekong/showroom.js`)
+    .replace('<script defer src="../nam-mekong/showroom.js',`${moHinh?`<script>window.SB_MO_HINH=${JSON.stringify({cum:moHinh.cum,duong:'../shared/mo-hinh/',rev:'?v='+version})}</script>\n<script defer src="../shared/mo-hinh.js?v=${version}"></script>\n`:''}<script defer src="region-tiles.js?v=${version}"></script>\n<script defer src="region-map.js?v=${version}"></script>\n<script defer src="region.js?v=${version}"></script>\n<script defer src="../nam-mekong/showroom.js`)
     .replace(/<title>.*?<\/title>/,'<title>Thủ Thiêm · Sa bàn 3D liên dự án | Nguyễn Anh Tú</title>')
     .replace(/<meta name="description".*?>/,'<meta name="description" content="Khám phá các dự án cùng khu vực Thủ Thiêm trên một sa bàn 3D. Vị trí minh họa.">')
     .replace('Chọn căn, bản tính và tham vấn','Dự án và tham vấn')
