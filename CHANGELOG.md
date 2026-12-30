@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.174.1 · 30/12/2026 · Miễn giới hạn Maps và 3D theo IP của Tú
+
+- IP đặt ở biến `CONG_IP_CHU` trên Cloudflare, không ghi trong kho mã. Mở `/may-cua-toi/` khi đang ở mạng này thì máy được miễn luôn, không cần email.
+
 ## 2.174.0 · 30/12/2026 · Thành phố mới Bình Dương: đủ tầng, đủ căn
 
 - **Đủ mọi tầng có căn hộ**, số căn trùng công bố của chủ đầu tư: Orchard Heights 436, Orchard Hill 774, Orchard Collection 1.025, The Ten 300 (The Nest 972, Orchard Grand 517 đã đủ từ trước).

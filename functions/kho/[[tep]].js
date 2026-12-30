@@ -6,9 +6,9 @@ export async function onRequestGet({ request, env }) {
   if (!m || u.pathname.includes('..')) return json({ error: 'khong-co' }, 404);
   const tuDau = request.headers.get('sec-fetch-site');
   if (tuDau && tuDau !== 'same-origin') return json({ error: 'nguon' }, 403);
-  if (!coKhoa(env)) return json({ error: 'chua-cau-hinh' }, 503);
   const [, muc, tep] = m, trang = tep.endsWith('.html.txt'), nhieu = TRANG_NHIEU.test(muc), da = maDuAn(muc);
   const nx = await nguoiXem(request, env), conLuot = nx.chu || (nx.ve && !nx.het);
+  if (!nx.chu && !coKhoa(env)) return json({ error: 'chua-cau-hinh' }, 503);
 
   if (trang) {
     if (!conLuot) return json(tomTat(nx), 401);

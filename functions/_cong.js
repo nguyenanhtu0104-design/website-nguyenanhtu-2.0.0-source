@@ -1,6 +1,7 @@
 // Phần dùng chung của cổng vào Maps và sa bàn 3D (PROJECT_RULES §21). Không phải địa chỉ công khai.
 // Không cần biến môi trường mới: khoá ký lấy từ CONG_SECRET, hoặc SHEET_SECRET, hoặc RESEND_API_KEY đã có.
 //   CONG_KV   (tuỳ chọn) KV namespace để nhớ lượt chắc hơn; không có thì dùng bộ đệm Cloudflare theo từng cụm máy chủ.
+//   CONG_IP_CHU (tuỳ chọn) IP được miễn giới hạn, cách nhau dấu phẩy. Chỉ đặt trên Cloudflare, không ghi vào kho mã.
 //   CONG_DOT  (tuỳ chọn) đổi giá trị này để huỷ mọi lượt xem, link mở thêm và máy đã miễn.
 
 export const LUOT_GIAY = 600, LUOT_DU_AN = 5;          // một lượt: 10 phút hoặc 5 dự án
@@ -67,8 +68,21 @@ export const veCookie = async (env, ve) => datCookie('cong', await ky(env, 've',
 export async function mang(request, env) { return bam(env, 'ip|' + (request.headers.get('cf-connecting-ip') || 'x')); }
 export const toiDa = (ve) => ve.m ? MO_DU_AN : LUOT_DU_AN;
 
+// IPv4 so đúng địa chỉ; IPv6 so 4 nhóm đầu (mạng /64) vì đuôi địa chỉ của máy tự đổi
+const mangIP = (s) => {
+  s = String(s || '').trim().toLowerCase(); if (!s.includes(':')) return s;
+  const [a, b] = s.split('::'), t = a ? a.split(':') : [];
+  if (b !== undefined) { const d = b ? b.split(':') : []; while (t.length + d.length < 8) t.push('0'); t.push(...d); }
+  return t.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, '')).join(':');
+};
+export function ipChu(request, env) {
+  const ip = mangIP(request.headers.get('cf-connecting-ip'));
+  return !!ip && String(env.CONG_IP_CHU || '').split(',').map(mangIP).filter(Boolean).includes(ip);
+}
+
 // Trạng thái người xem: { chu } máy của Tú · { ve, con } còn lượt · { ve, het:'gio' } hết giờ · {} chưa có lượt
 export async function nguoiXem(request, env) {
+  if (ipChu(request, env)) return { chu: true };
   if (!coKhoa(env)) return {};
   if (await doc(env, 'chu', cookie(request, 'cong_chu'))) return { chu: true };
   const ve = await doc(env, 've', cookie(request, 'cong'));

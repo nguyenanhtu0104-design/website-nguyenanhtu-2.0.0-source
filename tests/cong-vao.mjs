@@ -51,6 +51,12 @@ Date.now = () => gio() + 90000000; assert.equal((await a.lay(T('skysolis'))).sta
 const tu = new May('9.9.9.9'); mang = []; assert.equal((await tu.goi('chu-gui')).ok, true); assert.equal(mang[0].b.to[0], 'tu@test');
 const k = mang[0].b.text.match(/#k=(\S+)/)[1]; assert.equal((await new May('8').goi('chu', { k: v })).ok, false);
 assert.equal((await tu.goi('chu', { k })).ok, true); for (let i = 0; i < 2; i++) for (const d of [...ds, 'the-marq', 'the-orbis', 'metronas']) assert.equal((await tu.lay(T(d))).status, 200);
+// IP của Tú: miễn cả khi thiếu khoá ký; IPv6 theo mạng /64
+{ const e2 = { ASSETS: env.ASSETS, CONG_IP_CHU: '5.5.5.5, 2001:ee0:1:2::9' };
+  const thu = async (ip) => (await kho.onRequestGet({ request: new Request(HOST + '/kho/assets/tools/' + T('skysolis'), { headers: { 'cf-connecting-ip': ip } }), env: e2 })).status;
+  assert.deepEqual([await thu('5.5.5.5'), await thu('2001:0ee0:0001:0002:aa:bb:cc:dd'), await thu('5.5.5.6'), await thu('2001:ee0:1:3::9')], [200, 200, 503, 503]);
+  env.CONG_IP_CHU = '5.5.5.5'; const lap = new May('5.5.5.5'); assert.equal((await new May('5.5.5.6').goi('chu-ip')).ok, false); assert.equal((await lap.goi('chu-ip')).ok, true);
+  lap.ip = '42.1.1.1'; assert.equal((await lap.lay(T('habitat'))).status, 200, 'đổi mạng vẫn được'); delete env.CONG_IP_CHU; }
 // bản tính mở không cần form, giới hạn theo mạng
 const cc = fs.readdirSync(path.join(DIST, 'kho/assets/tools')).filter((d) => d.endsWith('-mat-bang')), quet = new May('7.7.7.7'); let duoc = 0;
 for (const d of cc) if ((await quet.lay(d + '/catalog.json')).status === 200) duoc++;

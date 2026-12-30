@@ -198,6 +198,7 @@
         var c = nut('Miễn giới hạn máy này', function () { return goi('chu', { k: p.get('k') }).then(function (d) { if (d.ok) { c.remove(); history.replaceState(null, '', location.pathname); n.textContent = 'Xong. Máy này xem Maps và 3D không giới hạn.'; link('Mở Maps', '/assets/tools/ban-do-du-an-hcm/'); } else n.textContent = 'Link đã hết hạn. Anh mở lại trang này và lấy link mới.'; }); });
       } else {
         w.appendChild(E('p', '', 'Link sẽ gửi tới email nhận khách của anh. Mở link đó trên từng máy cần miễn.'));
+        goi('chu-ip').then(function (d) { if (d.ok) { w.querySelectorAll('button,p').forEach(function (x) { if (x !== n) x.remove(); }); n.textContent = 'Xong. Máy này xem Maps và 3D không giới hạn, kể cả khi đổi mạng.'; link('Mở Maps', '/assets/tools/ban-do-du-an-hcm/'); } }).catch(function () {});
         nut('Gửi link vào email của tôi', function () { return goi('chu-gui').then(function (d) { n.textContent = d.ok ? 'Đã gửi. Link có hiệu lực 30 phút.' : d.error === 'qua-nhieu' ? 'Đã gửi nhiều lần. Thử lại sau 1 giờ.' : 'Chưa gửi được email.'; }); });
       }
     }

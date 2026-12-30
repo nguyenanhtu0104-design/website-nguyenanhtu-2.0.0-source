@@ -1,7 +1,7 @@
 // POST /api/cong/<việc>: cấp và quản lý lượt xem Maps, sa bàn 3D (PROJECT_RULES §21)
 //   vao: gửi form, nhận lượt · da: ghi nhận dự án vừa chọn · ket: hết lượt · xin: xin mở thêm, báo email cho Tú
 //   mo: dùng link mở thêm · chu-gui: gửi link miễn giới hạn tới email của Tú · chu: đặt máy của Tú
-import { LUOT_GIAY, MO_GIAY, MO_MAY, LINK_GIAY, FORM_MOI_GIO, coKhoa, nguoiXem, themDuAn, tomTat, veCookie, datCookie, maDuAn, mang, nho, ghi, giay, ngayVN, maNgau, bam, ky, doc, clip, esc, json, guiThu, ghiSheet } from '../../_cong.js';
+import { ipChu, LUOT_GIAY, MO_GIAY, MO_MAY, LINK_GIAY, FORM_MOI_GIO, coKhoa, nguoiXem, themDuAn, tomTat, veCookie, datCookie, maDuAn, mang, nho, ghi, giay, ngayVN, maNgau, bam, ky, doc, clip, esc, json, guiThu, ghiSheet } from '../../_cong.js';
 
 const VAI = { o: 'Mua ở', dautu: 'Đầu tư', moigioi: 'Môi giới', khac: 'Khác' };
 const site = (env, request) => (env.SITE_URL || new URL(request.url).origin).replace(/\/$/, '');
@@ -103,6 +103,11 @@ export async function onRequestPost(ctx) {
       text: `Mở trên đúng máy anh muốn miễn giới hạn (hết hạn sau 30 phút, đừng chuyển tiếp):\n${link}`,
     });
     return json({ ok }, ok ? 200 : 502);
+  }
+
+  if (viec === 'chu-ip') {                                 // đang ở mạng đã miễn: ghi luôn máy này, đổi mạng vẫn xem được
+    if (!ipChu(request, env)) return json({ ok: false });
+    return json({ ok: true }, 200, { 'set-cookie': datCookie('cong_chu', await ky(env, 'chu', { t: giay() }), 400 * 86400) });
   }
 
   if (viec === 'chu') {

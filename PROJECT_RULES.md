@@ -626,7 +626,7 @@ Trang `/tra-soat-nha-dat/` trong nhóm "Công cụ chọn BĐS". Phương pháp 
 - **Một lượt:** điền form (tên, số Zalo, vai trò, khu vực) và đồng ý cookie cần thiết, xem 10 phút hoặc 5 dự án, tùy điều kiện nào đến trước. Mỗi số Zalo và mỗi máy một lượt một ngày. Trang nhiều dự án (Maps, sa bàn vùng, Thành phố mới) đếm khi chọn dự án.
 - **Đồng ý riêng từng mục đích:** ô cấp lượt xem là bắt buộc; ô liên hệ tư vấn và ô cookie đo lường không bắt buộc, không tích sẵn. Không gộp ba ô (Luật 91/2025/QH15).
 - **Mở thêm:** khách bấm nhắn Zalo, Tú nhận email có sẵn tin kèm link 24 giờ để gửi khách. Mỗi link tối đa 20 dự án, 2 máy.
-- **Máy của Tú:** vào `/may-cua-toi/`, link gửi về `NOTIFY_TO`, mở trên từng máy cần miễn. Không miễn theo IP.
+- **Máy của Tú:** vào `/may-cua-toi/`, link gửi về `NOTIFY_TO`, mở trên từng máy cần miễn. IP của Tú đặt ở biến `CONG_IP_CHU` trên Cloudflare (Tú yêu cầu 30/12/2026), cả mạng đó được miễn; mở `/may-cua-toi/` khi đang ở mạng này thì máy được miễn luôn, đổi mạng vẫn dùng được.
 - **Cách khoá:** `scripts/khoa.mjs` chạy cuối build, chuyển trang thật và mọi `.json` của `assets/tools/` sang `dist/kho/`; `functions/kho/` kiểm lượt rồi mới trả. Thư mục tên `<du-an>-sa-ban` hoặc `vung-…` tự được khoá. **Không đặt giá, mã căn vào file `.js` hoặc ảnh để ngoài.** Số giới hạn nằm ở đầu `functions/_cong.js`.
 - **Bản tính và bộ chọn căn** đọc `can-ho.json`, `chinh-sach.json`, `catalog.json`, `sr.json`, `ct2.json` không cần form, tối đa 20 dự án mỗi giờ cho một mạng.
 - **Kiểm thử:** `node tests/cong-vao.mjs` trên bản build thường. Các bài kiểm thử sa bàn cũ cần `node scripts/build.mjs --khong-khoa`; không bao giờ đưa bản này lên web.
