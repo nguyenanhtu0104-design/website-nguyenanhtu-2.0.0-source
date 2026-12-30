@@ -50,7 +50,17 @@
       {"id": "song-hc", "ten": "Trung tâm Hành chính, hồ trung tâm (theo phương án)", "tep": "song-hc.bin", "tam": [250, 350], "R": 560, "xa": 5200},
       {"id": "song-bd", "ten": "Bến Bạch Đằng, Mê Linh, Cột cờ Thủ Ngữ", "tep": "song-bd.bin", "tam": [-1050, 280], "R": 620, "xa": 3600},
       {"id": "song-nr", "ten": "Bến Nhà Rồng (theo phương án)", "tep": "song-nr.bin", "tam": [-985, 1180], "R": 290, "xa": 3600},
-      {"id": "song-kh", "ten": "Khánh Hội (theo phương án)", "tep": "song-kh.bin", "tam": [-250, 1780], "R": 690, "xa": 3600}
+      {"id": "song-kh", "ten": "Khánh Hội (theo phương án)", "tep": "song-kh.bin", "tam": [-250, 1780], "R": 690, "xa": 3600},
+      {"id": "om-marq", "ten": "The Marq", "tep": "om-marq.bin", "tam": [-1911.0, -1079.0], "R": 53, "xa": 1800, "da": ["the-marq"]},
+      {"id": "om-gm", "ten": "Grand Marina: Lake, Sea, Cove, Lagoon, công viên Lá Sen", "tep": "om-gm.bin", "tam": [-808.7, -864.3], "R": 140, "xa": 2200, "da": ["grand-marina-saigon"], "toa": ["Lake", "Sea", "Cove", "Lagoon"]},
+      {"id": "om-mct", "ten": "Marina Central Tower", "tep": "om-mct.bin", "tam": [-939.0, -539.5], "R": 94, "xa": 2200, "da": ["grand-marina-saigon"], "toa": ["Marina Central"]},
+      {"id": "om-gr", "ten": "Vinhomes Golden River: Aqua 1–4, Lux 6", "tep": "om-gr.bin", "tam": [-593.7, -1022.3], "R": 152, "xa": 2200, "da": ["vinhomes-golden-river"], "toa": ["Aqua 1", "Aqua 2", "Aqua 3", "Aqua 4", "Lux 6"]},
+      {"id": "om-vic", "ten": "Vinhomes Golden River: 63 biệt thự The Victoria", "tep": "om-vic.bin", "tam": [-704.0, -831.9], "R": 151, "xa": 2200, "da": ["vinhomes-golden-river"], "toa": ["The Victoria"]},
+      {"id": "om-one", "ten": "One Central Saigon", "tep": "om-one.bin", "tam": [-1992.7, 795.1], "R": 102, "xa": 1800, "da": ["one-central-saigon"]},
+      {"id": "om-sunw", "ten": "Sunwah Pearl", "tep": "om-sunw.bin", "tam": [158.6, -1192.1], "R": 88, "xa": 2200, "da": ["sunwah-pearl"]},
+      {"id": "om-gmh", "ten": "The Grand Manhattan", "tep": "om-gmh.bin", "tam": [-2419.2, 1500.0], "R": 101, "xa": 1800, "da": ["the-grand-manhattan"]},
+      {"id": "om-lli", "ten": "Lancaster Lincoln", "tep": "om-lli.bin", "tam": [-368.5, 2087.8], "R": 65, "xa": 1800, "da": ["lancaster-lincoln"]},
+      {"id": "om-lle", "ten": "Lancaster Legacy", "tep": "om-lle.bin", "tam": [-3258.4, 1401.6], "R": 74, "xa": 1800, "da": ["lancaster-legacy"]}
     ]
   }
 }

@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.181.0 · 30/12/2026 · Hai bờ sông Sài Gòn, đợt 2: mô hình tám dự án Old Money và 12 trang mới
+
+- **Mô hình chi tiết:** The Marq, Grand Marina (Lake, Sea, Cove, Lagoon, công viên Lá Sen), Marina Central, Vinhomes Golden River (Aqua 1–4, Lux 6, 63 biệt thự The Victoria), One Central, The Grand Manhattan, Lancaster Lincoln, Lancaster Legacy, Sunwah Pearl.
+- **Vị trí đo lại:** Sunwah Pearl không còn chạm cầu Thủ Thiêm; Golden River thêm Lux 6 và biệt thự, bốn tháp Aqua đúng thứ tự và số tầng 50, 50, 42, 36.
+- **12 bài từ trang trống:** The Grand Manhattan, Lancaster Lincoln, Lancaster Legacy, Vinhomes Golden River, The Aqua, The Luxury, The Victoria, Lake, Sea, Marina Central, Cove, Lagoon. Mục 03, SWOT, chấm điểm chờ tác giả.
+
 ## 2.180.0 · 30/12/2026 · Hai bờ sông Sài Gòn: gộp nền Old Money và Thủ Thiêm, đợt 1
 
 - **Một sa bàn cho hai bờ:** vùng Thủ Thiêm thêm tám dự án Old Money (còn là khối đơn giản, dựng chi tiết ở đợt 2). Góc mở đầu nhìn cả hai bờ sông.

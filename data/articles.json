@@ -502,7 +502,7 @@
     "thumbnail": "old-money/01",
     "heroImage": "old-money/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/old-money.html",
     "relatedArticles": [
@@ -1334,101 +1334,143 @@
   {
     "id": "grand_manhattan",
     "slug": "the-grand-manhattan",
-    "status": "stub",
+    "status": "published",
     "title": "The Grand Manhattan",
-    "subtitle": "Vùng Old Money · Đang cập nhật",
+    "subtitle": "100 Cô Giang · Novaland · 3 tháp",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "old-money",
     "tags": [
       "du-an-chon-loc",
-      "old-money",
-      "dang-cap-nhat"
+      "old-money"
     ],
-    "description": "Phân tích chi tiết về dự án The Grand Manhattan đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "The Grand Manhattan 100 Cô Giang: 1.027 căn trong ba tháp, mặt bằng, diện tích từng loại căn, sa bàn 3D và mức chào bán tháng 12/2026.",
+    "thumbnail": "the-grand-manhattan/01",
+    "heroImage": "the-grand-manhattan/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-grand-manhattan.html",
     "relatedArticles": [],
-    "seoTitle": "The Grand Manhattan — Vùng Old Money",
-    "seoDescription": "Phân tích chi tiết về dự án The Grand Manhattan đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "seoTitle": "The Grand Manhattan: Mặt Bằng, Giá Và Tiến Độ",
+    "seoDescription": "The Grand Manhattan 100 Cô Giang: 1.027 căn trong ba tháp, mặt bằng, diện tích từng loại căn, sa bàn 3D và mức chào bán tháng 12/2026.",
     "ogImage": "assets/images/og/the-grand-manhattan.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "The Grand Manhattan Vùng Old Money",
+    "searchKeywords": "The Grand Manhattan Novaland Cô Giang Cô Bắc Quận 1 Avani mặt bằng layout 2PN 3PN Sky Villa",
     "legacy": {
       "source": "v57",
       "panelId": "grand_manhattan"
-    }
+    },
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "1.027",
+        "l": "căn hộ, ba tháp"
+      },
+      {
+        "n": "38",
+        "l": "tầng nổi, 4 hầm"
+      },
+      {
+        "n": "67–98",
+        "l": "m² lọt lòng, 2PN – 3PN"
+      }
+    ]
   },
   {
     "id": "lancaster_lincoln",
     "slug": "lancaster-lincoln",
-    "status": "stub",
+    "status": "published",
     "title": "Lancaster Lincoln",
-    "subtitle": "Vùng Old Money · Đang cập nhật",
+    "subtitle": "428–430 Nguyễn Tất Thành · Trung Thủy",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "old-money",
     "tags": [
       "du-an-chon-loc",
-      "old-money",
-      "dang-cap-nhat"
+      "old-money"
     ],
-    "description": "Phân tích chi tiết về dự án Lancaster Lincoln đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Lancaster Lincoln 428–430 Nguyễn Tất Thành: hai tháp căn hộ thi công lại từ 16/5/2026, mặt bằng từng nhóm tầng, diện tích và mức giá.",
+    "thumbnail": "lancaster-lincoln/01",
+    "heroImage": "lancaster-lincoln/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/lancaster-lincoln.html",
     "relatedArticles": [],
-    "seoTitle": "Lancaster Lincoln — Vùng Old Money",
-    "seoDescription": "Phân tích chi tiết về dự án Lancaster Lincoln đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "seoTitle": "Lancaster Lincoln: Mặt Bằng, Giá, Tiến Độ 2026",
+    "seoDescription": "Lancaster Lincoln 428–430 Nguyễn Tất Thành: hai tháp căn hộ thi công lại từ 16/5/2026, mặt bằng từng nhóm tầng, diện tích và mức giá.",
     "ogImage": "assets/images/og/lancaster-lincoln.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Lancaster Lincoln Vùng Old Money",
+    "searchKeywords": "Lancaster Lincoln Trung Thủy Quận 4 Nguyễn Tất Thành Khánh Hội officetel mặt bằng layout",
     "legacy": {
       "source": "v57",
       "panelId": "lancaster_lincoln"
-    }
+    },
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "2 tháp",
+        "l": "căn hộ, 38 – 39 tầng"
+      },
+      {
+        "n": "2028",
+        "l": "năm dự kiến xong"
+      },
+      {
+        "n": "53–147",
+        "l": "m² tim tường, tháp B"
+      }
+    ]
   },
   {
     "id": "lancaster_legacy",
     "slug": "lancaster-legacy",
-    "status": "stub",
+    "status": "published",
     "title": "Lancaster Legacy",
-    "subtitle": "Vùng Old Money · Đang cập nhật",
+    "subtitle": "230 Nguyễn Trãi · Trung Thủy · 3 tháp",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "old-money",
     "tags": [
       "du-an-chon-loc",
-      "old-money",
-      "dang-cap-nhat"
+      "old-money"
     ],
-    "description": "Phân tích chi tiết về dự án Lancaster Legacy đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Lancaster Legacy 230 Nguyễn Trãi: 749 căn trong ba tháp Aristo, Belve, Celes, diện tích, mặt bằng, sa bàn 3D và mức chào tháng 12/2026.",
+    "thumbnail": "lancaster-legacy/01",
+    "heroImage": "lancaster-legacy/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-09-28",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/lancaster-legacy.html",
     "relatedArticles": [],
-    "seoTitle": "Lancaster Legacy — Vùng Old Money",
-    "seoDescription": "Phân tích chi tiết về dự án Lancaster Legacy đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "seoTitle": "Lancaster Legacy Nguyễn Trãi: Mặt Bằng Và Giá",
+    "seoDescription": "Lancaster Legacy 230 Nguyễn Trãi: 749 căn trong ba tháp Aristo, Belve, Celes, diện tích, mặt bằng, sa bàn 3D và mức chào tháng 12/2026.",
     "ogImage": "assets/images/og/lancaster-legacy.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Lancaster Legacy Vùng Old Money",
+    "searchKeywords": "Lancaster Legacy Trung Thủy Quận 1 Nguyễn Trãi Aristo Belve Celes officetel duplex penthouse mặt bằng",
     "legacy": {
       "source": "v57",
       "panelId": "lancaster_legacy"
-    }
+    },
+    "stage": "da",
+    "facts": [
+      {
+        "n": "749",
+        "l": "căn, ba tháp"
+      },
+      {
+        "n": "38",
+        "l": "tầng, 5 hầm"
+      },
+      {
+        "n": "46–143",
+        "l": "m² tim tường, 1 – 4PN"
+      }
+    ]
   },
   {
     "id": "garden_city",
@@ -2877,7 +2919,7 @@
     "thumbnail": "grand-marina-saigon/01",
     "heroImage": "grand-marina-saigon/01",
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-25",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/grand-marina-saigon.html",
     "relatedArticles": [
@@ -7755,294 +7797,397 @@
   {
     "id": "grand_marina_lake_tower",
     "slug": "grand-marina-lake-tower",
-    "status": "stub",
+    "status": "published",
     "title": "Lake Tower (Marriott Residences)",
-    "subtitle": "Saigon Grand Marina · Đã bàn giao",
+    "subtitle": "Marriott Residences · Đã bàn giao",
     "icon": "🏙️",
     "category": "du-an-chon-loc",
     "parent": "grand-marina-saigon",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "grand-marina-saigon",
-      "dang-cap-nhat"
+      "grand-marina-saigon"
     ],
-    "description": "Lake Tower (Marriott Residences) là tòa căn hộ đầu tiên của Grand Marina Saigon, đã khai trương và bàn giao.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Lake Tower Grand Marina Saigon: 433 căn Marriott Residences đã bàn giao, mặt bằng từng nhóm tầng, diện tích và mức chào bán.",
+    "thumbnail": "grand-marina-lake-tower/02",
+    "heroImage": "grand-marina-lake-tower/02",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/grand-marina-lake-tower.html",
     "relatedArticles": [
       "grand-marina-saigon"
     ],
-    "seoTitle": "Lake Tower (Marriott Residences) — Saigon Grand Marina",
-    "seoDescription": "Lake Tower (Marriott Residences) là tòa căn hộ đầu tiên của Grand Marina Saigon, đã khai trương và bàn giao.",
+    "seoTitle": "Lake Tower Grand Marina: Mặt Bằng Và Giá",
+    "seoDescription": "Lake Tower Grand Marina Saigon: 433 căn Marriott Residences đã bàn giao, mặt bằng từng nhóm tầng, diện tích và mức chào bán.",
     "ogImage": "assets/images/og/grand-marina-lake-tower.jpg",
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "Lake Tower (Marriott Residences) Saigon Grand Marina Đã bàn giao",
+    "searchKeywords": "Lake Tower (Marriott Residences) Marriott Ba Son L5 hai chìa khóa mặt bằng",
     "legacy": null,
-    "stage": "da"
+    "stage": "da",
+    "facts": [
+      {
+        "n": "433",
+        "l": "căn hộ"
+      },
+      {
+        "n": "47",
+        "l": "tầng, cao 176,4 m"
+      },
+      {
+        "n": "51–192",
+        "l": "m² tim tường"
+      }
+    ]
   },
   {
     "id": "grand_marina_sea_tower",
     "slug": "grand-marina-sea-tower",
-    "status": "stub",
+    "status": "published",
     "title": "Sea Tower (JW Marriott Residences)",
-    "subtitle": "Saigon Grand Marina · Đã khai trương",
+    "subtitle": "JW Marriott Residences · 1.023 căn",
     "icon": "🏙️",
     "category": "du-an-chon-loc",
     "parent": "grand-marina-saigon",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "grand-marina-saigon",
-      "dang-cap-nhat"
+      "grand-marina-saigon"
     ],
-    "description": "Sea Tower (JW Marriott Residences) là tòa căn hộ thứ hai của Grand Marina Saigon, đã khai trương tháng 2/2025.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Sea Tower Grand Marina Saigon: 1.023 căn JW Marriott Residences, hai dãy L4A và L4B, mặt bằng, diện tích, cách mua chuyển nhượng.",
+    "thumbnail": "grand-marina-sea-tower/01",
+    "heroImage": "grand-marina-sea-tower/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/grand-marina-sea-tower.html",
     "relatedArticles": [
       "grand-marina-saigon"
     ],
-    "seoTitle": "Sea Tower (JW Marriott Residences) — Saigon Grand Marina",
-    "seoDescription": "Sea Tower (JW Marriott Residences) là tòa căn hộ thứ hai của Grand Marina Saigon, đã khai trương tháng 2/2025.",
+    "seoTitle": "Sea Tower Grand Marina: Mặt Bằng L4A, Giá",
+    "seoDescription": "Sea Tower Grand Marina Saigon: 1.023 căn JW Marriott Residences, hai dãy L4A và L4B, mặt bằng, diện tích, cách mua chuyển nhượng.",
     "ogImage": "assets/images/og/grand-marina-sea-tower.jpg",
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "Sea Tower (JW Marriott Residences) Saigon Grand Marina Đã khai trương",
+    "searchKeywords": "Sea Tower (JW Marriott Residences) JW Marriott Ba Son L4A L4B mặt bằng",
     "legacy": null,
-    "stage": "da"
+    "stage": "da",
+    "facts": [
+      {
+        "n": "1.023",
+        "l": "căn, hai dãy"
+      },
+      {
+        "n": "47",
+        "l": "tầng, cao 180,3 m"
+      },
+      {
+        "n": "53–124",
+        "l": "m² tim tường, L4A"
+      }
+    ]
   },
   {
     "id": "marina_central_tower",
     "slug": "marina-central-tower",
-    "status": "stub",
+    "status": "published",
     "title": "Marina Central Tower",
-    "subtitle": "Saigon Grand Marina · Đã vận hành",
+    "subtitle": "Saigon Marina IFC · Văn phòng",
     "icon": "🏢",
     "category": "du-an-chon-loc",
     "parent": "grand-marina-saigon",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "grand-marina-saigon",
-      "dang-cap-nhat"
+      "grand-marina-saigon"
     ],
-    "description": "Marina Central Tower (Saigon Marina IFC) là tòa văn phòng và thương mại của Grand Marina Saigon, đã đi vào vận hành.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Marina Central Tower, còn gọi là Saigon Marina IFC: 55 tầng, cao 240 m, văn phòng hạng A nối thẳng ga metro Ba Son.",
+    "thumbnail": "marina-central-tower/01",
+    "heroImage": "marina-central-tower/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/marina-central-tower.html",
     "relatedArticles": [
       "grand-marina-saigon"
     ],
-    "seoTitle": "Marina Central Tower — Saigon Grand Marina",
-    "seoDescription": "Marina Central Tower (Saigon Marina IFC) là tòa văn phòng và thương mại của Grand Marina Saigon, đã đi vào vận hành.",
+    "seoTitle": "Marina Central Tower (Saigon Marina IFC)",
+    "seoDescription": "Marina Central Tower, còn gọi là Saigon Marina IFC: 55 tầng, cao 240 m, văn phòng hạng A nối thẳng ga metro Ba Son.",
     "ogImage": "assets/images/og/marina-central-tower.jpg",
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "Marina Central Tower Saigon Grand Marina Đã vận hành",
+    "searchKeywords": "Marina Central Tower Saigon Marina IFC văn phòng hạng A Ba Son metro LEED Gold",
     "legacy": null,
-    "stage": "da"
+    "stage": "da",
+    "facts": [
+      {
+        "n": "55",
+        "l": "tầng, 5 hầm"
+      },
+      {
+        "n": "240 m",
+        "l": "chiều cao"
+      },
+      {
+        "n": "87.000",
+        "l": "m² văn phòng"
+      }
+    ]
   },
   {
     "id": "grand_marina_cove_tower",
     "slug": "grand-marina-cove-tower",
-    "status": "stub",
+    "status": "published",
     "title": "Cove Tower",
-    "subtitle": "Saigon Grand Marina · Đang triển khai",
+    "subtitle": "Bộ sưu tập Legacy · Đang hoàn thiện",
     "icon": "🏙️",
     "category": "du-an-chon-loc",
     "parent": "grand-marina-saigon",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "grand-marina-saigon",
-      "dang-cap-nhat"
+      "grand-marina-saigon"
     ],
-    "description": "Cove Tower là tòa căn hộ của Grand Marina Saigon, hiện đang triển khai (đã cất nóc, đang hoàn thiện).",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Cove Tower Grand Marina Saigon: 446 căn, 47 tầng, mặt bằng 10 căn mỗi sàn và diện tích từng căn. Tòa đang hoàn thiện, chưa mở bán.",
+    "thumbnail": "grand-marina-cove-tower/01",
+    "heroImage": "grand-marina-cove-tower/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/grand-marina-cove-tower.html",
     "relatedArticles": [
       "grand-marina-saigon"
     ],
-    "seoTitle": "Cove Tower — Saigon Grand Marina",
-    "seoDescription": "Cove Tower là tòa căn hộ của Grand Marina Saigon, hiện đang triển khai (đã cất nóc, đang hoàn thiện).",
+    "seoTitle": "Cove Tower Grand Marina: Mặt Bằng Từng Căn",
+    "seoDescription": "Cove Tower Grand Marina Saigon: 446 căn, 47 tầng, mặt bằng 10 căn mỗi sàn và diện tích từng căn. Tòa đang hoàn thiện, chưa mở bán.",
     "ogImage": "assets/images/og/grand-marina-cove-tower.jpg",
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "Cove Tower Saigon Grand Marina Đang triển khai",
+    "searchKeywords": "Cove Tower Legacy Cove Ba Son mặt bằng layout",
     "legacy": null,
-    "stage": "dang"
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "446",
+        "l": "căn, gồm 109 officetel"
+      },
+      {
+        "n": "47",
+        "l": "tầng, 4 hầm"
+      },
+      {
+        "n": "59–90",
+        "l": "m² tim tường, tầng 14+"
+      }
+    ]
   },
   {
     "id": "grand_marina_lagoon_tower",
     "slug": "grand-marina-lagoon-tower",
-    "status": "stub",
+    "status": "published",
     "title": "Lagoon Tower",
-    "subtitle": "Saigon Grand Marina · Đang triển khai",
+    "subtitle": "Bộ sưu tập Legacy · Đang hoàn thiện",
     "icon": "🏙️",
     "category": "du-an-chon-loc",
     "parent": "grand-marina-saigon",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "grand-marina-saigon",
-      "dang-cap-nhat"
+      "grand-marina-saigon"
     ],
-    "description": "Lagoon Tower là tòa căn hộ của Grand Marina Saigon, hiện đang triển khai (đã cất nóc, đang hoàn thiện).",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Lagoon Tower Grand Marina Saigon: 45 tầng, mặt bằng tầng 13 đến 44, diện tích từng căn. Tòa đang hoàn thiện, chưa mở bán.",
+    "thumbnail": "grand-marina-lagoon-tower/01",
+    "heroImage": "grand-marina-lagoon-tower/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/grand-marina-lagoon-tower.html",
     "relatedArticles": [
       "grand-marina-saigon"
     ],
-    "seoTitle": "Lagoon Tower — Saigon Grand Marina",
-    "seoDescription": "Lagoon Tower là tòa căn hộ của Grand Marina Saigon, hiện đang triển khai (đã cất nóc, đang hoàn thiện).",
+    "seoTitle": "Lagoon Tower Grand Marina: Mặt Bằng Từng Căn",
+    "seoDescription": "Lagoon Tower Grand Marina Saigon: 45 tầng, mặt bằng tầng 13 đến 44, diện tích từng căn. Tòa đang hoàn thiện, chưa mở bán.",
     "ogImage": "assets/images/og/grand-marina-lagoon-tower.jpg",
     "section": "🏛️ Saigon Grand Marina · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "Lagoon Tower Saigon Grand Marina Đang triển khai",
+    "searchKeywords": "Lagoon Tower Legacy Lagoon Ba Son hai chìa khóa mặt bằng layout",
     "legacy": null,
-    "stage": "dang"
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "45",
+        "l": "tầng, cao 179,2 m"
+      },
+      {
+        "n": "9–11",
+        "l": "căn mỗi sàn"
+      },
+      {
+        "n": "54–143",
+        "l": "m² tim tường"
+      }
+    ]
   },
   {
     "id": "golden_river_the_aqua",
     "slug": "golden-river-the-aqua",
-    "status": "stub",
+    "status": "published",
     "title": "The Aqua",
-    "subtitle": "Vinhomes Golden River · Đã bàn giao",
+    "subtitle": "Vinhomes Golden River · 4 tháp",
     "icon": "🌊",
     "category": "du-an-chon-loc",
     "parent": "vinhomes-golden-river",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "vinhomes-golden-river",
-      "dang-cap-nhat"
+      "vinhomes-golden-river"
     ],
-    "description": "The Aqua là phân khu căn hộ cao tầng của Vinhomes Golden River (Ba Son), gồm các tòa Aqua 1–4, đã bàn giao.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "The Aqua Vinhomes Golden River: Aqua 1 đến Aqua 4, số căn, mặt bằng từng nhóm tầng, căn hộ và officetel, mức chào tháng 12/2026.",
+    "thumbnail": "golden-river-the-aqua/01",
+    "heroImage": "golden-river-the-aqua/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/golden-river-the-aqua.html",
     "relatedArticles": [
       "vinhomes-golden-river"
     ],
-    "seoTitle": "The Aqua — Vinhomes Golden River",
-    "seoDescription": "The Aqua là phân khu căn hộ cao tầng của Vinhomes Golden River (Ba Son), gồm các tòa Aqua 1–4, đã bàn giao.",
+    "seoTitle": "The Aqua Golden River: Mặt Bằng Aqua 1 – 4",
+    "seoDescription": "The Aqua Vinhomes Golden River: Aqua 1 đến Aqua 4, số căn, mặt bằng từng nhóm tầng, căn hộ và officetel, mức chào tháng 12/2026.",
     "ogImage": "assets/images/og/golden-river-the-aqua.jpg",
     "section": "🏛️ Vinhomes Golden River · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "The Aqua Vinhomes Golden River Đã bàn giao",
+    "searchKeywords": "The Aqua Aqua 1 Aqua 2 Aqua 3 Aqua 4 Ba Son officetel mặt bằng layout",
     "legacy": null,
-    "stage": "da"
+    "stage": "da",
+    "facts": [
+      {
+        "n": "2.156",
+        "l": "căn, bốn tháp"
+      },
+      {
+        "n": "36–50",
+        "l": "tầng"
+      },
+      {
+        "n": "8/2018",
+        "l": "bắt đầu nhận nhà"
+      }
+    ]
   },
   {
     "id": "golden_river_the_luxury",
     "slug": "golden-river-the-luxury",
-    "status": "stub",
+    "status": "published",
     "title": "The Luxury",
-    "subtitle": "Vinhomes Golden River · Đã bàn giao",
+    "subtitle": "Tháp Lux 6 · Vinhomes Golden River",
     "icon": "💎",
     "category": "du-an-chon-loc",
     "parent": "vinhomes-golden-river",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "vinhomes-golden-river",
-      "dang-cap-nhat"
+      "vinhomes-golden-river"
     ],
-    "description": "The Luxury là phân khu căn hộ cao cấp của Vinhomes Golden River (Ba Son), đã bàn giao.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "The Luxury Vinhomes Golden River, tháp Lux 6 cao 50 tầng: mặt bằng 10 căn mỗi sàn, diện tích từng căn và mức chào bán, cho thuê.",
+    "thumbnail": "golden-river-the-luxury/01",
+    "heroImage": "golden-river-the-luxury/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/golden-river-the-luxury.html",
     "relatedArticles": [
       "vinhomes-golden-river"
     ],
-    "seoTitle": "The Luxury — Vinhomes Golden River",
-    "seoDescription": "The Luxury là phân khu căn hộ cao cấp của Vinhomes Golden River (Ba Son), đã bàn giao.",
+    "seoTitle": "Lux 6 Vinhomes Golden River: Mặt Bằng, Giá",
+    "seoDescription": "The Luxury Vinhomes Golden River, tháp Lux 6 cao 50 tầng: mặt bằng 10 căn mỗi sàn, diện tích từng căn và mức chào bán, cho thuê.",
     "ogImage": "assets/images/og/golden-river-the-luxury.jpg",
     "section": "🏛️ Vinhomes Golden River · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "The Luxury Vinhomes Golden River Đã bàn giao",
+    "searchKeywords": "The Luxury Lux 6 Ba Son officetel mặt bằng layout 3PN",
     "legacy": null,
-    "stage": "da"
+    "stage": "da",
+    "facts": [
+      {
+        "n": "50",
+        "l": "tầng, 3 hầm"
+      },
+      {
+        "n": "10",
+        "l": "căn mỗi sàn"
+      },
+      {
+        "n": "51–126",
+        "l": "m² tim tường"
+      }
+    ]
   },
   {
     "id": "golden_river_the_victoria",
     "slug": "golden-river-the-victoria",
-    "status": "stub",
+    "status": "published",
     "title": "The Victoria",
-    "subtitle": "Vinhomes Golden River · Đã bàn giao",
+    "subtitle": "63 biệt thự ven sông · Golden River",
     "icon": "🏡",
     "category": "du-an-chon-loc",
     "parent": "vinhomes-golden-river",
     "tags": [
       "du-an-chon-loc",
       "old-money",
-      "vinhomes-golden-river",
-      "dang-cap-nhat"
+      "vinhomes-golden-river"
     ],
-    "description": "The Victoria là phân khu biệt thự ven sông của Vinhomes Golden River (Ba Son), đã hoàn thiện và bàn giao.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "The Victoria Vinhomes Golden River: 63 biệt thự ven sông ở Quận 1, ba cỡ đất 225, 325, 437,5 m², sơ đồ số nhà và mức chào bán.",
+    "thumbnail": "golden-river-the-victoria/01",
+    "heroImage": "golden-river-the-victoria/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/golden-river-the-victoria.html",
     "relatedArticles": [
       "vinhomes-golden-river"
     ],
-    "seoTitle": "The Victoria — Vinhomes Golden River",
-    "seoDescription": "The Victoria là phân khu biệt thự ven sông của Vinhomes Golden River (Ba Son), đã hoàn thiện và bàn giao.",
+    "seoTitle": "Biệt Thự The Victoria Golden River Quận 1",
+    "seoDescription": "The Victoria Vinhomes Golden River: 63 biệt thự ven sông ở Quận 1, ba cỡ đất 225, 325, 437,5 m², sơ đồ số nhà và mức chào bán.",
     "ogImage": "assets/images/og/golden-river-the-victoria.jpg",
     "section": "🏛️ Vinhomes Golden River · Phân khu",
     "accent": "#b05040",
-    "searchKeywords": "The Victoria Vinhomes Golden River Đã bàn giao",
+    "searchKeywords": "The Victoria biệt thự Ba Son song lập đơn lập Quận 1",
     "legacy": null,
-    "stage": "da"
+    "stage": "da",
+    "facts": [
+      {
+        "n": "63",
+        "l": "biệt thự"
+      },
+      {
+        "n": "225–437,5",
+        "l": "m² đất"
+      },
+      {
+        "n": "4 tầng",
+        "l": "và một hầm"
+      }
+    ]
   },
   {
     "id": "vinhomes_golden_river",
     "slug": "vinhomes-golden-river",
-    "status": "stub",
+    "status": "published",
     "title": "Vinhomes Golden River",
-    "subtitle": "Vingroup · Ba Son · 3 phân khu",
+    "subtitle": "Vinhomes · Ba Son · 3 phân khu",
     "icon": "🌇",
     "category": "du-an-chon-loc",
     "parent": "old-money",
     "tags": [
       "du-an-chon-loc",
-      "old-money",
-      "dang-cap-nhat"
+      "old-money"
     ],
-    "description": "Vinhomes Golden River (Ba Son) của Vinhomes, vùng Old Money Quận 1, gồm 3 phân khu: The Aqua, The Luxury và The Victoria, đã bàn giao.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Vinhomes Golden River trên đất Ba Son: bốn tháp Aqua, Lux 6, 63 biệt thự The Victoria, mức chào bán, cho thuê và sa bàn 3D.",
+    "thumbnail": "vinhomes-golden-river/01",
+    "heroImage": "vinhomes-golden-river/01",
     "publishedDate": "2026-11-03",
-    "updatedDate": "2026-11-03",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/vinhomes-golden-river.html",
     "relatedArticles": [
@@ -8050,13 +8195,28 @@
       "golden-river-the-luxury",
       "golden-river-the-victoria"
     ],
-    "seoTitle": "Vinhomes Golden River — Vingroup · Ba Son",
-    "seoDescription": "Vinhomes Golden River (Ba Son) của Vinhomes, vùng Old Money Quận 1, gồm 3 phân khu: The Aqua, The Luxury và The Victoria, đã bàn giao.",
+    "seoTitle": "Vinhomes Golden River: Giá, Mặt Bằng, Phân Khu",
+    "seoDescription": "Vinhomes Golden River trên đất Ba Son: bốn tháp Aqua, Lux 6, 63 biệt thự The Victoria, mức chào bán, cho thuê và sa bàn 3D.",
     "ogImage": "assets/images/og/vinhomes-golden-river.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Vinhomes Golden River Ba Son Vingroup Aqua Luxury Victoria Old Money Quận 1",
-    "legacy": null
+    "searchKeywords": "Vinhomes Golden River Ba Son Vingroup Aqua Luxury Victoria Old Money Quận 1 Tôn Đức Thắng officetel",
+    "legacy": null,
+    "stage": "da",
+    "facts": [
+      {
+        "n": "25,3 ha",
+        "l": "khu đất Ba Son"
+      },
+      {
+        "n": "5 tháp",
+        "l": "Aqua 1 – 4 và Lux 6"
+      },
+      {
+        "n": "63",
+        "l": "biệt thự"
+      }
+    ]
   },
   {
     "id": "masteri_cosmo_central_nexus",

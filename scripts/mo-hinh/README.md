@@ -50,3 +50,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 - `bo_song.py`: bốn cầu, công viên hai bờ, quảng trường, trung tâm hành chính, hồ. `python3 bo_song.py het` xuất mọi cụm; `python3 bo_song.py qt,hc` xuất từng cụm. Tọa độ X đông, Y bắc đọc trên ảnh vệ tinh z18; trong `mo-hinh-vung.json` và `cong-trinh.json` thì y = 540 − Y.
 - Trục quảng trường và ranh khu hồ lấy theo sơ đồ vị trí 1/500 khu trung tâm chính trị hành chính: quảng trường nằm phía bắc lô 2A (Lotte), nhà hát ở góc Mai Chí Thọ và Nguyễn Cơ Thạch.
 - Kích thước ba khối tòa hành chính đo theo phối cảnh, cao 178,9 m. Đường bờ hồ, hướng tuyến Thủ Thiêm 4 phía Tân Thuận, bố trí Khánh Hội là ước tính.
+
+## 2.181.0 Old Money
+`old_money.py`: cụm `marq gm mct gr vic one sunw gmh lli lle`, xuất `om-<cụm>.bin`. Chân nhà lấy từ `mat-bang.json` của sa bàn riêng (Marq, Lake, dãy L4A, Sunwah), mặt bằng tầng (Aqua, Lux 6, Grand Manhattan, Lincoln, Legacy) và ảnh vệ tinh (Cove, Lagoon, L4B, Marina Central, biệt thự, One Central). Độ nghiêng từng mảnh ảnh ghi ở đầu tệp. Chiều cao Aqua, Grand Manhattan, Lincoln, Legacy, The Marq là ước tính theo số tầng.
