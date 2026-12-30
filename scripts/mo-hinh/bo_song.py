@@ -3,6 +3,7 @@ Toa do doc tren anh ve tinh Esri z18, he sa ban Thu Thiem: X dong, Y bac (met). 
 Cach dung: python3 bo_song.py <cum> tep.bin   |   python3 bo_song.py khoi   (in tam, ban kinh tung cum)"""
 from empire import *
 from scipy.interpolate import splprep,splev
+import os,subprocess
 rngs=np.random.default_rng
 def cong(P,n=60,kin=False,s=0):
     """duong cong tron qua cac diem"""
@@ -15,10 +16,11 @@ def cn_(x,y,w,h,g=0): return orient(affinity.translate(affinity.rotate(hb(-w/2,-
 def tron(x,y,r,n=24): return orient(Point(x,y).buffer(r,n))
 def duong(P,w,n=60): return LineString(cong(P,n)).buffer(w/2,cap_style=2)
 def mo(tam,ti=.02):
-    M=MoHinh(tam,ti); caycoi(M); T=nen(M,0); vl=M.vl
+    M=MoHinh(tam,ti); caycoi(M); T=nen(M,0); vl=M.vl; S=M.p('than')
+    if NUONG: S.nen=[]
     T['NUOC']=vl('nuocSong','#2f7d98',3)
     T.update(BT=vl('beTong','#c9c5bc'),NHUA=vl('nhua','#4a4c4e'),VACH=vl('vachKe','#e9e7df'),TRANG=vl('thepTrang','#eceeee'),GACH=vl('gachDat','#b27f58',4),LAT=vl('latSang','#d3ccbe',4),GO3=vl('goSan','#a8794e',7),HOA=vl('hoaVang','#c9a227',6),HOA2=vl('hoaHong','#b56a7d',6),DO=vl('do','#c8202a'),VANG=vl('vang','#f2c21c'),NGOI=vl('ngoi','#a4492e'),KEM=vl('tuongKem','#e3d3ae'),XAM2=vl('xamNhat','#a9adad'))
-    return M,T,M.p('than'),rngs(3)
+    S.nuoc=(T['NUOC'],T['NUOC']); return M,T,S,rngs(3)
 def phap(P):
     P=np.asarray(P,float); t=np.gradient(P[:,:2],axis=0); t/=np.linalg.norm(t,axis=1)[:,None]; return np.c_[-t[:,1],t[:,0]]
 def dam(S,P,a,b,day,tren,canh_,duoi=None):
@@ -181,7 +183,7 @@ BST=[(-650,760),(-610,825),(-585,900),(-530,960),(-478,1010),(-445,1060),(-392,1
 def cv_st():
     """Cong vien Sang tao, tu cau Ba Son den cau Thu Thiem"""
     M,T,S,rng=mo((-190,1010),.03); V=lo(*BST,(300,1262),(222,1190),(95,1160),(60,1150),(20,1080),(10,985),(-60,860),(-178,985),(-330,830),(-372,800),(-455,705),(-520,722),(-600,742)); rung=lo((-170,985),(-60,862),(8,985),(15,1080),(58,1150),(90,1165),(20,1195),(-100,1195),(-195,1100))
-    S.phang(V.difference(rung),.05,T['CO']); ke=LineString(BST); dao=ke.buffer(8,cap_style=2).intersection(V); S.phang(dao,.12,T['LAT']); S.phang(ke.buffer(3,cap_style=2).intersection(V),.16,T['GO3'])
+    S.phang(V.difference(rung).buffer(-1.5).buffer(1.5),.05,T['CO']); ke=LineString(BST); dao=ke.buffer(8,cap_style=2).intersection(V); S.phang(dao,.12,T['LAT']); S.phang(ke.buffer(3,cap_style=2).intersection(V),.16,T['GO3'])
     LOI=[[(-455,712),(-505,735),(-517,790),(-515,840),(-508,872),(-490,896),(-477,922),(-475,952),(-455,970),(-425,1000),(-395,1035),(-372,1062),(-340,1078),(-300,1083),(-255,1080),(-235,1092),(-205,1105)],[(-255,1080),(-257,1040),(-250,1010),(-240,985),(-252,965),(-280,964),(-298,973)],[(-475,952),(-440,950),(-400,942),(-350,946),(-298,973)],[(-205,1105),(-120,1165),(-60,1190),(3,1194),(50,1212),(95,1232),(140,1256),(185,1269),(215,1258),(228,1240)]]
     loi=U([duong(P,4.2,80) for P in LOI]+[duong([(-378,800),(-378,850),(-372,905),(-395,940)],4)]); S.phang(loi.intersection(V.buffer(3)),.13,T['LAT'])
     for x,y,a,b in((34,1181,17,11),(113,1230,20,12)): e=affinity.scale(tron(x,y,1),a,b); S.phang(e.buffer(3).difference(e),.14,T['LAT']); S.phang(e,.15,T['HOA2'] if x<50 else T['HOA'])
@@ -204,7 +206,7 @@ def qt():
     """Quang truong trung tam: truc tu song Sai Gon den duong To Huu, phuong an 2026. Ba phan khu Cua Dan, Do Dan, Vi Dan"""
     M,T,S,rng=mo((-365,YT),.02)
     # phan khu 1: tu bo song, 169 m x khoang 240 m (chua lai dinh An Khanh phia bac, nha tho Thu Thiem phia nam)
-    K1=lo((-716,62),(-560,62),(-560,292),(-700,292),(-712,250)); S.phang(K1,.08,T['LAT']); cx=-640; cy=YT+8
+    K1=lo((-713,80),(-622,80),(-622,64),(-560,64),(-560,268),(-640,267),(-697,268),(-711,238)); S.phang(K1,.08,T['LAT']); cx=-640; cy=YT+8
     for a in np.arange(0,TAU,TAU/40): S.phang(LineString([(cx+30*math.cos(a),cy+30*math.sin(a)),(cx+150*math.cos(a),cy+150*math.sin(a))]).buffer(2.1).intersection(K1),.12,T['GACH'])
     dai_phun(M,S,T,cx,cy,25); bon=[tron(cx+68*math.cos(a),cy+62*math.sin(a),13) for a in(.75,2.3,3.9,5.5)]; bon=[b.intersection(K1.buffer(-3)) for b in bon]; [S.phang(b,.2,T['CO']) for b in bon]; rai_cay(M,U(bon),30,rng,(6,8))
     v1=K1.buffer(-2).difference(K1.buffer(-17)).difference(tron(cx,cy,34)).difference(hb(-700,cy-22,-600,cy+22)).difference(hb(-600,YT-30,-555,YT+60)); S.phang(v1,.19,T['CO']); rai_cay(M,v1,80,rng,(6,9))
@@ -218,9 +220,9 @@ def qt():
         for r in(42,51,60): hang_cay(M,[(-550,truc+o*r),(-406,truc+o*r)],9,rng,(6.5,8.5),.2)
         den_doc(M,[(-552,truc+o*33.5),(-404,truc+o*33.5)],20)
     for x in range(-552,-404,12): S.phang(hb(x,truc-16,x+5.5,truc+16),.12,T['GACH'])
-    D=lo((-400,96),(-322,96),(-322,300),(-338,318),(-398,318)); S.phang(D,.04,T['NHUA']); [S.phang(hb(-396,y,-326,y+2.2),.09,T['VACH']) for y in np.arange(YT-20,YT+38,4.4)]; [S.phang(hb(x,98,x+.25,YT-26),.08,T['VACH']) for x in(-386,-374,-361,-348,-336)]; [S.phang(hb(x,YT+44,x+.25,312),.08,T['VACH']) for x in(-386,-374,-361,-348,-336)]     # duong Tran Bach Dang mat dat, ben duoi la ham chui
+    D=lo((-394,96),(-342,96),(-334,180),(-328,250),(-321,308),(-380,316),(-388,250),(-394,180)); S.phang(hb(-400,YT-62,-316,YT+78),.04,T['LAT']); S.phang(D,.05,T['NHUA']); [S.phang(hb(-396,y,-326,y+2.2).intersection(D.buffer(-1.5)),.09,T['VACH']) for y in np.arange(YT-20,YT+38,4.4)]; [S.phang(LineString([(-394+u*52,98),(-394+u*60,180),(-388+u*60,250),(-380+u*58,309)]).buffer(.13).difference(hb(-420,YT-26,-300,YT+44)),.08,T['VACH']) for u in(.17,.34,.5,.66,.83)]     # duong Tran Bach Dang mat dat, ben duoi la ham chui
     # phan khu 3: san le 350 x 245 m
-    K3=lo((-324,122),(-32,122),(-26,160),(-22,220),(-12,268),(4,312),(-60,338),(-150,330),(-250,300),(-324,284)); S.phang(K3,.07,T['CO']); san=hb(-318,YT-52,-20,YT+68).intersection(K3); S.phang(san,.1,T['LAT'])
+    K3=lo((-318,140),(-34,140),(-32,160),(-26,200),(-20,240),(-13,268),(-17,279),(-50,290),(-100,308),(-186,333),(-198,300),(-202,277),(-318,277)); S.phang(K3,.07,T['CO']); san=hb(-318,YT-52,-20,YT+68).intersection(K3); S.phang(san,.1,T['LAT'])
     for x in range(-312,-40,14): S.phang(hb(x,truc-66,x+1.3,truc+66).intersection(san),.14,T['GACH'])
     S.phang(hb(-318,truc-9,-34,truc+9),.15,T['GACH'])
     for o in(-1,1):
@@ -350,8 +352,41 @@ def cv_kh():
     S.khoi(LineString(cong([(262,-1560),(300,-1548),(322,-1580),(318,-1622)],30)).buffer(3),.3,1.1,T['GO3']); thuyen(M,-560,-1035,-.68,70); thuyen(M,-95,-1300,-.45,46); thuyen(M,330,-1500,.3,24); return M
 def ds_(q): return [orient(t) for t in(getattr(q,'geoms',None) or [q]) if t.geom_type=='Polygon' and t.area>8]
 CUM=dict(ttt1=(cau_tt1,'song-tt1'),bs=(cau_bs,'song-bs'),db=(cau_db,'song-db'),tt4=(cau_tt4,'song-tt4'),dong=(cv_dong,'song-dong'),st=(cv_st,'song-st'),qt=(qt,'song-qt'),hc=(hc,'song-hc'),bd=(cv_bd,'song-bd'),nr=(cv_nr,'song-nr'),kh=(cv_kh,'song-kh'))
+NUONG=False
+# Cum co mat nen nuong bang Blender: met moi diem anh, do dam cua co (1 che het, nho hon thi thay anh ve tinh o duoi)
+NEN=dict(dong=(.36,.9),st=(.35,.5),qt=(.25,1),hc=(.32,.95),bd=(.3,.95),nr=(.2,.95),kh=(.4,.92))
+def nuong(k,ra):
+    """Dung cum k: mat phang sat dat thanh mot anh nen, phan con lai thanh luoi. Can Blender (pip install bpy) o bien BPY"""
+    global NUONG
+    import pickle,tempfile
+    NUONG=True; M=CUM[k][0](); NUONG=False; S=M.p('than'); ten=CUM[k][1]; mp,co=NEN[k]; loai={}
+    for a,i in M.vl.ten.items(): loai[i]=(a,M.vl.ds[i])
+    S_=[(g,z,m,j) for j,(g,z,m) in enumerate(S.nen)]; S_.sort(key=lambda q:(round(q[1],3),q[3])); U_=U([g.buffer(0) for g,*_ in S_ if g.area>0])
+    x0,y0,x1,y1=U_.bounds; x0-=2;y0-=2;x1+=2;y1+=2; W_=round((x1-x0)/mp); H_=round((y1-y0)/mp); lop=[]
+    for r,(g,z,m,_) in enumerate(S_):
+        L=Luoi(); L.phang(g,0,0); ds=[(L,loai[m])]
+        if loai[m][0] in('lat','latSang','da','gachDat') and g.area>40: V=Luoi(); V.phang(g.difference(g.buffer(-.28)),0,0); ds.append((V,('vien',[.42,.39,.34,0])))
+        for q,(a,v) in ds:
+            if q.n: lop.append((np.concatenate(q.p)[:,:2],np.array(q.i).reshape(-1,3),a,v,r))
+    cay=[(x,y,h) for t_ in('cay','cay2','dua','buiCay') for x,y,z,_,h,*_ in M.th.get(t_,[]) if z<1.2]
+    tam=tempfile.mkdtemp(); pickle.dump(dict(khung=(x0,y0,x1,y1),co=(W_,H_),lop=lop,cay=cay),open(tam+'/v.pkl','wb'))
+    subprocess.run([os.environ.get('BPY','python3'),'nen_blender.py',tam+'/v.pkl',tam+'/r.png'],check=True)
+    from PIL import Image,ImageDraw
+    from scipy import ndimage as nd
+    A=np.array(Image.open(tam+'/r.png').convert('RGBA')); f=lambda c:[((x-x0)/mp,(y1-y)/mp) for x,y in c]
+    la=np.zeros((H_,W_),bool)
+    for g,z,m,_ in S_: # diem nao lop tren cung la co
+        im=Image.new('L',(W_,H_)); d=ImageDraw.Draw(im)
+        for q in ds_n(g): 
+            d.polygon(f(q.exterior.coords),fill=1); [d.polygon(f(r.coords),fill=0) for r in q.interiors]
+        n_=np.array(im)>0; la[n_]=loai[m][1][3]==6
+    trong=A[...,3]>127; kc=nd.distance_transform_edt(trong)*mp; nh=nd.gaussian_filter(np.random.default_rng(1).normal(size=trong.shape),2/mp); nh/=nh.std()
+    mem=nd.gaussian_filter(la.astype(float),1/mp); a=np.clip(kc/.35,0,1)*(1-mem)+mem*np.clip((kc+nh*.7)/3.2,0,1)*co
+    ix=nd.distance_transform_edt(~trong,return_distances=False,return_indices=True); rgb=A[...,:3][ix[0],ix[1]]
+    Image.fromarray(np.dstack([rgb,(a*trong*255).astype(np.uint8)])).save(f'{ra}/{ten}-nen.webp',quality=80,alpha_quality=80,method=6,exact=True)
+    Q=M.p('nenAnh',nen=1); Q.tu((x0,y0,.03),(x1,y0,.03),(x1,y1,.03),(x0,y1,.03),M.vl('nenAnh','#ffffff',10),1,[(0,1),(1,1),(1,0),(0,0)])
+    M.xuat(f'{ra}/{ten}.bin',f'{ten}-nen.webp'); print(ten,'anh nen',W_,H_,os.path.getsize(f'{ra}/{ten}-nen.webp')//1024,'KB')
+def ds_n(g): return [q for q in(getattr(g,'geoms',None) or [g]) if q.geom_type=='Polygon' and q.area>.05]
 if __name__=='__main__':
-    if sys.argv[1]=='khoi': 
-        print('HO ha',HO.area/1e4,'KH ha',KH.area/1e4,'NR ha',lo(*BNR,*DNR[::-1]).area/1e4)
-    else:
-        for k in(CUM if sys.argv[1]=='het' else sys.argv[1].split(',')): CUM[k][0]().xuat((sys.argv[2] if len(sys.argv)>2 else '../../assets/tools/shared/mo-hinh')+'/'+CUM[k][1]+'.bin')
+    ra=sys.argv[2] if len(sys.argv)>2 else '../../assets/tools/shared/mo-hinh'
+    for k in(CUM if sys.argv[1]=='het' else sys.argv[1].split(',')): nuong(k,ra) if k in NEN else CUM[k][0]().xuat(ra+'/'+CUM[k][1]+'.bin')

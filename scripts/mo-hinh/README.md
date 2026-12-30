@@ -53,3 +53,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.181.0 Old Money
 `old_money.py`: cụm `marq gm mct gr vic one sunw gmh lli lle`, xuất `om-<cụm>.bin`. Chân nhà lấy từ `mat-bang.json` của sa bàn riêng (Marq, Lake, dãy L4A, Sunwah), mặt bằng tầng (Aqua, Lux 6, Grand Manhattan, Lincoln, Legacy) và ảnh vệ tinh (Cove, Lagoon, L4B, Marina Central, biệt thự, One Central). Độ nghiêng từng mảnh ảnh ghi ở đầu tệp. Chiều cao Aqua, Grand Manhattan, Lincoln, Legacy, The Marq là ước tính theo số tầng.
+
+## 2.182.0 Nền nướng bằng Blender
+`bo_song.nuong` gom mọi mặt phẳng dưới 0,45 m (trừ nước) và gọi `nen_blender.py` (Cycles, `pip install bpy`) chụp từ trên xuống. Ánh sáng trời đều, tán cây chỉ để đổ bóng mềm; nắng và bóng mặt trời vẫn tính trực tiếp trên web. Bảng `NEN` ghi số mét mỗi điểm ảnh và độ đậm của cỏ từng cụm. Đầu tệp `.bin` có khóa `anh`, lưới có phần `nen`; `mo-hinh.js` vẽ phần này trước và không ghi độ sâu.

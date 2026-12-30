@@ -14,7 +14,7 @@ class VL:
             s.ten[ten]=len(s.ds); s.ds.append([*[round(float(c)**2.2,4) for c in mau],kieu])
         return s.ten[ten]
 class Luoi:
-    def __init__(s): s.p=[];s.m=[];s.a=[];s.u=[];s.i=[];s.n=0
+    def __init__(s): s.p=[];s.m=[];s.a=[];s.u=[];s.i=[];s.n=0; s.nen=None
     def dinh(s,P,mat,ao=1,uv=None):
         P=np.asarray(P,float).reshape(-1,3); k=len(P); o=s.n
         s.p.append(P); s.m.append(np.full(k,mat)); s.a.append(np.broadcast_to(np.asarray(ao,float),(k,))); s.u.append(np.zeros((k,2)) if uv is None else np.asarray(uv,float).reshape(-1,2)); s.n+=k; return o
@@ -33,7 +33,8 @@ class Luoi:
             for b in range(n if kin else n-1):
                 q=(b+1)%n; s.i+=[o+a*n+b,o+a*n+q,o+(a+1)*n+q,o+a*n+b,o+(a+1)*n+q,o+(a+1)*n+b]
     def phang(s,G,z,mat,ao=1):
-        """Da giac phang shapely"""
+        """Da giac phang shapely. Khi s.nen la danh sach: mat phang sat dat (duoi 0,45 m, tru nuoc) khong dung luoi, gom lai de nuong anh nen bang Blender"""
+        if s.nen is not None and -.05<z<.45 and mat not in s.nuoc: s.nen.append((G,z,mat)); return
         for g in(getattr(G,'geoms',None) or [G]):
             if g.geom_type!='Polygon':
                 if hasattr(g,'geoms'): s.phang(g,z,mat,ao)
@@ -60,7 +61,7 @@ class MoHinh:
         if ten not in s.phan: s.phan[ten]=(Luoi(),kw); s.th[ten]=[]
         return s.phan[ten][0]
     def dat(s,ten,x,y,z=0,rot=0,s3=(1,1,1),mau=128): s.th[ten].append((x,y,z,(rot+math.pi)%TAU-math.pi,*((s3,)*3 if np.isscalar(s3) else s3),mau))
-    def xuat(s,tep):
+    def xuat(s,tep,anh=None):
         buf=b''; ds=[]; tg=0; ox,oy=s.tam
         for ten,(L,kw) in s.phan.items():
             if not L.n or (not s.th[ten] and max(np.abs(q).max() for q in L.p if q.size)<30): continue
@@ -79,7 +80,7 @@ class MoHinh:
                 A=np.array(th,float); K=np.zeros(len(A),dtype=[('p','<i2',3),('r','<i2'),('s','<i2',3),('c','<i2')]); K['p']=np.round((A[:,:3]-[ox,oy,0])/s.ti); K['r']=np.round(A[:,3]*1e4); assert np.abs(A[:,4:7]).max()<127,ten; K['s']=np.round(A[:,4:7]*256); K['c']=A[:,7]
                 d['t']=len(buf); d['nt']=len(A); buf+=K.tobytes()
             tg+=len(T)*max(1,len(th)); ds.append(d); print(f"  {ten:16s} {len(T):7d} tg x {len(th) or 1:5d}")
-        H=json.dumps(dict(tam=[round(ox,3),round(oy,3)],ti=s.ti,vl=s.vl.ds,phan=ds),separators=(',',':')).encode(); H+=b' '*(-len(H)%4)
+        H=json.dumps(dict(**({'anh':anh} if anh else {}),tam=[round(ox,3),round(oy,3)],ti=s.ti,vl=s.vl.ds,phan=ds),separators=(',',':')).encode(); H+=b' '*(-len(H)%4)
         z=gzip.compress(struct.pack('<4sI',b'NATM',len(H))+H+buf,9,mtime=0); open(tep,'wb').write(z); print(tep.split('/')[-1],len(z)//1024,'KB nen,',tg,'tam giac,',len(ds),'phan')
 def quat(cx,cy,r0,r1,a0,a1,n=None):
     n=n or max(3,int(abs(a1-a0)*r1/3.5)); t=np.linspace(a0,a1,n+1); P=[(cx+r1*math.cos(a),cy+r1*math.sin(a)) for a in t]

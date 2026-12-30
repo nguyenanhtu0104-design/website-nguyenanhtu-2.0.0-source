@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.182.0 · 30/12/2026 · Nền công viên, quảng trường hai bờ sông dựng bằng Blender
+
+- **Sửa lỗi đè lớp:** cỏ, lối đi, quảng trường trước là nhiều mặt chồng nhau cách vài cm. Nay mỗi cụm là một ảnh nền duy nhất nướng bằng Blender, mép cỏ mờ dần vào ảnh vệ tinh.
+- **Đúng ranh lô:** quảng trường trung tâm không còn lấn vườn đình, nhà dân phía nam, đường và lô kế bên, lô Lotte. Đoạn đường qua quảng trường nối đúng hướng đường thật.
+- Áp dụng bảy cụm: công viên bờ đông, công viên Sáng Tạo, quảng trường, trung tâm hành chính, Bạch Đằng, Nhà Rồng, Khánh Hội. Điện thoại dùng ảnh nửa cỡ.
+
 ## 2.181.0 · 30/12/2026 · Hai bờ sông Sài Gòn, đợt 2: mô hình tám dự án Old Money và 12 trang mới
 
 - **Mô hình chi tiết:** The Marq, Grand Marina (Lake, Sea, Cove, Lagoon, công viên Lá Sen), Marina Central, Vinhomes Golden River (Aqua 1–4, Lux 6, 63 biệt thự The Victoria), One Central, The Grand Manhattan, Lancaster Lincoln, Lancaster Legacy, Sunwah Pearl.
