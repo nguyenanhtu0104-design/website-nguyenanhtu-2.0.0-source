@@ -1,5 +1,24 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.180.0 · 30/12/2026 · Hai bờ sông Sài Gòn: gộp nền Old Money và Thủ Thiêm, đợt 1
+
+- **Một sa bàn cho hai bờ:** vùng Thủ Thiêm thêm tám dự án Old Money (còn là khối đơn giản, dựng chi tiết ở đợt 2). Góc mở đầu nhìn cả hai bờ sông.
+- **Cầu:** Thủ Thiêm, Ba Son theo hiện trạng; cầu đi bộ hình lá dừa nước; Thủ Thiêm 4 theo phương án được chọn.
+- **Công viên:** bờ sông Thủ Thiêm, Công viên Sáng tạo, Bến Bạch Đằng, Mê Linh, Cột cờ Thủ Ngữ, Bến Nhà Rồng, Khánh Hội.
+- **Trung tâm hành chính:** tòa 30 tầng, quảng trường trung tâm, hồ và trung tâm hội nghị, theo phương án công bố.
+- Danh sách "Cầu, công viên, công trình công cộng" trong bảng bên phải; công trình chưa xây ghi rõ "phương án" ngay trên nhãn; mở lại được bằng liên kết `#ct=`.
+- **Khôi phục** bài, ảnh, hồ sơ Suro, The River, Lotte và phần chọn căn Thủ Thiêm của 2.179.0 bị gói The Ten đăng sau ghi đè; giữ nguyên The Ten.
+
+## 2.179.0 · 30/12/2026 · Vùng Thủ Thiêm, đợt 3: ba hồ sơ dự án, chọn căn Suro và The River
+
+- **Bài mới từ trang trống:** Suro Collection Saigon, The River Thủ Thiêm, Lotte Eco Smart City (mục 01, 02, hỏi đáp). Mục 03, SWOT, chấm điểm chờ tác giả.
+- **Chọn từng căn trên sa bàn Thủ Thiêm:** Suro 261 căn hai tháp (tầng 3–31), The River 501 căn ba tháp (tầng 1–17), mỗi căn có hình trên sàn, diện tích, layout. Tổng căn và cơ cấu từng loại khớp số công bố.
+- **Mô hình** Suro, The River dựng lại theo đường bao mặt bằng tầng; sửa tên hai tháp Thames và Hudson bị đổi chỗ.
+- **The OpusK:** khối phía nam 36 tầng, khối phía bắc 28 tầng.
+- **Sala:** Sarimi 12 tầng, Sarica 8, Sarina 10, Sadora 22 và 25, Sofic Tower 20; thêm bảng bốn khu đã bàn giao vào bài Sala.
+- Sa bàn vùng mở lại đúng căn từ liên kết và giữ căn đã chọn để tham vấn.
+- **Khôi phục** dữ liệu Empire City, MU5 – MU6 và mô hình Thủ Thiêm của bản 2.176.0, 2.177.0 bị gói The Harmonie ghi đè; giữ nguyên toàn bộ phần The Harmonie.
+
 ## 2.178.0 · 30/12/2026 · Thành phố mới Bình Dương: chuẩn chọn căn chung, thêm The Harmonie, The Ten trọn bộ, nắn tuyến metro
 
 - **Chọn căn trên 3D dùng chung một chuẩn** với Nam Mekong cho Orchard Heights, Hill, Grand, Collection, The Nest, The Ten, The Glory, The Orchard, Mansion: tô và viền đúng hình từng căn, thanh tầng bên phải, thanh "Tầng − + Hiện đủ", ô tìm mã căn, thẻ căn có layout và vị trí trên tầng.
@@ -8,6 +27,28 @@
 - **The Harmonie (Phú Mỹ Hưng):** 5 tháp dựng theo mặt bằng tầng, đủ 1.490 căn và 23 shop, 21 layout, trang hồ sơ, mặt bằng, bản tính, Maps, Tìm nhà.
 - **Metro số 1** nằm đúng dải phân cách đường Hùng Vương; trước đây lệch dần, tới Orchard Heights lệch khoảng 45 m. Ga S2 dời theo tuyến.
 - **Ghép lại Thủ Thiêm 2.177.0:** gói đăng 14:38 ngày 30/12 ghi đè các tệp dùng chung, làm mất phần Thủ Thiêm; bản này khôi phục đủ.
+
+## 2.177.0 · 30/12/2026 · Vùng Thủ Thiêm, đợt 2: đủ các dự án còn lại
+
+- **Dựng theo ảnh vệ tinh và phối cảnh:** The Metropole (Galleria, Crest, Mett, Hallmark, The Opera, OpusK), Sala (Sarene, Savila, Sadora, Sarimi, Sarica, Sarina, Thiso, nhà phố, 175 biệt thự mái ngói, dãy biệt thự phía đông), Suro Collection, The River, The Orbis.
+- **Minh họa:** Metronas (trừ The Orbis), Lotte Eco Smart City, Sun Thủ Thiêm 2C.
+- **Sửa vị trí:** Sarene dời khoảng 80 m, Savila dời khoảng 105 m về đúng công trường; ghim The River và Lotte Eco Smart City trên bản đồ dự án.
+- **Sửa dữ liệu:** The River do City Garden và CII phát triển (trước ghi Novaland); Lotte Eco Smart City trước ghi nhầm Ecopark; Galleria 12 tầng, Hallmark 30 tầng, OpusK hai tháp 28 và 36 tầng.
+- Khi nhìn xa, dự án chưa tải mô hình chi tiết hiện khối đơn giản thay vì để trống.
+
+## 2.176.0 · 30/12/2026 · Vùng Thủ Thiêm theo chuẩn Thành phố mới, đợt 1: Empire City
+
+- Sa bàn Thủ Thiêm dùng lớp mô hình chi tiết như Thành phố mới Bình Dương. Bốn cụm: Linden và Tilia; Cove và Narra; MU5 – MU6; cụm tháp biểu tượng.
+- Linden, Tilia, Cove đo trên ảnh vệ tinh đã trừ độ nghiêng; Narra theo mặt bằng tầng 4–17 và 21–27; MU5 – MU6 theo phối cảnh, đặt đúng ranh lô, vị trí từng tháp là ước tính; tháp biểu tượng là khối minh họa.
+- Sửa lỗi nền vệ tinh Thủ Thiêm bị mờ khi nghiêng góc nhìn (ô ảnh nét bị loại nhầm khỏi khung).
+- Nút mở sa bàn 3D trong bài Empire City và bài MU5 – MU6.
+
+## Nội dung · 30/12/2026 · Empire City và phân khu MU5 – MU6
+
+- **Empire City:** từ trang trống thành bài đủ mục 01, 02, hỏi đáp; bảng 11 lô, biểu đồ số căn, khoảng giá chuyển nhượng, cơ cấu vốn sau khi Keppel rời liên doanh.
+- **Empire City MU5 – MU6:** trang mới (`empire-city-mu5-mu6`), nằm trong menu Phân khu. Chưa có tên thương mại, mặt bằng căn, giá.
+- Sửa chủ đầu tư ở dữ liệu sa bàn vùng, bài Keppel Land, thẻ dự án ở bài Vùng Thủ Thiêm và bản đồ dự án.
+- Mục 03, SWOT, chấm điểm của cả hai bài chờ tác giả.
 
 ## 2.177.0 · 30/12/2026 · Vùng Thủ Thiêm, đợt 2: đủ các dự án còn lại
 

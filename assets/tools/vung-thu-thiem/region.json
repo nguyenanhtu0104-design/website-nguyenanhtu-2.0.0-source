@@ -26,10 +26,30 @@
     "the-river-thu-thiem",
     "eco-smart-city",
     "sala-dai-quang-minh",
-    "the-orbis"
+    "the-orbis",
+    "the-marq",
+    "grand-marina-saigon",
+    "one-central-saigon",
+    "vinhomes-golden-river",
+    "the-grand-manhattan",
+    "lancaster-lincoln",
+    "lancaster-legacy",
+    "sunwah-pearl"
   ],
   "noiBat": [
     "empire-city-mu5-mu6",
     "the-empire-city"
-  ]
+  ],
+  "congTrinh": "cong-trinh.json",
+  "phu": "Old Money · Thủ Thiêm · hai bờ sông Sài Gòn",
+  "home": {
+    "tam": [
+      -330,
+      300
+    ],
+    "tz": 20,
+    "dist": 2150,
+    "pitch": 0.6,
+    "yaw": 0.55
+  }
 }

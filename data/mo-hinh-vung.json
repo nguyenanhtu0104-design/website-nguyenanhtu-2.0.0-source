@@ -1,5 +1,5 @@
 {
-  "ghiChu": "Mô hình chi tiết theo vùng. Khóa là thư mục sa bàn. tam: tọa độ sa bàn (x Đông, y Nam, mét); R: bán kính cụm; xa: độ xa tối đa còn hiện; zone, ga, ct, da, ap, boQua: khối đơn giản được thay khi mô hình đã tải (ct là mã công trình, da là mã dự án, ap là khối từng lô Artisan Park). Tệp .bin dựng bằng scripts/mo-hinh/.",
+  "ghiChu": "Mô hình chi tiết theo vùng. Khóa là thư mục sa bàn. tam: tọa độ sa bàn (x Đông, y Nam, mét); R: bán kính cụm; xa: độ xa tối đa còn hiện; zone, ga, ct, da, ap, boQua: khối đơn giản được thay khi mô hình đã tải (ct là mã công trình, da là mã dự án, ap là khối từng lô Artisan Park); nhe: cụm rất nhẹ (cầu), luôn vẽ, không tính vào giới hạn số cụm trên điện thoại. Tệp .bin dựng bằng scripts/mo-hinh/.",
   "nam-mekong": {
     "cum": [
       {"id": "nmk", "ten": "Nam Mekong Grand Plaza", "tep": "nmk.bin", "tam": [478, 275], "R": 80, "xa": 2300, "zone": ["g1", "g2"], "boQua": ["g1", "g2"]},
@@ -34,12 +34,23 @@
       {"id": "tt-sarene", "ten": "Sala: Sarene và Sadora", "tep": "tt-sarene.bin", "tam": [947.9, 67.4], "R": 152, "xa": 2600, "da": ["sarene-sala", "sala-dai-quang-minh"], "toa": ["a", "b", "c", "d", "Sadora 1", "Sadora 2", "Sadora 3", "Sadora 4"]},
       {"id": "tt-savila", "ten": "Sala: Savila", "tep": "tt-savila.bin", "tam": [1380.0, 279.6], "R": 90, "xa": 2600, "da": ["savila-sala"]},
       {"id": "tt-salat", "ten": "Sala: biệt thự và nhà phố phía tây", "tep": "tt-salat.bin", "tam": [750.7, 940.5], "R": 396, "xa": 2600, "da": []},
-      {"id": "tt-salad", "ten": "Sala: Thiso, Sarimi, Sarica, Sarina, nhà phố", "tep": "tt-salad.bin", "tam": [943.0, 695.3], "R": 676, "xa": 2600, "da": ["sala-dai-quang-minh"], "toa": ["Thiso Mall", "Tháp văn phòng", "Sarimi 1", "Sarimi 2", "Sarimi 3", "Sarimi 4", "Sarica 1", "Sarica 2", "Sarica 3", "Sarica 4", "Sarica 5", "Sarina 1", "Sarina 2", "Sarina 3"]},
-      {"id": "tt-suro", "ten": "Suro Collection Saigon", "tep": "tt-suro.bin", "tam": [394.9, -406.3], "R": 60, "xa": 2600, "da": ["suro-collection-saigon"]},
-      {"id": "tt-river", "ten": "The River Thủ Thiêm", "tep": "tt-river.bin", "tam": [307.7, -562.7], "R": 74, "xa": 2600, "da": ["the-river-thu-thiem"]},
+      {"id": "tt-salad", "ten": "Sala: Thiso, Sarimi, Sarica, Sarina, nhà phố", "tep": "tt-salad.bin", "tam": [943.0, 695.3], "R": 676, "xa": 2600, "da": ["sala-dai-quang-minh"], "toa": ["Thiso Mall", "Sofic Tower", "Sarimi 1", "Sarimi 2", "Sarimi 3", "Sarimi 4", "Sarica 1", "Sarica 2", "Sarica 3", "Sarica 4", "Sarica 5", "Sarina 1", "Sarina 2", "Sarina 3"]},
+      {"id": "tt-suro", "ten": "Suro Collection Saigon", "tep": "tt-suro.bin", "tam": [396.0, -406.3], "R": 62, "xa": 2600, "da": ["suro-collection-saigon"]},
+      {"id": "tt-river", "ten": "The River Thủ Thiêm", "tep": "tt-river.bin", "tam": [310.0, -564.1], "R": 76, "xa": 2600, "da": ["the-river-thu-thiem"]},
       {"id": "tt-metronas", "ten": "Metronas và The Orbis", "tep": "tt-metronas.bin", "tam": [2678.9, -866.3], "R": 209, "xa": 2600, "da": ["the-orbis"]},
       {"id": "tt-lotte", "ten": "Lotte Eco Smart City (minh họa)", "tep": "tt-lotte.bin", "tam": [-203.1, 542.2], "R": 178, "xa": 2600, "da": ["eco-smart-city"]},
-      {"id": "tt-sun", "ten": "Sun Thủ Thiêm 2C (minh họa)", "tep": "tt-sun.bin", "tam": [-169.4, 1249.1], "R": 126, "xa": 2600, "da": ["sun-thu-thiem-2c"]}
+      {"id": "tt-sun", "ten": "Sun Thủ Thiêm 2C (minh họa)", "tep": "tt-sun.bin", "tam": [-169.4, 1249.1], "R": 126, "xa": 2600, "da": ["sun-thu-thiem-2c"]},
+      {"id": "song-tt1", "ten": "Cầu Thủ Thiêm", "tep": "song-tt1.bin", "tam": [228, -890], "R": 470, "xa": 6500, "nhe": true},
+      {"id": "song-bs", "ten": "Cầu Ba Son", "tep": "song-bs.bin", "tam": [-760, -270], "R": 390, "xa": 6500, "nhe": true},
+      {"id": "song-db", "ten": "Cầu đi bộ sông Sài Gòn", "tep": "song-db.bin", "tam": [-930, 400], "R": 250, "xa": 6500, "nhe": true},
+      {"id": "song-tt4", "ten": "Cầu Thủ Thiêm 4 (theo phương án)", "tep": "song-tt4.bin", "tam": [1090, 1960], "R": 880, "xa": 6500, "nhe": true},
+      {"id": "song-dong", "ten": "Công viên bờ sông Thủ Thiêm", "tep": "song-dong.bin", "tam": [-640, 690], "R": 800, "xa": 3600},
+      {"id": "song-st", "ten": "Công viên Sáng tạo", "tep": "song-st.bin", "tam": [-190, -470], "R": 530, "xa": 3600},
+      {"id": "song-qt", "ten": "Quảng trường trung tâm (theo phương án)", "tep": "song-qt.bin", "tam": [-365, 348], "R": 385, "xa": 3600},
+      {"id": "song-hc", "ten": "Trung tâm Hành chính, hồ trung tâm (theo phương án)", "tep": "song-hc.bin", "tam": [250, 350], "R": 560, "xa": 5200},
+      {"id": "song-bd", "ten": "Bến Bạch Đằng, Mê Linh, Cột cờ Thủ Ngữ", "tep": "song-bd.bin", "tam": [-1050, 280], "R": 620, "xa": 3600},
+      {"id": "song-nr", "ten": "Bến Nhà Rồng (theo phương án)", "tep": "song-nr.bin", "tam": [-985, 1180], "R": 290, "xa": 3600},
+      {"id": "song-kh", "ten": "Khánh Hội (theo phương án)", "tep": "song-kh.bin", "tam": [-250, 1780], "R": 690, "xa": 3600}
     ]
   }
 }

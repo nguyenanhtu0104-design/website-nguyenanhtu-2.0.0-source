@@ -154,8 +154,10 @@ window.natMoHinh = (() => {
           if(d>C.dist*1.1+c.R+120 || C.dist>c.xa)continue;
           gan.push([Math.max(0,d-c.R)+d*.01,c]);
         }
-        gan.sort((p,q)=>p[0]-q[0]); if(nho)gan.length=Math.min(gan.length,4);
-        for(const [,c] of gan){
+        gan.sort((p,q)=>p[0]-q[0]);
+        // Cụm rất nhẹ (cầu) vẽ trước, không chiếm suất của điện thoại.
+        const nhe=gan.filter(g=>g[1].nhe), chon=gan.filter(g=>!g[1].nhe); if(nho)chon.length=Math.min(chon.length,4);
+        for(const [,c] of [...nhe,...chon]){
           if(c.st===0){if(!P)chuanBi();nap(c);}
           if(c.st!==2)continue;
           tg+=c.tg; if(hoat.length&&tg>tran)break;

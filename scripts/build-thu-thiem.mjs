@@ -94,14 +94,14 @@ export function buildThuThiem({read,json,write,inventory,leads,directory,article
     .replace('</head>',`<link rel="stylesheet" href="region.css?v=${version}">\n</head>`)
     .replace('<script defer src="../nam-mekong/showroom.js',`${moHinh?`<script>window.SB_MO_HINH=${JSON.stringify({cum:moHinh.cum,duong:'../shared/mo-hinh/',rev:'?v='+version})}</script>\n<script defer src="../shared/mo-hinh.js?v=${version}"></script>\n`:''}<script defer src="region-tiles.js?v=${version}"></script>\n<script defer src="region-map.js?v=${version}"></script>\n<script defer src="region.js?v=${version}"></script>\n<script defer src="../nam-mekong/showroom.js`)
     .replace(/<title>.*?<\/title>/,'<title>Thủ Thiêm · Sa bàn 3D liên dự án | Nguyễn Anh Tú</title>')
-    .replace(/<meta name="description".*?>/,'<meta name="description" content="Khám phá các dự án cùng khu vực Thủ Thiêm trên một sa bàn 3D. Vị trí minh họa.">')
+    .replace(/<meta name="description".*?>/,'<meta name="description" content="Các dự án Thủ Thiêm và Old Money, cầu, công viên hai bờ sông Sài Gòn và Trung tâm Hành chính trên một sa bàn 3D. Phần chưa xây dựng theo phương án công bố.">')
     .replace('Chọn căn, bản tính và tham vấn','Dự án và tham vấn')
     .replace('Anh/chị vẫn chọn căn, thêm vào giỏ và gửi yêu cầu bằng danh sách bên cạnh.', 'Anh/chị có thể chọn dự án từ danh sách để xem thông tin và gửi yêu cầu tư vấn.')
     .replaceAll('Trung tâm TP.HCM',config.ten)
-    .replaceAll('Old Money · Thủ Thiêm · Thảo Điền · Thanh Đa','Sa bàn liên dự án')
+    .replaceAll('Old Money · Thủ Thiêm · Thảo Điền · Thanh Đa',config.phu||'Sa bàn liên dự án')
     .replace('trên nền bản đồ thật','với các vị trí minh họa')
     .replace(/window.SB_VUNG = [^\n]+?;<\/script>/,'window.SB_VUNG = '+JSON.stringify({
-      ten:config.ten,phu:'Sa bàn liên dự án',bai:'/tim-nha/',neo:config.neo,duAn:'du-an.json?v='+version,shared:true
+      ten:config.ten,phu:config.phu||'Sa bàn liên dự án',bai:'/tim-nha/',neo:config.neo,duAn:'du-an.json?v='+version,shared:true,...(config.congTrinh?{congTrinh:config.congTrinh+'?v='+version}:{}),...(config.home?{home:config.home}:{})
     })+';</script>');
   if(!shell.includes('"shared":true'))throw Error('Thiếu cấu hình vùng Thủ Thiêm');
   write(folder+'index.html',shell);

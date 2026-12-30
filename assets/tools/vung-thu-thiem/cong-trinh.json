@@ -1,0 +1,216 @@
+{
+ "ghiChu": "Công trình công cộng hai bờ sông trong vùng Thủ Thiêm. tam: tọa độ sa bàn (x Đông, y Nam). goc: độ xa, độ nghiêng, phương vị khi mở. Mô hình: scripts/mo-hinh/bo_song.py.",
+ "congTrinh": [
+  {
+   "id": "cau-di-bo",
+   "ten": "Cầu đi bộ sông Sài Gòn",
+   "phu": "Đang hoàn thiện · dài khoảng 720 m",
+   "moTa": "Cầu vòm thép hình lá dừa nước, nhịp chính 187 m, nối bến Bạch Đằng với quảng trường trung tâm Thủ Thiêm. Nhịp chính hợp long ngày 21/10/2026.",
+   "tam": [
+    -940,
+    375
+   ],
+   "cao": 40,
+   "khoi": [],
+   "goc": [
+    520,
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "id": "cau-ba-son",
+   "ten": "Cầu Ba Son",
+   "phu": "Đã thông xe năm 2022",
+   "moTa": "Cầu dây văng có tháp nghiêng về phía Thủ Thiêm, cao 113 m. Nối đường Tôn Đức Thắng với trục Tố Hữu, Trần Bạch Đằng.",
+   "tam": [
+    -745,
+    -255
+   ],
+   "cao": 113,
+   "khoi": [],
+   "goc": [
+    760,
+    0.42,
+    -0.15
+   ]
+  },
+  {
+   "id": "cau-thu-thiem",
+   "ten": "Cầu Thủ Thiêm",
+   "phu": "Đã thông xe năm 2008",
+   "moTa": "Cây cầu đầu tiên nối bán đảo Thủ Thiêm với Bình Thạnh, dẫn thẳng ra đường Nguyễn Hữu Cảnh.",
+   "tam": [
+    205,
+    -925
+   ],
+   "cao": 18,
+   "khoi": [],
+   "goc": [
+    760,
+    0.5,
+    -0.6
+   ]
+  },
+  {
+   "id": "cau-thu-thiem-4",
+   "ten": "Cầu Thủ Thiêm 4",
+   "phu": "Theo phương án · chưa xây xong",
+   "moTa": "Phương án kiến trúc được chọn năm 2026: ba nhịp vòm thép dài khoảng 350 m, tám làn xe, có đường đi bộ và xe đạp bên dưới. Nối Nguyễn Cơ Thạch với khu Nam. Hướng tuyến phía Tân Thuận là ước tính.",
+   "tam": [
+    1060,
+    1970
+   ],
+   "cao": 62,
+   "khoi": [],
+   "goc": [
+    800,
+    0.42,
+    1.0
+   ],
+   "nhan": "Cầu Thủ Thiêm 4 · phương án"
+  },
+  {
+   "id": "trung-tam-hanh-chinh",
+   "ten": "Trung tâm Hành chính TP.HCM",
+   "phu": "Theo phương án · dự kiến 2028",
+   "moTa": "Tòa nhà 30 tầng, cao khoảng 179 m, ba khối xếp chồng, nhìn ra quảng trường và hồ trung tâm. Đang thi công. Kích thước từng khối đo theo phối cảnh.",
+   "tam": [
+    82,
+    340
+   ],
+   "cao": 179,
+   "khoi": [],
+   "goc": [
+    900,
+    0.36,
+    1.2
+   ],
+   "nhan": "Trung tâm Hành chính TP.HCM · phương án"
+  },
+  {
+   "id": "ho-trung-tam",
+   "ten": "Hồ và công viên trung tâm",
+   "phu": "Theo phương án · mặt hồ khoảng 12 ha",
+   "moTa": "Công viên ngập nước quanh hồ, có lối đi trên mặt nước, nhạc nước và trung tâm hội nghị – biểu diễn khoảng 2.000 chỗ. Đường bờ hồ và vị trí nhà hát là ước tính.",
+   "tam": [
+    340,
+    280
+   ],
+   "cao": 20,
+   "khoi": [],
+   "goc": [
+    1000,
+    0.55,
+    0.6
+   ],
+   "nhan": "Hồ và công viên trung tâm · phương án"
+  },
+  {
+   "id": "quang-truong-trung-tam",
+   "ten": "Quảng trường trung tâm",
+   "phu": "Theo phương án · dự kiến cuối 2027",
+   "moTa": "Trục quảng trường nối bờ sông với Trung tâm Hành chính, gồm ba phân khu Của Dân, Do Dân, Vì Dân. Sân lễ dài khoảng 350 m, rộng 245 m.",
+   "tam": [
+    -340,
+    340
+   ],
+   "cao": 16,
+   "khoi": [],
+   "goc": [
+    820,
+    0.5,
+    -1.5
+   ],
+   "nhan": "Quảng trường trung tâm · phương án"
+  },
+  {
+   "id": "cong-vien-bo-song",
+   "ten": "Công viên bờ sông Sài Gòn",
+   "phu": "Đã mở cửa đoạn đầu",
+   "moTa": "Dải công viên phía Thủ Thiêm từ cầu Ba Son đến hầm vượt sông, có cánh đồng hoa, lối dạo và bến thuyền. Dải cây xanh phía nam hầm dựng minh họa.",
+   "tam": [
+    -745,
+    210
+   ],
+   "cao": 12,
+   "khoi": [],
+   "goc": [
+    620,
+    0.5,
+    -1.2
+   ]
+  },
+  {
+   "id": "cong-vien-sang-tao",
+   "ten": "Công viên Sáng tạo",
+   "phu": "Đã mở cửa một phần",
+   "moTa": "Công viên ven sông giữa cầu Ba Son và cầu Thủ Thiêm, cạnh Trung tâm triển lãm quy hoạch. Đoạn nối dài tới cầu Thủ Thiêm dựng minh họa.",
+   "tam": [
+    -330,
+    -480
+   ],
+   "cao": 12,
+   "khoi": [],
+   "goc": [
+    800,
+    0.55,
+    -0.3
+   ]
+  },
+  {
+   "id": "ben-bach-dang",
+   "ten": "Bến Bạch Đằng và Mê Linh",
+   "phu": "Theo phương án mở rộng",
+   "moTa": "Dải công viên trước đường Tôn Đức Thắng, Công trường Mê Linh và Cột cờ Thủ Ngữ. Phương án mới mở rộng bờ sông và làm không gian ngầm.",
+   "tam": [
+    -1060,
+    290
+   ],
+   "cao": 20,
+   "khoi": [],
+   "goc": [
+    760,
+    0.5,
+    1.2
+   ],
+   "nhan": "Bến Bạch Đằng và Mê Linh · phương án"
+  },
+  {
+   "id": "ben-nha-rong",
+   "ten": "Công viên Bến Nhà Rồng",
+   "phu": "Theo phương án · khoảng 11 ha",
+   "moTa": "Mở rộng khuôn viên Bảo tàng Hồ Chí Minh, có quảng trường hình ngôi sao, cột biểu tượng và tàu Amiral Latouche-Tréville phục dựng.",
+   "tam": [
+    -985,
+    1170
+   ],
+   "cao": 30,
+   "khoi": [],
+   "goc": [
+    700,
+    0.5,
+    0.9
+   ],
+   "nhan": "Công viên Bến Nhà Rồng · phương án"
+  },
+  {
+   "id": "khanh-hoi",
+   "ten": "Công viên ven sông Khánh Hội",
+   "phu": "Theo phương án · khoảng 16 ha",
+   "moTa": "Dải ven sông trên đất cảng cũ, giữ vỏ các nhà kho, thêm sân thể thao và bãi tắm. Bố trí chi tiết dựng minh họa.",
+   "tam": [
+    -200,
+    1870
+   ],
+   "cao": 14,
+   "khoi": [],
+   "goc": [
+    1100,
+    0.55,
+    0.75
+   ],
+   "nhan": "Công viên ven sông Khánh Hội · phương án"
+  }
+ ]
+}
