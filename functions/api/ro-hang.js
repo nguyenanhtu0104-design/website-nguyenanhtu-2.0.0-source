@@ -9,6 +9,8 @@
 //
 // Tham số: moi=1 bỏ bộ nhớ đệm (nút Cập nhật, tối đa 1 lần mỗi phút); xem=1 kèm thông tin dò lỗi.
 
+import { nguoiXem } from '../_cong.js';
+
 const DEM_GIAY = 600;          // giữ kết quả 10 phút
 const MOI_TOI_THIEU = 60;      // bấm Cập nhật liên tục: mỗi phút đọc sheet một lần
 
@@ -102,7 +104,15 @@ function docTab(g, kq, dl) {
   return n;
 }
 
-export async function onRequestGet({ request, env, waitUntil }) {
+// Giá và tình trạng căn chỉ trả cho người đang còn lượt xem (PROJECT_RULES §21). Sa bàn gặp lỗi thì dùng rổ lưu sẵn.
+export async function onRequestGet(ctx) {
+  const nx = await nguoiXem(ctx.request, ctx.env);
+  if (!nx.chu && (!nx.ve || nx.het)) return json({ ok: false, loi: 'Cần mở lượt xem trước.' }, 401, 0);
+  const r = await docRo(ctx), h = new Headers(r.headers);
+  h.set('cache-control', 'private, no-store'); h.delete('access-control-allow-origin');
+  return new Response(r.body, { status: r.status, headers: h });
+}
+async function docRo({ request, env, waitUntil }) {
   const u = new URL(request.url), da = (u.searchParams.get('da') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   const bien = 'RO_HANG_' + da.toUpperCase().replace(/-/g, '_');
   const id = maSheet(env[bien]);

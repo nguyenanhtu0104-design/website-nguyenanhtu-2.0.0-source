@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import {plates} from './project-plates.mjs';
 import {buildTools} from './project-tools.mjs';
+import {khoaCongCu} from './khoa.mjs';
 import { projectSummary, profileCalculator } from './project-profiles.mjs';
 import { buildThuThiem } from './build-thu-thiem.mjs';
 import path from 'node:path';
@@ -496,6 +497,7 @@ function copyDir(src, dst) {
 }
 rmrf(DIST); fs.mkdirSync(DIST, { recursive: true });
 copyDir(path.join(ROOT, 'assets'), path.join(DIST, 'assets'));
+copyDir(path.join(ROOT, 'chinh-sach-bao-mat'), path.join(DIST, 'chinh-sach-bao-mat'));
 // City overview reuses only the level outlines, never the unit records or their prices.
 const cityRoot='assets/tools/nam-mekong/';
 const nestRoot='assets/tools/midori-the-nest-sa-ban/';
@@ -1016,7 +1018,7 @@ pubUrls.push({ loc: abs('youtube/') });
 const pub = articles.filter((a) => a.status === 'published');
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   [`  <url><loc>${abs('')}</loc></url>`, ...pageUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`), ...pubUrls.map((u) => `  <url><loc>${u.loc}</loc>${u.lastmod ? `<lastmod>${u.lastmod}</lastmod>` : ''}</url>`), ...(TIMNHA_CONGBO ? [`  <url><loc>${abs('tim-nha/')}</loc></url>`] : []), ...(DANHGIA_CONGBO ? [`  <url><loc>${abs('danh-gia-du-an/')}</loc><lastmod>${dgKhung.ngay}</lastmod></url>`] : []), ...(TRASOAT_CONGBO ? [`  <url><loc>${abs('tra-soat-nha-dat/')}</loc><lastmod>${tsKhung.ngay}</lastmod></url>`] : []), ...pub.map((a) => `  <url><loc>${abs(`${SECTION}/${a.slug}/`)}</loc><lastmod>${a.updatedDate}</lastmod></url>`)].join('\n') + '\n</urlset>\n');
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${abs('sitemap.xml')}\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /kho/\nDisallow: /api/\n\nSitemap: ${abs('sitemap.xml')}\n`);
 write('_headers', `/assets/css/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/js/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/images/*\n  Cache-Control: public, max-age=2592000\n/data/*\n  Cache-Control: public, max-age=300\n/assets/lead/*\n  Cache-Control: public, max-age=0, must-revalidate\n/assets/vendor/*\n  Cache-Control: public, max-age=2592000\n/*.html\n  Cache-Control: public, max-age=0, must-revalidate\n/cam-nang/*\n  Cache-Control: public, max-age=0, must-revalidate\n`);
 
 // Chuyển hướng: _redirects (301, Cloudflare Pages/Netlify) + trang chuyển hướng tĩnh dự phòng cho host không đọc _redirects.
@@ -1071,5 +1073,8 @@ for(const file of linkedTools){
     console.log(`✓ Đo lường PostHog: chèn vào ${n} trang`);
   }
 }
+// ── Khoá Maps và sa bàn 3D (PROJECT_RULES §21). --khong-khoa chỉ dùng khi chạy kiểm thử sa bàn trên máy.
+if (process.argv.includes('--khong-khoa')) console.log('! Bản kiểm thử, KHÔNG khoá Maps và 3D');
+else khoaCongCu({ dist: DIST, version: cfg.version, esc });
 const sizeOf = (p) => (fs.statSync(path.join(DIST, p)).size / 1024).toFixed(1) + ' KB';
 console.log(`✓ Build xong → dist/  (trang chủ ${sizeOf('index.html')}, search index ${sizeOf('data/search-index.json')}, ${articles.length} trang bài)`);

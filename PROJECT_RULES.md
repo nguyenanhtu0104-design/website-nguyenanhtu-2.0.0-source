@@ -269,6 +269,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 
 - [ ] `node scripts/build.mjs` → 0 lỗi, đã đọc các cảnh báo
 - [ ] `node scripts/check-dist.mjs` → ĐẠT (khóa URL, canonical, noindex, JSON-LD, link hỏng)
+- [ ] `node tests/cong-vao.mjs` → ĐẠT (cổng vào Maps và 3D, §21)
 - [ ] Bài mới có `description`, ảnh OG, link từ menu hoặc từ bài cha
 - [ ] Nếu sửa CSS/JS: đã tăng `version`
 - [ ] Đã ghi `CHANGELOG.md`
@@ -291,6 +292,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - 2026-12-27 — **2.154.0** Dự án ký hợp đồng thuê dài hạn trước, mua bán sau: giá đại diện trên thẻ, giỏ và biểu đồ là tổng giá mua bán gồm VAT, giá thuê ghi riêng; bài phải nói ngay đầu trang loại hợp đồng khách ký hôm nay. Bản tính tách khách Việt Nam và khách nước ngoài.
 - 2026-12-27 — **2.153.0** Chính sách bán hàng đã quá ngày hiệu lực mà chưa có bản mới thì vẫn dựng được bản tính, nhưng bài, biểu đồ và bản tính đều phải ghi ngày hết hiệu lực và "cần xác nhận lại"; phương thức còn được xác nhận đứng đầu. Tên chủ đầu tư ghi theo văn bản pháp lý, không theo tên nhà phát triển trên hệ thống giỏ hàng (Westique: TD ICONIC, VCRE là nhà phát triển).
 - 2026-12-27 — **2.152.0** Diện tích trên giỏ hàng phải đối chiếu với mặt bằng của chủ đầu tư và đơn giá/m² trước khi đăng (Arcadia: cột diện tích trên hệ thống bị lệch dòng). Tầng 4, 13 ghi theo mã giỏ hàng (3A, 12A), bài nêu rõ tên trong bản vẽ. Hoàn tiền chưa rõ ngày trả thì trừ vào đợt nhận nhà.
+- 2026-12-29 — **2.172.0** (Tú duyệt): Maps và sa bàn 3D cần mở lượt xem, theo §21.
 - 2026-12-27 — **2.151.0** (Tú duyệt "cách A"): bộ đếm duy nhất được thêm là PostHog qua `assets/js/do-luong.js`, cấu hình ở `site.config.json > doLuong`. Khách chưa đồng ý cookie thì chạy chế độ không lưu gì trên máy (persistence memory), không ghi màn hình, không tự bắt mọi cú bấm, không gửi tên, số điện thoại, email. Bật khóa thì phải cập nhật Chính sách bảo mật mục 4 và 5 cùng lúc.
 - 2026-12-25 — **2.129.0** Trước khi đặt sa bàn phải xác định đúng khu đất bằng ít nhất hai dấu mốc độc lập (đường, rạch, công trình kề bên, ảnh công trường của Tú), không tin ghim ước lượng hay toạ độ trang rao bán. Mẫu "stacking plan" không có giá và ngày thì không coi là tình trạng bán. Có lịch thanh toán chính thức của chủ đầu tư thì thay ngay các mốc giả định trong bản tính.
 - 2026-12-25 — **2.130.0** Khi bản vẽ có nhiều tỷ lệ (sơ đồ nhỏ, mặt bằng chi tiết, tổng mặt bằng), khoá tỷ lệ theo mặt bằng chi tiết có diện tích công bố rồi truyền sang các trang khác qua lõi thang, không ước từng tháp riêng. Mẫu căn chưa có layout thì dùng ảnh đường bao ghi rõ "chưa có bản vẽ nội thất", không để khung tự lấy layout của mẫu khác. `khung.xoay` ngược dấu với góc quay thuận kim đồng hồ: luôn chụp từ trên xuống để kiểm mặt bằng nằm đúng trên khối.
@@ -445,6 +447,7 @@ Lớp gần lấy z18 trong ranh dự án (§17.4). Có khoá rồi thì vào Cl
 **Mục tiêu:** nền tảng kiểm tra tình trạng giỏ hàng sơ cấp và thứ cấp của một dự án; nhận ký gửi sản phẩm thứ cấp; lấy insight khách quan tâm. Làm chuẩn trên Blanca City rồi nhân ra các dự án khác.
 
 ### 16.1 Công khai và không công khai
+- **Cần mở lượt xem (Tú chốt 29/12/2026):** Maps và mọi sa bàn 3D, theo §21. Bài viết, danh mục Tìm nhà, bản tính và mặt bằng vẫn mở.
 - **Công khai:** xem giỏ hàng; check căn; làm bản tính; bản cân đối tài chính. Hai lối vào: khách tự thao tác hết rồi yêu cầu xuất tài liệu, hoặc chọn căn qua thanh lọc/tìm căn trống rồi yêu cầu gửi tài liệu.
 - **Không công khai:** dữ liệu người ký gửi thứ cấp. Không bao giờ đưa ra trang công khai, không đưa vào kho nguồn.
 - **Dự án con chỉ hiện trong Tìm nhà khi được khai báo rõ:** `data/project-inventory.json` có thể dùng `timNha: true` và `timNhaRegion: "<slug bài vùng đã công bố>"` để thêm dự án con vào danh mục Tìm nhà mà không thêm dự án đó vào hàng dự án trên trang chủ/CH04. Chỉ dùng khi Tú yêu cầu; dữ liệu công khai vẫn phải ghi rõ phần nào chưa có giá, bảng hàng hoặc tình trạng.
@@ -610,3 +613,20 @@ Trang `/tra-soat-nha-dat/` trong nhóm "Công cụ chọn BĐS". Phương pháp 
 - **Đơn giá dịch vụ** (`donGia`) là số tham khảo; `duyet: false` thì trang ghi "chờ Tú duyệt". Không AI nào tự đặt `duyet: true`.
 - **Khi quy định đổi** (bảng giá đất, quy chế kiến trúc TP.HCM thay QĐ 56/2021, QCVN 01:2026 từ 01/01/2027, nghị quyết lệ phí): sửa `khung.json`, tăng `phienBan`, cập nhật `ngay`.
 - **Công bố:** `site.config.json > traSoat.congBo: true` → hiện trong menu, bỏ noindex, vào sitemap.
+
+---
+
+## 21. Cổng vào Maps và sa bàn 3D (Tú chốt 29/12/2026)
+
+**Mục đích:** biết ai vào xem (khách, nhà đầu tư, môi giới) và hạn chế quét dữ liệu.
+
+- **Phạm vi:** Maps, bản đồ quy hoạch và mọi sa bàn 3D. Bài viết, Tìm nhà, bản tính, mặt bằng để mở.
+- **Một lượt:** điền form (tên, số Zalo, vai trò, khu vực) và đồng ý cookie cần thiết, xem 10 phút hoặc 5 dự án, tùy điều kiện nào đến trước. Mỗi số Zalo và mỗi máy một lượt một ngày. Trang nhiều dự án (Maps, sa bàn vùng, Thành phố mới) đếm khi chọn dự án.
+- **Đồng ý riêng từng mục đích:** ô cấp lượt xem là bắt buộc; ô liên hệ tư vấn và ô cookie đo lường không bắt buộc, không tích sẵn. Không gộp ba ô (Luật 91/2025/QH15).
+- **Mở thêm:** khách bấm nhắn Zalo, Tú nhận email có sẵn tin kèm link 24 giờ để gửi khách. Mỗi link tối đa 20 dự án, 2 máy.
+- **Máy của Tú:** vào `/may-cua-toi/`, link gửi về `NOTIFY_TO`, mở trên từng máy cần miễn. Không miễn theo IP.
+- **Cách khoá:** `scripts/khoa.mjs` chạy cuối build, chuyển trang thật và mọi `.json` của `assets/tools/` sang `dist/kho/`; `functions/kho/` kiểm lượt rồi mới trả. Thư mục tên `<du-an>-sa-ban` hoặc `vung-…` tự được khoá. **Không đặt giá, mã căn vào file `.js` hoặc ảnh để ngoài.** Số giới hạn nằm ở đầu `functions/_cong.js`.
+- **Bản tính và bộ chọn căn** đọc `can-ho.json`, `chinh-sach.json`, `catalog.json`, `sr.json`, `ct2.json` không cần form, tối đa 20 dự án mỗi giờ cho một mạng.
+- **Kiểm thử:** `node tests/cong-vao.mjs` trên bản build thường. Các bài kiểm thử sa bàn cũ cần `node scripts/build.mjs --khong-khoa`; không bao giờ đưa bản này lên web.
+- **Kho GitHub phải ở chế độ riêng tư**, nếu công khai thì khoá trên web không còn tác dụng.
+- Không chặn được chụp màn hình hay người đổi máy và đổi số. Không hứa "chống sao chép tuyệt đối".

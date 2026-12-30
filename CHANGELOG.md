@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.172.0 · 29/12/2026 · Cổng vào Maps và sa bàn 3D
+
+- **Form ở cửa vào** 46 trang Maps, bản đồ quy hoạch và sa bàn 3D: tên, số Zalo, vai trò, khu vực. Mỗi ngày một lượt 10 phút hoặc 5 dự án. Lượt xem ghi vào Google Sheet.
+- **Hết lượt:** khách nhắn Zalo, Tú nhận email có link mở thêm 24 giờ để gửi khách.
+- **Máy của Tú:** `/may-cua-toi/`.
+- **Dữ liệu** sa bàn, bản tính, bản đồ chỉ đọc được qua máy chủ kiểm lượt; rổ hàng SkySOLIS cũng vậy.
+- Trang Chính sách bảo mật trước đây chưa được đưa lên web, nay đã có và bổ sung phần lượt xem.
+
 ## 2.171.0 · 29/12/2026 · Thành phố mới Bình Dương: Artisan Park đúng mẫu nhà
 
 - **Mẫu nhà theo mã lô** (Tú chỉ ra kiến trúc sai): mẫu 1 mái nhọn khung nâu, mẫu 2 mái ngang tường chắn trắng, mẫu 3 mái nghiêng xám. Xếp xen kẽ đúng mã trên mặt bằng tổng thể của chủ đầu tư.
