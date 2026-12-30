@@ -89,8 +89,8 @@
   "num": "CH.04",
   "icon": "🏛️",
   "title": "Dự Án Đã Chọn Lọc",
-  "tagline": "19 vùng chức năng · 86 dự án · ⭐ vùng & dự án tác giả đề xuất",
-  "badge": "19 vùng · 86 dự án",
+  "tagline": "19 vùng chức năng · 87 dự án · ⭐ vùng & dự án tác giả đề xuất",
+  "badge": "19 vùng · 87 dự án",
   "layout": "zones",
   "items": [
    {
@@ -193,6 +193,9 @@
      },
      {
       "article": "grand-habitat"
+     },
+     {
+      "article": "the-harmonie"
      }
     ]
    },

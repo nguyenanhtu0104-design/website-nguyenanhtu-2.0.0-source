@@ -19,10 +19,6 @@ Chuẩn đầu tiên: Thành phố mới Bình Dương (2.162.0). Nền luôn l�
 ## Đo vị trí trên ảnh vệ tinh
 Ảnh chụp nghiêng nên mái lệch khỏi chân. Độ dời (mét, mỗi mét cao): khu SORA 0,378 về tây; Midori Park 0,278 về tây và 0,267 về nam; Trung tâm hành chính 0,33 về tây; WTC 0,09 về tây. Đo điểm trên mái rồi cộng lại `độ dời × cao độ` mới ra vị trí chân. Tỷ lệ này khác nhau theo từng mảnh ảnh, vùng mới phải đo lại từ một cạnh tường đứng nhìn thấy cả đỉnh lẫn chân.
 
-Thủ Thiêm, khu Empire City (`empire.py`): mái lệch về nam 0,078 và về tây 0,032 mỗi mét cao. Điểm đo lấy theo điểm ảnh z19 của Esri World Imagery, hàm `px` đổi sang hệ sa bàn; `python3 empire.py khoi` in khối đơn giản cho `vung-trung-tam/du-an.json`.
-
-`thu_thiem.py` (nhập hàm từ `empire.py`): 11 cụm còn lại của Thủ Thiêm: `meta`, `metb` (The Metropole), `sarene` (kèm Sadora), `savila`, `salat`, `salad` (Sala đã có cư dân), `suro`, `river`, `metronas`, `lotte`, `sun`. Bảng `ANH` ghi góc ô z19 của từng ảnh, `g(ảnh, điểm, cao)` đổi điểm trên mái ra chân nhà. Độ nghiêng khu này: mái lệch nam 0,11 và tây 0,02 mỗi mét cao. `villa-sala.json` là 175 mái ngói Sala dò tự động theo màu. `python3 thu_thiem.py khoi` in khối đơn giản, tâm cụm và neo Sarene, Savila. Sarene, Savila, The Opera, Metronas lấy đường bao từ `mat-bang.json` của sa bàn riêng.
-
 ## Thêm một công trình
 1. Gom phối cảnh, mặt bằng, bảng màu của chủ đầu tư. Lấy chân công trình trên ảnh vệ tinh hoặc ranh thửa.
 2. Viết `<ma>.py` theo mẫu gần nhất. Trục X hướng Đông, Y hướng Bắc, đơn vị mét. Mặt đứng dựng theo mô-đun một gian, một tầng rồi đặt lặp lại.
@@ -38,3 +34,8 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 - Bản vẽ gốc không để trong kho. Hàm `soat` xuất ảnh chồng mã căn để kiểm bằng mắt trước khi đóng gói.
 - `tokyu.py`: The Glory, SORA gardens I, II; giữ đường bao tháp (`vien_map`) mà `scripts/mo-hinh/midori.py`, `sora.py` dùng chung, phép khớp ở `tokyu-khop.json`.
 - `thap_tang.py`: chọn lô The Orchard, Orchard Mansion từ `scripts/mo-hinh/sycamore-thap.json` (sinh bằng `scripts/mat-bang/sycamore-thap/`: tach, orch, loai, man, dl). Mô hình: `python3 sycamore.py orchard|mansion tep.bin`.
+
+## 2.177.0
+- `the_harmonie.py`: The Harmonie, đọc đường bao từ `scripts/mat-bang/harmonie.py` (khớp móng 5 tháp trên ảnh vệ tinh, `harmonie-khop.json`). Tường đặc lấy theo nét tường đen trên mặt bằng. Sau đó chạy `harmonie.py`, `layout_harmonie.py`, `da_giac.py the-harmonie`, `harmonie_khai.py`, `harmonie_gio.py`.
+- `tim-metro.py`: đã nắn `metro.json` về dải phân cách Hùng Vương, chỉ chạy một lần. Sau khi đổi ga S2 chạy lại `ga_s2.py` và sửa `tam` cụm `ga-s2`.
+- `scripts/mat-bang/layout_sycamore.py`: layout Orchard Grand, Heights, Hill từ PDF "mặt bằng căn hộ".

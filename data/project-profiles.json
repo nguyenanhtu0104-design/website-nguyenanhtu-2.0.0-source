@@ -3038,57 +3038,56 @@
       "BD": "Biệt thự quảng trường đơn lập"
     }
   },
-  "the-empire-city": {
-    "title": "Số căn hộ theo phân khu",
+  "the-harmonie": {
+    "title": "Số căn hộ theo loại",
     "unit": "căn",
     "rows": [
       [
-        "Linden",
-        510
-      ],
-      [
-        "Tilia",
-        472
-      ],
-      [
-        "Cove",
-        136
-      ],
-      [
-        "Narra",
-        278
-      ],
-      [
-        "MU5 – MU6 (dự kiến)",
-        539
-      ]
-    ],
-    "note": "Chưa gồm hai lô phía sông chưa xây và cụm tháp biểu tượng.",
-    "price": "Mức chào chuyển nhượng toàn khu tháng 12/2026, không phải giá chủ đầu tư và không phải giá phân khu MU5 – MU6. Penthouse được chào riêng.",
-    "period": "2026-12-30",
-    "prices": [
-      [
         "1 phòng ngủ",
-        11,
-        19
+        276
       ],
       [
         "2 phòng ngủ",
-        17,
-        38
+        1047
       ],
       [
         "3 phòng ngủ",
-        26,
-        72
+        136
       ],
       [
-        "4 phòng ngủ",
-        48.5,
-        115
+        "3 phòng ngủ sân vườn",
+        2
+      ],
+      [
+        "Mini garden",
+        26
+      ],
+      [
+        "Groundhouse",
+        3
       ]
     ],
+    "note": "Tổng 1.490 căn hộ, chưa kể 23 shop. Diện tích sử dụng: 1 phòng ngủ 39–42 m², 2 phòng ngủ 66–74 m², 3 phòng ngủ 86–89 m².",
+    "price": "Chưa có bảng giá từng căn. Giá tham khảo trên thị trường quanh 45–55 triệu đồng/m², tùy tầng, hướng và đợt bán. Khi dùng bản tính, nhập giá theo phiếu của chủ đầu tư.",
+    "period": "2026-12-30",
+    "mark": "Chưa có văn bản phương thức thanh toán của chủ đầu tư nên chưa đăng lịch đóng tiền. Bảng tính cho nhập tỷ lệ vay và lãi suất để ước tính vốn.",
+    "mode": "manual",
+    "calculator": "the-harmonie",
+    "plan": true,
+    "scene": "the-harmonie-sa-ban/index.html",
+    "stock": "the-harmonie-sa-ban",
+    "stockDate": "2026-12-30",
+    "groupBy": "loai",
     "jump": "ho-so-san-pham",
-    "jumpLabel": "Xem phân khu và loại căn"
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "1BR": "1 phòng ngủ",
+      "2BR": "2 phòng ngủ",
+      "3BR": "3 phòng ngủ",
+      "3BRG": "3 phòng ngủ sân vườn",
+      "MG": "Mini garden",
+      "GH": "Groundhouse",
+      "TM": "Shop"
+    }
   }
 }

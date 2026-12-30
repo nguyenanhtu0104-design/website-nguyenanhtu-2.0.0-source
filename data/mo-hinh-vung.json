@@ -6,7 +6,7 @@
       {"id": "a1", "ten": "Vòng xoay A1 và ga S1", "tep": "a1.bin", "tam": [434.11, 499.36], "R": 165, "xa": 2300, "ga": 212, "boQua": ["a1"]},
       {"id": "wtc", "ten": "WTC Tower và WTC EXPO", "tep": "wtc.bin", "tam": [345, 790], "R": 175, "xa": 2300, "ct": ["wtc", "expo"], "boQua": ["wtc", "expo"]},
       {"id": "hanh-chinh", "ten": "Tháp đôi Trung tâm hành chính", "tep": "hanh-chinh.bin", "tam": [-178, 890], "R": 125, "xa": 2300, "ct": ["hanh-chinh"], "boQua": ["hanh-chinh"]},
-      {"id": "ga-s2", "ten": "Ga S2", "tep": "ga-s2.bin", "tam": [-391.73, 1608.72], "R": 95, "xa": 2000, "ga": 80},
+      {"id": "ga-s2", "ten": "Ga S2", "tep": "ga-s2.bin", "tam": [-367.14, 1627.02], "R": 95, "xa": 2000, "ga": 80},
       {"id": "nest", "ten": "Midori Park The Nest", "tep": "nest.bin", "tam": [-281.6, -501.6], "R": 95, "xa": 2300, "da": ["the-nest"], "boQua": ["the-nest"]},
       {"id": "glory", "ten": "Midori Park The Glory", "tep": "glory.bin", "tam": [-252.3, -667.2], "R": 105, "xa": 2300, "da": ["the-glory"], "boQua": ["the-glory"]},
       {"id": "ten", "ten": "Midori Park The Ten", "tep": "ten.bin", "tam": [-485.6, -439.1], "R": 120, "xa": 2300, "da": ["the-ten"], "boQua": ["the-ten"]},
@@ -19,26 +19,8 @@
       {"id": "sora", "ten": "SORA gardens I, II, III", "tep": "sora.bin", "tam": [-475, 1925], "R": 185, "xa": 2300, "da": ["sora-1", "sora-2", "sora-3"], "boQua": ["sora-1", "sora-2", "sora-3"]},
       {"id": "sora-sc", "ten": "Trung tâm thương mại SORA gardens SC", "tep": "sora-sc.bin", "tam": [-565, 2160], "R": 130, "xa": 2300, "ct": ["aeon-sora"], "boQua": ["aeon-sora"]},
       {"id": "haruka", "ten": "Midori Park Haruka", "tep": "haruka.bin", "tam": [-534, -640], "R": 175, "xa": 2000, "da": ["haruka"], "boQua": ["haruka"]},
-      {"id": "artisan", "ten": "Artisan Park", "tep": "artisan.bin", "tam": [185, -70], "R": 230, "xa": 2000, "ap": true, "boQua": ["ap-0", "ap-6", "ap-12", "ap-18", "ap-24"]}
-    ]
-  },
-  "vung-thu-thiem": {
-    "cum": [
-      {"id": "emp-lt", "ten": "Empire City: Linden và Tilia", "tep": "emp-lt.bin", "tam": [-382.5, 907.1], "R": 135, "xa": 2600, "da": ["the-empire-city"], "toa": ["Linden 1", "Linden 2", "Linden thấp tầng 1", "Linden thấp tầng 2", "Tilia 1", "Tilia 2", "Tilia thấp tầng 1", "Tilia thấp tầng 2"]},
-      {"id": "emp-cn", "ten": "Empire City: Cove và Narra", "tep": "emp-cn.bin", "tam": [-397.4, 1085.4], "R": 125, "xa": 2600, "da": ["the-empire-city"], "toa": ["Cove 1", "Cove 2", "Narra 1", "Narra 2"]},
-      {"id": "emp-mu", "ten": "Empire City MU5 – MU6", "tep": "emp-mu.bin", "tam": [-256.4, 1014.3], "R": 80, "xa": 2600, "da": ["empire-city-mu5-mu6"]},
-      {"id": "emp-bt", "ten": "Empire City: cụm tháp biểu tượng (minh họa)", "tep": "emp-bt.bin", "tam": [-112.2, 891.1], "R": 130, "xa": 2600, "da": ["the-empire-city"], "toa": ["Empire 88", "Tháp MU2", "Tháp MU3"]},
-      {"id": "tt-meta", "ten": "The Metropole: Galleria, Crest, Mett, Hallmark", "tep": "tt-meta.bin", "tam": [-315.0, -141.0], "R": 121, "xa": 2600, "da": ["metropole-galleria", "metropole-crest", "metropole-mett", "metropole-hallmark"]},
-      {"id": "tt-metb", "ten": "The Metropole: The Opera, OpusK", "tep": "tt-metb.bin", "tam": [-410.8, 24.2], "R": 105, "xa": 2600, "da": ["metropole-opera", "metropole-opusk"]},
-      {"id": "tt-sarene", "ten": "Sala: Sarene và Sadora", "tep": "tt-sarene.bin", "tam": [947.9, 67.4], "R": 152, "xa": 2600, "da": ["sarene-sala", "sala-dai-quang-minh"], "toa": ["a", "b", "c", "d", "Sadora 1", "Sadora 2", "Sadora 3", "Sadora 4"]},
-      {"id": "tt-savila", "ten": "Sala: Savila", "tep": "tt-savila.bin", "tam": [1380.0, 279.6], "R": 90, "xa": 2600, "da": ["savila-sala"]},
-      {"id": "tt-salat", "ten": "Sala: biệt thự và nhà phố phía tây", "tep": "tt-salat.bin", "tam": [750.7, 940.5], "R": 396, "xa": 2600, "da": []},
-      {"id": "tt-salad", "ten": "Sala: Thiso, Sarimi, Sarica, Sarina, nhà phố", "tep": "tt-salad.bin", "tam": [943.0, 695.3], "R": 676, "xa": 2600, "da": ["sala-dai-quang-minh"], "toa": ["Thiso Mall", "Tháp văn phòng", "Sarimi 1", "Sarimi 2", "Sarimi 3", "Sarimi 4", "Sarica 1", "Sarica 2", "Sarica 3", "Sarica 4", "Sarica 5", "Sarina 1", "Sarina 2", "Sarina 3"]},
-      {"id": "tt-suro", "ten": "Suro Collection Saigon", "tep": "tt-suro.bin", "tam": [394.9, -406.3], "R": 60, "xa": 2600, "da": ["suro-collection-saigon"]},
-      {"id": "tt-river", "ten": "The River Thủ Thiêm", "tep": "tt-river.bin", "tam": [307.7, -562.7], "R": 74, "xa": 2600, "da": ["the-river-thu-thiem"]},
-      {"id": "tt-metronas", "ten": "Metronas và The Orbis", "tep": "tt-metronas.bin", "tam": [2678.9, -866.3], "R": 209, "xa": 2600, "da": ["the-orbis"]},
-      {"id": "tt-lotte", "ten": "Lotte Eco Smart City (minh họa)", "tep": "tt-lotte.bin", "tam": [-203.1, 542.2], "R": 178, "xa": 2600, "da": ["eco-smart-city"]},
-      {"id": "tt-sun", "ten": "Sun Thủ Thiêm 2C (minh họa)", "tep": "tt-sun.bin", "tam": [-169.4, 1249.1], "R": 126, "xa": 2600, "da": ["sun-thu-thiem-2c"]}
+      {"id": "artisan", "ten": "Artisan Park", "tep": "artisan.bin", "tam": [185, -70], "R": 230, "xa": 2000, "ap": true, "boQua": ["ap-0", "ap-6", "ap-12", "ap-18", "ap-24"]},
+      {"id": "harmonie", "ten": "The Harmonie", "tep": "harmonie.bin", "tam": [-3319.95, 2969.0], "R": 125, "xa": 2300, "da": ["the-harmonie"], "boQua": ["the-harmonie"]}
     ]
   }
 }

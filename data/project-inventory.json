@@ -178,10 +178,6 @@
     "saBan": "vung-trung-tam",
     "saBanTrang": "index.html#da=suro-collection-saigon"
   },
-  "empire-city-mu5-mu6": {
-    "saBan": "vung-trung-tam",
-    "saBanTrang": "index.html#da=empire-city-mu5-mu6"
-  },
   "the-empire-city": {
     "saBan": "vung-trung-tam",
     "saBanTrang": "index.html#da=the-empire-city"
@@ -626,5 +622,17 @@
     "updatedAt": null,
     "snapshotDate": null,
     "ghiChu": "Sa bàn phân khu Rừng Hồng: đủ 304 lô nhà phố và biệt thự theo mặt bằng của chủ đầu tư. Chưa có giá và tình trạng từng lô nên không thắp sáng."
+  },
+  "the-harmonie": {
+    "saBan": "nam-mekong",
+    "saBanTrang": "nam-mekong.html#da=the-harmonie",
+    "primaryCount": null,
+    "secondaryCount": null,
+    "meanAskingVnd": null,
+    "inventoryUrl": null,
+    "updatedAt": "2026-12-30",
+    "snapshotDate": "2026-12-30",
+    "ghiChu": "Đủ 1.490 căn hộ và 23 shop theo mặt bằng tầng của chủ đầu tư; chưa có giá và tình trạng từng căn.",
+    "nenTang": "tp-moi-binh-duong"
   }
 }

@@ -706,7 +706,8 @@
       "artisan-park",
       "grand-habitat",
       "thanh-pho-moi-binh-duong",
-      "tpm-binh-duong"
+      "tpm-binh-duong",
+      "the-harmonie"
     ],
     "seoTitle": "Thành Phố Mới Bình Dương: Đầu Tư Vùng Lõi KHCN",
     "seoDescription": "Sau 16 năm \"xây nền\", Thành phố mới Bình Dương đổi vai: từ trung tâm hành chính của một tỉnh thành cực sản xuất – khoa học công nghệ.",
@@ -4760,7 +4761,7 @@
     "slug": "eco-smart-city",
     "status": "stub",
     "title": "Lotte Eco Smart City Thủ Thiêm",
-    "subtitle": "Lotte · Khu 2A · Thủ Thiêm",
+    "subtitle": "Ecopark · Xanh · Ven TP.HCM",
     "icon": "♻️",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
@@ -4777,12 +4778,12 @@
     "author": "nguyen-anh-tu",
     "content": "content/articles/eco-smart-city.html",
     "relatedArticles": [],
-    "seoTitle": "Lotte Eco Smart City Thủ Thiêm — Lotte · Khu 2A · Thủ Thiêm",
+    "seoTitle": "Lotte Eco Smart City Thủ Thiêm — Ecopark · Xanh · Ven TP.HCM",
     "seoDescription": "Phân tích chi tiết về dự án ♻️ Eco Smart City đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/eco-smart-city.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "♻️ Eco Smart City Lotte · Khu 2A · Thủ Thiêm ♻️ Eco Smart City — Lotte · Khu 2A · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án ♻️ Eco Smart City đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "♻️ Eco Smart City Ecopark · Xanh · Ven TP.HCM ♻️ Eco Smart City — Ecopark · Xanh · Ven TP.HCM🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án ♻️ Eco Smart City đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "eco_smart"
@@ -4880,57 +4881,35 @@
   {
     "id": "empire_city",
     "slug": "the-empire-city",
-    "status": "published",
+    "status": "stub",
     "title": "Empire City",
-    "subtitle": "14,5 ha ven sông · 11 lô · Phân khu mới đầu 2027",
+    "subtitle": "Mixed-use · Masterplan · Thủ Thiêm",
     "icon": "🏙️",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
       "du-an-chon-loc",
       "vung-loi-thu-thiem",
-      "can-ho"
+      "dang-cap-nhat"
     ],
-    "description": "Empire City Thủ Thiêm 14,5 ha: Linden, Tilia, Cove, Narra và phân khu mới MU5 – MU6, giá chuyển nhượng, chủ đầu tư sau khi Keppel rút vốn.",
-    "thumbnail": "the-empire-city/01",
-    "heroImage": "the-empire-city/01",
+    "description": "Phân tích chi tiết về dự án 🏙️ The Empire City đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-30",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-empire-city.html",
-    "relatedArticles": [
-      "empire-city-mu5-mu6",
-      "keppel-land",
-      "vung-loi-thu-thiem"
-    ],
-    "seoTitle": "Empire City Thủ Thiêm: Phân Khu, Giá, Chủ Đầu Tư 2026",
-    "seoDescription": "Empire City Thủ Thiêm 14,5 ha: Linden, Tilia, Cove, Narra và phân khu mới MU5 – MU6, giá chuyển nhượng, chủ đầu tư sau khi Keppel rút vốn.",
+    "relatedArticles": [],
+    "seoTitle": "The Empire City — Mixed-use · Masterplan · Thủ Thiêm",
+    "seoDescription": "Phân tích chi tiết về dự án 🏙️ The Empire City đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/the-empire-city.jpg",
-    "section": "🏛️ Vùng Thủ Thiêm · Khu phức hợp",
+    "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Empire City Thủ Thiêm Thành phố Đế Vương Linden Tilia Cove Narra MU4 MU5 MU6 MU7 MU8 MU11 Empire 88 tháp 88 tầng The Monarch Skyline Gaw Capital Tiến Phước Trần Thái Keppel Mai Chí Thọ Trần Bạch Đằng An Khánh căn hộ ven sông giá chuyển nhượng",
+    "searchKeywords": "🏙️ The Empire City Mixed-use · Masterplan · Thủ Thiêm 🏙️ The Empire City — Mixed-use · Masterplan · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🏙️ The Empire City đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "empire_city"
-    },
-    "facts": [
-      {
-        "n": "14,5 ha",
-        "l": "ven sông Sài Gòn · 11 lô"
-      },
-      {
-        "n": "1.118",
-        "l": "căn đã bàn giao"
-      },
-      {
-        "n": "278",
-        "l": "căn Narra đang xây"
-      },
-      {
-        "n": "Đầu 2027",
-        "l": "phân khu mới dự kiến ra mắt"
-      }
-    ]
+    }
   },
   {
     "id": "essensia",
@@ -5970,7 +5949,7 @@
     "slug": "the-river-thu-thiem",
     "status": "stub",
     "title": "The River Thủ Thiêm",
-    "subtitle": "City Garden · Waterfront · Thủ Thiêm",
+    "subtitle": "Novaland · Waterfront · Thủ Thiêm",
     "icon": "🌊",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
@@ -5987,12 +5966,12 @@
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-river-thu-thiem.html",
     "relatedArticles": [],
-    "seoTitle": "The River Thủ Thiêm — City Garden · Waterfront · Thủ Thiêm",
+    "seoTitle": "The River Thủ Thiêm — Novaland · Waterfront · Thủ Thiêm",
     "seoDescription": "Phân tích chi tiết về dự án 🌊 The River Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/the-river-thu-thiem.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "🌊 The River Thủ Thiêm City Garden · Waterfront · Thủ Thiêm 🌊 The River Thủ Thiêm — City Garden · Waterfront · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🌊 The River Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
+    "searchKeywords": "🌊 The River Thủ Thiêm Novaland · Waterfront · Thủ Thiêm 🌊 The River Thủ Thiêm — Novaland · Waterfront · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🌊 The River Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "the_river"
@@ -9811,49 +9790,55 @@
     "faqLd": true
   },
   {
-    "id": "empire_city_mu5_mu6",
-    "slug": "empire-city-mu5-mu6",
+    "id": "the_harmonie",
+    "slug": "the-harmonie",
     "status": "published",
-    "title": "Empire City MU5 – MU6",
-    "subtitle": "Hai tháp 33 tầng · Dự kiến ra mắt đầu 2027",
-    "icon": "🌸",
+    "title": "The Harmonie",
+    "subtitle": "Phú Mỹ Hưng · Chánh Hiệp · 1.490 căn hộ",
+    "icon": "🎵",
     "category": "du-an-chon-loc",
-    "parent": "the-empire-city",
+    "parent": "vung-khcn-cao-tpm-binh-duong",
     "tags": [
       "du-an-chon-loc",
-      "vung-loi-thu-thiem",
-      "the-empire-city"
+      "vung-khcn-cao-tpm-binh-duong",
+      "phu-my-hung",
+      "can-ho"
     ],
-    "description": "Phân khu mới MU5 – MU6 của Empire City Thủ Thiêm: hai tháp 33 tầng, 539 căn dự kiến, vị trí, phối cảnh, hiện trạng và điều cần hỏi trước khi giữ chỗ.",
-    "thumbnail": "empire-city-mu5-mu6/01",
-    "heroImage": "empire-city-mu5-mu6/01",
+    "description": "The Harmonie của Phú Mỹ Hưng ở Chánh Hiệp: 1.490 căn hộ, 5 tháp 32–34 tầng, mặt bằng từng tầng, layout 21 mẫu căn và sa bàn 3D chọn căn.",
+    "thumbnail": "the-harmonie/01",
+    "heroImage": "the-harmonie/01",
     "publishedDate": "2026-12-30",
     "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
-    "content": "content/articles/empire-city-mu5-mu6.html",
+    "content": "content/articles/the-harmonie.html",
     "relatedArticles": [
-      "the-empire-city"
+      "thanh-pho-moi-binh-duong",
+      "nam-mekong-grand-plaza",
+      "sycamore"
     ],
-    "seoTitle": "Empire City MU5 – MU6: Phân Khu Mới Tại Thủ Thiêm 2027",
-    "seoDescription": "Phân khu mới MU5 – MU6 của Empire City Thủ Thiêm: hai tháp 33 tầng, 539 căn dự kiến, vị trí, phối cảnh, hiện trạng và điều cần hỏi trước khi giữ chỗ.",
-    "ogImage": "assets/images/og/empire-city-mu5-mu6.jpg",
-    "section": "🏛️ Empire City · Phân khu",
+    "seoTitle": "The Harmonie Phú Mỹ Hưng: Mặt Bằng, Layout, Giá 2026",
+    "seoDescription": "The Harmonie của Phú Mỹ Hưng ở Chánh Hiệp: 1.490 căn hộ, 5 tháp 32–34 tầng, mặt bằng từng tầng, layout 21 mẫu căn và sa bàn 3D chọn căn.",
+    "ogImage": "assets/images/og/the-harmonie.jpg",
+    "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Empire City MU5 MU6 phân khu mới The Monarch Thủ Thiêm hai tháp 33 tầng 539 căn Trần Bạch Đằng cầu Thủ Thiêm Quận 4 Narra Gaw Capital Tiến Phước Trần Thái 2027 giữ chỗ",
+    "searchKeywords": "The Harmonie Hamonie Harmonie Phú Mỹ Hưng Bình Dương Phú Hưng Ruby Chánh Hiệp Thủ Dầu Một DX.065 Võ Văn Kiệt Mỹ Phước Tân Vạn Ivies Camellia Lavender Olive Peony mini garden groundhouse shop 1PN 2PN 3PN mặt bằng layout sa bàn 3D giá bán",
     "legacy": null,
-    "stage": "sap",
     "facts": [
       {
-        "n": "2 tháp",
-        "l": "33 tầng"
+        "n": "1.490",
+        "l": "căn hộ · 23 shop"
       },
       {
-        "n": "539",
-        "l": "căn dự kiến"
+        "n": "5 tháp",
+        "l": "32–34 tầng · 1 hầm"
       },
       {
-        "n": "Đầu 2027",
-        "l": "dự kiến ra mắt"
+        "n": "19.990",
+        "l": "m² đất · mật độ 30%"
+      },
+      {
+        "n": "10/2028",
+        "l": "dự kiến bàn giao"
       }
     ]
   }
