@@ -37,9 +37,26 @@ V3={'A':[m3(*p) for p in((10,597),(10,540),(82,218),(706,218),(706,598),(415,598
 A3='1 200 575 Y14-3 89.9|2 230 250 Z23-3 131.6|3 330 250 Y3-3 101.0|4 412 250 Y5-3 101.1|5 495 250 Y8-3 100.9|6 562 250 X1-3 58.2|7 645 250 Z21-3 142.6|8 645 338 Z9-3 152.4|9 510 338 Z1-3 143.8|10 413 338 Y1-3 106.8|11 350 338 S1-3 51.4|12 287 440 Y13-3 89.9|13 288 540 Z6-3 128.7'
 B3='1 880 540 Z11-3 159.4|2 880 458 X2-3 73.0|3 880 407 S2-3 55.0|4 880 345 Y15-3 114.7|5 905 250 Z10-3 162.2|6 997 250 X1’-3 58.4|7 1060 250 Y6-3 101.1|8 1145 250 Y6-3 101.1|9 1250 250 Z2-3 150.9|10 1355 250 Y7-3 100.4|11 1455 250 Z18-3 142.0|12 1478 340 Z3-3 126.1|13 1478 430 Y10-3 100.4|14 1478 535 Z22-3 140.5|15 1395 535 Z7’-3 153.1|16 1395 420 Y16-3 107.3|17 1330 335 X3-3 59.5|18 965 415 Y17-3 89.7|19 965 535 Z7-3 127.9'
 def tang(id,ten,ds,ng,v,c): P=np.array([p for q in v.values() for p in q]); D.them(id,ten,ds,(*(P.min(0)-1),*(P.max(0)+1)),ng,v,c)
-tang('3','Tầng 3, hồ bơi và vườn',[3],[(sach('3.png'),lambda X,Y:(X/K3+1176,Y/K3+539),None)],V3,{'A':doc(A3,m3),'B':doc(B3,m3)})
+# tang 1, 2: f1.png, f2.png (hai nua chup x2 ghep lai), neo theo bon mep khoi de trung voi tang 3
+def khoi_de():
+    k=1492/760; F1=lambda x,y:(-107.6+(290+x/2-944)*.1440,-50.7+(120+y/2-146)*.1487); F2=lambda x,y:((773+(200+x/k-909.2)*.507-1176)*K3,(349+(440+y/k-458)*.4987-539)*K3)
+    N1=lambda X,Y:(2*((X+107.6)/.1440+944-290),2*((Y+50.7)/.1487+146-120)); N2=lambda X,Y:(k*(((X/K3+1176)-773)/.507+909.2-200),k*(((Y/K3+539)-349)/.4987+458-440)); w2=1492
+    ngoai={'A':[F2(*p) for p in((162,33),(1400,33),(1400,790),(815,790),(815,415),(615,415),(615,550),(532,640),(532,785),(28,785),(28,615),(57,615),(57,472),(86,472),(86,342),(125,342),(125,160),(162,160))],
+           'B':[F2(w2+x,y) for x,y in((130,33),(1462,33),(1462,780),(1147,780),(1147,580),(1120,580),(1120,408),(980,408),(980,672),(450,672),(450,785),(130,785))]}
+    trong={'A':[F1(*p) for p in((160,48),(1312,48),(1312,735),(768,735),(768,600),(600,540),(490,610),(490,735),(35,735),(35,605),(60,605),(60,455),(90,455),(90,335),(118,335),(118,198),(160,198))],
+           'B':[F1(1420+x,y) for x,y in((135,48),(1330,48),(1385,95),(1385,690),(1335,735),(1090,735),(1090,600),(915,600),(860,640),(410,640),(410,735),(135,735))]}
+    d1='''A 1 95 665 SH1 265.6|A 2 105 520 SH2 221.3|A 3 172 392 SH3 222.7|A 4 188 265 SH4 247.6|A 5 245 110 SH5 193.0|A 6 420 110 SH6 232.8|A 7 578 110 SH7 201.2|A 8 845 112 TH1 193.0|A 9 1010 112 TH2 195.2|A 10 1198 112 TH3 266.3|B 1 1675 108 TH4 282.7|B 2 1865 108 TH5 190.0|B 3 2025 108 TH6 194.2|B 4 2165 108 TH7 133.1|B 5 2282 108 TH8 137.7|B 6 2550 100 SH8 153.7|B 7 2712 105 SH9 198.9|B 8 2755 232 SH10 121.2|B 9 2738 325 SH11 156.2|B 10 2738 465 SH12 179.6|B 11 2650 655 SH13 489.9'''
+    d2='''A 1 205 700 SH1|A 2 205 548 SH2|A 3 215 410 SH3|A 4 248 255 SH4|A 5 270 105 SH5|A 6 462 95 SH6|A 7 695 95 SH7|A 8 905 105 TH1|A 9 1075 105 TH2|A 10 1275 105 TH3|B 1 1762 105 TH4|B 2 1970 105 TH5|B 3 2138 105 TH6|B 4 2280 105 TH7|B 5 2400 105 TH8|B 6 2683 100 SH8|B 7 2855 105 SH9|B 8 2885 235 SH10|B 9 2845 350 SH11|B 10 2845 475 SH12|B 11 2790 680 SH13'''
+    def c(t,F):
+        r={'A':{},'B':{}}
+        for l in t.split('|'): a,so,x,y,m,*s=l.split(); r[a][so]=(*F(float(x),float(y)),m,m[:2],None,float(s[0]) if s else None,*(['Diện tích gồm cả hai tầng'] if 0 else [] if s else ['Tầng trên của căn hai tầng, vào từ tầng 1']))
+        return r
+    a1,a2=sach('f1.png'),sach('f2.png')
+    tang('1','Tầng 1, shophouse và townhouse',[1],[(a1,N1,trong['A']),(a1,N1,trong['B'])],trong,c(d1,F1)); tang('2','Tầng 2, tầng trên của shophouse, townhouse',[2],[(a2,N2,ngoai['A']),(a2,N2,ngoai['B'])],ngoai,c(d2,F2))
+khoi_de()
+tang('3','Tầng 3, hồ bơi và vườn',[3],[(sach('3.png'),lambda X,Y:(X/K3+1176,Y/K3+539),list(Polygon(V3[t]).buffer(b,join_style=2).exterior.coords)) for t,b in(('A',2),('B',.4))],V3,{'A':doc(A3,m3),'B':doc(B3,m3)})
 for f in range(4,11):
     xr,xl,yt=MEP[f]; v={'A':vien(A(f)),'B':vien(B(f))}
     tang(str(f),f'Tầng {f}',[f],[(sach(f't{f}l.png'),lambda X,Y:((X+107.58)/M+xr,(Y+50.94)/M+yt),v['A']),(sach(f't{f}r.png'),lambda X,Y:((X+88.8)/M+xl,(Y+50.94)/M+yt),v['B'])],v,{'A':doc(al(f),TL),'B':doc(bl(f),TR)})
-D.luu(toa=['A','B'],tenToa={'A':'Tháp A','B':'Tháp B'},loai={'ST':'Studio','1PN':'1 phòng ngủ','2PN':'2 phòng ngủ','3PN':'3 phòng ngủ','4PN':'4 phòng ngủ','DUP':'Duplex','PH':'Penthouse'},cao={f:round(8.6+3.35*(f-3),2) for f in range(3,11)},maMau='{toa}.{tang2}.{so}',nguon='Số căn, mẫu căn và diện tích thông thủy theo mặt bằng tầng của Becamex Tokyu. Tầng 1 và 2 là 21 căn shophouse, townhouse, chưa dựng.')
+D.luu(toa=['A','B'],tenToa={'A':'Tháp A','B':'Tháp B'},loai={'ST':'Studio','1PN':'1 phòng ngủ','2PN':'2 phòng ngủ','3PN':'3 phòng ngủ','4PN':'4 phòng ngủ','DUP':'Duplex','PH':'Penthouse','SH':'Shophouse','TH':'Townhouse'},cao={1:.1,2:4.3,**{f:round(8.6+3.35*(f-3),2) for f in range(3,11)}},maMau='{toa}.{tang2}.{so}',nguon='Số căn, mẫu căn và diện tích thông thủy theo mặt bằng tầng của Becamex Tokyu. Shophouse, townhouse cao hai tầng, diện tích ghi ở tầng 1 là của cả căn.')
 soat(D,'/tmp/ten.png')

@@ -29,6 +29,6 @@ Chuẩn đầu tiên: Thành phố mới Bình Dương (2.162.0). Nền luôn l�
 Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo tên thư mục sa bàn là chạy.
 
 ## Mặt bằng từng tầng
-- `scripts/mat-bang/chung.py`: lớp `DuAn` ghép ảnh bản vẽ vào hệ mét của dự án, xuất ảnh `.webp` và `<dự án>.json` vào `assets/tools/nam-mekong/tang/`. Mẫu: `sycamore.py` (Hill, Heights, Grand), `collection.py` (đặt bản vẽ từng mẫu căn), `ten.py`, `nest.py`.
+- `scripts/mat-bang/chung.py`: lớp `DuAn` ghép ảnh bản vẽ vào hệ mét của dự án, xuất ảnh `.webp` và `<dự án>.json` vào `assets/tools/nam-mekong/tang/`. Mẫu: `sycamore.py` (Hill, Heights, Grand), `collection.py` (đặt bản vẽ từng mẫu căn), `ten.py`, `nest.py`. `hill24.py` ghép tầng penthouse Orchard Hill II từ bản vẽ từng căn (chạy trước `sycamore.py`).
 - Mỗi tệp khai `cao` (cao độ sàn từng tầng, trùng mô hình), `nhom` (nhóm tầng, ảnh, khung, đường bao, vị trí căn), `maMau`. Sửa cao độ trong `scripts/mo-hinh/` thì sửa `cao` theo.
 - Bản vẽ gốc không để trong kho. Hàm `soat` xuất ảnh chồng mã căn để kiểm bằng mắt trước khi đóng gói.

@@ -2,7 +2,7 @@
   "nguon": "Tâm do chủ website cung cấp, có đối chiếu ảnh vệ tinh. Kích thước tính bằng mét trong hệ tọa độ của georef.json. Khối công trình là mô phỏng, không phải ranh pháp lý.",
   "duAn": [
     {
-      "id": "the-ten", "canBoc": "tang/the-ten.json?v=2.173.0",
+      "id": "the-ten", "canBoc": "tang/the-ten.json?v=2.174.0",
       "ten": "Midori Park The Ten",
       "bai": "midori-the-ten",
       "cdt": "Becamex Tokyu",
@@ -20,7 +20,7 @@
       "nguon": "https://tokyugardencity.com/en/news/becamex-tokyu-mo-dau-nam-moi-voi-le-dong-tho-du-an-midori-park-the-ten-tai-thanh-pho-moi-binh-duong/"
     },
     {
-      "id": "the-nest", "canBoc": "tang/the-nest.json?v=2.173.0",
+      "id": "the-nest", "canBoc": "tang/the-nest.json?v=2.174.0",
       "ten": "Midori Park The Nest",
       "bai": "midori-the-nest",
       "cdt": "Becamex Tokyu",
@@ -139,7 +139,7 @@
       "nguon": "https://www.tokyugardencity.com/area/sora/"
     },
     {
-      "id": "orchard-heights", "canBoc": "tang/orchard-heights.json?v=2.173.0",
+      "id": "orchard-heights", "canBoc": "tang/orchard-heights.json?v=2.174.0",
       "ten": "Sycamore · Orchard Heights",
       "bai": "sycamore",
       "cdt": "CapitaLand Development",
@@ -157,7 +157,7 @@
       "nguon": "https://www.capitaland.com/vn/vi/about-capitaland/newsroom/2026/capitaland-development-khoi-dong-ban-giao-orchard-hill-va-orchard-mansion.html"
     },
     {
-      "id": "orchard-hill", "canBoc": "tang/orchard-hill.json?v=2.173.0",
+      "id": "orchard-hill", "canBoc": "tang/orchard-hill.json?v=2.174.0",
       "ten": "Sycamore · Orchard Hill",
       "bai": "sycamore",
       "cdt": "CapitaLand Development",
@@ -175,7 +175,7 @@
       "nguon": "https://www.capitaland.com/vn/vi/about-capitaland/newsroom/2026/capitaland-development-khoi-dong-ban-giao-orchard-hill-va-orchard-mansion.html"
     },
     {
-      "id": "orchard-grand", "canBoc": "tang/orchard-grand.json?v=2.173.0",
+      "id": "orchard-grand", "canBoc": "tang/orchard-grand.json?v=2.174.0",
       "ten": "Sycamore · Orchard Grand",
       "bai": "sycamore",
       "cdt": "CapitaLand Development",
@@ -450,7 +450,7 @@
       "nguon": "https://www.capitaland.com/vn/vi/about-capitaland/newsroom/2026/capitaland-development-khoi-dong-ban-giao-orchard-hill-va-orchard-mansion.html"
     },
     {
-      "id": "orchard-collection", "canBoc": "tang/orchard-collection.json?v=2.173.0",
+      "id": "orchard-collection", "canBoc": "tang/orchard-collection.json?v=2.174.0",
       "ten": "Sycamore · Orchard Collection",
       "bai": "sycamore",
       "cdt": "CapitaLand Development",

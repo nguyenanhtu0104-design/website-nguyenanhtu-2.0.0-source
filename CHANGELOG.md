@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.174.0 · 30/12/2026 · Thành phố mới Bình Dương: đủ tầng, đủ căn
+
+- **Đủ mọi tầng có căn hộ**, số căn trùng công bố của chủ đầu tư: Orchard Heights 436, Orchard Hill 774, Orchard Collection 1.025, The Ten 300 (The Nest 972, Orchard Grand 517 đã đủ từ trước).
+- **Orchard Heights** dựng lại theo bản vẽ riêng từng nhóm tầng 4–24; bản trước dùng một mặt bằng cho tầng 5–22 nên mã căn tầng lẻ sai.
+- **Orchard Hill** thêm tầng 4, 5, 13, 24; sửa tên mẫu của hai căn 09, 18 tháp I.
+- **Orchard Collection** thêm tầng 1 (61 căn sân vườn, nhà phố). **The Ten** thêm tầng 1, 2 (21 shophouse, townhouse hai tầng).
+
 ## 2.173.0 · 30/12/2026 · Thành phố mới Bình Dương: mặt bằng từng tầng ngay trên sa bàn
 
 - **Mặt bằng từng tầng** cho The Nest, The Ten, Orchard Heights, Orchard Hill, Orchard Grand, Orchard Collection: chọn dự án, chọn tầng, mô hình cắt đúng tầng đó và hiện bản vẽ thật với số từng căn; chạm căn xem loại, diện tích, mẫu căn. Căn The Nest dẫn sang giỏ hàng có giá.
