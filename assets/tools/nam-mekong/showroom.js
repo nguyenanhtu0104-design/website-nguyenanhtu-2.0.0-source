@@ -3886,7 +3886,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     layNM('metro.json'),
     layNM('artisan.json?v=2.175.0'),
     VUNG || DA ? ((VUNG || DA).congTrinh ? fetch((VUNG || DA).congTrinh).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)) : lay('cong-trinh.json?v=2.161.0'),
-    DA ? Promise.resolve(null) : fetch(VUNG ? VUNG.duAn : 'du-an-nen.json?v=2.178.0').then(r => r.ok ? r.json() : null).catch(() => null),
+    DA ? Promise.resolve(null) : fetch(VUNG ? VUNG.duAn : 'du-an-nen.json?v=2.183.0').then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
   if (invData && invData.units) inv = invData;
   if (gref) { GEO = gref; geo.init(gref); }

@@ -24,6 +24,7 @@
      phương thức có bảng giá riêng theo giá niêm yết (pttt[].giaGoi: bang, a, b) (từ 2.147.0, Mizuki Park);
    - thuê dài hạn trước, mua bán sau: đợt không gộp vào mốc bàn giao (khongCap), mốc nhận nhà theo số ngày (nhanNha.ngay), tên riêng cho đặt cọc, đợt, bàn giao (ten),
      ghi chú riêng cho đợt trừ cọc (ghi), phí bảo trì riêng theo phương thức (pttt[].kpbt) (từ 2.154.0, The Berkley);
+   - ngân hàng giải ngân theo lịch cố định nhưng không sớm hơn n ngày từ ngày ký (ngayCo kèm ngay) (từ 2.183.0, The Harmonie);
    - đợt cấp sổ chưa có ngày (chuaNgay): ngày chỉ dùng để xếp thứ tự, hiện "theo thông báo" (từ 2.155.0, Sunwah Pearl). */
 (function (root) {
   'use strict';
@@ -103,7 +104,7 @@
       else if (b.loai === 'hdmb') { hdmb = b.ngayCo ? cap(co(b.ngayCo)) : ngayThu(lan2, b.sau != null ? b.sau : pol.hdmbSau); rows.push({ moc: 'hdmb', ten: b.ten || 'Ký hợp đồng mua bán (HĐMB)', ghi: b.ghi || (lan > 1 ? 'cùng đợt ' + (lan - d0) : 'cùng ngày ký'), ngay: hdmb }); }
       else if (b.loai === 'nganHang') {
         lan++;
-        var ng = b.theo === 'banGiao' ? bg : b.ngayCo ? cap(co(b.ngayCo)) : ngayThu(hdmb || lan2, b.sauHdmb);
+        var ng = b.theo === 'banGiao' ? bg : b.ngayCo ? cap(b.ngay ? [co(b.ngayCo), ngayThu(ky, b.ngay)].sort().pop() : co(b.ngayCo)) : ngayThu(hdmb || lan2, b.sauHdmb);
         var tl = opt.tyLeVay == null ? b.pt : Math.max(0, Math.min(b.pt, opt.tyLeVay));
         var goc = tien(b) / b.pt, vay = lamTron(pol, tl * goc), du = lamTron(pol, b.pt * goc) - vay;
         rows.push({ lan: lan, ten: 'Đợt ' + (lan - d0) + ' · ngân hàng giải ngân', pt: tl, ngay: ng, so: vay, nguon: 'nh', ghi: b.ghi || (b.theo === 'banGiao' ? 'khi bàn giao' : b.ngayCo ? 'theo tiến độ xây dựng' : 'trong ' + b.sauHdmb + ' ngày kể từ ký HĐMB') });

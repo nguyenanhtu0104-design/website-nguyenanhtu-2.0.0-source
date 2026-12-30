@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.183.0 · 30/12/2026 · The Harmonie: chính sách, lịch thanh toán, bàn giao và cao độ theo hồ sơ chủ đầu tư
+
+- **Trang The Harmonie:** thêm lịch thanh toán, vay và chiết khấu, vật liệu bàn giao, 317 chỗ đậu ô tô, tiện ích ba cao độ, 9 ảnh mới từ flyer và brochure.
+- **Bản tính:** chuyển từ nhập tay sang theo chính sách, có lịch 9 kỳ, 8 kỳ (tháp A1, A4) và vay 70%.
+- **Mô hình 3D:** cao độ từng tầng lấy theo bản vẽ mặt đứng (tầng điển hình 3,15 m), thay số ước tính.
+- `ban-tinh.js`: đợt ngân hàng giải ngân có `ngayCo` kèm `ngay` thì không sớm hơn ngày ký.
 ## 2.182.0 · 30/12/2026 · Nền công viên, quảng trường hai bờ sông dựng bằng Blender
 
 - **Sửa lỗi đè lớp:** cỏ, lối đi, quảng trường trước là nhiều mặt chồng nhau cách vài cm. Nay mỗi cụm là một ảnh nền duy nhất nướng bằng Blender, mép cỏ mờ dần vào ảnh vệ tinh.

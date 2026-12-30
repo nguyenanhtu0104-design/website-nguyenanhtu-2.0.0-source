@@ -3070,8 +3070,8 @@
     "note": "Tổng 1.490 căn hộ, chưa kể 23 shop. Diện tích sử dụng: 1 phòng ngủ 39–42 m², 2 phòng ngủ 66–74 m², 3 phòng ngủ 86–89 m².",
     "price": "Chưa có bảng giá từng căn. Giá tham khảo trên thị trường quanh 45–55 triệu đồng/m², tùy tầng, hướng và đợt bán. Khi dùng bản tính, nhập giá theo phiếu của chủ đầu tư.",
     "period": "2026-12-30",
-    "mark": "Chưa có văn bản phương thức thanh toán của chủ đầu tư nên chưa đăng lịch đóng tiền. Bảng tính cho nhập tỷ lệ vay và lãi suất để ước tính vốn.",
-    "mode": "manual",
+    "mark": "Chính sách bán hàng áp dụng từ 14/03/2026. Có lựa chọn vay tối đa 70%, lãi suất 0% đến 05/10/2028. Bản tính cho nhập giá căn để xem số tiền từng kỳ.",
+    "mode": "policy",
     "calculator": "the-harmonie",
     "plan": true,
     "scene": "the-harmonie-sa-ban/index.html",
@@ -3088,7 +3088,22 @@
       "MG": "Mini garden",
       "GH": "Groundhouse",
       "TM": "Shop"
-    }
+    },
+    "payments": [
+      [
+        "Theo tiến độ",
+        20,
+        30,
+        45,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Trước khi nhận nhà",
+      "Nhận nhà",
+      "Khi có sổ"
+    ]
   },
   "the-empire-city": {
     "title": "Số căn hộ theo phân khu",

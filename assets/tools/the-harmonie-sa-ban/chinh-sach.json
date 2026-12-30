@@ -1,1 +1,473 @@
-{"capNhat":"2026-12-30","khu":{}}
+{
+ "capNhat": "2026-12-30",
+ "khu": {
+  "h": {
+   "ten": "The Harmonie",
+   "ma": "Chính sách bán hàng áp dụng từ 14/03/2026",
+   "tu": "2026-03-14",
+   "tieuDe": "THE HARMONIE",
+   "banTinh": "/assets/tools/the-harmonie-bang-tinh/",
+   "nguon": "Chính sách bán hàng dự án Khu căn hộ Phú Hưng (Harmonie) của Công ty TNHH Đầu tư Kinh doanh Ruby, áp dụng từ 14/03/2026 đến khi có chính sách mới. VAT trong phiếu lấy đủ 10%; hợp đồng thấp hơn vì tiền sử dụng đất không chịu VAT. Phiếu giả định ký hợp đồng sau ngày cọc 60 ngày, các kỳ đã qua dồn vào ngày ký. Cách ngân hàng chia 70% theo kỳ là minh họa.",
+   "ghiGia": "Nhập tổng giá đã gồm VAT và phí bảo trì. Chủ đầu tư chưa công bố bảng giá từng căn.",
+   "vatKpbt": 1.12,
+   "vat": 0.1,
+   "kpbt": 0.02,
+   "coc": {
+    "*": 50000000
+   },
+   "hdmbSau": 1,
+   "nhanNha": "2028-10-05",
+   "banGiao": "2028-10-05",
+   "htls": {
+    "tyLeVay": 0.7,
+    "thang": 36,
+    "den": "2028-10-05",
+    "nhieuLan": true
+   },
+   "uuDai": [
+    "Các kỳ đã qua ngày được dồn vào ngày ký hợp đồng. Phiếu giả định ký sau ngày cọc 60 ngày; ngày thật ghi trong bản đặt cọc.",
+    "Vay ngân hàng: tối đa 70%, lãi suất 0% và chưa trả gốc từ khi ký hợp đồng đến 05/10/2028. Chỉ dành cho khách mua trực tiếp chủ đầu tư. Cách chia 70% theo từng kỳ trong phiếu là minh họa.",
+    "Không vay: có chiết khấu riêng, trừ khi nhận nhà. Văn bản không ghi mức, cần hỏi lại.",
+    "Miễn phí quản lý 24 tháng, từ 05/10/2028 đến 04/10/2030, khi đóng tiền và nhận nhà đúng hạn.",
+    "Chiết khấu trong chính sách tính trên giá chưa gồm tiền sử dụng đất, nên số thật thấp hơn một chút so với phiếu."
+   ],
+   "tuyChon": [
+    {
+     "ten": "Tri ân",
+     "muc": [
+      [
+       "Không thuộc diện",
+       0
+      ],
+      [
+       "Đã mua nhà Phú Mỹ Hưng · 1%",
+       0.01
+      ],
+      [
+       "Thường trú hoặc chủ doanh nghiệp tại Bình Dương · 1%",
+       0.01
+      ]
+     ]
+    },
+    {
+     "ten": "Mua nguyên tầng",
+     "muc": [
+      [
+       "Không",
+       0
+      ],
+      [
+       "Từ 1 sàn ở nhóm tầng cao · 1%",
+       0.01
+      ]
+     ]
+    }
+   ],
+   "pttt": [
+    {
+     "id": "tt9",
+     "ten": "Theo tiến độ",
+     "phu": "20% khi ký, 30% chia 9 kỳ mỗi 3 tháng, 45% khi nhận nhà",
+     "ck": [],
+     "tienDo": "tt9",
+     "tom": "20% khi ký · 30% chia 9 kỳ · 45% ngày 05/10/2028 · 5% khi có sổ"
+    },
+    {
+     "id": "nh9",
+     "ten": "Vay ngân hàng 70%",
+     "phu": "Tự có 30%, lãi suất 0% và chưa trả gốc đến 05/10/2028",
+     "ck": [],
+     "tienDo": "nh9",
+     "tom": "20% khi ký · ngân hàng giải ngân 70% · 5% khi nhận nhà · 5% khi có sổ"
+    },
+    {
+     "id": "tt8",
+     "ten": "Theo tiến độ",
+     "phu": "20% khi ký, 30% chia 8 kỳ mỗi 3 tháng, 45% khi nhận nhà",
+     "ck": [],
+     "tienDo": "tt8",
+     "tom": "20% khi ký · 30% chia 8 kỳ · 45% ngày 05/10/2028 · 5% khi có sổ"
+    },
+    {
+     "id": "nh8",
+     "ten": "Vay ngân hàng 70%",
+     "phu": "Tự có 30%, lãi suất 0% và chưa trả gốc đến 05/10/2028",
+     "ck": [],
+     "tienDo": "nh8",
+     "tom": "20% khi ký · ngân hàng giải ngân 70% · 5% khi nhận nhà · 5% khi có sổ"
+    }
+   ],
+   "tienDo": {
+    "tt9": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 4,
+      "truCoc": true,
+      "tenDot": "Đủ 5%",
+      "ghi": "trong 3 ngày, đã gồm tiền cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 60,
+      "tenDot": "Ký HĐMB, đủ 20%"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 57,
+      "ghi": "ngày ký theo bản đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "ngayCo": "2026-07-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "ngayCo": "2026-10-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "ngayCo": "2027-01-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.03,
+      "ngayCo": "2027-04-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.03,
+      "ngayCo": "2027-07-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.03,
+      "ngayCo": "2027-10-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.03,
+      "ngayCo": "2028-01-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.03,
+      "ngayCo": "2028-04-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.03,
+      "ngayCo": "2028-07-05",
+      "ngay": 60
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "nh9": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 4,
+      "truCoc": true,
+      "tenDot": "Đủ 5%",
+      "ghi": "trong 3 ngày, đã gồm tiền cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 60,
+      "tenDot": "Ký HĐMB, đủ 20%"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 57,
+      "ghi": "ngày ký theo bản đặt cọc"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.04,
+      "ngayCo": "2026-07-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.04,
+      "ngayCo": "2026-10-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.04,
+      "ngayCo": "2027-01-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.03,
+      "ngayCo": "2027-04-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.03,
+      "ngayCo": "2027-07-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.03,
+      "ngayCo": "2027-10-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.03,
+      "ngayCo": "2028-01-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.03,
+      "ngayCo": "2028-04-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.03,
+      "ngayCo": "2028-07-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.4,
+      "theo": "banGiao",
+      "ghi": "khi nhận nhà"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "tt8": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 4,
+      "truCoc": true,
+      "tenDot": "Đủ 5%",
+      "ghi": "trong 3 ngày, đã gồm tiền cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 60,
+      "tenDot": "Ký HĐMB, đủ 20%"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 57,
+      "ghi": "ngày ký theo bản đặt cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "ngayCo": "2026-10-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "ngayCo": "2027-01-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "ngayCo": "2027-04-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "ngayCo": "2027-07-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "ngayCo": "2027-10-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.04,
+      "ngayCo": "2028-01-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.03,
+      "ngayCo": "2028-04-05",
+      "ngay": 60
+     },
+     {
+      "loai": "dot",
+      "pt": 0.03,
+      "ngayCo": "2028-07-05",
+      "ngay": 60
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.45,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ],
+    "nh8": [
+     {
+      "loai": "coc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.05,
+      "ngay": 4,
+      "truCoc": true,
+      "tenDot": "Đủ 5%",
+      "ghi": "trong 3 ngày, đã gồm tiền cọc"
+     },
+     {
+      "loai": "dot",
+      "pt": 0.15,
+      "ngay": 60,
+      "tenDot": "Ký HĐMB, đủ 20%"
+     },
+     {
+      "loai": "hdmb",
+      "sau": 57,
+      "ghi": "ngày ký theo bản đặt cọc"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.04,
+      "ngayCo": "2026-10-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.04,
+      "ngayCo": "2027-01-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.04,
+      "ngayCo": "2027-04-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.04,
+      "ngayCo": "2027-07-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.04,
+      "ngayCo": "2027-10-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.04,
+      "ngayCo": "2028-01-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.03,
+      "ngayCo": "2028-04-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.03,
+      "ngayCo": "2028-07-05",
+      "ngay": 60,
+      "ghi": "giải ngân theo kỳ"
+     },
+     {
+      "loai": "nganHang",
+      "pt": 0.4,
+      "theo": "banGiao",
+      "ghi": "khi nhận nhà"
+     },
+     {
+      "loai": "banGiao",
+      "pt": 0.05,
+      "vatThem": 0.05
+     },
+     {
+      "loai": "gcn",
+      "pt": 0.05,
+      "chuaVat": true
+     }
+    ]
+   }
+  }
+ }
+}

@@ -28,7 +28,7 @@ def mang(anh,dk,min_=6,dong=.5,mo=.5,mem=0):
     return O
 C=(-3319.95,W(2969.0)); M=MoHinh(C); caycoi(M); vl=M.vl; rng=np.random.default_rng(11); S=M.p('than')
 XD=vl('xamDam','#7f7c80'); XN=vl('xamNhat','#bfc3c7'); TR=vl('trang','#efefec'); KEM=vl('kem','#d9d2c4'); DEK=vl('deKem','#cfc8ba'); GOL=vl('lamGo','#8d6a4e',7); KINH=vl('kinh','#4c626f',8); KD=vl('kinhDe','#3b5058',1); LAN=vl('lanCan','#3a3d42',1); SAN=vl('sanMai','#bdb8ae'); DA=vl('lat','#cbc6bb',4); DUONG=vl('duong','#55575a'); CO=vl('co','#5f8040',6); HANG=vl('hang','#41602c',6); NUOC=vl('nuoc','#2fa9d6',3); VANG=vl('chay','#d8a21c'); TOI=vl('toi','#34373b'); DO=vl('chuDo','#b3212c'); SHOP=vl('shop','#ffffff',5); CAMD=vl('camDo','#c9562f')
-H=3.3; z4,z5=CAO[4],CAO[5]
+H=3.15; z4,z5=CAO[4],CAO[5]
 o_cua(M,'oC',3.3,H,XD,KINH,TR,.62,.62,H-.5); o_cua(M,'oC2',3.3,H,XD,KINH,TR,.34,.9,H-.6); L=o_ban(M,'oB',3.3,H,XD,KINH,XN,LAN,1.05,None)
 for t,c in(('pT',TR),('pX',XN),('pK',KEM),('pD',XD)): M.p(t).tu((-1.65,-.12,0),(1.65,-.12,0),(1.65,-.12,H),(-1.65,-.12,H),c)
 kh=M.p('khung')                                      # khung trang om nhieu tang tren mat dung (thiet ke CUBIC)
@@ -60,11 +60,11 @@ def dung_thap(t):
             if v=='d': return ['pT','pX','pT','pK','pD','pT','pX'][((F+i*2)//5+i+k)%7]
             return {'n':'pD' if (i+k)%2 else 'oC2','b':'oB','c':'oC'}[v]
         return g
-    thap(M,p,z5,9,H,chon(0),3.3,SAN,None); z14=CAO[14]; zs=CAO[15]
+    thap(M,p,z5,9,H,chon(0),3.3,SAN,None); z14=CAO[14]; zs=CAO[15]; S.vach(p,z5+9*H,z14,XN)
     S.phang(p,z14,SAN); S.khoi(p.buffer(-2.6,join_style=2),z14,zs,TOI); S.vach(p.buffer(.1,join_style=2),z14,z14+1.0,XN); S.vach(p.buffer(.15,join_style=2),zs-.6,zs,XD); rai_cay(M,p.buffer(-.5).difference(p.buffer(-2.2)),46,rng,(1.6,2.7),z14,ten=('buiCay','buiCay','cay2'))
     for A,B,d,a in canh(p,3):
         for k in range(int(d/6)+1): u=min(d,k*6); S.hop(A[0]+math.cos(a)*u+math.sin(a)*-.35*-1*-1,A[1]+math.sin(a)*u+math.cos(a)*.35,z14,.7,.7,zs-z14,XD,a)
-    n=N-14; thap(M,p,zs,n,H,chon(10),3.3,SAN,XD,vien_cao=1.4); zt=zs+n*H; tum(M,p.buffer(-3),zt,XN,.3,4)
+    n=N-14; thap(M,p,zs,n,H,chon(10),3.3,SAN,XD,vien_cao=1.4); zt=zs+n*H+.75; S.vach(p,zs+n*H,zt,XN); S.phang(p,zt,SAN); tum(M,p.buffer(-3),zt,XN,.3,4)
     ng=p.buffer(.35,join_style=2); r=ng.difference(p.buffer(-1.0,join_style=2)); mz=zt+5.2     # khung mai trang
     hm=[]                                                # chi che cac khoi nhoi ra o hai dau nhu phoi canh
     R=p.minimum_rotated_rectangle; e=max(canh(R),key=lambda q:q[2]); ax=np.array([math.cos(e[3]),math.sin(e[3])]); cc=np.array([R.centroid.x,R.centroid.y])

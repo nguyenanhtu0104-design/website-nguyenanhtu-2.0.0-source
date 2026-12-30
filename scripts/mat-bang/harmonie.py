@@ -58,7 +58,8 @@ def vien_t(src,anh,dk,cat=None,mo=.9,dong=1.3):
     a=cv2.imread(os.path.join(src,anh+'.jpg')).astype(int); f=1/(abs(KH[anh][0][0])*K); m=dk(a).astype('uint8'); o=lambda r:np.ones((max(1,round(r*f)),)*2,'uint8'); m=cv2.morphologyEx(np.pad(m,40),cv2.MORPH_CLOSE,o(dong)); m=cv2.morphologyEx(m,cv2.MORPH_OPEN,o(mo))
     from shapely.geometry import Polygon
     c,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); return [Polygon([ve5(anh,q) for q in cv2.approxPolyDP(x,.3*f,True)[:,0,:]-40.]).buffer(0) for x in c if cv2.contourArea(x)>120*f*f]
-CAO={1:.1,2:5.1,3:9.2,4:12.8,**{f:round(16.8+3.3*(f-5)+(.6 if f>14 else 0),2) for f in range(5,36)}}
+# Cao do theo ban ve mat dung cua chu dau tu (57-58): tang 12a cao 3,5 m, tang 14 cao 4,5 m, con lai 3,15 m
+CAO={1:.1,2:4.2,3:8.4,4:12.6,**{f:round(17.1+3.15*(f-5),2) for f in range(5,14)},14:45.8,**{f:round(50.3+3.15*(f-15),2) for f in range(15,36)}}
 if __name__=='__main__':
     from chung import *; S=sys.argv[1]; A=lambda f:Image.open(os.path.join(S,f+'.jpg')).convert('RGB')
     f=lambda n:nguoc(n); V={t:vien_thap(S,t) for t in VT}; ds=lambda p:list(p.exterior.coords)[:-1]

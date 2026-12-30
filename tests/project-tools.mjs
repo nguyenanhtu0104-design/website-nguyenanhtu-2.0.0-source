@@ -49,5 +49,5 @@ for(const [slug,p] of Object.entries(profiles)){
   }
  }
 }
-assert.equal(plans,46);assert.equal(hubs,1);assert.equal(manual,7);
+assert.equal(plans,46);assert.equal(hubs,1);assert.equal(manual,6);
 console.log({plans,hubs,manual,total,schedules});
