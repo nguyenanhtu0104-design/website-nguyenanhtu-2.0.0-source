@@ -4759,51 +4759,35 @@
   {
     "id": "eco_smart",
     "slug": "eco-smart-city",
-    "status": "published",
+    "status": "stub",
     "title": "Lotte Eco Smart City Thủ Thiêm",
-    "subtitle": "Khu 2A · 7,45 ha · Khởi công 23/10/2026",
+    "subtitle": "Lotte · Khu 2A · Thủ Thiêm",
     "icon": "♻️",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
       "du-an-chon-loc",
-      "vung-loi-thu-thiem"
+      "vung-loi-thu-thiem",
+      "dang-cap-nhat"
     ],
-    "description": "Lotte Eco Smart City Thủ Thiêm: tổ hợp 7,45 ha, vốn khoảng 60.000 tỷ đồng, hai lô thương mại khởi công 10/2026 và tình trạng phần căn hộ.",
-    "thumbnail": "eco-smart-city/01",
-    "heroImage": "eco-smart-city/01",
+    "description": "Phân tích chi tiết về dự án ♻️ Eco Smart City đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-30",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/eco-smart-city.html",
-    "relatedArticles": [
-      "the-empire-city"
-    ],
-    "seoTitle": "Lotte Eco Smart City Thủ Thiêm: Tiến Độ Và Thông Tin 2026",
-    "seoDescription": "Lotte Eco Smart City Thủ Thiêm: tổ hợp 7,45 ha, vốn khoảng 60.000 tỷ đồng, hai lô thương mại khởi công 10/2026 và tình trạng phần căn hộ.",
+    "relatedArticles": [],
+    "seoTitle": "Lotte Eco Smart City Thủ Thiêm — Lotte · Khu 2A · Thủ Thiêm",
+    "seoDescription": "Phân tích chi tiết về dự án ♻️ Eco Smart City đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/eco-smart-city.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Lotte Eco Smart City Thủ Thiêm khu 2A Lotte Properties HCMC Phát Đạt PDR 60.000 tỷ căn hộ văn phòng khách sạn thương mại hồ trung tâm metro số 2",
+    "searchKeywords": "♻️ Eco Smart City Lotte · Khu 2A · Thủ Thiêm ♻️ Eco Smart City — Lotte · Khu 2A · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án ♻️ Eco Smart City đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "eco_smart"
-    },
-    "stage": "sap",
-    "facts": [
-      {
-        "n": "7,45 ha",
-        "l": "sáu lô đất khu 2A"
-      },
-      {
-        "n": "10/2026",
-        "l": "khởi công hai lô đầu"
-      },
-      {
-        "n": "Chưa công bố",
-        "l": "giá và mặt bằng căn hộ"
-      }
-    ]
+    }
   },
   {
     "id": "elyse_island",
@@ -5985,51 +5969,35 @@
   {
     "id": "the_river",
     "slug": "the-river-thu-thiem",
-    "status": "published",
+    "status": "stub",
     "title": "The River Thủ Thiêm",
-    "subtitle": "Seine · Thames · Hudson · Lô 3-15 Thủ Thiêm",
+    "subtitle": "City Garden · Waterfront · Thủ Thiêm",
     "icon": "🌊",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
       "du-an-chon-loc",
-      "vung-loi-thu-thiem"
+      "vung-loi-thu-thiem",
+      "dang-cap-nhat"
     ],
-    "description": "The River Thủ Thiêm: 525 căn đã bàn giao cạnh công viên bờ sông, mặt bằng ba tháp Seine, Thames, Hudson, từng loại căn và mức chào bán.",
-    "thumbnail": "the-river-thu-thiem/01",
-    "heroImage": "the-river-thu-thiem/01",
+    "description": "Phân tích chi tiết về dự án 🌊 The River Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-30",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/the-river-thu-thiem.html",
-    "relatedArticles": [
-      "suro-collection-saigon"
-    ],
-    "seoTitle": "The River Thủ Thiêm: Mặt Bằng Ba Tháp Và Giá 2026",
-    "seoDescription": "The River Thủ Thiêm: 525 căn đã bàn giao cạnh công viên bờ sông, mặt bằng ba tháp Seine, Thames, Hudson, từng loại căn và mức chào bán.",
+    "relatedArticles": [],
+    "seoTitle": "The River Thủ Thiêm — City Garden · Waterfront · Thủ Thiêm",
+    "seoDescription": "Phân tích chi tiết về dự án 🌊 The River Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/the-river-thu-thiem.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "The River Thủ Thiêm Refico CII City Garden Seine Thames Hudson lô 3-15 mặt bằng layout 1PN 2PN 3PN 4PN penthouse pool villa thang máy riêng Nguyễn Cơ Thạch",
+    "searchKeywords": "🌊 The River Thủ Thiêm City Garden · Waterfront · Thủ Thiêm 🌊 The River Thủ Thiêm — City Garden · Waterfront · Thủ Thiêm🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án 🌊 The River Thủ Thiêm đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "the_river"
-    },
-    "stage": "da",
-    "facts": [
-      {
-        "n": "525",
-        "l": "căn trong ba tháp"
-      },
-      {
-        "n": "Đã bàn giao",
-        "l": "từ quý 2/2022"
-      },
-      {
-        "n": "57–361",
-        "l": "m² thông thủy"
-      }
-    ]
+    }
   },
   {
     "id": "tt_millenium",
@@ -6067,52 +6035,35 @@
   {
     "id": "tt_zeit",
     "slug": "suro-collection-saigon",
-    "status": "published",
+    "status": "stub",
     "title": "Suro Collection Saigon",
-    "subtitle": "Tên cũ Thu Thiem Zeit River · Lô 3-11 Thủ Thiêm",
+    "subtitle": "Tên cũ Thu Thiem Zeit River · GS E&C · Lô 3-11",
     "icon": "💠",
     "category": "du-an-chon-loc",
     "parent": "vung-loi-thu-thiem",
     "tags": [
       "du-an-chon-loc",
-      "vung-loi-thu-thiem"
+      "vung-loi-thu-thiem",
+      "dang-cap-nhat"
     ],
-    "description": "Suro Collection Saigon, tên cũ Thu Thiem Zeit River: 300 căn đã bàn giao tại Thủ Thiêm, mặt bằng từng loại căn, sa bàn 3D và mức chào bán.",
-    "thumbnail": "suro-collection-saigon/01",
-    "heroImage": "suro-collection-saigon/01",
+    "description": "Phân tích chi tiết về dự án 💠 Suro Collection Saigon (GS E&C, tên cũ Thu Thiem Zeit River) đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "thumbnail": null,
+    "heroImage": null,
     "publishedDate": "2026-09-28",
-    "updatedDate": "2026-12-30",
+    "updatedDate": "2026-09-28",
     "author": "nguyen-anh-tu",
     "content": "content/articles/suro-collection-saigon.html",
-    "relatedArticles": [
-      "the-river-thu-thiem",
-      "gs-e-c"
-    ],
-    "seoTitle": "Suro Collection Saigon (Zeit River): Mặt Bằng Và Giá 2026",
-    "seoDescription": "Suro Collection Saigon, tên cũ Thu Thiem Zeit River: 300 căn đã bàn giao tại Thủ Thiêm, mặt bằng từng loại căn, sa bàn 3D và mức chào bán.",
+    "relatedArticles": [],
+    "seoTitle": "Suro Collection Saigon — GS E&C · Tên cũ Thu Thiem Zeit River",
+    "seoDescription": "Phân tích chi tiết về dự án 💠 Suro Collection Saigon (GS E&C, tên cũ Thu Thiem Zeit River) đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
     "ogImage": "assets/images/og/suro-collection-saigon.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Suro Collection Saigon Thu Thiem Zeit River Zeit GS E&C lô 3-11 Thủ Thiêm Nguyễn Cơ Thạch Trần Bạch Đằng mặt bằng layout 1PN 2PN 3PN 4PN duplex penthouse T1 T2",
+    "searchKeywords": "💠 Suro Collection Saigon GS E&C Tên cũ Thu Thiem Zeit River Lô 3-11 💠 Suro Collection Saigon — GS E&C · Tên cũ Thu Thiem Zeit River🔄 Nội dung đang được cập nhậtPhân tích chi tiết về dự án đang được biên soạn và sẽ có trong phiên bản tiếp theo.Liên hệ để được tư vấn trực tiếp về dự án này: 0978 618 149 — Nguyễn Anh Tú · ERA Vietnam",
     "legacy": {
       "source": "v57",
       "panelId": "tt_zeit"
-    },
-    "stage": "da",
-    "facts": [
-      {
-        "n": "300",
-        "l": "căn, hai tháp và khối đế"
-      },
-      {
-        "n": "Đã bàn giao",
-        "l": "từ quý 2/2024"
-      },
-      {
-        "n": "54–358",
-        "l": "m² thông thủy"
-      }
-    ]
+    }
   },
   {
     "id": "vgp",
@@ -6613,36 +6564,59 @@
   {
     "id": "midori_the_ten",
     "slug": "midori-the-ten",
-    "status": "stub",
-    "title": "Midori The Ten",
-    "subtitle": "Phân khu Midori Park · Giao nhà 2026",
+    "status": "published",
+    "title": "Midori Park The Ten",
+    "subtitle": "Becamex Tokyu · Midori Park · 300 căn",
     "icon": "🔟",
     "category": "du-an-chon-loc",
     "parent": "midori-park",
     "tags": [
       "du-an-chon-loc",
       "vung-khcn-cao-tpm-binh-duong",
-      "dang-cap-nhat"
+      "becamex-tokyu",
+      "can-ho"
     ],
-    "description": "Phân tích chi tiết về dự án Midori The Ten đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
-    "thumbnail": null,
-    "heroImage": null,
+    "description": "Midori Park The Ten của Becamex Tokyu: 300 căn, 2 tháp 10 tầng đã hoàn thành, đủ 134 mẫu layout, mặt bằng từng tầng và sa bàn 3D chọn căn.",
+    "thumbnail": "midori-the-ten/01",
+    "heroImage": "midori-the-ten/01",
     "publishedDate": "2026-10-01",
-    "updatedDate": "2026-10-01",
+    "updatedDate": "2026-12-30",
     "author": "nguyen-anh-tu",
     "content": "content/articles/midori-the-ten.html",
-    "relatedArticles": [],
-    "seoTitle": "Midori The Ten — Phân khu Midori Park · Giao nhà 2026",
-    "seoDescription": "Phân tích chi tiết về dự án Midori The Ten đang được biên soạn và sẽ có trong phiên bản tiếp theo.",
+    "relatedArticles": [
+      "midori-the-nest",
+      "becamex-tokyu",
+      "thanh-pho-moi-binh-duong"
+    ],
+    "seoTitle": "Midori Park The Ten: Giá, Mặt Bằng, 134 Layout 2026",
+    "seoDescription": "Midori Park The Ten của Becamex Tokyu: 300 căn, 2 tháp 10 tầng đã hoàn thành, đủ 134 mẫu layout, mặt bằng từng tầng và sa bàn 3D chọn căn.",
     "ogImage": "assets/images/og/midori-the-ten.jpg",
     "section": "🏛️ Dự Án Chọn Lọc",
     "accent": "#b05040",
-    "searchKeywords": "Midori The Ten Phân khu Midori Park · Giao nhà 2026",
+    "searchKeywords": "Midori Park The Ten The TEN Becamex Tokyu Midori The Ten Lý Thái Tổ Bùi Thị Xuân Phạm Hùng Hòa Phú phường Bình Dương Thành phố mới Thủ Dầu Một studio 1PN 2PN 3PN 4PN duplex penthouse townhouse shophouse onsen hồ bơi 50m giá bán layout mặt bằng sa bàn 3D Tokyu Garden City",
     "legacy": {
       "source": "v64",
       "panelId": "midori_the_ten"
     },
-    "stage": "dang"
+    "stage": "dang",
+    "facts": [
+      {
+        "n": "300",
+        "l": "căn · 134 mẫu mặt bằng"
+      },
+      {
+        "n": "2 tháp",
+        "l": "cao 10 tầng"
+      },
+      {
+        "n": "13.654",
+        "l": "m² đất"
+      },
+      {
+        "n": "10/2026",
+        "l": "bắt đầu đón cư dân"
+      }
+    ]
   },
   {
     "id": "midori_the_nest",
@@ -9861,6 +9835,53 @@
     "faqLd": true
   },
   {
+    "id": "empire_city_mu5_mu6",
+    "slug": "empire-city-mu5-mu6",
+    "status": "published",
+    "title": "Empire City MU5 – MU6",
+    "subtitle": "Hai tháp 33 tầng · Dự kiến ra mắt đầu 2027",
+    "icon": "🌸",
+    "category": "du-an-chon-loc",
+    "parent": "the-empire-city",
+    "tags": [
+      "du-an-chon-loc",
+      "vung-loi-thu-thiem",
+      "the-empire-city"
+    ],
+    "description": "Phân khu mới MU5 – MU6 của Empire City Thủ Thiêm: hai tháp 33 tầng, 539 căn dự kiến, vị trí, phối cảnh, hiện trạng và điều cần hỏi trước khi giữ chỗ.",
+    "thumbnail": "empire-city-mu5-mu6/01",
+    "heroImage": "empire-city-mu5-mu6/01",
+    "publishedDate": "2026-12-30",
+    "updatedDate": "2026-12-30",
+    "author": "nguyen-anh-tu",
+    "content": "content/articles/empire-city-mu5-mu6.html",
+    "relatedArticles": [
+      "the-empire-city"
+    ],
+    "seoTitle": "Empire City MU5 – MU6: Phân Khu Mới Tại Thủ Thiêm 2027",
+    "seoDescription": "Phân khu mới MU5 – MU6 của Empire City Thủ Thiêm: hai tháp 33 tầng, 539 căn dự kiến, vị trí, phối cảnh, hiện trạng và điều cần hỏi trước khi giữ chỗ.",
+    "ogImage": "assets/images/og/empire-city-mu5-mu6.jpg",
+    "section": "🏛️ Empire City · Phân khu",
+    "accent": "#b05040",
+    "searchKeywords": "Empire City MU5 MU6 phân khu mới The Monarch Thủ Thiêm hai tháp 33 tầng 539 căn Trần Bạch Đằng cầu Thủ Thiêm Quận 4 Narra Gaw Capital Tiến Phước Trần Thái 2027 giữ chỗ",
+    "legacy": null,
+    "stage": "sap",
+    "facts": [
+      {
+        "n": "2 tháp",
+        "l": "33 tầng"
+      },
+      {
+        "n": "539",
+        "l": "căn dự kiến"
+      },
+      {
+        "n": "Đầu 2027",
+        "l": "dự kiến ra mắt"
+      }
+    ]
+  },
+  {
     "id": "the_harmonie",
     "slug": "the-harmonie",
     "status": "published",
@@ -9910,53 +9931,6 @@
       {
         "n": "10/2028",
         "l": "dự kiến bàn giao"
-      }
-    ]
-  },
-  {
-    "id": "empire_city_mu5_mu6",
-    "slug": "empire-city-mu5-mu6",
-    "status": "published",
-    "title": "Empire City MU5 – MU6",
-    "subtitle": "Hai tháp 33 tầng · Dự kiến ra mắt đầu 2027",
-    "icon": "🌸",
-    "category": "du-an-chon-loc",
-    "parent": "the-empire-city",
-    "tags": [
-      "du-an-chon-loc",
-      "vung-loi-thu-thiem",
-      "the-empire-city"
-    ],
-    "description": "Phân khu mới MU5 – MU6 của Empire City Thủ Thiêm: hai tháp 33 tầng, 539 căn dự kiến, vị trí, phối cảnh, hiện trạng và điều cần hỏi trước khi giữ chỗ.",
-    "thumbnail": "empire-city-mu5-mu6/01",
-    "heroImage": "empire-city-mu5-mu6/01",
-    "publishedDate": "2026-12-30",
-    "updatedDate": "2026-12-30",
-    "author": "nguyen-anh-tu",
-    "content": "content/articles/empire-city-mu5-mu6.html",
-    "relatedArticles": [
-      "the-empire-city"
-    ],
-    "seoTitle": "Empire City MU5 – MU6: Phân Khu Mới Tại Thủ Thiêm 2027",
-    "seoDescription": "Phân khu mới MU5 – MU6 của Empire City Thủ Thiêm: hai tháp 33 tầng, 539 căn dự kiến, vị trí, phối cảnh, hiện trạng và điều cần hỏi trước khi giữ chỗ.",
-    "ogImage": "assets/images/og/empire-city-mu5-mu6.jpg",
-    "section": "🏛️ Empire City · Phân khu",
-    "accent": "#b05040",
-    "searchKeywords": "Empire City MU5 MU6 phân khu mới The Monarch Thủ Thiêm hai tháp 33 tầng 539 căn Trần Bạch Đằng cầu Thủ Thiêm Quận 4 Narra Gaw Capital Tiến Phước Trần Thái 2027 giữ chỗ",
-    "legacy": null,
-    "stage": "sap",
-    "facts": [
-      {
-        "n": "2 tháp",
-        "l": "33 tầng"
-      },
-      {
-        "n": "539",
-        "l": "căn dự kiến"
-      },
-      {
-        "n": "Đầu 2027",
-        "l": "dự kiến ra mắt"
       }
     ]
   }

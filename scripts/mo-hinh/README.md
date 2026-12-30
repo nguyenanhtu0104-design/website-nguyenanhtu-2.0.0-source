@@ -39,8 +39,8 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 - `tokyu.py`: The Glory, SORA gardens I, II; giữ đường bao tháp (`vien_map`) mà `scripts/mo-hinh/midori.py`, `sora.py` dùng chung, phép khớp ở `tokyu-khop.json`.
 - `thap_tang.py`: chọn lô The Orchard, Orchard Mansion từ `scripts/mo-hinh/sycamore-thap.json` (sinh bằng `scripts/mat-bang/sycamore-thap/`: tach, orch, loai, man, dl). Mô hình: `python3 sycamore.py orchard|mansion tep.bin`.
 
-## 2.177.0
+## 2.178.0
 - `the_harmonie.py`: The Harmonie, đọc đường bao từ `scripts/mat-bang/harmonie.py` (khớp móng 5 tháp trên ảnh vệ tinh, `harmonie-khop.json`). Tường đặc lấy theo nét tường đen trên mặt bằng. Sau đó chạy `harmonie.py`, `layout_harmonie.py`, `da_giac.py the-harmonie`, `harmonie_khai.py`, `harmonie_gio.py`.
 - `tim-metro.py`: đã nắn `metro.json` về dải phân cách Hùng Vương, chỉ chạy một lần. Sau khi đổi ga S2 chạy lại `ga_s2.py` và sửa `tam` cụm `ga-s2`.
 - `scripts/mat-bang/layout_sycamore.py`: layout Orchard Grand, Heights, Hill từ PDF "mặt bằng căn hộ".
-- `scripts/mat-bang/thu-thiem/`: Suro, The River. `dung.py` ghép ảnh chụp bản vẽ (không để trong kho) theo ảnh vệ tinh, xuất ảnh tầng, đa giác từng căn và đường bao tháp.
+- `the_ten.py`: thêm `HIEN` (hiên và hồ bơi 7 penthouse tầng 10, theo mặt bằng tầng 10), mép sàn màu than theo phối cảnh. Dữ liệu căn: `scripts/mat-bang/layout_the_ten.py <pdf> <thư mục ảnh S, X>` rồi `the_ten_gio.py`.

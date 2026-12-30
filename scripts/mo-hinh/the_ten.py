@@ -13,8 +13,7 @@ def dung():
     def don(ps): q=U(ps).buffer(.35,join_style=2).buffer(-.35,join_style=2); return [orient(p) for p in(getattr(q,'geoms',None) or [q]) if p.area>20]
     def toaA(f):
         x0,xl=(498,469) if f<=6 else (530,493) if f<=8 else (569,508); ps=[R(x0,389,791,420),R(x0,419,791,427),R(572,426,791,456),R(541,426,572,532),R(578,471,609,566),R(570,440,580,536),R(xl,528,580,536),R(xl,536,574,566)]
-        if xl<532: ps.append(R(xl,499,532,529))
-        if f>=9: ps[-1]=R(xl,536,574,566)
+        if xl<532 and f<10: ps.append(R(xl,499,532,529))
         if f>=7: return don([U(ps).difference(U([R(645,388,656,396.5),R(684,388,695,396.5)]))])
         if f==3: return don([U(ps).intersection(R(533,380,800,580))])
         return don(ps)
@@ -38,13 +37,16 @@ def dung():
         return c
     def san_dua(P,z,d,mep=.3):
         """san dua rong, mep den, tran op go"""
-        v=P.buffer(d,join_style=2); S.vach(v,z-.05,z+mep-.05,GV); S.phang(v,z-.05,GO,.95); S.phang(v.difference(P.buffer(-.3)),z+mep-.05,SAN)
+        v=P.buffer(d,join_style=2); S.vach(v,z-.05,z+mep-.05,DEN); S.phang(v,z-.05,GO,1); S.phang(v.difference(P.buffer(-.3)),z+mep-.05,SAN)
+    # hien va ho boi rieng cua 7 penthouse tang 10: hien mo duoi mai dua, ho o mep ngoai
+    HIEN=[((772,389,791,420),(781,397,789.5,419)),((541,426,572,440),(543,428,571,436)),((508,536,528,566),(509.5,538,516,565)),((857,389,877,420),(858.5,396,866,418)),((857,542,888,566),(865,556,887,565)),((894,550.5,925,566),(896,556,915,565)),((1101,550.5,1132,566),(1110,556,1131,565))]; hien=U([R(*a) for a,_ in HIEN])
     het=[]
     for toa in(toaA,toaB):
         for f in range(3,11):
             ps=toa(f); tren=U(toa(f+1)) if f<10 else None
             for P in ps:
-                thap(M,P,Z(f),1,H,chon(f),w,SAN); san_dua(P,Z(f)-.2,2.2 if f>3 else .3)
+                for P_ in (don([P.difference(hien.buffer(.2,join_style=2))]) if f==10 else [P]): thap(M,P_,Z(f),1,H,chon(f),w,SAN)
+                san_dua(P,Z(f)-.2,2.2 if f>3 else .3)
                 if tren is not None:
                     b=P.difference(tren.buffer(.6)).buffer(-.5)
                     for q in(getattr(b,'geoms',None) or [b]):
@@ -54,6 +56,9 @@ def dung():
         zt=Z(11)
         for P in toa(10):          # mai hai lop dua rong, tran go, vet den
             san_dua(P,zt-.1,2.0,.35); S.vach(P.buffer(.1,join_style=2),zt+.2,zt+1.35,LED,.8); san_dua(P,zt+1.3,3.0,.4); S.phang(P.buffer(3,join_style=2),zt+1.68,MAI)
+    for a,b in HIEN:
+        q=R(*a); S.phang(q,Z(10)+.12,DA); ho(M,R(*b),Z(10)+.14,TR,NUOC); S.vach(q.buffer(-.12,join_style=2),Z(10)+.12,Z(10)+1.3,LAN)
+        c=list(q.exterior.coords)[:4]; [S.hop(x,y,Z(10),.45,.45,H,GO,g) for x,y in [(x*.96+q.centroid.x*.04,y*.96+q.centroid.y*.04) for x,y in c]]
     for x0,y0,x1,y1 in((573,428,611,454),(545,508,569,528),(890,428,924,446),(1099,428,1134,453),(668,428,678,454)):
         q=R(x0,y0,x1,y1); S.vach(q,Z(11)+1.6,Z(11)+4.4,LAM); S.phang(q,Z(11)+4.4,MAI)
         for A,b,d,a in canh(q): [S.hop(A[0]+math.cos(a)*t,A[1]+math.sin(a)*t,Z(11)+1.6,.12,.25,2.9,GO,a) for t in np.arange(0,d,.55)]

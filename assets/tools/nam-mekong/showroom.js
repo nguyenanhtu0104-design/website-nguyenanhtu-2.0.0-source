@@ -2444,7 +2444,6 @@ function openHash() {
     if(!moDuAn(q.get('da'),q.get('toa'),q.get('can'),q.get('tang'))) selectZone('tatca');
     return;
   }
-  if (region && h.startsWith('vt=')) { const f = vtTim(decodeURIComponent(h.slice(3))); if (f) { vtDung(f.v.da); moTangVung(f.m.tang, f.m.ma); return; } }
   if (region && !['tatca','all'].includes(h) && (h || state.daSel)) { selectZone('tatca'); return; }
   if (h.startsWith('can=')) { if (moCan(decodeURIComponent(h.slice(4)))) return; }
   if (h==='aqua' && window.natProject?.key==='waterpoint') {
@@ -3032,15 +3031,6 @@ let VTB = null;
 const vtTex = { tex: null, key: null, anh: {} };
 const vtBat = () => !!(VTB && state.vt && state.daSel === VTB.da);
 const vtNha = () => !!(VTB && VTB.lo && state.vt && state.vt.nha);   // khu thấp tầng: chọn lô ngay trên nhà 3D, không cắt mô hình
-// Mục tham vấn ở sa bàn vùng (dự án, căn): dựng lại từ dữ liệu, bỏ mã không có thật. Mã căn bóc tầng có dạng vt:<mã>.
-const vungXem = (c) => c.k.startsWith('vt:') ? `<button class="chip" data-vtxem="${esc(c.k.slice(3))}">Xem căn</button>` : region.reopen(c) || '';
-const vtTim = (ma) => { for (const v of Object.values(VTBS)) { const m = vtTach(ma, v); if (m) return { v, m }; } return null; };
-function mucVung(k) {
-  if (typeof k !== 'string' || !k.startsWith('vt:')) return region.entry(k);
-  const f = vtTim(k.slice(3)); if (!f) return null;
-  const c = vtNhomV(f.v, f.m.tang).can[f.m.toa][f.m.so], dt = c.s || c.d;
-  return { k: 'vt:' + f.m.ma, label: `${f.v.d.ten} · ${f.m.ma}`, sub: `${f.v.loai?.[c.t] || c.t}${dt ? ` · ${dt.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m²` : ''}` };
-}
 function vtDung(id) { const v = VTBS[id]; if (v) VTB = v; return v || null; }
 function vtCao(t) { return VTB?.cao?.[t] ?? (t <= 1 ? 0 : daCao(t - 1)); }   // mặt sàn tầng t (m)
 const vtTenTang = (t) => VTB && VTB.tenTang && VTB.tenTang[t] ? `${t} (${VTB.tenTang[t]})` : String(t);
@@ -3327,7 +3317,6 @@ function vtHtml() {
     <button class="lk" data-vtdong="1">Thoát bóc tầng</button></p>
     ${o ? '' : `<p class="mute small">Chạm vào căn trên mặt bằng hoặc chọn số căn bên dưới${nGio ? ' (● đang mở bán)' : ''}.</p>`}${vtTimHtml()}${o ? '' : ds}</div>${o ? vtCardHtml(o) + `<div class="card"><b>Căn khác cùng tầng</b>${ds}</div>` : ''}`;
 }
-document.addEventListener('click', e => { const x = e.target.closest('[data-vtxem]'), f = x && vtTim(x.dataset.vtxem); if (f) { state.phieu = null; vtDung(f.v.da); moTangVung(f.m.tang, f.m.ma); } });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-vttang],[data-vtcan],[data-vtchon],[data-vtdong],[data-vtbuoc],[data-vtnha],[data-vtxem]'); if (!b || !VTB) return;
   if (b.dataset.vtxem) { if (vtBat() && state.vt.sel) vtBayToi(vtTach(state.vt.sel)); $('#stage').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); return; }
@@ -3509,7 +3498,7 @@ function thamVanHtml() {
       return `<div class="tv"><div class="tv-d"><b>${esc(c.label)}</b><span class="mute small">${esc(c.sub || '')}</span></div>
         ${coGia ? `<label class="small">Phương thức<select data-tvpttt="${esc(c.k)}">${BT.ptttHieuLuc(pol, opt.ngayKy).map(x => `<option value="${esc(x.id)}"${p && p.id === x.id ? ' selected' : ''}>${esc(x.ten)} · ${tien(phieuCan(o, x, opt).gia.T)}</option>`).join('')}</select></label>
         <p class="tv-g">Giá cuối <b>${tien(ph.gia.T)}</b>${ph.canDoi.vay ? ` · vốn tự có ${tien(ph.canDoi.tuCo)}` : ''}</p>` : sharedRegion ? '' : '<p class="mute small">Chưa có giá: tư vấn sẽ báo giá và gửi phiếu tính giá.</p>'}
-        <div class="tv-n">${region ? vungXem(c) : ''}${o ? `<button class="chip" data-tvxem="${esc(c.k)}">Xem căn${p ? ' và bản tính' : ''}</button>` : c.k.startsWith('u:') ? `<button class="chip" data-unit="${c.k.slice(2)}">Xem căn</button>` : c.k.startsWith('ap:') ? `<button class="chip" data-apmo="${esc(c.k.slice(3))}">Xem căn và giá</button>` : ''}<button class="x" data-cart="${esc(c.k)}" aria-label="Bỏ ${esc(c.label)}">×</button></div></div>`;
+        <div class="tv-n">${region?.reopen(c) || ''}${o ? `<button class="chip" data-tvxem="${esc(c.k)}">Xem căn${p ? ' và bản tính' : ''}</button>` : c.k.startsWith('u:') ? `<button class="chip" data-unit="${c.k.slice(2)}">Xem căn</button>` : c.k.startsWith('ap:') ? `<button class="chip" data-apmo="${esc(c.k.slice(3))}">Xem căn và giá</button>` : ''}<button class="x" data-cart="${esc(c.k)}" aria-label="Bỏ ${esc(c.label)}">×</button></div></div>`;
     }).join('') + '</div>';
     h += `<label>Tên anh/chị (không bắt buộc)<input id="tvTen" maxlength="60" autocomplete="name" value="${esc(state.tvTen)}"></label>
       <label>Lời nhắn (không bắt buộc)<textarea id="tvNhan" maxlength="300" placeholder="Ví dụ: muốn xem nhà mẫu cuối tuần, cần căn view vòng xoay…">${esc(state.tvNhan)}</textarea></label>
@@ -3526,7 +3515,7 @@ function moPhieu(ma) {
   try { const p = JSON.parse(tuB64url(ma)); if (!p || !Array.isArray(p.ds)) throw 0;
     if(region) {
       if(!p.ds.length || p.ds.length>TOI_DA_THAM_VAN || typeof p.luc!=='string') throw 0;
-      p.ds=p.ds.map(c=>mucVung(c.k));
+      p.ds=p.ds.map(c=>region.entry(c.k));
       if(p.ds.some(c=>!c)) throw 0;
     } else if(p.ds.some(c=>typeof c?.k!=='string'||c.k.startsWith('unit:'))) throw 0;
     state.phieu = p; }
@@ -3536,7 +3525,7 @@ function moPhieu(ma) {
 function phieuVaoHtml() {
   const p = state.phieu;
   if (p.loi) return `<div class="note">Liên kết phiếu tham vấn không đọc được. <button class="lk" data-dongphieu="1">Đóng</button></div>`;
-  if(region) return `<div class="card"><h3>Phiếu ${esc(p.id)}</h3><ol>${p.ds.map(c=>`<li>${esc(dongTomTat(c))} ${vungXem(c)}</li>`).join('')}</ol><button class="chip" data-dongphieu="1">Đóng phiếu</button></div>`;
+  if(region) return `<div class="card"><h3>Phiếu ${esc(p.id)}</h3><ol>${p.ds.map(c=>`<li>${esc(dongTomTat(c))} ${region.reopen(c)}</li>`).join('')}</ol><button class="chip" data-dongphieu="1">Đóng phiếu</button></div>`;
   const opt = { ngayKy: p.ky || BT.homNay(), tyLeVay: p.bt && p.bt.tyLeVay, laiSau: p.bt && p.bt.laiSau, namVay: p.bt && p.bt.namVay };
   return `<div class="card phieuvao"><p class="mute small">Phiếu tham vấn khách gửi qua Zalo</p><h3>${esc(p.id || '')}</h3>
     <p class="mute small">Khách chọn lúc ${esc((p.luc || '').slice(11, 16))} ngày ${ngayVN((p.luc || '').slice(0, 10))} (giờ Việt Nam), ngày ký giả định ${ngayVN(opt.ngayKy)}.</p>
@@ -3883,7 +3872,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
     layNM('metro.json'),
     layNM('artisan.json?v=2.175.0'),
     VUNG || DA ? ((VUNG || DA).congTrinh ? fetch((VUNG || DA).congTrinh).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null)) : lay('cong-trinh.json?v=2.161.0'),
-    DA ? Promise.resolve(null) : fetch(VUNG ? VUNG.duAn : 'du-an-nen.json?v=2.177.0').then(r => r.ok ? r.json() : null).catch(() => null),
+    DA ? Promise.resolve(null) : fetch(VUNG ? VUNG.duAn : 'du-an-nen.json?v=2.178.0').then(r => r.ok ? r.json() : null).catch(() => null),
   ]);
   if (invData && invData.units) inv = invData;
   if (gref) { GEO = gref; geo.init(gref); }
@@ -3910,7 +3899,7 @@ function capNhatNang() { SUN = sunNow(); dirty = true; }
       for(const d of DAN.duAn) if(d.detail) for(const t of d.toa) NHOM['region:'+d.id+':'+t.ten]=group++;
       region=window.createRegionUnits({getYaw:()=>T.yaw,state,gl,canvas,esc,daCua,moDuAn,render,syncHash,fly,toggleCart,
         W,rad,NHOM,drawFloorTexture,tiaMatDat,trongDaGiac,invalidate:()=>{dirty=true;}});
-      state.cart=state.cart.map(c=>mucVung(c.k)).filter(Boolean);
+      state.cart=state.cart.map(c=>region.entry(c.k)).filter(Boolean);
     } else state.cart=[];
     state.hideLabels=false;
     state.base='osm';

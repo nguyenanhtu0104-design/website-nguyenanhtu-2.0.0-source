@@ -1,21 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
-## 2.179.0 · 30/12/2026 · Vùng Thủ Thiêm, đợt 3: ba hồ sơ dự án, chọn căn Suro và The River
-
-- **Bài mới từ trang trống:** Suro Collection Saigon, The River Thủ Thiêm, Lotte Eco Smart City (mục 01, 02, hỏi đáp). Mục 03, SWOT, chấm điểm chờ tác giả.
-- **Chọn từng căn trên sa bàn Thủ Thiêm:** Suro 261 căn hai tháp (tầng 3–31), The River 501 căn ba tháp (tầng 1–17), mỗi căn có hình trên sàn, diện tích, layout. Tổng căn và cơ cấu từng loại khớp số công bố.
-- **Mô hình** Suro, The River dựng lại theo đường bao mặt bằng tầng; sửa tên hai tháp Thames và Hudson bị đổi chỗ.
-- **The OpusK:** khối phía nam 36 tầng, khối phía bắc 28 tầng.
-- **Sala:** Sarimi 12 tầng, Sarica 8, Sarina 10, Sadora 22 và 25, Sofic Tower 20; thêm bảng bốn khu đã bàn giao vào bài Sala.
-- Sa bàn vùng mở lại đúng căn từ liên kết và giữ căn đã chọn để tham vấn.
-- **Khôi phục** dữ liệu Empire City, MU5 – MU6 và mô hình Thủ Thiêm của bản 2.176.0, 2.177.0 bị gói The Harmonie ghi đè; giữ nguyên toàn bộ phần The Harmonie.
-
-## 2.177.0 · 30/12/2026 · Thành phố mới Bình Dương: chuẩn chọn căn chung, thêm The Harmonie, nắn tuyến metro
+## 2.178.0 · 30/12/2026 · Thành phố mới Bình Dương: chuẩn chọn căn chung, thêm The Harmonie, The Ten trọn bộ, nắn tuyến metro
 
 - **Chọn căn trên 3D dùng chung một chuẩn** với Nam Mekong cho Orchard Heights, Hill, Grand, Collection, The Nest, The Ten, The Glory, The Orchard, Mansion: tô và viền đúng hình từng căn, thanh tầng bên phải, thanh "Tầng − + Hiện đủ", ô tìm mã căn, thẻ căn có layout và vị trí trên tầng.
-- **Layout từng mẫu** từ bản vẽ chủ đầu tư cho Orchard Grand, Heights, Hill và The Nest. The Ten, The Glory chưa có bản vẽ riêng từng mẫu.
+- **Layout từng mẫu** từ bản vẽ chủ đầu tư cho Orchard Grand, Heights, Hill, The Nest và The Ten. The Glory chưa có bản vẽ riêng từng mẫu.
+- **The Ten (Becamex Tokyu):** trang hồ sơ mới, đủ 300 căn và 134/134 layout chính thức, mặt bằng, bản tính, Tìm nhà; mô hình thêm hồ bơi riêng của 7 penthouse, mép sàn và mái theo phối cảnh. Tình trạng sửa thành đã hoàn thành 8/2026.
 - **The Harmonie (Phú Mỹ Hưng):** 5 tháp dựng theo mặt bằng tầng, đủ 1.490 căn và 23 shop, 21 layout, trang hồ sơ, mặt bằng, bản tính, Maps, Tìm nhà.
 - **Metro số 1** nằm đúng dải phân cách đường Hùng Vương; trước đây lệch dần, tới Orchard Heights lệch khoảng 45 m. Ga S2 dời theo tuyến.
+- **Ghép lại Thủ Thiêm 2.177.0:** gói đăng 14:38 ngày 30/12 ghi đè các tệp dùng chung, làm mất phần Thủ Thiêm; bản này khôi phục đủ.
 
 ## 2.177.0 · 30/12/2026 · Vùng Thủ Thiêm, đợt 2: đủ các dự án còn lại
 

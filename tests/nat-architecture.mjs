@@ -11,7 +11,7 @@ assert(read('dist/tim-nha/index.html').includes('/assets/tools/vung-thu-thiem/')
 assert.equal(ids.size,duAn.length);
 const {projects}=JSON.parse(read('assets/lead/lead-data.json'));
 const ready=Object.keys(projects).filter(k=>projects[k].ready&&projects[k].region==='thu-thiem');
-assert.deepEqual([...new Set(duAn.filter(d=>d.featured&&d.detail).map(d=>d.bai))].sort(),ready.sort());
+assert.deepEqual([...new Set(duAn.filter(d=>d.featured).map(d=>d.bai))].sort(),[...new Set([...ready,...(JSON.parse(read('assets/tools/vung-thu-thiem/region.json')).noiBat||[]).map(i=>duAn.find(d=>d.id===i).bai)])].sort());
 for(const [id,count] of [['sarene-sala',4],['savila-sala',2]]){
   const d=duAn.find(d=>d.id===id);
   assert.equal(d.toa.length,count);

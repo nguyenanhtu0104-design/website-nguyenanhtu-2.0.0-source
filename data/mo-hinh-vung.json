@@ -34,9 +34,9 @@
       {"id": "tt-sarene", "ten": "Sala: Sarene và Sadora", "tep": "tt-sarene.bin", "tam": [947.9, 67.4], "R": 152, "xa": 2600, "da": ["sarene-sala", "sala-dai-quang-minh"], "toa": ["a", "b", "c", "d", "Sadora 1", "Sadora 2", "Sadora 3", "Sadora 4"]},
       {"id": "tt-savila", "ten": "Sala: Savila", "tep": "tt-savila.bin", "tam": [1380.0, 279.6], "R": 90, "xa": 2600, "da": ["savila-sala"]},
       {"id": "tt-salat", "ten": "Sala: biệt thự và nhà phố phía tây", "tep": "tt-salat.bin", "tam": [750.7, 940.5], "R": 396, "xa": 2600, "da": []},
-      {"id": "tt-salad", "ten": "Sala: Thiso, Sarimi, Sarica, Sarina, nhà phố", "tep": "tt-salad.bin", "tam": [943.0, 695.3], "R": 676, "xa": 2600, "da": ["sala-dai-quang-minh"], "toa": ["Thiso Mall", "Sofic Tower", "Sarimi 1", "Sarimi 2", "Sarimi 3", "Sarimi 4", "Sarica 1", "Sarica 2", "Sarica 3", "Sarica 4", "Sarica 5", "Sarina 1", "Sarina 2", "Sarina 3"]},
-      {"id": "tt-suro", "ten": "Suro Collection Saigon", "tep": "tt-suro.bin", "tam": [396.0, -406.3], "R": 62, "xa": 2600, "da": ["suro-collection-saigon"]},
-      {"id": "tt-river", "ten": "The River Thủ Thiêm", "tep": "tt-river.bin", "tam": [310.0, -564.1], "R": 76, "xa": 2600, "da": ["the-river-thu-thiem"]},
+      {"id": "tt-salad", "ten": "Sala: Thiso, Sarimi, Sarica, Sarina, nhà phố", "tep": "tt-salad.bin", "tam": [943.0, 695.3], "R": 676, "xa": 2600, "da": ["sala-dai-quang-minh"], "toa": ["Thiso Mall", "Tháp văn phòng", "Sarimi 1", "Sarimi 2", "Sarimi 3", "Sarimi 4", "Sarica 1", "Sarica 2", "Sarica 3", "Sarica 4", "Sarica 5", "Sarina 1", "Sarina 2", "Sarina 3"]},
+      {"id": "tt-suro", "ten": "Suro Collection Saigon", "tep": "tt-suro.bin", "tam": [394.9, -406.3], "R": 60, "xa": 2600, "da": ["suro-collection-saigon"]},
+      {"id": "tt-river", "ten": "The River Thủ Thiêm", "tep": "tt-river.bin", "tam": [307.7, -562.7], "R": 74, "xa": 2600, "da": ["the-river-thu-thiem"]},
       {"id": "tt-metronas", "ten": "Metronas và The Orbis", "tep": "tt-metronas.bin", "tam": [2678.9, -866.3], "R": 209, "xa": 2600, "da": ["the-orbis"]},
       {"id": "tt-lotte", "ten": "Lotte Eco Smart City (minh họa)", "tep": "tt-lotte.bin", "tam": [-203.1, 542.2], "R": 178, "xa": 2600, "da": ["eco-smart-city"]},
       {"id": "tt-sun", "ten": "Sun Thủ Thiêm 2C (minh họa)", "tep": "tt-sun.bin", "tam": [-169.4, 1249.1], "R": 126, "xa": 2600, "da": ["sun-thu-thiem-2c"]}
