@@ -1,23 +1,5 @@
 # CHANGELOG — Cẩm Nang BĐS
 
-## 2.177.0 · 30/12/2026 · Maps: hồ sơ phân khu TP.HCM
-
-- **Mục mới "Hồ sơ phân khu đã duyệt"** ở Quy hoạch → TP.HCM, 17 đồ án duyệt từ tháng 06/2025: 4 khu đô thị, 4 khu công nghiệp, 9 phân khu Thủ Đức cũ. Chọn từng đồ án để xem quyết định, diện tích, dân số và địa bàn.
-- Tô theo địa giới phường, xã, chưa phải ranh đồ án. Dữ liệu: `phan-khu-hcm.json`. Mở thẳng bằng `?region=PK`.
-
-## 2.176.0 · 30/12/2026 · Maps: chú giải cho bản vẽ Tây Ninh, thêm 10 hồ sơ quy hoạch
-
-- **Chú giải đọc được** cho cả 6 bản vẽ Tây Ninh. Tờ sử dụng đất tỉnh xếp theo nhóm kèm mã đất (ONT, SKK, CLN…), nhắc đọc theo mã vì nhiều loại chung màu. Tờ Bến Lức kèm diện tích đến 2050 theo bảng trong QĐ 24180.
-- **Tây Ninh thêm 6 hồ sơ:** quy hoạch chung Tân Châu, Dương Minh Châu, Mỹ An, Trảng Bàng; phân khu Hưng Thuận, Khu công nghiệp Tân Lân 3.
-- **Đồng Nai thêm 4 đồ án đã duyệt:** Đại Phước 1, Khu công nghệ số Long Thành, Khu công nghiệp Hàng Gòn, Khu công nghiệp Cẩm Mỹ.
-
-## 2.175.0 · 30/12/2026 · Thành phố mới Bình Dương: chọn từng lô The Orchard, Orchard Mansion; mặt bằng tầng The Glory, SORA gardens I, II
-
-- **The Orchard 368 lô, Orchard Mansion 94 lô:** chạm vào nhà hoặc chọn mã lô để xem mẫu, diện tích đất, diện tích sàn, bản vẽ mẫu. Hai cách xem: Nhà 3D có mã lô, Sơ đồ phân lô.
-- **Dựng lại toàn bộ 462 căn** đúng lô, đúng mẫu nhà, thân nhà theo mặt bằng từng tầng; thêm clubhouse, công viên, hồ bơi của hai khu.
-- **The Glory** đủ 992 căn từ tầng 4 đến tầng 24. Dựng lại hai tháp theo mặt bằng tầng, thêm phòng tập nối tầng 4, vườn nối tầng 22, hồ bơi, sân tennis.
-- **SORA gardens I** tầng 4–24 (405 căn theo bản vẽ, gồm 11 penthouse thông tầng). **SORA gardens II** tầng 4–22 (530 căn); chưa có mặt bằng tầng 23, 24. Tháp dựng lại theo mặt bằng tầng.
-
 ## 2.174.1 · 30/12/2026 · Miễn giới hạn Maps và 3D theo IP của Tú
 
 - IP đặt ở biến `CONG_IP_CHU` trên Cloudflare, không ghi trong kho mã. Mở `/may-cua-toi/` khi đang ở mạng này thì máy được miễn luôn, không cần email.
