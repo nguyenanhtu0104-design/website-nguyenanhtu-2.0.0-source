@@ -3038,6 +3038,58 @@
       "BD": "Biệt thự quảng trường đơn lập"
     }
   },
+  "the-harmonie": {
+    "title": "Số căn hộ theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "1 phòng ngủ",
+        276
+      ],
+      [
+        "2 phòng ngủ",
+        1047
+      ],
+      [
+        "3 phòng ngủ",
+        136
+      ],
+      [
+        "3 phòng ngủ sân vườn",
+        2
+      ],
+      [
+        "Mini garden",
+        26
+      ],
+      [
+        "Groundhouse",
+        3
+      ]
+    ],
+    "note": "Tổng 1.490 căn hộ, chưa kể 23 shop. Diện tích sử dụng: 1 phòng ngủ 39–42 m², 2 phòng ngủ 66–74 m², 3 phòng ngủ 86–89 m².",
+    "price": "Chưa có bảng giá từng căn. Giá tham khảo trên thị trường quanh 45–55 triệu đồng/m², tùy tầng, hướng và đợt bán. Khi dùng bản tính, nhập giá theo phiếu của chủ đầu tư.",
+    "period": "2026-12-30",
+    "mark": "Chưa có văn bản phương thức thanh toán của chủ đầu tư nên chưa đăng lịch đóng tiền. Bảng tính cho nhập tỷ lệ vay và lãi suất để ước tính vốn.",
+    "mode": "manual",
+    "calculator": "the-harmonie",
+    "plan": true,
+    "scene": "the-harmonie-sa-ban/index.html",
+    "stock": "the-harmonie-sa-ban",
+    "stockDate": "2026-12-30",
+    "groupBy": "loai",
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Mẫu căn và layout",
+    "typeNames": {
+      "1BR": "1 phòng ngủ",
+      "2BR": "2 phòng ngủ",
+      "3BR": "3 phòng ngủ",
+      "3BRG": "3 phòng ngủ sân vườn",
+      "MG": "Mini garden",
+      "GH": "Groundhouse",
+      "TM": "Shop"
+    }
+  },
   "the-empire-city": {
     "title": "Số căn hộ theo phân khu",
     "unit": "căn",
@@ -3091,56 +3143,127 @@
     "jump": "ho-so-san-pham",
     "jumpLabel": "Xem phân khu và loại căn"
   },
-  "the-harmonie": {
-    "title": "Số căn hộ theo loại",
+  "suro-collection-saigon": {
+    "title": "Số căn hai tháp theo loại",
     "unit": "căn",
     "rows": [
       [
         "1 phòng ngủ",
-        276
+        31
       ],
       [
         "2 phòng ngủ",
-        1047
+        124
       ],
       [
         "3 phòng ngủ",
-        136
+        60
       ],
       [
-        "3 phòng ngủ sân vườn",
-        2
+        "4 phòng ngủ",
+        28
       ],
       [
-        "Mini garden",
-        26
+        "Duplex",
+        14
       ],
       [
-        "Groundhouse",
-        3
+        "Penthouse",
+        4
       ]
     ],
-    "note": "Tổng 1.490 căn hộ, chưa kể 23 shop. Diện tích sử dụng: 1 phòng ngủ 39–42 m², 2 phòng ngủ 66–74 m², 3 phòng ngủ 86–89 m².",
-    "price": "Chưa có bảng giá từng căn. Giá tham khảo trên thị trường quanh 45–55 triệu đồng/m², tùy tầng, hướng và đợt bán. Khi dùng bản tính, nhập giá theo phiếu của chủ đầu tư.",
+    "note": "Tổng 261 căn trong hai tháp. Khối đế có thêm 39 căn, chưa kèm bản vẽ tầng.",
+    "price": "Mức chủ nhà chào chuyển nhượng cuối năm 2026, không phải giá chủ đầu tư.",
     "period": "2026-12-30",
-    "mark": "Chưa có văn bản phương thức thanh toán của chủ đầu tư nên chưa đăng lịch đóng tiền. Bảng tính cho nhập tỷ lệ vay và lãi suất để ước tính vốn.",
-    "mode": "manual",
-    "calculator": "the-harmonie",
-    "plan": true,
-    "scene": "the-harmonie-sa-ban/index.html",
-    "stock": "the-harmonie-sa-ban",
-    "stockDate": "2026-12-30",
-    "groupBy": "loai",
+    "prices": [
+      [
+        "1 phòng ngủ",
+        12.5,
+        16.5
+      ],
+      [
+        "2 phòng ngủ",
+        18.5,
+        25
+      ],
+      [
+        "3 phòng ngủ",
+        26,
+        36.5
+      ],
+      [
+        "4 phòng ngủ",
+        54,
+        63
+      ]
+    ],
     "jump": "ho-so-san-pham",
-    "jumpLabel": "Mẫu căn và layout",
-    "typeNames": {
-      "1BR": "1 phòng ngủ",
-      "2BR": "2 phòng ngủ",
-      "3BR": "3 phòng ngủ",
-      "3BRG": "3 phòng ngủ sân vườn",
-      "MG": "Mini garden",
-      "GH": "Groundhouse",
-      "TM": "Shop"
-    }
+    "jumpLabel": "Loại căn và mặt bằng",
+    "layoutInline": true,
+    "scene": "vung-thu-thiem/index.html#da=suro-collection-saigon"
+  },
+  "the-river-thu-thiem": {
+    "title": "Số căn theo loại",
+    "unit": "căn",
+    "rows": [
+      [
+        "1 phòng ngủ",
+        100
+      ],
+      [
+        "2 phòng ngủ",
+        177
+      ],
+      [
+        "3 phòng ngủ",
+        180
+      ],
+      [
+        "4 phòng ngủ",
+        44
+      ],
+      [
+        "Penthouse",
+        12
+      ],
+      [
+        "Pool villa",
+        12
+      ]
+    ],
+    "note": "Tổng 525 căn, chưa kể 17 căn thương mại.",
+    "price": "Mức chủ nhà chào chuyển nhượng tháng 9/2026, không phải giá giao dịch. Căn cùng loại chênh nhau theo hướng nhìn và nội thất.",
+    "period": "2026-09-07",
+    "prices": [
+      [
+        "1 phòng ngủ",
+        11,
+        13
+      ],
+      [
+        "2 phòng ngủ",
+        15.5,
+        19.5
+      ],
+      [
+        "3 phòng ngủ",
+        21.5,
+        32
+      ],
+      [
+        "4 phòng ngủ",
+        51.5,
+        55
+      ],
+      [
+        "Penthouse, pool villa",
+        85,
+        160
+      ]
+    ],
+    "jump": "ho-so-san-pham",
+    "jumpLabel": "Loại căn và mặt bằng",
+    "layoutInline": true,
+    "scene": "vung-thu-thiem/index.html#da=the-river-thu-thiem"
   }
 }

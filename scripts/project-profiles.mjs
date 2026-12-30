@@ -39,7 +39,7 @@ ${p.payments?stage(p.payments[0]):''}
 ${extra.length?'<details><summary>So sánh thêm '+extra.length+' phương thức</summary>'+extra.map(stage).join('')+'</details>':''}
 ${p.mark?'<p>'+esc(p.mark)+'</p>':''}
 ${scene&&p.stock?`<details class="hs-select" data-stock="${p.stock}" data-group="${p.group||''}" hidden><summary>Chọn mã căn trên sa bàn</summary><div class="hs-options"><label>Tháp hoặc dãy<select></select></label><label>Mã căn<select></select></label></div><p role="status"></p></details>`:''}
-${(p.plan||p.staticPlan)?'':'<p>Chưa có bộ mặt bằng và bản tính riêng cho dự án này.</p>'}
+${(p.plan||p.staticPlan||p.layoutInline)?'':'<p>Chưa có bộ mặt bằng và bản tính riêng cho dự án này.</p>'}
 <nav class="np-links" aria-label="Công cụ dự án">
 ${link(target,calc?'Bản tính mẫu':'Tính khoản vay chung',calc?'data-hs-calc':'')}
 ${(p.plan||p.staticPlan)?link('/assets/tools/'+(typeof p.staticPlan==='string'?p.staticPlan:slug)+'-mat-bang/','Xem mặt bằng & layout','data-hs-plan'):''}

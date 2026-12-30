@@ -28,8 +28,9 @@ for(const [vung,v] of Object.entries(ds)){
 }
 // Mặt bằng từng tầng: ảnh có thật, mã không trùng, vị trí căn nằm trong đường bao
 let soCan=0; const ma=new Set();
-for(const d of JSON.parse(readFileSync('assets/tools/nam-mekong/du-an-nen.json')).duAn.filter(d=>d.canBoc)){
-  const goc='assets/tools/nam-mekong/', v=JSON.parse(readFileSync(goc+d.canBoc.split('?')[0])); assert.equal(v.da,d.id);
+for(const f of ['nam-mekong/du-an-nen','vung-trung-tam/du-an'])for(const d of JSON.parse(readFileSync('assets/tools/'+f+'.json')).duAn.filter(d=>d.canBoc)){
+  const goc=d.canBoc[0]==='/'?'.':'assets/tools/nam-mekong/', v=JSON.parse(readFileSync(goc+d.canBoc.split('?')[0])); assert.equal(v.da,d.id);
+  if(goc==='.'){let n=0;for(const g of v.nhom)for(const t in g.can)n+=Object.keys(g.can[t]).length*g.tang.length;assert.equal(n,v.tongCan,d.id+' sai tổng căn');}
   const trong=(x,y,P)=>{let o=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [a,b]=P[i],[c,e]=P[j];if((b>y)!==(e>y)&&x<(c-a)*(y-b)/(e-b)+a)o=!o;}return o;};
   for(const m of Object.values(v.mau||{}))assert(readFileSync(goc+m.anh.split('?')[0]).length>1000);
   for(const g of v.nhom){ assert(readFileSync(goc+g.anh.split('?')[0]).length<900*1024,g.anh);

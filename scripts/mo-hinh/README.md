@@ -43,3 +43,4 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 - `the_harmonie.py`: The Harmonie, đọc đường bao từ `scripts/mat-bang/harmonie.py` (khớp móng 5 tháp trên ảnh vệ tinh, `harmonie-khop.json`). Tường đặc lấy theo nét tường đen trên mặt bằng. Sau đó chạy `harmonie.py`, `layout_harmonie.py`, `da_giac.py the-harmonie`, `harmonie_khai.py`, `harmonie_gio.py`.
 - `tim-metro.py`: đã nắn `metro.json` về dải phân cách Hùng Vương, chỉ chạy một lần. Sau khi đổi ga S2 chạy lại `ga_s2.py` và sửa `tam` cụm `ga-s2`.
 - `scripts/mat-bang/layout_sycamore.py`: layout Orchard Grand, Heights, Hill từ PDF "mặt bằng căn hộ".
+- `scripts/mat-bang/thu-thiem/`: Suro, The River. `dung.py` ghép ảnh chụp bản vẽ (không để trong kho) theo ảnh vệ tinh, xuất ảnh tầng, đa giác từng căn và đường bao tháp.

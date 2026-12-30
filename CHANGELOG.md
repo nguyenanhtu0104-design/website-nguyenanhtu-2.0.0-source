@@ -1,14 +1,16 @@
 # CHANGELOG — Cẩm Nang BĐS
 
-## 2.179.0 · 30/12/2026 · Xem Maps và 3D liền mạch hơn
+## 2.179.0 · 30/12/2026 · Vùng Thủ Thiêm, đợt 3: ba hồ sơ dự án, chọn căn Suro và The River
 
-- **Hết lượt:** khách bấm "Nhắn Zalo và xem tiếp" thì trang mở tiếp ngay 60 phút, tổng 15 dự án, đúng chỗ đang xem. Mỗi ngày một lần. Tú vẫn nhận email báo.
-- **Điền form một lần:** những ngày sau khách vào thẳng, nhớ trong 90 ngày. Sửa lỗi hôm sau vẫn báo hết lượt.
-- **Đổi máy:** một số Zalo mở được trên 2 máy mỗi ngày.
-- **Máy của Tú:** nhập số của Tú ở form hoặc vào `/may-cua-toi/`, nhận mã 6 số qua email và nhập ngay tại trang. Máy khác dùng chung mạng với máy đã miễn cũng vào được trong 7 ngày.
-- **Ghép lại** gói Thủ Thiêm (Empire City) và The Harmonie: gói sau đè dữ liệu gói trước nên web không lên được bản mới.
+- **Bài mới từ trang trống:** Suro Collection Saigon, The River Thủ Thiêm, Lotte Eco Smart City (mục 01, 02, hỏi đáp). Mục 03, SWOT, chấm điểm chờ tác giả.
+- **Chọn từng căn trên sa bàn Thủ Thiêm:** Suro 261 căn hai tháp (tầng 3–31), The River 501 căn ba tháp (tầng 1–17), mỗi căn có hình trên sàn, diện tích, layout. Tổng căn và cơ cấu từng loại khớp số công bố.
+- **Mô hình** Suro, The River dựng lại theo đường bao mặt bằng tầng; sửa tên hai tháp Thames và Hudson bị đổi chỗ.
+- **The OpusK:** khối phía nam 36 tầng, khối phía bắc 28 tầng.
+- **Sala:** Sarimi 12 tầng, Sarica 8, Sarina 10, Sadora 22 và 25, Sofic Tower 20; thêm bảng bốn khu đã bàn giao vào bài Sala.
+- Sa bàn vùng mở lại đúng căn từ liên kết và giữ căn đã chọn để tham vấn.
+- **Khôi phục** dữ liệu Empire City, MU5 – MU6 và mô hình Thủ Thiêm của bản 2.176.0, 2.177.0 bị gói The Harmonie ghi đè; giữ nguyên toàn bộ phần The Harmonie.
 
-## 2.178.0 · 30/12/2026 · Thành phố mới Bình Dương: chuẩn chọn căn chung, thêm The Harmonie, nắn tuyến metro
+## 2.177.0 · 30/12/2026 · Thành phố mới Bình Dương: chuẩn chọn căn chung, thêm The Harmonie, nắn tuyến metro
 
 - **Chọn căn trên 3D dùng chung một chuẩn** với Nam Mekong cho Orchard Heights, Hill, Grand, Collection, The Nest, The Ten, The Glory, The Orchard, Mansion: tô và viền đúng hình từng căn, thanh tầng bên phải, thanh "Tầng − + Hiện đủ", ô tìm mã căn, thẻ căn có layout và vị trí trên tầng.
 - **Layout từng mẫu** từ bản vẽ chủ đầu tư cho Orchard Grand, Heights, Hill và The Nest. The Ten, The Glory chưa có bản vẽ riêng từng mẫu.
