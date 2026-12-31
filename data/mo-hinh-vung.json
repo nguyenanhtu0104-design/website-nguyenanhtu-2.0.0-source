@@ -40,7 +40,7 @@
       {"id": "tt-metronas", "ten": "Metronas và The Orbis", "tep": "tt-metronas.bin", "tam": [2670.0, -881.2], "R": 224, "xa": 2600, "da": ["the-orbis"]},
       {"id": "tt-ga", "ten": "Ga Thủ Thiêm và cụm tháp quanh ga (ý tưởng quy hoạch)", "tep": "tt-ga.bin", "tam": [3099.1, -1015.8], "R": 383, "xa": 2600, "da": []},
       {"id": "tt-lotte", "ten": "Lotte Eco Smart City (minh họa)", "tep": "tt-lotte.bin", "tam": [-203.1, 542.2], "R": 178, "xa": 2600, "da": ["eco-smart-city"]},
-      {"id": "tt-sun", "ten": "Sun Thủ Thiêm 2C (minh họa)", "tep": "tt-sun.bin", "tam": [-169.4, 1249.1], "R": 126, "xa": 2600, "da": ["sun-thu-thiem-2c"]},
+      {"id": "tt-sun", "ten": "Khu 2C Thủ Thiêm (minh họa)", "tep": "tt-sun.bin", "tam": [-169.4, 1249.1], "R": 126, "xa": 2600, "da": ["sun-thu-thiem-2c"]},
       {"id": "song-tt1", "ten": "Cầu Thủ Thiêm", "tep": "song-tt1.bin", "tam": [228, -890], "R": 470, "xa": 6500, "nhe": true},
       {"id": "song-bs", "ten": "Cầu Ba Son", "tep": "song-bs.bin", "tam": [-760, -270], "R": 390, "xa": 6500, "nhe": true},
       {"id": "song-db", "ten": "Cầu đi bộ sông Sài Gòn", "tep": "song-db.bin", "tam": [-930, 400], "R": 250, "xa": 6500, "nhe": true},

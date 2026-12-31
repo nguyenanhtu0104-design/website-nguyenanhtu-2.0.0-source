@@ -114,7 +114,7 @@
           else rows.push({ lan: lan, ten: 'Đợt ' + (lan - d0) + ' · vốn tự có bù phần vay còn thiếu', pt: b.pt - tl, ngay: ng, so: du, nguon: 'kh', ptGoc: du / PV });
         }
       }
-      else if (b.loai === 'nhanNha') rows.push({ moc: 'nhanNha', ten: b.ten || 'Nhận nhà sử dụng (Sun Early Key)', ghi: b.ghi || 'cần đã đóng đủ 70% giá trị gồm VAT', ngay: nn });
+      else if (b.loai === 'nhanNha') rows.push({ moc: 'nhanNha', ten: b.ten || 'Nhận nhà sử dụng', ghi: b.ghi || 'cần đã đóng đủ 70% giá trị gồm VAT', ngay: nn });
       else if (b.loai === 'banGiao') {
         lan++; ngayBanGiao = b.theo === 'nhanNha' ? nn : bg;
         rows.push({ lan: lan, ten: b.tenDot || (b.ten ? 'Đợt ' + (lan - d0) + ' · ' + b.ten : 'Đợt ' + (lan - d0) + ' · theo thông báo bàn giao'), pt: b.pt || null, phan: b.phan || (b.pt ? '+ ' : '') + (b.vatThem ? 'VAT phần cấp sổ + ' : '') + '100% kinh phí bảo trì', ngay: ngayBanGiao, so: R(tien(b) + g.K), nguon: 'kh', banGiao: true, ptGoc: b.pt || 0 });

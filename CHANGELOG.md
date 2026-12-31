@@ -1,5 +1,12 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.201.0 · 31/12/2026 · Bỏ chữ "Sun" khỏi các dự án ngoài Blanca City
+
+- **Tú chọn phương án A:** đổi tên hiển thị, giữ nguyên đường dẫn. Khu 2C Thủ Thiêm, Khu đô thị Thanh Đa, Khu đô thị Hiệp Phước, Dự án Nam Sài Gòn (tên tạm).
+- Sửa ở bài, tiêu đề tìm kiếm, ảnh chia sẻ, trang vùng, bản đồ, sa bàn. Bài Khu 2C không còn nêu chủ đầu tư. Bài Tứ giác kinh tế biển bỏ tên tập đoàn ở các dự án vệ tinh.
+- Giữ nguyên nội dung Blanca City và bài nhà phát triển Sun Group.
+- Bỏ chữ "Sun Early Key" lọt vào bản tính dùng chung của Nam Mekong.
+
 ## 2.200.0 · 31/12/2026 · Vinhomes Green Paradise: định vị lại, dựng kiến trúc đợt 1
 
 - **Tú chọn phương án A:** dựng trọn khu theo chuẩn vùng, hai đợt. Gói này là đợt 1.
