@@ -92,3 +92,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.200.0 Green Paradise
 `green_paradise.py het`: cụm `gp-nen`, `gp-vn` (nền ảnh, `gp-vn` thêm đường nét), `gp-cau`, `gp-hat`, `gp-108`, `gp-n0`…`gp-n6` (nhà Vịnh Ngọc). Màu từng mẫu ở `KIEU`. Phép chiếu, lớp mặt nước và đường ở `scripts/mat-bang/green-paradise/`; `buoc/` là các bước tính (chạy trong thư mục tạm: `dv.py`, `chieu.py`, `son.py`, `capnhat.py`). `cum.json` ghi tâm, bán kính cụm, phải khớp `tamLo` trong `data/mo-hinh-vung.json`.
+
+## 2.202.0 Green Paradise đợt 2
+`green_paradise_2.py` (được `green_paradise.py` nạp): nền `gp-vw`, `gp-vt`, `gp-tt`, `gp-dao`, `gp-mui` (ảnh + đường nét); `gp-t0`…`t5` nhà Vịnh Tiên (`KT` là màu từng mẫu, `loMau: haven-bay`); `gp-m0`…`m17` khối nhà minh họa; `gp-vui`, `gp-golf`, `gp-kst`, `gp-ttam`, `gp-vmec`, `gp-qtl`, `gp-ritz`, `gp-ic`. Mốc đọc trên bản A0 ở `moc-a0.json`, lớp nền ở `lop-*.npz`, dãy nhà minh họa ở `nha-minh-hoa.json`. Thứ tự tính trong `buoc/`: loA, loD, ocr, ocr2, ma, chot (lô có mã); lop2, lop3, lop4 (lớp nền); nha, moc, cau, son2, son.

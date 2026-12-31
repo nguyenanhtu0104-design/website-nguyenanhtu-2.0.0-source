@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.202.0 · 31/12/2026 · Vinhomes Green Paradise đợt 2: Vịnh Tiên, VinWonders, sân golf, khách sạn, hai đảo
+
+- **Vịnh Tiên (The Haven Bay):** tách lại lô từ mặt bằng khu A mới cập nhật do Tú gửi: 3.161 lô (trước 2.775), 2.866 lô có mã (trước 1.834). Nhà dựng theo bốn kiểu trong phối cảnh mẫu: cổ điển có mái, cổ điển không mái, tân cổ điển, Nhật Bản. 188 mã suy theo thứ tự dãy, có ghi trên thẻ lô. Sửa hai nhóm mã sai: TĐ47 thành VT47, VT141 thành VT41.
+- **Nền vẽ lại theo tổng mặt bằng khổ A0 (10/2025):** sân golf (đường bóng, green, hố cát, hồ, cây), VinWonders, đường và ô phố Đảo Mặt Trời, Mũi Danh Vọng, khu trung tâm; năm ô nền chi tiết chỉ tải khi lại gần.
+- **Khối minh họa theo phối cảnh chủ đầu tư:** VinWonders, Vinpearl Themed Hotel, khách sạn 9 và 25 tầng, chuỗi khách sạn mini, văn phòng 15 tầng, Vinmec, Vincom Center Luxury, Welcome Park, quảng trường lễ hội biển, nhà câu lạc bộ golf.
+- **Đảo Mặt Trời, Mũi Danh Vọng, dải biển:** 8.041 khối nhà minh họa xếp theo dãy lô trên tổng mặt bằng, không gắn mã. Cầu đặt lại đúng tim đường.
+- `showroom.js`: lô chưa có mã cũng nhường chỗ cho nhà chi tiết khi lại gần (`lo0`).
+
 ## 2.201.0 · 31/12/2026 · Bỏ chữ "Sun" khỏi các dự án ngoài Blanca City
 
 - **Tú chọn phương án A:** đổi tên hiển thị, giữ nguyên đường dẫn. Khu 2C Thủ Thiêm, Khu đô thị Thanh Đa, Khu đô thị Hiệp Phước, Dự án Nam Sài Gòn (tên tạm).

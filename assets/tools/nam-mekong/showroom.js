@@ -141,13 +141,13 @@ function dungThap() {
         if (loai && DA && DA.loMinhHoa) {   // lô minh hoạ theo tổng mặt bằng, chưa có bảng hàng (từ 2.78.0)
           const L = DA.loMinhHoa[loai] || {}, col = L.mau || k.col, name = ma ? `${ma} · ${L.ten || 'Lô thấp tầng'}` : `${k.ten} · ${L.ten || 'Lô thấp tầng'} · minh hoạ`;
           // lô có mã căn (từ 2.86.0): chạm vào là mở thẻ lô, mẫu thiết kế; chưa có bảng hàng
-          const loMH = ma ? { ma, dt: ten, loai, lh, suy, khu: k.zone, x, y, w, h } : undefined;
+          const loMH = ma ? { ma, dt: ten, loai, lh, suy, khu: k.zone, x, y, w, h } : undefined, lo0 = ma ? undefined : { khu: k.zone, x, y };   // lô không mã: vẫn nhường chỗ cho nhà chi tiết
           if (loMH) {
             if (!LO_MA.has(ma)) LO_MA.set(ma, []);
             LO_MA.get(ma).push(loMH);
           }
-          t.push({ x, y, w, h, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col, mau: 1, name, loMH, design: !suy && loai });
-          caps.push({ x, y, w: w * .9, h: h * .9, rot: rad(g), z0: zt, z: zt + donVi(1), khoi: k.zone, zone: k.zone, col: col.map(v => v * .8), mau: 1, name, loMH });
+          t.push({ x, y, w, h, rot: rad(g), z0, z: zt, khoi: k.zone, zone: k.zone, col, mau: 1, name, loMH, lo0, design: !suy && loai });
+          caps.push({ x, y, w: w * .9, h: h * .9, rot: rad(g), z0: zt, z: zt + donVi(1), khoi: k.zone, zone: k.zone, col: col.map(v => v * .8), mau: 1, name, loMH, lo0 });
           continue;
         }
         if (ma) {   // lô thấp tầng: chạm vào là mở thẻ căn
@@ -994,7 +994,7 @@ let moHinh = null, moHinhDang = [], moHinhKhoa = '';
 const moHinhThay = (c, t) => c.zone?.includes(t.zone) && !t.can && !t.loMH && !t.dau ||
   c.lo && t.lo && !t.dau && c.zone?.includes(t.zone) ||
   c.keo && DA?.loMinhHoa && t.zone !== 'congtrinh' && t.zone !== 'metro' && xaMai() ||
-  c.loMau && t.loMH && t.zone === c.loMau && t.loMH !== state.loSel && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.R + 4 && cumLo(t.loMH) === c.id ||
+  c.loMau && (t.loMH || t.lo0) && t.zone === c.loMau && !(t.loMH && t.loMH === state.loSel) && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.R + 4 && cumLo(t.loMH || t.lo0) === c.id ||
   t.ct && c.ct?.includes(t.ct) || t.da && c.da?.includes(t.da) && (!c.toa || c.toa.includes(t.toa)) ||
   c.ap && t.ap && !(t.dau || t.z0 > 0 && t.ap === state.apMa) ||   // Artisan: giữ dấu màu của lô còn trong quỹ và mái lô đang chọn
   c.ga && t.zone === 'metro' && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.ga;

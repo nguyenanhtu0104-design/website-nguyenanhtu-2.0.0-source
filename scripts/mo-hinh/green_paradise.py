@@ -1,4 +1,4 @@
-"""Vinhomes Green Paradise, dot 1 (31/12/2026): nen toan khu, 4.473 nha Vinh Ngoc, nha hat, thap 108, ben du thuyen, cau.
+"""Vinhomes Green Paradise, dot 1 (31/12/2026; dot 2 o green_paradise_2.py): nen toan khu, 4.473 nha Vinh Ngoc, nha hat, thap 108, ben du thuyen, cau.
 Vi tri: xem scripts/mat-bang/green-paradise (phep chieu theo de bao tren anh Esri). Nen ve bang son.py.
 Cach dung: python3 green_paradise.py <cum,...|het> [thu muc ra]"""
 from old_money import *
@@ -172,9 +172,9 @@ def cau():
     from PIL import Image
     M,T,S,rng=mo((700,-200),.12); rng=rngs(9); TR=T['TRANG']
     f=lambda x,y:None
-    z=np.load(MB_+'dinh-vi.npz')['S9']; p9=lambda x,y:(z[0]*x+z[1]*y+z[2],z[1]*x-z[0]*y+z[3])
-    for (a,b,w,h) in(((1262,446),(1356,533),50,11),((685,738),(709,816),30,8),((1525,489),(1513,516),44,9),((739,908),(757,908),36,8),((1312,703),(1340,690),36,8),((948,800),(950,820),20,6),((1118,715),(1127,740),20,6)):
-        A,B=np.array(p9(*a)),np.array(p9(*b)); n=max(8,int(np.hypot(*(B-A))/18)); t=np.linspace(0,1,n); Q=np.c_[A+(B-A)*t[:,None],h*np.clip(np.sin(t*math.pi)*1.6,0,1)+.6]; dam(S,Q,-w/2,w/2,1.6,M.vl('nhuaCau','#85878a'),TR); [lan_can(S,Q,o,T['LAN']) for o in(-w/2,w/2)]; [S.hop(q[0],q[1],-1,2.2,w*.8,q[2],T['BT'],math.atan2(B[1]-A[1],B[0]-A[0])) for q in Q[2:-2:2]]
+    for a,b,w,l in json.load(open(MB_+'moc-a0.json'))['cau']:      # tim, be rong cau do tren tong mat bang A0
+        h=min(11,4+l/70); w=min(w,44)
+        A,B=np.array(a),np.array(b); n=max(8,int(np.hypot(*(B-A))/18)); t=np.linspace(0,1,n); Q=np.c_[A+(B-A)*t[:,None],h*np.clip(np.sin(t*math.pi)*1.6,0,1)+.6]; dam(S,Q,-w/2,w/2,1.6,M.vl('nhuaCau','#85878a'),TR); [lan_can(S,Q,o,T['LAN']) for o in(-w/2,w/2)]; [S.hop(q[0],q[1],-1,2.2,w*.8,q[2],T['BT'],math.atan2(B[1]-A[1],B[0]-A[0])) for q in Q[2:-2:2]]
         dam(S,np.c_[Q[:,:2],Q[:,2]+.06],-1.5,1.5,.05,T['CO'],T['CO'])
     return M,None
 def gon(M):
@@ -186,7 +186,8 @@ def gon(M):
 KH=json.load(open(MB_+'khung.json'))
 CUMG=dict(nen=(lambda:nen_('gp-nen',KH['nen']),'gp-nen'),vn=(nen_vn,'gp-vn'),hat=(nha_hat,'gp-hat'),t108=(thap108,'gp-108'),cau=(cau,'gp-cau'),**{f'n{i}':((lambda i:lambda:nha_vn(i))(i),f'gp-n{i}') for i in range(7)})
 if __name__=='__main__':
+    import green_paradise_2; CUMG.update(green_paradise_2.CUM2)      # dot 2
     ra=sys.argv[2] if len(sys.argv)>2 else '../../assets/tools/shared/mo-hinh'; tt=json.load(open(MB_+'cum.json')) if os.path.exists(MB_+'cum.json') else {}
     for k in(CUMG if sys.argv[1]=='het' else sys.argv[1].split(',')):
-        M,q=CUMG[k][0](); t=CUMG[k][1]; gon(M); M.xuat(f'{ra}/{t}.bin',f'{t}.webp' if k in('nen','vn') else None)
+        M,q=CUMG[k][0](); t=CUMG[k][1]; gon(M); M.xuat(f'{ra}/{t}.bin',f'{t}.webp' if k in('nen','vn','vw','vt','tt','dao','mui') else None)
         if q: tt[t]=[round(float(M.tam[0]),1),round(float(M.tam[1]),1),round(float(q[1])),float(q[2][0]),float(q[2][1])]; json.dump(tt,open(MB_+'cum.json','w'))

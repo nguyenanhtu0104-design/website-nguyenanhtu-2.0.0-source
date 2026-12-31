@@ -64,6 +64,7 @@ al=np.zeros((H,W),np.float32); al[trong]=1; al[cat]=1;
 ngoai=cv2.distanceTransform((al>0).astype(np.uint8),cv2.DIST_L2,5)*m; al=np.clip(ngoai/14,0,1)
 
 del b,hs,hh,ss,vv,a9,N,xanh,xn,golf,vui,qt,D,De,t_
+_z=np.load('a0_2m.npz'); _a=_z['a'].astype(np.float32)/255; _v=np.zeros((H,W),np.uint8); cv2.fillPoly(_v,[toP([(720,1250),(720,2600),(900,4000),(5600,4000),(5600,480),(3600,560),(1500,700),(720,1150)])],1); _a*=1-cv2.GaussianBlur(_v.astype(np.float32),(0,0),6); _a=_a[...,None]; o=o*(1-_a)+_z['o'].astype(np.float32)*_a; o=o.astype(np.float32); del _a,_v
 # ---- Vinh Ngoc chi tiet 1 m/px
 z=np.load('nb.npz'); L,nb,pk,lo=z['L'],z['nuoc'],z['park'],z['lo']>0; BX0,BY0,BX1,BY1=700,150,3700,3500; h_,w_=L.shape
 tb=np.zeros((h_,w_),np.uint8); cv2.fillPoly(tb,[toP(RN,1,BX0,BY1)],1); tb=tb>0
@@ -109,7 +110,7 @@ KM=json.load(open('mau.json')) if os.path.exists('mau.json') else {}
 mbx=json.load(open('mb.json'))
 def mai(img,x0,y1,mm,ss):
     im_=np.zeros((*img.shape[:2],3),np.uint8); a_=np.zeros(img.shape[:2],np.uint8)
-    for kk in('green-bay','haven-bay'):
+    for kk in('green-bay',):
         for q_,hh_ in enumerate(mbx[kk]['hop']):
             w0,d0=hh_[2],hh_[3]; k_=(1.,.74) if min(w0,d0)<=6.6 else (.8,.6); kw,kd=k_ if w0<d0 else k_[::-1]; t=math.radians(hh_[4]); Xq,Yq=hh_[0],540-hh_[1]
             Pq=[(Xq+u*w0*kw/2*math.cos(t)-v*d0*kd/2*math.sin(t),Yq+u*w0*kw/2*math.sin(t)+v*d0*kd/2*math.cos(t)) for u,v in((-1,-1),(1,-1),(1,1),(-1,1))]
@@ -117,6 +118,7 @@ def mai(img,x0,y1,mm,ss):
             cv2.fillPoly(im_,[Pq],tuple(int(min(255,z_*j)) for z_ in c_),cv2.LINE_AA,3); cv2.fillPoly(a_,[Pq],255,cv2.LINE_AA,3)
     A_=(a_.astype(np.float32)/255)[...,None]*np.float32(ss); return (img*(1-A_)+im_*A_).astype(np.float32)
 o_=mai(o,X0,Y1,m,1.)
+import son2; o_=son2.mai(o_,X0,Y1,m).astype(np.float32)
 o9=cv2.warpAffine(o,np.float32([[m,0,X0-BX0],[0,m,BY1-Y1]]),(w_,h_),flags=cv2.INTER_LINEAR); pf=p*(ga*g)[...,None]+o9*(1-(ga*g)[...,None])
 cv2.imwrite('vn.png',pf[...,::-1].clip(0,255).astype(np.uint8))
 
