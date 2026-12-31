@@ -1,5 +1,21 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.200.0 · 31/12/2026 · Vinhomes Green Paradise: định vị lại, dựng kiến trúc đợt 1
+
+- **Tú chọn phương án A:** dựng trọn khu theo chuẩn vùng, hai đợt. Gói này là đợt 1.
+- **Định vị lại toàn dự án** theo đại lộ ven biển và đê bao thấy trên ảnh Esri. Bản cũ gán nhầm ghim trên đại lộ thành nút giao đi thị trấn Cần Thạnh, nên Vịnh Ngọc bị bóp khoảng 13% chiều đông tây và lệch vài trăm mét. Nay một phép đồng dạng khớp cả khu; tỷ lệ kiểm lại bằng diện tích ghi trên từng thửa.
+- **Nền toàn khu:** biển hồ, kênh, bãi cát ra tới chân đê, đường, công viên, sân golf, dải cây. Nhìn cả khu thấy mái nhà vẽ sẵn, lại gần thấy khối màu theo mẫu, dưới 2,3 km thấy kiến trúc.
+- **Vịnh Ngọc:** 4.473 nhà theo 16 kiểu màu, ba loại liền kề, song lập, đơn lập; mặt tiền quay ra đường. Mã lô, thẻ mẫu, tìm mã giữ nguyên.
+- **Thêm:** Nhà hát Sóng Xanh, tháp 108 tầng và cụm căn hộ, Landmark Harbour, bảy cầu. Đều ghi khối minh họa.
+- `mo-hinh.js`, `showroom.js`: nền nhiều lớp (`keo`), lô có mã được thay bằng nhà chi tiết (`loMau`, `tamLo`).
+
+## 2.199.0 · 31/12/2026 · Vinhomes Central Park và Landmark 81 trong vùng Thủ Thiêm
+
+- **Landmark 81** dựng theo từng ống: 36 ống vuông 9 m, mỗi ống dừng ở đúng tầng theo mặt bằng tầng 6 đến 43; có khe giữa ống, tầng kỹ thuật, vườn trên các bậc, hồ bơi tầng 47, khối đế thương mại, đỉnh giàn thép tới 461,2 m. Cao độ các ống từ tầng 47 trở lên đo trên ảnh.
+- **17 tòa còn lại** (Landmark 1 đến 6 và Plus, Central 1 đến 3, Park 1 đến 7) dựng nhẹ: chân đo trên ảnh vệ tinh, chiều cao theo bảng công bố; Park 1 ước tính theo hình.
+- Khu biệt thự, Vinmec, Vinschool, cây và dừa công viên, vòm kính, bến thuyền, hai cầu bộ hành.
+- Thêm hai mục "Landmark 81" và "Vinhomes Central Park" trong vùng; chưa có bài Cẩm nang.
+
 ## 2.198.0 · 31/12/2026 · One Central Saigon dựng lại, thêm cầu Thủ Thiêm 3
 
 - **One Central Saigon:** hình khối theo mặt cắt và phối cảnh 2026. Khối đế cao 55 m (trước 35 m); tháp Tây 235 m, có vai thấp 136 m phía Calmette; tháp Đông 225 m (trước 217 m), phần trên đua ra 9 m; hai hộp kính vàng, hộp kính mặt tiền, mái đón sảnh. Sa bàn riêng `one-central-sa-ban` dùng cùng mô hình thay khối trắng. Thay ảnh bài và ảnh bìa.

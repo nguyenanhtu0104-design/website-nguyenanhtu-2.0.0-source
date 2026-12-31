@@ -993,14 +993,22 @@ function inCart(k) { return state.cart.some(c => c.k === k); }
 let moHinh = null, moHinhDang = [], moHinhKhoa = '';
 const moHinhThay = (c, t) => c.zone?.includes(t.zone) && !t.can && !t.loMH && !t.dau ||
   c.lo && t.lo && !t.dau && c.zone?.includes(t.zone) ||
+  c.keo && DA?.loMinhHoa && t.zone !== 'congtrinh' && t.zone !== 'metro' && xaMai() ||
+  c.loMau && t.loMH && t.zone === c.loMau && t.loMH !== state.loSel && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.R + 4 && cumLo(t.loMH) === c.id ||
   t.ct && c.ct?.includes(t.ct) || t.da && c.da?.includes(t.da) && (!c.toa || c.toa.includes(t.toa)) ||
   c.ap && t.ap && !(t.dau || t.z0 > 0 && t.ap === state.apMa) ||   // Artisan: giữ dấu màu của lô còn trong quỹ và mái lô đang chọn
   c.ga && t.zone === 'metro' && Math.hypot(t.x - c.tam[0], t.y - c.tam[1]) < c.ga;
+// Lô có mã được nhà chi tiết thay khi lại gần: mỗi lô thuộc cụm có tâm gần nhất (SB_MO_HINH.cum có loMau).
+const xaMai = () => C.dist > 5200;   // nhìn cả khu: mái nhà đã vẽ sẵn trong ảnh nền, khỏi vẽ hàng nghìn hộp
+const cumLo = o => {
+  if (o.cum === undefined) { let g = Infinity; for (const c of window.SB_MO_HINH?.cum || []) if (c.loMau === o.khu) { const d = Math.hypot(o.x - c.tamLo[0], o.y - c.tamLo[1]); if (d < g) { g = d; o.cum = c.id; } } o.cum ??= ''; }
+  return o.cum;
+};
 function capNhatMoHinh() {
   if (!window.SB_MO_HINH || !window.natMoHinh) return;
   moHinh ||= window.natMoHinh.tao({ gl, W, mk, cum: window.SB_MO_HINH.cum, duong: window.SB_MO_HINH.duong, rev: window.SB_MO_HINH.rev, invalidate: () => { dirty = true; } }) || { hien: () => [], xong: () => false, draw() {} };
   const cho = state.blocks && (city || DA && DA.nhaMau || !state.mb && (!vtBat() || VTB.lo)) && !state.de && !state.cut && !region?.plane && state.base !== 'plan' && state.mode !== 'status' && natQuality !== 'low' && !navigator.connection?.saveData;
-  const ds = moHinh.hien(C, cho), khoa = ds.map(c => c.id).join();
+  const ds = moHinh.hien(C, cho), khoa = ds.map(c => c.id).join() + (ds.some(c => c.keo) && xaMai() ? '+xa' : '');
   if (khoa !== moHinhKhoa) { moHinhKhoa = khoa; moHinhDang = ds.slice(); refreshStates(); }
 }
 function refreshStates() {
@@ -1129,7 +1137,7 @@ function drawScene(pick) {
     veBao(false);
     gl.uniform1i(U_.uPass, 1); gl.bindVertexArray(roofVAO); gl.drawArraysInstanced(gl.TRIANGLES, 0, roofVAO.n, U.length);
   }
-  if (moHinhDang.length && !pick) { moHinh.catTang?.(catMoHinh()); moHinh.draw(vp, eye, [hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))], nightLevel(), C, natBusy || natDragging); }
+  if (moHinhDang.length && !pick) { moHinh.catTang?.(catMoHinh()); moHinh.draw(vp, eye, [hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))], nightLevel(), C, natBusy || natDragging, 1 - (state.pcMo || 0)); }
   if (cityRenderer && !pick && !natBusy && !(coarseScreen && natDragging) && state.blocks && !state.mb && !state.de && !state.cut &&
       state.base!=='plan' && state.mode!=='status') {
     cityRenderer.draw(vp,eye,[hz[0]*Math.cos(rad(el)),hz[1]*Math.cos(rad(el)),Math.sin(rad(el))],nightLevel(),C,

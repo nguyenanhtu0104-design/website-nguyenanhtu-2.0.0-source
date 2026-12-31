@@ -164,10 +164,11 @@ window.natMoHinh = (() => {
         c.anh=t;invalidate();
       }catch(e){console.warn('Ảnh nền',tep,e.message);}
     }
-    function veNen(list){
+    function veNen(list,ro=1){
       const co=list.filter(c=>c.anh||c.phan.some(p=>p.nen));if(!co.length)return;
+      if(co.some(c=>c.keo))co.sort((a,b)=>b.R-a.R); // nền toàn khu vẽ trước, nền chi tiết đè lên
       gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.activeTexture(gl.TEXTURE0);
-      for(const c of co){gl.bindTexture(gl.TEXTURE_2D,c.anh||atlas);ve(U,[c],true,false,true,true);}
+      for(const c of co){const a=c.keo?ro:1;if(a<.01)continue;gl.uniform1f(U.nhat,a);gl.bindTexture(gl.TEXTURE_2D,c.anh||atlas);ve(U,[c],true,false,true,true);}
       gl.depthMask(true);gl.disable(gl.BLEND);gl.bindTexture(gl.TEXTURE_2D,atlas);
     }
     function ve(u,list,gan,trong,vua=true,nen=false){
@@ -220,13 +221,13 @@ window.natMoHinh = (() => {
       },
       catTang(c){cat=c;},
       xong:id=>hoat.some(c=>c.id===id),
-      draw(vp,eye,sun,dem,C,nhe){
+      draw(vp,eye,sun,dem,C,nhe,nenRo=1){
         if(!hoat.length)return;
         const s=[...sun];if(s[2]<.2)s[2]=.2;const q=Math.hypot(...s);s.forEach((v,i)=>s[i]=v/q);
         const k=bongCum.map(c=>c.id).join()+s.map(v=>v.toFixed(2))+(cat?[cat.da||cat.zone,cat.z,cat.x]:''); if(bongCum.length && k!==khoa && dem<.95 && (!nhe||!khoa)){veBong(bongCum,s);khoa=k;}
         gl.useProgram(P);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas);
         gl.uniform1i(U.atlas,0);gl.uniform1i(U.bong,1);gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform3fv(U.eye,eye);gl.uniform3fv(U.sun,s);gl.uniform1f(U.dem,dem);gl.uniform1f(U.coBong,sm&&bongCum.length?1:0);if(sm)gl.uniformMatrix4fv(U.sm,false,sm);
-        gl.uniform1f(U.nhat,1);veNen(hoat);ve(U,hoat,C.dist<620&&!nhe,false,C.dist<1000&&!nhe);
+        veNen(hoat,nenRo);gl.uniform1f(U.nhat,1);ve(U,hoat,C.dist<620&&!nhe,false,C.dist<1000&&!nhe);
         gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(U.nhat,.55);ve(U,hoat,true,true);gl.depthMask(true);gl.disable(gl.BLEND);
         gl.bindVertexArray(null);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);
       }

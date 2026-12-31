@@ -1,8 +1,62 @@
 {
  "duAn": "Vinhomes Green Paradise",
- "trangThai": "tps-5-moc-10-12-2026",
- "phuongPhap": "Ảnh tổng mặt bằng 03 chiếu sang mét Đông/Bắc quanh neo bằng phép uốn mỏng: 3 mốc Tú cắm (10/12/2026), 2 mốc chỗ gãy và mũi dải đất khu C, 5 mốc dọc đê bao phía nam dải đất khu C (ảnh Esri, 2.87.1). Các khu xa đê nam (Vịnh Tiên, Vịnh Ngọc, Đảo Mặt Trời) được giữ nguyên như bản 5 mốc bằng lưới neo, để chỉnh khu C không kéo lệch khu đã khớp.",
- "moc": [
+ "trangThai": "dong-dang-de-bao-31-12-2026",
+ "phuongPhap": "Đồng dạng 7,389 m mỗi điểm ảnh trên ảnh 09, xoay -0,87°, khớp đại lộ và đê bao thấy trên ảnh Esri: bờ biển hồ lệch dưới 90 m, Vịnh Ngọc lệch khoảng 30 m so với đê. Bản vẽ khu B (ảnh 35) 2,090 m mỗi điểm ảnh, trùng diện tích ghi trên thửa. Mép biển là chân đê thật, rộng hơn mép đất trên tổng mặt bằng 100-280 m. Bản cũ gán nhầm ghim trên đại lộ thành nút giao đi thị trấn Cần Thạnh.",
+ "nenTongMatBang": {
+  "file": "phoi-canh.webp",
+  "nguon": "ảnh bài 09 (tổng mặt bằng chủ đầu tư, 11/2026) uốn theo phép chiếu trên, 3,5 m/điểm ảnh, ngoài khu đất trong suốt"
+ },
+ "vinhNgoc": {
+  "nguon": "CG-TT-PKB-VTK-TMB_Do Mau Phong cach_V1.pdf (Drive của Tú): 4.473 thửa có mã, diện tích và màu mẫu CH",
+  "tyLe": "0,352777 m/đơn vị PDF (bản vẽ 1:1000, kiểm bằng diện tích ghi trên từng thửa)",
+  "dinhVi": "nút giao đi TT Cần Thạnh trong PDF đặt đúng mốc 2; hướng theo hai nút giao đi TT Cần Thạnh, xoay -1.92°"
+ },
+ "vinhTien": {
+  "nguon": "MB KHU A MỚI CẬP NHẬT.jpg (13780×9646, Tú gửi 10/12/2026): tách thửa theo màu và đường ranh, đọc mã bằng OCR; mẫu thiết kế lấy màu trên tổng mặt bằng phong cách Vịnh Tiên (photobook trang 3), khớp ảnh ECC 0,905",
+  "dinhVi": "ảnh MB khu A -> ảnh 09 bằng SIFT (265 cặp điểm, tỷ lệ 0,03512, không xoay) -> ảnh 03 -> mét theo phép uốn 5 mốc",
+  "ma": "1.470 mã đọc trực tiếp, 364 mã suy theo hai lô kề có mã (đánh dấu trong thẻ lô), 941 lô chưa có mã; kiểm ngẫu nhiên: mã đọc trực tiếp đúng 12/12, mã suy đúng khoảng 9/10",
+  "luuY": "Phía nam Vịnh Tiên (ngoài mặt bằng khu A) chưa có mã, xem trên nền tổng mặt bằng."
+ },
+ "luuY": "Không công bố số đo khoảng cách, diện tích suy từ phép chiếu (§14). Ranh là đường bao tổng mặt bằng, không phải ranh pháp lý.",
+ "banTruoc": {
+  "ghim": [
+   {
+    "ll": [
+     10.388513960313986,
+     106.92789421785567
+    ],
+    "banVe": [
+     2660,
+     2643
+    ]
+   },
+   {
+    "ll": [
+     10.385238584704092,
+     106.9327393267816
+    ],
+    "banVe": [
+     2891,
+     2799
+    ]
+   },
+   {
+    "ll": [
+     10.37642140950554,
+     106.90030543754882
+    ],
+    "banVe": [
+     1396,
+     3206
+    ]
+   }
+  ],
+  "tyLe": {
+   "metTrenDiemAnh": 2.3821,
+   "xoayDo": -0.12
+  }
+ },
+ "mocCu": [
   {
    "ten": "Mốc 1 · đầu tây đại lộ ven biển",
    "anh03": [
@@ -113,59 +167,5 @@
     106.984348
    ]
   }
- ],
- "nenTongMatBang": {
-  "file": "phoi-canh.webp",
-  "nguon": "ảnh bài 09 (tổng mặt bằng chủ đầu tư, 11/2026) uốn theo phép chiếu trên, 3,5 m/điểm ảnh, ngoài khu đất trong suốt"
- },
- "vinhNgoc": {
-  "nguon": "CG-TT-PKB-VTK-TMB_Do Mau Phong cach_V1.pdf (Drive của Tú): 4.473 thửa có mã, diện tích và màu mẫu CH",
-  "tyLe": "0,352777 m/đơn vị PDF (bản vẽ 1:1000, kiểm bằng diện tích ghi trên từng thửa)",
-  "dinhVi": "nút giao đi TT Cần Thạnh trong PDF đặt đúng mốc 2; hướng theo hai nút giao đi TT Cần Thạnh, xoay -1.92°"
- },
- "vinhTien": {
-  "nguon": "MB KHU A MỚI CẬP NHẬT.jpg (13780×9646, Tú gửi 10/12/2026): tách thửa theo màu và đường ranh, đọc mã bằng OCR; mẫu thiết kế lấy màu trên tổng mặt bằng phong cách Vịnh Tiên (photobook trang 3), khớp ảnh ECC 0,905",
-  "dinhVi": "ảnh MB khu A -> ảnh 09 bằng SIFT (265 cặp điểm, tỷ lệ 0,03512, không xoay) -> ảnh 03 -> mét theo phép uốn 5 mốc",
-  "ma": "1.470 mã đọc trực tiếp, 364 mã suy theo hai lô kề có mã (đánh dấu trong thẻ lô), 941 lô chưa có mã; kiểm ngẫu nhiên: mã đọc trực tiếp đúng 12/12, mã suy đúng khoảng 9/10",
-  "luuY": "Phía nam Vịnh Tiên (ngoài mặt bằng khu A) chưa có mã, xem trên nền tổng mặt bằng."
- },
- "luuY": "Không công bố số đo khoảng cách, diện tích suy từ phép chiếu (§14). Ranh là đường bao tổng mặt bằng, không phải ranh pháp lý.",
- "banTruoc": {
-  "ghim": [
-   {
-    "ll": [
-     10.388513960313986,
-     106.92789421785567
-    ],
-    "banVe": [
-     2660,
-     2643
-    ]
-   },
-   {
-    "ll": [
-     10.385238584704092,
-     106.9327393267816
-    ],
-    "banVe": [
-     2891,
-     2799
-    ]
-   },
-   {
-    "ll": [
-     10.37642140950554,
-     106.90030543754882
-    ],
-    "banVe": [
-     1396,
-     3206
-    ]
-   }
-  ],
-  "tyLe": {
-   "metTrenDiemAnh": 2.3821,
-   "xoayDo": -0.12
-  }
- }
+ ]
 }

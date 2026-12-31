@@ -263,6 +263,40 @@
     0.45,
     2.2
    ]
+  },
+  {
+   "id": "landmark-81",
+   "ten": "Landmark 81",
+   "phu": "Hiện trạng · Tân Cảng, Bình Thạnh",
+   "moTa": "Tháp 81 tầng, cao 461,2 m, thiết kế Atkins, hoàn thành 2018. Thân tháp là 36 ống vuông 9 m bó lại như bó tre, mỗi ống dừng ở một tầng khác nhau. Mô hình dựng từng ống theo mặt bằng tầng; cao độ các ống từ tầng 47 trở lên đo trên ảnh.",
+   "tam": [
+    573,
+    -1942
+   ],
+   "cao": 461,
+   "khoi": [],
+   "goc": [
+    820,
+    0.3,
+    0.9
+   ]
+  },
+  {
+   "id": "vinhomes-central-park",
+   "ten": "Vinhomes Central Park",
+   "phu": "Hiện trạng · Tân Cảng, Bình Thạnh",
+   "moTa": "Khu đô thị khoảng 44 ha bên sông Sài Gòn: các tháp Landmark, Central, Park, khu biệt thự, Vinmec, Vinschool và công viên ven sông khoảng 14 ha. Các tháp quanh Landmark 81 dựng ở mức khối và mặt đứng đơn giản.",
+   "tam": [
+    690,
+    -1790
+   ],
+   "cao": 185,
+   "khoi": [],
+   "goc": [
+    1500,
+    0.5,
+    0.9
+   ]
   }
  ]
 }

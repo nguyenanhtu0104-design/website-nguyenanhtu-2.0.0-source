@@ -62,7 +62,9 @@
       {"id": "om-sunw", "ten": "Sunwah Pearl", "tep": "om-sunw.bin", "tam": [158.6, -1192.1], "R": 88, "xa": 2200, "da": ["sunwah-pearl"]},
       {"id": "om-gmh", "ten": "The Grand Manhattan", "tep": "om-gmh.bin", "tam": [-2419.2, 1500.0], "R": 101, "xa": 1800, "da": ["the-grand-manhattan"]},
       {"id": "om-lli", "ten": "Lancaster Lincoln", "tep": "om-lli.bin", "tam": [-368.5, 2087.8], "R": 65, "xa": 1800, "da": ["lancaster-lincoln"]},
-      {"id": "om-lle", "ten": "Lancaster Legacy", "tep": "om-lle.bin", "tam": [-3258.4, 1401.6], "R": 74, "xa": 1800, "da": ["lancaster-legacy"]}
+      {"id": "om-lle", "ten": "Lancaster Legacy", "tep": "om-lle.bin", "tam": [-3258.4, 1401.6], "R": 74, "xa": 1800, "da": ["lancaster-legacy"]},
+      {"id": "vcp-l81", "ten": "Landmark 81", "tep": "vcp-l81.bin", "tam": [573, -1930], "R": 95, "xa": 9000, "ct": ["landmark-81"], "nhe": true},
+      {"id": "vcp-toa", "ten": "Vinhomes Central Park", "tep": "vcp-toa.bin", "tam": [660, -1820], "R": 560, "xa": 4200, "ct": ["vinhomes-central-park"]}
     ]
   },
   "altus-city-sa-ban": {
@@ -93,6 +95,22 @@
       {"id": "wp-rivera", "ten": "Rivera", "tep": "wp-rivera.bin", "tam": [205, -330], "R": 360, "xa": 9000, "ct": ["rivera"]},
       {"id": "wp-pearl", "ten": "The Pearl", "tep": "wp-pearl.bin", "tam": [-300, 180], "R": 430, "xa": 9000, "ct": ["the-pearl"]},
       {"id": "wp-ehome", "ten": "EHome Southgate", "tep": "wp-ehome.bin", "tam": [1500, 110], "R": 190, "xa": 9000, "ct": ["ehome"]}
+    ]
+  },
+  "green-paradise-sa-ban": {
+    "cum": [
+      {"id": "gp-nen", "ten": "Nền toàn khu", "tep": "gp-nen.bin", "tam": [-900.0, -10.05], "R": 7300, "xa": 40000, "nhe": 1, "khongBong": 1, "keo": 1},
+      {"id": "gp-vn", "ten": "Nền Vịnh Ngọc", "tep": "gp-vn.bin", "tam": [2200.0, -1285.0], "R": 2200, "xa": 9000, "nhe": 1, "khongBong": 1, "keo": 1},
+      {"id": "gp-cau", "ten": "Cầu", "tep": "gp-cau.bin", "tam": [700, 740], "R": 6500, "xa": 9000, "nhe": 1, "khongBong": 1},
+      {"id": "gp-hat", "ten": "Nhà hát Sóng Xanh", "tep": "gp-hat.bin", "tam": [-1130, 520], "R": 440, "xa": 16000, "ct": ["nha-hat"], "nhe": 1},
+      {"id": "gp-108", "ten": "Mũi Danh Vọng", "tep": "gp-108.bin", "tam": [4760, 2100], "R": 560, "xa": 16000, "ct": ["thap-108", "landmark-harbour"], "nhe": 1},
+      {"id": "gp-n0", "ten": "Vịnh Ngọc", "tep": "gp-n0.bin", "tam": [1134.0, -825.0], "R": 490, "xa": 2300, "loMau": "green-bay", "tamLo": [1103.5, -880.1]},
+      {"id": "gp-n1", "ten": "Vịnh Ngọc", "tep": "gp-n1.bin", "tam": [1747.0, -1217.0], "R": 407, "xa": 2300, "loMau": "green-bay", "tamLo": [1751.7, -1223.0]},
+      {"id": "gp-n2", "ten": "Vịnh Ngọc", "tep": "gp-n2.bin", "tam": [2203.0, -683.0], "R": 471, "xa": 2300, "loMau": "green-bay", "tamLo": [2204.2, -702.7]},
+      {"id": "gp-n3", "ten": "Vịnh Ngọc", "tep": "gp-n3.bin", "tam": [2382.0, -1310.0], "R": 429, "xa": 2300, "loMau": "green-bay", "tamLo": [2387.3, -1395.4]},
+      {"id": "gp-n4", "ten": "Vịnh Ngọc", "tep": "gp-n4.bin", "tam": [2769.0, -464.0], "R": 491, "xa": 2300, "loMau": "green-bay", "tamLo": [2796.6, -492.1]},
+      {"id": "gp-n5", "ten": "Vịnh Ngọc", "tep": "gp-n5.bin", "tam": [2938.0, -1129.0], "R": 519, "xa": 2300, "loMau": "green-bay", "tamLo": [3030.2, -1140.2]},
+      {"id": "gp-n6", "ten": "Vịnh Ngọc", "tep": "gp-n6.bin", "tam": [3264.0, -1886.0], "R": 402, "xa": 2300, "loMau": "green-bay", "tamLo": [3268.6, -1938.2]}
     ]
   },
   "one-central-sa-ban": {

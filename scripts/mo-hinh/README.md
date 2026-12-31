@@ -86,3 +86,9 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 ## 2.198.0 One Central, cầu Thủ Thiêm 3
 `one_central.py` (gọi từ `old_money.py one`): cao độ đo trên mặt cắt có ghi tầng, lấy tháp Tây 235 m làm mốc tỷ lệ. Sa bàn riêng dùng chung `om-one.bin` qua khoá `dat` trong `data/mo-hinh-vung.json` (x Đông, y Bắc của sa bàn riêng).
 `cau_tt3.py` (gọi từ `bo_song.py tt3`): đổi tuyến ở `TIM`; đổi xong phải dựng lại `dong,kh` để bỏ cây trong hành lang. Cao độ, tháp, nhánh lên là ước tính.
+
+## 2.199.0 Vinhomes Central Park
+`central_park.py l81,vcp`: Landmark 81 khai theo ống ở `DINH` (tên ô a1 đến f6, cao độ đỉnh); đổi một ống chỉ cần sửa số ở đó. 17 tòa còn lại ở `TOA` (cao, tầng, góc mái đo trên ảnh Esri, đã trừ độ lệch 0,145 m mỗi mét cao). Hai cụm `vcp-l81` (luôn vẽ) và `vcp-toa`.
+
+## 2.200.0 Green Paradise
+`green_paradise.py het`: cụm `gp-nen`, `gp-vn` (nền ảnh, `gp-vn` thêm đường nét), `gp-cau`, `gp-hat`, `gp-108`, `gp-n0`…`gp-n6` (nhà Vịnh Ngọc). Màu từng mẫu ở `KIEU`. Phép chiếu, lớp mặt nước và đường ở `scripts/mat-bang/green-paradise/`; `buoc/` là các bước tính (chạy trong thư mục tạm: `dv.py`, `chieu.py`, `son.py`, `capnhat.py`). `cum.json` ghi tâm, bán kính cụm, phải khớp `tamLo` trong `data/mo-hinh-vung.json`.
