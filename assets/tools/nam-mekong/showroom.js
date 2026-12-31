@@ -2464,6 +2464,7 @@ function openHash() {
   if(city && h==='ct=a1'){moMetro();return}
   if(city && h==='da=sora-1-2'){cityArea('sora');return}
   if(city && h.startsWith('cum=') && Object.hasOwn(areas,h.slice(4))){cityArea(h.slice(4));return}
+  if (!h && VUNG?.moDau) { moDuAn(VUNG.moDau); return; }
   if (h === 'tatca') { selectZone('tatca'); return; }
   if (h.startsWith('vt=')) { const ma = decodeURIComponent(h.slice(3)); for (const v of Object.values(VTBS)) { const m = vtTach(ma, v); if (m) { vtDung(v.da); moTangVung(m.tang, m.ma); return; } } }
   if (h.startsWith('da=')) { if (moDuAn(h.slice(3))) return; }

@@ -1,5 +1,17 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.187.0 · 30/12/2026 · Altus City: dựng lại theo sa bàn nhà mẫu
+
+- **Tiện ích:** khu khách sạn và dịch vụ 24/7, trường liên cấp, sân bóng, mầm non, bãi xe, clubhouse dựng theo ảnh sa bàn Tú chụp; chân đế đo trên phối cảnh toàn khu.
+- **Kiến trúc căn:** Garden Home, Premium, Retail Home, Twin Villa, Oasis Villa đổi sang đá be, vách xám, viền đồng, gạch bông gió, sân mái sẫm; khung đơn và khung đôi xen kẽ, giàn lam đồng trên Retail Home, mái bay và chòi vườn của Oasis Villa.
+- **Cảnh quan:** đường và dải vườn phía bắc, cây hoa hồng, cam, tím dọc Altus Boulevard, đảo cọ ở quảng trường.
+- **Bài The Alto:** năm ảnh sa bàn, mô tả clubhouse theo sa bàn. Mã lô, vị trí nhà không đổi.
+
+## 2.186.1 · 30/12/2026 · Altus City: sửa lỗi không hiện mô hình 3D ở góc toàn cảnh
+
+- Trên điện thoại và màn hình hẹp, góc toàn cảnh đứng xa hơn mức cho phép hiện mô hình nên chỉ thấy khối trắng. Nay bốn cụm hiện ở mọi độ xa.
+- Mở sa bàn là vào thẳng The Alto; nút "Toàn cảnh" xem cả ba quận.
+
 ## 2.186.0 · 30/12/2026 · Altus City: sa bàn ba quận, chọn 191 lô The Alto
 
 - **Sa bàn Altus City** chuyển sang kiểu vùng như Thủ Thiêm và Thành phố mới, bốn cụm mô hình chi tiết (The Alto, phía bắc Quận Ba, Quận Hai, Quận Một), nền nướng bằng Blender. The Alto dựng từng nhà theo bản phân lô 27/12/2026; các quận khác minh hoạ theo phối cảnh. Vị trí nắn lại, Quốc lộ 51 và cao tốc trùng đường thật khoảng 3 m (trước lệch 4–35 m).

@@ -5,7 +5,7 @@ from PIL import Image
 from shapely.geometry import Polygon,LineString,MultiPoint
 from shapely import affinity,ops
 from so_hoa import *
-VS='?v=2.186.0'; RA=os.path.join(H_,'../../../assets/tools/altus-city-sa-ban'); D=json.load(open(os.path.join(H_,'altus.json')))
+VS='?v=2.187.0'; RA=os.path.join(H_,'../../../assets/tools/altus-city-sa-ban'); D=json.load(open(os.path.join(H_,'altus.json')))
 os.makedirs(RA+'/tang',exist_ok=True); SAN=dict(GH=(2.6,1.6),PGH=(6.0,.9))
 N=D['nha']; C=((min(q['x'] for q in N)+max(q['x'] for q in N))/2,(min(q['y'] for q in N)+max(q['y'] for q in N))/2)
 ll=lambda x,y:[round(NEO[0]+(y-270)/mLat,7),round(NEO[1]+(x-480)/mLon,7)]
@@ -67,13 +67,13 @@ def ct(id,ten,phu,mo,p,cao,ds,goc): CT.append(dict(id=id,ten=ten,phu=phu,moTa=mo
 TR=(.86,.85,.80); XA=(.50,.66,.42); NU=(.35,.62,.72); KH=D['khoi']; bx=lambda ds,z,m=TR:[(*dgn(q,h)[:5],h,m) for q,h in zip(ds,z)]
 A=lambda ds:Polygon([an(*p) for p in ds])
 r=[dgn(A(q).exterior.coords,z) for q,z in(([(712,602),(960,528),(980,600),(735,668)],8.6),([(590,650),(640,630),(690,792),(640,805)],7.6))]; p=an(850,660)
-ct('clubhouse-alto','Clubhouse The Alto','6.000 m² · dự kiến 2027','Hai khối nhà và vườn quanh hồ bơi ở đầu phân khu. Có hồ bơi dài 25 m, phòng tập, khu làm việc chung, rạp phim nhỏ, câu lạc bộ trẻ em và vườn trên sân thượng.',p,8,[(*q,TR) for q in r],[230,.62,.35])
+ct('clubhouse-alto','Clubhouse The Alto','6.000 m² · dự kiến 2027','Khối nhà kính dài, mái phủ pin mặt trời, đặt giữa vườn. Có hồ tròn và hồ bơi dài 25 m, phòng tập, khu làm việc chung, rạp phim nhỏ, câu lạc bộ trẻ em.',p,8,[(*r[0],TR)],[190,.62,2.9])
 p=an(1130,1480); ct('zen-garden','Zen Garden','8.000 m² · dự kiến 2027','Vườn giữa vòng biệt thự: hồ bơi, hồ cảnh có cầu dạo, chòi nghỉ và lối đi dưới tán cây.',p,1,[(p[0],p[1],140,45,-65,.6,XA)],[260,.66,.35])
 p=an(1520,850); ct('forum-garden','Forum Garden','8.000 m² · dự kiến 2027','Bãi cỏ dài, thư viện mở dưới mái che, sân chơi và lối dạo nối thẳng ra sân sau của dãy nhà cạnh vườn.',p,1,[(p[0],p[1],170,38,-65,.6,XA)],[270,.66,-.5])
 p=an(1330,1000); ct('altus-boulevard','Altus Boulevard','Phố đi bộ, xe đạp và cà phê','Đại lộ chính của The Alto. Phía dãy Retail Home có làn xe đạp, quảng trường cây xanh và chỗ ngồi ngoài trời.',p,1,[(p[0],p[1],250,8,-63,.3,(.6,.75,.82))],[240,.5,-.55])
 p=an(2050,560); ct('duong-dao','Đường dạo bộ trong rừng','1,2 km dọc phía cao tốc','Lối đi trong dải cây giữ lại, nằm giữa dãy nhà ngoài cùng và cao tốc Biên Hòa – Vũng Tàu.',p,1,[(p[0],p[1],240,3,-70,.4,(.7,.55,.4))],[330,.7,.35])
-p=np.mean([q for k in KH['k12b'] for q in k],0); ct('truong-bac','Trường liên cấp phía bắc','21.000 m² · cách The Alto khoảng 100 m','Trường nhiều cấp học nằm ngay phía bắc The Alto. Đơn vị vận hành chưa công bố.',p,14,bx(KH['k12b'],(14,14,12,6,6)),[320,.72,.35])
-p=np.mean([q for k in KH['tt'] for q in k],0); ct('trung-tam-247','Trung tâm dịch vụ 24/7','2 ha · dự kiến 2028','Ngân hàng, mua sắm, khách sạn thương gia, chăm sóc sức khỏe và không gian làm việc, mở cả ngày đêm.',p,15,bx(KH['tt'],(14,15,15,15,9,7,15,15,12)),[340,.7,.35])
+p=np.mean([q for k in KH['k12b'] for q in k],0); ct('truong-bac','Trường liên cấp phía bắc','21.000 m² · cách The Alto khoảng 100 m','Ba dãy lớp học nối nhau bằng hành lang, sân bóng có đường chạy, sân bóng rổ và khối mầm non khung nâu, nằm ngay phía bắc The Alto. Đơn vị vận hành chưa công bố.',p,14,bx(KH['k12b'],(14,14,12,6,6)),[230,.6,3.0])
+p=np.mean([q for k in KH['tt'] for q in k],0); ct('trung-tam-247','Trung tâm dịch vụ 24/7','2 ha · dự kiến 2028','Khách sạn thương gia ở giữa, có sảnh kính, sân trong và hồ nước trên cao đổ xuống quảng trường. Quanh đó là ngân hàng, mua sắm, chăm sóc sức khỏe, không gian làm việc và dãy phố tám căn.',p,15,bx(KH['tt'],(14,15,15,15,9,7,15,15,12)),[200,.68,3.5])
 p=ph(752,850); ct('light-garden','Light Garden','Vườn cạnh trung tâm 24/7','Vườn công cộng giữa các dãy nhà phía nam The Alto.',p,1,[(p[0],p[1],60,30,-75,.5,XA)],[300,.7,.35])
 p=ph(1220,775); ct('linear-park','Linear Park','44.000 m² · dọc cao tốc','Dải công viên rừng dài phía đông khu đô thị, thuộc lá chắn xanh 25 ha.',p,1,[(p[0],p[1],420,60,-72,.5,XA)],[620,.75,.35])
 p=np.mean(KH['club2'][0],0); ct('clubhouse-quan-hai','Clubhouse Quận Hai','3.000 m²','Clubhouse cạnh Linear Park.',p,6,bx(KH['club2'],(6,)),[260,.7,.35])

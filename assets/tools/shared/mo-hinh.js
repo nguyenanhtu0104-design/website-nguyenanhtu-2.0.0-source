@@ -171,7 +171,7 @@ window.natMoHinh = (() => {
       hien(C,cho){
         hoat=[]; if(!cho)return hoat;
         // Gần tâm nhìn trước. Giới hạn số cụm và số tam giác để máy nhỏ không phải vẽ cả vùng cùng lúc.
-        const nho=matchMedia('(pointer:coarse)').matches||innerWidth<820,tran=nho?6e5:16e5,gan=[]; let tg=0;
+        const nho=matchMedia('(pointer:coarse)').matches||innerWidth<820,tran=nho?window.SB_VUNG?.tranNho||6e5:16e5,gan=[]; let tg=0;
         for(const c of ds){
           const d=Math.hypot(C.tx-c.x,C.ty-c.y);
           if(d>C.dist*1.1+c.R+120 || C.dist>c.xa)continue;
