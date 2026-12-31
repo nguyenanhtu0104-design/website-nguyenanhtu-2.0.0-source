@@ -1368,8 +1368,23 @@
       ]
     ],
     "note": "1.025 mã căn: 221 căn 1 PN, 424 căn 2 PN, 258 căn 3 PN và 122 căn 4 PN. Chưa gồm duplex và penthouse.",
-    "price": "Giá dự kiến 178 triệu đồng/m², chưa gồm thuế và phí. Tài liệu không nói rõ tính trên diện tích sàn hay diện tích sử dụng. Chưa có bảng giá từng căn và lịch thanh toán. Có thể nhập giá đã xác nhận vào bảng tính tài chính.",
-    "period": "2026-12-25",
+    "price": "Giá dự kiến 178 triệu đồng/m², chưa gồm thuế và phí. Tài liệu không nói rõ tính trên diện tích sàn hay diện tích sử dụng. Chiết khấu 1% khi đăng ký trước 25/01/2027, 1% cho khách hiện hữu, 3% cho gói VIP. Chưa có bảng giá từng căn; có thể nhập giá đã xác nhận vào bảng tính tài chính.",
+    "payments": [
+      [
+        "Lịch dự kiến",
+        20,
+        50,
+        25,
+        5
+      ]
+    ],
+    "paymentSteps": [
+      "Năm 2027",
+      "2028 – giữa 2030",
+      "Bàn giao, quý 3/2030",
+      "Nhận sổ hồng"
+    ],
+    "period": "2026-12-31",
     "jump": "ho-so-san-pham",
     "jumpLabel": "Mẫu căn và layout",
     "mode": "manual",
