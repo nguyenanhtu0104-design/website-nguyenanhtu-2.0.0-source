@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.192.1 · 31/12/2026 · The Orbis: sửa ảnh phòng khách bị đảo màu
+
+- Ảnh phối cảnh phòng khách ở mục 03 bị đảo màu khi tách từ PDF, thay bằng bản đúng màu.
+
 ## Nội dung · 31/12/2026 · CH 01
 
 Thêm trang tra cứu 2027 và 11 bài riêng, liên kết từ nhóm chuyển nhượng và đất đai trong Hỏi đáp. Có bảng tính TOD và ảnh chia sẻ từng bài.
