@@ -311,7 +311,7 @@
     "inventoryUrl": null,
     "updatedAt": "2026-12-24",
     "snapshotDate": "2026-12-24",
-    "ghiChu": "Sa bàn riêng theo khung Nam Mekong: lô biệt thự The Aqua (49) và Park Village (96) dựng theo đường bao trên ảnh flycam của ERA, Rivera Nagomi (143 lô) theo mặt bằng tổng thể của chủ đầu tư, khớp ảnh vệ tinh; The Aqua 38 căn đang mở bán (24/12/2026); Park Village 21 và Rivera Nagomi 13 căn giữ giá đợt 04/12/2026 để tham khảo, giá gồm VAT chưa gồm phí bảo trì; phiếu tính giá theo TB 479/2026 (02/11/2026), CSBH Park Village 02/12/2026 và CSBH Rivera Nagomi A62/2026 (06/10/2026)."
+    "ghiChu": "Sa bàn toàn khu có mô hình chi tiết: The Aqua đủ 274 lô theo mặt bằng của chủ đầu tư, Park Village 96, Rivera Nagomi 143, Solaria Rise 696 mã căn; Aquaria, Rivera, The Pearl, EHome Southgate minh hoạ. The Aqua 38 căn đang mở bán (24/12/2026), giá khớp phiếu tính giá 16/12/2026; Park Village 21 và Rivera Nagomi 13 căn giữ giá đợt 04/12/2026 để tham khảo, giá gồm VAT chưa gồm phí bảo trì; phiếu tính giá theo TB 479/2026 (02/11/2026), CSBH Park Village 02/12/2026 và CSBH Rivera Nagomi A62/2026 (06/10/2026)."
   },
   "the-gio-riverside": {
     "saBan": "the-gio-sa-ban",
@@ -450,7 +450,10 @@
     "saBanTrang": "index.html#aqua",
     "ghiChu": "Sa bàn chung Waterpoint. Số căn đã được tính trong dự án mẹ."
   },
-  "altus-city": { "saBan": "altus-city-sa-ban", "saBanTrang": "index.html#tatca" },
+  "altus-city": {
+    "saBan": "altus-city-sa-ban",
+    "saBanTrang": "index.html#tatca"
+  },
   "the-alto": {
     "timNha": true,
     "timNhaRegion": "vung-ve-tinh-san-bay-long-thanh",
@@ -484,9 +487,9 @@
     "snapshotDate": null,
     "timNha": true,
     "timNhaRegion": "truc-giao-thuong-mien-tay",
-    "saBan": "solaria-rise-sa-ban",
-    "saBanTrang": "index.html",
-    "ghiChu": "Sa bàn riêng: 696 mã căn theo mặt bằng từng tầng, bốn tháp và các dãy căn hộ 2 tầng. Chưa có giá mới và tình trạng từng căn nên không thắp sáng."
+    "saBan": "waterpoint-sa-ban",
+    "saBanTrang": "index.html#solaria",
+    "ghiChu": "Sa bàn chung Waterpoint từ 31/12/2026: 696 mã căn theo mặt bằng từng tầng, bốn tháp và các dãy căn hộ 2 tầng. Chưa có giá mới và tình trạng từng căn nên không thắp sáng. Trang sa bàn riêng solaria-rise-sa-ban vẫn mở được."
   },
   "eaton-park": {
     "saBan": "eaton-park-sa-ban",

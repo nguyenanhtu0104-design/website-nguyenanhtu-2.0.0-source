@@ -1,5 +1,14 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.194.0 · 31/12/2026 · Waterpoint: sa bàn toàn khu, dựng lại kiến trúc
+
+- **Tú chốt phương án A:** gộp Waterpoint và Solaria Rise thành một sa bàn, dựng chi tiết The Aqua, Park Village, Rivera Nagomi, Solaria Rise; Aquaria, Rivera, The Pearl, EHome Southgate là mô hình minh hoạ.
+- **The Aqua đủ 274 lô** (trước 49): hình nền từng nhà, mẫu nhà, hồ bơi, kênh đọc từ mặt bằng của chủ đầu tư, khớp ảnh vệ tinh. Bản cũ lệch trung bình 12 m (The Aqua 2) và 17 m (The Aqua 1).
+- **Layout chính thức theo mẫu nhà** cho mọi lô The Aqua có ghi mẫu; chạm vào nhà là mở thẻ, kể cả lô ngoài giỏ hàng.
+- **Solaria Rise** nhập đủ 696 mã căn, bóc tầng ngay trên mô hình. Trang `solaria-rise-sa-ban` cũ vẫn mở được.
+- **Giá The Aqua:** 38 căn khớp phiếu tính giá 16/12/2026, không đổi số nào.
+- `showroom.js`: `SB_DA.nhaMau`, khu khai `nha`, `nhanThe`, `maMauToa`, `tangMacDinh`, `banTinh` riêng. `mo-hinh.js`: `SB_DA.tranNho`, `cumNho`. Chín cụm `wp-*`, bộ dựng `scripts/mo-hinh/waterpoint.py`.
+
 ## 2.193.0 · 31/12/2026 · Maps — Định vị thửa đất
 
 - Nhập WGS84 hoặc VN-2000 (kinh tuyến trục theo hồ sơ), nhấn giữ hoặc bấm chuột phải, vẽ đường và ranh, kiểm tra độ dài, chu vi, diện tích tham khảo.

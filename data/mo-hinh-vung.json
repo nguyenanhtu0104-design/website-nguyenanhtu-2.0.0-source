@@ -80,5 +80,18 @@
       {"id": "lt-nam", "ten": "Hangar phía nam", "tep": "lt-nam.bin", "tam": [13026.73, 6003.18], "R": 1650, "xa": 12000, "nhe": 1, "da": [], "ct": ["hangar-nam"], "boQua": ["hangar-nam"]},
       {"id": "lt-bac", "ten": "Kho nhiên liệu, điện mặt trời phía bắc", "tep": "lt-bac.bin", "tam": [10591.28, 2234.69], "R": 2400, "xa": 12000, "nhe": 1, "da": [], "ct": ["phu-tro-bac"], "boQua": ["phu-tro-bac"]}
     ]
+  },
+  "waterpoint-sa-ban": {
+    "cum": [
+      {"id": "wp-aqua1", "ten": "The Aqua 1", "tep": "wp-aqua1.bin", "tam": [96.24, 837.06], "R": 250, "xa": 9000, "zone": ["aqua1"], "lo": 1},
+      {"id": "wp-aqua2", "ten": "The Aqua 2", "tep": "wp-aqua2.bin", "tam": [496.51, 771.88], "R": 315, "xa": 9000, "zone": ["aqua2"], "lo": 1},
+      {"id": "wp-pv", "ten": "Park Village", "tep": "wp-pv.bin", "tam": [679.88, -156.05], "R": 235, "xa": 9000, "zone": ["pv"], "lo": 1},
+      {"id": "wp-rn", "ten": "Rivera Nagomi", "tep": "wp-rn.bin", "tam": [474.52, -574.66], "R": 240, "xa": 9000, "zone": ["rn"], "lo": 1},
+      {"id": "wp-sr", "ten": "Solaria Rise", "tep": "wp-sr.bin", "tam": [49.0, 422.82], "R": 210, "xa": 9000, "zone": ["sra", "srb", "src", "srd"], "lo": 1},
+      {"id": "wp-aquaria", "ten": "Aquaria", "tep": "wp-aquaria.bin", "tam": [195, 500], "R": 420, "xa": 9000, "ct": ["aquaria"]},
+      {"id": "wp-rivera", "ten": "Rivera", "tep": "wp-rivera.bin", "tam": [205, -330], "R": 360, "xa": 9000, "ct": ["rivera"]},
+      {"id": "wp-pearl", "ten": "The Pearl", "tep": "wp-pearl.bin", "tam": [-300, 180], "R": 430, "xa": 9000, "ct": ["the-pearl"]},
+      {"id": "wp-ehome", "ten": "EHome Southgate", "tep": "wp-ehome.bin", "tam": [1500, 110], "R": 190, "xa": 9000, "ct": ["ehome"]}
+    ]
   }
 }

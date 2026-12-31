@@ -73,3 +73,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 - Hệ riêng u, v: u dọc đường băng số 1 về đông bắc, v về tây bắc, gốc giữa đường băng 1. T2 lặp T1, T3 và T4 xoay 180° qua trục v = −1308.
 - Kiểu vật liệu 15: vách kính lặp theo mét. Phần `nen=1` vẽ theo thứ tự thêm vào, không cần ảnh nền.
 - Đo: đường băng 1, nhà ga T1 theo ảnh vệ tinh. Theo tổng mặt bằng ACV: các đường băng còn lại, đường lăn, vị trí nhà ga, phân khu. Minh hoạ: T2–T4, nhà phụ trợ, máy bay, cây.
+
+## 2.194.0 Waterpoint
+`waterpoint.py`: chín cụm `wp-*`. `nha_vuon` dựng biệt thự từ đa giác nền bất kỳ (mái dốc hoặc mái bằng có tầng lùi), `mai_doc` chia mái theo chữ nhật có hàng ngói, `san_vuon` hàng rào và cỏ, `pho_rn` nhà phố, `day_mh`, `biet_mh` cho phân khu minh hoạ. Dữ liệu `scripts/mat-bang/waterpoint/waterpoint.json`; `khop.json` là phép đổi điểm trên mặt bằng The Aqua (ảnh 8.000 px) sang hệ sa bàn. Các tệp trong `buoc/` là bước đọc mặt bằng, cần bản vẽ gốc (không để trong kho).

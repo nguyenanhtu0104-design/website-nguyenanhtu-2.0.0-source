@@ -199,15 +199,15 @@ window.natMoHinh = (() => {
       hien(C,cho){
         hoat=[]; if(!cho)return hoat;
         // Gần tâm nhìn trước. Giới hạn số cụm và số tam giác để máy nhỏ không phải vẽ cả vùng cùng lúc.
-        const nho=matchMedia('(pointer:coarse)').matches||innerWidth<820,tran=nho?window.SB_VUNG?.tranNho||6e5:16e5,gan=[]; let tg=0;
+        const nho=matchMedia('(pointer:coarse)').matches||innerWidth<820,tran=nho?window.SB_VUNG?.tranNho||window.SB_DA?.tranNho||6e5:16e5,gan=[]; let tg=0;
         for(const c of ds){
           const d=Math.hypot(C.tx-c.x,C.ty-c.y);
-          if(d>C.dist*1.1+c.R+120 || C.dist>c.xa)continue;
+          if(d>C.dist*(window.SB_DA?.nhaMau?4:1.1)+c.R+120 || C.dist>c.xa)continue;
           gan.push([Math.max(0,d-c.R)+d*.01,c]);
         }
         gan.sort((p,q)=>p[0]-q[0]);
         // Cụm rất nhẹ (cầu) vẽ trước, không chiếm suất của điện thoại.
-        const nhe=gan.filter(g=>g[1].nhe), chon=gan.filter(g=>!g[1].nhe); if(nho)chon.length=Math.min(chon.length,4);
+        const nhe=gan.filter(g=>g[1].nhe), chon=gan.filter(g=>!g[1].nhe); if(nho)chon.length=Math.min(chon.length,window.SB_DA?.cumNho||4);
         for(const [,c] of [...nhe,...chon]){
           if(c.st===0){if(!P)chuanBi();nap(c);}
           if(c.st!==2)continue;
