@@ -1,5 +1,14 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.197.0 · 31/12/2026 · Sala Đại Quang Minh: dựng lại kiến trúc 3D phần đã có cư dân
+
+- Gói thứ hai của phương án A, gộp cả 2.196.0.
+- **Dựng lại:** Sadora (khối đế có vườn và hồ bơi trên mái, bốn tháp theo mái thật), Sarimi (đế đá, hồ bơi trên mái đế, giàn trắng), Sarica (gộp đúng hai tòa liền khối có vườn mái, trước tách nhầm năm khối), Sarina, nhà phố, nhà trưng bày xe.
+- **Thiso Mall và tháp Thisofic (tên cũ Sofic Tower):** tháp 20 tầng cao 112 m, trước chỉ 84 m; trung tâm thương mại cao 33,5 m, bỏ phần lấn ra đường phía nam.
+- **Thêm mới:** nhà câu lạc bộ mái cong, đài phun nước, vòm hoa trên cầu, cây và dù nấm trong công viên Sala.
+- **Sửa sai:** bỏ một tòa nhà hai tầng dựng nhầm trên bãi đỗ xe phía nam Thiso.
+- Bộ dựng `scripts/mo-hinh/sala_cu.py`.
+
 ## 2.196.0 · 31/12/2026 · Grand Marina Saigon và Marina Central: dựng lại kiến trúc 3D
 
 - **Tú chọn phương án A** (hai gói: Grand Marina trước, Sala sau).

@@ -109,46 +109,11 @@ def sala_tay():
     L.hop(0,0,3.35,.93,.93,.35,TR); L.hop(0,0,7.0,1.0,1.0,.28,TR); G=[(-.52,-.52,7.28),(.52,-.52,7.28),(.52,.52,7.28),(-.52,.52,7.28)]; A,B=(-.12,0,10.6),(.12,0,10.6)
     L.tu(G[0],G[1],B,A,NG_); L.tu(G[2],G[3],A,B,NG_); L.tu(G[1],G[2],B,B,NG_,.85); L.tu(G[3],G[0],A,A,NG_,.85)
     for x,y,a,b,r in V: M.dat('bt',x,y,0,rad(r),(a,b,1)); [M.dat(('cay','cay2','buiCay')[k%3],x+math.cos(rad(r+t))*(a*.5+3.2),y+math.sin(rad(r+t))*(a*.5+3.2),.05,t,rng.uniform(2.5,5)) for k,t in enumerate((38,142,221,318))]
-    for P in st: _pho(M,T,S,P,'npK',mai=T['SANG'])
+    import sala_cu; sala_cu.cau_lac_bo(M,T,S); [sala_cu.pho(M,T,S,P) for P in st]
     for a,b in NT:
         for sg in(-1,1): d=math.dist(a,b); n=(-(b[1]-a[1])/d*48*sg,(b[0]-a[0])/d*48*sg); viahe(M,LineString([_c('sala',p[0]+n[0],p[1]+n[1]) for p in(a,b)]),9,rng,None)
     return M,dict(np=st)
-def sala_dong():
-    """Thiso Mall, thap van phong, Sarimi, Sarica, Sarina, nha pho va biet thu phia dong"""
-    k=.95; o=(1350,1100); ma=g('sala',[(445,1308),(473,1280),(872,1095),(937,1206),(1150,1262),(1113,1336),(612,1521),(557,1540),(464,1382)],24); vp=g('sala',[(900,1104),(974,1057),(1122,1113),(1160,1206),(1113,1215),(928,1187)],90)
-    SI=[g('sala',V,40,k,o) for V in([(72,130),(230,65),(245,150),(270,195),(268,275),(205,280),(190,170),(110,187)],[(230,340),(290,325),(325,420),(362,510),(295,540),(255,450)],[(360,650),(420,620),(460,690),(520,780),(460,805),(420,760)],[(525,880),(570,835),(640,920),(705,980),(690,1010),(560,1070),(530,1025),(620,985),(600,960)])]
-    SC=[g('sala',V,25,k,o) for V in([(755,1125),(805,1100),(850,1160),(895,1225),(850,1240),(820,1160),(765,1145)],[(860,1290),(910,1275),(935,1340),(880,1350)],[(935,1455),(985,1430),(1020,1500),(985,1515)],[(1010,1525),(1055,1510),(1070,1560),(1025,1575)],[(1030,1610),(1075,1595),(1050,1690),(1025,1680)])]
-    SN=[g('sala',V,28,1.4,(2080,350)) for V in([(105,692),(485,492),(520,575),(135,772)],[(590,455),(930,278),(968,355),(635,505)],[(1035,222),(1375,35),(1428,120),(1078,290)])]
-    np_=[dai(t,a,b,44,14) for t,a,b in NP]+[g('sala',V,14) for V in([(2134,1011),(2208,983),(2199,1169),(2143,1172)],[(2160,1258),(2218,1221),(2276,1347),(2213,1384)])]; le=g('sala',[(1299,900),(1549,788),(1633,965),(1382,1132)],11); tr_=g('sala',[(937,1447),(1141,1317),(1187,1354),(1271,1475),(1095,1596)],9)
-    M,T,S,rng=moi(ma,vp,*SI,*SC,*SN,*np_[:-4],seed=36); vl=M.vl; K=vl('kinhNP','#4b5c66',8); TR=vl('trang','#ece6d8'); NA=vl('nauNP','#6a4a38'); AM=vl('kinhAm','#c9a36a',8); BE=vl('beSala','#c7ab84'); X=vl('kinhXanh','#6d93ab',8); w=3.6
-    o_nhe(M,'npK',5.2,3.6,K,TR,TR); o_nhe(M,'npX',5.2,4.6,AM,NA,NA); o_nhe(M,'mlK',5,6,X,TR,TR); o_kinh(M,'vpK',3.6,4,vl('kinhVP','#5f86a0',1),TR); o_mat(M,'iK',w,3.4,T['KINH'],BE,BE,lam=1,LAM=BE); o_mat(M,'iB',w,3.4,T['KINH'],BE,TR,T['LAN']); o_mat(M,'nK',w,3.4,T['KINH'],T['XAM'],T['SAN']); o_mat(M,'nB',w,3.4,T['KINH'],T['XAM'],T['SAN'],T['LAN'],sau=1.6)
-    thap(M,ma,0,4,6,lambda i,k,nk,f,nn,a:'mlK',5,TR,TR); q=ma.buffer(-9,join_style=2); [S.khoi(t,24,26.5,X,vl('kinhMai','#a9c6d2',1)) for t in ds(q)]
-    thap(M,vp,0,20,4.2,lambda i,k,nk,f,nn,a:'vpK',3.6,T['MAI'],TR); tum(M,vp,84,T['XAM'],.45,4)
-    for P in SI: S.vach(P,0,5,AM); thap(M,P,5,11,3.4,lambda i,k,nk,f,nn,a:'iB' if (k+i)%2 else 'iK',w,T['SAN'],BE,goc=BE); dinh(M,orient(P.buffer(-.3)),42.4,3,BE,2.6)
-    for P in SC: thap(M,P,0,8,3.5,lambda i,k,nk,f,nn,a:'nB' if k%3 else 'nK',w,None); mai_xanh(M,P,28,T,rng,10)
-    for P in SN: S.vach(P,0,4.6,AM); thap(M,P,4.6,9,3.4,lambda i,k,nk,f,nn,a:'nB' if k%4!=2 else 'nK',w,None); mai_xanh(M,P,35.2,T,rng,46)
-    for V,kk,oo in(([(130,160),(165,155),(190,290),(155,245)],k,o),([(480,855),(510,865),(565,925),(535,960),(490,900)],k,o),([(870,1375),(960,1330),(1000,1350),(1000,1400),(890,1415)],k,o),([(500,500),(575,455),(608,535),(545,560)],1.4,(2080,350)),([(945,245),(1020,212),(1048,300),(985,330)],1.4,(2080,350))):
-        q=g('sala',V,3,kk,oo).difference(U(SI+SC+SN).buffer(1)); [ho(M,t,.3 if kk==k else 5,TR,T['NUOC']) for t in ds(q)]; kk!=k and [S.khoi(t.buffer(2.2,join_style=2),0,4.9,BE,T['DA']) for t in ds(q)]
-    for P in np_: _pho(M,T,S,P,'npK',mai=TR)
-    S.vach(le,0,10,TR); S.phang(le,10,TR); r=le.buffer(-7,join_style=2); S.khoi(orient(r),10,12,TR); thap(M,tr_,0,2,4.2,lambda i,k,nk,f,nn,a:'npK',5.2,TR)
-    # biet thu san vuon phia dong: hai dai, moi dai hai hang
-    XT=vl('xiMang','#8d8579'); XD=vl('xiMangDam','#5d574f')
-    M.p('bd')
-    for a,b in(((150,625),(1215,85)),((318,950),(1420,385))):
-        A=_c('sala',a[0]/1.15+2180,a[1]/1.15+1000); B=_c('sala',b[0]/1.15+2180,b[1]/1.15+1000); an=math.atan2(B[1]-A[1],B[0]-A[0]); D=math.dist(A,B); n=round(D/30.4)
-        for i in range(n+1):
-            for h_ in(-1,1):
-                t=D*i/n+(h_*7); y=h_*16.5; X_,Y_=A[0]+math.cos(an)*t-math.sin(an)*y,A[1]+math.sin(an)*t+math.cos(an)*y; M.dat('bd',X_,Y_,0,an+(0 if h_<0 else math.pi),(1.22,1.4,1))
-        for sg in(-1,1): viahe(M,LineString([(A[0]+math.cos(an)*t-math.sin(an)*sg*37,A[1]+math.sin(an)*t+math.cos(an)*sg*37) for t in(-10,D+10)]),9,rng)
-    L=M.p('bd'); L.hop(0,0,0,20,16,3.6,XT); L.hop(-2,1,3.6,16,14,7,XT); L.hop(-2,1,10.6,17,15,.5,XD); L.hop(2,3,11,8,7,2.8,XT); L.hop(12,0,0,8,12,3.3,XD)
-    for x in(-7,-2.4,2.2):
-        for z in(.5,4.2,7.6): L.tu((x-1.6,-8.06 if z<1 else -6.06,z),(x+1.6,-8.06 if z<1 else -6.06,z),(x+1.6,-8.06 if z<1 else -6.06,z+2.5),(x-1.6,-8.06 if z<1 else -6.06,z+2.5),K); L.tu((x+1.6,8.06,z),(x-1.6,8.06,z),(x-1.6,8.06,z+2.5),(x+1.6,8.06,z+2.5),K)
-    c=_c('sala',2010,1547); DO=vl('doHoa','#c8393f'); S.ong([(c[0]+11*math.cos(t),c[1]+11*math.sin(t),7) for t in np.linspace(0,TAU,40)],3.4,DO,8)
-    tr=U(SI+SC+SN+np_+[ma,vp,le,tr_]).buffer(2.5)
-    for a,b in(((2120,860),(3060,380)),((1700,1120),(1790,1560)),((1840,1700),(2170,2090)),((1420,1300),(1560,1640)),((1700,1800),(1900,2180)),((2090,1000),(2130,1400))): viahe(M,LineString([_c('sala',*a),_c('sala',*b)]),8,rng,tr)
-    for t,a,b in NP:
-        d=math.dist(a,b); n=(-(b[1]-a[1])/d*38,(b[0]-a[0])/d*38); viahe(M,LineString([_c(t,p[0]+n[0],p[1]+n[1]) for p in(a,b)]),10,rng,tr)
-    return M,dict(ma=ma,vp=vp,si=SI,sc=SC,sn=SN,z=(24,84,42.4,28,35.2))
+def sala_dong(): import sala_cu; return sala_cu.sala_dong()      # Thiso, Thisofic, Sarimi, Sarica, Sarina, nha pho: dung theo anh ve tinh va phoi canh
 # ---------------------------------------------------------------- Suro, The River
 def hudson_khoi(): return [orient(Polygon(q)) for q in json.load(open(os.path.dirname(os.path.abspath(__file__))+'/bao-thu-thiem.json'))['hudson_khoi']]
 def bao_mb(*k): d=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/bao-thu-thiem.json')); return [orient(Polygon(d[t])) for t in k]
@@ -224,7 +189,7 @@ def khoi_():
     muc('suro-collection-saigon',[('T1',25,[d['suro']['t1']],d['suro']['z'][0]),('T2',32,[d['suro']['t2']],d['suro']['z'][1])]+[(f'Thấp tầng {i+1}',4 if i!=2 else 5,[p],14 if i!=2 else 17.5) for i,p in enumerate(d['suro']['lt'])],TRG)
     muc('the-river-thu-thiem',[('Seine',12,d['river']['se'],d['river']['z'][0])]+[('Thames',18,[d['river']['ht'][0]],d['river']['z'][1]),('Hudson',18,hudson_khoi(),d['river']['z'][1])],[.45,.42,.41])
     muc('the-orbis',[(f'The Orbis {i+1}',n,[p],z) for i,(n,(p,z)) in enumerate(zip((53,60),d['metronas']['o']))],[.66,.74,.80])
-    s,e=d['sarene'],d['salad']; muc('sala-dai-quang-minh',[('Thiso Mall',4,[e['ma']],24),('Sofic Tower',20,[e['vp']],84)]+[(f'Sarimi {i+1}',12,[p],42.4) for i,p in enumerate(e['si'])]+[(f'Sarica {i+1}',8,[p],28) for i,p in enumerate(e['sc'])]+[(f'Sarina {i+1}',10,[p],35.2) for i,p in enumerate(e['sn'])]+[(f'Sadora {i+1}',NSD[i],[p],NSD[i]*3.4) for i,p in enumerate(s['sd'])],[.80,.73,.63])
+    s,e=d['sarene'],d['salad']; muc('sala-dai-quang-minh',[('Thiso Mall',8,[e['ma']],33.5),('Sofic Tower',20,[e['vp']],112)]+[(f'Sarimi {i+1}',12,[p],42.4) for i,p in enumerate(e['si'])]+[(f'Sarica {i+1}',8,[p],29) for i,p in enumerate(e['sc'])]+[(f'Sarina {i+1}',10,[p],35) for i,p in enumerate(e['sn'])]+[(f'Sadora {i+1}',NSD[i],[p],NSD[i]*3.4) for i,p in enumerate(s['sd'])],[.80,.73,.63])
     muc('sarene',[('Residence A',25,[s['sr'][0]],s['z'][0]),('Residence B',25,[s['sr'][1]],s['z'][0]),('Edition E2',25,[s['sr'][2]],s['z'][0]),('Edition E1',25,[s['sr'][3]],s['z'][0])],X); muc('savila',[('Savila A',11,[d['savila']['sv'][0]],42.4),('Savila B',11,[d['savila']['sv'][1]],42.4)],[.79,.70,.58])
     muc('eco-smart-city',[(f'Lô {t[0]}',t[5],[p],19.2+(t[5]-4)*t[6] if t[7]=='L' else 9.6+(t[5]-2)*t[6]) for t,p in d['lotte']['l']],TRG); muc('sun-thu-thiem-2c',[(t[0],t[4],[p],18.4+(t[4]-4)*t[5]) for t,p in d['sun']['l']],[.74,.80,.82])
     print(json.dumps(dict(khoi=out,tam=tam,neoSarene=NSR,neoSavila=NSV),ensure_ascii=False))

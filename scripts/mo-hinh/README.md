@@ -79,3 +79,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.196.0 Grand Marina Saigon
 `grand_marina.py` (gọi từ `old_money.py gm|mct`). `mai(x,y,z)` đổi điểm thấy trên ảnh Esri z19 ở cao độ z ra chân nhà: đông 0,212 z, nam 0,2785 z. `canh_go` là nẹp kim loại kiểu cành cây, `o_luoi` khung lưới có ban công lõm, `sanh` tầng trệt. Marina Central: đế 25 m, tầng 6–35 cao 4,0 m, tầng 36–44 cao 4,39 m, tầng 45–55 cao 4,67 m (ước theo tổng 240 m và ảnh). Nhịp nẹp, cao độ từng dải là ước tính.
+
+## 2.197.0 Sala đã có cư dân
+`sala_cu.py`: `sadora` (gọi từ `sala_moi.sarene`, nướng nền bằng `bo_song.py sarene`), `sala_dong`, `cau_lac_bo`, `pho` (nhà phố dùng chung, gọi từ `thu_thiem.py salad|salat`). `ng(p,z)` đổi điểm trên mái ra chân (đông 0,02 z, bắc 0,11 z). Chiều cao tháp Thisofic theo số công bố 112–119 m, dùng 112 m. Ước tính: mặt đứng Sarina, nhà câu lạc bộ; thứ tự tháp Sadora 25 và 22 tầng suy từ độ dài mặt bắc thấy trên ảnh.

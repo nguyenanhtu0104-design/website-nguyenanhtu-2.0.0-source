@@ -153,7 +153,7 @@ KHE=dict(a=((385,1082),[(302,1220,322,1306),(443,1220,460,1306),(443,1115,460,11
     c=((1015.5,488),[(905,443,1000,462),(1030,443,1128,462),(905,520,1000,537),(1030,520,1128,537)]),d=((1015.5,998),[(905,947,1000,966),(1030,947,1128,966),(905,1024,1000,1040),(1030,1024,1128,1040)]))
 def sarene():
     B=[bao('sarene',NSR,k) for k in 'abcd']; Th=[b[0][0] for b,_ in B]; hops=[(P,t) for _,h in B for P,t in h]; j=json.load(open(f'{GOC}/assets/tools/sarene-sa-ban/mat-bang.json')); c=ll(*NSR); fw=lambda x,y:(c[0]+x-480,c[1]-(y-270))
-    SD=[g('sadora',V,72,1.05) for V in([(535,410),(560,408),(640,440),(735,475),(725,500),(700,515),(755,510),(740,565),(690,545),(665,535),(590,505),(550,505),(530,505)],[(690,560),(740,565),(775,575),(755,680),(720,765),(615,735),(640,635),(675,640)],[(385,515),(440,525),(425,600),(400,680),(380,730),(310,720),(350,580)],[(345,740),(405,765),(430,745),(530,770),(500,880),(320,830)])]
+    import sala_cu; SD=sala_cu.sd_bao()
     M,T,S,rng=moi(*Th,*SD,seed=33); vl=M.vl; X=vl('kinhSR','#3f6f93',8); X2=vl('kinhSR2','#6f9ab4',8); TR=vl('trangSR','#e8e6df'); AM=vl('kinhAm','#e2b46c',8); DO=vl('dongSR','#8a5f3e'); NEP=vl('nepSR','#2f3a42'); LC=vl('lanCanSR','#54707e',1); XA=vl('xanhDung','#7f9a3c',6); NAU=vl('nauSR','#4a3a30'); DA_=vl('daSR','#d9d1c2'); w=3.3
     # khung ban ve tien ich tang 4 (anh 06): truc theo hai khoi de E2, E1
     hc,hd=fw(498.59,222.68),fw(529.69,283.04); f=khop((2193,712),((hc[0]+hd[0])/2,(hc[1]+hd[1])/2),.1030,GSR); R=lambda *V:orient(Polygon([f(*p) for p in V]).buffer(0)); RC=lambda x0,y0,x1,y1:R((x0,y0),(x1,y0),(x1,y1),(x0,y1)); lat_=lambda V:[(x,1409-y) for x,y in V][::-1]
@@ -240,7 +240,5 @@ def sarene():
     dg=[RC(1940,60,2030,1370),RC(1590,415,1700,500),RC(1610,940,1935,1025),RC(1600,420,1690,1030),RC(2030,668,2360,775)]; S.phang(U(dg).intersection(NG_).difference(U(DE)).difference(pv),.1,vl('latLoi','#8f8a83',4)); S.phang(pv.difference(RC(1712,560,1912,856)),.14,T['CO']); rai_cay(M,pv.difference(RC(1705,552,1920,864)),26,rng,(3,6),.1)
     viahe(M,LineString(NG_.buffer(-2.2).exterior.coords),7.5,rng,U(DE).buffer(2)); viahe(M,LineString(NG_.buffer(-6.4).exterior.coords),9,rng,U(DE).buffer(1.8))
     # --- Sadora (da co cu dan)
-    BE=vl('beSadora','#cdbfa6'); o_mat(M,'dK',3.4,3.4,T['KINH'],BE,BE,lam=1,LAM=BE); o_mat(M,'dB',3.4,3.4,T['KINH'],BE,TR,T['LAN'])
-    for P,n in zip(SD,NSD): thap(M,P,0,n,3.4,lambda i,k,nk,ff,nn,a:'dB' if (k+i)%3==1 and ff else 'dK',3.4,TR,TR,goc=BE); tum(M,P,n*3.4,BE)
-    hbo=g('sadora',[(525,520),(575,530),(530,690),(470,675)],1,1.05); S.phang(hbo.buffer(9).difference(U(SD)),.08,T['DA']); ho(M,hbo,.15,TR,T['NUOC']); rai_cay(M,U(SD).convex_hull.difference(U(SD).buffer(3)).difference(hbo.buffer(4)),46,rng,(4,8)); viahe(M,LineString(U(SD).convex_hull.buffer(7).exterior.coords),8,rng,U(SD).buffer(3))
+    sala_cu.sadora(M,T,S,rng,NSD)
     return M,dict(sr=Th,sd=SD,z=(ZM_,))
