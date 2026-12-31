@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.191.0 · 31/12/2026 · The Alto: chạm vào nhà là mở mặt bằng
+
+- Mở The Alto là chạm được từng nhà ngay, không qua nút "Xem mã lô và chọn lô". Lại gần thì mã lô tự hiện trên mái.
+- Nhà chưa có mã: Garden Home hiện mặt bằng mẫu, Retail Home, Twin Villa, Oasis Villa ghi rõ chưa công bố.
+
 ## 2.190.0 · 31/12/2026 · Tìm nhà: mục Altus City mở được sa bàn 3D
 
 - Mục "Altus City" trong Tìm nhà trước chỉ có hồ sơ, nay gắn sa bàn toàn khu (`#tatca`); mục "The Alto" vẫn mở thẳng phân khu. Dự án cha và phân khu con đều phải khai trong `data/project-inventory.json`.

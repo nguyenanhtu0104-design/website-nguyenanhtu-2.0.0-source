@@ -1787,7 +1787,7 @@ function chonCanMB(k, touch = false) {
 }
 function veThanhMB() {
   let el = $('#mbBar');
-  const vt = vtBat();
+  const vt = vtBat() && !(VTB.moSan && vtNha());   // chọn lô mở sẵn: không cần thanh trạng thái
   if (!state.mb && !state.de && !vt) { if (el) el.hidden = true; return; }
   if (!el) { el = document.createElement('div'); el.id = 'mbBar'; el.className = 'mbbar'; $('#stage').append(el); }
   el.hidden = false;
@@ -2232,10 +2232,12 @@ function frame(t) {
   if (focusMap && (moving || dirty)) focusMap(interacting);
   if (moving || dirty) { natLastDraw=interacting?t:0;resize(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); drawScene(false); placeLabels(); veLaBan(); batTrach?.update(); hienDoCao(); dirty = false; }
 }
+function showTipChu(t, x, y) { const tip = $('#tip'), r = $('#stage').getBoundingClientRect(); if (!matchMedia('(hover:none)').matches) { tip.hidden = false; tip.textContent = t; tip.style.left = (x - r.left) + 'px'; tip.style.top = (y - r.top) + 'px'; } canvas.classList.add('hit'); }
 function doHover(x, y) {
   if (vtBat()) {
     const m = vtHit(x, y), ma = m && m.ma;
     if (ma !== state.vt.hover) { state.vt.hover = ma; dirty = true; }
+    if (m && m.khac != null) { showTipChu(VTB.loaiKhac[vtNhom().khac[m.khac][0]][0], x, y); return; }
     if (ma) {
       const tip = $('#tip'), r = $('#stage').getBoundingClientRect(), c = vtCan(ma);
       if (!matchMedia('(hover:none)').matches && c) { tip.hidden = false; tip.textContent = vtHien(ma) + ' · ' + c.loai; tip.style.left = (x - r.left) + 'px'; tip.style.top = (y - r.top) + 'px'; }
@@ -2345,11 +2347,12 @@ function clickAt(x, y, touch) {
   if (state.blocks && region?.hit(x,y)) return;
   const now = performance.now(), dbl = now - lastTap < 350; lastTap = now;
   if (state.mb && mbDung()) { const k = mbHit(x, y); if (k >= 0) { chonCanMB(k, touch); return; } }
-  if (vtBat()) { const m = vtHit(x, y); if (m && m.ma) { chonCanVung(m.ma, touch); return; } if (m) return; }
+  if (vtBat()) { const m = vtHit(x, y); if (m && m.ma) { chonCanVung(m.ma, touch); return; } if (m && m.khac != null) { chonKhacVung(m.khac); return; } if (m) return; }
   const id = pickAt(x, y, touch ? 12 : 0);
   if (id < 0) { if (dbl) phongTai(x, y, .5); else if (state.loSel) { state.loSel = null; refreshStates(); loNho(); state.keepScroll = true; render(); } return; }
   if (vtBat() && TOWERS[id - U.length]?.da === VTB.da) return;   // chạm vào thân toà đang bóc tầng: giữ nguyên mặt bằng
   if (id < U.length) { selectUnit(id, { fly: true }); if (dbl) fly({ ...T, dist: 55, pitch: 1.05 }); }
+  else if (vtMoThang(TOWERS[id - U.length].da, x, y, touch)) return;
   else if (TOWERS[id - U.length].da) moDuAn(TOWERS[id - U.length].da, TOWERS[id - U.length].toa);
   else if (TOWERS[id - U.length].ct) moCongTrinh(TOWERS[id - U.length].ct);
   else if (TOWERS[id - U.length].ap) moArtisan(TOWERS[id - U.length].ap, { fly: dbl });
@@ -2998,7 +3001,7 @@ function moDuAn(id, toa, code, floor) {
   region?.clear();
   state.daToa = toa || null; state.vt = null;
   if (state.mb) { state.mb = null; dirty = true; }
-  state.de = null; state.apMa = null; state.canMa = null; state.sel = -1; state.ctSel = null; state.zone = 'all'; state.daSel = id; state.tab = 'duan'; state.keepScroll = false;
+  state.de = null; state.apMa = null; state.canMa = null; state.sel = -1; state.ctSel = null; state.zone = 'all'; state.daSel = id; state.tab = 'duan'; state.keepScroll = false; vtSan(id);
   const cao = d.loai === 'thap' ? daCao(Math.max(...d.tang)) : 12;
   if(city && d.goc){state.cluster=null;state.tatCa=false;state.cut=0;cityView(d,cao)}
   else if (VUNG && d.goc) { state.tatCa = false; fly({ tx: d.tam[0], ty: W(d.tam[1]), tz: 0, dist: d.goc[0] * Math.max(1, 1.15 / Math.max(.45, canvas.clientWidth / Math.max(1, canvas.clientHeight))), pitch: d.goc[1], yaw: d.goc[2] }); }
@@ -3048,6 +3051,16 @@ function mucVung(k) {
   const c = vtNhomV(f.v, f.m.tang).can[f.m.toa][f.m.so], dt = c.s || c.d;
   return { k: 'vt:' + f.m.ma, label: `${f.v.d.ten} · ${f.m.ma}`, sub: `${f.v.loai?.[c.t] || c.t}${dt ? ` · ${dt.toLocaleString('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m²` : ''}` };
 }
+// Dự án khai moSan: mở dự án là chạm được từng nhà ngay, không qua nút "Xem mã lô".
+function vtSan(id) { const v = VTBS[id]; if (!v?.moSan) return false; VTB = v; state.vt = { tang: v.dsTang[0], sel: null, hover: null, khac: null, nha: true }; return true; }
+function vtMoThang(id, x, y, touch) {
+  if (state.daSel === id || !VTBS[id]?.moSan || C.dist > 700) return false;
+  const cu = [VTB, state.vt, state.daSel]; vtSan(id); state.daSel = id; const m = vtHit(x, y);
+  if (!m || !m.ma && m.khac == null) { [VTB, state.vt, state.daSel] = cu; return false; }
+  state.de = null; state.apMa = null; state.canMa = null; state.sel = -1; state.ctSel = null; state.tatCa = false; state.zone = 'all';
+  if (m.ma) chonCanVung(m.ma, touch); else chonKhacVung(m.khac); refreshStates(); return true;
+}
+function chonKhacVung(i) { state.vt.khac = i; state.vt.sel = null; state.tab = 'duan'; state.keepScroll = false; state.cuon = 'theVT'; dirty = true; syncHash(); render(); }
 function vtDung(id) { const v = VTBS[id]; if (v) VTB = v; return v || null; }
 function vtCao(t) { return VTB?.cao?.[t] ?? (t <= 1 ? 0 : daCao(t - 1)); }   // mặt sàn tầng t (m)
 const vtTenTang = (t) => VTB && VTB.tenTang && VTB.tenTang[t] ? `${t} (${VTB.tenTang[t]})` : String(t);
@@ -3110,7 +3123,7 @@ function vtAnh(g) {
 }
 // Ảnh dán lên mặt cắt: mặt bằng thật cắt theo đường bao, mã căn; căn đang mở bán (giỏ hàng), căn đang chọn, căn chọn tham vấn.
 function vtDungTex(g) {
-  const st = state.vt, key = [VTB.da, g.id, st.tang, st.sel, st.hover, !!st.nha, state.cart.map(c => c.k).join()].join('|');
+  const st = state.vt, key = [VTB.da, g.id, st.tang, st.sel, st.hover, st.khac, !!st.nha, state.cart.map(c => c.k).join()].join('|');
   if (vtTex.key === key && vtTex.tex) return true;
   if (VTB.lo) return vtDungLo(g, key);
   const im = vtAnh(g); if (!im) return false;
@@ -3168,11 +3181,13 @@ function vtDungLo(g, key) {
     const px = r.x / 100 * cw, py = r.y / 100 * ch, nhan = `${t}-${n}`, w = y.measureText(nhan).width + fs * .5;
     y.fillStyle = chon ? '#ff8a3d' : tv ? '#1f8f5a' : '#fffdf6'; y.fillRect(px - w / 2, py - fs * .66, w, fs * 1.32); y.fillStyle = chon || tv ? '#fff' : '#1d1a14'; y.fillText(nhan, px, py + 1);
   }
+  if (st.khac != null && g.khac) { x.beginPath(); vtKhacP(g.khac[st.khac]).forEach(([a, b], i) => i ? x.lineTo(a * k, b * k) : x.moveTo(a * k, b * k)); x.closePath(); x.fillStyle = '#ff8a3d'; x.strokeStyle = '#ff6a13'; x.lineWidth = .5 * ppm; x.fill(); x.stroke(); }
   vtTai('tex', c1); if (nha) vtTai('ten', c2); vtTex.key = key; return true;
 }
 function vtKhung(g) { const d = VTB.d, [e, n, w, h, r] = g.khung; return { x: d.tam[0] + e, y: W(d.tam[1] - n), w, h, rot: r }; }
 function veTangVung(vp) {
   if (!vtBat() || !state.blocks) return;
+  if (VTB.moSan && vtNha() && !state.vt.sel && state.vt.khac == null && C.dist > VTB.tamNhan) return;   // ở xa chữ quá nhỏ, chỉ hiện khi lại gần
   const g = vtNhom(); if (!g || !vtDungTex(g)) return;
   drawFloorTexture(vp,vtKhung(g),vtTex.tex,vtCao(state.vt.tang)+(VTB.lo?.12:0));
   if (vtNha()) drawFloorTexture(vp,vtKhung(g),vtTex.ten,VTB.mai);
@@ -3192,10 +3207,16 @@ function vtLoTai(g, cx, cy, z) {
   for (const t in g.can) for (const n in g.can[t]) { const r = g.can[t][n]; if (Math.hypot(r.x / 100 * g.rong - px, r.y / 100 * g.cao - py) < 260 && trongDaGiac(px, py, r.p)) return vtMa(t, state.vt.tang, n); }
   return null;
 }
+function vtKhacTai(g, cx, cy, z) {   // nhà chưa có mã lô: [loại, x1, y1, … x4, y4] trên ảnh phân lô
+  if (!g.khac) return -1; const p = tiaMatDat(cx, cy, z); if (!p) return -1;
+  const b = vtKhung(g), dx = p[0] - b.x, dy = p[1] - b.y, c = Math.cos(b.rot), s = Math.sin(b.rot), px = ((c * dx + s * dy) / b.w + .5) * g.rong, py = (.5 - (-s * dx + c * dy) / b.h) * g.cao;
+  return g.khac.findIndex(k => Math.hypot(k[1] - px, k[2] - py) < 160 && trongDaGiac(px, py, vtKhacP(k)));
+}
+const vtKhacP = k => [[k[1], k[2]], [k[3], k[4]], [k[5], k[6]], [k[7], k[8]]];
 function vtHit(cx, cy) {
   const g = vtNhom(); if (!g) return null;
   const lo = VTB.lo;   // nhà 3D: thử mặt mái trước, rồi giữa nhà, rồi mặt đất
-  if (lo && vtNha()) { for (const z of [VTB.mai * .62, .2]) { const m = vtLoTai(g, cx, cy, z); if (m) return { ma: m }; } return null; }
+  if (lo && vtNha()) { for (const z of [VTB.mai * .62, .2]) { const m = vtLoTai(g, cx, cy, z); if (m) return { ma: m }; const i = vtKhacTai(g, cx, cy, z); if (i >= 0) return { khac: i }; } return null; }
   if (lo) { const m = vtLoTai(g, cx, cy, .2); if (m) return { ma: m }; }
   const p = tiaMatDat(cx, cy, vtCao(state.vt.tang) + .08); if (!p) return null;
   const b = vtKhung(g), dx = p[0] - b.x, dy = p[1] - b.y, c = Math.cos(b.rot), s = Math.sin(b.rot);
@@ -3236,7 +3257,7 @@ function bayToiLo(m) {   // bay tới lô, nhìn vào nhà
 }
 function doiNhaLo(nha) { state.vt.nha = nha; vtTex.key = null; state.keepScroll = true; dirty = true; refreshStates(); render(); }
 function buocTangVung(d) { const ds = VTB.dsTang, i = ds.indexOf(state.vt.tang) + d; if (i >= 0 && i < ds.length) moTangVung(ds[i], null); }
-function dongTangVung() { state.vt = null; fly({ ...T, tz: 0 }); dirty = true; syncHash(); render(); }
+function dongTangVung() { if (VTB?.moSan && vtSan(VTB.da)) { vtTex.key = null; dirty = true; syncHash(); refreshStates(); render(); return; } state.vt = null; fly({ ...T, tz: 0 }); dirty = true; syncHash(); render(); }
 function vtBayToi(m) {   // đưa máy quay về đúng căn trên mặt cắt (ngược với vtHit)
   if (VTB.lo) return bayToiLo(m);
   const g = vtNhom(m.tang), b = vtKhung(g), [u, v] = vtXY(g.can[m.toa][m.so]), x = b.w * (u / 100 - .5), y = b.h * (.5 - v / 100), c = Math.cos(b.rot), sn = Math.sin(b.rot);
@@ -3245,7 +3266,7 @@ function vtBayToi(m) {   // đưa máy quay về đúng căn trên mặt cắt (
 function chonCanVung(ma, touch = false) {
   const m = vtTach(ma); if (!m) return;
   if (!vtBat() || state.vt.tang !== m.tang) { moTangVung(m.tang, m.ma); return; }
-  state.vt.sel = m.ma; state.tab = 'duan'; state.keepScroll = false; state.cuon = 'theVT';
+  state.vt.sel = m.ma; state.vt.khac = null; state.tab = 'duan'; state.keepScroll = false; state.cuon = 'theVT';
   syncHash(); render(); dirty = true;
   if (VTB.lo) { if (C.dist > 170) bayToiLo(m); if (!touch && innerWidth < 860) { const p = $('#panel'); if (p) p.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } return; }
   if (touch) { vtBayToi(m); return; }
@@ -3311,14 +3332,19 @@ function vtCardHtml(o) {
   ${VTB.banTinh ? `<p><a class="btn primary block" href="${esc(VTB.banTinh)}?can=${encodeURIComponent(o.ma)}" target="_top">Bản tính căn ${esc(o.ma)} theo phương thức thanh toán →</a></p>` : ''}
   <div class="row"><button class="btn ${inCart(k) ? '' : 'primary'}" data-vtchon="${esc(o.ma)}" data-vtsub="${esc(sub)}">${inCart(k) ? '✓ Đã chọn để tham vấn · bỏ chọn' : 'Chọn căn này để tham vấn'}</button></div></div>`;
 }
+function vtKhacHtml(g) {
+  const q = state.vt.khac != null && g.khac?.[state.vt.khac]; if (!q) return '';
+  const [ten, mo] = VTB.loaiKhac[q[0]], mau = VTB.mau?.[q[0]];
+  return `<div class="card" id="theVT"><h3 style="margin-top:0">${esc(ten)}</h3><p class="small">${esc(mo)}</p>${mau?.anh ? `<figure class="lay"><img src="${esc(mau.anh)}" alt="Mặt bằng mẫu ${esc(ten)}, bản vẽ chủ đầu tư" loading="lazy" data-zoom="${esc(mau.anh)}"><figcaption><span class="mute">Chạm để phóng to</span></figcaption></figure>` : ''}</div>`;
+}
 function vtLoHtml() {
   const g = VTB.nhom[0];
   if (!vtBat()) return `<div class="card"><b>Chọn từng lô trên sa bàn</b><p class="mute small">${nf.format(VTB.tongCan)} lô theo sơ đồ phân lô của chủ đầu tư. ${esc(VTB.nguon)}</p>${vtTimHtml()}<p><button class="btn primary block" data-vttang="1">Xem mã lô và chọn lô</button></p></div>`;
   const nha = !!state.vt.nha, o = state.vt.sel && vtCan(state.vt.sel);
   const ds = VTB.toa.filter(t => g.can[t]).map(t => { const so = Object.keys(g.can[t]).sort(vtSoSort); return `<details class="small"${o && o.toa === t ? ' open' : ''}><summary><b>${esc(t)}</b> · ${so.length} lô · ${esc(VTB.loai[g.can[t][so[0]].t])}</summary><p>${so.map(n => { const ma = vtMa(t, 1, n); return `<button class="chip" data-vtcan="${esc(ma)}" aria-pressed="${state.vt.sel === ma}">${esc(n)}${inCart('vt:' + ma) ? ' ✓' : ''}</button>`; }).join(' ')}</p></details>`; }).join('');
-  return `<div class="card"><b>Chọn lô</b>
-    <p class="small"><button class="chip" data-vtnha="1" aria-pressed="${nha}">Nhà 3D</button> <button class="chip" data-vtnha="0" aria-pressed="${!nha}">Sơ đồ phân lô</button> <button class="lk" data-vtdong="1">Thoát chọn lô</button></p>
-    ${o ? '' : '<p class="mute small">Chạm vào nhà trên sa bàn hoặc chọn mã lô bên dưới.</p>'}${vtTimHtml()}${o ? '' : ds}</div>${o ? vtCardHtml(o) + `<div class="card"><b>Lô khác trong dự án</b>${ds}</div>` : ''}`;
+  return `${vtKhacHtml(g)}<div class="card"><b>Chọn lô</b>
+    <p class="small"><button class="chip" data-vtnha="1" aria-pressed="${nha}">Nhà 3D</button> <button class="chip" data-vtnha="0" aria-pressed="${!nha}">Sơ đồ phân lô</button> ${VTB.moSan ? '' : '<button class="lk" data-vtdong="1">Thoát chọn lô</button>'}</p>
+    ${o ? '' : '<p class="mute small">Chạm vào nhà trên sa bàn để mở mặt bằng, hoặc chọn mã lô bên dưới.</p>'}${vtTimHtml()}${o ? '' : ds}</div>${o ? vtCardHtml(o) + `<div class="card"><b>Lô khác trong dự án</b>${ds}</div>` : ''}`;
 }
 function vtHtml() {
   if (VTB.lo) return vtLoHtml();

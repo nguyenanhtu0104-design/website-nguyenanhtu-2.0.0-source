@@ -5,7 +5,7 @@ from PIL import Image
 from shapely.geometry import Polygon,LineString,MultiPoint
 from shapely import affinity,ops
 from so_hoa import *
-VS='?v=2.190.0'; RA=os.path.join(H_,'../../../assets/tools/altus-city-sa-ban'); D=json.load(open(os.path.join(H_,'altus.json')))
+VS='?v=2.191.0'; RA=os.path.join(H_,'../../../assets/tools/altus-city-sa-ban'); D=json.load(open(os.path.join(H_,'altus.json')))
 os.makedirs(RA+'/tang',exist_ok=True); SAN=dict(GH=(2.6,1.6),PGH=(6.0,.9))
 N=D['nha']; C=((min(q['x'] for q in N)+max(q['x'] for q in N))/2,(min(q['y'] for q in N)+max(q['y'] for q in N))/2)
 ll=lambda x,y:[round(NEO[0]+(y-270)/mLat,7),round(NEO[1]+(x-480)/mLon,7)]
@@ -27,6 +27,9 @@ def ghi(q):
     if so<=11: return 'Dãy ngang phía bắc, gần Forum Garden'
     if so>=63: return 'Dãy ngang phía nam, gần vòng xoay Altus Boulevard'
     return 'Dãy trong, lưng cách dãy B5 một khoảng cây xanh; mặt tiền nhìn ra đường 7 m'
+# nha chua co ma: chi loai nha va dau dat, de cham vao la biet mau nha
+SAN2=dict(SAN,RH=(.3,.3),TV=(2.6,1.2),OV=(1.6,1.4))
+def khac_(q): SAN.update(SAN2); return [q['l'],*[round(t) for v in odat(q) for t in px(*v)]]
 HU=lambda g:['Đông','Đông Bắc','Bắc','Tây Bắc','Tây','Tây Nam','Nam','Đông Nam'][round((g%360)/45)%8]
 for q in ma:
     t,n=q['ma'].split('-'); p=[px(*v) for v in P[q['ma']]]; X=(sum(v[0] for v in p)/4,sum(v[1] for v in p)/4); f=6 if q['l']=='PGH' else 0
@@ -37,7 +40,8 @@ for t in('gh','pgh'): i=Image.open(f'{sys.argv[3]}/{t}.png').convert('RGB'); i.r
 json.dump({'da':'the-alto','tongCan':len(ma),'toa':['A6','B3','B5'],'tenToa':{},'loai':{'GH':'Garden Home','PGH':'Premium Garden Home'},'cao':{'1':.12},'lo':True,'mai':14.6,'coChu':1.6,'maMau':'{toa}-{so}',
  'mau':{'GH':{'anh':'tang/gh.webp'+VS,'ten':'Garden Home 6 × 17 m','phong':'3 phòng ngủ, 3 phòng tắm, 1 WC khách'},'PGH':{'anh':'tang/pgh.webp'+VS,'ten':'Premium Garden Home 6 × 20,5 m','phong':'3 phòng ngủ, 3 phòng tắm, 1 WC khách, sân trong tầng 2'}},
  'banTinh':'/assets/tools/altus-city-bang-tinh/','nguon':'Đợt ưu tiên gồm 127 Garden Home và 64 Premium Garden Home, mã lô theo bản phân lô 27/12/2026. Diện tích là căn điển hình, căn góc có thể khác.',
- 'nhom':[{'id':'lo','ten':'Sơ đồ phân lô','tang':[1],'anh':'tang/the-alto-lo.webp'+VS,'rong':W,'cao':H,'khung':[round(e,2),round(n,2),round(x1-x0,2),round(y1-y0,2),round(rot,5)],'vien':{'khu':[[round(u),round(v)] for u,v in list(U_.simplify(4).exterior.coords)[:-1]]},'can':can}]},open(RA+'/the-alto-can.json','w'),ensure_ascii=False,separators=(',',':'))
+ 'moSan':1,'tamNhan':430,'loaiKhac':{'GH':['Garden Home','Mặt bằng mẫu Garden Home 6 × 17 m: đất 102 m², sàn 229 m². Căn này nằm ngoài đợt ưu tiên, mã lô chưa công bố.'],'RH':['Retail Home','Nhà phố kinh doanh bốn tầng. Diện tích, mặt bằng và mã lô chưa công bố.'],'TV':['Twin Villa','Biệt thự song lập ba tầng. Diện tích, mặt bằng và mã lô chưa công bố.'],'OV':['Oasis Villa','Biệt thự đơn lập quanh Zen Garden. Diện tích, mặt bằng và mã lô chưa công bố.']},
+ 'nhom':[{'id':'lo','ten':'Sơ đồ phân lô','tang':[1],'anh':'tang/the-alto-lo.webp'+VS,'rong':W,'cao':H,'khung':[round(e,2),round(n,2),round(x1-x0,2),round(y1-y0,2),round(rot,5)],'vien':{'khu':[[round(u),round(v)] for u,v in list(U_.simplify(4).exterior.coords)[:-1]]},'can':can,'khac':[khac_(q) for q in N if not q['ma']]}]},open(RA+'/the-alto-can.json','w'),ensure_ascii=False,separators=(',',':'))
 print('lo',len(ma),W,H,os.path.getsize(RA+'/tang/the-alto-lo.webp')//1024,'KB')
 # ---------- du an
 CAO=dict(GH=12.4,PGH=12.4,RH=15.4,TV=12.4,OV=14.4)

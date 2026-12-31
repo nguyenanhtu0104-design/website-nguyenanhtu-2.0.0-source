@@ -277,6 +277,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 
 ## 14. Nhật ký thay đổi nguyên tắc
 - 2026-12-30 — **2.185.0** Sarene, Savila dựng ở `scripts/mo-hinh/sala_moi.py`. Có sa bàn thật thì theo sa bàn thật, phối cảnh chỉ bổ sung chỗ khuất. Tầng lặp lại dựng thành một phần rồi đặt nhiều lần cho nhẹ.
+- 2026-12-31 — **2.191.0** Khu thấp tầng có mã lô: khai `moSan`, `tamNhan` (khoảng cách bắt đầu hiện mã lô), `khac` và `loaiKhac` (nhà chưa có mã) trong tệp `-can.json` để chạm vào nhà là mở mặt bằng.
 - 2026-12-31 — **2.190.0** Đô thị có phân khu con: khai sa bàn trong `data/project-inventory.json` cho **cả đô thị lẫn phân khu**, rồi mở thử `/tim-nha/#<mã>` của từng mục. Altus City từng thiếu nên Tìm nhà không có nút mở 3D.
 - 2026-12-31 — **2.189.0** The Orbis: chỉ đăng ba mức chiết khấu, lãi suất gói VIP, lịch thanh toán dự kiến; điều khoản hợp đồng vay không đăng.
 - 2026-12-31 — **2.188.0** Metronas, ga Thủ Thiêm dựng ở `scripts/mo-hinh/metronas_moi.py`; khu ga chưa có thiết kế duyệt nên để khối nhạt màu, nhãn "ý tưởng".
