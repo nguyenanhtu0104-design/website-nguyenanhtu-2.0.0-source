@@ -5,7 +5,7 @@ from PIL import Image
 from shapely.geometry import Polygon,LineString,MultiPoint
 from shapely import affinity,ops
 from so_hoa import *
-VS='?v=2.187.0'; RA=os.path.join(H_,'../../../assets/tools/altus-city-sa-ban'); D=json.load(open(os.path.join(H_,'altus.json')))
+VS='?v=2.190.0'; RA=os.path.join(H_,'../../../assets/tools/altus-city-sa-ban'); D=json.load(open(os.path.join(H_,'altus.json')))
 os.makedirs(RA+'/tang',exist_ok=True); SAN=dict(GH=(2.6,1.6),PGH=(6.0,.9))
 N=D['nha']; C=((min(q['x'] for q in N)+max(q['x'] for q in N))/2,(min(q['y'] for q in N)+max(q['y'] for q in N))/2)
 ll=lambda x,y:[round(NEO[0]+(y-270)/mLat,7),round(NEO[1]+(x-480)/mLon,7)]

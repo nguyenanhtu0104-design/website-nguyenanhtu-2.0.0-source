@@ -1,5 +1,18 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.190.0 · 31/12/2026 · Tìm nhà: mục Altus City mở được sa bàn 3D
+
+- Mục "Altus City" trong Tìm nhà trước chỉ có hồ sơ, nay gắn sa bàn toàn khu (`#tatca`); mục "The Alto" vẫn mở thẳng phân khu. Dự án cha và phân khu con đều phải khai trong `data/project-inventory.json`.
+- Gộp cả 2.186.1 và 2.187.0 (chưa lên web), ghép trên 2.189.0.
+
+## 2.189.0 · 31/12/2026 · The Orbis: chiết khấu, gói VIP và lịch thanh toán dự kiến
+
+- Bài và hồ sơ The Orbis ghi ba mức chiết khấu, lãi suất gói VIP 7%, lịch thanh toán dự kiến. Điều khoản hợp đồng vay không đăng.
+
+## 2.188.0 · 31/12/2026 · Metronas, The Orbis dựng lại, thêm ga Thủ Thiêm
+
+- Cụm `tt-metronas` dựng lại, cụm mới `tt-ga` là khối ý tưởng, bộ dựng `scripts/mo-hinh/metronas_moi.py`. Số tầng và chiều cao ngoài The Orbis là ước tính.
+
 ## 2.187.0 · 30/12/2026 · Altus City: dựng lại theo sa bàn nhà mẫu
 
 - **Tiện ích:** khu khách sạn và dịch vụ 24/7, trường liên cấp, sân bóng, mầm non, bãi xe, clubhouse dựng theo ảnh sa bàn Tú chụp; chân đế đo trên phối cảnh toàn khu.

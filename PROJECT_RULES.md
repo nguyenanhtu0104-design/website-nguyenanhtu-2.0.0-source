@@ -277,6 +277,9 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 
 ## 14. Nhật ký thay đổi nguyên tắc
 - 2026-12-30 — **2.185.0** Sarene, Savila dựng ở `scripts/mo-hinh/sala_moi.py`. Có sa bàn thật thì theo sa bàn thật, phối cảnh chỉ bổ sung chỗ khuất. Tầng lặp lại dựng thành một phần rồi đặt nhiều lần cho nhẹ.
+- 2026-12-31 — **2.190.0** Đô thị có phân khu con: khai sa bàn trong `data/project-inventory.json` cho **cả đô thị lẫn phân khu**, rồi mở thử `/tim-nha/#<mã>` của từng mục. Altus City từng thiếu nên Tìm nhà không có nút mở 3D.
+- 2026-12-31 — **2.189.0** The Orbis: chỉ đăng ba mức chiết khấu, lãi suất gói VIP, lịch thanh toán dự kiến; điều khoản hợp đồng vay không đăng.
+- 2026-12-31 — **2.188.0** Metronas, ga Thủ Thiêm dựng ở `scripts/mo-hinh/metronas_moi.py`; khu ga chưa có thiết kế duyệt nên để khối nhạt màu, nhãn "ý tưởng".
 - 2026-12-30 — **2.187.0** Altus City: tiện ích quanh The Alto dựng trong `scripts/mo-hinh/altus_ti.py`, chân đế ở `scripts/mat-bang/altus/tien_ich.json` (sinh bằng `tien_ich.py`). Khi brochure và sa bàn nhà mẫu khác nhau, Tú chọn theo sa bàn.
 - 2026-12-30 — **2.186.0** Altus City là sa bàn vùng riêng (`SB_VUNG` có `home`, `gonNhan`), cụm `al-*` dựng bằng `scripts/mo-hinh/altus.py`. Tọa độ nhà ở `scripts/mat-bang/altus/altus.json`; `xuat.py` sinh `du-an.json`, `the-alto-can.json`, `cong-trinh.json`, ảnh sơ đồ và layout, không sửa tay. Mã lô: 04, 13, 14 thay bằng 03A, 12A, 12B. Có giá hoặc tình trạng lô thì thêm `gioHang` vào `the-alto-can.json`. Cụm dài quá 650 m tính từ tâm phải tăng `M.ti`.
 - 2026-12-30 — **2.184.0** Chuẩn dựng tòa nhà: (1) đường bao từng cánh lấy từ mặt bằng tầng hoặc tổng mặt bằng; (2) khớp lên ảnh vệ tinh, đo độ nghiêng theo sống dọc của tháp; (3) mặt đứng, mái theo ảnh thực tế; (4) so lại cùng góc với ảnh thật trước khi giao. Mẫu: `lt()`, `cn()` trong `scripts/mo-hinh/empire.py`.

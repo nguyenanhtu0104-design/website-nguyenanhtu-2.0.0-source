@@ -450,6 +450,7 @@
     "saBanTrang": "index.html#aqua",
     "ghiChu": "Sa bàn chung Waterpoint. Số căn đã được tính trong dự án mẹ."
   },
+  "altus-city": { "saBan": "altus-city-sa-ban", "saBanTrang": "index.html#tatca" },
   "the-alto": {
     "timNha": true,
     "timNhaRegion": "vung-ve-tinh-san-bay-long-thanh",

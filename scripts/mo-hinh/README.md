@@ -21,6 +21,8 @@ Chuẩn đầu tiên: Thành phố mới Bình Dương (2.162.0). Nền luôn l�
 
 Thủ Thiêm, khu Empire City (`empire.py`): mái lệch về nam 0,078 và về tây 0,032 mỗi mét cao. Điểm đo lấy theo điểm ảnh z19 của Esri World Imagery, hàm `px` đổi sang hệ sa bàn; `python3 empire.py khoi` in khối đơn giản cho `vung-trung-tam/du-an.json`.
 
+`metronas_moi.py`: cụm `metronas` (Metronas, The Orbis) và `ga` (ga Thủ Thiêm, cụm tháp ý tưởng), thay phần Metronas cũ trong `thu_thiem.py`.
+
 `thu_thiem.py` (nhập hàm từ `empire.py`): 11 cụm còn lại của Thủ Thiêm: `meta`, `metb` (The Metropole), `sarene` (kèm Sadora), `savila`, `salat`, `salad` (Sala đã có cư dân), `suro`, `river`, `metronas`, `lotte`, `sun`. Bảng `ANH` ghi góc ô z19 của từng ảnh, `g(ảnh, điểm, cao)` đổi điểm trên mái ra chân nhà. Độ nghiêng khu này: mái lệch nam 0,11 và tây 0,02 mỗi mét cao. `villa-sala.json` là 175 mái ngói Sala dò tự động theo màu. `python3 thu_thiem.py khoi` in khối đơn giản, tâm cụm và neo Sarene, Savila. Sarene, Savila, The Opera, Metronas lấy đường bao từ `mat-bang.json` của sa bàn riêng.
 
 ## Thêm một công trình
