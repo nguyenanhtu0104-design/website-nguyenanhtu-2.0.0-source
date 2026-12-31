@@ -53,6 +53,24 @@
    ]
   },
   {
+   "id": "cau-thu-thiem-3",
+   "ten": "Cầu Thủ Thiêm 3",
+   "phu": "Theo phương án · chưa phê duyệt",
+   "moTa": "Phương án nghiên cứu: cầu dây văng một tháp chữ A, sáu làn xe, nối đường Tôn Đản (Quận 4 cũ) sang trục đường giữa khu 2B và khu 2C Thủ Thiêm. Chưa có quyết định đầu tư. Chiều cao tháp, cao độ mặt cầu, chỗ tiếp đất hai đầu là ước tính.",
+   "tam": [
+    -560,
+    1351
+   ],
+   "cao": 113,
+   "khoi": [],
+   "goc": [
+    950,
+    0.42,
+    -0.35
+   ],
+   "nhan": "Cầu Thủ Thiêm 3 · phương án"
+  },
+  {
    "id": "cau-thu-thiem-4",
    "ten": "Cầu Thủ Thiêm 4",
    "phu": "Theo phương án · chưa xây xong",

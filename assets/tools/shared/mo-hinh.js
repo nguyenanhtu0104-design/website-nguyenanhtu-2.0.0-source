@@ -122,7 +122,7 @@ window.natMoHinh = (() => {
         if(gl.isContextLost())return;
         if(h.anh)napAnh(c,h.anh);
         if(h.lop){c.lop=await napLop(h.lop.tep,h.lop.met.length);c.met=new Float32Array(24).fill(1);c.met.set(h.lop.met);if(gl.isContextLost())return;}
-        c.goc=[h.tam[0],h.tam[1],0];c.ti=h.ti; const M=new Float32Array(320); h.vl.slice(0,64).forEach((m,i)=>M.set(m,i*4)); MAU.forEach((m,i)=>M.set([...m,0],(63+i)*4)); c.vl=M;
+        c.goc=c.dat?[c.dat[0],c.dat[1],0]:[h.tam[0],h.tam[1],0];c.ti=h.ti; const M=new Float32Array(320); h.vl.slice(0,64).forEach((m,i)=>M.set(m,i*4)); MAU.forEach((m,i)=>M.set([...m,0],(63+i)*4)); c.vl=M;
         c.phan=h.phan.map(p=>{
           const vao=gl.createVertexArray();gl.bindVertexArray(vao);
           const buf=(k,off,n)=>{const q=gl.createBuffer();gl.bindBuffer(k,q);gl.bufferData(k,new Uint8Array(b,o+off,n),gl.STATIC_DRAW);};

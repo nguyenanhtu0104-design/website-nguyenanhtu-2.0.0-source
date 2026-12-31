@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.198.0 · 31/12/2026 · One Central Saigon dựng lại, thêm cầu Thủ Thiêm 3
+
+- **One Central Saigon:** hình khối theo mặt cắt và phối cảnh 2026. Khối đế cao 55 m (trước 35 m); tháp Tây 235 m, có vai thấp 136 m phía Calmette; tháp Đông 225 m (trước 217 m), phần trên đua ra 9 m; hai hộp kính vàng, hộp kính mặt tiền, mái đón sảnh. Sa bàn riêng `one-central-sa-ban` dùng cùng mô hình thay khối trắng. Thay ảnh bài và ảnh bìa.
+- **Cầu Thủ Thiêm 3, theo phương án (chưa phê duyệt):** tuyến theo chỉ định của Tú, từ đường Tôn Đản vượt Nguyễn Tất Thành, qua sông, vào giữa khu 2B và 2C, hạ xuống gần đường Tố Hữu. Cầu dây văng một tháp chữ A, sáu làn. Bỏ cây trong hành lang cầu ở công viên hai bờ.
+- `mo-hinh.js`: cụm có `dat` được đặt lại vị trí, để sa bàn riêng dùng chung mô hình của vùng.
+
 ## 2.197.0 · 31/12/2026 · Sala Đại Quang Minh: dựng lại kiến trúc 3D phần đã có cư dân
 
 - Gói thứ hai của phương án A, gộp cả 2.196.0.

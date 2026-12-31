@@ -82,3 +82,7 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.197.0 Sala đã có cư dân
 `sala_cu.py`: `sadora` (gọi từ `sala_moi.sarene`, nướng nền bằng `bo_song.py sarene`), `sala_dong`, `cau_lac_bo`, `pho` (nhà phố dùng chung, gọi từ `thu_thiem.py salad|salat`). `ng(p,z)` đổi điểm trên mái ra chân (đông 0,02 z, bắc 0,11 z). Chiều cao tháp Thisofic theo số công bố 112–119 m, dùng 112 m. Ước tính: mặt đứng Sarina, nhà câu lạc bộ; thứ tự tháp Sadora 25 và 22 tầng suy từ độ dài mặt bắc thấy trên ảnh.
+
+## 2.198.0 One Central, cầu Thủ Thiêm 3
+`one_central.py` (gọi từ `old_money.py one`): cao độ đo trên mặt cắt có ghi tầng, lấy tháp Tây 235 m làm mốc tỷ lệ. Sa bàn riêng dùng chung `om-one.bin` qua khoá `dat` trong `data/mo-hinh-vung.json` (x Đông, y Bắc của sa bàn riêng).
+`cau_tt3.py` (gọi từ `bo_song.py tt3`): đổi tuyến ở `TIM`; đổi xong phải dựng lại `dong,kh` để bỏ cây trong hành lang. Cao độ, tháp, nhánh lên là ước tính.

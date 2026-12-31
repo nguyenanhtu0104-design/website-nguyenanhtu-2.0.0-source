@@ -88,16 +88,7 @@ def marq():
     for P,C in((A,CA),(B,CB)): thap(M,P,0,1,z0,lambda *_:'qS',4.2,None); S.vach(P.buffer(.3,join_style=2),z0-.6,z0+.2,DO); thap(M,P,z0,24,H,lambda i,k,nk,f,n,g:'qD' if nk<=2 or k in(0,) and nk>4 else 'qB' if (k//2+i)%2 else 'qK',w,T['LAT'],BE); z=z0+24*H; C=orient(C.intersection(P.buffer(.1))); q=orient(C.buffer(-1.5)); S.vach(q,z,z+3.4,X); S.khoi(C,z+3.4,z+4.2,DO); mai_xanh(M,C,z+4.2,T,rng,10); rai_cay(M,P.buffer(-1).difference(C),12,rng,(1.5,3),z,ten=('buiCay','cay'))
     hb_=cn_(-1939,1639,24,5,-46); z=z0+24*H+.05; ho(M,orient(hb_.intersection(A.buffer(-1.2))),z,T['TRANG'],T['NUOC']) if hb_.intersection(A.buffer(-1.2)).area>30 else None
     lo_=orient(U([A,B]).convex_hull.buffer(5)); quanh(M,T,S,lo_,U([A,B]),rng,50,3,False); bong_ng(M,lo_.difference(U([A,B]).buffer(1)),16,rng); return M,dict(a=A,b=B,z=z0+25.2*H)
-def one():
-    D_,W_,De=[don(sb('one-central',-1987,-261,k,0),.5) for k in('dong','tay','de')]; M,T,S,rng=moi_(D_,W_,De,seed=56); vl=M.vl; X=vl('kinhOne','#8fa9bb',8); X2=vl('kinhOne2','#5d6e7a',8); KH=vl('khungOne','#c6ccd0'); DE=vl('denOne','#23272a'); SA=vl('hopSang','#dbe6ec',8); w=3.8; HD=212/47; HW=235/56
-    for t,k,H in(('wK',X,HW),('wD',DE,HW),('eK',X2,HD),('eD',DE,HD)): o_nhe(M,t,w,H,k,KH if k!=DE else DE,KH if k!=DE else DE)
-    o_nhe(M,'dK',5,5,vl('kinhDe','#d9c29a',8),KH,KH); thap(M,De,0,7,5,lambda *_:'dK',5,T['LAT'],KH); san_vuon(M,De,35,T,rng,U([D_,W_]).buffer(1),50)
-    # thap tay: than duoi, dai den, khoi tren lui lech
-    n1,n2=30,56-7; f0=math.ceil(35/HW); thap(M,W_,35,n1,HW,lambda i,k,nk,f,n,g:'wD' if f in(21,22,23,24) else 'wK',w,T['CO'],KH); z=35+n1*HW; rai_cay(M,W_.buffer(-1.5),14,rng,(2,4),z,ten=('cay','buiCay')); c=W_.centroid; Q=orient(affinity.rotate(affinity.scale(W_,.84,.84,origin=c),9,origin=c)); m=int((235-z)/HW)
-    thap(M,Q,z,m,HW,lambda i,k,nk,f,n,g:'wK',w,T['LAT'],KH); zt=z+m*HW; S.vach(Q,zt,zt+6,X); b=affinity.scale(Q,.5,.62,origin=list(Q.exterior.coords)[2]).buffer(1.6,join_style=2); S.khoi(orient(b),z+4*HW,z+9*HW,SA,KH)
-    # thap dong: hop kinh sang nho ra
-    m=int((212-35)/HD); thap(M,D_,35,m,HD,lambda i,k,nk,f,n,g:'eD' if f in(14,15) else 'eK',w,T['LAT'],KH); ze=35+m*HD; S.vach(D_,ze,ze+6,X2); q=orient(affinity.scale(D_,.62,1.12,origin=list(D_.exterior.coords)[0]).buffer(1.8,join_style=2)); S.khoi(q,35+23*HD,35+28*HD,SA,KH); S.phang(q,35+23*HD,KH)
-    lo_=lo((-2072,-250),(-1932,-188),(-1900,-222),(-2018,-335),(-2036,-318)); quanh(M,T,S,lo_,De,rng,40,3); return M,dict(d=D_,w=W_,de=De,z=(ze+6,zt+6))
+def one(): import one_central; return one_central.one()       # xem one_central.py
 def sunw():
     f=lambda k,i:don(sb('sunwah-pearl',147,1740,k,i),.8); De,WH,SH,GH,G2=f('w',0),f('w',1),f('s',0),f('g',0),f('g',1); M,T,S,rng=moi_(De,seed=57); vl=M.vl; X=vl('kinhSunw','#4f8099',8); TR=vl('trangSunw','#e4e6e4'); XA=vl('xamSunw','#8c979c'); w,H=3.5,3.26; z0=21.3
     o_nhe(M,'pK',w,H,X,TR,TR); o_mat(M,'pB',w,H,X,TR,TR,T['LAN'],sau=1.1); L=M.p('pD'); a=w/2; L.tu((-a,0,0),(a,0,0),(a,0,H),(-a,0,H),TR); L.tu((-.45,-.04,.8),(.45,-.04,.8),(.45,-.04,2.4),(-.45,-.04,2.4),X); o_nhe(M,'pS',4.2,z0/5,vl('kinhDe','#8fb0bb',8),TR,XA)
@@ -154,7 +145,7 @@ def khoi_():
     muc('the-marq',[('Tháp A',26,[d['marq']['a']],d['marq']['z']),('Tháp B',26,[d['marq']['b']],d['marq']['z'])],G)
     muc('grand-marina-saigon',[('Lake',47,[b['lake']],176.4),('Sea',47,[b['sea'],b['l4b']],180.3),('Cove',47,[b['cove']],180.3),('Lagoon',45,[b['lagoon']],179.2),('Marina Central',55,[d['mct']['p'],d['mct']['de']],240)],N); out['grand-marina-saigon']['toa'][-1]['hop'][1][-1]=25
     g=d['gr']; muc('vinhomes-golden-river',[(f'Aqua {i+1}',n,[g['a'][i]],g['z'][i]) for i,n in enumerate((50,50,42,36))]+[('Lux 6',50,[g['l']],g['z'][4]),('The Victoria',4,[p for _,p in d['vic']['v']],15)],X)
-    o=d['one']; muc('one-central-saigon',[('Tháp Tây',56,[o['w']],235),('Tháp Đông',47,[o['d']],r(o['z'][0])),('Khối đế',7,[o['de']],35)],X)
+    o=d['one']; muc('one-central-saigon',[('Tháp Tây',56,[o['manh'],o['canh']],235),('Tháp Đông',47,[o['d']],225),('Khối đế',7,[o['de']],55.4)],X); out['one-central-saigon']['toa'][0]['hop'][1][-1]=136
     s=d['sunw']; muc('sunwah-pearl',[('White House',50,[s['w']],164.7),('Silver House',45,[s['s']],148.4),('Golden House',50,[s['g']],164.7),('Khối đế',6,[s['de']],21.3)],X)
     h=d['gmh']; muc('the-grand-manhattan',[(f'A{i+1}',38,[p] if i<2 else [p],h['z']) for i,p in enumerate(h['a'])],X)
     l=d['lli']; muc('lancaster-lincoln',[('Tháp A',39,[l['a']],l['z']+3.4),('Tháp B',38,[l['b']],l['z']),('Khối văn phòng',8,[l['o']],32)],G)

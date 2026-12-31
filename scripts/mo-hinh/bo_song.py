@@ -351,7 +351,15 @@ def cv_kh():
     tr=U([dao,lg.buffer(1),cat_,tron(110,-1562,21),tron(*c,28)]+[cn_(x-18,y-34,26,44,-29) for x,y in((-8,-1470),(22,-1490),(52,-1510))]+[cn_(x,y,w+12,h+12,-29) for x,y,w,h in KHO]); rai_cay(M,V.buffer(-2),520,rng,(6,10),tranh=tr,ten=('cay','cay2','dua','cay')); den_doc(M,ke.buffer(9,cap_style=2).exterior.coords[:0] or cong(BKH,80)-[4,7],26); bong_ng(M,U([dao,cat_]),130,rng)
     S.khoi(LineString(cong([(262,-1560),(300,-1548),(322,-1580),(318,-1622)],30)).buffer(3),.3,1.1,T['GO3']); thuyen(M,-560,-1035,-.68,70); thuyen(M,-95,-1300,-.45,46); thuyen(M,330,-1500,.3,24); return M
 def ds_(q): return [orient(t) for t in(getattr(q,'geoms',None) or [q]) if t.geom_type=='Polygon' and t.area>8]
-CUM=dict(ttt1=(cau_tt1,'song-tt1'),bs=(cau_bs,'song-bs'),db=(cau_db,'song-db'),tt4=(cau_tt4,'song-tt4'),dong=(cv_dong,'song-dong'),st=(cv_st,'song-st'),qt=(qt,'song-qt'),hc=(hc,'song-hc'),bd=(cv_bd,'song-bd'),nr=(cv_nr,'song-nr'),kh=(cv_kh,'song-kh'))
+def tt3(): import cau_tt3; return cau_tt3.cau_tt3()
+def tranh_tt3(f):
+    """bo cay, nguoi, den nam trong hanh lang cau Thu Thiem 3"""
+    def g():
+        import cau_tt3; H=cau_tt3.hanh_lang(20); M=f(); M.bui=[b for b in getattr(M,'bui',[]) if not H.contains(Point(b[0],b[1]))]
+        for k,v in M.th.items(): M.th[k]=[p for p in v if not H.contains(Point(p[0],p[1]))]
+        return M
+    return g
+CUM=dict(ttt1=(cau_tt1,'song-tt1'),bs=(cau_bs,'song-bs'),db=(cau_db,'song-db'),tt3=(tt3,'song-tt3'),tt4=(cau_tt4,'song-tt4'),dong=(tranh_tt3(cv_dong),'song-dong'),st=(cv_st,'song-st'),qt=(qt,'song-qt'),hc=(hc,'song-hc'),bd=(cv_bd,'song-bd'),nr=(cv_nr,'song-nr'),kh=(tranh_tt3(cv_kh),'song-kh'))
 NUONG=False
 # Cum co mat nen nuong bang Blender: met moi diem anh, do dam cua co (1 che het, nho hon thi thay anh ve tinh o duoi)
 NEN=dict(dong=(.36,.9),st=(.35,.5),qt=(.25,1),hc=(.32,.95),bd=(.3,.95),nr=(.2,.95),kh=(.4,.92),lt=(.14,.97),cn=(.13,.97),mu=(.13,.97),sarene=(.16,.97),savila=(.14,.97),metronas=(.2,.97),ga=(.24,.85))

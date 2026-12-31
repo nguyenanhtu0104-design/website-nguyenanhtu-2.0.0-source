@@ -16,7 +16,8 @@ for(const [vung,v] of Object.entries(ds)){
     const b=gunzipSync(z); assert.equal(b.toString('latin1',0,4),'NATM');
     const n=b.readUInt32LE(4),h=JSON.parse(b.toString('utf8',8,8+n)),o=8+n; let tg=0;
     assert(h.vl.length<=63,'quá bảng vật liệu');
-    assert(Math.hypot(h.tam[0]-c.tam[0],540-h.tam[1]-c.tam[1])<30,c.id+' lệch tâm');
+    const goc=c.dat||h.tam; // dat: đặt lại vị trí khi dùng mô hình của vùng khác
+    assert(Math.hypot(goc[0]-c.tam[0],540-goc[1]-c.tam[1])<30,c.id+' lệch tâm');
     for(const p of h.phan){
       assert(o+p.i+p.ni*p.w<=b.length); tg+=p.ni/3*(p.nt||1);
       for(let i=0;i<p.ni;i++){const x=p.w===4?b.readUInt32LE(o+p.i+i*4):b.readUInt16LE(o+p.i+i*2);if(x>=p.nv)assert.fail(c.id+' '+p.ten);}
