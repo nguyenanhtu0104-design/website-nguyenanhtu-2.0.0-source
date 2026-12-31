@@ -5,10 +5,13 @@
   "num": "CH.01",
   "icon": "⚖️",
   "title": "Pháp Luật & Quy Định",
-  "tagline": "Hành lang pháp lý từ bộ ba luật 2024 và Luật Kinh doanh BĐS sửa đổi 2026",
-  "badge": "Luật KDBĐS 2026 · FAQ 54 câu · NOXH",
+  "tagline": "Giao dịch, đất đai, nhà ở và nghĩa vụ tài chính",
+  "badge": "Quy định 2027 · 54 câu hỏi · NOXH",
   "layout": "list",
   "items": [
+   {
+    "article": "phap-luat-bat-dong-san-2027"
+   },
    {
     "article": "luat-kinh-doanh-bat-dong-san-2026"
    },

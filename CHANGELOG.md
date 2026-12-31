@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## Nội dung · 31/12/2026 · CH 01
+
+Thêm trang tra cứu 2027 và 11 bài riêng, liên kết từ nhóm chuyển nhượng và đất đai trong Hỏi đáp. Có bảng tính TOD và ảnh chia sẻ từng bài.
+
 ## 2.192.0 · 31/12/2026 · Altus City, Quận Ba: kiến trúc và cảnh quan dựng lại bằng Blender
 
 - **Kiến trúc:** đá be, vách xám, gạch bông gió thông lỗ, lam đồng, gạch sân mái, cửa kính có khung, rèm và nội thất; lan can kính trong, tay vịn đồng; mặt sau Twin Villa có khung bo góc.
