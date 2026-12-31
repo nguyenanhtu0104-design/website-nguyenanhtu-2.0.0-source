@@ -1,0 +1,17 @@
+.leaflet-container .np-button{width:34px;height:34px;background:#fff;color:#cf381d;display:grid;place-items:center;padding:0;cursor:pointer}
+.leaflet-container .np-button[aria-expanded=true]{color:#07736a}
+#parcel-nat{position:absolute;z-index:1000;top:10px;left:55px;width:min(332px,calc(100% - 68px));max-height:calc(100% - 30px);overflow:auto;overscroll-behavior:contain;border-radius:14px;background:#102630;color:#f3fcff;box-shadow:0 3px 18px #06162059;padding:14px;font:14px/1.4 system-ui;touch-action:pan-y;cursor:auto;user-select:text}
+#parcel-nat [hidden],#parcel-nat[hidden]{display:none}
+#parcel-nat p{font-size:12px;color:#c3d6da;margin:7px 0}
+#parcel-nat strong{font-size:16px}
+#parcel-nat :is(input,textarea,select,button){background:#203e4a;color:white;border:1px solid #496470;border-radius:7px;font:inherit;padding:7px;margin:3px 0;box-sizing:border-box}
+#parcel-nat :is(select,input,textarea){width:100%;font-size:16px}
+#parcel-nat button{cursor:pointer;font-size:13px}
+#parcel-nat div>button:first-child{background:#97efda;color:#102630}
+#parcel-nat .np-close{float:right;margin:-7px -6px 0 4px;font-size:22px;padding:0 9px}
+#parcel-nat .np-info{color:#91eed8;margin:7px 0}
+#parcel-nat .np-msg{color:#ffcf82}
+#parcel-nat summary{cursor:pointer}
+.leaflet-marker-icon.np-pin{display:grid;place-items:center;border:2px solid white;background:#c6361e;color:#fff;border-radius:50%;font:bold 12px system-ui;box-shadow:0 2px 7px #142a35aa;box-sizing:border-box}
+.np-pin::after{content:"";position:absolute;bottom:-7px;border:5px solid transparent;border-top:7px solid #c6361e;border-bottom:0}
+@media(max-width:760px){#parcel-nat{max-height:calc(100% - 165px);padding:12px;top:6px}}
