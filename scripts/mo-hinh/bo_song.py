@@ -370,8 +370,8 @@ def nuong(k,ra):
         if loai[m][0] in('lat','latSang','da','gachDat') and g.area>40: V=Luoi(); V.phang(g.difference(g.buffer(-.28)),0,0); ds.append((V,('vien',[.42,.39,.34,0])))
         for q,(a,v) in ds:
             if q.n: lop.append((np.concatenate(q.p)[:,:2],np.array(q.i).reshape(-1,3),a,v,r))
-    cay=[(x,y,h) for t_ in('cay','cay2','dua','buiCay') for x,y,z,_,h,*_ in M.th.get(t_,[]) if z<1.2]
-    tam=tempfile.mkdtemp(); pickle.dump(dict(khung=(x0,y0,x1,y1),co=(W_,H_),lop=lop,cay=cay),open(tam+'/v.pkl','wb'))
+    cay=[(x,y,h) for t_ in('cay','cay2','cayXa','cayXa2','dua','buiCay','cayHoa','cayCam','cayTim','cayVang') for x,y,z,_,h,*_ in M.th.get(t_,[]) if z<1.2]
+    tam=tempfile.mkdtemp(); pickle.dump(dict(khung=(x0,y0,x1,y1),co=(W_,H_),lop=lop,cay=cay,bui=getattr(M,'bui',[])),open(tam+'/v.pkl','wb'))
     subprocess.run([os.environ.get('BPY','python3'),'nen_blender.py',tam+'/v.pkl',tam+'/r.png'],check=True)
     from PIL import Image,ImageDraw
     from scipy import ndimage as nd

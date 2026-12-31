@@ -22,10 +22,12 @@ window.natMoHinh = (() => {
   const chung=`#version 300 es
   precision highp float; precision highp sampler2DShadow;
   in vec3 w; in vec3 kh; in vec2 tc; in float ao; flat in vec4 v; flat in float cay;
-  uniform sampler2D atlas; uniform vec4 ca; uniform vec3 cb;
+  uniform sampler2D atlas; uniform vec4 ca; uniform vec3 cb; uniform mediump sampler2DArray lop; uniform float lopM[24];
+  // Lớp vật liệu riêng của cụm (nướng bằng Blender): 11 lặp theo mét, 12 ô kính theo uv, 13 lá cây, 14 nước có gạch. Phần lẻ là số lớp.
+  float soLop(){ return floor(fract(v.w)*100.+.5); }
   // Mặt cắt theo tầng: bỏ phần cao hơn cb.z trong khung (tâm ca.xy, hướng ca.zw, nửa cạnh cb.xy)
   void cat(){ if(cb.z>0. && w.z>cb.z){ vec2 q=w.xy-ca.xy; if(abs(dot(q,ca.zw))<cb.x && abs(dot(q,vec2(-ca.w,ca.z)))<cb.y)discard; } }`;
-  const fsBong=chung+`out vec4 o; void main(){ cat(); if(v.w>1.5&&v.w<2.5&&texture(atlas,tc).a<.45)discard; o=vec4(1.); }`;
+  const fsBong=chung+`out vec4 o; void main(){ cat(); if(v.w>1.5&&v.w<2.5&&texture(atlas,tc).a<.45)discard; if(v.w>12.9&&v.w<13.9&&texture(lop,vec3(tc,soLop())).a<.45)discard; o=vec4(1.); }`;
   const fs=chung+`
   uniform sampler2DShadow bong; uniform mat4 sm; uniform vec3 sun,eye; uniform float dem,coBong,nhat;
   out vec4 o;
@@ -43,7 +45,16 @@ window.natMoHinh = (() => {
     vec3 n=normalize(cross(dFdx(w),dFdy(w))),mat=normalize(eye-w); if(dot(n,mat)<0.)n=-n;
     vec3 c=v.rgb; float k=v.w,a=1.,bongLoang=0.; vec3 phat=vec3(0.);
     float px=length(fwidth(w));
-    if(k>9.5){ vec4 t=texture(atlas,tc); if(t.a<.01)discard; c=t.rgb*t.rgb; a=t.a; } // ảnh nền nướng sẵn bằng Blender
+    bool laCay=(k>1.5&&k<2.5)||(k>12.9&&k<13.9);
+    if(k>10.9){
+      float L=soLop(); vec3 nl=normalize(cross(dFdx(kh),dFdy(kh))); float S=lopM[int(L)];
+      vec2 q=abs(nl.z)>.7?kh.xy:vec2(dot(kh.xy,normalize(vec2(-nl.y,nl.x)+1e-5)),kh.z); q=vec2(q.x,-q.y)/S;
+      if(k>13.9){ vec4 t=texture(lop,vec3(q+.012*vec2(nn(w.xy*2.),nn(w.yx*2.+5.)),L)); vec2 g=w.xy*1.4; n=normalize(vec3(nn(g)-.5,nn(g+7.)-.5,4.6)); vec3 r=reflect(-mat,n); float f=.06+.7*pow(1.-max(dot(n,mat),0.),4.); c=mix(t.rgb*t.rgb*c,vec3(.55,.72,.86),f)+.35*pow(max(dot(r,sun),0.),60.); bongLoang=.2; phat=c*(.12+dem*.6); }
+      else if(k>12.9){ vec4 t=texture(lop,vec3(tc,L)); if(t.a<.42)discard; c*=t.rgb*t.rgb*(.80+.34*(cay-.5))*mix(vec3(1.10,.96,.86),vec3(.88,.98,.92),fract(cay*7.3)); n=normalize(vec3(kh.xy*2.2,max(.22,kh.z-.42)*1.6)+.35*n); }
+      else if(k>11.9){ vec4 t=texture(lop,vec3(tc,L)); float kinh=1.-smoothstep(.6,.9,t.a),s=h2(floor(w.xy*.23)+floor(w.z/3.5)*7.3),f=pow(1.-max(dot(n,mat),0.),3.); vec3 r=reflect(-mat,n),troi=mix(vec3(.34,.37,.36),vec3(.50,.64,.80),smoothstep(-.1,.6,r.z)); vec3 a0=t.rgb*t.rgb; c=mix(a0,mix(a0*1.05,troi,.13+.5*f),kinh); phat=kinh*a0*(.30+dem*step(.35,s)*vec3(2.6,1.9,1.1)); bongLoang=.5*kinh; }
+      else { vec4 t=texture(lop,vec3(q,L)); if(t.a<.35)discard; c*=t.rgb*t.rgb*(.94+.1*nn(w.xy*.35+w.z*.3)); }
+    }
+    else if(k>9.5){ vec4 t=texture(atlas,tc); if(t.a<.01)discard; c=t.rgb*t.rgb; a=t.a; } // ảnh nền nướng sẵn bằng Blender
     else if(k>8.5){ vec4 t=texture(atlas,tc); if(t.a<.4)discard; c=t.rgb*t.rgb; phat=c*1.1; }
     else if(k>7.5){ // cửa sổ: phản chiếu trời, rèm, đèn đêm
       float s=h2(floor(w.xy*.61)+floor(w.z/3.6)*7.3); float f=pow(1.-max(dot(n,mat),0.),3.);
@@ -59,8 +70,8 @@ window.natMoHinh = (() => {
     else if(k>.5){ vec3 r=reflect(-mat,n); vec3 troi=mix(vec3(.34,.36,.36),vec3(.55,.68,.82),smoothstep(-.1,.7,r.z)); c=mix(c,troi,.25+.45*pow(1.-max(dot(n,mat),0.),3.)); bongLoang=.6; }
     else c*=.95+.08*nn(w.xy*.8+w.z*.7);
     if(k<1.5 && v.b>.38 && v.b>v.g*2.2){ phat+=c*dem*.9; } // lam tím ga S1 sáng nhẹ ban đêm
-    float d=max(dot(n,sun),0.); if(k>1.5&&k<2.5)d=.25+.75*max(dot(n,sun)*.7+.3,0.);
-    float t=d>0.?toi(n):0.; if(k>1.5&&k<2.5)t=.35+.65*t;
+    float d=max(dot(n,sun),0.); if(laCay)d=.25+.75*max(dot(n,sun)*.7+.3,0.);
+    float t=d>0.?toi(n):0.; if(laCay)t=.35+.65*t;
     vec3 am=mix(vec3(.25,.215,.18),vec3(.36,.43,.55),n.z*.5+.5)*ao;
     vec3 L=am*.95+vec3(1.30,1.17,.96)*d*t*(.55+.45*ao);
     L=mix(L,vec3(.085,.10,.17)*(1.+n.z)*ao+vec3(.10,.07,.04),dem);
@@ -92,11 +103,12 @@ window.natMoHinh = (() => {
     for(let i=0;i<4;i++)for(let j=0;j<4;j++)r[j*4+i]=a[i][4+j];return r;};
   function tao({gl,W,mk,cum,duong,rev='',invalidate}){
     if(!window.DecompressionStream)return null;
-    const ds=cum.map(c=>({...c,x:c.tam[0],y:W(c.tam[1]),st:0})); let P,Pb,U={},Ub={},atlas,sm,fb,tex,khoa='',hoat=[],bongCum=[],cat=null;
+    const ds=cum.map(c=>({...c,x:c.tam[0],y:W(c.tam[1]),st:0})); let P,Pb,U={},Ub={},atlas,sm,fb,tex,lop0,khoa='',hoat=[],bongCum=[],cat=null;
     const catDung=c=>cat&&(cat.da?c.da?.includes(cat.da):c.zone?.includes(cat.zone))?cat:null;
     const N=2048;
     function chuanBi(){
-      P=mk(vs,fs);Pb=mk(vs,fsBong); for(const n of['vp','sm','goc','ti','ti0','vl','atlas','bong','sun','eye','dem','coBong','nhat','ca','cb']){U[n]=gl.getUniformLocation(P,n);Ub[n]=gl.getUniformLocation(Pb,n);}
+      P=mk(vs,fs);Pb=mk(vs,fsBong); for(const n of['vp','sm','goc','ti','ti0','vl','atlas','bong','sun','eye','dem','coBong','nhat','ca','cb','lop','lopM']){U[n]=gl.getUniformLocation(P,n);Ub[n]=gl.getUniformLocation(Pb,n);}
+      lop0=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D_ARRAY,lop0);gl.texImage3D(gl.TEXTURE_2D_ARRAY,0,gl.RGBA,1,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([200,200,200,255]));gl.texParameteri(gl.TEXTURE_2D_ARRAY,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
       atlas=gl.createTexture(); gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([120,140,70,255]));
       const im=new Image(); im.onload=()=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);khoa='';invalidate();}; im.src=duong+'vat-lieu.webp'+rev;
       tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,N,N,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
@@ -109,6 +121,7 @@ window.natMoHinh = (() => {
         const b=await doc(duong+c.tep+rev),dv=new DataView(b),hl=dv.getUint32(4,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,8,hl))),o=8+hl;
         if(gl.isContextLost())return;
         if(h.anh)napAnh(c,h.anh);
+        if(h.lop){c.lop=await napLop(h.lop.tep,h.lop.met.length);c.met=new Float32Array(24).fill(1);c.met.set(h.lop.met);if(gl.isContextLost())return;}
         c.goc=[h.tam[0],h.tam[1],0];c.ti=h.ti; const M=new Float32Array(320); h.vl.slice(0,64).forEach((m,i)=>M.set(m,i*4)); MAU.forEach((m,i)=>M.set([...m,0],(63+i)*4)); c.vl=M;
         c.phan=h.phan.map(p=>{
           const vao=gl.createVertexArray();gl.bindVertexArray(vao);
@@ -123,6 +136,20 @@ window.natMoHinh = (() => {
         c.tg=h.phan.reduce((s,p)=>s+p.ni/3*(p.nt||1),0);c.st=2;khoa='';invalidate();
       }catch(e){c.st=3;console.warn('Mô hình',c.id,e.message);}
     }
+    // Bộ lớp vật liệu: ảnh xếp dọc, mỗi ô vuông là một lớp. Các cụm cùng tệp dùng chung một texture. Điện thoại dùng nửa cỡ.
+    const khoLop={};
+    function napLop(tep,so){
+      return khoLop[tep]||=(async()=>{
+        const r=await fetch(duong+tep+rev);if(!r.ok)throw Error(tep+' '+r.status);
+        const im=await createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'}),nho=matchMedia('(pointer:coarse)').matches||innerWidth<820,a=im.width,n=nho?a>>1:a;
+        const t=gl.createTexture(),A=gl.TEXTURE_2D_ARRAY,manh=[];for(let i=0;i<so;i++)manh.push(await createImageBitmap(im,0,i*a,a,a,{premultiplyAlpha:'none',colorSpaceConversion:'none',resizeWidth:n,resizeHeight:n,resizeQuality:'medium'}));im.close();
+        gl.activeTexture(gl.TEXTURE2);gl.bindTexture(A,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texStorage3D(A,Math.log2(n)+1,gl.RGBA8,n,n,so);
+        manh.forEach((m,i)=>{gl.texSubImage3D(A,0,0,0,i,n,n,1,gl.RGBA,gl.UNSIGNED_BYTE,m);m.close();});gl.generateMipmap(A);
+        const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(A,x.TEXTURE_MAX_ANISOTROPY_EXT,nho?4:8);
+        gl.texParameteri(A,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(A,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.activeTexture(gl.TEXTURE0);return t;
+      })().catch(e=>{delete khoLop[tep];throw e;});
+    }
+    const MET1=new Float32Array(24).fill(1);
     // Ảnh nền của cụm: cỏ, lối đi, quảng trường gộp thành một mặt duy nhất, không ghi độ sâu. Điện thoại dùng nửa cỡ.
     async function napAnh(c,tep){
       try{
@@ -147,6 +174,7 @@ window.natMoHinh = (() => {
       for(const c of list){
         const k=catDung(c); if(k)gl.uniform4f(u.ca,k.x,k.y,Math.cos(k.rot),Math.sin(k.rot)); gl.uniform3f(u.cb,k?k.w/2:0,k?k.h/2:0,k?k.z:-1);
         gl.uniform3fv(u.goc,c.goc);gl.uniform1f(u.ti0,c.ti);gl.uniform4fv(u.vl,c.vl);
+        gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D_ARRAY,c.lop||lop0);gl.activeTexture(gl.TEXTURE0);gl.uniform1i(u.lop,2);gl.uniform1fv(u.lopM,c.met||MET1);
         for(const p of c.phan){
           if(!!p.nen!==nen || !!p.trong!==trong || p.nho&&!gan || p.vua&&!vua)continue;
           gl.bindVertexArray(p.vao);gl.uniform1f(u.ti,p.ti);

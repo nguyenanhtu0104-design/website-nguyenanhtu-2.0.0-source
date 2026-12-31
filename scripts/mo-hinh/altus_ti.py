@@ -18,7 +18,7 @@ def cua_so(S,P,z,h,m,rong=4.2,buoc=5.6,vien=None,cay=None):
         for k in range(n):
             t=d*(k+.5)/n; c=(A[0]+ux*t,A[1]+uy*t); q=lambda s,o,zz:(c[0]+ux*s*w/2+nx*o,c[1]+uy*s*w/2+ny*o,zz)
             if vien is not None: e=(w+.5)/w; S.tu(q(-e,.05,z-.22),q(e,.05,z-.22),q(e,.05,z+h+.22),q(-e,.05,z+h+.22),vien)
-            S.tu(q(-1,.09,z),q(1,.09,z),q(1,.09,z+h),q(-1,.09,z+h),m)
+            S.tu(q(-1,.09,z),q(1,.09,z),q(1,.09,z+h),q(-1,.09,z+h),m if S.cua is None else S.cua,1,[(0,1),(1,1),(1,0),(0,0)])
             if cay is not None and k%2==0: S.hop(c[0]+nx*.35,c[1]+ny*.35,z-.3,w*.9,.6,.55,cay,a)
 def mai_noi(S,V,P,z,day=.7,chan=2.6,m='DECK'):
     """Mai bay bo goc: vien be, duong chi dong, mat mai sam, chan tuong lui vao"""

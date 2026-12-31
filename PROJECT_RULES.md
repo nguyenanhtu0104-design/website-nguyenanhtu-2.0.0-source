@@ -277,6 +277,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 
 ## 14. Nhật ký thay đổi nguyên tắc
 - 2026-12-30 — **2.185.0** Sarene, Savila dựng ở `scripts/mo-hinh/sala_moi.py`. Có sa bàn thật thì theo sa bàn thật, phối cảnh chỉ bổ sung chỗ khuất. Tầng lặp lại dựng thành một phần rồi đặt nhiều lần cho nhẹ.
+- 2026-12-31 — **2.192.0** Vật liệu và lá cây nướng riêng cho một khu: `scripts/mo-hinh/lop_blender.py` xuất mỗi lớp 512 px, khai `M.lop` và kiểu 11–14 trong `bo.py`. Bồn cây thấp chụp thẳng vào ảnh nền (`luong` trong `altus.py`). Mỗi cụm vẫn dưới 450.000 tam giác, 63 vật liệu.
 - 2026-12-31 — **2.191.0** Khu thấp tầng có mã lô: khai `moSan`, `tamNhan` (khoảng cách bắt đầu hiện mã lô), `khac` và `loaiKhac` (nhà chưa có mã) trong tệp `-can.json` để chạm vào nhà là mở mặt bằng.
 - 2026-12-31 — **2.190.0** Đô thị có phân khu con: khai sa bàn trong `data/project-inventory.json` cho **cả đô thị lẫn phân khu**, rồi mở thử `/tim-nha/#<mã>` của từng mục. Altus City từng thiếu nên Tìm nhà không có nút mở 3D.
 - 2026-12-31 — **2.189.0** The Orbis: chỉ đăng ba mức chiết khấu, lãi suất gói VIP, lịch thanh toán dự kiến; điều khoản hợp đồng vay không đăng.

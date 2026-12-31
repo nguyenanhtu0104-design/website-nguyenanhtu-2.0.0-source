@@ -41,6 +41,20 @@ if D['cay']:
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2,radius=1); q=bpy.context.object.data; bpy.data.objects.remove(bpy.context.object)
     for x,y,h in D['cay']:
         o=bpy.data.objects.new('c',q); o.location=(x-ox,y-oy,.62*h); o.scale=(.36*h,.36*h,.3*h); o.visible_camera=False; sc.collection.objects.link(o)
+# Bon cay thap (duoi 0,8 m): cum la that, hien trong anh nen. Loai: 0 xanh dam, 1 xanh non, 2 hong, 3 cam, 4 tim, 5 vang, 6 co lau
+if D.get('bui'):
+    LA=[((.030,.075,.014),(.045,.105,.020)),((.10,.20,.035),(.16,.27,.05)),((.72,.30,.27),(.05,.10,.02)),((.62,.14,.03),(.06,.10,.02)),((.36,.09,.28),(.05,.10,.02)),((.75,.48,.05),(.07,.13,.02)),((.24,.26,.09),(.13,.18,.05))]; g=np.random.default_rng(3); mau=[]
+    def mla(c):
+        m=bpy.data.materials.new('la'); m.use_nodes=True; N=m.node_tree.nodes; N.clear(); o=N.new('ShaderNodeOutputMaterial'); b=N.new('ShaderNodeBsdfDiffuse'); b.inputs[0].default_value=(*c,1); m.node_tree.links.new(b.outputs[0],o.inputs[0]); return m
+    for k,(a,b) in enumerate(LA):
+        ma=[mla(a),mla(b),mla(tuple(.62*x for x in a))]
+        for v_ in range(3):
+            V=[];F=[];I=[]
+            for q in range(110):
+                d=g.normal(size=3); d[2]=abs(d[2]); d/=np.linalg.norm(d); p=d*np.array([1,1,.8])*g.uniform(.55,1); e=d+g.normal(size=3)*.5; e/=np.linalg.norm(e); t=np.cross(e,g.normal(size=3)); t/=np.linalg.norm(t); l=.55 if k<6 else .9; w=.32 if k<6 else .1; V+=[p-e*l*.3,p+t*w*.5,p+e*l*.7,p-t*w*.5]; F.append((4*q,4*q+1,4*q+2,4*q+3)); u=g.uniform(); I.append(0 if u<.55 else 2 if u<.78 else 1)
+            me=bpy.data.meshes.new('b'); me.from_pydata([tuple(map(float,x)) for x in V],[],F); [me.materials.append(x) for x in ma]; me.polygons.foreach_set('material_index',I); me.update(); mau.append(me)
+    for i,(x,y,h,k) in enumerate(D['bui']): o=bpy.data.objects.new('u',mau[k*3+i%3]); o.location=(x-ox,y-oy,.05); o.rotation_euler=(0,0,i*2.4); o.scale=(h*.62,h*.62,h*.6); sc.collection.objects.link(o)
+    print('bui',len(D['bui']),flush=True)
 c=bpy.data.cameras.new('c'); c.type='ORTHO'; c.ortho_scale=max(x1-x0,y1-y0); c.clip_end=500; o=bpy.data.objects.new('cam',c); o.location=(0,0,200); sc.collection.objects.link(o); sc.camera=o
 R=sc.render; R.engine='CYCLES'; R.resolution_x=W; R.resolution_y=H; R.film_transparent=True; R.image_settings.file_format='PNG'; R.image_settings.color_mode='RGBA'; R.filepath=sys.argv[2]
 sc.cycles.device='CPU'; sc.cycles.samples=24; sc.cycles.use_denoising=True; sc.cycles.max_bounces=2; sc.cycles.use_adaptive_sampling=True; sc.view_settings.view_transform='Standard'

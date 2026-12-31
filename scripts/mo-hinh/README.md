@@ -64,3 +64,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.185.0 Sarene, Savila
 `sala_moi.py` (gọi từ `thu_thiem.py`). Xuất và nướng nền: `python3 bo_song.py savila` và `python3 bo_song.py sarene` (thêm thư mục đích). Savila: hệ riêng từng tháp, +u là đầu ngoài có đồng hồ; đế 13,6 m, tầng căn 3,6 m, sàn mái 42,4 m, đỉnh mũ cột 51,6 m (ước theo tỷ lệ sa bàn). Sarene: `KHE` là khe vườn đọc từ mặt bằng tầng 5; đế 12,7 m, tầng 4 cao 7,4 m, tầng căn 3,5 m, đỉnh vương miện khoảng 100,7 m (đọc từ mặt cắt).
+
+## 2.192.0 Bộ lớp vật liệu riêng của cụm
+`python3 lop_blender.py ra.webp [lớp,...]` nướng 18 lớp (đá, bông gió, lam, gạch, cửa kính, sáu cụm lá, tàu cọ, hàng rào, gạch hồ) rồi chép thành `al-lop.webp`. Kiểu vật liệu: 11 lặp theo mét (`LOP_MET`), 12 ô kính theo uv, 13 lá cây, 14 nước có gạch; phần lẻ là số lớp, ví dụ 11.02. `tam` tự gán uv cho cửa và tách lan can kính sang phần `...k` trong suốt. Dựng: `python3 altus.py alto,q3 <thư mục>`.

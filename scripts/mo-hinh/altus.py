@@ -23,8 +23,47 @@ def moi_(tam):
     CAM=vl('gachCam','#c98a5c'),PV=vl('pinMT','#2c4a8c',1),RAO=vl('raoDong','#8d6a45',7),HANG=vl('hangRao','#4d6e33',6),SHOP=vl('shop','#ffffff',5),NHUA=vl('nhua','#55575a'),VACH=vl('vachKe','#e8e6de'),VH=vl('viaHe','#b9b2a6',4),LAT=vl('lat','#cfc8bb',4),LATT=vl('latSang','#ddd6c8',4),GACH=vl('gachDat','#a9785a',4),
     CO=vl('co','#6c8c46',6),COM=vl('coMin','#7fa04a',6),SAN=vl('sanNha','#c5bfb4',4),XD=vl('xeDap','#79a9c4'),NU=vl('nuocHo','#3f97b5',3),GO3=vl('goSan','#a8794e',7),CAT=vl('cat','#cbb48c'),MD=vl('maiDo','#b5593f'),MX=vl('maiXam','#77787c'),BT=vl('beTongA','#cfccc4'),THD=vl('thamDo','#b5523c'),SX=vl('sanXanh','#3f7f9a'),
     NUOC=vl('nuocBe','#2f9fc4',3)); return M,V,S,rngs(11)
+LOP_MET=[3,3,1.2,1.2,2.4,2.4,1,1,1,1,1,1,1,1,1,1.6,1.8,1]      # met moi o cua tung lop, theo thu tu LOP trong lop_blender.py
+UV1=[(0,1),(1,1),(1,0),(0,0)]
+def lop_(k,so): return ('l'+k,'#ffffff',k_:=dict(met=11,o=12,la=13,nuoc=14)[so[0]]+so[1]/100)
+def vat_lop(M,V):       # vat lieu nuong rieng cua Altus, thay mau phang
+    M.lop=dict(tep='al-lop.webp',met=LOP_MET)
+    V.b.update(BE=lop_('BE',('met',0)),XAMD=lop_('XAMD',('met',1)),BGD=lop_('BGD',('met',2)),LAM=lop_('LAM',('met',3)),DECK=lop_('DECK',('met',4)),CUA=lop_('CUA',('o',6)),CUAH=lop_('CUAH',('o',7)),CUAN=lop_('CUAN',('o',17)),HANG=lop_('HANG',('met',15)),NUOCG=('nuocGach','#ffffff',14.16)); M.p('than').cua=V['CUA']
+def cay_lop(M):         # cay dung tu cum la nuong bang Blender: tan nhieu mang la, than co nhanh
+    than=M.vl('than','#6b5743'); la=lambda k:M.vl(f'la{k}','#ffffff',13+k/100)
+    def tan(ten,ds,n,tam,ban,co,seed,cao,nhanh=3,day=.5):
+        L=Luoi(); g=np.random.default_rng(seed); L.ong([(0,0,0),(0,0,cao)] if nhanh==0 else [(0,0,0),(.012,.01,cao*.6),(0,0,cao)],[.026,.014] if nhanh==0 else [.026,.02,.014],than,5 if nhanh else 3,.85)
+        for k in range(nhanh): a=k*TAU/nhanh+seed; L.ong([(0,0,cao*.72),(.17*math.cos(a),.17*math.sin(a),cao+.16)],[.013,.006],than,3,.8)
+        for k in range(n):
+            z=1-2*(k+.5)/n; a=k*2.399+seed; q=math.sqrt(1-z*z)*(.82+.3*g.uniform()); c=np.array([q*ban[0]*math.cos(a),q*ban[0]*math.sin(a),tam+z*ban[1]]); d=np.array([q*math.cos(a),q*math.sin(a),z*.7+.45]); d/=np.linalg.norm(d); t=np.cross(d,[0,0,1.]); t/=np.linalg.norm(t)+1e-9; b=np.cross(t,d); w=g.uniform(0,TAU); e1=t*math.cos(w)+b*math.sin(w); e2=np.cross(d,e1); h=co*g.uniform(.85,1.15)
+            L.tu(*(c+h*(sx*e1+sy*e2)+d*(.0 if sx*sy>0 else -.05) for sx,sy in((-1,-1),(1,-1),(1,1),(-1,1))),la(ds[k%len(ds)]),[day+(1.08-day)*(z*.5+.5)]*4,UV1)
+        M.phan[ten]=(L,dict(la=1))
+    tan('cay',(8,),19,.66,(.29,.21),.24,1,.5,2); tan('cay2',(9,8,9),17,.66,(.33,.16),.24,7,.5,2)
+    tan('cayXa',(8,),12,.64,(.27,.2),.29,3,.45,0); tan('cayXa2',(9,8),12,.64,(.31,.16),.29,6,.45,0); [M.th.setdefault(t,[]) for t in('cayXa','cayXa2')]      # rung ven duong: it mang la hon
+    for ten,k,s_ in(('cayHoa',10,5),('cayCam',11,9),('cayTim',12,13),('cayVang',13,17)): tan(ten,(k,k,k,8) if k in(12,13) else (k,),12,.66,(.26,.19),.25,s_,.46,2,.62); M.th.setdefault(ten,[])
+    # cau, dua: tau la nuong, moi tau hai nua gap chu V
+    L=Luoi(); L.ong([(0,0,0),(.015,0,.4),(.02,.005,.80)],[.028,.018,.014],than,6,.9)
+    for k in range(14):
+        a=k*2.399; nh=(1.35,.85,.35)[k%3]; R=.33-.03*(k%3==0); ca,sa=math.cos(a),math.sin(a); G=[];U_=[]
+        for j in range(4): t=j/3; x=R*t; z=.80+nh*x-1.15*t*t*R*(1.05-nh*.25); G.append([(.02+ca*x-sa*q*R*.34,.005+sa*x+ca*q*R*.34,z-abs(q)*.05*(.6+t)) for q in(-1,0,1)]); U_.append([(.02+.96*t,.5+.40*q) for q in(-1,0,1)])
+        L.luoi(G,la(14),.95 if k%3 else 1.05,U_)
+    M.phan['dua']=(L,dict(la=1))
+    for ten,k in(('buiCay',9),('buiHoa',10),('buiCam',11)):
+        L=Luoi()
+        for q in range(3): a=q*TAU/3; ca,sa=math.cos(a),math.sin(a); L.tu(*((x*.62*ca-(.25-.35*y)*sa,x*.62*sa+(.25-.35*y)*ca,y*1.15-.1) for x,y in((-1,0),(1,0),(1,1),(-1,1))),la(k),[.55,.55,1.05,1.05],UV1)
+        L.tu((-.55,-.55,.62),(.55,-.55,.7),(.55,.55,.62),(-.55,.55,.7),la(k),1.08,UV1); M.phan[ten]=(L,dict(la=1,vua=1)); M.th.setdefault(ten,[])
+    thep=M.vl('thep','#c9ced2'); L=M.p('denV',nho=1); L.hop(0,0,0,.12,.12,.55,M.vl('ao','#ffffff')); L.hop(0,0,.55,.16,.16,.16,M.vl('denSang','#fff1cf',5))
+    L=M.p('ghe',nho=1); g_=M.vl('go','#a9794f',7); L.hop(0,0,.38,1.8,.5,.09,g_); L.hop(0,.24,.6,1.8,.07,.35,g_); [L.hop(x,0,0,.1,.45,.38,M.vl('quan','#30343c')) for x in(-.7,.7)]
+def luong(M,P,rng,day=1.6,mau=None,co=(.5,.95)):      # bon cay thap: chup thang vao anh nen bang Blender. mau: dai loai cay theo cum
+    if not hasattr(M,'bui'): M.bui=[]
+    mau=mau or (0,1,0,2,1,3,0,1,4,0,5)
+    for g in ds_n(P):
+        x0,y0,x1,y1=g.bounds; p0=g.buffer(0)
+        for _ in range(int(g.area*day*(x1-x0)*(y1-y0)/max(g.area,.1))):
+            p=Point(rng.uniform(x0,x1),rng.uniform(y0,y1))
+            if p0.contains(p): t=math.sin(p.x*.31+2*math.sin(p.y*.17))+math.sin(p.y*.37+p.x*.11); M.bui.append((p.x,p.y,float(rng.uniform(*co)),mau[int((t+2)/4.001*len(mau))]))
 def da_be(M,V):       # bang mau nha theo sa ban nha mau 30/12/2026: da be, vach xam dam, vien dong, gach bong gio dong, san mai sam
-    bang_mau(M,V); return V.doi(TR='BE',TRT='DECK',DO='DONG',DA='XAMD',XT='XAMD',BG='BGD',GO='LAM',CAM='BEM',RAO='LAM',BT='BEM',LC='LANG',MD='DECK',PV='DECK')
+    bang_mau(M,V); vat_lop(M,V); return V.doi(KI='CUA',KA='CUA',SHOP='CUAH',TR='BE',TRT='DECK',DO='DONG',DA='XAMD',XT='XAMD',BG='BGD',GO='LAM',CAM='DECK',RAO='LAM',BT='BEM',LC='LANG',MD='DECK',PV='DECK')
 def khung(L,xa,xb,z0,z1,y0,y1,r,t,m1,m2,trai=True,phai=True,n=4,chan=(True,True)):
     """Khung vien trang bo goc (chu U up): mat ngoai va mat truoc m1, long trong m2. y0 la mat truoc"""
     def vien(d):
@@ -48,8 +87,17 @@ class xoay:      # quay 180 do quanh truc dung: dung mat sau bang chinh ham cua 
     def hop(s,x,y,z,w,h,t,m,rot=0,ao=1,day=False,aoDuoi=None): s.L.hop(-x,-y,z,w,h,t,m,rot,ao,day,aoDuoi)
     def luoi(s,g,m,ao=1,uv=None,kin=False): s.L.luoi([[(-p[0],-p[1],p[2]) for p in h] for h in g],m,ao)
 def tam(L,x0,x1,y,z0,z1,m,sau=False,ao=1,uv=None):      # tam dung quay ra truoc (-y) hoac sau
+    vl=getattr(L,'bang',None)
+    if vl:
+        if m==vl.get('LANG') and L.kinh is not None: tam(L.kinh,x0,x1,y,z0,z1,m,sau,ao); z0=z1-.07; m=vl['DO']      # lan can: kinh trong va tay vin dong
+        elif m==vl['CUA']: m=vl['CUAN'] if x1-x0<1.15 else m; uv=UV1; ao=1
+        elif m==vl['CUAH']: uv=UV1; ao=1
     if sau: L.tu((x1,y,z0),(x0,y,z0),(x0,y,z1),(x1,y,z1),m,ao,uv)
     else: L.tu((x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1),m,ao,uv)
+def phan_nha(M,V,ten,s=1,nho=False):
+    L=moc(M.p(ten,**(dict(nho=1) if nho else {})),s)
+    if 'CUAH' not in V: return L
+    L.bang=dict(LANG=V['LANG'],CUA=V['CUA'],CUAN=V['CUAN'],CUAH=V['CUAH'],DO=V['DO']); L.kinh=None if nho else moc(M.p(ten+'k',trong=1),s); return L
 def khoi_nha(L,V,w,F,B,H,vien=.9):       # than nha rong, tuong chan mai, dai gach cam truoc sau
     L.hop(0,(F+B)/2,0,w,B-F,H,V['TR']); a=w/2
     for x in(-a+.06,a-.06): L.hop(x,(F+B)/2,H,.12,B-F,vien,V['TR'])
@@ -58,7 +106,7 @@ def khoi_nha(L,V,w,F,B,H,vien=.9):       # than nha rong, tuong chan mai, dai ga
     for y in(F+1.1,B-1.1): L.tu((-a+.12,y-.95,H+.06),(a-.12,y-.95,H+.06),(a-.12,y+.95,H+.06),(-a+.12,y+.95,H+.06),V['CAM'])
 def garden(M,V,ten,s,b,truoc,don=False):
     """Garden Home 6 m: ba tang, khung trang bo goc phia ngoai, cot gach bong gio, ban cong kinh, lam go. b: be sau khoi nha; truoc: san truoc"""
-    L0=M.p(ten); L=moc(L0,s); F=-b/2; B=b/2; W1=F+1.35; H=11.75
+    L=phan_nha(M,V,ten,s); F=-b/2; B=b/2; W1=F+1.35; H=11.75
     khoi_nha(L,V,6,W1,B-.9,H); tam(L,-3,3,W1-.02,0,H-.05,V['DA'],ao=.85)
     khung(L,-3,3,0,4.45,F-.1,W1,.95,.36,V['TR'],V['DO'],False,True)                        # cong tang tret
     khung(L,-2.75 if don else -3,1.95,4.1,12.55,F-.25,W1,.95,.36,V['TR'],V['DO'],don,True)      # khung lon tang 2, 3: khung don mot nha hoac khung doi vat qua hai nha
@@ -83,14 +131,14 @@ def garden(M,V,ten,s,b,truoc,don=False):
     G.hop(-1.9,F-.5,0,1.7,.7,1.1,V['HANG']); G.hop(-2.2,F+.35,8.06,.5,.4,1.3,V['HANG']); G.hop(-2.1,F+.35,4.5,.5,.4,1.2,V['HANG'])
 def retail(M,V,ten,s,b,don=False):
     """Retail Home 6 m: tret cua hang, ba tang tren, khung trang tu dat, san bo goc, bon cay"""
-    L=moc(M.p(ten),s); F=-b/2; B=b/2; W1=F+1.5; H=14.6; khoi_nha(L,V,6,W1,B-.6,H); tam(L,-3,3,W1-.02,0,H,V['DO'],ao=.9)
+    L=phan_nha(M,V,ten,s); F=-b/2; B=b/2; W1=F+1.5; H=14.6; khoi_nha(L,V,6,W1,B-.6,H); tam(L,-3,3,W1-.02,0,H,V['DO'],ao=.9)
     khung(L,-2.8 if don else -3,2.9,0,15.4,F-.1,W1,1.1,.36,V['TR'],V['DO'],don,True); khung(L,-2.84 if don else -3,2.94,0,15.45,F-.06,F+.03,1.13,.1,V['DO'],V['DO'],don,True)
     L.hop(-.2,(F+W1)/2,4.25,5.7,W1-F+.15,.42,V['TR'],day=True); L.hop(2.2,(F+W1)/2+.1,4.6,.85,W1-F-.3,6.9,V['BG'])
     khung(L,-3,1.75,4.6,8.35,F-.02,W1,.8,.3,V['TR'],V['DO'],False,True); L.hop(-.65,(F+W1)/2,11.2,4.6,W1-F+.1,.36,V['TR'],day=True)
     for z in(4.68,8.36,11.56): tam(L,-2.95,1.6,F+.03,z,z+1.0,V['LC']); tam(L,-2.95,1.6,F-.03,z,z+.3,V['HANG'])
     for z in(4.7,8.4,11.6): tam(L,-2.5,1.1,W1-.05,z,z+2.5,V['KI'])
     tam(L,-2.8,2.4,W1-.3,14.0,15.0,V['GO']); L.hop(-2.95,(F+W1)/2,0,.16,W1-F,H,V['XT'])
-    u0,v0,u1,v1=shop(3 if s>0 else 6); tam(L,-2.6,2.5,W1-.06,.15,3.85,V['SHOP'],uv=[(u0,v1),(u1,v1),(u1,v0),(u0,v0)])
+    tam(L,-2.6,2.5,W1-.06,.15,3.85,V['SHOP'])
     tam(L,-3,3,B-.58,0,H,V['TR'],True)
     for z in(4.6,8.0,11.4): L.hop(-.4,B-.3,z-.2,4.8,.7,.24,V['TR'],day=True); tam(L,-2.6,1.8,B,z+.05,z+1.0,V['LC'],True); tam(L,-2.3,1.2,B-.54,z+.1,z+2.5,V['KI'],True)
     tam(L,-2.6,2.3,B-.54,.15,3.4,V['KA'],True); L.hop(-.4,.4,H,2.6,1.7,.4,V['BEM']); L.hop(-.4,.4,H+.4,2.2,1.3,.06,V['LAM'])
@@ -101,7 +149,7 @@ def retail(M,V,ten,s,b,don=False):
     for k in range(7): L.hop(1.15,B-.75-k*.36,H+.8,3.1,.13,.16,V['DO'],day=True)
 def twin(M,V,ten,s,b):
     """Twin Villa: nua can song lap rong 6,2 m, vach chung ben x=-3,1"""
-    L=moc(M.p(ten),s); F=-b/2; B=b/2; W1=F+1.5; H=11.75; khoi_nha(L,V,6.2,W1,B-.8,H); tam(L,-3.1,3.1,W1-.02,0,H,V['DA'],ao=.85)
+    L=phan_nha(M,V,ten,s); F=-b/2; B=b/2; W1=F+1.5; H=11.75; khoi_nha(L,V,6.2,W1,B-.8,H); tam(L,-3.1,3.1,W1-.02,0,H,V['DA'],ao=.85)
     khung(L,-3.05,3.3,0,4.4,F-.15,W1,.9,.36,V['TR'],V['DO'],True,False); khung(L,-3.05,3.3,4.0,12.6,F-.3,W1,1.0,.38,V['TR'],V['DO'],True,False)
     khung(L,.1,3.3,4.2,8.1,F-.1,W1,.8,.3,V['TR'],V['DO'],True,False); L.hop(.2,(F+W1)/2,7.75,6.1,W1-F+.1,.3,V['TR'],day=True)
     for z in(4.45,8.05): tam(L,-2.7,3.2,F-.05,z,z+1.05,V['LC'])
@@ -110,9 +158,9 @@ def twin(M,V,ten,s,b):
     tam(L,-2.7,3.0,W1-.3,10.6,12.2,V['GO']); tam(L,.6,2.6,W1-.05,.1,2.9,V['KA']); tam(L,-2.2,-.2,W1-.05,.8,2.4,V['KA'])
     L.hop(-3.1,(F+W1)/2,0,.2,W1-F,H,V['XT'])
     for y in(-3,0,3.5):
-        for z in(1.2,4.9,8.5): L.tu((3.12,y-.45,z),(3.12,y+.45,z),(3.12,y+.45,z+1.7),(3.12,y-.45,z+1.7),V['KI'])
+        for z in(1.2,4.9,8.5): L.tu((3.12,y-.45,z),(3.12,y+.45,z),(3.12,y+.45,z+1.7),(3.12,y-.45,z+1.7),V['CUAN'],1,UV1)
     for z in(4.2,7.8): L.hop(0,B-.4,z-.1,5.6,.85,.24,V['TR'],day=True); tam(L,-2.7,2.7,B,z+.14,z+1.1,V['LC'],True); tam(L,-2.2,2.0,B-.75,z+.2,z+2.5,V['KI'],True)
-    tam(L,-2.4,2.4,B-.75,.1,3,V['KI'],True); L.hop(.4,1,H,2.6,2.2,.45,V['BEM']); L.hop(.4,1,H+.45,2.2,1.8,.06,V['LAM'])
+    tam(L,-3.1,3.1,B-.78,0,H,V['DA'],True); khung(xoay(L),-3.2,3.05,4.0,12.1,-B-.18,-B+.8,1.0,.36,V['TR'],V['DO'],False,True); L.hop(2.75,B-.4,4.3,.6,.7,7.2,V['BG']); tam(L,-2.4,2.4,B-.75,.1,3,V['KI'],True); L.hop(.4,1,H,2.6,2.2,.45,V['BEM']); L.hop(.4,1,H+.45,2.2,1.8,.06,V['LAM'])
     G=moc(M.p(ten+'n',nho=1),s); Y=F-2.6; G.hop(0,Y,0,6.4,.22,1.75,V['TR']); G.hop(1.7,Y-.02,0,1.7,.3,1.85,V['RAO']); G.hop(0,Y-.7,0,6.2,.8,.7,V['HANG']); G.hop(2.6,F-.6,0,.9,.8,1.6,V['HANG'])
 def san_tron(L,V,x0,x1,y0,y1,z,day=.42,r=.95,sau=False):      # san ban cong bo goc phia truoc, vien da be, chi dong, day dong
     P=orient(hb(x0,y0,x1,y1).buffer(-r).buffer(r,quad_segs=4)); C=np.array(P.exterior.coords); n=len(C); f=lambda z_:np.c_[C,np.full(n,z_)]
@@ -120,7 +168,7 @@ def san_tron(L,V,x0,x1,y0,y1,z,day=.42,r=.95,sau=False):      # san ban cong bo 
 def oasis(M,V,ten,a,b):
     """Oasis Villa theo mo hinh nha mau: be trai la gara co san hien rong tang 2, giua la khoi lui voi hai ban cong tron goc va mai bay lon,
     be phai la khoi da be cao suot co hai dai gach bong gio kep o kinh, phong khach cao hai tang. Mat sau: khung be bo goc, ban cong kinh, choi vuon"""
-    L=M.p(ten); F=-b/2; B=b/2; A=a/2; y1=F+1.6
+    L=phan_nha(M,V,ten); F=-b/2; B=b/2; A=a/2; y1=F+1.6
     # khoi da be ben phai (cao 3 tang ruoi, vach ben gan dac)
     x0,x1=A-4.1,A; L.hop((x0+x1)/2,(y1+B)/2+.2,4.3,x1-x0,B-y1-.4,8.6,V['TR']); L.hop((x0+x1)/2,(y1+B)/2+.9,0,x1-x0,B-y1-1.8,4.3,V['DA'])
     for x in(x0+.3,x1-.3): L.hop(x,y1+.5,0,.6,1.8,4.4,V['TR'])
@@ -148,13 +196,13 @@ def oasis(M,V,ten,a,b):
     G=M.p(ten+'n',nho=1); Y=F-2.4; G.hop(-A+.4,Y+.2,0,3,.5,2.3,V['TR']); G.hop(-A+1.5,Y+.2,2.3,5.6,1.3,.25,V['TR'],day=True); G.hop(1.6,Y,0,a-4.4,.2,1.7,V['RAO']); G.hop(A+.5,(F+B)/2-1,0,.22,b+4,1.7,V['TR']); G.hop(0,B+3.0,0,a+1.2,.2,1.7,V['TR'])
     for x in(-A+1.2,-A+4.2):
         for y in(B+.9,B+2.7): G.hop(x,y,0,.18,.18,2.6,V['XT'])
-    G.hop(-A+2.7,B+1.8,2.6,3.6,2.3,.16,V['XT'],day=True); G.hop(-A+2.7,B+1.8,2.76,3.1,1.8,.05,V['KI']); G.hop(2,F-1.6,0,3,.8,.8,V['HANG']); G.hop(A-1,F-1.4,0,1.4,1.4,1.2,V['HANG'])
+    G.hop(-A+2.7,B+1.8,2.6,3.6,2.3,.16,V['XT'],day=True); G.hop(-A+2.7,B+1.8,2.76,3.1,1.8,.05,V['LANG']); G.hop(2,F-1.6,0,3,.8,.8,V['HANG']); G.hop(A-1,F-1.4,0,1.4,1.4,1.2,V['HANG'])
 def don_gian(M,V,ten,kieu,s):
     if kieu in('gh','do','rh'): V=da_be(M,V)
     return don_gian_(M,V,ten,kieu,s)
 def don_gian_(M,V,ten,kieu,s):
     """Nha minh hoa cua cac phan khu chua cong bo thiet ke: 6 x 12 m"""
-    L=moc(M.p(ten),s); n,mai,H={'gh':(3,'t',11.6),'do':(3,'d',11.2),'rh':(4,'t',14.8),'pv':(3,'p',11.4),'tm':(3,'g',10.4),'gf':(4,'g',12.6),'ng':(3,'n',10)}[kieu]; F,B=-6,6; W1=F+1.2
+    L=phan_nha(M,V,ten,s); n,mai,H={'gh':(3,'t',11.6),'do':(3,'d',11.2),'rh':(4,'t',14.8),'pv':(3,'p',11.4),'tm':(3,'g',10.4),'gf':(4,'g',12.6),'ng':(3,'n',10)}[kieu]; F,B=-6,6; W1=F+1.2
     L.hop(0,(W1+B)/2,0,6,B-W1,H,V['TR']); tam(L,-3,3,W1-.02,0,H,V['DA'] if kieu in('gh','rh','do','pv') else V['BT'],ao=.9)
     for f in range(1,n): z=H/n*f; L.hop(0,F+.6,z-.12,5.9,1.25,.3,V['TR'],day=True); tam(L,-2.8,2.8,F,z+.18,z+1.1,V['LC']); tam(L,-2.3,1.6,W1-.05,z+.25,z+2.4,V['KI']); tam(L,-2.3,1.6,B+.02,z+.25,z+2.3,V['KI'],True)
     tam(L,-2.6,2.5,W1-.05,.1,3.0,V['KA']); L.hop(-2.92,F+.6,0,.16,1.3,H,V['TR'] if kieu!='gf' else V['CAM']); tam(L,1.75,2.8,F+.1,H/n,H-.4,V['BG'])
@@ -166,13 +214,13 @@ def don_gian_(M,V,ten,kieu,s):
         L.hop(0,F+.55,H,6,1.2,.35,V['TR'],day=True)
         L.tu((-2.9,W1,H+.12),(2.9,W1,H+.12),(2.9,B-.1,H+.12),(-2.9,B-.1,H+.12),V['TRT'] if mai=='t' else V['MD'] if mai=='d' else V['PV']); [L.hop(x,(W1+B)/2,H,.12,B-W1,.55,V['TR']) for x in(-2.94,2.94)]
         if kieu in('gh','do','rh'): L.hop(0,B-.15,H,6,.3,.8,V['TR']); L.hop(0,W1+.4,H,6,.8,.8,V['TR']); L.hop(-.4,1,H+.1,2.4,1.6,.4,V['BEM'] if 'BEM' in V else V['TR'])
-def dat(M,ten,x,y,g,s3=(1,1,1)): M.dat(ten,x,y,.05,rad(g)+math.pi/2,s3)        # g: huong mat tien; mat tien mau quay ve -y
+def dat(M,ten,x,y,g,s3=(1,1,1)): M.dat(ten,x,y,.05,rad(g)+math.pi/2,s3); ten+'k' in M.phan and M.dat(ten+'k',x,y,.05,rad(g)+math.pi/2,s3)        # g: huong mat tien; mat tien mau quay ve -y
 def o_dat(q,tr,sa):       # o dat (hinh chu nhat) cua mot nha
     c,s=math.cos(rad(q['g'])),math.sin(rad(q['g'])); u=(q['b']/2+tr-(q['b']/2+sa))/2; return cn_(q['x']+c*u,q['y']+s*u,q['b']+tr+sa,q['a'],q['g'])
 SAN_=dict(GH=(2.6,1.6),PGH=(6.0,.9),RH=(.3,.3),TV=(2.6,1.2),OV=(1.6,1.4))
 def alto():
     N=D['nha']; X=[(q['x'],q['y']) for q in N]; tam_=((min(x for x,_ in X)+max(x for x,_ in X))/2,(min(y for _,y in X)+max(y for _,y in X))/2); M,V,S,rng=moi_(tam_)
-    VN=da_be(M,V); vang(M)
+    VN=da_be(M,V); cay_lop(M)
     for s in(1,-1): garden(M,VN,f'g{s}',s,12.7,2.6); garden(M,VN,f'p{s}',s,13.6,6.0); retail(M,VN,f'r{s}',s,13.2); twin(M,VN,f't{s}',s,16.3); garden(M,VN,f'gd{s}',s,12.7,2.6,True); garden(M,VN,f'pd{s}',s,13.6,6.0,True); retail(M,VN,f'rd{s}',s,13.2,True)
     oasis(M,VN,'o',11.6,14.7); lo_=[]; nhaU=[]
     # so thu tu trong day de lat guong tung doi
@@ -246,25 +294,29 @@ def alto():
     kh=vu([(640,630),(700,612),(1035,515),(1085,700),(1100,722),(1000,748),(850,790),(700,832),(600,850),(560,740)]).difference(LO).difference(VG); S.phang(kh,.09,V['COM']); pl=vu([(545,612),(985,492),(1000,520),(700,608),(598,642),(560,640)]).difference(LO); S.phang(pl,.1,V['GACH'])
     A=vu([(712,602),(960,528),(980,600),(735,668)]); clubpv(M,V,S,A,9.4)
     hc=np.array(an(618,728)); hu=np.array(an(596,650))-hc; hu/=np.linalg.norm(hu); hv=np.array([hu[1],-hu[0]]); hP=lambda *P:orient(Polygon([tuple(hc+hu*y+hv*x) for x,y in P]).buffer(0))       # ho boi dai 25 m, dau bac phinh ra; hv ve phia dong
-    hd=U([hP((-3.2,-12.5),(3.2,-12.5),(3.2,12.5),(-3.2,12.5)),Point(*(hc+hu*6+hv*4)).buffer(4.6),Point(*(hc+hu*9+hv*.5)).buffer(4.2)]).buffer(1).buffer(-1); S.phang(hd.buffer(1.5),.11,V['LAT']); S.phang(hd,.17,V['NUOC'])
-    for k in range(4): q=hc-hv*6.2+hu*(-9+k*4.6); M.dat('du',*q,.1,k,1.1,1); S.hop(*(q+hu*1.6),.1,.8,2,.35,V['TR'],math.atan2(hv[1],hv[0])+math.pi/2)
-    ho_=tron(*an(877,700),10.8); S.phang(ho_.buffer(1.8),.11,V['CAT']); S.phang(ho_,.16,V['NUOC']); h2=tron(*an(975,680),5.6); S.phang(h2.buffer(1.2),.11,V['LAT']); S.phang(h2,.13,V['CAT'])
+    hd=U([hP((-3.2,-12.5),(3.2,-12.5),(3.2,12.5),(-3.2,12.5)),Point(*(hc+hu*6+hv*4)).buffer(4.6),Point(*(hc+hu*9+hv*.5)).buffer(4.2)]).buffer(1).buffer(-1); S.phang(hd.buffer(1.5),.11,V['LAT']); S.phang(hd,.17,V['NUOCG'])
+    for k in range(4): q=hc-hv*6.2+hu*(-9+k*4.6); M.dat('du',*q,.1,k,1.1,8); S.hop(*(q+hu*1.6),.1,.8,2,.35,V['TR'],math.atan2(hv[1],hv[0])+math.pi/2)
+    ho_=tron(*an(877,700),10.8); S.phang(ho_.buffer(1.8),.11,V['CAT']); S.phang(ho_,.16,V['NUOCG']); h2=tron(*an(975,680),5.6); S.phang(h2.buffer(1.2),.11,V['LAT']); S.phang(h2,.13,V['CAT'])
     lo2=U([du(p,1.8,60) for p in([(690,690),(760,690),(830,740),(900,760),(980,720),(1020,640),(960,610),(860,630),(800,650),(740,680)],[(700,640),(715,720),(730,810)],[(1000,680),(1060,700),(1090,720)])]).intersection(kh); S.phang(lo2,.105,V['LAT']); tr=U([A.buffer(2),ho_.buffer(2.5),h2.buffer(1.5),lo2.buffer(.8),hd.buffer(4)])
     rai_cay(M,kh.buffer(-1),44,rng,(4,7.5),.1,tr); rai_cay(M,kh.buffer(-1),10,rng,(4,5.5),.1,tr,ten=('cayHoa',)); rai_cay(M,kh.buffer(-1),5,rng,(3.5,5),.1,tr,ten=('cayCam',)); rai_cay(M,kh.buffer(-1),9,rng,(5,8),.1,tr,ten=('dua',)); rai_cay(M,kh.buffer(-1),50,rng,(.6,1.2),.1,tr,ten=('buiCay',))
+    vien_=lambda g,a,b:U(g).buffer(b).difference(U(g).buffer(a))
+    luong(M,vien_([lo2],.25,1.5).intersection(kh).difference(U([hd.buffer(2.6),ho_.buffer(2.2),h2.buffer(1.4),A.buffer(.6)])),rng); luong(M,vien_([A],.5,2.6).intersection(kh).difference(U([ho_.buffer(2.2),lo2.buffer(.25),hd.buffer(2.6)])),rng,mau=(0,1,0,3,1)); luong(M,kh.difference(kh.buffer(-1.5)).difference(U([lo2.buffer(.2),pl])),rng,1.3,(0,0,1,0,2))
     # ---- Zen Garden
     z=mem([(925,1085),(955,1040),(1000,1045),(1050,1105),(1100,1205),(1158,1330),(1208,1430),(1256,1530),(1298,1620),(1304,1690),(1240,1738),(1150,1762),(1106,1700),(1078,1600),(1038,1480),(1000,1380),(985,1280),(955,1180)],110).difference(LO).difference(VG); S.phang(z,.09,V['COM'])
     h1=mem([(1050,1400),(1080,1375),(1125,1372),(1160,1395),(1160,1430),(1135,1455),(1085,1455),(1055,1435)],50); h3=mem([(1122,1502),(1160,1486),(1195,1510),(1200,1560),(1195,1600),(1225,1632),(1225,1672),(1180,1692),(1150,1668),(1152,1620),(1145,1582),(1112,1578),(1090,1558),(1098,1522)],80)
     dz=U([du(p,2,60) for p in([(960,1090),(1000,1150),(985,1230),(1010,1320),(1070,1345),(1160,1350),(1190,1400)],[(1070,1345),(1040,1410),(1060,1480),(1110,1470),(1190,1470),(1220,1540)],[(1060,1480),(1070,1540),(1120,1640),(1130,1720),(1200,1715),(1262,1670),(1240,1590),(1220,1540)])]).intersection(z.buffer(2)); S.phang(dz,.105,V['LAT'])
-    for h in(h1,h3): S.phang(h.buffer(1.3),.115,V['LATT']); S.phang(h,.17,V['NUOC'] if h is h1 else V['NU'])
+    for h in(h1,h3): S.phang(h.buffer(1.3),.115,V['LATT']); S.phang(h,.17,V['NUOCG'] if h is h1 else V['NU'])
     sv=mem([(985,1150),(1040,1130),(1070,1190),(1075,1260),(1045,1330),(1010,1300),(1000,1230)],40); S.phang(sv,.1,V['CAT'])
     for x,y,g in((1010,1155,-15),(1032,1205,-15)): p=an(x,y); choi(M,V,S,p,g,11.5,9)
     for x,y,g in((1268,1648,-25),(1245,1685,-35),(1204,1693,0)): p=an(x,y); choi(M,V,S,p,g,5.2,4.6,'MD')
+    luong(M,vien_([dz],.25,1.7).intersection(z).difference(U([h1.buffer(1.5),h3.buffer(1.5),sv.buffer(.4)])),rng); luong(M,vien_([h3],1.4,2.8).intersection(z).difference(dz.buffer(.2)),rng,mau=(1,0,6,0,1,3)); luong(M,vien_([sv],.3,1.5).intersection(z).difference(dz.buffer(.2)),rng); luong(M,z.difference(z.buffer(-1.8)).difference(dz.buffer(.3)),rng,1.3,(0,0,1,0,4,0,2))
     cau=LineString(cong(V_([(1088,1512),(1112,1518),(1135,1540),(1145,1570)]),24)); C_=np.array(cau.coords); n_=phap(C_); zc=.5+1.1*np.sin(np.linspace(0,math.pi,len(C_))); S.luoi([np.c_[C_+n_*1.1,zc],np.c_[C_-n_*1.1,zc]],V['GO3']); [S.luoi([np.c_[C_+n_*q,zc],np.c_[C_+n_*q,zc+1]],V['RAO']) for q in(1.1,-1.1)]
     tr=U([h1.buffer(2),h3.buffer(2),dz.buffer(.8),sv.buffer(1)]); rai_cay(M,z.buffer(-1),64,rng,(3.8,7),.1,tr); rai_cay(M,z.buffer(-1),26,rng,(5,8),.1,tr,ten=('dua',)); rai_cay(M,z.buffer(-1),22,rng,(3.6,5.4),.1,tr,ten=('cayHoa',)); rai_cay(M,z.buffer(-1),9,rng,(3.4,5),.1,tr,ten=('cayCam',)); rai_cay(M,z.buffer(-1),6,rng,(3,4.4),.1,tr,ten=('cayTim',)); rai_cay(M,z.buffer(-.6),110,rng,(.6,1.3),.1,tr,ten=('buiCay',))
     for t in np.arange(.03,1,.05): p=max(getattr(dz,'geoms',[dz]),key=lambda q:q.area).exterior.interpolate(t,normalized=True); M.dat('nguoi',p.x,p.y,.1,t*30,1,int(rng.integers(1,9)))
     # ---- Forum Garden
     f=vu([(1345,618),(1480,585),(1520,555),(1562,640),(1600,740),(1650,900),(1690,1000),(1728,1100),(1766,1230),(1806,1390),(1822,1500),(1845,1575),(1805,1520),(1752,1420),(1690,1290),(1640,1190),(1590,1080),(1540,985),(1490,885),(1440,790),(1390,690)]).difference(LO).difference(LG); S.phang(f,.085,V['CO']); tham=mem([(1402,700),(1430,665),(1462,672),(1492,770),(1525,870),(1556,950),(1590,1060),(1565,1068),(1510,960),(1455,850),(1412,750)],80); t2=mem([(1640,1172),(1692,1190),(1722,1262),(1712,1300),(1690,1300),(1658,1235)],40); S.phang(U([tham,t2]),.1,V['COM'])
     lf=U([du(p,2.1,80) for p in([(1345,645),(1430,648),(1505,690),(1545,760),(1572,840),(1580,930),(1605,1070),(1640,1130),(1700,1172),(1738,1250),(1755,1340),(1748,1390),(1715,1425)],[(1505,690),(1520,790),(1540,880),(1580,930)])]).intersection(f.buffer(3)); S.phang(lf,.11,V['LAT'])
+    luong(M,vien_([lf],.25,1.8).intersection(f).difference(tham.buffer(-1)),rng); luong(M,vien_([tham,t2],-.4,1.1).intersection(f).difference(lf.buffer(.25)),rng,mau=(1,0,3,0,2,1)); luong(M,f.difference(f.buffer(-1.6)).difference(lf.buffer(.3)),rng,1.2,(0,0,1,0,5,0))
     for a in np.arange(12,500,7.5):     # loi rieng tu san sau ra vuon
         l=LineString(cong(V_([(1555,640),(1600,740),(1660,900),(1700,1005),(1750,1180),(1800,1380)]),80)); 
         if a>l.length: break
@@ -274,11 +326,25 @@ def alto():
     for x,y in((1665,1180),(1700,1250),(1690,1220)): p=an(x,y); S.hop(*p,.1,.5,2.6,2.2,V['CAM'],rng.uniform(0,3))
     for t in np.arange(.02,1,.045): p=max(getattr(lf,'geoms',[lf]),key=lambda q:q.area).exterior.interpolate(t,normalized=True); M.dat('nguoi',p.x,p.y,.1,t*30,1,int(rng.integers(1,9)))
     # ---- dai cay ven Quoc lo 51 va rung doc cao toc
-    d1=vu([(255,560),(300,560),(395,900),(505,1300),(600,1650),(740,2120),(690,2190),(610,1900),(520,1580),(420,1200),(345,950),(285,740)]).difference(VG).difference(LO.buffer(1)); vet=U([mem(p,40) for p in([(330,840),(355,870),(352,960),(385,1040),(402,1100),(375,1110),(335,1010),(318,960)],[(425,1180),(455,1185),(480,1260),(485,1340),(530,1400),(545,1560),(565,1630),(550,1660),(500,1560),(485,1430),(440,1330),(425,1260)])]).intersection(d1); S.phang(vet,.1,V['COM']); rai_cay(M,d1.buffer(-1),200,rng,(4.5,8),.1,vet.buffer(-1))
+    d1=vu([(255,560),(300,560),(395,900),(505,1300),(600,1650),(740,2120),(690,2190),(610,1900),(520,1580),(420,1200),(345,950),(285,740)]).difference(VG).difference(LO.buffer(1)); vet=U([mem(p,40) for p in([(330,840),(355,870),(352,960),(385,1040),(402,1100),(375,1110),(335,1010),(318,960)],[(425,1180),(455,1185),(480,1260),(485,1340),(530,1400),(545,1560),(565,1630),(550,1660),(500,1560),(485,1430),(440,1330),(425,1260)])]).intersection(d1); S.phang(vet,.1,V['COM']); rai_cay(M,d1.buffer(-1),230,rng,(4.5,8),.1,vet.buffer(-1),ten=('cayXa','cayXa2'))
     d2=vu([(1800,140),(1930,120),(2080,180),(2180,470),(2290,800),(2360,1040),(2400,1200),(2400,1640),(2290,1720),(2170,1420),(2060,1130),(1965,850),(1890,560)]).difference(VG); S.phang(d2,.06,V['CO']); v2=U([mem(p,50) for p in([(1900,280),(1990,250),(2050,330),(2090,480),(2110,600),(2060,640),(1990,560),(1920,460)],[(1905,590),(1960,590),(2030,680),(2055,770),(1990,800),(1960,720)],[(2130,830),(2230,860),(2300,1080),(2280,1200),(2180,1180),(2120,1000)],[(2070,890),(2090,920),(2075,1040),(2045,980)],[(2160,1300),(2220,1310),(2240,1400),(2195,1400)])]); S.phang(v2.intersection(d2),.1,V['COM'])
-    tk=du([(1830,160),(1890,300),(1900,430),(1950,540),(2040,620),(2090,720),(2110,830),(2080,900),(2100,1010),(2140,1150),(2200,1260),(2280,1330),(2330,1430)],2.4,120).intersection(d2); S.phang(tk,.12,V['GACH']); rai_cay(M,d2.buffer(-1),245,rng,(5,9),.1,U([v2.buffer(-1),tk.buffer(1)])); rai_cay(M,v2.intersection(d2),22,rng,(5,8),.1,tk.buffer(1)); rai_cay(M,d2.buffer(-1),60,rng,(.7,1.4),.1,tk,ten=('buiCay',))
+    tk=du([(1830,160),(1890,300),(1900,430),(1950,540),(2040,620),(2090,720),(2110,830),(2080,900),(2100,1010),(2140,1150),(2200,1260),(2280,1330),(2330,1430)],2.4,120).intersection(d2); S.phang(tk,.12,V['GACH']); rai_cay(M,d2.buffer(-1),300,rng,(5,9),.1,U([v2.buffer(-1),tk.buffer(1)]),ten=('cayXa','cayXa2')); rai_cay(M,v2.intersection(d2),22,rng,(5,8),.1,tk.buffer(1)); rai_cay(M,d2.buffer(-1),60,rng,(.7,1.4),.1,tk,ten=('buiCay',))
     l=max(getattr(tk,'geoms',[tk]),key=lambda q:q.area).exterior
     for t in np.arange(.02,1,.06): p=l.interpolate(t,normalized=True); M.dat('nguoi',p.x,p.y,.1,t*30,1,int(rng.integers(1,9)))
+    luong(M,vien_([tk],.3,1.6).intersection(d2),rng,1.0,(0,1,0,0,2,0,1)); luong(M,khe.buffer(-.5),rng,.8,(0,0,1,0)); luong(M,LO.buffer(1.7).difference(LO.buffer(.7)).intersection(U([z,f,kh])),rng,1.4,(0,0,0,1))
+    rh=U([o_dat(q,5.5,-3) for q in N if q['l']=='RH']).buffer(1).buffer(-1).difference(LO).difference(LG).difference(VG); S.phang(rh,.095,V['LATT'])      # san lat truoc cua hang
+    co_=KHU.difference(U([LO.buffer(.3),VG,LG,kh,z,f,dd,rh,d1,d2,daot,vx])).buffer(-.7).buffer(.5)      # dai co doc duong va sau nha: bui thap sat hang rao, cay nho co hoa
+    luong(M,co_.intersection(LO.buffer(2.0)),rng,1.2,(0,0,1,0,2,0,0,1,4,0)); luong(M,co_.difference(LO.buffer(2.0)).intersection(VG.buffer(1.3)),rng,1.0,(1,0,1,0,5,1)); tn_=U([LO.buffer(1.3),VG.buffer(.6)])
+    rai_cay(M,co_,70,rng,(3.4,5),.08,tn_,ten=('cayHoa','cay2','cayCam','cay','cayTim','cay2')); rai_cay(M,co_,150,rng,(.7,1.3),.08,LO.buffer(.8),ten=('buiCay','buiHoa','buiCay'))
+    for g_,b_,tr_ in((dz,9,z),(lf,9,f),(lo2,8,kh),(tk,13,d2)):      # den vuon, ghe doc loi dao
+        for q_ in ds_n(orient(g_) if g_.geom_type=='Polygon' else g_):
+            e_=q_.exterior
+            for i,a in enumerate(np.arange(3,e_.length,b_)):
+                p,q=e_.interpolate(a),e_.interpolate(a+.5); t_=math.atan2(q.y-p.y,q.x-p.x); o_=(p.x+math.sin(t_)*.5,p.y-math.cos(t_)*.5)
+                if not tr_.contains(Point(o_)) or g_.contains(Point(o_)): continue
+                M.dat('denV',*o_,.1,t_); i%4==1 and M.dat('ghe',o_[0]+math.sin(t_)*.35,o_[1]-math.cos(t_)*.35,.1,t_+math.pi)
+    for ten_,n_ in(('buiHoa',70),('buiCam',36)):
+        for g_,t_ in((z.buffer(-1),U([h1.buffer(2),h3.buffer(2),dz.buffer(.8),sv])),(f.buffer(-1),U([lf.buffer(.8),tham])),(kh.buffer(-1),U([A.buffer(1.5),ho_.buffer(2.2),h2.buffer(1.4),lo2.buffer(.8),hd.buffer(3)]))): rai_cay(M,g_,n_//3,rng,(.7,1.25),.08,t_,ten=(ten_,))
     # xe chay
     for k,b in(('tay',46),('bac',40),('dailo',34),('nam',44),('dong',70),('ql',60)):
         l=LineString(cong(V_(R[k][0]),120))
@@ -349,18 +415,18 @@ def khoi_ho(S,V,ds,H,mai='TRT',ngang=True):
         for f in range(1,n+1): S.vach(P,f*h/n-.7,f*h/n+.25,V['TR']); S.phang(P.difference(P.buffer(-1,join_style=2)),f*h/n-.7,V['BT'],.7)
         S.phang(P,h+.25,V[mai])
     return O
-def san_nen(M,V,S,khu,O,duong_,rng,cay,co=.05):
+def san_nen(M,V,S,khu,O,duong_,rng,cay,co=.05,tranh=None):
     LG=U([LineString(cong(p,120)).buffer(w/2,cap_style=2) for p,w in duong_]) if duong_ else Polygon(); O_=U(O); VG=LG.buffer(3.2); khu=khu.buffer(0)
     S.phang(khu.difference(O_),co,V['CO']); S.phang(O_.buffer(2.6,join_style=2).intersection(khu).difference(O_),.07,V['SAN']); S.phang(VG.intersection(khu).difference(O_),.08,V['VH']); S.phang(LG.intersection(khu).difference(O_.buffer(1)),.11,V['NHUA'])
     for p,w in duong_:
         l=LineString(cong(p,120))
         for d_ in('left','right'):
             o=l.parallel_offset(w/2+1.5,d_); [hang_cay(M,q,10,rng,(4.6,7),.1,tranh=U([LG,O_.buffer(1.5)])) for q in(getattr(o,'geoms',None) or [o])]
-    rai_cay(M,khu.buffer(-2),cay,rng,(4.5,8),.1,U([VG,O_.buffer(2.2)])); return LG,O_,VG
+    rai_cay(M,khu.buffer(-2),cay,rng,(4.5,8),.1,U([VG,O_.buffer(2.2)]+([tranh] if tranh is not None else []))); return LG,O_,VG
 def spine(i,j): return D['spine'][i:j]
 def ranh(P): from_=__import__('so_hoa'); return orient(Polygon([(480+(b-from_.NEO[1])*from_.mLon,270+(a-from_.NEO[0])*from_.mLat) for a,b in P]))
 def q3():
-    M,V,S,rng=moi_((330,830)); VN=da_be(M,V); O=day_nha(M,V,'q3',rng); O+=chung_cu(M,V,S,D['chung']['bac'],36); vang(M); Q=lambda d,l:[(d['A'][0]+l*(-(q:=phap2(d))[0]),d['A'][1]-l*q[1]),(d['B'][0]-l*q[0],d['B'][1]-l*q[1])]
+    M,V,S,rng=moi_((330,830)); VN=da_be(M,V); O=day_nha(M,V,'q3',rng); O+=chung_cu(M,V,S,D['chung']['bac'],36); cay_lop(M); Q=lambda d,l:[(d['A'][0]+l*(-(q:=phap2(d))[0]),d['A'][1]-l*q[1]),(d['B'][0]-l*q[0],d['B'][1]-l*q[1])]
     for s in(1,-1): retail(M,VN,f'r{s}',s,13.2); retail(M,VN,f'rd{s}',s,13.2,True)
     pho=lambda x,y,g,w,k:dat(M,f"r{'' if k%4 in(2,3) else 'd'}{1 if k%2 else -1}",x,y,g,(w/6,1,1))
     T1,qt=altus_ti.khach_san(M,V,S,rng,pho); T2,kt=altus_ti.truong(M,V,S,rng); T=T1+T2; G=[d for d in D['day'] if d['k']=='q3']
@@ -369,22 +435,24 @@ def q3():
     r2,r3,r5,r0=G[2],G[3],G[5],G[0]; J=altus_ti.TI; hB=J['duongB']; dB=lambda p,h:tuple(np.array(p)+np.array(h))
     e2=[lech(r2['B'],r2,25),lech(r2['A'],r2,25)]; bd=[an(1000,385),an(940,260),e2[0],e2[1],tuple(np.array(e2[1])+(np.array(e2[1])-np.array(e2[0]))*.05)]; w3=[lech(r5['B'],r5,25),lech(r3['A'],r3,25)]; tay=[an(405,500),(82,1250),(62,1330)]
     R=[(spine(0,5),12),(bd[2:],14),([an(1215,350),*w3],9),(tay,11),(hB[1:],12)]
-    LG,O_,VG=san_nen(M,V,S,b.difference(bo_),O+T,R,rng,190); S.phang(kt.difference(O_).difference(LG),.09,V['LATT']); q_=qt.difference(O_).difference(LG); S.phang(q_,.12,V['LATT'])
+    LG,O_,VG=san_nen(M,V,S,b.difference(bo_),O+T,R,rng,190,tranh=U([kt.buffer(-1),qt.buffer(-1)])); S.phang(kt.difference(O_).difference(LG),.09,V['LATT']); q_=qt.difference(O_).difference(LG); S.phang(q_,.12,V['LATT'])
     for i_,l in((0,8),(1,8.8)):
         for d in('left','right'): o=LineString(cong(R[i_][0],90)).parallel_offset(l,d); hang_cay(M,o,8,rng,(5.5,7),.1,tranh=U([O_.buffer(1.5),LG]),ten=('cayVang',))
+    cx=b.difference(bo_).difference(U([O_.buffer(2.7),VG,LG,kt,qt])).buffer(-.6).buffer(.4)      # dai co con lai: bui thap doc nha, doc via he, quanh san truong
+    luong(M,cx.intersection(O_.buffer(4.4)),rng,1.1,(0,0,1,0,2,0,1,4,0)); luong(M,cx.intersection(kt.buffer(2)),rng,1.2,(0,1,0,5,0,2)); luong(M,cx.intersection(VG.buffer(1.4)),rng,1.0,(1,0,0,3,1,0)); rai_cay(M,cx,60,rng,(3.4,5),.08,None,ten=('cayHoa','cay2','cayCam','cay2','cayTim')); rai_cay(M,cx,120,rng,(.7,1.3),.08,None,ten=('buiCay','buiHoa','buiCay','buiCam'))
     # dai vuon hoa giua duong va day nha phia dong
-    dv=orient(Polygon([lech(r2['B'],r2,33),lech(r2['A'],r2,33),lech(r3['A'],r3,-1.5),lech(r5['B'],r5,-1.5)]).buffer(0)).difference(O_.buffer(1)).difference(LG.buffer(.8)); S.phang(dv,.1,V['CO']); lo_v=LineString(cong([((a[0]+c[0])/2+(3 if k%2 else -3),(a[1]+c[1])/2) for k,(a,c) in enumerate(zip([lech_(r2,t,33) for t in(1,.8,.6,.4,.2,0)],[lech_(r3 if t<.35 else r5,(t/.35 if t<.35 else (t-.35)/.65),-1.5) for t in(1,.8,.6,.4,.2,0)]))],60)).buffer(1.1); S.phang(lo_v.intersection(dv),.12,V['LAT'])
+    dv=orient(Polygon([lech(r2['B'],r2,33),lech(r2['A'],r2,33),lech(r3['A'],r3,-1.5),lech(r5['B'],r5,-1.5)]).buffer(0)).difference(O_.buffer(1)).difference(LG.buffer(.8)); S.phang(dv,.1,V['CO']); lo_v=LineString(cong([((a[0]+c[0])/2+(3 if k%2 else -3),(a[1]+c[1])/2) for k,(a,c) in enumerate(zip([lech_(r2,t,33) for t in(1,.8,.6,.4,.2,0)],[lech_(r3 if t<.35 else r5,(t/.35 if t<.35 else (t-.35)/.65),-1.5) for t in(1,.8,.6,.4,.2,0)]))],60)).buffer(1.1); S.phang(lo_v.intersection(dv),.12,V['LAT']); luong(M,lo_v.buffer(1.9).difference(lo_v.buffer(.25)).intersection(dv),rng); luong(M,dv.difference(dv.buffer(-1.6)).difference(lo_v.buffer(.3)),rng,1.2,(0,0,1,0,4,0,2))
     for t_,n in(('cayHoa',14),('cayCam',12),('cayTim',8),('dua',14),('buiCay',40)): rai_cay(M,dv.buffer(-1),n,rng,(5,8) if t_=='dua' else (.7,1.3) if t_=='buiCay' else (3.4,5),.1,lo_v.buffer(.5),ten=(t_,))
     # san cum can ho: lat gach, cac dao co
     ch=orient(U([LineString(q).buffer(15) for q in D['chung']['bac']]).convex_hull).difference(O_).difference(LG.buffer(2)).difference(bo_); S.phang(ch,.09,V['LAT'])
-    for x_,y_,a_,b_ in((300,1325,14,8),(330,1262,16,8),(365,1300,12,18),(352,1345,14,8),(300,1285,8,12)): e=orient(affinity.scale(Point(x_,y_).buffer(1),a_,b_)).intersection(ch).difference(O_.buffer(3)); S.phang(e,.12,V['COM']); e.area>30 and rai_cay(M,e.buffer(-1.5),4,rng,(5,7),.1)
+    for x_,y_,a_,b_ in((300,1325,14,8),(330,1262,16,8),(365,1300,12,18),(352,1345,14,8),(300,1285,8,12)): e=orient(affinity.scale(Point(x_,y_).buffer(1),a_,b_)).intersection(ch).difference(O_.buffer(3)); S.phang(e,.12,V['COM']); luong(M,e.difference(e.buffer(-1.4)),rng,1.3,(0,1,0,2,0,3)); e.area>30 and rai_cay(M,e.buffer(-1.5),4,rng,(5,7),.1)
     # quang truong khach san: cum co, cay co cao, hoa
     v=np.array(J['vong']); c_=np.array(J['nam']['P']).mean(0); p_=np.array(J['pho']['P']).mean(0); g0=orient(Polygon([tuple(v),tuple(c_),tuple(p_)]).buffer(0)).buffer(12).intersection(q_).difference(tron(*v,13)).difference(U(T1).buffer(2)); bon=[]
     for k in range(9):
         con=g0.difference(U([Point(0,0)]+[e.buffer(3.4) for e in bon])).buffer(-3)
         if con.area<4: break
         p=altus_ti.diem_(con,rng); e=orient(affinity.rotate(affinity.scale(Point(p).buffer(1),4.6,3,1),k*50)).intersection(q_); bon.append(e); S.khoi(orient(e),0,.4,V['BE'],V['COM']) if e.geom_type=='Polygon' and e.area>8 else None; M.dat('dua',*p,.4,k,float(rng.uniform(6.5,8.5))); M.dat(('cayHoa','cayCam','dua')[k%3],p[0]+2,p[1]+1,.4,k,float(rng.uniform(4,6))); [M.dat('buiCay',p[0]+rng.uniform(-3,3),p[1]+rng.uniform(-2,2),.4,0,float(rng.uniform(.8,1.4))) for _ in range(5)]
-    vien=q_.buffer(-2.5); ring=orient(U(ds_n(vien)[:1]).convex_hull); hang_cay(M,LineString(ring.exterior.coords),9,rng,(5,7),.1,tranh=U([O_.buffer(1.5),LG.buffer(.5)]+bon))
+    [luong(M,e,rng,1.6,(0,2,1,3,0,4),(.4,.8)) for e in bon]; vien=q_.buffer(-2.5); ring=orient(U(ds_n(vien)[:1]).convex_hull); hang_cay(M,LineString(ring.exterior.coords),9,rng,(5,7),.1,tranh=U([O_.buffer(1.5),LG.buffer(.5)]+bon))
     for k in range(46): p=altus_ti.diem_(vien,rng); O_.contains(Point(p)) or M.dat('nguoi',*p,.12,k,1,int(rng.integers(1,9)))
     for k in range(9): p=altus_ti.diem_(vien.difference(U(bon).buffer(1)),rng); M.dat('du',*p,.12,k,1.1,1+k%2)
     # truong: cay bong mat, cay san trong
@@ -438,7 +506,7 @@ def mai_mall(M,V,S,P,h,san=None):
     if san is None: S.phang(q,h+.05,V['COM']); S.phang(q.buffer(-4).difference(q.buffer(-8)),h+.09,V['THD'])
     else: S.phang(q,h+.05,V[san]); S.phang(q.buffer(-2).difference(q.buffer(-2.4)),h+.09,V['VACH'])
 CA=dict(alto=(alto,'al-alto'),q3=(q3,'al-q3'),q2=(q2,'al-q2'),q1=(q1,'al-q1'))
-bo_song.CUM.update(CA); bo_song.NEN.update(alto=(.24,.98),q3=(.36,.95),q2=(.55,.93),q1=(.5,.94))
+bo_song.CUM.update(CA); bo_song.NEN.update(alto=(.2,.98),q3=(.28,.95),q2=(.55,.93),q1=(.5,.94))
 if __name__=='__main__':
     ra=sys.argv[2] if len(sys.argv)>2 else os.path.join(HERE,'../../assets/tools/shared/mo-hinh')
     for k in(CA if sys.argv[1]=='het' else sys.argv[1].split(',')): nuong(k,ra)

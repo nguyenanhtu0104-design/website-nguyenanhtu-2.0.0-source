@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.192.0 · 31/12/2026 · Altus City, Quận Ba: kiến trúc và cảnh quan dựng lại bằng Blender
+
+- **Kiến trúc:** đá be, vách xám, gạch bông gió thông lỗ, lam đồng, gạch sân mái, cửa kính có khung, rèm và nội thất; lan can kính trong, tay vịn đồng; mặt sau Twin Villa có khung bo góc.
+- **Cảnh quan:** sáu loại tán cây và cọ từ lá dựng trong Blender, bồn hoa dọc lối dạo và quanh nhà, hồ bơi lát gạch, ghế, đèn vườn, sân lát trước Retail Home.
+- **Khung vẽ:** `mo-hinh.js` nhận bộ lớp vật liệu riêng của từng cụm (`al-lop.webp`); cụm khác không đổi. Quận Một, Quận Hai giữ nguyên.
+
 ## 2.191.0 · 31/12/2026 · The Alto: chạm vào nhà là mở mặt bằng
 
 - Mở The Alto là chạm được từng nhà ngay, không qua nút "Xem mã lô và chọn lô". Lại gần thì mã lô tự hiện trên mái.

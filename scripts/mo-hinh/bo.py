@@ -7,7 +7,7 @@ import mapbox_earcut as ec
 NUONG=[False]     # bat khi nuong anh nen bang Blender (bo_song.nuong)
 TAU=2*math.pi; rad=math.radians
 class VL:
-    """Bang vat lieu: mau va kieu. 0 mo, 1 kinh, 2 la, 3 nuoc, 4 lat nen, 5 anh sang (atlas), 6 co, 7 go, 8 cua so"""
+    """Bang vat lieu: mau va kieu. 0 mo, 1 kinh, 2 la, 3 nuoc, 4 lat nen, 5 anh sang (atlas), 6 co, 7 go, 8 cua so, 10 anh nen; lop nuong rieng cua cum (M.lop, phan le la so lop): 11 lap theo met, 12 o kinh theo uv, 13 la cay, 14 nuoc co gach"""
     def __init__(s): s.ten={}; s.ds=[]
     def __call__(s,ten,mau=None,kieu=0):
         if ten not in s.ten:
@@ -15,7 +15,7 @@ class VL:
             s.ten[ten]=len(s.ds); s.ds.append([*[round(float(c)**2.2,4) for c in mau],kieu])
         return s.ten[ten]
 class Luoi:
-    def __init__(s): s.p=[];s.m=[];s.a=[];s.u=[];s.i=[];s.n=0; s.nen=None; s.nuoc=None
+    def __init__(s): s.p=[];s.m=[];s.a=[];s.u=[];s.i=[];s.n=0; s.nen=None; s.nuoc=None; s.cua=None
     def dinh(s,P,mat,ao=1,uv=None):
         P=np.asarray(P,float).reshape(-1,3); k=len(P); o=s.n
         s.p.append(P); s.m.append(np.full(k,mat)); s.a.append(np.broadcast_to(np.asarray(ao,float),(k,))); s.u.append(np.zeros((k,2)) if uv is None else np.asarray(uv,float).reshape(-1,2)); s.n+=k; return o
@@ -57,7 +57,7 @@ class Luoi:
             a=np.cross(t,[0,0,1] if abs(t[2])<.9 else [1,0,0]); a/=np.linalg.norm(a); b=np.cross(t,a); G.append([p+q*(math.cos(k*TAU/n)*a+math.sin(k*TAU/n)*b) for k in range(n)])
         s.luoi(G,mat,ao,kin=True)
 class MoHinh:
-    def __init__(s,tam,ti=.02): s.tam=tam; s.ti=ti; s.vl=VL(); s.phan={}; s.th={}
+    def __init__(s,tam,ti=.02): s.tam=tam; s.ti=ti; s.lop=None; s.vl=VL(); s.phan={}; s.th={}
     def p(s,ten,**kw):
         if ten not in s.phan:
             s.phan[ten]=(Luoi(),kw); s.th[ten]=[]
@@ -83,7 +83,7 @@ class MoHinh:
                 A=np.array(th,float); assert np.abs(A[:,:2]-[ox,oy]).max()/s.ti<32767,(ten,'vi tri vuot khung, tang ti'); K=np.zeros(len(A),dtype=[('p','<i2',3),('r','<i2'),('s','<i2',3),('c','<i2')]); K['p']=np.round((A[:,:3]-[ox,oy,0])/s.ti); K['r']=np.round(A[:,3]*1e4); assert np.abs(A[:,4:7]).max()<127,ten; K['s']=np.round(A[:,4:7]*256); K['c']=A[:,7]
                 d['t']=len(buf); d['nt']=len(A); buf+=K.tobytes()
             tg+=len(T)*max(1,len(th)); ds.append(d); print(f"  {ten:16s} {len(T):7d} tg x {len(th) or 1:5d}")
-        H=json.dumps(dict(**({'anh':anh} if anh else {}),tam=[round(ox,3),round(oy,3)],ti=s.ti,vl=s.vl.ds,phan=ds),separators=(',',':')).encode(); H+=b' '*(-len(H)%4)
+        H=json.dumps(dict(**({'anh':anh} if anh else {}),**({'lop':s.lop} if s.lop else {}),tam=[round(ox,3),round(oy,3)],ti=s.ti,vl=s.vl.ds,phan=ds),separators=(',',':')).encode(); H+=b' '*(-len(H)%4)
         z=gzip.compress(struct.pack('<4sI',b'NATM',len(H))+H+buf,9,mtime=0); open(tep,'wb').write(z); print(tep.split('/')[-1],len(z)//1024,'KB nen,',tg,'tam giac,',len(ds),'phan')
 def quat(cx,cy,r0,r1,a0,a1,n=None):
     n=n or max(3,int(abs(a1-a0)*r1/3.5)); t=np.linspace(a0,a1,n+1); P=[(cx+r1*math.cos(a),cy+r1*math.sin(a)) for a in t]
