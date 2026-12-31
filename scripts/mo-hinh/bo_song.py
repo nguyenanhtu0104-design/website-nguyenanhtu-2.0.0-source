@@ -354,9 +354,9 @@ def ds_(q): return [orient(t) for t in(getattr(q,'geoms',None) or [q]) if t.geom
 CUM=dict(ttt1=(cau_tt1,'song-tt1'),bs=(cau_bs,'song-bs'),db=(cau_db,'song-db'),tt4=(cau_tt4,'song-tt4'),dong=(cv_dong,'song-dong'),st=(cv_st,'song-st'),qt=(qt,'song-qt'),hc=(hc,'song-hc'),bd=(cv_bd,'song-bd'),nr=(cv_nr,'song-nr'),kh=(cv_kh,'song-kh'))
 NUONG=False
 # Cum co mat nen nuong bang Blender: met moi diem anh, do dam cua co (1 che het, nho hon thi thay anh ve tinh o duoi)
-NEN=dict(dong=(.36,.9),st=(.35,.5),qt=(.25,1),hc=(.32,.95),bd=(.3,.95),nr=(.2,.95),kh=(.4,.92),lt=(.14,.97),cn=(.13,.97),mu=(.13,.97),sarene=(.16,.97),savila=(.14,.97))
+NEN=dict(dong=(.36,.9),st=(.35,.5),qt=(.25,1),hc=(.32,.95),bd=(.3,.95),nr=(.2,.95),kh=(.4,.92),lt=(.14,.97),cn=(.13,.97),mu=(.13,.97),sarene=(.16,.97),savila=(.14,.97),metronas=(.2,.97),ga=(.24,.85))
 def _tt(k): import thu_thiem; return thu_thiem.CUM[k]()[0]
-CUM.update(lt=(lt,'emp-lt'),cn=(cn,'emp-cn'),mu=(mu_,'emp-mu'),sarene=(lambda:_tt('sarene'),'tt-sarene'),savila=(lambda:_tt('savila'),'tt-savila'))
+CUM.update(lt=(lt,'emp-lt'),cn=(cn,'emp-cn'),mu=(mu_,'emp-mu'),sarene=(lambda:_tt('sarene'),'tt-sarene'),savila=(lambda:_tt('savila'),'tt-savila'),metronas=(lambda:_tt('metronas'),'tt-metronas'),ga=(lambda:_tt('ga'),'tt-ga'))
 def nuong(k,ra):
     """Dung cum k: mat phang sat dat thanh mot anh nen, phan con lai thanh luoi. Can Blender (pip install bpy) o bien BPY"""
     global NUONG

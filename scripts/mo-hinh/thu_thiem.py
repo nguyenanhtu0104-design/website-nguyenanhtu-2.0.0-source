@@ -179,26 +179,8 @@ def river():
     rai_cay(M,q,90,rng,(3.5,8),tranh=D.buffer(2),ten=('dua','cay','cay2','buiCay')); viahe(M,LineString(ch.buffer(5).exterior.coords),8,rng,D.buffer(2)); return M,dict(se=SE,ht=HT,z=(12*3.45,18*3.45))
 # ---------------------------------------------------------------- Metronas, Lotte 2A, Sun 2C (minh hoa tru The Orbis)
 MTN=(10.7853225,106.7409896)
-def metronas():
-    B={k:bao('metronas',MTN,k)[0] for k in('t1','t2','can','hon','bieu','bt')}; M,T,S,rng=moi(*[P for b in B.values() for P,_ in b],seed=39); vl=M.vl; X=vl('kinhXanh','#7fa3bd',8); TR=vl('trang','#dfe2e2'); DO=vl('dongOrbis','#a4673f'); XA=vl('xamOrbis','#7b7f82'); KM=vl('kinhMH','#90aebf',8); AM=vl('kinhAm','#c9a36a',8); w=3.6
-    o_mat(M,'oK',w,3.5,X,XA,XA); o_mat(M,'oB',w,3.5,X,XA,TR,T['LAN'],sau=1.2); o_mat(M,'oX',w,4.8,AM,DO,DO,lam=1,LAM=DO); o_nhe(M,'mhK',5.4,3.7,KM,TR,TR)
-    zo={}
-    for k in('t1','t2'):
-        for P,t in B[k]:
-            if t['den']<=7: 
-                if t['tu']>=3: dat_de(M,P,7,4.6,'oX',T,DO,rng,60,U([q for q,u in B[k] if u['tu']>=8]))
-                continue
-            z=32.2+(t['tu']-8)*3.5; n=t['den']-t['tu']+1; thap(M,P,z,n,3.5,lambda i,j,nk,f,nn,a:'oB' if (j+i)%3 and nk>1 else 'oK',w,T['SAN'],XA); zt=z+n*3.5; zo[k]=(P,zt); r=orient(P.minimum_rotated_rectangle); c=r.centroid
-            e=list(canh(r))
-            for j,f_ in enumerate((3,16,31)):      # khay vuon mau dong nho ra tai vai cao do
-                if t['tu']+f_>=t['den']: continue
-                A=e[j%4][0]; q=affinity.scale(r,.36,.5,origin=(A[0],A[1])).buffer(2.4,join_style=2); zz=z+f_*3.5; S.vach(q,zz-.4,zz+.5,DO); S.phang(q,zz-.4,DO); S.phang(q.difference(P),zz+.5,T['CO']); rai_cay(M,q.difference(P.buffer(.3)),12,rng,(1.5,3),zz+.4,ten=('buiCay','cay'))
-            if t['den']>=53: q=r.buffer(3,join_style=2); S.vach(q,zt,zt+1.2,DO); S.phang(q,zt,DO); S.phang(q,zt+1.2,T['CO']); rai_cay(M,q.difference(r.buffer(-3)),30,rng,(2,4),zt+1.2,ten=('cay','buiCay')); q=orient(P.buffer(-4,join_style=2)); [S.khoi(t_,zt+1.2,zt+13,X,TR) for t_ in ds(q)]
-    for k,H in(('can',3.7),('hon',3.7),('bieu',3.7)):
-        for P,t in B[k]:
-            n=t['den']; m=n//2 if k!='bieu' else n//3; thap(M,P,0,m,H,lambda i,j,nk,f,nn,a:'mhK',5.4,TR); Q=orient(P.buffer(-1.6,join_style=2)); thap(M,Q,m*H,n-m,H,lambda i,j,nk,f,nn,a:'mhK',5.4,T['MAI'],TR); S.vach(Q,n*H,n*H+7,KM); q=orient(P.buffer(9,join_style=2)); S.khoi(q,0,16,TR,T['CO']); rai_cay(M,q.difference(P.buffer(1)),16,rng,(2,4.5),16)
-    for P,t in B['bt']: c=P.centroid; [S.khoi(orient(affinity.rotate(affinity.scale(P,1-j*.2,1-j*.2),j*14,origin='centroid')),j*5,j*5+4.6,TR) for j in range(3)]
-    hu=U([P for b in B.values() for P,_ in b]); viahe(M,LineString(hu.convex_hull.buffer(16).exterior.coords),11,rng); rai_cay(M,hu.convex_hull.buffer(8),220,rng,(4,8),tranh=hu.buffer(11)); return M,dict(o=[zo['t1'],zo['t2']])
+def metronas(): import metronas_moi; return metronas_moi.metronas()      # The Orbis theo mat bang, khu tay theo mat bang tong the va phoi canh
+def ga(): import metronas_moi; return metronas_moi.ga()      # y tuong quy hoach
 E2=_c('lot',2110,1530); GE=math.atan2(_c('lot',2560,1460)[1]-E2[1],_c('lot',2560,1460)[0]-E2[0])
 def _e(u,v,a,b,r=0): c=(E2[0]+u*math.cos(GE)-v*math.sin(GE),E2[1]+u*math.sin(GE)+v*math.cos(GE)); return orient(affinity.translate(affinity.rotate(hb(-a/2,-b/2,a/2,b/2),math.degrees(GE)+r,origin=(0,0)),*c))
 LOTTE=[('2-1 A',45,170,36,34,60,4.2,'L'),('2-1 B',112,128,46,34,22,4.4,'L'),('2-3 A',118,205,40,32,52,4.2,'L'),('2-3 B',188,205,48,36,24,4.4,'L'),('2-2 A',32,38,34,24,38,3.5,'N'),('2-2 B',40,82,34,24,40,3.5,'N'),('2-4 A',112,38,34,22,22,3.5,'N'),('2-4 B',118,76,34,22,20,3.5,'N'),('2-6 A',188,40,40,22,15,3.5,'N'),('2-6 B',206,82,34,24,13,3.5,'N')]
@@ -227,7 +209,7 @@ def sun():
             q=orient(P.buffer(-7.8)); S.vach(q,z,z+9,X); S.phang(q,z+7,TR)
         else: thap(M,P,z,n,H,lambda i,k,nk,f,nn,g_:'uC',4,T['MAI'],TR)
     return M,dict(l=P_)
-CUM=dict(meta=met_a,metb=met_b,sarene=sarene,savila=savila,salat=sala_tay,salad=sala_dong,suro=suro,river=river,metronas=metronas,lotte=lotte,sun=sun)
+CUM=dict(meta=met_a,metb=met_b,sarene=sarene,savila=savila,salat=sala_tay,salad=sala_dong,suro=suro,river=river,metronas=metronas,ga=ga,lotte=lotte,sun=sun)
 def khoi_():
     r=lambda v:round(v,2); out={}; tam={}
     def hop(P,O,z0,z1): q=orient(P.minimum_rotated_rectangle); c=q.centroid; e=max(canh(q),key=lambda t:t[2]); return [r(c.x-O[0]),r(c.y-O[1]),r(e[2]),r(q.area/e[2]),r(math.degrees(e[3])),z0,r(z1)]

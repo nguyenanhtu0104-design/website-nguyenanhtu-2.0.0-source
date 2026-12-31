@@ -211,6 +211,40 @@
     0.75
    ],
    "nhan": "Công viên ven sông Khánh Hội · phương án"
+  },
+  {
+   "id": "metronas-khu",
+   "ten": "Metronas",
+   "phu": "Khối minh họa, trừ The Orbis",
+   "moTa": "Khu phức hợp cạnh ga Thủ Thiêm: năm tháp căn hộ, hai tháp đa chức năng, tháp biểu tượng, bảo tàng nghệ thuật quanh công viên trung tâm. Vị trí theo mặt bằng tổng thể; số tầng, chiều cao chưa công bố.",
+   "tam": [
+    2733,
+    -730
+   ],
+   "cao": 385,
+   "khoi": [],
+   "goc": [
+    950,
+    0.35,
+    -0.95
+   ]
+  },
+  {
+   "id": "ga-thu-thiem",
+   "ten": "Ga Thủ Thiêm (ý tưởng)",
+   "phu": "Ý tưởng quy hoạch, chưa duyệt",
+   "moTa": "Ga đầu mối theo ý tưởng quy hoạch, nơi gặp nhau của metro số 2, đường sắt Thủ Thiêm – Long Thành và đường sắt tốc độ cao Bắc – Nam. Nhà ga và cụm tháp quanh ga là khối minh họa, có thể thay đổi khi có thiết kế được duyệt.",
+   "tam": [
+    3125,
+    -1137
+   ],
+   "cao": 30,
+   "khoi": [],
+   "goc": [
+    900,
+    0.45,
+    2.2
+   ]
   }
  ]
 }
