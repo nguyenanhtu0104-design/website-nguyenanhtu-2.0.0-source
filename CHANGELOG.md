@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.196.0 · 31/12/2026 · Grand Marina Saigon và Marina Central: dựng lại kiến trúc 3D
+
+- **Tú chọn phương án A** (hai gói: Grand Marina trước, Sala sau).
+- **Sea:** hồ bơi vô cực tầng 46 và mái cong, nẹp kim loại kiểu cành gòn trên mặt đứng, ban công lõm, tầng trệt có mái hắt. **Cove, Lagoon** cùng ngôn ngữ. **Lake:** vách kính, ban công kính mờ, vách lam, gờ ngang ba tầng một.
+- **Marina Central:** khối đế ba bậc có bồn cây, tầng 36–44 là vườn đưa ra so le, khối trên và sân mái.
+- **Vị trí:** đo lại trên ảnh vệ tinh, mái mô hình chiếu lên ảnh trùng mái thật khoảng 1–2 m. Cánh tây bắc tòa Sea bớt 4,4 m, tháp Marina Central chỉnh kích thước 51 × 33,5 m.
+- Ảnh đầu bài và ảnh chia sẻ năm trang tòa tháp chụp lại từ mô hình mới. Bộ dựng `scripts/mo-hinh/grand_marina.py`.
+
 ## Nội dung · 31/12/2026 — Nhật san Số 12 (31/12/2026): công bố
 
 - **Tú yêu cầu** đăng sớm trước 1/1/2027: số đặc biệt đón năm mới "2027: từ bản vẽ sang công trường". Nhìn lại 18 mốc năm 2026, khoản thu chuyển nhượng vùng TOD từ 1/1/2027, luật và kinh tế 2027, bảng hạ tầng Đông Nam Bộ khởi công và về đích năm 2027, ba điều nên biết trước khi xuống tiền, bốn dự án đề xuất (Altus City, The Orbis, Solaria Rise, Elyse Island).

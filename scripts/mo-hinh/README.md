@@ -76,3 +76,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.194.0 Waterpoint
 `waterpoint.py`: chín cụm `wp-*`. `nha_vuon` dựng biệt thự từ đa giác nền bất kỳ (mái dốc hoặc mái bằng có tầng lùi), `mai_doc` chia mái theo chữ nhật có hàng ngói, `san_vuon` hàng rào và cỏ, `pho_rn` nhà phố, `day_mh`, `biet_mh` cho phân khu minh hoạ. Dữ liệu `scripts/mat-bang/waterpoint/waterpoint.json`; `khop.json` là phép đổi điểm trên mặt bằng The Aqua (ảnh 8.000 px) sang hệ sa bàn. Các tệp trong `buoc/` là bước đọc mặt bằng, cần bản vẽ gốc (không để trong kho).
+
+## 2.196.0 Grand Marina Saigon
+`grand_marina.py` (gọi từ `old_money.py gm|mct`). `mai(x,y,z)` đổi điểm thấy trên ảnh Esri z19 ở cao độ z ra chân nhà: đông 0,212 z, nam 0,2785 z. `canh_go` là nẹp kim loại kiểu cành cây, `o_luoi` khung lưới có ban công lõm, `sanh` tầng trệt. Marina Central: đế 25 m, tầng 6–35 cao 4,0 m, tầng 36–44 cao 4,39 m, tầng 45–55 cao 4,67 m (ước theo tổng 240 m và ảnh). Nhịp nẹp, cao độ từng dải là ước tính.

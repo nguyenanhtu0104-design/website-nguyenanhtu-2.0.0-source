@@ -77,26 +77,8 @@ def gm_bao():
     j=json.load(open(f'{GOC_}/grand-marina-sa-ban/mat-bang.json')); f=lambda q:don(orient(Polygon([(-762+x-480,1447-(y-270)) for x,y in q])).buffer(0),.8); return dict(sea=f(j['l4a']['bao'][0]['dinh']),l4b=f(j['tk']['bao'][0]['dinh']),cove=f(j['tk']['bao'][1]['dinh']),lagoon=f(j['tk']['bao'][2]['dinh']),lake=f(j['l5']['bao'][0]['dinh']),lake2=f(j['l5']['bao'][1]['dinh']))
 import os
 GOC_=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../assets/tools')
-def gm():
-    B=gm_bao(); M,T,S,rng=moi_(*B.values(),seed=53); vl=M.vl; X=vl('kinhGM','#36474f',8); KH=vl('khungGM','#2d3033'); DO=vl('dongGM','#a98452'); XL=vl('kinhLake','#5b8596',8); XA=vl('xamLake','#6d7678'); w=3.7
-    HS=180.3/47; HL=176.4/47; HG=179.2/45
-    o_nhe(M,'sK',w,HS,X,KH,DO); o_mat(M,'sB',w,HS,X,DO,KH,T['LAN'],sau=.7); o_nhe(M,'lK',w,HL,XL,XA,XA); o_mat(M,'lB',w,HL,XL,XA,XA,T['LAN'],sau=.9); o_nhe(M,'gK',w,HG,X,KH,DO); o_mat(M,'gB',w,HG,X,DO,KH,T['LAN'],sau=.7)
-    sea=gom(B['sea'],B['l4b'])
-    pt=lambda K,Bn:lambda i,k,nk,f,n,g:Bn if nk>=3 and ((k*5+f//9*3+i)%5==0) else K
-    thap(M,sea,0,46,HS,pt('sK','sB'),w,T['LAT'],KH); z=46*HS; S.phang(sea,z+.03,T['LAT']); ho(M,orient(cn_(-812,1412,58,6.5,47.2).intersection(sea.buffer(-1))),z,T['TRANG'],T['NUOC']); S.vach(sea.buffer(.1),z,z+2,X); tum_(S,sea,z,4.2,KH,-7)
-    for P,n,H,a in((B['cove'],46,HS,'s'),(B['lagoon'],44,HG,'g')): thap(M,P,0,n,H,pt(a+'K',a+'B'),w,T['LAT'],KH); z=n*H; mai_ho(M,T,S,P,z,rng,vien=KH); S.vach(P.buffer(-.3,join_style=2),z+3.2,z+H,KH)
-    thap(M,B['lake'],0,19,HL,pt('lK','lB'),w,T['LAT'],XA); thap(M,B['lake2'],19*HL,26,HL,pt('lK','lB'),w,T['LAT'],XA); z=45*HL; mai_ho(M,T,S,B['lake2'],z,rng,vien=XA); q=B['lake2']; S.vach(q.buffer(-.4),z+3.4,z+2*HL,XA,.9); S.phang(q.buffer(-.4).difference(q.buffer(-2.2)),z+2*HL-.3,DO)
-    cv=lo((-816,1470),(-776,1504),(-747,1479),(-717,1450),(-736,1421),(-757,1401),(-766,1408)); dock=lo((-772,1500),(-749,1478),(-741,1455),(-737,1424),(-755,1403),(-764,1412)); S.phang(cv.difference(dock),.1,T['GACH']); S.khoi(dock.buffer(.8).difference(dock),0,.5,T['BT']); S.phang(dock,.12,T['NUOC']); CU=vl('senDong','#a5694a')
-    for x,y,r in((-784,1487,5.5),(-786,1475,5.5),(-791,1455,5.5),(-781,1443,5.2),(-765,1472,3.6),(-764,1463,4.4),(-760,1454,3.2),(-755,1423,7.5),(-752,1433,3.2),(-735,1450,5)):
-        S.ong([(x,y,0),(x,y,4.2)],.28,CU,6); t=np.linspace(0,TAU,33); S.luoi([[(x,y,4.0)]*33,[(x+r*.55*math.cos(q),y+r*.55*math.sin(q),4.4) for q in t],[(x+r*(1+.09*math.cos(q*8))*math.cos(q),y+r*(1+.09*math.cos(q*8))*math.sin(q),5.4) for q in t]],CU); S.luoi([[(x+r*(1+.09*math.cos(q*8))*math.cos(q),y+r*(1+.09*math.cos(q*8))*math.sin(q),5.4) for q in t],[(x+r*.55*math.cos(q),y+r*.55*math.sin(q),4.4) for q in t],[(x,y,4.0)]*33],CU,.7)
-    D=U([sea,B['cove'],B['lagoon'],B['lake']]); lo_=lo((-920,1318),(-830,1405),(-800,1470),(-770,1530),(-742,1535),(-700,1488),(-770,1408),(-872,1276)); quanh(M,T,S,lo_,D.union(cv),rng,130,5,False); rai_cay(M,cv.difference(dock.buffer(1)),16,rng,(3,6)); bong_ng(M,cv.difference(dock.buffer(1)),40,rng); ho(M,cn_(-706,1478,16,6,47),.2,T['TRANG'],T['NUOC']); return M,dict(b=B,sea=sea,z=(180.3,176.4,HG*45,180.3))
-def mct():
-    P=cn_(-957.5,1063,47.5,34,50); de=lo((-917,1131),(-888,1099),(-960,1028),(-990,1058)); M,T,S,rng=moi_(P,de,seed=54); vl=M.vl; X=vl('kinhMCT','#7f9fae',8); KH=vl('khungMCT','#4a555b'); VA=vl('vangMCT','#c5a36b'); TR=vl('trangMCT','#dfe0dc'); AM=vl('kinhAm','#c9a36a',8); w,H=3.6,4.25
-    o_nhe(M,'mK',w,H,X,KH,KH); o_nhe(M,'mD',4.5,5,AM,TR,VA); o_mat(M,'mV',w,H,X,VA,TR,T['LAN'],sau=2.1)
-    thap(M,de,0,5,5,lambda *_:'mD',4.5,T['LAT'],TR); S.vach(de.buffer(1.6,join_style=2),4.6,5.6,VA); S.phang(de.buffer(1.6,join_style=2),4.6,VA); san_vuon(M,de,25,T,rng,P,46)
-    thap(M,P,25,30,H,lambda *_:'mK',w,T['LAT'],KH); z=25+30*H; Q=orient(P.buffer(-2.4,join_style=2)); thap(M,Q,z,9,H,lambda i,k,nk,f,n,g:'mV' if f%3==0 else 'mK',w,None); [S.phang(P.difference(Q),z+f*H+.05,TR) or S.vach(P,z+f*H-.35,z+f*H+.15,VA) or rai_cay(M,P.buffer(-.6).difference(Q.buffer(.3)),16,rng,(1.2,2.4),z+f*H,ten=('buiCay',)) for f in(0,3,6)]
-    z+=9*H; thap(M,P,z,7,H,lambda *_:'mK',w,T['LAT'],KH); z+=7*H; Q=orient(P.buffer(-3,join_style=2)); thap(M,Q,z,2,H,lambda *_:'mV',w,T['LAT'],VA); mai_xanh(M,Q,z+2*H,T,rng,14); S.vach(P.buffer(-.5,join_style=2),z,240,X,.95); zz=z; dinh(M,orient(P.buffer(-.4,join_style=2)),240,2.5,KH,2.4)
-    lo_=lo((-912,1142),(-874,1098),(-965,1005),(-1000,1000),(-1030,1040),(-985,1082)); D=P.union(de); quanh(M,T,S,lo_,D,rng,60,4,False); g=vung([(-998,1033),(-985,1027),(-1000,1012),(-1010,1016),(-1008,1026)]); S.khoi(g.buffer(2.2),0,.6,TR); S.phang(g,.62,T['KINH']); [S.phang(cn_(-1000+k*3.1,1022-k*2.7,.8,34,48),.13,T['GACH']) for k in(-9,-8,-7,-6,6,7,8,9)]; bong_ng(M,lo_.difference(D.buffer(1)),40,rng); return M,dict(p=P,de=de)
+def gm(): import grand_marina; return grand_marina.gm()      # dung lai theo anh ve tinh va phoi canh
+def mct(): import grand_marina; return grand_marina.mct()
 # ================================================================ MARQ, ONE CENTRAL, SUNWAH
 def sb(t,X,Y,k,i): j=json.load(open(f'{GOC_}/{t}-sa-ban/mat-bang.json')); return orient(Polygon([(X+x-480,Y-(y-270)) for x,y in j[k]['bao'][i]['dinh']]).buffer(0))
 def marq():

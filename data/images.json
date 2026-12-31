@@ -2052,11 +2052,11 @@
 ]
 },
 "grand-marina-cove-tower/01": {
-"w": 1000,
-"h": 700,
+"w": 1200,
+"h": 840,
 "v": [
 640,
-1000
+1200
 ]
 },
 "grand-marina-cove-tower/02": {
@@ -2084,11 +2084,11 @@
 ]
 },
 "grand-marina-lagoon-tower/01": {
-"w": 1000,
-"h": 700,
+"w": 1200,
+"h": 840,
 "v": [
 640,
-1000
+1200
 ]
 },
 "grand-marina-lagoon-tower/02": {
@@ -2108,11 +2108,11 @@
 ]
 },
 "grand-marina-lake-tower/01": {
-"w": 1000,
-"h": 700,
+"w": 1200,
+"h": 840,
 "v": [
 640,
-1000
+1200
 ]
 },
 "grand-marina-lake-tower/02": {
@@ -2200,11 +2200,11 @@
 ]
 },
 "grand-marina-sea-tower/01": {
-"w": 1000,
-"h": 700,
+"w": 1200,
+"h": 840,
 "v": [
 640,
-1000
+1200
 ]
 },
 "grand-marina-sea-tower/02": {
@@ -2883,11 +2883,11 @@
 ]
 },
 "marina-central-tower/01": {
-"w": 900,
-"h": 720,
+"w": 960,
+"h": 768,
 "v": [
 640,
-900
+960
 ]
 },
 "marina-central-tower/02": {
