@@ -5,7 +5,7 @@ from PIL import Image
 from shapely.geometry import Polygon,LineString,MultiPoint
 from shapely import affinity,ops
 from so_hoa import *
-VS='?v=2.192.0'; RA=os.path.join(H_,'../../../assets/tools/altus-city-sa-ban'); D=json.load(open(os.path.join(H_,'altus.json')))
+VS='?v=2.193.0'; RA=os.path.join(H_,'../../../assets/tools/altus-city-sa-ban'); D=json.load(open(os.path.join(H_,'altus.json')))
 os.makedirs(RA+'/tang',exist_ok=True); SAN=dict(GH=(2.6,1.6),PGH=(6.0,.9))
 N=D['nha']; C=((min(q['x'] for q in N)+max(q['x'] for q in N))/2,(min(q['y'] for q in N)+max(q['y'] for q in N))/2)
 ll=lambda x,y:[round(NEO[0]+(y-270)/mLat,7),round(NEO[1]+(x-480)/mLon,7)]
@@ -89,6 +89,21 @@ p=np.mean(KH['club1'][0],0); ct('mam-non','Trường mầm non','9.000 m²','Tr�
 p=np.mean(KH['club1'][2],0); ct('clubhouse-quan-mot','Clubhouse Quận Một','1.000 m²','Clubhouse cạnh cụm căn hộ.',p,6,bx(KH['club1'][2:],(6,)),[240,.7,.35])
 for id,ten,k,c,mo in(('can-ho-bac','Cụm căn hộ phía bắc','bac','q3','Cụm căn hộ cao tầng ở rìa bắc khu đô thị.'),('can-ho-nam','Cụm căn hộ Lê Duẩn','nam','q1','Cụm căn hộ cao tầng mặt đường Lê Duẩn, quanh hồ bơi trung tâm.')):
     s=[t for q in D['chung'][k] for t in tuyen(q,36)]; p=tb(s); ct(id,ten,'Cao tầng · từ 2031',mo+' Khối và số tầng minh hoạ.',p,36,[(*t,(.88,.87,.84)) for t in s],[420,.6,.35])
+# ---------- san bay Long Thanh khi hoan chinh (mo hinh: scripts/mo-hinh/san_bay.py)
+import math as _m
+SO,SG=(10727.161956155327,-2560.674894947493),_m.radians(36.06719071136701); sb=lambda u,v:(SO[0]+u*_m.cos(SG)-v*_m.sin(SG),SO[1]+u*_m.sin(SG)+v*_m.cos(SG)); GOC=_m.degrees(SG); QH='Vị trí theo tổng mặt bằng của ACV, chưa có thiết kế riêng nên dựng theo mẫu nhà ga T1.'
+def cs(id,ten,phu,mo,u,v,cao,w,h,goc,**k): p=sb(u,v); ct(id,ten,phu,mo,p,cao,[(p[0],p[1],w,h,GOC,min(cao,20),(.90,.92,.93))],goc); CT[-1].update(k,cum='sb')
+YB=-SG      # may anh nhin vuong goc truc san bay, tu phia nam len
+cs('san-bay-long-thanh','Sân bay Long Thành','Khi hoàn thành toàn bộ · 5.000 ha','Bốn đường cất hạ cánh, bốn nhà ga, công suất quy hoạch 100 triệu khách và 5 triệu tấn hàng mỗi năm. Nhà ga T1 cách The Alto khoảng 11 km đường chim bay. Giai đoạn 1 gồm nhà ga T1 và hai đường cất hạ cánh phía bắc; các phần còn lại dựng theo quy hoạch, chưa xây.',250,-1330,30,300,60,[9200,.92,YB],lienKet=['/cam-nang/khu-kinh-te-dac-biet-long-thanh/','Khu kinh tế đặc biệt Long Thành'])
+cs('nha-ga-t1','Nhà ga T1','Giai đoạn 1 · hình hoa sen','Mái năm lớp cánh sen, ô kính hình giọt nước ở giữa, ba nhánh đón máy bay. Sàn khoảng 376.000 m², công suất 25 triệu khách mỗi năm. Hình mái đo trên ảnh vệ tinh, mặt đứng theo phối cảnh công bố.',-779,-930,45,480,220,[1050,.62,YB+.35])
+cs('dai-kiem-soat','Đài kiểm soát không lưu','Hình búp sen · cao 123 m','Thân tháp thuôn, phần đỉnh nở hình búp sen, trên cùng là quả cầu ra đa.',130,-1015,123,24,24,[520,.32,YB-.6])
+cs('duong-bang-1-2','Đường cất hạ cánh số 1 và số 2','Phía bắc · dài 4 km','Hai đường song song cách nhau khoảng 400 m, thuộc giai đoạn 1.',300,200,1,900,40,[3300,.62,YB])
+cs('nha-ga-t2','Nhà ga T2','Quy hoạch',QH,1480,-930,45,480,220,[1050,.62,YB+.35]); cs('nha-ga-t3','Nhà ga T3','Quy hoạch',QH,-779,-1686,45,480,220,[1050,.62,YB+3.14]); cs('nha-ga-t4','Nhà ga T4','Quy hoạch',QH,1480,-1686,45,480,220,[1050,.62,YB+3.14])
+cs('duong-bang-3-4','Đường cất hạ cánh số 3 và số 4','Phía nam · quy hoạch','Hai đường song song ở phía nam, vị trí theo tổng mặt bằng của ACV.',960,-2820,1,900,40,[3300,.62,YB+3.14])
+cs('hang-hoa-tay','Ga hàng hóa và hậu cần','Phía tây sân bay','Nhà ga hàng hóa, kho giao nhận và khu dịch vụ. Khối nhà minh hoạ theo phân khu chức năng.',-3080,-740,18,600,560,[1500,.68,YB+.4])
+cs('bao-tri-dong','Khu bảo trì máy bay','Phía đông sân bay','Hangar bảo trì, suất ăn, cứu hỏa và kỹ thuật mặt đất. Khối nhà minh hoạ.',4100,-740,30,1500,500,[1700,.68,YB-.3])
+cs('hangar-nam','Hangar phía nam','Quy hoạch','Dãy hangar bảo trì cạnh đường băng số 4. Khối nhà minh hoạ.',150,-3740,32,2900,500,[2200,.68,YB+3.14])
+cs('phu-tro-bac','Kho nhiên liệu và điện mặt trời','Dải phụ trợ phía bắc','Bố trí minh hoạ theo phân khu chức năng.',400,780,12,3000,120,[2400,.62,YB])
 json.dump(dict(nguon='Vị trí theo phối cảnh tổng thể của chủ đầu tư, nắn lên ảnh vệ tinh. Khối và chiều cao minh hoạ.',congTrinh=CT),open(RA+'/cong-trinh.json','w'),ensure_ascii=False,separators=(',',':'))
 json.dump(dict(duAn='Altus City',neo=list(NEO),trangThai='nan-5-nut-giao',phuongPhap='Bản phân lô The Alto (27/12/2026) và phối cảnh tổng thể giải chung với 5 nút giao có thật trên ảnh vệ tinh: Quốc lộ 51 với Long Đức – Lộc An, cao tốc với Long Đức – Lộc An, và ba giao lộ phía nam khu đất. Tỷ lệ lấy từ bề ngang lô 6 m. Quốc lộ 51 và cao tốc trên bản vẽ trùng đường thật khoảng 3 m; dọc trục bắc nam sai lệch ước 5–7 m. Các quận khác đọc từ phối cảnh, sai lệch ước dưới 10 m.',ngay='2026-12-30'),open(RA+'/georef.json','w'),ensure_ascii=False,indent=1)
 print('cong trinh',len(CT),[os.path.getsize(RA+'/'+f)//1024 for f in('du-an.json','the-alto-can.json','cong-trinh.json')])

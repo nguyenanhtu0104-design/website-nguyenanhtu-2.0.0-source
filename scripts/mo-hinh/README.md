@@ -67,3 +67,9 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.192.0 Bộ lớp vật liệu riêng của cụm
 `python3 lop_blender.py ra.webp [lớp,...]` nướng 18 lớp (đá, bông gió, lam, gạch, cửa kính, sáu cụm lá, tàu cọ, hàng rào, gạch hồ) rồi chép thành `al-lop.webp`. Kiểu vật liệu: 11 lặp theo mét (`LOP_MET`), 12 ô kính theo uv, 13 lá cây, 14 nước có gạch; phần lẻ là số lớp, ví dụ 11.02. `tam` tự gán uv cho cửa và tách lan can kính sang phần `...k` trong suốt. Dựng: `python3 altus.py alto,q3 <thư mục>`.
+
+## 2.193.0 Sân bay Long Thành (`san_bay.py`)
+- `python3 lop_blender.py lt-lop.webp sb` nướng 16 lớp; `python3 san_bay.py het <thư mục>` xuất `lt-nen`, `lt-t1`…`lt-t4`, `lt-tay`, `lt-dong`, `lt-nam`, `lt-bac`.
+- Hệ riêng u, v: u dọc đường băng số 1 về đông bắc, v về tây bắc, gốc giữa đường băng 1. T2 lặp T1, T3 và T4 xoay 180° qua trục v = −1308.
+- Kiểu vật liệu 15: vách kính lặp theo mét. Phần `nen=1` vẽ theo thứ tự thêm vào, không cần ảnh nền.
+- Đo: đường băng 1, nhà ga T1 theo ảnh vệ tinh. Theo tổng mặt bằng ACV: các đường băng còn lại, đường lăn, vị trí nhà ga, phân khu. Minh hoạ: T2–T4, nhà phụ trợ, máy bay, cây.

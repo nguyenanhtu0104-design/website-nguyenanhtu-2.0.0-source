@@ -69,7 +69,16 @@
       {"id": "al-alto", "ten": "The Alto", "tep": "al-alto.bin", "tam": [316.04, -458.72], "R": 330, "xa": 9000, "da": ["the-alto"], "ct": ["clubhouse-alto", "zen-garden", "forum-garden", "altus-boulevard", "duong-dao"], "boQua": ["the-alto", "clubhouse-alto", "zen-garden", "forum-garden", "altus-boulevard", "duong-dao"]},
       {"id": "al-q3", "ten": "Phía bắc Quận Ba", "tep": "al-q3.bin", "tam": [330, -290], "R": 700, "xa": 9000, "da": ["quan-ba"], "ct": ["truong-bac", "trung-tam-247", "light-garden", "can-ho-bac"], "boQua": ["quan-ba", "truong-bac", "trung-tam-247", "light-garden", "can-ho-bac"]},
       {"id": "al-q2", "ten": "Quận Hai", "tep": "al-q2.bin", "tam": [600, 690], "R": 790, "xa": 9000, "da": ["quan-hai"], "ct": ["linear-park", "clubhouse-quan-hai", "breeze-garden", "y-te"], "boQua": ["quan-hai", "linear-park", "clubhouse-quan-hai", "breeze-garden", "y-te"]},
-      {"id": "al-q1", "ten": "Quận Một", "tep": "al-q1.bin", "tam": [400, 1100], "R": 560, "xa": 9000, "da": ["quan-mot"], "ct": ["mega-mall", "truong-nam", "mam-non", "clubhouse-quan-mot", "can-ho-nam"], "boQua": ["quan-mot", "mega-mall", "truong-nam", "mam-non", "clubhouse-quan-mot", "can-ho-nam"]}
+      {"id": "al-q1", "ten": "Quận Một", "tep": "al-q1.bin", "tam": [400, 1100], "R": 560, "xa": 9000, "da": ["quan-mot"], "ct": ["mega-mall", "truong-nam", "mam-non", "clubhouse-quan-mot", "can-ho-nam"], "boQua": ["quan-mot", "mega-mall", "truong-nam", "mam-non", "clubhouse-quan-mot", "can-ho-nam"]},
+      {"id": "lt-nen", "ten": "Sân bay Long Thành: đường băng, đường lăn, sân đỗ", "tep": "lt-nen.bin", "tam": [11812.34, 4165.98], "R": 5520, "xa": 12000, "nhe": 1, "khongBong": 1, "da": [], "ct": ["san-bay-long-thanh", "duong-bang-1-2", "duong-bang-3-4"], "boQua": ["san-bay-long-thanh", "duong-bang-1-2", "duong-bang-3-4"]},
+      {"id": "lt-t1", "ten": "Nhà ga T1", "tep": "lt-t1.bin", "tam": [10568.46, 4205.96], "R": 1010, "xa": 12000, "da": [], "ct": ["nha-ga-t1", "dai-kiem-soat"], "boQua": ["nha-ga-t1", "dai-kiem-soat"]},
+      {"id": "lt-t2", "ten": "Nhà ga T2", "tep": "lt-t2.bin", "tam": [12394.47, 2876.01], "R": 1010, "xa": 12000, "da": [], "ct": ["nha-ga-t2"], "boQua": ["nha-ga-t2"]},
+      {"id": "lt-t3", "ten": "Nhà ga T3", "tep": "lt-t3.bin", "tam": [11166.62, 5027.22], "R": 1010, "xa": 12000, "da": [], "ct": ["nha-ga-t3"], "boQua": ["nha-ga-t3"]},
+      {"id": "lt-t4", "ten": "Nhà ga T4", "tep": "lt-t4.bin", "tam": [12992.63, 3697.27], "R": 1010, "xa": 12000, "da": [], "ct": ["nha-ga-t4"], "boQua": ["nha-ga-t4"]},
+      {"id": "lt-tay", "ten": "Khu hàng hóa và hậu cần phía tây", "tep": "lt-tay.bin", "tam": [8913.35, 6215.57], "R": 2500, "xa": 12000, "nhe": 1, "da": [], "ct": ["hang-hoa-tay"], "boQua": ["hang-hoa-tay"]},
+      {"id": "lt-dong", "ten": "Khu bảo trì phía đông", "tep": "lt-dong.bin", "tam": [14575.14, 1844.46], "R": 1500, "xa": 12000, "nhe": 1, "da": [], "ct": ["bao-tri-dong"], "boQua": ["bao-tri-dong"]},
+      {"id": "lt-nam", "ten": "Hangar phía nam", "tep": "lt-nam.bin", "tam": [13026.73, 6003.18], "R": 1650, "xa": 12000, "nhe": 1, "da": [], "ct": ["hangar-nam"], "boQua": ["hangar-nam"]},
+      {"id": "lt-bac", "ten": "Kho nhiên liệu, điện mặt trời phía bắc", "tep": "lt-bac.bin", "tam": [10591.28, 2234.69], "R": 2400, "xa": 12000, "nhe": 1, "da": [], "ct": ["phu-tro-bac"], "boQua": ["phu-tro-bac"]}
     ]
   }
 }

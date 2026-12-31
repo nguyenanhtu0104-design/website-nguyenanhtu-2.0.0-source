@@ -125,12 +125,51 @@ def hangrao():      # tuong la kin, lap 1,6 m
     for c,P in zip(la,ds): luoi([v for q in P for v in q],[(4*i,4*i+1,4*i+2,4*i+3) for i in range(len(P))],vl(lin(c),0,.3))
     A=chup(1.6); A[...,3]=1; return A
 XANH=['#5d8a35','#6c9a3e','#4c7630','#7dab48']
-LAM_=dict(daBe=lambda:da('#cfc4b5',1,.42),daXam=lambda:da('#4f5154',7,.45),bongGio=bonggio,lam=lam,deck=deck,gachVia=gachvia,cuaLon=lambda:cua(0),cuaHang=lambda:cua(1),cuaNho=lambda:cua(2),gachHo=gachho,tauDua=taudua,hangRao=hangrao,
+# ---- bo lop cua san bay Long Thanh (LOP_SB)
+LOP_SB=['maiNhom','vachKinh','beTongSan','nhuaDuong','coRong','tonLanh','kinhMai','laDam','laSang','hoaHong','hoaVang','tauDua','hangRao','gachHo','pinMT','cuaLon']      # met moi o: 6,4,30,24,40,8,4,1,1,1,1,1,1.6,1.8,4,1
+def phang(mau,seed,a=.03,b=.03,mu=.6): g=1+a*hat(seed,mu+.5)+b*hat(seed+1,.2); return np.clip(np.ones((N,N,3))*hx(mau)*g[...,None],0,1)
+def dem_(A): return np.dstack([A,np.ones((N,N))])
+def mainhom():      # tam nhom trang 3 x 1,5 m, khe mong, vai o thoi lay sang
+    moi(1,1.2); m=[vl(lin(c)) for c in('#f1f3f4','#eceff1','#f5f6f6')]; k=vl(lin('#7e868b')); hop(0,0,-.2,20,20,.02,k); g=R0(1)
+    for i in range(-3,3):
+        for j in range(-5,5): hop(1.5+i*3,.75+j*1.5,-.05,2.965,1.465,.05,m[(i*2+j)%3])
+    t=vl(lin('#5f717a'))
+    for x,y in((-1.5,-.75),(1.5,2.25)): luoi([(x-.75,y,.012),(x,y-.2,.012),(x+.75,y,.012),(x,y+.2,.012)],[(0,1,2,3)],t)
+    return chup(6)
+def vachkinh():      # vach kinh cao, do nhom, san tang, anh den am ben trong. Do trong 0.55 la kinh
+    moi(.5,0,(.85,.93,1)); W=4; K=vl(lin('#c9d0d3')); hop(0,0,-3,12,12,.05,vl(lin('#c9b79c'))); den=vl((1,.82,.58),7)
+    for i in(-1,0,1):
+        hop(i*W,-W/2,-3,W,.5,2.9,vl(lin('#e4e2dc')))
+        for x in(-1.2,0,1.2): hop(i*W+x,1.35,-2.2,.8,.12,.2,den)
+        hop(i*W-.9,-1.1,-2.4,.5,1.1,.4,vl(lin('#6f8896'))); hop(i*W+.8,-1.15,-2.6,.9,.9,.4,vl(lin('#a98f6d')))
+    kh=[(x,0,.09,W) for x in(-2,-1,0,1,2)]+[(0,-1.95,W,.42),(0,.75,W,.07)]
+    for x,y,w,h in kh:
+        for i in(-1,0,1): hop(x+i*W,y,-.08,w,h*(1.2 if h>3 else 1),.12,K)
+    A=chup(W,64); v,u=np.mgrid[0:N,0:N]/N; X=(u-.5)*W; Y=(.5-v)*W; kinh=np.ones((N,N),bool)
+    for x,y,w,h in kh: kinh&=~((np.abs(X-x)<w/2)&(np.abs(Y-y)<h/2))
+    A[...,3]=np.where(kinh,.55,1); return A
+def betongsan():      # san do, duong lan be tong xi mang: tam 7,5 m, vet banh, vet dau
+    A=phang('#a9aaa6',3,.035,.02,.9); y,x=np.mgrid[0:N,0:N]/N*30; r=R0(5)
+    for i in range(4):
+        for j in range(4): A[(y>=i*7.5)&(y<i*7.5+7.5)&(x>=j*7.5)&(x<j*7.5+7.5)]*=r.uniform(.955,1.03)
+    T=(np.abs((y+3.75)%7.5-3.75)<.07)|(np.abs((x+3.75)%7.5-3.75)<.07); A[T]*=.80; A*=np.clip(1-.05*np.maximum(hat(9,1.6)-.8,0),.8,1)[...,None]; return dem_(np.clip(A,0,1))
+def corong():
+    g=hat(2,1.3); h=hat(7,.5); f=np.clip(.5+.16*g+.13*h,0,1)[...,None]; A=hx('#4c7033')*(1-f)+hx('#86a04f')*f; k=np.clip(hat(12,1.8)-1.1,0,1)[...,None]*.5; return dem_(np.clip(A*(1-k)+hx('#a39a5f')*k,0,1))
+def tonlanh():
+    y,x=np.mgrid[0:N,0:N]/N*8; A=phang('#d9dee1',4,.02,.015); s_=(x%.5)/.5; A*=(.90+.16*np.clip(np.sin(s_*math.pi),0,1))[...,None]; A[(y%4)<.05]*=.8; q=(np.abs((x%4)-2)<.24)&((y%4)>.6)&((y%4)<3.4); A[q]=hx('#b9d2dc')*.95; return dem_(np.clip(A,0,1))
+def kinhmai():
+    moi(.8,1.6,(.8,.9,1)); hop(0,0,-1.5,12,12,.05,vl(lin('#7aa0b3'))); K=vl(lin('#eef1f2'))
+    for k in range(-5,6):
+        for a in(1,-1): o=hop(0,0,0,12,.09,.14,K); o.location=(0,k*2*math.cos(math.radians(26.565))*1.118,a*.003); o.rotation_euler=(0,0,a*math.radians(26.565))
+    A=chup(4); return dem_(A[...,:3])
+def pinmt():
+    y,x=np.mgrid[0:N,0:N]/N*4; A=phang('#1c2d4d',6,.03,.01); A[(x%1<.03)|(y%2<.05)]=hx('#c3ccd4'); A[((x%.2)<.012)|((y%.2)<.012)]*=1.25; return dem_(np.clip(A,0,1))
+LAM_=dict(maiNhom=mainhom,vachKinh=vachkinh,beTongSan=betongsan,nhuaDuong=lambda:dem_(phang('#4b4e52',8,.05,.05,.7)),coRong=corong,tonLanh=tonlanh,kinhMai=kinhmai,pinMT=pinmt,daBe=lambda:da('#cfc4b5',1,.42),daXam=lambda:da('#4f5154',7,.45),bongGio=bonggio,lam=lam,deck=deck,gachVia=gachvia,cuaLon=lambda:cua(0),cuaHang=lambda:cua(1),cuaNho=lambda:cua(2),gachHo=gachho,tauDua=taudua,hangRao=hangrao,
  laDam=lambda:cum(0,['#4f7a30','#5c8a38','#43692b','#6a9640'],620,seed=1),laSang=lambda:cum(0,['#86ad48','#96bc55','#739c3d','#a3c463'],560,seed=4,dai=.1),
  hoaHong=lambda:cum(0,XANH,680,(['#e9b3a6','#f0c4b6','#dd9a90','#f4d3c6'],.86),7,.085,.075),hoaCam=lambda:cum(0,XANH,640,(['#cf5a2c','#dd6e35','#b94a26','#e58343'],.88),9,.1,.06),
  hoaTim=lambda:cum(0,XANH,640,(['#a8538f','#bd6ba5','#93447d','#cc86b8'],.8),11,.085,.07),hoaVang=lambda:cum(0,XANH,680,(['#e3b32c','#efc443','#d29d22','#f4d364'],.74),13,.085,.075))
 if __name__=='__main__':
-    ra=sys.argv[1]; chi=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(len(LOP)); G=Image.new('RGBA',(N,N*len(LOP)))
+    ra=sys.argv[1]; LOP=LOP_SB if 'sb' in sys.argv else LOP; sys.argv=[a for a in sys.argv if a!='sb']; chi=[int(x) for x in sys.argv[2].split(',')] if len(sys.argv)>2 else range(len(LOP)); G=Image.new('RGBA',(N,N*len(LOP)))
     if os.path.exists(ra) and len(sys.argv)>2: G.paste(Image.open(ra).convert('RGBA'),(0,0))
     for k in chi: A=LAM_[LOP[k]](); G.paste(Image.fromarray((np.clip(A,0,1)*255).round().astype(np.uint8),'RGBA'),(0,k*N)); print('lop',k,LOP[k],flush=True)
     G.save(ra,quality=86,alpha_quality=90,method=6,exact=True); print(os.path.getsize(ra)//1024,'KB')

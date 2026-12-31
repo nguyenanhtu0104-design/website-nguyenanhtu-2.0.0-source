@@ -23,7 +23,7 @@ window.natMoHinh = (() => {
   precision highp float; precision highp sampler2DShadow;
   in vec3 w; in vec3 kh; in vec2 tc; in float ao; flat in vec4 v; flat in float cay;
   uniform sampler2D atlas; uniform vec4 ca; uniform vec3 cb; uniform mediump sampler2DArray lop; uniform float lopM[24];
-  // Lớp vật liệu riêng của cụm (nướng bằng Blender): 11 lặp theo mét, 12 ô kính theo uv, 13 lá cây, 14 nước có gạch. Phần lẻ là số lớp.
+  // Lớp vật liệu riêng của cụm (nướng bằng Blender): 11 lặp theo mét, 12 ô kính theo uv, 13 lá cây, 14 nước có gạch, 15 vách kính lặp theo mét. Phần lẻ là số lớp.
   float soLop(){ return floor(fract(v.w)*100.+.5); }
   // Mặt cắt theo tầng: bỏ phần cao hơn cb.z trong khung (tâm ca.xy, hướng ca.zw, nửa cạnh cb.xy)
   void cat(){ if(cb.z>0. && w.z>cb.z){ vec2 q=w.xy-ca.xy; if(abs(dot(q,ca.zw))<cb.x && abs(dot(q,vec2(-ca.w,ca.z)))<cb.y)discard; } }`;
@@ -49,10 +49,10 @@ window.natMoHinh = (() => {
     if(k>10.9){
       float L=soLop(); vec3 nl=normalize(cross(dFdx(kh),dFdy(kh))); float S=lopM[int(L)];
       vec2 q=abs(nl.z)>.7?kh.xy:vec2(dot(kh.xy,normalize(vec2(-nl.y,nl.x)+1e-5)),kh.z); q=vec2(q.x,-q.y)/S;
-      if(k>13.9){ vec4 t=texture(lop,vec3(q+.012*vec2(nn(w.xy*2.),nn(w.yx*2.+5.)),L)); vec2 g=w.xy*1.4; n=normalize(vec3(nn(g)-.5,nn(g+7.)-.5,4.6)); vec3 r=reflect(-mat,n); float f=.06+.7*pow(1.-max(dot(n,mat),0.),4.); c=mix(t.rgb*t.rgb*c,vec3(.55,.72,.86),f)+.35*pow(max(dot(r,sun),0.),60.); bongLoang=.2; phat=c*(.12+dem*.6); }
+      if(k>11.9&&k<12.9||k>14.9){ vec4 t=texture(lop,vec3(k>14.9?q:tc,L)); float kinh=1.-smoothstep(.6,.9,t.a),s=h2(floor(w.xy*.23)+floor(w.z/3.5)*7.3),f=pow(1.-max(dot(n,mat),0.),3.); vec3 r=reflect(-mat,n),troi=mix(vec3(.34,.37,.36),vec3(.50,.64,.80),smoothstep(-.1,.6,r.z)); if(k>14.9) troi=mix(vec3(.30,.40,.46),troi,smoothstep(-.2,.4,r.z)); vec3 a0=t.rgb*t.rgb; if(k>14.9) a0=mix(a0,a0*vec3(.62,.86,1.05),kinh); c=mix(a0,mix(a0*1.05,troi,(k>14.9?.52:.13)+.5*f),kinh); phat=kinh*a0*(.30+dem*step(k>14.9?.12:.35,s)*vec3(2.6,1.9,1.1)); bongLoang=.5*kinh; }
+      else if(k>13.9){ vec4 t=texture(lop,vec3(q+.012*vec2(nn(w.xy*2.),nn(w.yx*2.+5.)),L)); vec2 g=w.xy*1.4; n=normalize(vec3(nn(g)-.5,nn(g+7.)-.5,4.6)); vec3 r=reflect(-mat,n); float f=.06+.7*pow(1.-max(dot(n,mat),0.),4.); c=mix(t.rgb*t.rgb*c,vec3(.55,.72,.86),f)+.35*pow(max(dot(r,sun),0.),60.); bongLoang=.2; phat=c*(.12+dem*.6); }
       else if(k>12.9){ vec4 t=texture(lop,vec3(tc,L)); if(t.a<.42)discard; c*=t.rgb*t.rgb*(.80+.34*(cay-.5))*mix(vec3(1.10,.96,.86),vec3(.88,.98,.92),fract(cay*7.3)); n=normalize(vec3(kh.xy*2.2,max(.22,kh.z-.42)*1.6)+.35*n); }
-      else if(k>11.9){ vec4 t=texture(lop,vec3(tc,L)); float kinh=1.-smoothstep(.6,.9,t.a),s=h2(floor(w.xy*.23)+floor(w.z/3.5)*7.3),f=pow(1.-max(dot(n,mat),0.),3.); vec3 r=reflect(-mat,n),troi=mix(vec3(.34,.37,.36),vec3(.50,.64,.80),smoothstep(-.1,.6,r.z)); vec3 a0=t.rgb*t.rgb; c=mix(a0,mix(a0*1.05,troi,.13+.5*f),kinh); phat=kinh*a0*(.30+dem*step(.35,s)*vec3(2.6,1.9,1.1)); bongLoang=.5*kinh; }
-      else { vec4 t=texture(lop,vec3(q,L)); if(t.a<.35)discard; c*=t.rgb*t.rgb*(.94+.1*nn(w.xy*.35+w.z*.3)); }
+      else { vec4 t=texture(lop,vec3(q,L)); if(t.a<.35)discard; c*=t.rgb*t.rgb*(px<1.5?.94+.1*nn(w.xy*.35+w.z*.3):.99); if(S>19.)c*=.84+.32*nn(w.xy*.007); }
     }
     else if(k>9.5){ vec4 t=texture(atlas,tc); if(t.a<.01)discard; c=t.rgb*t.rgb; a=t.a; } // ảnh nền nướng sẵn bằng Blender
     else if(k>8.5){ vec4 t=texture(atlas,tc); if(t.a<.4)discard; c=t.rgb*t.rgb; phat=c*1.1; }
@@ -165,9 +165,9 @@ window.natMoHinh = (() => {
       }catch(e){console.warn('Ảnh nền',tep,e.message);}
     }
     function veNen(list){
-      const co=list.filter(c=>c.anh);if(!co.length)return;
+      const co=list.filter(c=>c.anh||c.phan.some(p=>p.nen));if(!co.length)return;
       gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.activeTexture(gl.TEXTURE0);
-      for(const c of co){gl.bindTexture(gl.TEXTURE_2D,c.anh);ve(U,[c],true,false,true,true);}
+      for(const c of co){gl.bindTexture(gl.TEXTURE_2D,c.anh||atlas);ve(U,[c],true,false,true,true);}
       gl.depthMask(true);gl.disable(gl.BLEND);gl.bindTexture(gl.TEXTURE_2D,atlas);
     }
     function ve(u,list,gan,trong,vua=true,nen=false){
@@ -215,7 +215,7 @@ window.natMoHinh = (() => {
           hoat.push(c);
         }
         // Bóng đổ chỉ tính cho các cụm quanh tâm nhìn, để bóng vẫn nét khi vùng có nhiều cụm.
-        bongCum=hoat.filter((c,i)=>!i||Math.hypot(C.tx-c.x,C.ty-c.y)-c.R<Math.max(120,Math.min(C.dist*.7,520)));
+        bongCum=hoat.filter((c,i)=>!c.khongBong&&(!i||Math.hypot(C.tx-c.x,C.ty-c.y)-c.R<Math.max(120,Math.min(C.dist*.7,520))));
         return hoat;
       },
       catTang(c){cat=c;},
@@ -223,9 +223,9 @@ window.natMoHinh = (() => {
       draw(vp,eye,sun,dem,C,nhe){
         if(!hoat.length)return;
         const s=[...sun];if(s[2]<.2)s[2]=.2;const q=Math.hypot(...s);s.forEach((v,i)=>s[i]=v/q);
-        const k=bongCum.map(c=>c.id).join()+s.map(v=>v.toFixed(2))+(cat?[cat.da||cat.zone,cat.z,cat.x]:''); if(k!==khoa && dem<.95 && (!nhe||!khoa)){veBong(bongCum,s);khoa=k;}
+        const k=bongCum.map(c=>c.id).join()+s.map(v=>v.toFixed(2))+(cat?[cat.da||cat.zone,cat.z,cat.x]:''); if(bongCum.length && k!==khoa && dem<.95 && (!nhe||!khoa)){veBong(bongCum,s);khoa=k;}
         gl.useProgram(P);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,atlas);
-        gl.uniform1i(U.atlas,0);gl.uniform1i(U.bong,1);gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform3fv(U.eye,eye);gl.uniform3fv(U.sun,s);gl.uniform1f(U.dem,dem);gl.uniform1f(U.coBong,sm?1:0);if(sm)gl.uniformMatrix4fv(U.sm,false,sm);
+        gl.uniform1i(U.atlas,0);gl.uniform1i(U.bong,1);gl.uniformMatrix4fv(U.vp,false,vp);gl.uniform3fv(U.eye,eye);gl.uniform3fv(U.sun,s);gl.uniform1f(U.dem,dem);gl.uniform1f(U.coBong,sm&&bongCum.length?1:0);if(sm)gl.uniformMatrix4fv(U.sm,false,sm);
         gl.uniform1f(U.nhat,1);veNen(hoat);ve(U,hoat,C.dist<620&&!nhe,false,C.dist<1000&&!nhe);
         gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.uniform1f(U.nhat,.55);ve(U,hoat,true,true);gl.depthMask(true);gl.disable(gl.BLEND);
         gl.bindVertexArray(null);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);gl.activeTexture(gl.TEXTURE0);

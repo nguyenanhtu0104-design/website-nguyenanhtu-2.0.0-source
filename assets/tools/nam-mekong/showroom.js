@@ -505,7 +505,7 @@ function sunNow() {
 
 /* ---------- camera ---------- */
 // Kéo xa nhất khoảng 7,9 km để thấy cả Thành phố mới Bình Dương quanh dự án.
-const XA_NHAT = (DA && DA.xaNhat) || 7900;
+const XA_NHAT = (DA && DA.xaNhat) || VUNG?.xaNhat || 7900;
 // Toàn cảnh: khung cả Nam Mekong (vòng xoay A1) và Artisan Park (Lê Hoàn), cách nhau khoảng 470 m.
 const HOME = { tx: 318, ty: PLAN_H - 115, tz: 20, dist: 980, yaw: .62, pitch: .8 };
 if (!DA && !VUNG) Object.assign(HOME,{tx:461,ty:PLAN_H-365,tz:16,dist:665,pitch:.59});
@@ -2550,8 +2550,8 @@ function chipsHtml() {
   const tc = DAN && !VUNG ? `<button class="chip" type="button" data-zone="tatca" aria-pressed="${!!state.tatCa}"><i class="dot" style="background:#9fc4a8"></i>Bản đồ vùng<span class="n">${DAN.duAn.length + 2}</span></button>` : '';
   return tc + ZONES.map(z => {
     const n = z.key === 'all' ? null : ZCOUNT[z.key];
-    return `<button class="chip" type="button" data-zone="${z.key}" aria-pressed="${state.zone === z.key && !state.tatCa}"><i class="dot" style="background:${z.col}"></i>${esc(z.name)}${n ? `<span class="n">${nf.format(n)}</span>` : z.key === 'all' ? '' : '<span class="n">—</span>'}</button>`;
-  }).join('');
+    return `<button class="chip" type="button" data-zone="${z.key}" aria-pressed="${state.zone === z.key && !state.tatCa && !(VUNG?.nut || []).some(n => n.ct === state.ctSel)}"><i class="dot" style="background:${z.col}"></i>${esc(z.name)}${n ? `<span class="n">${nf.format(n)}</span>` : z.key === 'all' ? '' : '<span class="n">—</span>'}</button>`;
+  }).join('') + (VUNG?.nut || []).map(n => `<button class="chip" type="button" data-ct="${esc(n.ct)}" aria-pressed="${state.ctSel === n.ct}"><i class="dot" style="background:#8fc1dd"></i>${esc(n.ten)}</button>`).join('');
 }
 const FLOORS = [['Mái', 0], ...(DA ? DA.floors : [30, 25, 20, 15, 10, 5]).map(t => ['T' + t, donVi(caoM(tangSo(String(t))))])];
 function renderChrome() {
@@ -2788,7 +2788,10 @@ function phoiCanhHtml(ds, nguon) {
   return ds.map(([a, t]) => `<figure style="margin:0 0 10px"><img src="${a}" alt="${esc(t)}" loading="lazy" data-zoom="${a}" style="width:100%;border-radius:8px"><figcaption class="mute small">${esc(t)} · ${nguon}</figcaption></figure>`).join('');
 }
 function ctDsHtml() {
-  return `<div class="zones">${CT.congTrinh.map(c => `<button class="zone" type="button" data-ct="${esc(c.id)}" aria-pressed="${state.ctSel === c.id}"><span class="dot" style="background:#9fb3c4"></span><b>${esc(c.ten)}</b><span>${esc(c.phu)}</span></button>`).join('')}</div>`;
+  // Đang xem một cụm ở xa (sân bay) thì đưa các công trình cùng cụm lên đầu.
+  const k = CT.congTrinh.find(c => c.id === state.ctSel)?.cum;
+  const ds = [...CT.congTrinh].sort((a, b) => (b.cum === k) - (a.cum === k));
+  return `<div class="zones">${ds.map(c => `<button class="zone" type="button" data-ct="${esc(c.id)}" aria-pressed="${state.ctSel === c.id}"><span class="dot" style="background:#9fb3c4"></span><b>${esc(c.ten)}</b><span>${esc(c.phu)}</span></button>`).join('')}</div>`;
 }
 function ctAnhHtml(c) {
   const lk = c.lienKet ? `<p><a class="btn block" href="${esc(c.lienKet[0])}" target="_top">${esc(c.lienKet[1])} →</a></p>` : '';

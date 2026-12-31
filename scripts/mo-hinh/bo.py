@@ -7,7 +7,7 @@ import mapbox_earcut as ec
 NUONG=[False]     # bat khi nuong anh nen bang Blender (bo_song.nuong)
 TAU=2*math.pi; rad=math.radians
 class VL:
-    """Bang vat lieu: mau va kieu. 0 mo, 1 kinh, 2 la, 3 nuoc, 4 lat nen, 5 anh sang (atlas), 6 co, 7 go, 8 cua so, 10 anh nen; lop nuong rieng cua cum (M.lop, phan le la so lop): 11 lap theo met, 12 o kinh theo uv, 13 la cay, 14 nuoc co gach"""
+    """Bang vat lieu: mau va kieu. 0 mo, 1 kinh, 2 la, 3 nuoc, 4 lat nen, 5 anh sang (atlas), 6 co, 7 go, 8 cua so, 10 anh nen; lop nuong rieng cua cum (M.lop, phan le la so lop): 11 lap theo met, 12 o kinh theo uv, 13 la cay, 14 nuoc co gach, 15 vach kinh lap theo met"""
     def __init__(s): s.ten={}; s.ds=[]
     def __call__(s,ten,mau=None,kieu=0):
         if ten not in s.ten:

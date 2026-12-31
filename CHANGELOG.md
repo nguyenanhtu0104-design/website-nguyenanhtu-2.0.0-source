@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.193.0 · 31/12/2026 · Sa bàn Altus City: thêm sân bay Long Thành khi hoàn chỉnh
+
+- Nút "Sân bay Long Thành" cạnh "Toàn cảnh", bấm là bay từ The Alto sang. Dữ liệu sân bay chỉ tải khi mở xem.
+- Bốn đường cất hạ cánh, hệ thống đường lăn, bốn nhà ga, đài kiểm soát, khu hàng hóa, bảo trì, đường và cảnh quan trục giữa; 12 điểm bấm xem riêng.
+- Đường băng số 1, nhà ga T1 đo trên ảnh vệ tinh. Phần chưa xây theo tổng mặt bằng của ACV; nhà ga T2, T3, T4 và khối nhà phụ trợ là minh hoạ.
+
 ## 2.192.1 · 31/12/2026 · The Orbis: sửa ảnh phòng khách bị đảo màu
 
 - Ảnh phối cảnh phòng khách ở mục 03 bị đảo màu khi tách từ PDF, thay bằng bản đúng màu.
