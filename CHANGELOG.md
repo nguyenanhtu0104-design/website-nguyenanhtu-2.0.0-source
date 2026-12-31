@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## Nội dung · 31/12/2026 — Nhật san Số 12 (31/12/2026): công bố
+
+- **Tú yêu cầu** đăng sớm trước 1/1/2027: số đặc biệt đón năm mới "2027: từ bản vẽ sang công trường". Nhìn lại 18 mốc năm 2026, khoản thu chuyển nhượng vùng TOD từ 1/1/2027, luật và kinh tế 2027, bảng hạ tầng Đông Nam Bộ khởi công và về đích năm 2027, ba điều nên biết trước khi xuống tiền, bốn dự án đề xuất (Altus City, The Orbis, Solaria Rise, Elyse Island).
+- Thư mục `publications/nhat-san/2026-12-31-so-12/` (HTML tự chứa, ảnh và font nhúng sẵn), ảnh chia sẻ `assets/images/nhat-san/2026-12-31.jpg` 1200×675 nền pháo hoa Thủ Thiêm.
+
 ## 2.194.0 · 31/12/2026 · Waterpoint: sa bàn toàn khu, dựng lại kiến trúc
 
 - **Tú chốt phương án A:** gộp Waterpoint và Solaria Rise thành một sa bàn, dựng chi tiết The Aqua, Park Village, Rivera Nagomi, Solaria Rise; Aquaria, Rivera, The Pearl, EHome Southgate là mô hình minh hoạ.
