@@ -297,6 +297,57 @@
     0.5,
     0.9
    ]
+  },
+  {
+   "id": "truong-viet-uc-sala",
+   "ten": "Trường Việt Úc · Sala",
+   "phu": "Hiện trạng · khu đô thị Sala",
+   "moTa": "Trường quốc tế liên cấp từ mầm non đến trung học phổ thông, hoạt động từ tháng 8/2018. Khối nhà bo cong quanh sân trong, mái là vườn, có sân bóng, đường chạy và hồ bơi. Chiều cao là ước tính.",
+   "tam": [
+    1385,
+    398
+   ],
+   "cao": 19,
+   "khoi": [],
+   "goc": [
+    330,
+    0.55,
+    0.6
+   ]
+  },
+  {
+   "id": "sala-xay-tho",
+   "ten": "Dãy nhà xây thô phía nam Sala",
+   "phu": "Hiện trạng · xong phần thô",
+   "moTa": "Hai dãy nhà bê tông nằm giữa khu nhà phố và đường phía nam, chưa hoàn thiện mặt ngoài. Mô hình dựng đúng hiện trạng trên ảnh vệ tinh. Số tầng và chiều cao là ước tính.",
+   "tam": [
+    1197,
+    656
+   ],
+   "cao": 19,
+   "khoi": [],
+   "goc": [
+    560,
+    0.55,
+    0.6
+   ]
+  },
+  {
+   "id": "the-sun-avenue",
+   "ten": "The Sun Avenue",
+   "phu": "Hiện trạng · 28 Mai Chí Thọ, An Phú",
+   "moTa": "Tám tháp cao 28 đến 30 tầng dọc đại lộ Mai Chí Thọ, chủ đầu tư Novaland. Mô hình là khối đơn giản, đặt đúng vị trí; chiều cao tính theo số tầng.",
+   "tam": [
+    3445,
+    -852
+   ],
+   "cao": 103,
+   "khoi": [],
+   "goc": [
+    900,
+    0.42,
+    0.6
+   ]
   }
  ]
 }

@@ -1,5 +1,16 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.205.0 · 01/01/2027 · Khu đô thị Sala: dò lại vị trí, dựng phần còn thiếu; The Sun Avenue
+
+- **Tú chọn phương án A:** dựng đúng hiện trạng.
+- **Dò vị trí:** 23 dãy nhà phố phía đông Nguyễn Cơ Thạch đo lại trên ảnh vệ tinh, đủ bề sâu có sân thượng sau; sáu dãy lệch khoảng 2 đến 5 m đã về đúng chỗ. Thêm hai biệt thự mái bằng, khu biệt thự đủ 177 căn.
+- **Trường Việt Úc:** khối nhà bo cong quanh sân trong, tường trắng ô cửa viền màu, vườn mái, sân bóng, hồ bơi. Chiều cao là ước tính.
+- **Hai dãy nhà xây thô phía nam:** dựng từng khối theo ảnh vệ tinh, thay khối bê tông mẫu lặp lại. Số tầng là ước tính.
+- **Khu thể thao cạnh Thiso, sân vườn nhà câu lạc bộ:** hồ bơi, sân bóng, tennis.
+- **The Sun Avenue:** tám tháp, khối đơn giản (Tú yêu cầu), đúng vị trí.
+- Khôi phục mục Nhật san 12 và 06 trong tệp này, bị gói 2.204.0 chép đè.
+- Giữ nguyên chọn căn, bài viết, giao diện.
+
 ## 2.204.0 · 01/01/2027 · Dựng lại sáu dự án khu Old Money, The Mett 23 tầng
 
 - **The Mett 23 tầng** (Tú xác nhận 01/01/2027, trước ghi 22).
@@ -10,6 +21,12 @@
 - **Lancaster Lincoln:** thân nâu xám, đỉnh kem giật cấp, khối tiện ích 8 tầng bo cong tách riêng hai tháp đúng mặt bằng. Theo phối cảnh vì chưa xây phần thân.
 - **Lancaster Legacy:** đế bo cong có ba gờ đồng, hai tầng dưới kính tối, hồ bơi mũi đế đặt theo ảnh vệ tinh.
 - Giữ nguyên chọn căn, cao độ tầng, bài viết, giao diện.
+
+## Nội dung · 01/01/2027 · Nhật san 12 và 06: sửa khung trang
+
+- **Tú chọn phương án A.** Số 12: khung chữ rộng 900 px, chữ 18 px như số 11; thẻ xếp 2 cột; poster "18 mốc" co theo màn hình điện thoại (trước đó làm trang vỡ khung); bỏ tên người ở mục 02, chỉ ghi chức danh.
+- Số 06: poster sau lời mở đầu bị chèn thiếu thẻ ảnh nên lộ dòng mã dài và vỡ khung điện thoại; đã khôi phục ảnh.
+- Không đổi số liệu, đường dẫn, giao diện site hay version.
 
 ## 2.203.0 · 01/01/2027 · Dựng lại The Metropole, The River, Suro trong vùng Thủ Thiêm
 

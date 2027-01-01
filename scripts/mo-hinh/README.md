@@ -102,3 +102,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.204.0 Old Money dựng lại
 `old_money_moi.py` (gọi từ `old_money.py gr|marq|sunw|gmh|lli|lle`): chân nhà lấy từ các hàm `aqua, sb, gmh_, li_, lg_` của `old_money.py`, tệp này chỉ dựng mặt đứng, mái, đế, sân. `vs(khung, W, nghiêng, z)` đổi điểm ảnh vệ tinh ra chân nhà. `nan_dinh` là màn nan quanh mái, `dai_` là gờ ngang quanh thân, `nhip` thêm ô lồi cho tháp Lincoln. Mặt đứng Lux 6 và các mặt không có ảnh là ước tính.
+
+## 2.205.0 Khu Sala bổ sung
+`sala_them.py` (gọi từ `thu_thiem.py vas|sunave|salat|salad`): `NPM` là 20 dãy nhà phố trong hệ `uv` (xoay 24,5 độ quanh điểm ảnh 1400,1400 của ảnh ghép; u dọc phố), thêm ba dãy gãy góc trong `nha_pho_moi`. `DAI` là hai dãy xây thô: `bac` các khe lõm, `dong` các khối vát đầu đông, `de` khối thấp. `vas` trường Việt Úc, `the_thao`, `vuon_clb`, `biet_thu_bang`. `sun_ave` tám tháp The Sun Avenue, mái lệch nam 0,13 mỗi mét cao. Ước tính: số tầng, chiều cao hai dãy xây thô và trường.

@@ -50,9 +50,9 @@ def sadora(M,T,S,rng,NSD):
             for t in(.12,.88): S.hop(A[0]+math.cos(a)*d*t+math.sin(a)*.35,A[1]+math.sin(a)*d*t-math.cos(a)*.35,ZD+4,.7,.7,m*H-4,TR,a)
     viahe(M,LineString(de.buffer(6).exterior.coords),8,rng,de.buffer(2)); return SD,de
 # ---------------------------------------------------------------- nha pho
-def pho(M,T,S,P,n=4,H=3.6,co_mau=None):
+def pho(M,T,S,P,n=4,H=3.6,co_mau=None,truoc=None):
     """nha pho thuong mai: hang hien, vach ngan nha, tang tren lui, khung dam trang mat duong"""
-    vl=M.vl; TR=vl('trang','#ece6d8'); AM=vl('kinhAm','#c9a36a',8); K=vl('kinhNP','#4b5c66',8); NA=vl('nauNP','#6a4a38'); r=orient(P.minimum_rotated_rectangle); e=max(canh(r),key=lambda t:t[2]); a=e[3]; D=e[2]; W_=r.area/D; c=r.centroid; m=max(1,round(D/6.1)); s=D/m; f=lambda u,v:(c.x+u*math.cos(a)-v*math.sin(a),c.y+u*math.sin(a)+v*math.cos(a))
+    vl=M.vl; TR=vl('trang','#ece6d8'); AM=vl('kinhAm','#c9a36a',8); K=vl('kinhNP','#4b5c66',8); NA=vl('nauNP','#6a4a38'); r=orient(P.minimum_rotated_rectangle); e=max(canh(r),key=lambda t:t[2]); a=e[3]; a+=math.pi if truoc is not None and math.sin(a)*truoc[0]-math.cos(a)*truoc[1]<0 else 0; SAU=2.2 if truoc is None else 4.4; D=e[2]; W_=r.area/D; c=r.centroid; m=max(1,round(D/6.1)); s=D/m; f=lambda u,v:(c.x+u*math.cos(a)-v*math.sin(a),c.y+u*math.sin(a)+v*math.cos(a))
     if 'phA' not in M.phan:
         b=3.05; L=M.p('phA'); L.tu((-b,1.4,0),(b,1.4,0),(b,1.4,4.3),(-b,1.4,4.3),AM,.9); L.hop(-b,.25,0,.5,.6,4.4,TR); L.hop(0,.2,4.0,6.1,.7,.6,TR); L.tu((-b,0,4.0),(-b,1.4,4.0),(b,1.4,4.0),(b,0,4.0),NA)
         L=M.p('phB'); L.tu((-b,.5,0),(b,.5,0),(b,.5,H),(-b,.5,H),K,.95); L.hop(-b,.1,0,.34,1.0,H,TR); L.hop(0,.05,H-.5,6.1,.9,.5,TR); L.tu((-b*.5,-.35,.1),(b*.9,-.35,.1),(b*.9,-.35,1.1),(-b*.5,-.35,1.1),T['LAN']); L.hop(b*.2,-.1,-.05,b*1.4,.7,.2,TR)
@@ -61,10 +61,10 @@ def pho(M,T,S,P,n=4,H=3.6,co_mau=None):
     thap(M,r,0,1,4.6,ten,6.1,None,None); thap(M,r,4.6,n-2,H,lambda i,k,nk,ff,nn,g:ten(i,k,nk,1,nn,g),6.1,None,None); z=4.6+(n-2)*H
     for q in canh(r):
         if q[2]<D*.6: S.tu((*q[0],0),(*q[1],0),(*q[1],z),(*q[0],z),TR,.92)
-    S.phang(r,z,T['DA']); I=orient(r.intersection(Polygon([f(-D/2,-W_/2+3.2),f(D/2,-W_/2+3.2),f(D/2,W_/2-2.2),f(-D/2,W_/2-2.2)]))); S.vach(I,z,z+3.3,TR); S.phang(I.buffer(.35,join_style=2),z+3.3,TR); S.vach(r,z,z+1.05,T['LAN'])
+    S.phang(r,z,T['DA']); I=orient(r.intersection(Polygon([f(-D/2,-W_/2+3.2),f(D/2,-W_/2+3.2),f(D/2,W_/2-SAU),f(-D/2,W_/2-SAU)]))); S.vach(I,z,z+3.3,TR); S.phang(I.buffer(.35,join_style=2),z+3.3,TR); S.vach(r,z,z+1.05,T['LAN'])
     for k in range(m+1):
         u=-D/2+k*s; S.hop(*f(u,0),z,.22,W_,3.6 if k%2 else 1.4,TR,a)
-        if k<m: S.tu(*[(*f(u+s*q,-W_/2+3.17),z+h) for q,h in((.2,.1),(.8,.1),(.8,2.6),(.2,2.6))],K); S.hop(*f(u+s*.5,W_/2-4.6),z+3.3,s*.55,2.6,2.2 if k%3 else 1.3,TR,a); k%4==1 and S.hop(*f(u+s*.5,-1),z+3.32,s*.8,4,.12,vl('pinMT','#2d3b52',1),a)
+        if k<m: S.tu(*[(*f(u+s*q,-W_/2+3.17),z+h) for q,h in((.2,.1),(.8,.1),(.8,2.6),(.2,2.6))],K); S.hop(*f(u+s*.5,W_/2-SAU-2.4),z+3.3,s*.55,2.6,2.2 if k%3 else 1.3,TR,a); k%4==1 and S.hop(*f(u+s*.5,-1),z+3.32,s*.8,4,.12,vl('pinMT','#2d3b52',1),a)
     S.hop(*f(0,-W_/2+.2),z+3.2,D,.32,.35,TR,a,day=True)
 # ---------------------------------------------------------------- Thiso Mall va thap Thisofic
 def thiso(M,T,S,rng):
@@ -145,25 +145,16 @@ def sala_dong():
     k=.95; o=(1350,1100); SI=[g('sala',V,42,k,o) for V in([(72,130),(230,65),(245,150),(270,195),(268,275),(205,280),(190,170),(110,187)],[(230,340),(290,325),(325,420),(362,510),(295,540),(255,450)],[(360,650),(420,620),(460,690),(520,780),(460,805),(420,760)],[(525,880),(570,835),(640,920),(705,980),(690,1010),(560,1070),(530,1025),(620,985),(600,960)])]
     SC=[dg(*[ng(p,29) for p in V]) for V in([(979,-357),(1000,-350),(1008,-352),(1014,-363),(1023,-383),(1030,-397),(1028,-419),(1012,-426),(1009,-418),(1013,-409),(1008,-398),(1003,-390),(996,-371),(983,-370)],[(1033.5,-466),(1049,-458),(1060,-461),(1068,-475),(1075,-489),(1083,-505),(1078.5,-517),(1071,-535),(1062.5,-531),(1066,-514),(1061,-500),(1056,-485),(1047.5,-472),(1037,-474)])]
     SN=[g('sala',V,34,1.4,(2080,350)) for V in([(105,692),(485,492),(520,575),(135,772)],[(590,455),(930,278),(968,355),(635,505)],[(1035,222),(1375,35),(1428,120),(1078,290)])]
-    np_=[dai(t,a,b,44,14) for t,a,b in NP]+[g('sala',V,14) for V in([(2134,1011),(2208,983),(2199,1169),(2143,1172)],[(2160,1258),(2218,1221),(2276,1347),(2213,1384)])]
-    M,T,S,rng=moi(*SI,*SC,*SN,*np_[:-4],dg((480,-20),(690,20),(690,-130),(480,-130)),seed=36); vl=M.vl; TR=vl('trang','#ece6d8'); K=vl('kinhNP','#4b5c66',8)
+    import sala_them; npm=sala_them.nha_pho_moi(); np_=[q for q,_ in npm]+[g('sala',V,14) for V in([(2134,1011),(2208,983),(2199,1169),(2143,1172)],[(2160,1258),(2218,1221),(2276,1347),(2213,1384)])]
+    M,T,S,rng=moi(*SI,*SC,*SN,*np_[:16],dg((480,-20),(690,20),(690,-130),(480,-130)),seed=36); vl=M.vl; TR=vl('trang','#ece6d8'); K=vl('kinhNP','#4b5c66',8)
     ma,vp=thiso(M,T,S,rng); le=showroom(M,T,S); de=sarimi(M,T,S,SI,rng); thap_tang(M,T,S,SC,29,(5,3.5),(8.2,3.3),rng,'sc',46); thap_tang(M,T,S,SN,35,(7,3.5),(7.2,3.3),rng,'sc',46)
     for V in([(945,245),(1020,212),(1048,300),(985,330)],[(500,500),(575,455),(608,535),(545,560)]):
         q=g('sala',V,6,1.4,(2080,350)).difference(U(SN).buffer(3)); [S.khoi(t.buffer(2.2,join_style=2),0,5.6,vl('daSC','#cdb893'),T['DA']) or ho(M,t,5.6,TR,T['NUOC']) for t in ds(q)]
     hs=dg(*[(1015,-436),(1035,-426),(1048,-418),(1057,-436),(1045,-441),(1020,-449)]).difference(U(SC).buffer(2)); [ho(M,t,.3,TR,T['NUOC']) for t in ds(hs)]
-    for P in np_: pho(M,T,S,P)
-    XT=vl('xiMang','#8d8579'); XD=vl('xiMangDam','#5d574f'); M.p('bd')
-    for a,b in(((150,625),(1215,85)),((318,950),(1420,385))):
-        A=_cs(a[0]/1.15+2180,a[1]/1.15+1000); B=_cs(b[0]/1.15+2180,b[1]/1.15+1000); an=math.atan2(B[1]-A[1],B[0]-A[0]); D=math.dist(A,B); n=round(D/30.4)
-        for i in range(n+1):
-            for h_ in(-1,1): t=D*i/n+(h_*7); y=h_*16.5; M.dat('bd',A[0]+math.cos(an)*t-math.sin(an)*y,A[1]+math.sin(an)*t+math.cos(an)*y,0,an+(0 if h_<0 else math.pi),(1.22,1.4,1))
-        for sg in(-1,1): viahe(M,LineString([(A[0]+math.cos(an)*t-math.sin(an)*sg*37,A[1]+math.sin(an)*t+math.cos(an)*sg*37) for t in(-10,D+10)]),9,rng)
-    L=M.p('bd'); L.hop(0,0,0,20,16,3.6,XT); L.hop(-2,1,3.6,16,14,7,XT); L.hop(-2,1,10.6,17,15,.5,XD); L.hop(2,3,11,8,7,2.8,XT); L.hop(12,0,0,8,12,3.3,XD)
-    for x in(-7,-2.4,2.2):
-        for z in(.5,4.2,7.6): L.tu((x-1.6,-8.06 if z<1 else -6.06,z),(x+1.6,-8.06 if z<1 else -6.06,z),(x+1.6,-8.06 if z<1 else -6.06,z+2.5),(x-1.6,-8.06 if z<1 else -6.06,z+2.5),K); L.tu((x+1.6,8.06,z),(x-1.6,8.06,z),(x-1.6,8.06,z+2.5),(x+1.6,8.06,z+2.5),K)
+    for i_,P in enumerate(np_): pho(M,T,S,P,truoc=npm[i_][1] if i_<len(npm) else None)
     tr=U([*SC,*SN,*np_,*de,ma,vp,le]).buffer(2.8); cong_vien(M,T,S,rng,tr)
     for a,b in(((2120,860),(3060,380)),((1700,1120),(1790,1560)),((1840,1700),(2170,2090)),((1420,1300),(1560,1640)),((1700,1800),(1900,2180)),((2090,1000),(2130,1400))): viahe(M,LineString([_cs(*a),_cs(*b)]),8,rng,tr)
-    for t,a,b in NP:
-        d=math.dist(a,b); n=(-(b[1]-a[1])/d*38,(b[0]-a[0])/d*38); viahe(M,LineString([px((ANH[t][0]-417548)*256+p[0]+n[0],(ANH[t][1]-246360)*256+p[1]+n[1]) for p in(a,b)]),10,rng,tr)
+    for P,h in npm:      # cay via he truoc mat tien
+        r=orient(P.minimum_rotated_rectangle); e=sorted(canh(r),key=lambda t:-t[2])[:2]; A,b,d,a=max(e,key=lambda t:math.sin(t[3])*h[0]-math.cos(t[3])*h[1]); nx,ny=math.sin(a)*7.5,-math.cos(a)*7.5; viahe(M,LineString([(A[0]+nx,A[1]+ny),(b[0]+nx,b[1]+ny)]),9,rng,tr)
     return M,dict(ma=ma,vp=vp,si=SI,sc=SC,sn=SN,z=(33.5,112,42.4,29,35))
 _cs=lambda x,y:px((ANH['sala'][0]-417548)*256+x,(ANH['sala'][1]-246360)*256+y)

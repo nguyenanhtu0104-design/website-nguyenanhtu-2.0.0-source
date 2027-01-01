@@ -53,7 +53,6 @@ NSD=(25,25,22,22)   # Sadora: hai tháp 25 tầng, hai tháp 22 tầng; thứ t�
 def sarene(): import sala_moi; return sala_moi.sarene()      # dung theo mat bang va phoi canh
 def savila(): import sala_moi; return sala_moi.savila()      # dung theo sa ban that
 # ---------------------------------------------------------------- Sala da co cu dan
-NP=[('sala',(2240,965),(2515,845)),('sala',(2236,1095),(2560,950)),('sala',(2255,1215),(2610,1045)),('sala',(2290,1310),(2655,1130)),('sala',(2575,815),(2745,725)),('sala',(2760,720),(2960,615)),('sala',(2965,610),(3150,520)),('sala',(2605,905),(2790,810)),('sala',(2800,805),(2995,705)),('sala',(3005,690),(3195,590)),('sala',(2690,985),(3010,835)),('sala',(2715,1085),(3040,935)),('sala',(3052,925),(3115,775)),('savila2',(411,1230),(590,1150)),('savila2',(598,1160),(764,1070)),('savila2',(783,1044),(930,960)),('savila2',(930,966),(1067,903))]
 NT=[((1215,1321),(1364,1531)),((1366,1553),(1471,1774)),((1508,1863),(1639,2084)),((1645,2105),(1760,2331)),((1808,2410),(1924,2632)),((1934,2663),(2187,3142)),((2208,3182),(2328,3432)),((2018,2295),(2140,2542)),((2140,2563),(2260,2790)),((2276,2810),(2403,3034))]
 def _pho(M,T,S,P,o,H=3.6,n=4,mai=None):
     thap(M,P,0,1,4.6,lambda i,k,nk,f,nn,a:'npX',5.2,None); r=orient(P); thap(M,r,4.6,n-1,H,lambda i,k,nk,f,nn,a:o,5.2,mai,T['SANG'],vien_cao=.8)
@@ -71,7 +70,7 @@ def sala_tay():
     L.hop(0,0,3.35,.93,.93,.35,TR); L.hop(0,0,7.0,1.0,1.0,.28,TR); G=[(-.52,-.52,7.28),(.52,-.52,7.28),(.52,.52,7.28),(-.52,.52,7.28)]; A,B=(-.12,0,10.6),(.12,0,10.6)
     L.tu(G[0],G[1],B,A,NG_); L.tu(G[2],G[3],A,B,NG_); L.tu(G[1],G[2],B,B,NG_,.85); L.tu(G[3],G[0],A,A,NG_,.85)
     for x,y,a,b,r in V: M.dat('bt',x,y,0,rad(r),(a,b,1)); [M.dat(('cay','cay2','buiCay')[k%3],x+math.cos(rad(r+t))*(a*.5+3.2),y+math.sin(rad(r+t))*(a*.5+3.2),.05,t,rng.uniform(2.5,5)) for k,t in enumerate((38,142,221,318))]
-    import sala_cu; sala_cu.cau_lac_bo(M,T,S); [sala_cu.pho(M,T,S,P) for P in st]
+    import sala_cu,sala_them; sala_them.the_thao(M,T,S,rng); sala_them.vuon_clb(M,T,S,rng); sala_them.biet_thu_bang(M,T,S,rng); sala_cu.cau_lac_bo(M,T,S); [sala_cu.pho(M,T,S,P) for P in st]
     for a,b in NT:
         for sg in(-1,1): d=math.dist(a,b); n=(-(b[1]-a[1])/d*48*sg,(b[0]-a[0])/d*48*sg); viahe(M,LineString([_c('sala',p[0]+n[0],p[1]+n[1]) for p in(a,b)]),9,rng,None)
     return M,dict(np=st)
@@ -113,7 +112,9 @@ def sun():
             q=orient(P.buffer(-7.8)); S.vach(q,z,z+9,X); S.phang(q,z+7,TR)
         else: thap(M,P,z,n,H,lambda i,k,nk,f,nn,g_:'uC',4,T['MAI'],TR)
     return M,dict(l=P_)
-CUM=dict(meta=met_a,metb=met_b,sarene=sarene,savila=savila,salat=sala_tay,salad=sala_dong,suro=suro,river=river,metronas=metronas,ga=ga,lotte=lotte,sun=sun)
+def vas(): import sala_them; return sala_them.them()      # truong Viet Uc, hai dai nha xay tho
+def sunave(): import sala_them; return sala_them.sun_ave()      # khoi don gian
+CUM=dict(meta=met_a,metb=met_b,sarene=sarene,savila=savila,salat=sala_tay,salad=sala_dong,suro=suro,river=river,metronas=metronas,ga=ga,lotte=lotte,sun=sun,vas=vas,sunave=sunave)
 def khoi_():
     r=lambda v:round(v,2); out={}; tam={}
     def hop(P,O,z0,z1): q=orient(P.minimum_rotated_rectangle); c=q.centroid; e=max(canh(q),key=lambda t:t[2]); return [r(c.x-O[0]),r(c.y-O[1]),r(e[2]),r(q.area/e[2]),r(math.degrees(e[3])),z0,r(z1)]
