@@ -1,5 +1,14 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.206.0 · 01/01/2027 · Khu đô thị Sala: cụm bến du thuyền theo phối cảnh
+
+- **Tú chọn phương án A:** dựng các khối chưa triển khai của Sala làm hai gói, bến du thuyền trước.
+- **Bến du thuyền:** vịnh neo thuyền, hai dãy cầu tàu, đê chắn sóng, tháp cảnh quan ở mũi bến.
+- **Quanh bến:** nhà mái vỏ sò, tháp uốn cong có hồ bơi trên đế, dãy căn hộ nối tiếp Savila, hai dãy nhà thấp tầng.
+- Vị trí khớp theo đường và lô đất đã làm trên ảnh vệ tinh. Kiến trúc theo hai phối cảnh toàn khu trong bài Sala. Mọi chiều cao và số tầng là ước tính.
+- Bốn nhãn mới đều ghi "Theo phối cảnh · chưa xây".
+- Giữ nguyên chọn căn, bài viết, giao diện.
+
 ## 2.205.0 · 01/01/2027 · Khu đô thị Sala: dò lại vị trí, dựng phần còn thiếu; The Sun Avenue
 
 - **Tú chọn phương án A:** dựng đúng hiện trạng.

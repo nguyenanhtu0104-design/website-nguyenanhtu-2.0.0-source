@@ -348,6 +348,78 @@
     0.42,
     0.6
    ]
+  },
+  {
+   "id": "ben-du-thuyen-sala",
+   "ten": "Bến du thuyền Sala",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Vịnh neo thuyền bên sông Sài Gòn, chủ đầu tư công bố 65 chỗ đậu, có đê chắn sóng và tháp cảnh quan ở mũi bến. Dựng theo phối cảnh tổng thể khu đô thị; hiện là đất trống. Kích thước và chiều cao là ước tính.",
+   "tam": [
+    1891,
+    98
+   ],
+   "cao": 35,
+   "khoi": [],
+   "goc": [
+    520,
+    0.5,
+    2.2
+   ],
+   "nhan": "Bến du thuyền · phối cảnh"
+  },
+  {
+   "id": "nha-vo-so-sala",
+   "ten": "Nhà mái vỏ sò ven bến",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Công trình mái cong nhiều tầng hiên, nằm giữa đại lộ Mai Chí Thọ và bến du thuyền. Dựng theo phối cảnh; công năng chưa công bố rõ. Chiều cao là ước tính.",
+   "tam": [
+    1831,
+    -41
+   ],
+   "cao": 22,
+   "khoi": [],
+   "goc": [
+    300,
+    0.45,
+    2.4
+   ],
+   "nhan": "Nhà vỏ sò · phối cảnh"
+  },
+  {
+   "id": "thap-cong-sala",
+   "ten": "Tháp uốn cong ven bến",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Tháp dáng cong có hồ bơi trên đế, ở góc đại lộ Mai Chí Thọ và đường ra bến. Dựng theo phối cảnh; số tầng và chiều cao là ước tính.",
+   "tam": [
+    1682,
+    16
+   ],
+   "cao": 96,
+   "khoi": [],
+   "goc": [
+    380,
+    0.35,
+    2.4
+   ],
+   "nhan": "Tháp cong · phối cảnh"
+  },
+  {
+   "id": "can-ho-ven-ben-sala",
+   "ten": "Dãy căn hộ và nhà phố ven bến",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Dãy căn hộ nối tiếp Savila và hai dãy nhà thấp tầng chạy ra bến. Đường nội khu đã làm, nhà chưa xây. Dựng theo phối cảnh; số tầng là ước tính.",
+   "tam": [
+    1639,
+    215
+   ],
+   "cao": 42,
+   "khoi": [],
+   "goc": [
+    420,
+    0.5,
+    0.45
+   ],
+   "nhan": "Nhà ven bến · phối cảnh"
   }
  ]
 }

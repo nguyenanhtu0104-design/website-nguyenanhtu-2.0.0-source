@@ -114,7 +114,8 @@ def sun():
     return M,dict(l=P_)
 def vas(): import sala_them; return sala_them.them()      # truong Viet Uc, hai dai nha xay tho
 def sunave(): import sala_them; return sala_them.sun_ave()      # khoi don gian
-CUM=dict(meta=met_a,metb=met_b,sarene=sarene,savila=savila,salat=sala_tay,salad=sala_dong,suro=suro,river=river,metronas=metronas,ga=ga,lotte=lotte,sun=sun,vas=vas,sunave=sunave)
+def ben(): import sala_ben; return sala_ben.ben()      # ben du thuyen, theo phoi canh, chua xay
+CUM=dict(meta=met_a,metb=met_b,sarene=sarene,savila=savila,salat=sala_tay,salad=sala_dong,suro=suro,river=river,metronas=metronas,ga=ga,lotte=lotte,sun=sun,vas=vas,sunave=sunave,ben=ben)
 def khoi_():
     r=lambda v:round(v,2); out={}; tam={}
     def hop(P,O,z0,z1): q=orient(P.minimum_rotated_rectangle); c=q.centroid; e=max(canh(q),key=lambda t:t[2]); return [r(c.x-O[0]),r(c.y-O[1]),r(e[2]),r(q.area/e[2]),r(math.degrees(e[3])),z0,r(z1)]

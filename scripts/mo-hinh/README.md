@@ -105,3 +105,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.205.0 Khu Sala bổ sung
 `sala_them.py` (gọi từ `thu_thiem.py vas|sunave|salat|salad`): `NPM` là 20 dãy nhà phố trong hệ `uv` (xoay 24,5 độ quanh điểm ảnh 1400,1400 của ảnh ghép; u dọc phố), thêm ba dãy gãy góc trong `nha_pho_moi`. `DAI` là hai dãy xây thô: `bac` các khe lõm, `dong` các khối vát đầu đông, `de` khối thấp. `vas` trường Việt Úc, `the_thao`, `vuon_clb`, `biet_thu_bang`. `sun_ave` tám tháp The Sun Avenue, mái lệch nam 0,13 mỗi mét cao. Ước tính: số tầng, chiều cao hai dãy xây thô và trường.
+
+## 2.206.0 Bến du thuyền Sala
+`sala_ben.py` (gọi từ `thu_thiem.py ben`, cụm `tt-ben`): `W(x,y)` đổi điểm ảnh phối cảnh nhìn thẳng (`sala-dai-quang-minh/01`, 1942 x 1293) ra tọa độ thật bằng phép khớp affine, sai số khoảng 6 m; dùng lại được cho các khối còn lại của Sala. `nhan4` ép lô nhà vào đúng bốn góc lô trên ảnh vệ tinh. Chiều cao ước tính: tháp cong 96 m, dãy căn hộ 42,4 m, nhà vỏ sò 22 m, tháp mũi bến 35 m.

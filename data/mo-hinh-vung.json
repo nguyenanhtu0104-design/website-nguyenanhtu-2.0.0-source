@@ -36,6 +36,7 @@
       {"id": "tt-salat", "ten": "Sala: biệt thự, nhà câu lạc bộ, khu thể thao, nhà phố phía tây", "tep": "tt-salat.bin", "tam": [750.7, 940.5], "R": 411, "xa": 2600, "da": []},
       {"id": "tt-salad", "ten": "Sala: Thiso, Sarimi, Sarica, Sarina, nhà phố", "tep": "tt-salad.bin", "tam": [885.6, 707.0], "R": 742, "xa": 2600, "da": ["sala-dai-quang-minh"], "toa": ["Thiso Mall", "Sofic Tower", "Sarimi 1", "Sarimi 2", "Sarimi 3", "Sarimi 4", "Sarica 1", "Sarica 2", "Sarina 1", "Sarina 2", "Sarina 3"]},
       {"id": "tt-vas", "ten": "Sala: trường Việt Úc, hai dãy nhà xây thô", "tep": "tt-vas.bin", "tam": [1251.4, 549.8], "R": 298, "xa": 2600, "ct": ["truong-viet-uc-sala", "sala-xay-tho"]},
+      {"id": "tt-ben", "ten": "Sala: cụm bến du thuyền (theo phối cảnh, chưa xây)", "tep": "tt-ben.bin", "tam": [1783.0, 118.3], "R": 348, "xa": 2600, "ct": ["ben-du-thuyen-sala", "nha-vo-so-sala", "thap-cong-sala", "can-ho-ven-ben-sala"]},
       {"id": "tt-sunave", "ten": "The Sun Avenue (khối đơn giản)", "tep": "tt-sunave.bin", "tam": [3454.4, -849.6], "R": 278, "xa": 6500, "ct": ["the-sun-avenue"], "nhe": true},
       {"id": "tt-suro", "ten": "Suro Collection Saigon", "tep": "tt-suro.bin", "tam": [396.0, -406.3], "R": 72, "xa": 2600, "da": ["suro-collection-saigon"]},
       {"id": "tt-river", "ten": "The River Thủ Thiêm", "tep": "tt-river.bin", "tam": [310.0, -564.1], "R": 95, "xa": 2600, "da": ["the-river-thu-thiem"]},
