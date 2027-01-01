@@ -1,0 +1,5 @@
+tieu-de: Thu nhập và tiền lương Việt Nam — dữ liệu 2024
+so: 2024
+ngay: 2026-12-10
+mo-ta: Thu nhập theo ngành, nhóm nghề và lương công nghệ theo kinh nghiệm, kèm số liệu đối chiếu và phương pháp đọc.
+trang-thai: nhap
