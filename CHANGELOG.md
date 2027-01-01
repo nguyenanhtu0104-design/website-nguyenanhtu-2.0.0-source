@@ -1,10 +1,15 @@
 # CHANGELOG — Cẩm Nang BĐS
 
-## Nội dung · 01/01/2027 · Nhật san 12 và 06: sửa khung trang
+## 2.204.0 · 01/01/2027 · Dựng lại sáu dự án khu Old Money, The Mett 23 tầng
 
-- **Tú chọn phương án A.** Số 12: khung chữ rộng 900 px, chữ 18 px như số 11; thẻ xếp 2 cột; poster "18 mốc" co theo màn hình điện thoại (trước đó làm trang vỡ khung); bỏ tên người ở mục 02, chỉ ghi chức danh.
-- Số 06: poster sau lời mở đầu bị chèn thiếu thẻ ảnh nên lộ dòng mã dài và vỡ khung điện thoại; đã khôi phục ảnh.
-- Không đổi số liệu, đường dẫn, giao diện site hay version.
+- **The Mett 23 tầng** (Tú xác nhận 01/01/2027, trước ghi 22).
+- **Vinhomes Golden River:** bốn tháp Aqua kính xanh đậm, khung tối, dải ban công, chân đế sáng, màn nan trên mái theo ảnh chụp. Khối sinh hoạt chung, nhà thể thao, trường học, ba hồ bơi đặt lại theo ảnh vệ tinh. Mặt đứng Lux 6 là ước tính.
+- **The Marq:** dải bê tông màu be từng tầng, mảng tường nâu, vách kính nẹp đồng trên mái theo ảnh chụp của Hongkong Land.
+- **Sunwah Pearl:** dải trắng xen kính tối, đế tối viền trắng, bãi trực thăng, vườn mái, mái đón gỗ.
+- **The Grand Manhattan:** tường xám than, ban công so le, khung trắng cao suốt, đế kính xanh ngọc, hồ bơi mái. Theo phối cảnh vì công trình còn che lưới.
+- **Lancaster Lincoln:** thân nâu xám, đỉnh kem giật cấp, khối tiện ích 8 tầng bo cong tách riêng hai tháp đúng mặt bằng. Theo phối cảnh vì chưa xây phần thân.
+- **Lancaster Legacy:** đế bo cong có ba gờ đồng, hai tầng dưới kính tối, hồ bơi mũi đế đặt theo ảnh vệ tinh.
+- Giữ nguyên chọn căn, cao độ tầng, bài viết, giao diện.
 
 ## 2.203.0 · 01/01/2027 · Dựng lại The Metropole, The River, Suro trong vùng Thủ Thiêm
 

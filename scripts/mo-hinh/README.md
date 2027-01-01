@@ -99,3 +99,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 ## 2.203.0 The Metropole, The River, Suro
 `metropole.py meta|metb`: Galleria, Crest, Mett, Hallmark; The Opera, OpusK. Chân nhà vẫn lấy từ `GA`, `OPE` trong `thu_thiem.py`. `OB` là mặt bằng tháp Opera (trục x từ đầu sông, trục y từ mặt ngoài vào sân, đơn vị điểm ảnh bản vẽ), `OL` là ban công tam giác từng căn. `ZCR, ZMT, ZHM` là chiều cao Crest, Mett, Hallmark.
 `suro_river.py suro|river`: đường bao từng nhóm tầng Suro đọc từ `tang/suro.json`. Không đổi chiều cao tầng (3,35 và 3,45 m) vì chọn căn dùng chung. Hàm `vt` đổi điểm ảnh vệ tinh Esri ra hệ sa bàn.
+
+## 2.204.0 Old Money dựng lại
+`old_money_moi.py` (gọi từ `old_money.py gr|marq|sunw|gmh|lli|lle`): chân nhà lấy từ các hàm `aqua, sb, gmh_, li_, lg_` của `old_money.py`, tệp này chỉ dựng mặt đứng, mái, đế, sân. `vs(khung, W, nghiêng, z)` đổi điểm ảnh vệ tinh ra chân nhà. `nan_dinh` là màn nan quanh mái, `dai_` là gờ ngang quanh thân, `nhip` thêm ô lồi cho tháp Lincoln. Mặt đứng Lux 6 và các mặt không có ảnh là ước tính.

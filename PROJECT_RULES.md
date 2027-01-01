@@ -276,6 +276,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2027-01-01 — **2.204.0** Sáu dự án khu Old Money dựng ở `scripts/mo-hinh/old_money_moi.py`; chân nhà và số tầng vẫn ở `old_money.py`. Công trình còn che lưới hoặc chưa xây thì theo phối cảnh chủ đầu tư và ghi rõ trong CHANGELOG. The Mett **23 tầng** (Tú xác nhận).
 - 2027-01-01 — **2.203.0** (Tú chọn phương án A) Dự án đã xây xong thì màu và mặt đứng theo **ảnh chụp công trình**, phối cảnh chỉ dùng cho phần chưa xây: The River trong phối cảnh màu be, ngoài đời ốp nâu gốm. Chiều cao tháp chưa công bố có thể giải từ một ảnh chụp thấy nhiều tháp đã biết vị trí chân; vẫn ghi là ước tính. Mô-đun mặt đứng chỉ dựng mặt nhìn thấy (hàm `mot` trong `metropole.py`) để điện thoại tải đủ cụm. Mô hình ở `scripts/mo-hinh/metropole.py`, `suro_river.py`.
 - 2026-12-30 — **2.185.0** Sarene, Savila dựng ở `scripts/mo-hinh/sala_moi.py`. Có sa bàn thật thì theo sa bàn thật, phối cảnh chỉ bổ sung chỗ khuất. Tầng lặp lại dựng thành một phần rồi đặt nhiều lần cho nhẹ.
 - 2026-12-31 — **2.201.0** (Tú yêu cầu) Dự án liên quan Sun Group **ngoài Blanca City** không ghi chữ "Sun" ở chỗ người xem đọc được: dùng Khu 2C Thủ Thiêm, Khu đô thị Thanh Đa, Khu đô thị Hiệp Phước, Dự án Nam Sài Gòn. Slug `sun-*` giữ nguyên. Bài `sun-group` và nội dung Blanca City giữ nguyên tên.

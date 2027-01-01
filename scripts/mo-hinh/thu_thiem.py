@@ -123,7 +123,7 @@ def khoi_():
     d={}
     for k,f in CUM.items(): M,d[k]=f(); tam[k]=([round(M.tam[0],1),round(540-M.tam[1],1)],round(max(math.hypot(q[0]-M.tam[0],q[1]-M.tam[1]) for t in M.th.values() for q in t)))
     X=[.60,.72,.80]; N=[.42,.36,.31]; TRG=[.85,.86,.85]; a,b=d['meta'],d['metb']
-    muc('metropole-galleria',[(f'Galleria {i+1}',12,a['ga'][2*i:2*i+2],a['z'][0]) for i in range(3)],N); muc('metropole-crest',[('The Crest',24,[a['cr']],a['z'][1])],X); muc('metropole-mett',[('The Mett',22,[a['mt']],a['z'][2])],N); muc('metropole-hallmark',[('The Hallmark',30,[a['hm']],a['z'][3])],X)
+    muc('metropole-galleria',[(f'Galleria {i+1}',12,a['ga'][2*i:2*i+2],a['z'][0]) for i in range(3)],N); muc('metropole-crest',[('The Crest',24,[a['cr']],a['z'][1])],X); muc('metropole-mett',[('The Mett',23,[a['mt']],a['z'][2])],N); muc('metropole-hallmark',[('The Hallmark',30,[a['hm']],a['z'][3])],X)
     muc('metropole-opera',[(f'The Opera {i+1}',24,[p],b['z'][0]) for i,p in enumerate(b['op'])],X); muc('metropole-opusk',[('OpusK bắc',28,[b['na']],b['z'][1]),('OpusK nam',36,[b['sa']],b['z'][2])],[.68,.60,.50])
     muc('suro-collection-saigon',[('T1',25,[d['suro']['t1']],d['suro']['z'][0]),('T2',32,[d['suro']['t2']],d['suro']['z'][1])]+[(f'Thấp tầng {i+1}',4 if i!=2 else 5,[p],14 if i!=2 else 17.5) for i,p in enumerate(d['suro']['lt'])],TRG)
     muc('the-river-thu-thiem',[('Seine',12,d['river']['se'],d['river']['z'][0])]+[('Thames',18,[d['river']['ht'][0]],d['river']['z'][1]),('Hudson',18,hudson_khoi(),d['river']['z'][1])],[.45,.42,.41])

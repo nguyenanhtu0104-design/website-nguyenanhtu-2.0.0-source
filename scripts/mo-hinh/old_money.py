@@ -1,6 +1,7 @@
 """Vung Old Money tren nen Thu Thiem: The Marq, Grand Marina (Lake, Sea, Cove, Lagoon, Marina Central), Vinhomes Golden River (Aqua, Lux 6, The Victoria), One Central, The Grand Manhattan, hai Lancaster, Sunwah Pearl.
 Chan nha: Marq, Grand Marina, One Central, Sunwah lay bao trong sa ban rieng; con lai lay mat bang tang dien hinh, dat theo duong bao nha OpenStreetMap va anh ve tinh Esri z19.
 Do nghieng anh z19 (mai lech so voi chan, moi met cao): Ba Son phia tay (-.22,+.28), Ba Son phia dong va Sunwah (0,-.18), Co Giang (-.24,+.30), Nguyen Trai (-.21,+.22).
+Golden River, Marq, Sunwah, Grand Manhattan, hai Lancaster dung trong old_money_moi.py; tep nay giu chan nha va ham chung.
 Cach dung: python3 old_money.py <cum> tep.bin   |   python3 old_money.py khoi"""
 from bo_song import *
 from thu_thiem import bao,ds,o_nhe,dinh,ll,nguoc,san_vuon,mai_xanh
@@ -35,18 +36,7 @@ def aqua():
     for (x0,y0,x1,y1,k,h),C in(((60,387,1244,710,(621,712),50),(-664,1564)),((62,327,1246,738,(612,694),76),(-605,1577))): A.append(khung(((x0+x1)/2,(y0+y1)/2),C,s if C[0]<-650 else .0515,GRX)(*_aq(x0,y0,x1,y1,k,h,0)))
     for C in((-547,1586),(-487,1590)): A.append(khung((652,535),C,.0515,GRX)(*_aq(62,332,1244,740,(612,694),76,0)))
     L=khung((723,465),(-703,1535),.068,GRX)((336,300),(543,300),(543,318),(918,318),(918,300),(1110,300),(1110,376),(1128,376),(1128,440),(1110,440),(1110,488),(1128,488),(1128,553),(1110,553),(1110,630),(918,630),(918,612),(543,612),(543,630),(336,630),(336,580),(318,580),(318,478),(336,478),(336,451),(318,451),(318,350),(336,350)); return A,L
-def gr():
-    A,L=aqua(); M,T,S,rng=moi_(*A,L,seed=51); vl=M.vl; X=vl('kinhAqua','#4d7f92',8); KH=vl('khungAqua','#32424a'); TR=vl('sanAqua','#b9bfbf'); DA=vl('deAqua','#8d8f8c'); w,H=3.6,3.3
-    o_nhe(M,'aK',w,H,X,TR,KH); o_mat(M,'aB',w,H,X,KH,TR,T['LAN'],sau=1.1); L_=M.p('aD'); a=w/2; L_.tu((-a,0,0),(a,0,0),(a,0,H),(-a,0,H),KH); L_.tu((-a,-.03,H-.4),(a,-.03,H-.4),(a,-.03,H),(-a,-.03,H),TR); o_nhe(M,'aS',4.4,5,vl('kinhAm','#c9a36a',8),DA,DA); zt=[]
-    for P,n in zip([*A,L],(50,50,42,36,50)):
-        P=don(P,.35); kt=23 if n>40 else 18
-        thap(M,P,0,1,5,lambda i,k,nk,f,nn,g:'aS',4.4,None); S.vach(orient(P.buffer(.5,join_style=2)),4.4,5.3,DA)
-        thap(M,P,5,n-1,H,lambda i,k,nk,f,nn,g:'aD' if f==kt-2 else 'aB' if nk>=2 and (k*7+i)%4==1 else 'aK',w,T['MAI'],KH,vien_cao=2.6); z=5+(n-1)*H; tum_(S,P,z,4.5,DA,-6.2); zt.append(z)
-    tr=[cn_(-590,1524,31,26,GRX),cn_(-563,1492,38,30,GRX),cn_(-535,1501,70,17,GRX+90)]
-    for q,h,m in zip(tr,(13,9,14),('KEM','CO','KEM')): S.khoi(q,0,h,T['KEM'],T['SANG'] if m=='KEM' else vl('maiVin','#a9d0c0'))
-    hb_=[vung([(-630,1546),(-618,1555),(-612,1545),(-622,1528),(-630,1528)]),vung([(-519,1585),(-508,1590),(-503,1575),(-506,1555),(-515,1552),(-519,1565)])]; [ho(M,q,.2,T['TRANG'],T['NUOC']) for q in hb_]; hb_.append(cn_(-674,1497,27,9,48)); ho(M,hb_[-1],.2,T['TRANG'],T['NUOC'])
-    lo_=lo((-752,1590),(-735,1622),(-600,1631),(-515,1640),(-470,1625),(-438,1600),(-462,1562),(-535,1480),(-555,1462),(-622,1508),(-660,1478)); D=U([*A,L,*tr,*hb_]); dg=duong([(-748,1606),(-690,1553),(-645,1506)],11,30).union(duong([(-742,1612),(-600,1622),(-515,1629),(-462,1612)],9)); S.phang(dg,.16,T['NHUA']); D=D.union(dg); quanh(M,T,S,lo_,D,rng,260,7,False); [M.dat('xe',*LineString([(-742,1612),(-600,1622),(-515,1629)]).interpolate(q).coords[0],.2,.07,1,int(q)%16) for q in(20,75,130,180)]
-    bong_ng(M,lo_.difference(D.buffer(1)),50,rng); return M,dict(a=A,l=L,z=zt)
+def gr(): import old_money_moi; return old_money_moi.gr()
 VIC=[[(-812,1306),(-797,1292),(-783,1277),(-770,1263)],[(-789,1338),(-774,1323),(-759,1309),(-744,1293)],[(-777,1350),(-762,1336),(-746,1321),(-730,1306)],[(-750,1378),(-735,1363),(-719,1347),(-703,1331)],[(-738,1391),(-722,1377),(-707,1364),(-691,1349)],[(-699,1434),(-684,1420),(-669,1405),(-653,1389)],[(-687,1446),(-670,1432),(-655,1418),(-641,1404)],[(-660,1473),(-643,1460),(-628,1446),(-613,1431)],[(-650,1487),(-632,1473),(-615,1459),(-600,1445)]]
 def vic_():
     """63 biet thu: moi day mot cap 325+225, hai cap 225 m2 va mot can don lap 437,5 m2 phia song"""
@@ -81,60 +71,21 @@ def gm(): import grand_marina; return grand_marina.gm()      # dung lai theo anh
 def mct(): import grand_marina; return grand_marina.mct()
 # ================================================================ MARQ, ONE CENTRAL, SUNWAH
 def sb(t,X,Y,k,i): j=json.load(open(f'{GOC_}/{t}-sa-ban/mat-bang.json')); return orient(Polygon([(X+x-480,Y-(y-270)) for x,y in j[k]['bao'][i]['dinh']]).buffer(0))
-def marq():
-    A,B=[don(sb('the-marq',-1911,1619,k,0),.9) for k in 'ab']; CA,CB=[sb('the-marq',-1911,1619,k,3) for k in 'ab']; M,T,S,rng=moi_(A,B,seed=55); vl=M.vl; X=vl('kinhMarq','#3e4d57',8); DO=vl('dongMarq','#7c5f4d'); BE=vl('beMarq','#c3b5a1'); DA=vl('daMarq','#58534d'); w,H=3.5,3.5
-    o_mat(M,'qB',w,H,X,BE,DO,T['LAN'],sau=1); o_mat(M,'qK',w,H,X,BE,DO); o_nhe(M,'qS',4.2,H*1.6,vl('kinhAm','#c9a36a',8),DA,DA); L=M.p('qD'); a=w/2; L.tu((-a,0,0),(a,0,0),(a,0,H),(-a,0,H),DO); L.tu((-a*.5,-.04,.8),(a*.5,-.04,.8),(a*.5,-.04,2.6),(-a*.5,-.04,2.6),X); L.tu((-a,-.04,H-.35),(a,-.04,H-.35),(a,-.04,H),(-a,-.04,H),BE)
-    z0=H*1.6
-    for P,C in((A,CA),(B,CB)): thap(M,P,0,1,z0,lambda *_:'qS',4.2,None); S.vach(P.buffer(.3,join_style=2),z0-.6,z0+.2,DO); thap(M,P,z0,24,H,lambda i,k,nk,f,n,g:'qD' if nk<=2 or k in(0,) and nk>4 else 'qB' if (k//2+i)%2 else 'qK',w,T['LAT'],BE); z=z0+24*H; C=orient(C.intersection(P.buffer(.1))); q=orient(C.buffer(-1.5)); S.vach(q,z,z+3.4,X); S.khoi(C,z+3.4,z+4.2,DO); mai_xanh(M,C,z+4.2,T,rng,10); rai_cay(M,P.buffer(-1).difference(C),12,rng,(1.5,3),z,ten=('buiCay','cay'))
-    hb_=cn_(-1939,1639,24,5,-46); z=z0+24*H+.05; ho(M,orient(hb_.intersection(A.buffer(-1.2))),z,T['TRANG'],T['NUOC']) if hb_.intersection(A.buffer(-1.2)).area>30 else None
-    lo_=orient(U([A,B]).convex_hull.buffer(5)); quanh(M,T,S,lo_,U([A,B]),rng,50,3,False); bong_ng(M,lo_.difference(U([A,B]).buffer(1)),16,rng); return M,dict(a=A,b=B,z=z0+25.2*H)
+def marq(): import old_money_moi; return old_money_moi.marq()
 def one(): import one_central; return one_central.one()       # xem one_central.py
-def sunw():
-    f=lambda k,i:don(sb('sunwah-pearl',147,1740,k,i),.8); De,WH,SH,GH,G2=f('w',0),f('w',1),f('s',0),f('g',0),f('g',1); M,T,S,rng=moi_(De,seed=57); vl=M.vl; X=vl('kinhSunw','#4f8099',8); TR=vl('trangSunw','#e4e6e4'); XA=vl('xamSunw','#8c979c'); w,H=3.5,3.26; z0=21.3
-    o_nhe(M,'pK',w,H,X,TR,TR); o_mat(M,'pB',w,H,X,TR,TR,T['LAN'],sau=1.1); L=M.p('pD'); a=w/2; L.tu((-a,0,0),(a,0,0),(a,0,H),(-a,0,H),TR); L.tu((-.45,-.04,.8),(.45,-.04,.8),(.45,-.04,2.4),(-.45,-.04,2.4),X); o_nhe(M,'pS',4.2,z0/5,vl('kinhDe','#8fb0bb',8),TR,XA)
-    c3=U([WH,SH,GH]); thap(M,De,0,5,z0/5,lambda *_:'pS',4.2,T['DA'],TR); san_vuon(M,De,z0,T,rng,c3,90); hbo=vung([(141,1762),(158,1766),(166,1752),(180,1722),(172,1716),(158,1740),(150,1755)]); ho(M,orient(hbo.difference(c3.buffer(2))),z0+.1,T['TRANG'],T['NUOC'])
-    pt=lambda i,k,nk,f,n,g:'pB' if nk>=2 and (k*3+i)%4==1 else 'pD' if nk==1 and i%3==0 else 'pK'
-    for P,n in((WH,44),(SH,39),(GH,39)): thap(M,P,z0,n,H,pt,w,T['LAT'],TR); tum_(S,P,z0+n*H,4,XA,-6)
-    thap(M,G2,z0+39*H,5,H,pt,w,T['LAT'],TR); c=G2.centroid; z=z0+44*H; t=np.linspace(0,TAU,37); S.khoi(orient(c.buffer(7.5,24).difference(c.buffer(6.4,24))),z+.2,z+.7,T['VANG']); S.phang(c.buffer(6.4,24),z+.25,XA); rai_cay(M,GH.difference(G2.buffer(1)).buffer(-1.5),26,rng,(1.5,3.2),z0+39*H,ten=('cay','buiCay'))
-    lo_=lo((78,1772),(130,1800),(190,1800),(252,1712),(205,1672),(126,1655)); quanh(M,T,S,lo_,De,rng,120,6,False); bong_ng(M,lo_.difference(De.buffer(1)),24,rng); return M,dict(w=WH,s=SH,g=GH,de=De,z=(164.7,148.4))
+def sunw(): import old_money_moi; return old_money_moi.sunw()
 # ================================================================ GRAND MANHATTAN, LANCASTER
 def gmh_():
     K=khung((794,300),(-2382,-978.5),.1747,-49); A1=K((565,240),(690,240),(690,236),(900,236),(900,240),(1023,240),(1023,354),(955,354),(955,361),(845,361),(845,354),(742,354),(742,361),(686,361),(686,354),(565,354)); A2=K((313,213),(441,213),(441,452),(313,452)); A3=K((313,473),(441,473),(441,585),(656,585),(656,705),(313,705)); return K,A1,A2,A3
-def gmh():
-    K,A1,A2,A3=gmh_(); d1=K(*hcn(311,211,560,240),(560,705),(311,705)) if 0 else K((311,211),(562,211),(562,585),(658,585),(658,707),(311,707)); d2=K(*hcn(562,236,1025,402)); M,T,S,rng=moi_(A1,A2,A3,seed=58); vl=M.vl; X=vl('kinhGMH','#46606b',8); XA=vl('xamGMH','#5a5f63'); TR=vl('trangGMH','#dcdcd6'); XL=vl('kinhAvani','#3f8f8c',8); AM=vl('kinhAm','#c9a36a',8); w,H=3.5,3.3
-    o_nhe(M,'hK',w,H,X,XA,TR); o_mat(M,'hB',w,H,X,TR,TR,T['LAN'],sau=1.3); o_nhe(M,'hV',3.4,3.7,XL,XA,TR); o_nhe(M,'hS',4.5,4.8,AM,XA,XA); L=M.p('hD'); a=w/2; L.tu((-a,0,0),(a,0,0),(a,0,H),(-a,0,H),XA); L.tu((-.3,-.04,0),(.3,-.04,0),(.3,-.04,H),(-.3,-.04,H),TR)
-    thap(M,d1,0,2,4.8,lambda *_:'hS',4.5,None); thap(M,d1,9.6,4,3.7,lambda *_:'hV',3.4,T['DA'],TR); z=24.4; thap(M,d2,0,2,4.8,lambda *_:'hS',4.5,T['DA'],TR); q=K(*hcn(565,238,1023,361)); thap(M,q,9.6,4,3.7,lambda *_:'hV',3.4,None)
-    san_vuon(M,d1,z,T,rng,U([A2,A3]),46); hbo=K(*hcn(482,348,548,570)); ho(M,hbo,z+.1,T['TRANG'],T['NUOC']); ho(M,K(*hcn(463,262,548,322)),z+.1,T['TRANG'],T['NUOC'])
-    for P,n in((A1,32),(A2,32),(A3,32)):
-        thap(M,P,z,n,H,lambda i,k,nk,f,nn,g:'hD' if nk<=2 else 'hB' if k%3==1 else 'hK',w,T['MAI'],TR); zt=z+n*H; dinh(M,orient(P.buffer(-.2,join_style=2)),zt,4,TR,2.2); tum_(S,P,zt,4,XA,-5.5)
-    cv=K((565,405),(1050,405),(1050,585),(660,585),(660,570),(565,570)); S.phang(cv,.08,T['DA']); [S.phang(K(*hcn(*b)),.14,T['CO']) for b in((628,445,698,500),(750,440,850,490),(855,425,905,520),(925,440,1010,512),(575,510,735,525),(750,512,900,530))]; S.phang(K(*hcn(1012,453,1034,540)),.14,T['NUOC']); rai_cay(M,cv.buffer(-2),60,rng,(3.5,7),ten=('dua','cay','cay2')); bong_ng(M,cv,46,rng)
-    lo_=K(*hcn(285,205,1062,728)); D=U([d1,d2,cv]); S.phang(lo_.difference(D.buffer(.4)).difference(K(*hcn(700,585,1062,728))),.05,T['LAT']); viahe(M,LineString(K(*hcn(290,215,1055,720)).exterior.coords),9,rng,D.buffer(1.5)); return M,dict(a=[A1,A2,A3],z=zt+4)
+def gmh(): import old_money_moi; return old_money_moi.gmh()
 def khLi(px,py): L=(.47,.883); Up=(.883,-.47); s=.1524; u,v=(1285-px)*s,(250-py)*s; return -363+u*L[0]+v*Up[0],-1609+u*L[1]+v*Up[1]
 def li_(): R=lambda x0,y0,x1,y1:orient(Polygon([khLi(*q) for q in hcn(x0,y0,x1,y1)])); return R,R(557,291,990,417),R(1108,333,1236,705),R(990,305,1236,400),R(752,478,933,693)
-def lli():
-    R,A,B,N,O=li_(); M,T,S,rng=moi_(A,B,O,seed=59); vl=M.vl; X=vl('kinhLin','#5b6c78',8); NA=vl('nauLin','#8d7a69'); BE=vl('beLin','#c9bba6'); XO=vl('kinhVP','#8aa3ac',8); w,H=3.5,3.4
-    o_mat(M,'iB',w,H,X,BE,BE,T['LAN'],sau=.8); L=M.p('iC'); a=w/2
-    L.tu((-a,0,0),(a,0,0),(a,0,H),(-a,0,H),BE); L.tu((-a*.62,-.04,.5),(a*.62,-.04,.5),(a*.62,-.04,2.8),(-a*.62,-.04,2.8),X,.9); L.tu((-a,-.12,H-.3),(a,-.12,H-.3),(a,-.12,H),(-a,-.12,H),NA)
-    L=M.p('iN'); L.tu((-a,0,0),(a,0,0),(a,0,H),(-a,0,H),NA); L.tu((-a*.6,-.04,.5),(a*.6,-.04,.5),(a*.6,-.04,2.8),(-a*.6,-.04,2.8),X,.9); o_nhe(M,'iO',4,4,XO,BE,BE)
-    chan=gom(A,N,B); z0=5+7*H; thap(M,chan,0,1,5,lambda *_:'iO',4,None); thap(M,chan,5,7,H,lambda *_:'iN',w,T['DA'],BE); san_vuon(M,chan,z0,T,rng,U([A,B]),14)
-    for P,n in((A,39),(B,38)):
-        z=z0; q=P
-        for m,co in((22,1.3),(5,1.6),(n-35,0)): thap(M,q,z,m,H,lambda i,k,nk,f,nn,g:'iB' if nk>3 and (k*3+i)%5==1 else 'iC',w,T['LAT'],BE); z+=m*H; e=q; q=orient(q.buffer(-co,join_style=2)) if co else q
-        tum_(S,e,z,5,BE,-3.4); zt=z+5
-    thap(M,O,0,8,4,lambda *_:'iO',4,T['LAT'],BE); ho(M,R(770,515,858,678),32,T['TRANG'],T['NUOC']); rai_cay(M,O.buffer(-1),12,rng,(1.5,3),32,ten=('buiCay','dua')); cv=R(950,470,1100,700); S.phang(cv,.1,T['CO']); ho(M,R(1035,627,1095,655),.15,T['LAT'],T['NUOC']); D=U([chan,O]); lo_=R(690,245,1290,745); quanh(M,T,S,lo_,D,rng,80,4,False); bong_ng(M,lo_.difference(D.buffer(1)),20,rng); return M,dict(a=A,b=B,o=O,z=zt)
+def lli(): import old_money_moi; return old_money_moi.lli()
 LGR=(.30,.954); LGU=(-.954,.30)
 def lgF(C,V,s=.45,o=(0,0)): return orient(Polygon([(C[0]+s*((x-o[0])*LGR[0]+(o[1]-y)*LGU[0]),C[1]+s*((x-o[0])*LGR[1]+(o[1]-y)*LGU[1])) for x,y in V]).buffer(0))
 def lg_():
     A=lgF((-3236,-847),[(363,470),(385,470),(385,467),(398,467),(398,470),(477,470),(477,524),(465,524),(465,531),(440,531),(440,526),(372,526),(372,517),(363,517),(363,505),(396,505),(396,490),(363,490)],o=(420,531)); B=lgF((-3227,-900),[(282,505),(300,505),(300,516),(313,516),(313,526),(343,526),(343,536),(346,548),(344,590),(341,602),(326,602),(326,578),(300,578),(300,602),(284,602),(284,572),(280,560)],o=(313,602)); C=lgF((-3284,-875),[(299,422),(314,422),(314,427),(322,427),(322,422),(342,422),(342,497),(299,497)],s=.46,o=(321,459)); return A,B,C
-def lle():
-    A,B,C=lg_(); de=lo((-3268,-797),(-3246,-800),(-3224,-826),(-3203,-834),(-3205,-868),(-3221,-882),(-3216,-894),(-3222,-924),(-3234,-926),(-3280,-908),(-3308,-893),(-3314,-862),(-3290,-840)); de=orient(U([de,A.buffer(1),B.buffer(1),C.buffer(1)]).buffer(-4).buffer(4)); M,T,S,rng=moi_(de,seed=60); vl=M.vl; X=vl('kinhLeg','#4a5a66',8); DE=vl('denLeg','#33373b'); TR=vl('trangLeg','#d5d6d3'); CU=vl('dongLeg','#b8704f'); w,H=3.4,3.45
-    o_nhe(M,'yK',w,H,X,DE,DE); o_mat(M,'yB',w,H,X,DE,TR,T['LAN'],sau=1.1); L=M.p('yD'); a=w/2; L.tu((-a,0,0),(a,0,0),(a,0,H),(-a,0,H),DE); [L.tu((x-.12,-.05,0),(x+.12,-.05,0),(x+.12,-.05,H),(x-.12,-.05,H),TR) for x in(-1.1,.6)]; o_mat(M,'yS',4.6,5,vl('kinhAm','#c9a36a',8),CU,DE,lam=2,LAM=CU)
-    thap(M,de,0,5,5,lambda i,k,nk,f,n,g:'yS',4.6,T['DA'],CU); z=25; san_vuon(M,de,z,T,rng,U([A,B,C]),60); hbo=lo((-3217,-836),(-3206,-839),(-3208,-864),(-3222,-877),(-3228,-872)); ho(M,orient(hbo.intersection(de.buffer(-1.5)).difference(A.buffer(2))),z+.1,T['TRANG'],T['NUOC']); zs=[]
-    for P,n in((A,33),(B,33),(C,33)):
-        thap(M,P,z,n,H,lambda i,k,nk,f,nn,g:'yD' if nk<=3 or f in(14,) else 'yB' if (k+i)%3==1 else 'yK',w,T['LAT'],DE); zt=z+n*H; zs.append(zt+7); q=orient(P.buffer(-.2,join_style=2))
-        if P is not A: dinh(M,q,zt,7,TR,1.7); tum_(S,P,zt,4,DE,-5)
-        else: ho(M,orient(lgF((-3236,-847),[(405,520),(470,520),(470,508),(405,508)],o=(420,531)).intersection(P.buffer(-1))),zt,T['TRANG'],T['NUOC']); tum_(S,P,zt,5,DE,-8); rai_cay(M,P.buffer(-1.5),18,rng,(1.5,3),zt,ten=('dua','buiCay'))
-    lo_=orient(de.convex_hull.buffer(7)); quanh(M,T,S,lo_,de,rng,46,3,False); bong_ng(M,lo_.difference(de.buffer(1)),20,rng); return M,dict(a=A,b=B,c=C,de=de,z=zs)
+def lle(): import old_money_moi; return old_money_moi.lle()
 CUMO=dict(marq=marq,gm=gm,mct=mct,gr=gr,vic=vic,one=one,sunw=sunw,gmh=gmh,lli=lli,lle=lle)
 def khoi_():
     r=lambda v:round(float(v),2); out={}; tam={}; d={}
