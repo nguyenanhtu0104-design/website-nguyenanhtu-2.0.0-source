@@ -24,8 +24,8 @@
 :root{color-scheme:dark;--bg:#111517;--panel:#192024;--line:#2b3438;--ink:#eef1f2;--soft:#b6bfc3;--gold:#e8c57c;--teal:#4fb7a6;--violet:#a68cf0;--red:#e2614f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Inter Variable",Inter,system-ui,sans-serif;overflow-x:clip}
-main{max-width:780px;margin:0 auto;padding:40px max(18px,4vw) 64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.68 "Inter Variable",Inter,system-ui,sans-serif;overflow-x:clip}
+main{width:min(900px,92%);margin:0 auto;padding:40px 0 64px}
 a{color:var(--gold);text-underline-offset:3px}
 img{max-width:100%;height:auto;display:block;border-radius:12px;aspect-ratio:16/9;object-fit:cover}
 h1{font-size:clamp(32px,6vw,52px);line-height:1.08;font-weight:800;margin:.2em 0 .4em;letter-spacing:-.01em}
@@ -45,7 +45,7 @@ figcaption,.note{font-size:14px;color:var(--soft);margin-top:8px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:22px 0}
 .figs div{background:var(--panel);border-radius:12px;padding:14px 16px}
 .figs b{display:block;font-size:28px;line-height:1.1;color:var(--gold)}
-.figs span{font-size:14px;color:var(--soft)}
+.figs span{display:block;line-height:1.45;margin-top:4px;font-size:14px;color:var(--soft)}
 .chart{background:var(--panel);border-radius:14px;padding:18px 20px;margin:26px 0}
 .chart>strong{display:block;font-size:17px}
 .row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:10px 0;font-size:15px}
@@ -59,7 +59,8 @@ figcaption,.note{font-size:14px;color:var(--soft);margin-top:8px}
 .tl li.p::before{background:var(--bg);border:2px solid var(--soft)}
 .tl time{font-weight:600;display:block}
 .tl span{color:var(--soft);font-size:15px}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:12px}
+.grid2>.card:last-child:nth-child(odd){grid-column:1/-1}
 .card{background:var(--panel);border-radius:12px;padding:14px 16px}
 .card b{color:var(--gold)}
 .card p{margin:.3em 0 0;font-size:15px;color:#d5dbdd}
@@ -69,7 +70,7 @@ th{color:var(--soft);font-weight:500}
 .scroll{overflow-x:auto}
 .view{border-left:3px solid var(--gold);padding-left:18px}
 .card img{border-radius:8px;margin:-2px 0 10px}
-img.poster{aspect-ratio:auto;max-width:520px;margin:0 auto;object-fit:contain}
+img.poster{aspect-ratio:auto;max-width:min(520px,100%);margin:0 auto;object-fit:contain}
 .svgbox svg{width:100%;height:auto;display:block}
 .svgbox text{font-family:Inter,system-ui,sans-serif}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin-top:8px}
@@ -230,7 +231,7 @@ img.poster{aspect-ratio:auto;max-width:520px;margin:0 auto;object-fit:contain}
 <h3>Ba điều nên biết trước khi xuống tiền năm 2027</h3>
 <div class="grid2">
 <div class="card"><b>Lãi suất có thể nhích xuống</b><p>Ngân hàng Nhà nước yêu cầu giảm lãi huy động kỳ hạn từ 6 tháng ít nhất 0,5%/năm, giao chỉ tiêu tín dụng ngay đầu năm và theo dõi lãi cho vay từng ngân hàng.</p></div>
-<div class="card"><b>Giao dịch hồi quanh quý II</b><p>Chủ tịch FIDT Ngô Thành Huấn cho rằng thị trường còn hấp thụ mặt bằng giá cũ suốt nửa đầu 2027, giao dịch có thể hồi khoảng quý II (Nhịp sống Kinh doanh, 7/12).</p></div>
+<div class="card"><b>Giao dịch hồi quanh quý II</b><p>Chủ tịch một công ty tư vấn đầu tư cho rằng thị trường còn hấp thụ mặt bằng giá cũ suốt nửa đầu 2027, giao dịch có thể hồi khoảng quý II (Nhịp sống Kinh doanh, 7/12).</p></div>
 <div class="card"><b>Luật mới siết tiền giữ chỗ</b><p>Từ 1/7/2027, chủ đầu tư không được thu tiền dưới bất kỳ hình thức nào, kể cả giữ chỗ, khi dự án chưa đủ điều kiện bán; mức cọc nhà hình thành trong tương lai giữ 5%.</p></div>
 </div>
 <p>Trước khi xuống tiền, anh chị có thể tự chấm dự án mình quan tâm bằng <a href="https://nguyenanhtu.vn/danh-gia-du-an/">Bộ đánh giá BĐS trên nguyenanhtu.vn</a>, rồi kiểm dòng tiền với <a href="https://nguyenanhtu.vn/ban-tinh-tai-chinh/">Bản tính tài chính</a>.</p>

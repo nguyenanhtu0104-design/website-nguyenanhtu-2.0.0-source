@@ -1,5 +1,11 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## Nội dung · 01/01/2027 · Nhật san 12 và 06: sửa khung trang
+
+- **Tú chọn phương án A.** Số 12: khung chữ rộng 900 px, chữ 18 px như số 11; thẻ xếp 2 cột; poster "18 mốc" co theo màn hình điện thoại (trước đó làm trang vỡ khung); bỏ tên người ở mục 02, chỉ ghi chức danh.
+- Số 06: poster sau lời mở đầu bị chèn thiếu thẻ ảnh nên lộ dòng mã dài và vỡ khung điện thoại; đã khôi phục ảnh.
+- Không đổi số liệu, đường dẫn, giao diện site hay version.
+
 ## 2.203.0 · 01/01/2027 · Dựng lại The Metropole, The River, Suro trong vùng Thủ Thiêm
 
 - **Tú chọn phương án A:** dựng lại kỹ, hai gói. Gói này là Thủ Thiêm; gói sau là Old Money.
