@@ -420,6 +420,150 @@
     0.45
    ],
    "nhan": "Nhà ven bến · phối cảnh"
+  },
+  {
+   "id": "lo-cao-tang-nam-sadora",
+   "ten": "Lô cao tầng cạnh Sadora",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Hai tháp song song có hồ bơi trên mái và dãy đế thấp quay ra đại lộ Mai Chí Thọ. Hiện là đất trống. Dựng theo phối cảnh tổng thể khu đô thị; số tầng và chiều cao là ước tính.",
+   "tam": [
+    943,
+    203
+   ],
+   "cao": 96,
+   "khoi": [],
+   "goc": [
+    330,
+    0.42,
+    0.5
+   ],
+   "nhan": "Cạnh Sadora · phối cảnh"
+  },
+  {
+   "id": "thap-doi-van-phong-sala",
+   "ten": "Tháp đôi văn phòng Mai Chí Thọ",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Hai tháp kính cao nhất phía bắc đại lộ trong phối cảnh, mỗi tháp có một dải sáng ở lưng chừng và dãy đế kính chạy dọc đường. Hiện là đất trống. Dựng theo phối cảnh tổng thể khu đô thị; số tầng và chiều cao là ước tính.",
+   "tam": [
+    1148,
+    90
+   ],
+   "cao": 130,
+   "khoi": [],
+   "goc": [
+    640,
+    0.42,
+    0.5
+   ],
+   "nhan": "Tháp đôi văn phòng · phối cảnh"
+  },
+  {
+   "id": "lo-cao-tang-dong-sarene",
+   "ten": "Lô cao tầng cạnh Sarene",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Tháp cong ôm sân trong và hồ bơi, kèm dãy nhà thấp phía tây. Hiện là đất trống. Dựng theo phối cảnh tổng thể khu đô thị; số tầng và chiều cao là ước tính.",
+   "tam": [
+    1172,
+    -79
+   ],
+   "cao": 93,
+   "khoi": [],
+   "goc": [
+    330,
+    0.45,
+    2.4
+   ],
+   "nhan": "Cạnh Sarene · phối cảnh"
+  },
+  {
+   "id": "lo-cao-tang-dong-bac-sala",
+   "ten": "Lô cao tầng phía đông Bắc Sala",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Ba tháp mái vườn ở hai lô cạnh tổ hợp bệnh viện. Hiện là đất trống. Dựng theo phối cảnh tổng thể khu đô thị; số tầng và chiều cao là ước tính.",
+   "tam": [
+    1321,
+    -35
+   ],
+   "cao": 92,
+   "khoi": [],
+   "goc": [
+    380,
+    0.42,
+    0.5
+   ],
+   "nhan": "Đông Bắc Sala · phối cảnh"
+  },
+  {
+   "id": "benh-vien-sala",
+   "ten": "Tổ hợp bệnh viện Sala",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Khu đất y tế bên đại lộ Mai Chí Thọ: hai tháp ở trục giữa, các cánh thấp mái xanh và vườn cây bao quanh. Hiện trên đất còn nhà xưởng cũ. Dựng theo phối cảnh tổng thể khu đô thị; số tầng và chiều cao là ước tính.",
+   "tam": [
+    1500,
+    -129
+   ],
+   "cao": 66,
+   "khoi": [],
+   "goc": [
+    460,
+    0.5,
+    0.5
+   ],
+   "nhan": "Bệnh viện · phối cảnh"
+  },
+  {
+   "id": "khoi-de-mai-chi-tho-tay",
+   "ten": "Khối đế Mai Chí Thọ, phía tây",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Khối đế dài có vườn và giếng trời trên mái, đỡ một tháp kính và hai tháp thấp hơn. Hiện là đất trống. Dựng theo phối cảnh tổng thể khu đô thị; số tầng và chiều cao là ước tính.",
+   "tam": [
+    1099,
+    329
+   ],
+   "cao": 93,
+   "khoi": [],
+   "goc": [
+    420,
+    0.45,
+    2.8
+   ],
+   "nhan": "Mai Chí Thọ tây · phối cảnh"
+  },
+  {
+   "id": "khoi-de-mai-chi-tho-giua",
+   "ten": "Khối đế Mai Chí Thọ, ở giữa",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Khối đế có vườn và giếng trời trên mái, một tháp kính và một tháp chữ L, nhìn ra quảng trường phía đông. Hiện là đất trống. Dựng theo phối cảnh tổng thể khu đô thị; số tầng và chiều cao là ước tính.",
+   "tam": [
+    1324,
+    214
+   ],
+   "cao": 93,
+   "khoi": [],
+   "goc": [
+    400,
+    0.45,
+    2.8
+   ],
+   "nhan": "Mai Chí Thọ giữa · phối cảnh"
+  },
+  {
+   "id": "khoi-de-mai-chi-tho-dong",
+   "ten": "Khối đế Mai Chí Thọ, phía đông",
+   "phu": "Theo phối cảnh · chưa xây",
+   "moTa": "Hai tháp kính trên khối đế mái vườn, nối liền tháp uốn cong ven bến. Hiện có nhà kho tạm. Dựng theo phối cảnh tổng thể khu đô thị; số tầng và chiều cao là ước tính.",
+   "tam": [
+    1546,
+    86
+   ],
+   "cao": 84,
+   "khoi": [],
+   "goc": [
+    360,
+    0.45,
+    2.8
+   ],
+   "nhan": "Mai Chí Thọ đông · phối cảnh"
   }
  ]
 }

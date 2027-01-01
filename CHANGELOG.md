@@ -1,5 +1,15 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.207.0 · 01/01/2027 · Khu đô thị Sala: Bắc Sala, tháp đôi văn phòng, bệnh viện, dọc Mai Chí Thọ
+
+- **Tú giao làm tiếp gói thứ hai của phương án A:** các khối chưa xây còn lại của Sala, theo hai phối cảnh toàn khu.
+- **Bắc Sala:** lô cạnh Sadora, tháp đôi văn phòng, lô cạnh Sarene, hai lô phía đông, tổ hợp bệnh viện.
+- **Dọc Mai Chí Thọ:** ba khối đế có vườn và giếng trời trên mái, bảy tháp phía trên, một quảng trường.
+- Vị trí khớp riêng từng lô theo ranh lô trên ảnh vệ tinh. Mọi chiều cao và số tầng là ước tính.
+- Tám nhãn mới đều ghi "Theo phối cảnh · chưa xây".
+- Chưa dựng cung thiếu nhi: phối cảnh đặt ở góc đang có nhà hát trên sa bàn.
+- Giữ nguyên chọn căn, bài viết, giao diện.
+
 ## 2.206.0 · 01/01/2027 · Khu đô thị Sala: cụm bến du thuyền theo phối cảnh
 
 - **Tú chọn phương án A:** dựng các khối chưa triển khai của Sala làm hai gói, bến du thuyền trước.

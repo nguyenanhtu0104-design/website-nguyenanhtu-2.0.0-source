@@ -108,3 +108,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.206.0 Bến du thuyền Sala
 `sala_ben.py` (gọi từ `thu_thiem.py ben`, cụm `tt-ben`): `W(x,y)` đổi điểm ảnh phối cảnh nhìn thẳng (`sala-dai-quang-minh/01`, 1942 x 1293) ra tọa độ thật bằng phép khớp affine, sai số khoảng 6 m; dùng lại được cho các khối còn lại của Sala. `nhan4` ép lô nhà vào đúng bốn góc lô trên ảnh vệ tinh. Chiều cao ước tính: tháp cong 96 m, dãy căn hộ 42,4 m, nhà vỏ sò 22 m, tháp mũi bến 35 m.
+
+## 2.207.0 Bắc Sala, bệnh viện, dọc Mai Chí Thọ
+`sala_bac.py` (gọi từ `thu_thiem.py sbac|svien|smct`): lớp `Lo(A,B)` ép bốn góc lô trên phối cảnh nhìn thẳng (1942 x 1293) vào bốn góc lô trên ảnh vệ tinh ghép 0,5 m (gốc mercator 11880250, 1207450). `lo_bac` giữ bảy lô Bắc Sala, `mct` ba khối đế. Chiều cao giải từ góc máy phối cảnh đêm rồi nhân khoảng 0,72, suy từ Savila. Ước tính: tháp đôi 130 m, các lô cao tầng 84 đến 96 m, tháp bệnh viện 66 m, khối đế 24,7 m.
