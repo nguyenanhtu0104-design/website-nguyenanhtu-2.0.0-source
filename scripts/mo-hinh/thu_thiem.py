@@ -1,4 +1,4 @@
-"""Vung Thu Thiem, dot 2: The Metropole, Sala (Sarene, Savila, phan da co cu dan), Suro, The River, Metronas; Lotte 2A va Sun 2C minh hoa.
+"""Vung Thu Thiem, dot 2 (Metropole, Suro, River: xem metropole.py, suro_river.py): The Metropole, Sala (Sarene, Savila, phan da co cu dan), Suro, The River, Metronas; Lotte 2A va Sun 2C minh hoa.
 Mai nha do tren anh ve tinh z19 (goc o anh trong ANH), tru do nghieng NG. Sarene, Savila, The Opera, Metronas lay bao tu mat-bang.json cua sa ban.
 Cach dung: python3 thu_thiem.py <cum> tep.bin   |   python3 thu_thiem.py khoi   (khoi don gian cho du-an.json)"""
 from empire import *
@@ -42,47 +42,9 @@ GA=[[(747,122),(779,152),(725,216),(691,187)],[(785,171),(845,205),(838,226),(85
     [(613,330),(652,357),(600,427),(563,405)],[(663,372),(743,418),(724,455),(700,490),(640,455),(622,430),(645,400)],
     [(448,519),(490,540),(447,618),(406,595)],[(503,554),(552,580),(602,598),(598,618),(645,618),(640,640),(610,700),(470,625),(478,597),(497,585)]]
 HGA=5.5+11*3.6
-def met_a():
-    G=[g('metropole',V,HGA) for V in GA]; de=[g('metropole',V,14) for V in([(648,222),(688,172),(760,87),(928,225),(883,317),(858,325),(741,235),(725,216),(690,245)],[(606,322),(660,352),(765,425),(765,478),(700,497),(560,410)],[(440,512),(500,535),(667,632),(622,713),(470,640),(398,598)])]
-    thap_=[g('metropole',V,16) for V in([(768,283),(862,347),(825,420),(712,362)],[(645,467),(765,478),(697,593),(602,527)])]
-    ZC=9+22*3.5; cr=g('metropole',[(1018,377),(1045,395),(1190,510),(1175,535),(1160,560),(1130,598),(1108,575),(1055,515),(973,462),(959,436),(988,405)],ZC); cd=g('metropole',[(1012,315),(1060,335),(1207,480),(1203,522),(1130,602),(1090,565),(1050,520),(950,442),(985,395)],9); cp=g('metropole',[(905,440),(945,455),(915,500),(878,475)],8)
-    ZM=9+20*3.5; mt=g('metropole',[(923,577),(1062,651),(1015,753),(868,671)],ZM); md=g('metropole',[(918,556),(1100,628),(1030,765),(856,680)],9)
-    ZH=12+28*4; hm=g('metropole',[(765,731),(960,846),(897,934),(715,832)],ZH); hd=g('metropole',[(768,725),(992,800),(900,936),(712,834)],12)
-    M,T,S,rng=moi(*G,cr,mt,hm,seed=31); vl=M.vl; NAU=vl('nauMet','#4a4038'); AM=vl('kinhAm','#c9a36a',8); GOC=vl('damMet','#6b5a4a'); X=vl('kinhXanh','#5d86a6',8); TR=vl('trang','#e3e3df'); GX=vl('maiXanh','#3f8a63'); w=3.5
-    o_mat(M,'gK',w,3.6,T['KINH'],NAU,NAU,lam=3,LAM=GOC); o_mat(M,'gB',w,3.6,T['KINH'],NAU,TR,T['LAN']); o_mat(M,'gX',w,4.6,AM,NAU,T['SANG'],lam=2,LAM=T['SANG'])
-    o_mat(M,'cK',w,3.5,X,TR,TR); o_mat(M,'cB',w,3.5,X,TR,TR,T['LAN'],sau=1.4); o_mat(M,'cD',w,3.5,X,T['DAM'],T['DAM'],lam=2,LAM=GOC); o_mat(M,'tK',w,3.5,T['KINH'],NAU,GOC,lam=2,LAM=NAU); o_mat(M,'tB',w,3.5,T['KINH'],NAU,GOC,T['LAN'])
-    o_kinh(M,'hK',3.6,4,vl('kinhHM','#4d6b80',1),T['DAM'])
-    LOT=U(G+thap_)
-    for q in de: dat_de(M,q,3,4.6,'gX',T,T['SANG'],rng,26,LOT)
-    for P in G:
-        thap(M,P,5.5,11,3.6,lambda i,k,nk,f,nn,a:'gB' if (k+i)%3==1 and f>1 else 'gK',w,GX,TR,goc=NAU); q=P.buffer(-4,join_style=2); [S.khoi(t,HGA,HGA+2.6,T['XAM']) for t in ds(q)[:1]]; S.vach(P,0,5.5,AM)
-    for P in thap_: thap(M,P,0,5,3.6,lambda i,k,nk,f,nn,a:'gB' if k%2 else 'gK',w,None); mai_xanh(M,P,18,T,rng,12)
-    hbo=g('metropole',[(633,232),(655,250),(632,286),(529,436),(503,405)],5); S.khoi(orient(hbo.buffer(3,join_style=2)),0,4.6,NAU,T['DA']); ho(M,hbo,4.7,TR,T['NUOC']); dat_de(M,cd,2,4.5,'gX',T,TR,rng,30,cr); S.khoi(cp,0,8,AM,TR)
-    thap(M,cr,9,22,3.5,lambda i,k,nk,f,nn,a:'cD' if nk>5 and k==nk//2 else 'cB' if (k*2+i)%5 in(0,1,3) else 'cK',w,T['MAI'],TR,goc=TR); S.vach(cr,0,9,AM); dinh(M,orient(cr.buffer(-.4)),ZC,4,TR,3.2); tum(M,cr,ZC,T['XAM'])
-    for A,b,d,a in canh(cr,14):          # song kinh cheo dac trung
-        for t in(.22,.78): S.tu(*[(A[0]+math.cos(a)*(d*t+e)+math.sin(a)*.9,A[1]+math.sin(a)*(d*t+e)-math.cos(a)*.9,z) for e,z in((-1.6,9),(.2,9),(2.4,ZC+4),(.6,ZC+4))],T['LAN'])
-    dat_de(M,md,2,4.5,'gX',T,NAU,rng,20,mt); S.vach(mt,0,9,AM); thap(M,mt,9,20,3.5,lambda i,k,nk,f,nn,a:'tB' if k%4 in(1,2) else 'tK',w,T['MAI'],NAU,goc=GOC); tum(M,mt,ZM,T['XAM'],.4)
-    dat_de(M,hd,3,4,'gX',T,T['DAM'],rng,12,hm); thap(M,hm,12,28,4,lambda i,k,nk,f,nn,a:'hK',3.6,T['MAI'],T['DAM'],goc=T['XAM']); S.vach(hm,0,12,vl('kinhHM')); tum(M,hm,ZH,T['XAM'],.45,4)
-    tr=U(de+[cd,md,hd]+thap_+[hbo]).buffer(2)
-    for V in([(440,470),(760,70)],[(790,80),(960,220)],[(1010,290),(1220,460)],[(390,630),(630,740)],[(660,600),(900,330)],[(710,870),(880,970)]): viahe(M,LineString([px((ANH['metropole'][0]-417548)*256+x,(ANH['metropole'][1]-246360)*256+y) for x,y in V]),8,rng,tr)
-    rai_cay(M,g('metropole',[(690,250),(735,275),(700,330),(660,310)]),14,rng,(4,7),tranh=tr)
-    return M,dict(ga=G,cr=cr,mt=mt,hm=hm,z=(HGA,ZC,ZM,ZH))
+def met_a(): import metropole; return metropole.met_a()      # dung theo anh chup cong trinh va mat bang, xem metropole.py
 OPE=(10.7773994,106.7123817)
-def met_b():
-    b,h=bao('metropole-thu-thiem',OPE,'o'); T1=[P for P,t in b if t['den']>10]; de=[P for P,t in b if t['den']<=10]+[P for P,t in h]
-    na=g('metropole',[(632,944),(824,1050),(765,1153),(571,1047)],12); nd=g('metropole',[(626,915),(645,912),(835,1003),(847,1026),(794,1168),(765,1160),(556,1041)],12); sa=g('metropole',[(544,1168),(744,1244),(703,1341),(515,1256)],12); sd=g('metropole',[(523,1112),(559,1120),(550,1165),(753,1241),(715,1341),(688,1353),(482,1276),(468,1253)],12)
-    M,T,S,rng=moi(*T1,na,sa,seed=32); vl=M.vl; X=vl('kinhXanh','#5d86a6',8); TR=vl('trang','#e3e3df'); AM=vl('kinhAm','#c9a36a',8); DO=vl('dongMet','#94714f'); w=3.6
-    o_mat(M,'pK',w,3.4,X,TR,TR); o_mat(M,'pB',w,3.4,X,TR,TR,T['LAN'],sau=1.4); o_mat(M,'pX',w,4.7,AM,DO,T['SANG'],lam=2,LAM=DO); o_mat(M,'kK',w,3.7,X,DO,DO,lam=1,LAM=TR); o_mat(M,'kB',w,3.7,X,DO,TR,T['LAN'],sau=1.3)
-    CAO=U(T1)
-    D=U(de) if de else CAO.buffer(3)
-    dat_de(M,D,4,4.7,'pX',T,T['SANG'],rng,60,CAO); z=18.8
-    for P in T1: thap(M,P,z,20,3.4,lambda i,k,nk,f,nn,a:'pB' if (k+i*2)%4 in(1,2) else 'pK',w,T['MAI'],TR); dinh(M,orient(P.buffer(-.5)),z+68,3.6,TR,3.4); tum(M,P,z+68,T['XAM'])
-    hbo=g('metropole',[(222,845),(243,850),(247,880),(205,905),(160,1010),(140,1000)],19).difference(CAO.buffer(1)).intersection(D.buffer(8)); [ho(M,q,z+.1,TR,T['NUOC']) for q in ds(hbo)]
-    for t,d,n in((na,nd,28),(sa,sd,36)):   # Tú xác nhận 30/12/2026: khối phía nam 36 tầng
-        dat_de(M,d,3,4.7,'pX',T,DO,rng,24,t); P=orient(t.buffer(-3.5,join_style=2)); S.vach(P,0,14.1,AM); thap(M,P,14.1,n-3,3.7,lambda i,k,nk,f,nn,a:'kB' if k in(0,1,nk-1,nk-2) or k%5==2 else 'kK',w,T['MAI'],DO,goc=TR); zt=14.1+(n-3)*3.7; dinh(M,P,zt,5,DO,2.2); tum(M,P,zt,T['XAM'],.4,4)
-    tr=U([D,nd,sd]).buffer(2)
-    for q in(D.convex_hull,nd,sd): viahe(M,LineString(orient(q).buffer(5,join_style=2).exterior.coords),8,rng,tr)
-    return M,dict(op=T1,na=orient(na.buffer(-3.5,join_style=2)),sa=orient(sa.buffer(-3.5,join_style=2)),z=(z+68,14.1+25*3.7,14.1+33*3.7))
+def met_b(): import metropole; return metropole.met_b()
 # ---------------------------------------------------------------- Sala: Sarene, Savila, Sadora
 def _c(ten,x,y): return px((ANH[ten][0]-417548)*256+x,(ANH[ten][1]-246360)*256+y)
 def nguoc(X,Y): return round(NEO[0]+(Y-270)/MLAT,7),round(NEO[1]+(X-480)/MLON,7)
@@ -117,31 +79,8 @@ def sala_dong(): import sala_cu; return sala_cu.sala_dong()      # Thiso, Thisof
 # ---------------------------------------------------------------- Suro, The River
 def hudson_khoi(): return [orient(Polygon(q)) for q in json.load(open(os.path.dirname(os.path.abspath(__file__))+'/bao-thu-thiem.json'))['hudson_khoi']]
 def bao_mb(*k): d=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/bao-thu-thiem.json')); return [orient(Polygon(d[t])) for t in k]
-def suro():
-    f=lambda V,z:g('suro',V,z,2.2,(400,350)); T1,T2=bao_mb('t1','t2')
-    LT=[f(V,h) for V,h in(([(735,160),(765,150),(915,455),(885,475)],14),([(900,505),(935,485),(1015,650),(985,670)],14),([(250,735),(300,700),(450,985),(385,1020)],18),([(465,905),(610,835),(625,885),(485,970)],14))]; BL=[f(V,9) for V in([(395,265),(435,250),(450,280),(410,295)],[(500,210),(540,195),(555,225),(515,240)],[(575,195),(615,175),(635,220),(590,235)])]
-    M,T,S,rng=moi(T1,T2,*LT,seed=37); vl=M.vl; X=vl('kinhXanh','#6b8797',8); TR=vl('trang','#e8e5de'); BE=vl('beSuro','#cbbfae'); AM=vl('kinhAm','#c9a36a',8); w=3.4
-    o_mat(M,'zK',w,3.35,X,BE,TR,lam=1,LAM=TR); o_mat(M,'zB',w,3.35,X,BE,TR,T['LAN'],sau=1.3); o_mat(M,'zX',w,3.5,AM,BE,TR,T['LAN'],sau=1); L=M.p('zT'); a=w/2; L.tu((-a,0,0),(a,0,0),(a,0,3.35),(-a,0,3.35),TR); L.tu((-a,-.02,1.6),(a,-.02,1.6),(a,-.02,1.68),(-a,-.02,1.68),BE)
-    for P,n in((T1,25),(T2,32)):
-        thap(M,P,0,n,3.35,lambda i,k,nk,f,nn,a:'zT' if nk>=4 and (20<a<110 or 200<a<290) and k in(0,nk-1) else 'zB' if (k+i)%3 else 'zK',w,T['SAN'],TR); z=n*3.35; dinh(M,orient(P.buffer(-.5)),z,3.4,TR,3.4); [S.khoi(q,z,z+3,TR) for q in ds(P.buffer(-7))[:1]]
-    for P,n in zip(LT,(4,4,5,4)): thap(M,P,0,n,3.5,lambda i,k,nk,f,nn,a:'zX',4,TR if n==4 else T['CO'],TR)
-    for P in BL: S.khoi(orient(P),0,8,BE,TR)
-    lo=f([(330,330),(720,150),(770,140),(1030,670),(990,705),(700,950),(480,1010),(380,1040),(130,590),(150,470)],0); D=U([T1,T2]+LT+BL); v=lo.difference(D.buffer(1)); S.phang(v,.06,T['DA']); q=v.buffer(-3); S.phang(q.difference(q.buffer(-7)),.12,T['CO']); hbo=f([(480,540),(500,530),(545,600),(520,720),(450,710),(465,640)],2); ho(M,hbo,.2,TR,T['NUOC']); rai_cay(M,q,110,rng,(3,7.5),tranh=U([D,hbo]).buffer(2),ten=('cay','cay2','dua','buiCay')); viahe(M,LineString(lo.buffer(4).exterior.coords),8,rng,D.buffer(2)); return M,dict(t1=T1,t2=T2,lt=LT,z=(25*3.35,32*3.35,14))
-def river():
-    f=lambda V,z:g('river2',V,z,1.7,(450,430)); SE=bao_mb('seine')
-    HT=bao_mb('thames','hudson')
-    M,T,S,rng=moi(*SE,*HT,seed=38); vl=M.vl; XA=vl('xamRiver','#54585c'); DN=vl('datNung','#8f5038'); TR=vl('trang','#d9d8d4'); AM=vl('kinhAm','#c9a36a',8); GO=vl('go3','#b08a66',7); w=3.4
-    o_mat(M,'rB',w,3.45,T['KINH'],XA,TR,T['LAN'],sau=1.4); o_mat(M,'rK',w,3.45,T['KINH'],XA,XA,lam=2,LAM=XA); L=M.p('rD'); a=w/2; L.tu((-a,0,0),(a,0,0),(a,0,3.45),(-a,0,3.45),DN); L.tu((-a,-.03,3.2),(a,-.03,3.2),(a,-.03,3.45),(-a,-.03,3.45),XA)
-    for P,n in((SE[0],12),(HT[0],18),(HT[1],18)):
-        thap(M,P,0,n,3.45,lambda i,k,nk,f,nn,a:'rD' if nk>=5 and k in(0,nk-1) or nk==1 else 'rB' if (k+i)%3 else 'rK',w,TR if n==12 else T['SAN'],XA); z=n*3.45; [S.khoi(q,z,z+3,XA) for q in ds(P.buffer(-6))[:1]]
-        r=orient(P.minimum_rotated_rectangle); e=max(canh(r),key=lambda t:t[2]); c=r.centroid; wr=r.area/e[2]
-        for sg in(-1,1):          # hai canh mai che lam kim loai o hai dau
-            for t in(-1,1):
-                X_=c.x+math.cos(e[3])*sg*e[2]*.33-math.sin(e[3])*t*wr*.17; Y_=c.y+math.sin(e[3])*sg*e[2]*.33+math.cos(e[3])*t*wr*.17
-                if P.buffer(-3).contains(Point(X_,Y_)): S.hop(X_,Y_,z,e[2]*.13,wr*.2,3,XA,e[3]); S.hop(X_,Y_,z+3,e[2]*.19,wr*.29,.4,XA,e[3],day=True)
-    hbo=f([(585,445),(640,425),(745,660),(705,685)],1); D=U(SE+HT); ch=D.convex_hull.buffer(3); v=ch.difference(D.buffer(.8)); S.phang(v,.06,T['DA']); q=v.buffer(-2.5).difference(hbo.buffer(4)); S.phang(q.difference(q.buffer(-6)),.12,T['CO']); ho(M,orient(hbo),.2,T['SANG'],T['NUOC'])
-    for V,h in(([(705,710),(770,680),(825,770),(750,810)],5.5),([(480,370),(570,335),(595,385),(540,440)],6.5)): P=orient(f(V,h).difference(D.buffer(.5))); S.vach(P.buffer(-1),0,h-.5,AM); S.phang(P,h-.5,GO); S.vach(P,h-.5,h,XA); S.phang(P,h,GO)
-    rai_cay(M,q,90,rng,(3.5,8),tranh=D.buffer(2),ten=('dua','cay','cay2','buiCay')); viahe(M,LineString(ch.buffer(5).exterior.coords),8,rng,D.buffer(2)); return M,dict(se=SE,ht=HT,z=(12*3.45,18*3.45))
+def suro(): import suro_river; return suro_river.suro()      # dung lai 01/01/2027, xem suro_river.py
+def river(): import suro_river; return suro_river.river()
 # ---------------------------------------------------------------- Metronas, Lotte 2A, Sun 2C (minh hoa tru The Orbis)
 MTN=(10.7853225,106.7409896)
 def metronas(): import metronas_moi; return metronas_moi.metronas()      # The Orbis theo mat bang, khu tay theo mat bang tong the va phoi canh

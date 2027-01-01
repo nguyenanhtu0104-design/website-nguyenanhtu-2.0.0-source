@@ -95,3 +95,7 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.202.0 Green Paradise đợt 2
 `green_paradise_2.py` (được `green_paradise.py` nạp): nền `gp-vw`, `gp-vt`, `gp-tt`, `gp-dao`, `gp-mui` (ảnh + đường nét); `gp-t0`…`t5` nhà Vịnh Tiên (`KT` là màu từng mẫu, `loMau: haven-bay`); `gp-m0`…`m17` khối nhà minh họa; `gp-vui`, `gp-golf`, `gp-kst`, `gp-ttam`, `gp-vmec`, `gp-qtl`, `gp-ritz`, `gp-ic`. Mốc đọc trên bản A0 ở `moc-a0.json`, lớp nền ở `lop-*.npz`, dãy nhà minh họa ở `nha-minh-hoa.json`. Thứ tự tính trong `buoc/`: loA, loD, ocr, ocr2, ma, chot (lô có mã); lop2, lop3, lop4 (lớp nền); nha, moc, cau, son2, son.
+
+## 2.203.0 The Metropole, The River, Suro
+`metropole.py meta|metb`: Galleria, Crest, Mett, Hallmark; The Opera, OpusK. Chân nhà vẫn lấy từ `GA`, `OPE` trong `thu_thiem.py`. `OB` là mặt bằng tháp Opera (trục x từ đầu sông, trục y từ mặt ngoài vào sân, đơn vị điểm ảnh bản vẽ), `OL` là ban công tam giác từng căn. `ZCR, ZMT, ZHM` là chiều cao Crest, Mett, Hallmark.
+`suro_river.py suro|river`: đường bao từng nhóm tầng Suro đọc từ `tang/suro.json`. Không đổi chiều cao tầng (3,35 và 3,45 m) vì chọn căn dùng chung. Hàm `vt` đổi điểm ảnh vệ tinh Esri ra hệ sa bàn.

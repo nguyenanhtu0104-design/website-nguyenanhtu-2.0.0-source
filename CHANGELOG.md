@@ -1,5 +1,15 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.203.0 · 01/01/2027 · Dựng lại The Metropole, The River, Suro trong vùng Thủ Thiêm
+
+- **Tú chọn phương án A:** dựng lại kỹ, hai gói. Gói này là Thủ Thiêm; gói sau là Old Money.
+- **The Metropole, đủ sáu phân khu:** The Opera dựng theo mặt bằng tầng 6 đến 22, có ban công tam giác xoay chiều, cánh kính xiên, tầng loft và penthouse giật cấp, hồ bơi tầng 5. Galleria có khối trước dải nâu chạy vòng góc, khối sau sống trắng, mái xanh. Crest, Mett, Hallmark theo ảnh chụp công trình. OpusK theo phối cảnh.
+- **Chiều cao đo lại từ ảnh chụp có cả ba tháp:** Crest 86 thành 93 m, Mett 79 thành 95 m, Hallmark 124 thành 120 m. OpusK bắc 107 thành 118 m theo tỷ lệ phối cảnh. Đều là ước tính.
+- **The River:** đầu hồi ốp nâu gốm, kính tối, sàn trắng như công trình đã xong; thêm khối đế 5 tầng của Hudson có vườn trên mái.
+- **Suro:** tháp T2 giật cấp ở tầng 21, 22 đúng mặt bằng, mái đua cong, dải tường kem, khối thương mại thấp tầng.
+- Bốn cụm nhẹ hơn bản cũ 26 đến 45% (số tam giác), nên điện thoại hiện đủ cả The Metropole cùng lúc.
+- Giữ nguyên chọn căn, cao độ tầng, số liệu, bài viết, giao diện.
+
 ## 2.202.0 · 31/12/2026 · Vinhomes Green Paradise đợt 2: Vịnh Tiên, VinWonders, sân golf, khách sạn, hai đảo
 
 - **Vịnh Tiên (The Haven Bay):** tách lại lô từ mặt bằng khu A mới cập nhật do Tú gửi: 3.161 lô (trước 2.775), 2.866 lô có mã (trước 1.834). Nhà dựng theo bốn kiểu trong phối cảnh mẫu: cổ điển có mái, cổ điển không mái, tân cổ điển, Nhật Bản. 188 mã suy theo thứ tự dãy, có ghi trên thẻ lô. Sửa hai nhóm mã sai: TĐ47 thành VT47, VT141 thành VT41.
