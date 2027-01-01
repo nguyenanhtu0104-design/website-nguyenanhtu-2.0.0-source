@@ -1,5 +1,13 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.208.0 · 01/01/2027 · Khu đô thị Sala: sửa Bắc Sala theo sa bàn thật
+
+- **Tú báo lô cạnh Sarene sai, gửi chín ảnh sa bàn tại nhà mẫu, chọn phương án B:** sửa cả khu theo sa bàn.
+- **Lô cạnh Sarene dựng lại:** bốn tháp trên khối đế ba tầng, bố cục gần như đối xứng với Sarene, tháp phía bắc uốn cong. Bản trước dựng sai thành hai khối màu be và bốn nhà thấp.
+- **Sarene:** mặt đứng khung xanh đen, góc bo, vách be giữa tháp, mũ nan đứng. Vị trí tháp, số tầng, chọn căn giữ nguyên.
+- **Bệnh viện:** bốn tháp trên hai khối đế, thay cho hai tháp. Các lô cao tầng chuyển sang kính xanh; tháp văn phòng bo góc; thêm vườn mái.
+- Số tầng, chiều cao và vị trí từng tháp ngoài Sarene là ước tính.
+
 ## 2.207.0 · 01/01/2027 · Khu đô thị Sala: Bắc Sala, tháp đôi văn phòng, bệnh viện, dọc Mai Chí Thọ
 
 - **Tú giao làm tiếp gói thứ hai của phương án A:** các khối chưa xây còn lại của Sala, theo hai phối cảnh toàn khu.

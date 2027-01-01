@@ -111,3 +111,6 @@ Vùng khác đang dùng khung `nam-mekong/showroom.js`: thêm khóa mới theo t
 
 ## 2.207.0 Bắc Sala, bệnh viện, dọc Mai Chí Thọ
 `sala_bac.py` (gọi từ `thu_thiem.py sbac|svien|smct`): lớp `Lo(A,B)` ép bốn góc lô trên phối cảnh nhìn thẳng (1942 x 1293) vào bốn góc lô trên ảnh vệ tinh ghép 0,5 m (gốc mercator 11880250, 1207450). `lo_bac` giữ bảy lô Bắc Sala, `mct` ba khối đế. Chiều cao giải từ góc máy phối cảnh đêm rồi nhân khoảng 0,72, suy từ Savila. Ước tính: tháp đôi 130 m, các lô cao tầng 84 đến 96 m, tháp bệnh viện 66 m, khối đế 24,7 m.
+
+## 2.208.0 Sala theo sa bàn thật
+`sala_moi.sarene(doi)`: `doi=True` dựng lô cạnh Sarene (`thu_thiem.py sarene2`), `_guong` đối xứng qua tim đường, `_thap_cong` uốn tháp bắc. Mặt đứng Sarene dùng chung: `sK`, `sk`, `sC` khung xanh đen, `sG` vách be. `sala_bac.py`: bỏ lô F cũ, kiểu `N` kính khung xanh đen, kiểu `Y` tháp bệnh viện. Ước tính: số tầng lô cạnh Sarene lấy bằng Sarene, độ dịch trục 4,8 m để vừa ranh lô.

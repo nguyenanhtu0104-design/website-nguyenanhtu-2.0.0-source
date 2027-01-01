@@ -276,6 +276,7 @@ AI luôn phải: lấy bản mới nhất từ GitHub trước khi làm; chỉ �
 - [ ] `update-*.zip` chỉ chứa file đã đổi, không chứa `dist/`
 
 ## 14. Nhật ký thay đổi nguyên tắc
+- 2027-01-01 — **2.208.0** Khu Sala: phối cảnh và sa bàn thật khác nhau thì theo sa bàn thật Tú chụp. Lô cạnh Sarene là bản đối xứng của Sarene qua đường giữa hai lô (`sala_moi.sarene(True)`, cụm `tt-sarene2`); sửa mặt đứng Sarene thì chạy lại cả hai cụm.
 - 2027-01-01 — **2.207.0** Dựng nốt các khối chưa xây của Sala theo phối cảnh. Phối cảnh vẽ lệch thực địa tới khoảng 20 m ở Bắc Sala, nên mỗi lô phải ép riêng bốn góc vào ranh lô trên ảnh vệ tinh, không dùng một phép khớp chung. Cụm `tt-sbac`, `tt-svien`, `tt-smct`, `scripts/mo-hinh/sala_bac.py`.
 - 2027-01-01 — **2.206.0** Khối chưa xây của Sala được dựng theo phối cảnh (Tú chọn), luôn kèm nhãn "Theo phối cảnh · chưa xây"; hai dãy xây thô vẫn giữ màu bê tông. Chiều cao giải từ góc máy phối cảnh phải quy đổi theo một công trình đã biết cao độ (ở đây là Savila 42,4 m). Cụm `tt-ben`, `scripts/mo-hinh/sala_ben.py`.
 - 2027-01-01 — **2.205.0** Khu Sala dựng đúng hiện trạng (Tú chọn phương án A): khu xây thô giữ màu bê tông, lô trống để nguyên. Dãy nhà phố đo trên ảnh vệ tinh đã xoay theo trục phố, tính cả sân thượng sau. Phần bổ sung ở `scripts/mo-hinh/sala_them.py`, cụm `tt-vas`, `tt-sunave`. The Sun Avenue là dự án Novaland, không thuộc quy định bỏ chữ "Sun".

@@ -151,24 +151,45 @@ def savila():
 GSR=27.9; ZP=12.7; HE=7.4; HS=3.5; Z5S=ZP+HE; Z25=Z5S+20*HS; ZM_=Z25+5
 KHE=dict(a=((385,1082),[(302,1220,322,1306),(443,1220,460,1306),(443,1115,460,1168),(158,1067,248,1081),(150,947,248,966),(264,947,364,966)]),b=((385.5,398),[(246,176,266,262),(443,176,460,262),(443,270,460,369),(158,360,246,378),(150,505,250,525),(264,505,364,525)]),
     c=((1015.5,488),[(905,443,1000,462),(1030,443,1128,462),(905,520,1000,537),(1030,520,1128,537)]),d=((1015.5,998),[(905,947,1000,966),(1030,947,1128,966),(905,1024,1000,1040),(1030,1024,1128,1040)]))
-def sarene():
-    B=[bao('sarene',NSR,k) for k in 'abcd']; Th=[b[0][0] for b,_ in B]; hops=[(P,t) for _,h in B for P,t in h]; j=json.load(open(f'{GOC}/assets/tools/sarene-sa-ban/mat-bang.json')); c=ll(*NSR); fw=lambda x,y:(c[0]+x-480,c[1]-(y-270))
+def _guong():
+    """lo canh Sarene doi xung qua duong o giua hai lo (sa ban that Tu gui 01/01/2027). Truc di qua tim duong tren anh ve tinh"""
+    import sala_ben; o=sala_ben.mer(11880250+979*.5,1207450-1078*.5); a=math.radians(GSR+90); n=(-math.sin(a),math.cos(a))
+    def G(x,y): d=(x-o[0])*n[0]+(y-o[1])*n[1]; return x-2*d*n[0],y-2*d*n[1]
+    return G
+def _bo(P,r=1.7):
+    q=P.buffer(-r,join_style=2).buffer(r,quad_segs=2); q=max(q.geoms,key=lambda v:v.area) if hasattr(q,'geoms') else q; return orient(q.simplify(.05))
+def _thap_cong(P):
+    """thap bac cua lo doi xung: canh chu L uon thanh cung, mep ngoai day ra phia duong vong"""
+    a=math.radians(GSR); ux,uy=math.cos(a),math.sin(a); uv=[(x*ux+y*uy,-x*uy+y*ux) for x,y in P.exterior.coords]; u0,u1=min(u for u,_ in uv),max(u for u,_ in uv); v0,v1=min(v for _,v in uv),max(v for _,v in uv); w=17.2; R=34; T_=v1+13
+    L=[(u0+2,T_-w/2)]+[(u1-w/2-R+R*math.sin(t),T_-w/2-R+R*math.cos(t)) for t in np.linspace(0,math.pi/2,13)]+[(u1-w/2,v0)]
+    return orient(LineString([(u*ux-v*uy,u*uy+v*ux) for u,v in L]).buffer(w/2,cap_style=2,join_style=1,quad_segs=8))
+def sarene(doi=False):
+    B=[bao('sarene',NSR,k) for k in 'abcd']; Th=[b[0][0] for b,_ in B]; hops=[(P,t) for _,h in B for P,t in h]; j=json.load(open(f'{GOC}/assets/tools/sarene-sa-ban/mat-bang.json')); c=ll(*NSR); fw=lambda x,y:(c[0]+x-480,c[1]-(y-270)); G=_guong() if doi else (lambda x,y:(x,y)); gp=lambda P:orient(Polygon([G(x,y) for x,y in P.exterior.coords]))
     import sala_cu; SD=sala_cu.sd_bao()
-    M,T,S,rng=moi(*Th,*SD,seed=33); vl=M.vl; X=vl('kinhSR','#3f6f93',8); X2=vl('kinhSR2','#6f9ab4',8); TR=vl('trangSR','#e8e6df'); AM=vl('kinhAm','#e2b46c',8); DO=vl('dongSR','#8a5f3e'); NEP=vl('nepSR','#2f3a42'); LC=vl('lanCanSR','#54707e',1); XA=vl('xanhDung','#7f9a3c',6); NAU=vl('nauSR','#4a3a30'); DA_=vl('daSR','#d9d1c2'); w=3.3
+    f_goc=khop  # khop chay tren toa do goc, guong ap sau
+    if doi: Th=[gp(P) for P in Th]; hops=[(gp(P),t_) for P,t_ in hops]; Th[1]=_thap_cong(Th[1]); SD=[]
+    Th=[_bo(P) if not(doi and i_==1) else _bo(P,1.2) for i_,P in enumerate(Th)]
+    M,T,S,rng=moi(*Th,*SD,seed=33); vl=M.vl; X=vl('kinhSR','#4f7690',8); X2=vl('kinhSR2','#86a9ba',8); TR=vl('kemSR','#ddd2bd'); NV=vl('xanhDenSR','#26364a'); BE=vl('beVachSR','#cdb994'); LAM=vl('lanCanLam','#5f9db5',8); AM=vl('kinhAm','#e2b46c',8); DO=vl('dongSR','#8a5f3e'); NEP=vl('nepSR','#222d3a'); LC=vl('lanCanSR','#54707e',1); XA=vl('xanhDung','#7f9a3c',6); NAU=vl('nauSR','#4a3a30'); DA_=vl('daSR','#d9d1c2'); w=3.3
     # khung ban ve tien ich tang 4 (anh 06): truc theo hai khoi de E2, E1
-    hc,hd=fw(498.59,222.68),fw(529.69,283.04); f=khop((2193,712),((hc[0]+hd[0])/2,(hc[1]+hd[1])/2),.1030,GSR); R=lambda *V:orient(Polygon([f(*p) for p in V]).buffer(0)); RC=lambda x0,y0,x1,y1:R((x0,y0),(x1,y0),(x1,y1),(x0,y1)); lat_=lambda V:[(x,1409-y) for x,y in V][::-1]
+    hc,hd=fw(498.59,222.68),fw(529.69,283.04); f=khop((2193,712),((hc[0]+hd[0])/2,(hc[1]+hd[1])/2),.1030,GSR); f0_=f; f=lambda x,y:G(*f0_(x,y)); R=lambda *V:orient(Polygon([f(*p) for p in V]).buffer(0)); RC=lambda x0,y0,x1,y1:R((x0,y0),(x1,y0),(x1,y1),(x0,y1)); lat_=lambda V:[(x,1409-y) for x,y in V][::-1]
     # --- o mat dung
-    for ten,m_ in(('sK',X),('sk',X2)):
-        L=M.p(ten); a=w/2; L.tu((-a,0,0),(a,0,0),(a,0,HS),(-a,0,HS),m_,.95); L.hop(-a,-.03,0,.09,.16,HS,NEP); pass
-    L=M.p('sL'); L.tu((-a,1.3,0),(a,1.3,0),(a,1.3,HS),(-a,1.3,HS),X,.6); [L.hop(x,.6,0,.16,1.4,HS,DA_) for x in(-a+.08,a-.08)]; L.tu((-a,-.75,.1),(a,-.75,.1),(a,-.75,1.2),(-a,-.75,1.2),LC); L.hop(0,-.75,1.18,w,.06,.06,NEP)
-    L=M.p('sG'); L.tu((-a,0,0),(a,0,0),(a,0,HS),(-a,0,HS),XA); L.hop(0,-.9,.1,w,.05,1.1,LC); L.hop(0,-.4,.1,w*.9,.5,.7,XA)
-    L=M.p('sS'); L.tu((-a,0,0),(a,0,0),(a,0,HS),(-a,0,HS),DA_)
-    L=M.p('sP'); L.tu((-a,0,0),(a,0,0),(a,0,5),(-a,0,5),X,.95); L.hop(-a,-.03,0,.1,.18,5,NEP); L.hop(0,-.03,3.4,w,.1,.08,NEP)
-    HT=ZP/3; WD=6.6; a=WD/2; L=M.p('sD'); L.tu((-a,.5,0),(a,.5,0),(a,.5,HT),(-a,.5,HT),AM,.9); L.hop(0,.15,HT-.4,WD,.9,.4,DA_); L.hop(-a,.1,0,.5,1.0,HT,DA_); [L.hop(x,.42,0,.06,.12,HT-.4,NAU) for x in(-1.65,0,1.65)]; L.hop(0,.4,HT*.68,WD,.1,.07,NAU); a=w/2
-    N_=M.p('sN'); N_.hop(0,0,0,.16,.75,5.2,TR)
+    a=w/2
+    def tr_(L,x0,x1,y,z0,z1,m): L.tu((x0,y,z0),(x1,y,z0),(x1,y,z1),(x0,y,z1),m)                      # mat truoc
+    def ben(L,x0,x1,y,z0,z1,m): L.tu((x0,0,z0),(x0,y,z0),(x0,y,z1),(x0,0,z1),m); L.tu((x1,y,z0),(x1,0,z0),(x1,0,z1),(x1,y,z1),m)
+    def dai_(L,z0=-.42,z1=.5,sau=0): tr_(L,-a,a,-.3,z0,z1,NV); L.tu((-a,-.3,z1),(a,-.3,z1),(a,sau,z1),(-a,sau,z1),NV)      # dai san xanh den lien tuc
+    for ten,m_ in(('sK',X),('sk',X2),('sC',X2)):
+        L=M.p(ten); L.tu((-a,0,.45),(a,0,.45),(a,0,HS-.4),(-a,0,HS-.4),m_,.95); dai_(L)
+        if ten=='sK': tr_(L,-a,-a+1.1,-.28,.5,HS-.4,NV); L.tu((-a+1.1,-.28,.5),(-a+1.1,0,.5),(-a+1.1,0,HS-.4),(-a+1.1,-.28,HS-.4),NV)
+        elif ten=='sk': tr_(L,-a-.05,-a+.05,-.07,.5,HS-.4,NEP); tr_(L,a-.94,a-.86,-.07,.5,HS-.4,NEP)
+    L=M.p('sL'); dai_(L,sau=1.3); L.tu((-a,1.3,.45),(a,1.3,.45),(a,1.3,HS-.4),(-a,1.3,HS-.4),X2,.7); L.tu((-a,-.2,.5),(-a,1.3,.5),(-a,1.3,HS-.4),(-a,-.2,HS-.4),NV); L.tu((a,1.3,.5),(a,-.2,.5),(a,-.2,HS-.4),(a,1.3,HS-.4),NV); L.tu((-a,-.3,.5),(a,-.3,.5),(a,-.3,1.5),(-a,-.3,1.5),LAM)
+    L=M.p('sG'); tr_(L,-a,a,-.1,0,HS,BE); tr_(L,-a*.66,-a*.24,-.2,.06,HS*.6,DA_); tr_(L,a*.3,a*.7,-.2,HS*.45,HS*.96,DA_)
+    L=M.p('sS'); L.tu((-a,0,0),(a,0,0),(a,0,HS),(-a,0,HS),NV)
+    L=M.p('sP'); L.tu((-a,0,0),(a,0,0),(a,0,5),(-a,0,5),X,.95); dai_(L); tr_(L,-a,a,-.3,4.3,5,NV); tr_(L,-a-.05,-a+.05,-.07,.5,4.3,NEP)
+    HT=ZP/3; WD=6.6; a=WD/2; L=M.p('sD'); L.tu((-a,.5,0),(a,.5,0),(a,.5,HT),(-a,.5,HT),AM,.9); L.hop(0,.15,HT-.4,WD,.9,.4,DA_); L.hop(-a,.1,0,.5,1.0,HT,DA_); [L.tu((x-.05,.4,0),(x+.05,.4,0),(x+.05,.4,HT-.4),(x-.05,.4,HT-.4),NAU) for x in(-1.65,0,1.65)]; L.hop(0,.4,HT*.68,WD,.1,.07,NAU); a=w/2
+    N_=M.p('sN'); N_.hop(0,0,0,.16,.6,5.2,NV)
     # --- bon thap
     for key,P in zip('abcd',Th):
-        (cx,cy),ks=KHE[key]; tam=fw(*j[key]['mb'][0]['khung']['tam']); s_=.1078 if key in'ab' else .110; loc=khop((cx,cy),tam,s_,GSR); khe=U([orient(Polygon([loc(a_,b_),loc(c_,b_),loc(c_,d_),loc(a_,d_)])).buffer(0) for a_,b_,c_,d_ in ks])
+        (cx,cy),ks=KHE[key]; tam=fw(*j[key]['mb'][0]['khung']['tam']); s_=.1078 if key in'ab' else .110; loc0=khop((cx,cy),tam,s_,GSR); loc=(lambda x_,y_,q_=loc0:G(*q_(x_,y_))); khe=U([orient(Polygon([loc(a_,b_),loc(c_,b_),loc(c_,d_),loc(a_,d_)])).buffer(0) for a_,b_,c_,d_ in ks])
         khe=khe.intersection(P.buffer(1).difference(P.buffer(-2.0))); Pw=P.difference(khe.buffer(.02)); Pw=orient(max(Pw.geoms,key=lambda q:q.area) if hasattr(Pw,'geoms') else Pw); loi=orient(P.buffer(-1.9,join_style=2)) if P.buffer(-1.9,join_style=2).geom_type=='Polygon' else Pw
         def mat(z,n,H,chon):
             for A,b,d,a_ in canh(Pw,.5):
@@ -180,16 +201,16 @@ def sarene():
                         if ten: M.dat(ten,x,y,z+q*H,a_,(d/nk/w,1,1))
         def ch(dk,d,k,nk,q):
             if dk<.35: return 'sG'
-            if d<.95: return 'sS'
+            if d<2.1: return 'sC'
             if dk<3.6 and d>5: return 'sL'
-            if nk>=5 and k==nk//2 and dk>5: return 'sL'
-            return 'sk' if (k*5+q*3)%11==0 else 'sK'
+            if nk>=6 and k%6 in(3,4) and dk>5 and k<nk-1: return 'sL'
+            return 'sK' if k%3==0 or k==nk-1 else 'sk'
         mat(Z5S,20,HS,ch); mat(Z25,1,5,lambda dk,d,k,nk,q:'sG' if dk<.35 else 'sP')
         # san vuon ra lien tuc, bo goc
         ten='sSan'+key; L=M.p(ten); o=P.centroid; Q=orient(P.buffer(.95,quad_segs=3).simplify(.04)); Q=Q.difference(khe.buffer(.05).difference(P.buffer(-1.1))); Q=[orient(affinity.translate(q,-o.x,-o.y)) for q in ds(Q)]; vao=affinity.translate(orient(P.buffer(-1.6,join_style=2)),-o.x,-o.y)
         for q in Q: v=q.difference(vao); L.vach(q,-.42,.1,TR); L.phang(v,.1,TR); L.phang(v,-.42,TR,.6)
-        for q in range(21): M.dat(ten,o.x,o.y,Z5S+q*HS,0)
-        M.dat(ten,o.x,o.y,ZM_,0); S.phang(P.buffer(.9),Z5S-.42,TR,.6); S.phang(P,ZM_+.12,T['MAI'])
+        for z_ in(Z5S,ZM_): M.dat(ten,o.x,o.y,z_,0)
+        S.phang(P.buffer(.9),Z5S-.42,TR,.6); S.phang(P,ZM_+.12,T['MAI'])
         # vuong mien nan dung, tach o khe xanh, bang ten
         cr=P.buffer(-.1).difference(khe.buffer(.6))
         for l in(lambda q:getattr(q,'geoms',None) or [q])(LineString(P.buffer(-.1).exterior.coords).difference(khe.buffer(.5) if key in'ab' else Polygon())):
@@ -197,14 +218,16 @@ def sarene():
             for x,y,a_ in dem_deu(l,.85): M.dat('sN',x,y,ZM_+.1,a_)
             for z,h in((5.1,.55),(.1,.5)): bd=orient(l.buffer(.5,cap_style=2,join_style=2)) if l.buffer(.5,cap_style=2,join_style=2).geom_type=='Polygon' else None; (S.khoi(bd,ZM_+z,ZM_+z+h,TR),S.phang(bd,ZM_+z,TR,.6)) if bd is not None else None
         for A,b,d,a_ in canh(P,12):
-            if math.cos(a_-rad(GSR))>.9 or math.cos(a_-rad(GSR+90))>.9 and key in'cd':
+            if math.cos(a_-rad(GSR))>.9 or math.cos(a_-rad(GSR+(-90 if doi else 90)))>.9 and key in'cd':
                 t=.32 if d>25 else .5; S.hop(A[0]+(b[0]-A[0])*t+math.sin(a_)*.25,A[1]+(b[1]-A[1])*t-math.cos(a_)*.25,ZM_+1.1,min(9,d*.4),.5,3.4,NAU,a_)
+        vm=P.buffer(-1.6).difference(P.buffer(-4.6)); S.phang(vm,ZM_+.2,T['CO']); rai_cay(M,vm,34,rng,(1.4,3.6),ZM_+.1,ten=('buiCay','cay','cay2'))
         k_=orient(P.buffer(-6.5,join_style=2)); [S.khoi(q,ZM_,ZM_+3.6,DA_,T['MAI']) for q in ds(k_)]
         # tang tien ich 4: loi kinh lui vao, cot
         [S.vach(q,ZP,Z5S-.4,AM,.8) for q in ds(P.buffer(-3.6,join_style=2))]; [S.vach(q,ZP,Z5S-.4,DA_,.7) for q in ds(P.buffer(-7,join_style=2))]
         for x,y,a_ in dem_deu(LineString(P.buffer(-1.0,join_style=2).exterior.coords),7.6): S.ong([(x,y,ZP),(x,y,Z5S-.4)],.55,DA_,8)
     # --- khoi de 3 tang; hai doan noi chi co tu tang 2
     AB=R((1317,200),(1350,160),(1460,158),(1535,150),(1880,112),(1918,135),(1918,408),(1590,408),(1590,1032),(1918,1032),(1918,1322),(1317,1322)); E2=R((2052,112),(2335,108),(2335,655),(2052,655)); E1=R((2052,787),(2335,787),(2335,1262),(2300,1300),(2052,1300))
+    if doi: AB=U([AB,Th[1].buffer(7,quad_segs=6)]); AB=orient(em(AB.buffer(2).buffer(-2),2))
     AB=U([AB]+[P.buffer(.9) for P in Th[:2]]); E2=U([E2,Th[2].buffer(.9)]); E1=U([E1,Th[3].buffer(.9)]); DE=[orient(em(q,.8)) for q in(AB,E2,E1)]
     noi=U([P.buffer(.4,join_style=2) for P,t in hops if t[5]==2]); noi=noi.buffer(3,cap_style=3,join_style=2).intersection(DE[0]).intersection(U([P.buffer(1.5,join_style=2) for P,t in hops if t[5]==2]))
     for D in DE:
@@ -227,18 +250,22 @@ def sarene():
     for x,y,r in((1398,348,38),(1398,1112,38),(2255,335,45),(2280,1080,34)): S.phang(tron_(x,y,r),ZP+.11,vl('xamTron','#77756f'))
     cam=U([H_.buffer(1)]+[R(*V) for V in TV]+[P.buffer(-1.5) for P in Th])
     for D in DE:
-        g_=D.buffer(-.5).difference(D.buffer(-3.4)).difference(cam); [S.phang(q,ZP+.14,T['CO']) for q in ds(g_)]; rai_cay(M,g_,int(g_.area/9),rng,(2.2,4.6),ZP,ten=('cay','buiCay','cay2','dua'))
+        g_=D.buffer(-.5).difference(D.buffer(-3.4)).difference(cam); [S.phang(q,ZP+.14,T['CO']) for q in ds(g_)]; rai_cay(M,g_,int(g_.area/9),rng,(2.2,4.6),ZP,ten=('cay','buiCay','cay2','cay'))
     for x,y in((1400,618),(1400,648),(1400,780),(2150,238),(2175,240),(2150,1172),(2175,1170),(1818,210),(1818,240),(1818,1190),(1818,1225)): M.dat('du',*f(x,y),ZP+.1,0,1,int(rng.integers(0,4)))
-    # --- Central Pavilion: ba tang giat cap, mai go quanh gieng troi
-    for (a_,b_,c_,d_),z0,z1 in(((1712,560,1912,856),0,4.6),((1733,590,1893,832),4.6,9.0),((1764,625,1866,797),9.0,13.2)):
-        q=RC(a_,b_,c_,d_); S.vach(q,z0,z1-.5,AM); v=orient(q.buffer(1.2 if z0<9 else 2.4,join_style=2)); S.phang(v,z1-.5,DO,.7); S.vach(v,z1-.5,z1,DO); S.phang(v,z1,T['DA'] if z0<9 else vl('goMaiSR','#8f623c',7))
-        for x,y,aa in dem_deu(LineString(q.buffer(.2,join_style=2).exterior.coords),3.6): S.hop(x,y,z0,.25,.35,z1-z0-.5,NAU,aa)
-        if z0<9: g_=v.difference(v.buffer(-1.3)); S.phang(g_,z1+.1,T['CO']); rai_cay(M,g_,34,rng,(1,2.4),z1,ten=('buiCay','cay'))
-    S.phang(RC(1782,650,1848,772),13.3,T['DA']); S.khoi(RC(1800,675,1830,748),13.3,14,TR,X)
+    if not doi:
+        # --- Central Pavilion: ba tang giat cap, mai go quanh gieng troi
+        for (a_,b_,c_,d_),z0,z1 in(((1712,560,1912,856),0,4.6),((1733,590,1893,832),4.6,9.0),((1764,625,1866,797),9.0,13.2)):
+            q=RC(a_,b_,c_,d_); S.vach(q,z0,z1-.5,AM); v=orient(q.buffer(1.2 if z0<9 else 2.4,join_style=2)); S.phang(v,z1-.5,DO,.7); S.vach(v,z1-.5,z1,DO); S.phang(v,z1,T['DA'] if z0<9 else vl('goMaiSR','#8f623c',7))
+            for x,y,aa in dem_deu(LineString(q.buffer(.2,join_style=2).exterior.coords),3.6): S.hop(x,y,z0,.25,.35,z1-z0-.5,NAU,aa)
+            if z0<9: g_=v.difference(v.buffer(-1.3)); S.phang(g_,z1+.1,T['CO']); rai_cay(M,g_,34,rng,(1,2.4),z1,ten=('buiCay','cay'))
+        S.phang(RC(1782,650,1848,772),13.3,T['DA']); S.khoi(RC(1800,675,1830,748),13.3,14,TR,X)
     # --- mat dat: via he, cay
     NG_=orient(U(DE).convex_hull.buffer(9)); pv=RC(1700,492,1923,925); S.phang(NG_.difference(U(DE).buffer(-1)),.05,vl('latVia','#b9b0a2',4))
     dg=[RC(1940,60,2030,1370),RC(1590,415,1700,500),RC(1610,940,1935,1025),RC(1600,420,1690,1030),RC(2030,668,2360,775)]; S.phang(U(dg).intersection(NG_).difference(U(DE)).difference(pv),.1,vl('latLoi','#8f8a83',4)); S.phang(pv.difference(RC(1712,560,1912,856)),.14,T['CO']); rai_cay(M,pv.difference(RC(1705,552,1920,864)),26,rng,(3,6),.1)
     viahe(M,LineString(NG_.buffer(-2.2).exterior.coords),7.5,rng,U(DE).buffer(2)); viahe(M,LineString(NG_.buffer(-6.4).exterior.coords),9,rng,U(DE).buffer(1.8))
     # --- Sadora (da co cu dan)
-    sala_cu.sadora(M,T,S,rng,NSD)
+    if doi:
+        import sala_ben; lo_=orient(Polygon([sala_ben.mer(11880250+x*.5,1207450-y*.5) for x,y in((950,948),(1010,902),(1100,864),(1168,882),(1228,938),(1252,1000),(1290,1128),(1284,1146),(1086,1237),(1070,1228))])).buffer(-3).buffer(3)
+        v=lo_.difference(NG_.buffer(.1)); S.phang(v,.04,T['CO']); rai_cay(M,v,40,rng,(3,6.5),.05)
+    if not doi: sala_cu.sadora(M,T,S,rng,NSD)
     return M,dict(sr=Th,sd=SD,z=(ZM_,))

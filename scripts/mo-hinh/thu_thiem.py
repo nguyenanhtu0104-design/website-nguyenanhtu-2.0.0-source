@@ -115,10 +115,11 @@ def sun():
 def vas(): import sala_them; return sala_them.them()      # truong Viet Uc, hai dai nha xay tho
 def sunave(): import sala_them; return sala_them.sun_ave()      # khoi don gian
 def ben(): import sala_ben; return sala_ben.ben()      # ben du thuyen, theo phoi canh, chua xay
-def sbac(): import sala_bac; return sala_bac.bac('ABCF')  # Bac Sala, theo phoi canh, chua xay
+def sarene2(): import sala_moi; return sala_moi.sarene(True)   # lo canh Sarene, doi xung, theo sa ban that
+def sbac(): import sala_bac; return sala_bac.bac('ABC')  # Bac Sala, theo phoi canh, chua xay
 def svien(): import sala_bac; return sala_bac.bac('DGV')   # Bac Sala phia dong va to hop benh vien
 def smct(): import sala_bac; return sala_bac.mct()      # ba khoi de doc Mai Chi Tho, theo phoi canh
-CUM=dict(meta=met_a,metb=met_b,sarene=sarene,savila=savila,salat=sala_tay,salad=sala_dong,suro=suro,river=river,metronas=metronas,ga=ga,lotte=lotte,sun=sun,vas=vas,sunave=sunave,ben=ben,sbac=sbac,svien=svien,smct=smct)
+CUM=dict(meta=met_a,metb=met_b,sarene=sarene,savila=savila,salat=sala_tay,salad=sala_dong,suro=suro,river=river,metronas=metronas,ga=ga,lotte=lotte,sun=sun,vas=vas,sunave=sunave,ben=ben,sarene2=sarene2,sbac=sbac,svien=svien,smct=smct)
 def khoi_():
     r=lambda v:round(v,2); out={}; tam={}
     def hop(P,O,z0,z1): q=orient(P.minimum_rotated_rectangle); c=q.centroid; e=max(canh(q),key=lambda t:t[2]); return [r(c.x-O[0]),r(c.y-O[1]),r(e[2]),r(q.area/e[2]),r(math.degrees(e[3])),z0,r(z1)]
