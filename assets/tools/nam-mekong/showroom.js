@@ -1692,6 +1692,49 @@ const banVeNMK = {
   "mb/g2-29.webp": "ig2-29.webp",
   "mb/g2-30.webp": "ig2-30.webp"
 };
+// Đường bao sàn trong khung bản vẽ quy về 400 × 400. Giữ sảnh, thang,
+// hành lang và ban công. Không dùng màu trắng để suy ra độ trong suốt.
+function catSanNMK(ctx, d, w, h) {
+  const key = d.anh.slice(3,-5), n = parseInt(key.slice(3),10);
+  let path;
+  if (key.startsWith('g1-')) {
+    const left = 'L121 341 H128 V400 H58 V394 H5';
+    const regular = 'M5 34 L16 20 H373 L392 39 V213 L362 237 H341 V228 H314 V249 H270 V186 H278 V141 H273 V136 H120 V141 H121';
+    if(n===3 || n===5){
+      const side = n===5 ? 'M20 44 L30 32 H376 L396 49 V218 L373 239 H347 V228 H334 V246 H284 V139 H188 V132 H135 V139 H135' :
+       'M12 39 L29 20 H376 L397 43 V219 L370 241 H344 V231 H336 V246 H284 V139 H188 V132 H135 V139 H135';
+      path=side+' V342 H142 V400 H72 V393 H23 V381 H12 V81 H20 V80 H12 Z';
+    } else if(n===21) path='M5 32 L17 20 H382 L396 36 V213 L368 237 H341 V225 H333 V243 H280 V140 H275 V130 H120 V140 H121 V346 H134 V384 H128 V400 H59 V395 H5 Z';
+    else if(n<24) path=regular+left+' Z';
+    else if(n<=26) {
+      const tip={24:'V214 L361 237 H338 V205 H329 V248 H270 V185 H277',25:'V186 H366 V229 H273 V185 H279',26:'V197 H329 V212 H277'}[n];
+      path='M5 34 L16 20 H373 L392 39 '+tip+' V141 H272 V135 H120 V141 H121'+left+' Z';
+    } else if(n===30) path='M19 14 L29 3 H319 V55 H221 V117 H140 V122 H140 V342 H152 V383 H145 V400 H72 V394 H19 Z';
+    else {
+      const roof={27:'H374 L391 38 V72 H341 V127 H310 V106 H295 V122 H274 V130',28:'H364 V72 H322 V103 H284 V107 H274 V130',29:'H344 V98 H287 V106 H253 V122 H240 V130'}[n];
+      path='M5 34 L16 20 '+roof+' H120 V141 H121'+left+' Z';
+    }
+  } else {
+    const right=' V381 H332 V392 H258 V371 H250 V320 H260 V155';
+    const core=' H255 V148 H139 V155 H132';
+    if(n===3) path='M3 19 L16 4 H380 L397 20 V351 H382 V381 H328 V392 H251 V371 H244 V320 H256 V153 H248 V147 H135 V154 H129 V213 H119 V219 H135 V301 H89 V293 H71 V283 H16 L3 271 Z';
+    else if(n===21) path='M5 18 L17 3 H380 L389 18 V381 H331 V393 H253 V372 H247 V320 H260 V156 H255 V149 H139 V155 H132 V215 H120 V220 H132 V296 H74 V286 H16 L5 274 Z';
+    else if(n<=26) {
+      const tip=n<24?' V215 H121 V221 H141 V303 H91 V296 H74 V286 H17 L5 274':
+        {24:' V221 H140 V303 H76 V245 H62 V284 H17 L5 274',25:' V221 H140 V278 H39 V221 H5',26:' V238 H73 V224 H5'}[n];
+      path='M5 18 L17 3 H377 L389 18'+right+core+tip+' Z';
+    } else {
+      const start={27:'M5 73 V20 L18 8 H120 V14',28:'M52 78 V14',29:'M85 78 V14',30:'M132 78 V14'}[n];
+      const end={27:' H255 V151 H139 V157 H131 V120 H79 V87 H5',28:' H255 V151 H139 V157 H127 V108 H73 V87 H52',29:' H255 V151 H179 V158 H166 V108 H85',30:' H255 V151 H221 V159 H221 V87 H132'}[n];
+      path=start+' H377 L389 27'+right+end+' Z';
+    }
+  }
+  const outline=new Path2D(path);
+  ctx.scale(w/400,h/400);
+  ctx.clip(outline);
+  ctx.setTransform(1,0,0,1,0,0);
+}
+
 function veBanGocNMK(x, im, khung, w, h) {
   const [left, top, right, bottom] = khung, r = im.naturalWidth / 2000;
   x.drawImage(im, left*r, top*r, (right-left)*r, (bottom-top)*r, 0, 0, w, h);
@@ -1734,6 +1777,7 @@ function veNhanMB() {
   const d = mbDung(); if (!d || !mbTex.img || !mbTex.anh) return;
   const k = 2, cv = document.createElement('canvas'); cv.width = d.rong * k; cv.height = d.cao * k;
   const x = cv.getContext('2d');  
+  if (mbTex.khungGoc) catSanNMK(x, d, cv.width, cv.height);
   if (mbTex.khungGoc) veBanGocNMK(x, mbTex.img, mbTex.khungGoc, cv.width, cv.height);
   else x.drawImage(mbTex.img, 0, 0, cv.width, cv.height);
   x.lineJoin = 'round';

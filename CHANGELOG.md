@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.208.2 · 02/01/2027 · Nam Mekong Grand Plaza
+
+- Cắt nền ngoài đường bao sàn 3D G1 và G2, giữ sảnh và lõi thang.
+
 ## 2.208.1 · 02/01/2027 · Nam Mekong Grand Plaza
 
 - Sa bàn G1/G2 dùng 24 bản vẽ đầy đủ từ bảng tính, giữ lõi thang và hành lang. Giữ tọa độ chọn căn.
