@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## Nội dung · 02/01/2027
+
+- Nam Mekong Grand Plaza — văn bản 48248/SXD-PTĐT, biểu đồ chính sách căn hộ 31/12, bảng tính và sa bàn G1/G2.
+
 ## 2.208.0 · 01/01/2027 · Khu đô thị Sala: sửa Bắc Sala theo sa bàn thật
 
 - **Tú báo lô cạnh Sarene sai, gửi chín ảnh sa bàn tại nhà mẫu, chọn phương án B:** sửa cả khu theo sa bàn.
