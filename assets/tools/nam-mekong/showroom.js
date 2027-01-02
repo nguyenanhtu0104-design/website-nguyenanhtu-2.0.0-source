@@ -1742,7 +1742,7 @@ function veBanGocNMK(x, im, khung, w, h) {
 function napAnhMB(d) {
   if (mbTex.khu === d.anh || !gl) return;
   mbTex.khu = d.anh;
-  const goc = banVeNMK[d.anh], khung = goc && MB[state.mb.khu].khung;
+  const goc = !DA && !VUNG && banVeNMK[d.anh], khung = goc && MB[state.mb.khu].khung;
   const im = new Image();
   im.onload = () => {
     if (mbTex.khu !== d.anh) return;
@@ -1773,13 +1773,41 @@ function napAnhMB(d) {
   im.src = goc ? '../nam-mekong-bang-tinh/' + goc : d.anh;
 }
 // Ảnh dán lên mặt cắt: mặt bằng thật của chủ đầu tư + viền và mã từng căn theo tầng đang xem.
+// Cắt theo hình học từng dự án. Màu trắng còn có thể là sảnh hoặc thang.
+function catNenSan(x, d, k, ma) {
+  const file = d.anh.split('?')[0];
+  if (ma === 'metropole-thu-thiem' && file === 'mb/o-2.webp') {
+    // The Opera: sân hở ở tầng 2. Tầng 1 giữ nguyên sân cảnh quan và đường vào.
+    const p = new Path2D();
+    p.rect(0,0,480,400);
+    p.addPath(new Path2D('M232 400 L220 298 L173 304 L176 271 L187 270 L187 236 L157 158 L157 150 L165 143 L199 132 L246 121 L258 120 L278 127 L329 129 L339 135 L339 153 L322 222 L329 255 L337 256 L345 288 L295 288 L295 400 Z'));
+    x.scale(x.canvas.width/480,x.canvas.height/400);
+    x.clip(p,'evenodd'); x.setTransform(1,0,0,1,0,0);
+  }
+  if (ma === 'gladia-by-the-waters' && d.can.length) {
+    // Chỉ phủ các lô đã số hóa, để lộ đường và cảnh quan của sa bàn.
+    const lots = new Path2D();
+    for (const {poly} of d.can) {
+      const area=poly.reduce((a,[u,v],i)=>{const [r,s]=poly[(i+1)%poly.length];return a+u*s-r*v;},0);
+      const ring=area<0 ? poly.slice().reverse() : poly;
+      ring.forEach(([u,v],i)=>i ? lots.lineTo(u*k,v*k) : lots.moveTo(u*k,v*k));
+      lots.closePath();
+    }
+    x.clip(lots);
+  }
+}
 function veNhanMB() {
   const d = mbDung(); if (!d || !mbTex.img || !mbTex.anh) return;
   const k = 2, cv = document.createElement('canvas'); cv.width = d.rong * k; cv.height = d.cao * k;
   const x = cv.getContext('2d');  
   if (mbTex.khungGoc) catSanNMK(x, d, cv.width, cv.height);
   if (mbTex.khungGoc) veBanGocNMK(x, mbTex.img, mbTex.khungGoc, cv.width, cv.height);
-  else x.drawImage(mbTex.img, 0, 0, cv.width, cv.height);
+  else {
+    catNenSan(x,d,k,DA?.ma);
+    x.drawImage(mbTex.img, 0, 0, cv.width, cv.height);
+  }
+  // Nhãn và nét tô không được tạo thêm nền ngoài biên sàn.
+  x.globalCompositeOperation = 'source-atop';
   x.lineJoin = 'round';
   for (const c of d.can) {
     x.beginPath(); c.poly.forEach(([px, py], j) => j ? x.lineTo(px * k, py * k) : x.moveTo(px * k, py * k)); x.closePath();
@@ -3256,10 +3284,10 @@ function vtDungTex(g) {
   const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const x = cv.getContext('2d');
   x.drawImage(im, 0, 0, cw, ch);
   const mk = document.createElement('canvas'); mk.width = cw; mk.height = ch; const m = mk.getContext('2d');
-  m.fillStyle = m.strokeStyle = '#000'; m.lineWidth = 16 * k; m.lineJoin = 'round';
+  m.fillStyle = m.strokeStyle = '#000'; m.lineWidth = 2 * k; m.lineJoin = 'round';
   for (const p of Object.values(g.vien)) { m.beginPath(); p.forEach(([a, b], i) => i ? m.lineTo(a * k, b * k) : m.moveTo(a * k, b * k)); m.closePath(); m.fill(); m.stroke(); }
   if (g.lo) { m.globalCompositeOperation = 'destination-out'; for (const p of g.lo) { m.beginPath(); p.forEach(([a, b], i) => i ? m.lineTo(a * k, b * k) : m.moveTo(a * k, b * k)); m.closePath(); m.fill(); } }
-  x.globalCompositeOperation = 'destination-in'; x.drawImage(mk, 0, 0); x.globalCompositeOperation = 'source-over';
+  x.globalCompositeOperation = 'destination-in'; x.drawImage(mk, 0, 0); x.globalCompositeOperation = 'source-atop';
   x.textAlign = 'center'; x.textBaseline = 'middle';
   for (const t in g.can) for (const n in g.can[t]) {
     const [xp, yp] = vtXY(g.can[t][n]), ma = vtMa(t, st.tang, n), px = xp / 100 * cw, py = yp / 100 * ch;

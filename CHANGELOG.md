@@ -1,5 +1,10 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.208.3 · 02/01/2027 · Đường bao mặt bằng sa bàn
+- Giữ độ trong suốt khi tô căn và ghi mã trong sa bàn dự án và vùng. Giảm viền ngoài của lớp tầng vùng.
+- Blanca City dùng bản gốc Beacon, Beachtro và đường bao từng khối. The Opera mở sân tầng 2. Gladia by The Waters dùng biên lô.
+- Chỉ áp dụng bộ hình cắt G1/G2 cho Nam Mekong.
+
 ## 2.208.2 · 02/01/2027 · Nam Mekong Grand Plaza
 
 - Cắt nền ngoài đường bao sàn 3D G1 và G2, giữ sảnh và lõi thang.

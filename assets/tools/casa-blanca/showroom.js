@@ -1326,6 +1326,7 @@ function napAnhMB(d) {
   mbTex.khu = d.anh;
   const im = new Image();
   im.onload = () => {
+    if (mbTex.khu !== d.anh) return;
     const tex = (src, nearest) => {
       const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -1348,13 +1349,31 @@ function napAnhMB(d) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     capNhatTrangThaiMB(); dirty = true;
   };
-  im.src = d.anh;
+  im.onerror = () => {
+    if (mbTex.khu !== d.anh) return;
+    im.onerror = null; im.src = d.anh;
+  };
+  im.src = d.nguon || d.anh;
 }
 // Ảnh dán lên mặt cắt: mặt bằng thật của chủ đầu tư + viền và mã từng căn theo tầng đang xem.
+// Gốc tọa độ là góc trên trái của khung số hóa. Giữ cả lõi thang và cầu nối.
+function veSanBlanca(x, im, d) {
+  const path = {
+    'beacon-8.webp':'M0 291 H15 V64 H81 V90 H92 V59 H157 V118 H151 V138 H157 V291 H273 V301 L341 306 L345 263 L458 274 V282 L537 291 V280 L643 290 V300 H668 V290 L774 280 V291 L852 282 V274 L966 263 L971 306 L1039 301 V291 H1153 V0 H1296 V81 H1286 V100 H1296 V291 H1311 V430 H1038 V380 L980 385 V398 L682 429 V420 H615 V429 L331 398 V385 L273 380 V430 H0 Z',
+    'beachtro-tc.webp':'M0 226 H19 V65 H86 V90 H98 V61 H163 V112 H153 V133 H163 V214 H146 V246 H169 V230 H296 V237 L367 244 L372 199 L496 210 V218 L577 227 V218 L691 230 V240 H719 V230 L833 218 V227 L917 218 V210 L1039 198 L1045 244 L1115 237 V230 H1193 V246 H1215 V214 H1199 V5 H1264 V51 H1276 V0 H1342 V226 H1361 V373 H1115 V322 L1053 328 V340 L750 373 V364 H679 V373 L357 340 V328 L296 322 V373 H0 Z'
+  }[d.nguon];
+  const {width:w,height:h}=x.canvas;
+  if (!path || im.naturalWidth < d.khung[2]) { x.drawImage(im,0,0,w,h); return; }
+  x.scale(w/d.rong,h/d.cao); x.clip(new Path2D(path));
+  x.setTransform(1,0,0,1,0,0);
+  x.drawImage(im,d.khung[0],d.khung[1],d.rong,d.cao,0,0,w,h);
+}
 function veNhanMB() {
   const d = mbDung(); if (!d || !mbTex.img || !mbTex.anh) return;
   const k = 2, cv = document.createElement('canvas'); cv.width = d.rong * k; cv.height = d.cao * k;
-  const x = cv.getContext('2d'); x.drawImage(mbTex.img, 0, 0, cv.width, cv.height);
+  const x = cv.getContext('2d'); veSanBlanca(x,mbTex.img,d);
+  // Nhãn và nét tô không được tạo thêm nền ngoài biên sàn.
+  x.globalCompositeOperation = 'source-atop';
   x.lineJoin = 'round';
   for (const c of d.can) {
     x.beginPath(); c.poly.forEach(([px, py], j) => j ? x.lineTo(px * k, py * k) : x.moveTo(px * k, py * k)); x.closePath();

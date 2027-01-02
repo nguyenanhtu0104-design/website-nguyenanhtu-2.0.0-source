@@ -116,6 +116,7 @@ window.createRegionUnits = function({getYaw=()=>0,state,gl,canvas,esc,daCua,moDu
     const ctx=cv.getContext('2d');
     ctx.scale(cv.width/g.rong,cv.height/g.cao);
     ctx.drawImage(image,0,0,g.rong,g.cao);
+    ctx.globalCompositeOperation='source-atop';
     for(const {so,poly} of g.shapes) {
       const on=selected?.can===so;
       ctx.beginPath();
