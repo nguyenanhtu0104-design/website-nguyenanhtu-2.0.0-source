@@ -279,32 +279,66 @@
         10.0
       ]
     ],
-    "price": "Căn D3-23 có 85 m² đất. Giá công bố ngày 20/10/2026 là 4,852 tỷ đồng, gồm VAT, chưa có phí bảo trì.",
-    "period": "2026-12-01",
+    "price": "D1-17 có 85 m² đất, giá công bố 5.150.985.000 đồng, đã gồm VAT. Phí bảo trì 50 triệu đồng tính riêng. Giá dưới đây chưa trừ ưu đãi.",
+    "period": "2026-12-26",
     "payments": [
       [
-        "D3-23 · Không vay",
+        "D1-17 · Chuẩn, giảm 3%",
         10,
         15,
         70,
         5
+      ],
+      [
+        "D1-17 · Nhanh, giảm 10%",
+        30,
+        0,
+        65,
+        5
+      ],
+      [
+        "D1-17 · Vay ngân hàng",
+        10,
+        15,
+        70,
+        5
+      ],
+      [
+        "C1-07 · Lịch đến 2027, giảm 5%",
+        10,
+        45,
+        40,
+        5
+      ],
+      [
+        "C1-07 · Lịch đến 2030",
+        10,
+        75,
+        10,
+        5
       ]
     ],
-    "mark": "Ba đợt 5% vào tháng 6/2027, 12/2027 và 6/2028. Dự kiến bàn giao tháng 12/2028. Các dòng khác có lịch riêng.",
+    "mark": "D1-17 dự kiến bàn giao tháng 12/2028. Nếu vay, trong 70% đến hạn khi bàn giao, khách trả 10% và ngân hàng giải ngân 60%. Gói An Cư 500 triệu đồng chỉ áp dụng khi đủ điều kiện và còn suất. Lịch C1-07 theo phiếu giá ngày 26/12/2026.",
     "scene": "salacia-villas-sa-ban/index.html",
     "stock": "salacia-villas-sa-ban",
     "jump": "ho-so-san-pham",
-    "stockDate": "2026-10-20",
+    "stockDate": "2026-12-26",
     "priceGroups": {
       "TV": "Town Villa",
       "DV": "Deluxe Villa",
       "GV": "Garden Villa"
     },
     "groupBy": "loai",
-    "note": "Sa bàn có 323 lô thuộc ba dòng đầu, trong đó 18 lô có giá. Mười căn Grand Villa còn thiếu mặt bằng.",
+    "note": "7 căn có phiếu giá gồm 3 Town, 2 Deluxe và 2 Garden. Sa bàn thể hiện 323 lô có mã và 10 Grand Villa minh họa. Cần xác nhận lại tình trạng từng căn.",
     "mode": "policy",
     "calculator": "salasia-phu-my",
-    "plan": true
+    "plan": true,
+    "paymentSteps": [
+      "Ký hợp đồng",
+      "Các đợt tiếp theo",
+      "Đợt cuối theo lịch",
+      "Nhận giấy chứng nhận"
+    ]
   },
   "altus-city": {
     "staticPlan": true,
