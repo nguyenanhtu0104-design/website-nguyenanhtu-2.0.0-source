@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.208.1 · 02/01/2027 · Nam Mekong Grand Plaza
+
+- Sa bàn G1/G2 dùng 24 bản vẽ đầy đủ từ bảng tính, giữ lõi thang và hành lang. Giữ tọa độ chọn căn.
+
 ## Nội dung · 02/01/2027
 
 - Nam Mekong Grand Plaza — văn bản 48248/SXD-PTĐT, biểu đồ chính sách căn hộ 31/12, bảng tính và sa bàn G1/G2.

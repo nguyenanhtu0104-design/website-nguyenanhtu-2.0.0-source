@@ -1664,11 +1664,46 @@ function moTangDe(t) {
   syncHash(); refreshStates(); render();
 }
 function dongTangDe() { state.de = null; fly({ ...T, tz: 0 }); dirty = true; syncHash(); render(); }
+// Bản vẽ đầy đủ dùng chung với bảng tính. Khung số hoá theo chiều rộng 2000.
+// Chỉ bỏ lề tờ bản vẽ, không dùng đường bao căn hộ để cắt sảnh và lõi thang.
+const banVeNMK = {
+  "mb/g1-3.webp": "i3.webp",
+  "mb/g1-3a.webp": "i3a.webp",
+  "mb/g1-5.webp": "i5.webp",
+  "mb/g1-6-22.webp": "ic.webp",
+  "mb/g1-7-23.webp": "il.webp",
+  "mb/g1-21.webp": "i21.webp",
+  "mb/g1-24.webp": "i24.webp",
+  "mb/g1-25.webp": "i25.webp",
+  "mb/g1-26.webp": "i26.webp",
+  "mb/g1-27.webp": "i27.webp",
+  "mb/g1-28.webp": "i28.webp",
+  "mb/g1-29.webp": "i29.webp",
+  "mb/g1-30.webp": "i30.webp",
+  "mb/g2-3-3a.webp": "ig2-3.webp",
+  "mb/g2-5-23.webp": "ig2-l.webp",
+  "mb/g2-6-22.webp": "ig2-c.webp",
+  "mb/g2-21.webp": "ig2-21.webp",
+  "mb/g2-24.webp": "ig2-24.webp",
+  "mb/g2-25.webp": "ig2-25.webp",
+  "mb/g2-26.webp": "ig2-26.webp",
+  "mb/g2-27.webp": "ig2-27.webp",
+  "mb/g2-28.webp": "ig2-28.webp",
+  "mb/g2-29.webp": "ig2-29.webp",
+  "mb/g2-30.webp": "ig2-30.webp"
+};
+function veBanGocNMK(x, im, khung, w, h) {
+  const [left, top, right, bottom] = khung, r = im.naturalWidth / 2000;
+  x.drawImage(im, left*r, top*r, (right-left)*r, (bottom-top)*r, 0, 0, w, h);
+}
 function napAnhMB(d) {
   if (mbTex.khu === d.anh || !gl) return;
   mbTex.khu = d.anh;
+  const goc = banVeNMK[d.anh], khung = goc && MB[state.mb.khu].khung;
   const im = new Image();
   im.onload = () => {
+    if (mbTex.khu !== d.anh) return;
+    mbTex.khungGoc = khung;
     const tex = (src, nearest) => {
       const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -1691,13 +1726,16 @@ function napAnhMB(d) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     capNhatTrangThaiMB(); dirty = true;
   };
-  im.src = d.anh;
+  im.onerror = () => { if (mbTex.khu === d.anh) mbTex.khu = null; };
+  im.src = goc ? '../nam-mekong-bang-tinh/' + goc : d.anh;
 }
 // Ảnh dán lên mặt cắt: mặt bằng thật của chủ đầu tư + viền và mã từng căn theo tầng đang xem.
 function veNhanMB() {
   const d = mbDung(); if (!d || !mbTex.img || !mbTex.anh) return;
   const k = 2, cv = document.createElement('canvas'); cv.width = d.rong * k; cv.height = d.cao * k;
-  const x = cv.getContext('2d'); x.drawImage(mbTex.img, 0, 0, cv.width, cv.height);
+  const x = cv.getContext('2d');  
+  if (mbTex.khungGoc) veBanGocNMK(x, mbTex.img, mbTex.khungGoc, cv.width, cv.height);
+  else x.drawImage(mbTex.img, 0, 0, cv.width, cv.height);
   x.lineJoin = 'round';
   for (const c of d.can) {
     x.beginPath(); c.poly.forEach(([px, py], j) => j ? x.lineTo(px * k, py * k) : x.moveTo(px * k, py * k)); x.closePath();
