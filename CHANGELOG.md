@@ -1,5 +1,9 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.208.4 · 02/01/2027 · Cắt nền theo ranh lô trên sa bàn
+- Elyse Island (B, C), Eco Retreat (5 nhóm nhà), LA Home (3 nhóm lô) dùng đường bao theo từng lô từ dữ liệu mặt bằng. Giữ nguyên tọa độ, mã và vùng chọn.
+- Giữ cách cắt của Gladia by The Waters. Không áp dụng ranh lô cho sàn chung cư.
+
 ## 2.208.3 · 02/01/2027 · Đường bao mặt bằng sa bàn
 - Giữ độ trong suốt khi tô căn và ghi mã trong sa bàn dự án và vùng. Giảm viền ngoài của lớp tầng vùng.
 - Blanca City dùng bản gốc Beacon, Beachtro và đường bao từng khối. The Opera mở sân tầng 2. Gladia by The Waters dùng biên lô.

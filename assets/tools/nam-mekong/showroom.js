@@ -1784,7 +1784,14 @@ function catNenSan(x, d, k, ma) {
     x.scale(x.canvas.width/480,x.canvas.height/400);
     x.clip(p,'evenodd'); x.setTransform(1,0,0,1,0,0);
   }
-  if (ma === 'gladia-by-the-waters' && d.can.length) {
+  // Chỉ phủ các nhóm lô có ranh đã kiểm tra, không áp dụng cho tầng căn hộ.
+  const sheets = {
+    'gladia-by-the-waters': ['gc','gd','ps'],
+    'elyse-island': ['b','c'],
+    'eco-retreat': ['nt','nd','nv','bp','bq'],
+    'la-home': ['dl','th','tm']
+  };
+  if (sheets[ma]?.some(code => file === 'mb/'+code+'.webp') && d.can.length) {
     // Chỉ phủ các lô đã số hóa, để lộ đường và cảnh quan của sa bàn.
     const lots = new Path2D();
     for (const {poly} of d.can) {
