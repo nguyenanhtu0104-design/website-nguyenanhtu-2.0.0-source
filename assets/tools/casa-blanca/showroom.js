@@ -51,7 +51,7 @@ const THAP_B = [
   { zone: 'b567', x: 321, y: 276, w: 13, h: 30, tang: 34, ten: 'B6', col: [.76, .3, .66] },
   { zone: 'b567', x: 321, y: 310, w: 13, h: 30, tang: 34, ten: 'B7', col: [.76, .3, .66] },
 ];
-const NHOM = { beachtro: 1, beacon: 2, B1: 3, B2: 3, B3: 3, B5: 4, B6: 4, B7: 4 };   // nhóm cắt tầng (iZ.z)
+const NHOM = { beachtro: 1, beacon: 2, B1: 3, B2: 4, B3: 5, B5: 6, B6: 7, B7: 8 };   // nhóm cắt tầng (iZ.z)
 const MAU_MAI = [.96, .95, .92];
 // Ô đèn: mỗi căn còn trống trong quỹ đại lý là một ô sáng trên mặt đứng, đúng tầng và đúng vị trí căn trên mặt bằng.
 // Chạm vào ô đèn: bóc tầng đó, mở mặt bằng và thẻ căn (PROJECT_RULES §16.2).
@@ -69,6 +69,51 @@ function oDenCan(k, bx0, by0, sx, sy) {
   }
   return out;
 }
+const SAN_BLANCA = {
+    'beacon-8.webp':'M0 291 H15 V64 H81 V90 H92 V59 H157 V118 H151 V138 H157 V291 H273 V301 L341 306 L345 263 L458 274 V282 L537 291 V280 L643 290 V300 H668 V290 L774 280 V291 L852 282 V274 L966 263 L971 306 L1039 301 V291 H1153 V0 H1296 V81 H1286 V100 H1296 V291 H1311 V430 H1038 V380 L980 385 V398 L682 429 V420 H615 V429 L331 398 V385 L273 380 V430 H0 Z',
+    'beachtro-tc.webp':'M0 226 H19 V65 H86 V90 H98 V61 H163 V112 H153 V133 H163 V214 H146 V246 H169 V230 H296 V237 L367 244 L372 199 L496 210 V218 L577 227 V218 L691 230 V240 H719 V230 L833 218 V227 L917 218 V210 L1039 198 L1045 244 L1115 237 V230 H1193 V246 H1215 V214 H1199 V5 H1264 V51 H1276 V0 H1342 V226 H1361 V373 H1115 V322 L1053 328 V340 L750 373 V364 H679 V373 L357 340 V328 L296 322 V373 H0 Z'
+  };
+
+// Dùng chung biên sàn cho mặt cắt và thân tháp. Giữ mã tháp theo lát
+// gần nhất của bản số hoá, kể cả ở lõi thang và các khe giữa căn.
+function latTheoSan(d){
+  const path=SAN_BLANCA[d.nguon];
+  if(!path)return d.lat;
+  const cv=document.createElement('canvas');
+  const w=cv.width=d.rong,h=cv.height=d.cao;
+  const ctx=cv.getContext('2d');
+  ctx.fill(new Path2D(path));
+  const px=ctx.getImageData(0,0,w,h).data, out=[];
+  const cuts=new Set([0,w]);
+  for(let i=1;i<w;i++){
+    for(let j=0;j<h;j++){
+      const p=(j*w+i)*4+3;
+      if((px[p]>=128)!==(px[p-4]>=128)){cuts.add(i);break;}
+    }
+  }
+  for(const [l,,r] of d.lat){cuts.add(Math.round(l*w));cuts.add(Math.round(r*w));}
+  const xs=[...cuts].sort((a,b)=>a-b);
+  for(let i=1;i<xs.length;i++){
+    const l=xs[i-1],r=xs[i],u=(l+r)/(2*w);
+    let start=-1;
+    for(let j=0;j<=h;j++){
+      if(j<h&&px[(j*w+l)*4+3]>=128){if(start<0)start=j;continue;}
+      if(start<0)continue;
+      let best=Infinity,id=0;
+      const v=(start+j)/(2*h);
+      for(const [x,y,X,Y,t] of d.lat){
+        const score=Math.max(0,x-u,u-X)**2+Math.max(0,y-v,v-Y)**2;
+        if(score<best){best=score;id=t;}
+      }
+      const prev=out[out.length-1];
+      if(prev&&prev[2]===l/w&&prev[1]===start/h&&prev[3]===j/h&&prev[4]===id)prev[2]=r/w;
+      else out.push([l/w,start/h,r/w,j/h,id]);
+      start=-1;
+    }
+  }
+  return out.length?out:d.lat;
+}
+
 function dungThap() {
   const t = [], zDe = donVi(SO_TANG_DE * CAO_DE);
   for (const k of KHOI) {
@@ -84,7 +129,7 @@ function dungThap() {
     if (mbk && mbk.lat && mbk.toa) {
       // Toà con đúng theo mặt bằng: mỗi lát mang chỉ số toà; cao đến tầng cuối của toà, trên cùng là mái khung trắng
       const sx = bx1 - bx0, sy = by1 - by0;
-      for (const [u0, v0, u1, v1, ti] of mbk.lat) {
+      for (const [u0, v0, u1, v1, ti] of latTheoSan(mbk)) {
         const o = mbk.toa[ti], tang = o.tangCuoi, hien = o.mai || tang, zt = donVi(caoM(tang));
         const lx = bx0 + u0 * sx, ly = by0 + v0 * sy, lw = (u1 - u0) * sx + .04, lh = (v1 - v0) * sy;
         t.push({ x: lx + lw / 2, y: ly + lh / 2, w: lw, h: lh, z0: zDe, z: zt, khoi: k.zone, toa: o.ten,
@@ -349,7 +394,7 @@ function zoneView(key, type = -1) {
   if (!t.length) return homeView();
   const x = t.reduce((s, o) => s + o.x, 0) / t.length, y = t.reduce((s, o) => s + o.y, 0) / t.length;
   const tall = key === 'beacon' || key === 'beachtro';
-  return { tx: x, ty: W(y), tz: 32, dist: tall ? 262 : 235, pitch: tall ? .31 : .46, yaw: T.yaw };
+  return { tx: x, ty: W(y), tz: 32, dist: tall ? 262 : 235, pitch: .31, yaw: tall ? T.yaw : key==="b123" ? -1.18 : 1.18 };
 }
 
 /* ---------- WebGL ---------- */
@@ -745,12 +790,117 @@ function casaTexture(){
 // Geometry generated from the viewer's current coordinates. All dimensions
 // added here are illustrative. Keep them out of picking and floor sections.
 const IVORY=[.98,.965,.91], PEARL=[.91,.95,.98], BRONZE=[.58,.39,.25], SLATE=[.25,.37,.45];
+// Minh hoạ sân trên đế trong khoảng lùi giữa hai cánh, không tham gia chọn căn.
+function sanDe(zone,put){
+  const base=TOWERS.find(t=>t.zone===zone&&!t.z0&&!t.can);
+  if(!base)return;
+  const {x,w,h,z}=base,y=W(base.y)+h*.245;
+  const paving=[.78,.74,.65],leaf=[.24,.42,.27];
+  put(x,y,z,w*.718,h*.49,.055,paving);
+  put(x,y,z+.058,w*.65,h*.31,.045,[.49,.61,.37]);
+  put(x,y,z+.104,w*.66,1.32,.035,IVORY);
+  for(const side of [-1,1]){
+    const yy=y+side*h*.101;
+    for(let i=-3;i<=3;i++){
+      const xx=x+i*w*.092;
+      put(xx,yy,z+.11,w*.078,h*.088,.28,IVORY);
+      put(xx,yy,z+.39,w*.074,h*.074,.24,leaf);
+      for(const sign of [-1,1]){
+        const cx=xx+sign*w*.021;
+        put(cx,yy,z+.6,.13,.13,.84,BRONZE);
+        put(cx,yy,z+1.24,1.15,1.15,.55,leaf,.38);
+        put(cx,yy,z+1.79,.83,.83,.32,[.39,.55,.28],.68);
+      }
+    }
+    const px=x+side*w*.274;
+    for(const a of [-1,1])for(const b of [-1,1])
+      put(px+a*2.5,y+b*.84,z+.12,.13,.13,1.53,BRONZE);
+    for(let j=-5;j<=5;j++)put(px+j*.5,y,z+1.65,.24,2.16,.11,IVORY);
+  }
+}
+// Phối cảnh Blanca 04/05. Hình bao trang trí độc lập với mã chọn và cao độ.
+function matDungB(t,beam,fine,fh){
+  const {x,w,h,z,z0}=t,y=W(t.y),park=t.zone==='b123'?-1:1;
+  const tall=t.khoi==='B1'||t.khoi==='B5';
+  const glass=[.32,.46,.59], metal=[.69,.76,.82], shadow=[.16,.23,.32];
+  const levels=Math.round((z-z0)/fh);
+  // Hai mặt dài hướng công viên và đường biên. Nhịp cong đổi hướng theo cụm.
+  for(const side of [-1,1]){
+    const front=side===park;
+    const point=i=>{
+      const v=i/10;
+      return [x+side*(w/2+.15+(front?1.12:.55)*Math.sin(Math.PI*v)),y+h*(v-.5)];
+    };
+    for(let i=0;i<10;i++){
+      const [a,b]=point(i),[c,d]=point(i+1);
+      const len=Math.hypot(c-a,d-b),angle=Math.atan2(d-b,c-a);
+      const strip=(put,height,depth,thick,color,offset=0)=>
+        put((a+c)/2+side*offset,(b+d)/2,height,len+.025,depth,thick,color,angle);
+      strip(beam,z-.18,1.28,.39,PEARL);
+      strip(beam,z+.21,.22,.58,glass);
+      strip(beam,z+.79,.51,.12,IVORY);
+      if(i%3===0)beam(a,b,z0,.69,.23,z-z0,IVORY);
+      fine((a+c)/2,(b+d)/2,z0,.22,.09,z-z0,metal);
+      for(let j=0;j<levels;j++){
+        const level=z0+j*fh;
+        strip(fine,level,front?1.64:1.19,j%8===0?.19:.105,j%8===0?IVORY:metal,-.16);
+        if(front)strip(fine,level+.42,.07,.075,SLATE,.61);
+      }
+    }
+    // Mái sảnh hướng công viên, trụ đỡ và bậc vào.
+    if(front){
+      const gate=x+side*(w/2+3);
+      beam(gate,y,z0*.61,3.9,h*.37,.23,IVORY);
+      beam(gate,y,z0*.61-.13,3.76,h*.36,.13,BRONZE);
+      for(let j=0;j<3;j++)beam(gate+side*(1.9-j*.34),y,.03,.42,h*.34,.09*(j+1),metal);
+      for(const sign of [-1,1])beam(gate+side*1.26,y+sign*h*.155,0,.23,.23,z0*.61,BRONZE);
+    }
+  }
+  // Đầu hồi cong với lõi kính tối và đường viền mái nâng dần.
+  for(const end of [-1,1]){
+    const yy=y+end*h/2;
+    for(const side of [-1,1]){
+      beam(x+side*w*.37,yy-end*1.3,0,.62,.86,z0,IVORY);
+      beam(x+side*w*.36,yy-end*5.1,0,.51,.74,z0,metal);
+    }
+    for(let i=0;i<12;i++){
+      const u=(i+.5)/12,dx=(u-.5)*w;
+      const bow=.32+.76*Math.sin(Math.PI*u);
+      const lip=.8+(tall?2.4:1.65)*Math.pow(2*u-1,2);
+      const cx=x+dx,cy=yy+end*bow;
+      const core=end===1&&i>=4&&i<=7;
+      if(core)beam(cx,cy,z0,w/12+.01,.38,z-z0,shadow);
+      beam(cx,cy,z-.14,w/12+.05,1.25,lip,core?shadow:glass);
+      beam(cx,cy,z+lip-.14,w/12+.05,1.36,.15,IVORY);
+      fine(cx-w/24,cy+end*.19,z0,.11,.28,z+lip-z0,core?metal:PEARL);
+      for(let j=0;j<levels;j+=core?10:1){
+        fine(cx,cy-end*.44,z0+j*fh,w/12+.03,1.64,j%10===0?.18:.1,metal);
+      }
+    }
+  }
+  // Écran kỹ thuật trên mái.
+  beam(x,y,z,w*.48,h*.62,1.15,shadow);
+  beam(x,y,z+1.15,w*.5,h*.64,.16,PEARL);
+  for(let j=-5;j<=5;j++)fine(x,y+j*h*.052,z+1.31,w*.46,.22,.19,metal);
+}
+
 function towerDetails(zone, beam, fine) {
   const parts=TOWERS.filter(t=>t.zone===zone && !t.can);
   const fh=donVi(CAO_TANG), high=zone==='beacon', wing=zone==='b123'||zone==='b567';
   for(const base of parts.filter(t=>!t.z0)){
     const {x,w,h,z}=base,y=W(base.y);
+    // Khung kính hai đầu đế và mái đón dọc sảnh.
+    for(const end of [-1,1]){
+      const xx=x+end*w/2;
+      beam(xx,y,z-.28,.94,h,.28,IVORY);
+      fine(xx,y,z*.48,.65,h,.17,BRONZE);
+      const n=Math.ceil(h/2.6);
+      for(let j=0;j<=n;j++)fine(xx,y+h*(j/n-.5),0,.48,.16,z-.28,IVORY);
+    }
+    const canopy=Math.min(15,w*.38);
+    beam(x,y-h/2-.88,z*.5,canopy,2.4,.19,IVORY);
     for(const side of [-1,1]){
+      fine(x+side*canopy*.43,y-h/2-1.76,0,.22,.22,z*.5,BRONZE);
       const yy=y+side*h/2;
       beam(x,yy,z-.28,w+.5,.92,.28,IVORY);
       fine(x,yy,z*.48,w+.2,.7,.17,BRONZE);
@@ -758,26 +908,8 @@ function towerDetails(zone, beam, fine) {
       for(let i=0;i<=bays;i++)fine(x-w/2+i*w/bays,yy,0,.24,.59,z-.28,IVORY);
     }
   }
-  // The B groups flank the promenade. Project only the outer edges of the
-  // curved ledges, leaving the measured building core in place.
   if(wing){
-    for(const t of parts.filter(t=>t.z0)){
-      for(const side of [-1,1]){
-        // Recessed supports below the outer ends of the wings.
-        for(const end of [-1,1]){
-          beam(t.x+side*t.w*.36,W(t.y)+end*t.h*.43,0,.55,.84,t.z0,IVORY);
-          fine(t.x+side*t.w*.36,W(t.y)+end*t.h*.33,0,.4,.52,t.z0,BRONZE);
-        }
-        const point=i=>[t.x+side*(t.w/2+.15+.73*Math.sin(i*Math.PI/8)),W(t.y)+t.h*(i/8-.5)];
-        for(let i=0;i<8;i++){
-          const [x,y]=point(i),[xx,yy]=point(i+1);
-          const edge=(put,z,h,col)=>put((x+xx)/2,(y+yy)/2,z,Math.hypot(xx-x,yy-y)+.04,1.92,h,col,Math.atan2(yy-y,xx-x));
-          edge(beam,t.z-.14,.78,PEARL);
-          for(let z=t.z0;z<t.z-.1;z+=fh)edge(fine,z,.11,[.74,.79,.8]);
-          if(i%2===0)beam(x,y,t.z0,1.9,.27,t.z-t.z0,IVORY);
-        }
-      }
-    }
+    for(const t of parts.filter(t=>t.z0)) matDungB(t,beam,fine,fh);
     return;
   }
   const paint=high?IVORY:PEARL, stone=high?[.76,.72,.67]:[.71,.78,.81];
@@ -788,6 +920,21 @@ function towerDetails(zone, beam, fine) {
     const left=Math.min(...slices.map(t=>t.x-t.w/2)),right=Math.max(...slices.map(t=>t.x+t.w/2));
     const width=right-left, mid=(left+right)*.5;
     const top=Math.max(...parts.filter(t=>t.toa===name).map(t=>t.z));
+    // Nhịp logia hai mặt bên cánh ngoài, chạy theo phần thân dài nhất.
+    const wingSlice=slices.reduce((a,b)=>a.h>b.h?a:b);
+    if(wingSlice.h>12){
+      const row=slices.filter(t=>t.h>wingSlice.h*.76);
+      const cy=W(wingSlice.y),len=wingSlice.h*.72;
+      for(const sign of [-1,1]){
+        const xx=sign*Math.max(...row.map(t=>sign*t.x+t.w/2));
+        for(let j=-2;j<=2;j++)beam(xx,cy+len*j/4,z0,.98,.18,z-z0,paint);
+        for(let zz=z0;zz<z-.2;zz+=fh){
+          fine(xx,cy,zz,.98,len,.105,stone);
+          fine(xx+sign*.45,cy,zz+.4,.07,len,.065,SLATE);
+        }
+        beam(xx,cy,z,1.12,len,.28,paint);
+      }
+    }
     // Follow each tower's own outline, including the two wings around the courtyard.
     for(const side of [-1,1]){
       const bays=high?8:10, step=width/bays;
@@ -798,12 +945,12 @@ function towerDetails(zone, beam, fine) {
         if(!row.length)continue;
         const y=side*Math.max(...row.map(t=>side*W(t.y)+t.h*.5));
         edge.push({x,y});
-        if(side===-1){
+        if(side===-1 || Math.abs(y-W(slices[0].y))<10){
           // Slightly bowed balconies. Skip breaks and leave lit unit faces open.
           const depth=(high?.46:.58)+.28*Math.sin((i+.5)*Math.PI/bays);
           for(let zz=z0;zz<z-.2;zz+=fh){
-            fine(x,y-.06,zz-.05,step+.025,depth*1.85,.105,stone);
-            if((i+(high?0:1))%3!==0)fine(x,y-depth*.94,zz+.38,step-.08,.064,.055,SLATE);
+            fine(x,y+side*.06,zz-.05,step+.025,depth*1.85,.105,stone);
+            if((i+(high?0:1))%3!==0)fine(x,y+side*depth*.94,zz+.38,step-.08,.064,.055,SLATE);
           }
         }
         const rib=i===0||i===bays-1||i%(high?2:3)===1;
@@ -846,6 +993,13 @@ function villaDetails(beam,tx,ty) {
     put(0,0,top-.14,w+.24,d+.24,.14,IVORY);
     for(const side of [-1,1]){
       const v=side*d/2, span=w*(u.t===0?.72:.86);
+      // Khung cửa và lam che nắng trên các tầng lầu Casa.
+      for(let floor=2;floor<TYPES[u.t].floors;floor++){
+        const level=floor*FLOOR_H;
+        put(0,v+side*.12,level-.09,span,.45,.09,IVORY);
+        for(const j of [-1,1])put(j*span*.47,v+side*.1,level,.09,.29,FLOOR_H-.09,IVORY);
+        put(0,v+side*.29,level+.38,span,.05,.06,BRONZE);
+      }
       put(0,v,FLOOR_H-.12,span,1.05,.14,IVORY);
       put(0,v+side*.47,FLOOR_H,span,.09,.36,IVORY);
       if(u.t!==0){
@@ -903,6 +1057,7 @@ void main(){outColor=vec4(lit,1.);}`);
     const main=[],trim=[];
     const put=dst=>(x,y,z,w,d,h,col,a=0)=>dst.push(x,y,z,w,d,h,Math.cos(a),Math.sin(a),...col);
     if(zone==='casa')villaDetails(put(trim),tx,ty);
+    else if(zone.startsWith('san/'))sanDe(zone.slice(4),put(main));
     else towerDetails(zone,put(main),put(trim));
     b.key=key;b.simple=main.length/11;b.total=b.simple+trim.length/11;
     gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer);
@@ -910,13 +1065,19 @@ void main(){outColor=vec4(lit,1.);}`);
     return b;
   }
   return (vp,sun,level)=>{
-    if(!level||VT.t!==VT.dich||state.mb||state.cut>0||state.mode==='status')return;
+    if(!level||VT.t!==VT.dich||state.cut>0||state.mode==='status')return;
     gl.useProgram(program);
     gl.uniformMatrix4fv(uniforms[0],false,vp);gl.uniform3fv(uniforms[1],sun);gl.uniform1f(uniforms[2],nightLevel());
     function draw(b,n){
       if(!n)return;
       gl.bindVertexArray(b.vao);gl.drawArraysInstanced(gl.TRIANGLES,0,data.length/6,n);
     }
+    for(const k of ['beacon','beachtro']){
+      if(state.mb && (state.mb.khu!==k || catHienTai()<donVi(SO_TANG_DE*CAO_DE)+2.1))continue;
+      const deck=batch('san/'+k,VT.t);
+      draw(deck,deck.total);
+    }
+    if(state.mb){gl.bindVertexArray(null);return;}
     for(const zone of ['beacon','beachtro','b123','b567']){
       const t=TOWERS.find(o=>o.zone===zone);
       if(!t)continue;
@@ -1305,7 +1466,7 @@ const tenLoai = (l) => LOAI_TEN[l] || l;
 const mbDung = () => (state.mb && MB && MB[state.mb.khu] && MB[state.mb.khu].tangDung.includes(state.mb.tang)) ? MB[state.mb.khu] : null;
 const maDayDu = (c, tang) => c.toa + tangMa(tang) + c.so;
 const mbCoTang = (c) => MB && MB[c.phanKhu] && MB[c.phanKhu].tangDung.includes(tangNhan(c.tang));
-const TEN_KHU = { beacon: 'Beacon', beachtro: 'Beachtro' };
+const TEN_KHU = { B1:'B1', B2:'B2', B3:'B3', B6:'B6', B7:'B7', beacon: 'Beacon', beachtro: 'Beachtro' };
 const khuMB = () => (state.mb && state.mb.khu) || 'beacon';
 const mbTex = { anh: null, id: null, st: null, khu: null };
 function tangMacDinh(khu = 'beacon') {
@@ -1316,9 +1477,9 @@ function tangMacDinh(khu = 'beacon') {
 }
 function dsTang() {
   const d = MB && MB[khuMB()], max = d && d.toa ? Math.max(...d.toa.map(o => o.tangCuoi)) : 38;
-  return TANG_BEACON.slice(2, max);
+  return d?.nhom ? d.tangDung : TANG_BEACON.slice(2, max);
 }
-function hopDeBeacon() { return TOWERS.find(o => o.khoi === khuMB() && o.name.startsWith('Khối đế')); }
+function hopDeBeacon() { return TOWERS.find(o => o.khoi === khuMB() && (MB?.[khuMB()]?.nhom ? o.z0>0 : o.name.startsWith('Khối đế'))); }
 function caoTang(tang) { return donVi(caoM(tangSo(tang))); }
 function catHienTai() { return state.mb ? caoTang(state.mb.tang) + .02 : (state.cut || -1); }
 function napAnhMB(d) {
@@ -1358,10 +1519,17 @@ function napAnhMB(d) {
 // Ảnh dán lên mặt cắt: mặt bằng thật của chủ đầu tư + viền và mã từng căn theo tầng đang xem.
 // Gốc tọa độ là góc trên trái của khung số hóa. Giữ cả lõi thang và cầu nối.
 function veSanBlanca(x, im, d) {
-  const path = {
-    'beacon-8.webp':'M0 291 H15 V64 H81 V90 H92 V59 H157 V118 H151 V138 H157 V291 H273 V301 L341 306 L345 263 L458 274 V282 L537 291 V280 L643 290 V300 H668 V290 L774 280 V291 L852 282 V274 L966 263 L971 306 L1039 301 V291 H1153 V0 H1296 V81 H1286 V100 H1296 V291 H1311 V430 H1038 V380 L980 385 V398 L682 429 V420 H615 V429 L331 398 V385 L273 380 V430 H0 Z',
-    'beachtro-tc.webp':'M0 226 H19 V65 H86 V90 H98 V61 H163 V112 H153 V133 H163 V214 H146 V246 H169 V230 H296 V237 L367 244 L372 199 L496 210 V218 L577 227 V218 L691 230 V240 H719 V230 L833 218 V227 L917 218 V210 L1039 198 L1045 244 L1115 237 V230 H1193 V246 H1215 V214 H1199 V5 H1264 V51 H1276 V0 H1342 V226 H1361 V373 H1115 V322 L1053 328 V340 L750 373 V364 H679 V373 L357 340 V328 L296 322 V373 H0 Z'
-  }[d.nguon];
+  // B6/B7 có mặt ngoài gãy khúc. Chỉ cắt mép ngoài, giữ nguyên hai lõi.
+  if(d.nhom==='b567'){
+    x.save();
+    x.scale(x.canvas.width/148,x.canvas.height/414);
+    x.beginPath();
+    const edge=[[0,0],[4,26],[4,77],[0,103],[4,130],[4,284],[0,311],[4,337],[4,388],[0,414]];
+    for(const [u,v] of edge)x.lineTo(u,v);
+    for(const [u,v] of edge.reverse())x.lineTo(148-u,v);
+    x.closePath();x.clip();x.drawImage(im,0,0,148,414);x.restore();return;
+  }
+  const path = SAN_BLANCA[d.nguon];
   const {width:w,height:h}=x.canvas;
   if (!path || im.naturalWidth < d.khung[2]) { x.drawImage(im,0,0,w,h); return; }
   x.scale(w/d.rong,h/d.cao); x.clip(new Path2D(path));
@@ -1380,8 +1548,8 @@ function veNhanMB() {
     x.strokeStyle = 'rgba(30,30,30,.75)'; x.lineWidth = 2.2; x.stroke();
     const xs = c.poly.map(p => p[0]), ys = c.poly.map(p => p[1]);
     const cx = (Math.min(...xs) + Math.max(...xs)) / 2 * k, cy = (Math.min(...ys) + Math.max(...ys)) / 2 * k, rw = (Math.max(...xs) - Math.min(...xs)) * k;
-    const ma = maDayDu(c, state.mb.tang);
-    let fs = 22; x.font = `700 ${fs}px system-ui, sans-serif`;
+    const ma = d.nhom ? c.so : maDayDu(c, state.mb.tang);
+    let fs = d.nhom ? 34 : 22; x.font = `700 ${fs}px system-ui, sans-serif`;
     while (fs > 11 && x.measureText(ma).width > rw * .92) { fs -= 1; x.font = `700 ${fs}px system-ui, sans-serif`; }
     x.textAlign = 'center'; x.textBaseline = 'middle';
     const w = x.measureText(ma).width + 10;
@@ -1444,23 +1612,30 @@ function moMatBang(tang, maMB, khu) {
   khu = khu || (state.mb && state.mb.khu) || (MB && MB[state.zone] ? state.zone : 'beacon');
   if (!MB || !MB[khu]) return;
   tang = tangNhan(tang);
+  if(MB[khu].nhom&&!MB[khu].tangDung.includes(tang))return;
   const moi = !state.mb || state.mb.khu !== khu;
   state.mb = { khu, tang, sel: -1, hover: -1 };
-  state.zone = khu; state.sel = -1; state.tab = 'can'; state.consignMa = null; state.canMa = null;
+  state.zone = MB[khu].nhom || khu; state.blocks=true; state.cut=0; state.sel = -1; state.tab = 'can'; state.consignMa = null; state.canMa = null;
   const d = mbDung();
-  if (d) { if (mbTex.khu !== d.anh) { mbTex.anh = mbTex.img = null; } napAnhMB(d); veNhanMB(); if (maMB) { state.mb.sel = d.can.findIndex(c => c.toa + c.so === maMB); if (state.mb.sel >= 0) state.cuon = 'theCan'; } }
+  if (d) { if (mbTex.khu !== d.anh) { for(const p of ['anh','id','st']){if(mbTex[p])gl.deleteTexture(mbTex[p]);mbTex[p]=null;} mbTex.img = null; } napAnhMB(d); veNhanMB(); if (maMB) { state.mb.sel = d.can.findIndex(c => c.toa + c.so === maMB); if (state.mb.sel >= 0) state.cuon = 'theCan'; } }
   const b = hopDeBeacon(), h = caoTang(tang);
   const pivot = maMB && state.mb.sel >= 0 && tamCanMB(state.mb.sel);
-  if (pivot) fly({tx:pivot[0],ty:W(pivot[1]),tz:h+.08,dist:105,pitch:1.05});
+  if(d?.nhom && b) {
+    const wide=canvas.width>canvas.height;
+    fly({tx:b.x,ty:W(b.y),tz:h,dist:wide?Math.max(39,64*canvas.height/canvas.width):Math.max(66,26*canvas.height/canvas.width),
+      yaw:wide?-Math.PI/2:0,pitch:1.47});
+  } else if (pivot) fly({tx:pivot[0],ty:W(pivot[1]),tz:h+.08,dist:105,pitch:1.05});
   else if (b && (moi || maMB)) fly({ tx: b.x, ty: W(b.y) - 18, tz: h, dist: innerWidth < 860 ? 270 : 175, pitch: 1.12, yaw: T.yaw });
   else if (b) fly({ ...T, tz: h });
-  refreshStates(); capNhatTrangThaiMB(); render();
+  refreshStates(); capNhatTrangThaiMB(); render(); if(d?.nhom)syncHash();
 }
-function dongMatBang() { state.mb = null; state.consignMa = null; $('#tip').hidden = true; const b = hopDeBeacon(); fly({ ...T, tz: 0 }); dirty = true; render(); }
+function dongMatBang() {
+  if(mbDung()?.nhom){state.mb=null;selectZone(state.zone);return;}
+  state.mb = null; state.consignMa = null; $('#tip').hidden = true; const b = hopDeBeacon(); fly({ ...T, tz: 0 }); dirty = true; render(); }
 function buocTang(d) {
   if (!state.mb) return;
-  const i = TANG_BEACON.indexOf(state.mb.tang), j = Math.max(2, Math.min(dsTang().length + 1, i + d));
-  if (j !== i) moMatBang(TANG_BEACON[j]);
+  const ds=dsTang(), next=ds[ds.indexOf(state.mb.tang)+d];
+  if(next)moMatBang(next);
 }
 function tamCanMB(i) {
   const d = mbDung(), b = hopDeBeacon(), unit = d?.can[i];
@@ -1504,12 +1679,12 @@ const TEN_KHU_DU = { beacon: 'Beacon Tower', beachtro: 'Beachtro Tower', b123: '
 const chinhSach = (khu) => (CS && CS.khu && CS.khu[khu]) || null;
 function canQuyMa(ma) { return CAN && CAN.can.find(x => x.ma === ma); }
 function canTuQuy(k) {
-  return { ma: k.ma, khu: k.phanKhu, toa: k.toa, tang: tangNhan(k.tang), so: k.can, loai: k.loai, thongThuy: k.thongThuy, timTuong: k.timTuong, k, mbIdx: mbViTri(k.phanKhu, k.toa, k.can) };
+  return { ma: k.ma, khu: k.phanKhu, toa: k.toa, tang: tangNhan(k.tang), so: k.can, loai: k.loai, thongThuy: k.thongThuy, timTuong: k.timTuong, k, mbIdx: MB?.[k.toa]&&!MB[k.toa].tangDung.includes(tangNhan(k.tang))?-1:mbViTri(MB?.[k.toa]?k.toa:k.phanKhu, k.toa, k.can) };
 }
 function mbViTri(khu, toa, so) { const d = MB && MB[khu]; return d ? d.can.findIndex(c => c.toa === toa && c.so === so) : -1; }
 function canTuMB(khu, i, tang) {
   const c = MB[khu].can[i], ma = maDayDu(c, tang), k = canQuyMa(ma);
-  return { ma, khu, toa: c.toa, tang, so: c.so, loai: k ? k.loai : c.loai, thongThuy: k ? k.thongThuy : c.thongThuy, timTuong: k ? k.timTuong : c.timTuong, k, mbIdx: i, theoMB: !k };
+  return { ma, khu: MB[khu].nhom || khu, toa: c.toa, tang, so: c.so, loai: k ? k.loai : c.loai, thongThuy: k ? k.thongThuy : c.thongThuy, timTuong: k ? k.timTuong : c.timTuong, k, mbIdx: i, theoMB: !k };
 }
 // Tìm căn theo mã: trước tiên trong quỹ đại lý, sau đó trên mặt bằng đã số hoá (mã = toà + tầng + số căn).
 function timCan(ma) {
@@ -1522,6 +1697,7 @@ function timCan(ma) {
       const c = d.can[i];
       if (!ma.startsWith(c.toa) || !ma.endsWith(c.so)) continue;
       const t = tangNhan(ma.slice(c.toa.length, ma.length - c.so.length));
+      if (d.nhom && (!d.tangDung.includes(t)||maDayDu(c,t)!==ma)) continue;
       if (t && TANG_BEACON.includes(t) && tangSo(t) >= 3) return canTuMB(khu, i, t);
     }
   }
@@ -1575,7 +1751,7 @@ function canCard(o) {
   if (lay) {
     const l = lay.l;
     h += `<figure class="lay"><img src="${esc(l.anh)}" width="${l.w}" height="${l.h}" alt="Layout ${esc(l.ten)} ${lay.dung ? 'trục ' + esc(o.toa + '-' + o.so) : 'điển hình'}, bản vẽ chủ đầu tư" data-zoom="${esc(l.anh)}" loading="lazy">
-      ${o.mbIdx >= 0 ? `<div class="vitri"><b>Vị trí trên tầng</b>${soDoViTri(o.khu, o.mbIdx)}</div>` : ''}
+      ${o.mbIdx >= 0 ? `<div class="vitri"><b>Vị trí trên tầng</b>${soDoViTri(MB?.[o.toa]?o.toa:o.khu, o.mbIdx)}</div>` : ''}
       <figcaption>${lay.dung
         ? `<b>Layout chính thức trục ${esc(o.toa + '-' + o.so)}</b>`
         : `<b>Layout điển hình ${esc(l.ten)}</b> (${l.truc.length ? 'trục ' + esc(l.truc.join(', ')) : 'mẫu căn chủ đầu tư'}${l.timTuong ? ', tim tường ' + m2(l.timTuong) : ', ' + m2(l.thongThuy)}). Căn ${esc(o.ma)} cùng loại, bố trí có thể lệch đôi chút.`}
@@ -1685,6 +1861,12 @@ function mbHtml() {
   let h = `<p><button class="chip" data-mbdong="1">← Hiện đủ khối</button></p><h2>Mặt bằng ${ten} · Tầng ${esc(m.tang)}</h2>${chon}`;
   if (!d) return h + `<div class="note">Tầng ${esc(m.tang)} có mặt bằng riêng trong hồ sơ, chưa số hoá để chọn căn trên khối 3D. Xem bản vẽ ở hồ sơ ${ten} hoặc chọn tầng ${esc(MB[m.khu].tenTang)}.</div>`;
   const q = d.can.map((c, i) => ({ c, i, k: canQuy(maDayDu(c, m.tang)) }));
+  if(d.nhom){
+    h+=`<p class="mute small">${esc(d.ghiChu)} Chọn số căn trên sàn hoặc trong danh sách.</p>`;
+    if(m.sel>=0)h+=canCard(canTuMB(m.khu,m.sel,m.tang));
+    return h+`<h3>${q.length} căn trên tầng</h3><div class="mbds">${q.map(({c,i,k})=>
+      `<button class="chip" data-mbcan="${i}" aria-pressed="${i===m.sel}">${c.so} · ${tenLoai(c.loai)}${k?' · '+(k.tinhTrang==='trong'?'Trống':'Cọc'):''}</button>`).join('')}</div><p class="mute small">Căn chưa ghi trạng thái chưa có trong quỹ đại lý.</p>`;
+  }
   const coQuy = CAN && CAN.can.some(x => x.phanKhu === m.khu);
   const trong = q.filter(x => x.k && x.k.tinhTrang === 'trong'), coc = q.filter(x => x.k && x.k.tinhTrang === 'coc');
   h += `<p class="mbchu small"><span class="o trong"></span>Còn trống trong quỹ đại lý <span class="o coc"></span>Đã cọc <span class="o"></span>Chưa có trong quỹ đại lý</p>`;
@@ -1782,7 +1964,7 @@ function placeLabels() {
     const key = b.dataset.zone, [x, y, z] = b.dataset.p.split(',').map(Number);
     const p = proj(x, y, z);
     // nhìn xa trên 4–5 km thì nhãn phân khu chồng lên nhau: ẩn đi, chỉ còn ranh dự án
-    const show = !!p && p[0]>-100 && p[0]<w+100 && p[1]>-20 && p[1]<h+60 && !state.hideLabels && C.dist < 2200 && (state.zone === 'all' || state.zone === key) && !(key === 'casa' && C.dist < 170);
+    const show = !state.mb && !!p && p[0]>-100 && p[0]<w+100 && p[1]>-20 && p[1]<h+60 && !state.hideLabels && C.dist < 2200 && (state.zone === 'all' || state.zone === key) && !(key === 'casa' && C.dist < 170);
     if(b.hidden===show)b.hidden=!show;
     b.style.opacity = show ? 1 : 0; b.style.pointerEvents = show ? 'auto' : 'none';
     b.setAttribute('aria-pressed', String(state.zone === key));
@@ -1973,7 +2155,9 @@ function clickAt(x, y, touch) {
   else if (TOWERS[id - U.length].can) {
     const c = CAN.can.find(x => x.ma === TOWERS[id - U.length].can); if (c) moMatBang(tangNhan(c.tang), c.toa + c.can, c.phanKhu);
   } else {
-    const z = TOWERS[id - U.length].zone;
+    const {zone:z,khoi}=TOWERS[id-U.length];
+    if(MB?.[khoi]?.nhom && state.zone===z && !state.mb){moMatBang(tangMacDinh(khoi),null,khoi);return;}
+    if(state.mb && mbDung()?.nhom && state.mb.khu===khoi)return;
     // chạm lần hai vào Beacon: bóc tầng, mở mặt bằng để chọn căn
     if (MB && MB[z] && state.zone === z && !state.mb) moMatBang(tangMacDinh(z), null, z);
     else if (!state.mb || z !== state.mb.khu) selectZone(z);
@@ -2010,7 +2194,8 @@ function selectUnit(i, o = {}) {
 function moCan(ma, o = {}) {
   const c = timCan(ma); if (!c) return false;
   if (o.pttt !== undefined) state.pttt = o.pttt;
-  if (MB && MB[c.khu] && MB[c.khu].tangDung.includes(c.tang) && c.mbIdx >= 0) { moMatBang(c.tang, c.toa + c.so, c.khu); syncHash(); }
+  const plan=MB?.[c.toa]?c.toa:c.khu;
+  if (MB?.[plan]?.tangDung.includes(c.tang) && c.mbIdx >= 0) { moMatBang(c.tang, c.toa + c.so, plan); syncHash(); }
   else {
     if (state.mb) { state.mb = null; dirty = true; }
     state.sel = -1; state.canMa = c.ma; state.zone = c.khu; state.tab = 'can'; state.keepScroll = false; state.cuon = 'theCan';
@@ -2292,7 +2477,13 @@ function canHoHtml(pk) {
 }
 function clusterHtml() {
   const z = ZONES.find(o => o.key === state.zone);
-  return `<p><button class="chip" data-zone="all">← Tất cả phân khu</button></p><h2>${esc(z.name)}</h2><p class="mute small">${z.noGeo ? 'Chưa xác định vị trí trên tổng mặt bằng nên chưa có khối nhấp trên sa bàn.' : `Khối đế 2 tầng dựng dạng hộp, ba toà căn hộ theo số tầng: ${esc(z.sub.split(' · ')[0])} · ${esc(z.sub.split(' · ')[1])}. Hình gấp khúc của mặt bằng tầng điển hình sẽ bổ sung khi có bản vẽ.`}</p>
+  return `<p><button class="chip" data-zone="all">← Tất cả phân khu</button></p><h2>${esc(z.name)}</h2><div style="display:flex;gap:6px;flex-wrap:wrap">
+  ${THAP_B.filter(t=>t.zone===z.key).map(t=>`<button class="chip" data-tower="${t.ten}">${t.ten} · ${t.tang} tầng</button>`).join('')}
+  <button class="chip" data-zone="${z.key}">Cả cụm</button></div>
+  <p class="mute small">Chọn tòa để xem cận cảnh. Kiến trúc mô phỏng theo phối cảnh. Chọn dải tầng bên dưới để xem mã và diện tích từng căn.</p>
+  <div class="mbds">${THAP_B.filter(t=>t.zone===z.key).map(({ten})=>MB?.[ten]?
+    `<button class="chip" data-mbkhu="${ten}" data-mbtang="${tangMacDinh(ten)}">${ten} · Tầng ${MB[ten].tenTang}</button>`:
+    `<span class="mute small">${ten} · Chưa có bản vẽ tầng</span>`).join('')}</div>
   ${canHoHtml(z.key)}
   <p><a class="btn block" href="/cam-nang/blanca-${z.profile}/" target="_top">Hồ sơ phân khu →</a></p>`;
 }
@@ -2564,10 +2755,18 @@ document.addEventListener('change', e => {
   state[k] = e.target.value; state.keepScroll = true; render();
 });
 document.addEventListener('click', e => {
-  const el = e.target.closest('[data-tab],[data-zone],[data-go],[data-type],[data-unit],[data-cart],[data-mode],[data-zoom],[data-base],[data-sun]'); if (!el) return;
+  const el = e.target.closest('[data-tower],[data-tab],[data-zone],[data-go],[data-type],[data-unit],[data-cart],[data-mode],[data-zoom],[data-base],[data-sun]'); if (!el) return;
   const d = el.dataset;
   if (d.tab) { state.tab = d.tab; render(); }
   else if (d.go) { state.tab = d.go; render(); }
+  else if (d.tower) {
+    const t=TOWERS.find(o=>o.zone===state.zone&&o.khoi===d.tower&&o.z0);
+    if(!t)return;
+    state.cut=0;state.blocks=true;dirty=pickDirty=true;
+    fly({tx:t.x,ty:W(t.y),tz:t.z*.56,dist:Math.max(t.z*2.84,85*canvas.height/canvas.width),
+      pitch:.24,yaw:t.zone==='b123'?-1.13:1.13});
+    render();
+  }
   else if (d.zone) selectZone(d.zone);
   else if (d.type !== undefined) selectType(+d.type);
   else if (d.unit !== undefined) { const i = +d.unit; if (i < 0) { selectUnit(-1); state.tab = 'chon'; fly(zoneView('casa', state.type)); render(); } else selectUnit(i); }

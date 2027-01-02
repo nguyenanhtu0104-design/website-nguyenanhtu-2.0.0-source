@@ -1,5 +1,18 @@
 # CHANGELOG — Cẩm Nang BĐS
 
+## 2.211.0 · 02/01/2027 · Chọn căn theo tầng ở Blanca City
+- Số hóa 5 bản vẽ THÁP B1, B2, B3, B6, B7 từ bộ 2. MB Tầng Blanca. B1 tầng 21–37, B2 và B3 tầng 06–14 (12A, 12B theo giỏ), B6 tầng 06–11, B7 tầng 18–32.
+- Mở mặt cắt riêng từng tòa, chọn căn trên sàn hoặc theo mã, giữ nguyên dữ liệu giá. Vùng chạm xấp xỉ theo vách, diện tích từ nhãn bản vẽ khi không có trong quỹ.
+- B5 giữ khối kiến trúc do chưa có mặt bằng tầng phù hợp.
+
+## 2.210.0 · 02/01/2027 · Blanca City, sáu tháp B
+- Thêm mặt cong, logia, trụ, mái đón hướng công viên, đầu hồi và mái kỹ thuật mô phỏng theo phối cảnh 04 và 05. Giữ nguyên vị trí, số tầng và giỏ hàng.
+- Bổ sung góc xem từng tòa B1, B2, B3, B5, B6, B7 và nút quay lại cả cụm. Chưa có dữ liệu định vị căn theo mặt bằng tầng.
+
+## 2.209.0 · 02/01/2027 · Khối 3D Blanca City
+- Beacon và Beachtro dùng chung đường bao tầng điển hình cho thân tháp và mặt cắt. Giữ cao độ từng tòa và vị trí căn.
+- Bổ sung chi tiết kiến trúc minh họa ở mặt bên, mái đón, sân trên đế và tầng trên Casa. Giữ dữ liệu giỏ hàng và tọa độ gốc.
+
 ## 2.208.4 · 02/01/2027 · Cắt nền theo ranh lô trên sa bàn
 - Elyse Island (B, C), Eco Retreat (5 nhóm nhà), LA Home (3 nhóm lô) dùng đường bao theo từng lô từ dữ liệu mặt bằng. Giữ nguyên tọa độ, mã và vùng chọn.
 - Giữ cách cắt của Gladia by The Waters. Không áp dụng ranh lô cho sàn chung cư.
